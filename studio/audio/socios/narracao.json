@@ -8,7 +8,7 @@
     "modelo": "eleven_multilingual_v2",
     "nome": "voz de NARRAÇÃO (não de anúncio), masculina, 30 a 45 anos, português do Brasil, timbre médio-grave, tom de conversa de quem já foi diretoria. Na Voice Library: Language = Portuguese, Accent = Brazilian, categoria Narrative & Story ou Conversational. Evite vozes marcadas Excited, Cheerful, Advertisement, Announcer ou Energetic",
     "ajustesTexto": "Stability 60% · Similarity 75% · Style 0% a 10% · Speaker boost ligado · Speed 0,95",
-    "direcao": "- **Teste antes de gerar tudo:** gere só o gancho, a frase dos oito a dez por cento e o fechamento com 2 ou 3 vozes candidatas e escolha a que soa como diretoria conversando com diretoria: firme, segura, sem voz de locutor.\n- **Ritmo:** o vídeo vai ser montado em cima da voz (a voz vem primeiro), então NÃO precisa caber em tempo nenhum. Só não pode correr: se as frases saírem coladas, baixe Speed para 0,9; se arrastarem, suba para 1,0.\n- **Arco:** gancho em duas perguntas, a segunda mais lenta e com uma pausa antes (\"E quantos são sócios?\"); \"Agora\" abre a virada com mais energia; mensalidade e benefícios em tom de quem resolve, sem pressa; \"oito a dez por cento\" bem separado e firme; \"O que era custo, agora é receita\" mais baixo, como quem conta um segredo; fechamento confiante, \"só paga quando o site estiver no ar\" como garantia, não como letra miúda.\n- **Pronúncia:** \"Pix\" = píks; \"oito a dez por cento\" claro, sem engolir o \"a\".\n- **Se uma frase sair ruim**, gere de novo só ela com o mesmo ajuste e me mande o arquivo dela junto: eu troco no take."
+    "direcao": "- **Teste antes de gerar tudo:** gere só o gancho, a frase dos oito a dez por cento e o fechamento com 2 ou 3 vozes candidatas e escolha a que soa como diretoria conversando com diretoria: firme, segura, sem voz de locutor.\n- **Ritmo:** o vídeo vai ser montado em cima da voz (a voz vem primeiro), então NÃO precisa caber em tempo nenhum. Só não pode correr: se as frases saírem coladas, baixe Speed para 0,9; se arrastarem, suba para 1,0.\n- **Arco:** gancho em duas perguntas, a segunda mais lenta e com uma pausa antes (\"E quantos são sócios?\"); \"Agora\" abre a virada com mais energia; mensalidade e benefícios em tom de quem resolve, sem pressa; \"oito a dez por cento\" bem separado e firme; \"O que era custo, agora é receita\" mais baixo, como quem conta um segredo; fechamento confiante, \"você só paga quando estiver no ar\" como garantia, não como letra miúda.\n- **Pronúncia:** \"Pix\" = píks; \"CPF\" = cê-pê-éfe; \"CPF\" = cê-pê-éfe; \"oito a dez por cento\" claro, sem engolir o \"a\".\n- **Se uma frase sair ruim**, gere de novo só ela com o mesmo ajuste e me mande o arquivo dela junto: eu troco no take."
   },
   "falas": [
     {
@@ -20,8 +20,8 @@
     {
       "id": "virada",
       "frame": 150,
-      "texto": "Agora, qualquer torcedor vira sócio pelo celular, no site da própria torcida.",
-      "legenda": "Agora, qualquer torcedor vira **sócio** pelo celular, no site da própria torcida."
+      "texto": "Agora, qualquer torcedor vira sócio pelo celular, de qualquer lugar.",
+      "legenda": "Agora, qualquer torcedor vira **sócio** pelo celular, de qualquer lugar."
     },
     {
       "id": "adimplencia",
@@ -32,8 +32,8 @@
     {
       "id": "beneficios",
       "frame": 430,
-      "texto": "E o sócio ganha carteirinha no celular e preço de sócio no ingresso.",
-      "legenda": "E o sócio ganha **carteirinha** no celular e **preço de sócio** no ingresso."
+      "texto": "E o sócio paga preço de sócio em todo evento e caravana, direto no celular. Acabou a lista de CPF.",
+      "legenda": "E o sócio paga **preço de sócio** em todo evento e caravana, direto no celular. Acabou a lista de **CPF**."
     },
     {
       "id": "ganho",
@@ -50,8 +50,8 @@
     {
       "id": "fechamento",
       "frame": 810,
-      "texto": "Somos Organizada. Cadastre sua torcida: você só paga quando o site estiver no ar.",
-      "legenda": "Cadastre sua **torcida**. Só paga quando o site estiver no ar."
+      "texto": "Somos Organizada. Cadastre sua torcida: você só paga quando estiver no ar.",
+      "legenda": "Cadastre sua **torcida**. Você só paga quando estiver no ar."
     }
   ]
 }
