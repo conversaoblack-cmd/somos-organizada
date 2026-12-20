@@ -1,13 +1,13 @@
 {
-  "_comentario": "Só a TENSÃO sintetizada do gancho: surdo de primeira abafado no 1 e no 3, dois compassos 4/4 que terminam no quadro 163, onde a bateria gravada entra (audio/socios/batucada.json). BPM = pulso medido da gravação (82,46) × 1.1810 da montagem = 97.3839, para a tensão e a bateria ficarem na mesma grade. Sem virada de caixa: a passagem é o giro das placas (SFX) e o primeiro acento gravado. O arquivo começa no quadro 15.132 (inicioS 0.504388 no mix.json).",
-  "bpm": 97.3839,
+  "_comentario": "Só a TENSÃO sintetizada do gancho: surdo de primeira abafado no 1 e no 3, um compasso 4/4 que termina no quadro 113, onde a bateria gravada entra (audio/socios/batucada.json). BPM = pulso medido da gravação (82,4602) × 1,20572 da montagem = 99,424, para a tensão e a bateria ficarem na mesma grade. O arquivo começa no quadro 40,583 (inicioS 1,352777 no mix.json). Take 2 da voz: o gancho tem 3,7 s e não cabe o 2º compasso de antes.",
+  "bpm": 99.424,
   "compassos": [
     {
-      "n": 2,
+      "n": 1,
       "padrao": "tensao"
     },
     {
-      "n": 15,
+      "n": 14,
       "padrao": "silencio"
     }
   ],

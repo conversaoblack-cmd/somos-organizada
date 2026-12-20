@@ -31,7 +31,7 @@ export const MacroTela: React.FC<{
    * Profundidade de campo: a 1ª camada (a tela inteira) ocupa o quadro todo, desfocada e escura, na MESMA câmera; a
    * janela nítida é o foco. O quadro nunca fica vazio e o que sai da janela sai desfocado de propósito, não cortado.
    */
-  contexto?: {desfoque: number; brilho: number};
+  contexto?: {desfoque: number; brilho: number; saturacao?: number};
 }> = ({camadas, cam, janela, pluma = {topo: 50, base: 50, esq: 70, dir: 70}, dy = 0, escuro = 0, contexto}) => {
   const {cx, cy, f} = cam;
   const meioX = janela.w / 2;
@@ -83,7 +83,7 @@ export const MacroTela: React.FC<{
           width: fundo.regiao.w * f,
           height: fundo.regiao.h * f,
           maxWidth: 'none',
-          filter: `blur(${contexto.desfoque}px) brightness(${contexto.brilho * (1 - escuro)})`,
+          filter: `blur(${contexto.desfoque}px) saturate(${contexto.saturacao ?? 1}) brightness(${contexto.brilho * (1 - escuro)})`,
           // a borda da tela desfocada some no escuro da cena (nunca uma faixa dura onde a captura acaba)
           maskImage: 'linear-gradient(to right, transparent 0%, black 12%, black 88%, transparent 100%), linear-gradient(to bottom, transparent 0%, black 6%, black 94%, transparent 100%)',
           WebkitMaskImage: 'linear-gradient(to right, transparent 0%, black 12%, black 88%, transparent 100%), linear-gradient(to bottom, transparent 0%, black 6%, black 94%, transparent 100%)',

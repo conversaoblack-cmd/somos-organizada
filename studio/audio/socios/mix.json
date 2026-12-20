@@ -1,9 +1,9 @@
 {
-  "_comentario": "Mix da peça Sócios, no tempo da voz aprovada (V1: voz.wav intocada). Trilha = tensão sintetizada (partitura.json) + bateria gravada CC0 (batucada.json). O arco é a 'automacao' (dB somados ao ducking): gancho quase em silêncio, entrada da bateria no vão 150–171, meio abafado e baixo, sobe na virada do custo, incha no giro das placas (1066–1089), cheia no fechamento, golpe seco no 1272. SFX só em ação real (ver SOM.md); quadros marcados 'visual' dependem de src/composicoes/socios/tempos.ts.",
+  "_comentario": "Mix da peça Sócios, take 2 da voz (V1: voz.wav intocada). Trilha = tensão sintetizada (partitura.json) + bateria gravada CC0 (batucada.json). Arco na 'automacao': gancho quase em silêncio, bateria entra no giro das placas (113), meio abafado e baixo, sobe na virada do custo, incha no giro das placas (793–806), cheia no fechamento, golpe seco no 982. SFX só em ação real (ver SOM.md).",
   "trilha": {
     "arquivo": "audio/socios/trilha-batucada.wav",
     "ganhoDb": 0,
-    "inicioS": 0.504388,
+    "inicioS": 1.352777,
     "fadeInS": 0,
     "fadeOutS": 0,
     "automacao": [
@@ -12,156 +12,156 @@
         "db": -4
       },
       {
-        "frame": 90,
+        "frame": 62,
         "db": 1
       },
       {
-        "frame": 150,
+        "frame": 106,
         "db": 1
       },
       {
-        "frame": 158,
+        "frame": 110,
         "db": 2
       },
       {
-        "frame": 170,
+        "frame": 119,
         "db": 2
       },
       {
-        "frame": 173,
+        "frame": 121,
         "db": -7.5
       },
       {
-        "frame": 200,
+        "frame": 140,
         "db": -7.5
       },
       {
-        "frame": 230,
+        "frame": 160,
         "db": -6
       },
       {
-        "frame": 960,
+        "frame": 712,
         "db": -6
       },
       {
-        "frame": 977,
+        "frame": 730,
         "db": -7.5
       },
       {
-        "frame": 1057,
+        "frame": 790,
         "db": -5.5
       },
       {
-        "frame": 1062,
+        "frame": 793,
         "db": -5.5
       },
       {
-        "frame": 1070,
+        "frame": 797,
         "db": -2
       },
       {
-        "frame": 1082,
+        "frame": 806,
         "db": -2
       },
       {
-        "frame": 1090,
+        "frame": 810,
         "db": -6.8
       },
       {
-        "frame": 1272,
+        "frame": 982,
         "db": -6.8
       }
     ]
   },
   "sfx": [
     {
-      "_quando": "placas acendendo em azul, uma a uma (MOMENTO.sociosAcendemDe 116 → Ate 150); os de 128–145 mais baixos: 'sócios'",
+      "_quando": "placas acendendo em azul, uma a uma (MOMENTO.sociosAcendemDe 86 → Ate 106); os do meio mais baixos: 'sócios'",
       "arquivo": "audio/sfx/clique.wav",
-      "frame": 117,
+      "frame": 87,
       "ganhoDb": -12
     },
     {
       "arquivo": "audio/sfx/clique.wav",
-      "frame": 122,
+      "frame": 90,
       "ganhoDb": -14
     },
     {
       "arquivo": "audio/sfx/clique.wav",
-      "frame": 128,
+      "frame": 94,
       "ganhoDb": -16
     },
     {
       "arquivo": "audio/sfx/clique.wav",
-      "frame": 134,
+      "frame": 98,
       "ganhoDb": -17
     },
     {
       "arquivo": "audio/sfx/clique.wav",
-      "frame": 139,
+      "frame": 101,
       "ganhoDb": -16
     },
     {
       "arquivo": "audio/sfx/clique.wav",
-      "frame": 145,
+      "frame": 105,
       "ganhoDb": -15
     },
     {
-      "_quando": "assinatura A 1ª (MOMENTO.assinatura1 162; placas em +0/+2/+4/+6, semente 'assinatura-1'); som 1 quadro depois do início de cada giro",
+      "_quando": "assinatura A 1ª (MOMENTO.assinatura1 112; placas em +0/+2/+4/+6, semente 'assinatura-1'); som 1 quadro depois do início de cada giro",
       "arquivo": "audio/sfx/virada.wav",
-      "frame": 163,
+      "frame": 113,
       "ganhoDb": -8
     },
     {
       "arquivo": "audio/sfx/virada.wav",
-      "frame": 165,
+      "frame": 115,
       "ganhoDb": -7
     },
     {
       "arquivo": "audio/sfx/virada.wav",
-      "frame": 167,
+      "frame": 117,
       "ganhoDb": -7
     },
     {
       "arquivo": "audio/sfx/virada.wav",
-      "frame": 169,
+      "frame": 119,
       "ganhoDb": -6
     },
     {
-      "_quando": "toque em 'Quero este plano' (PRODUTO.toque3 320), no vão da voz 310–335",
+      "_quando": "toque em 'Quero este plano' (PRODUTO.toque3 228), no vão da voz 220–240",
       "arquivo": "audio/sfx/toque.wav",
-      "frame": 320,
+      "frame": 228,
       "ganhoDb": -8
     },
     {
-      "_quando": "assinatura A 2ª (MOMENTO.assinatura2 1066; placas em 1066/1068/1071/1073), depois do fim de 'receita'",
+      "_quando": "assinatura A 2ª (MOMENTO.assinatura2 794; placas em +0/+2/+5/+7), na pausa depois de 'receita' (793–810)",
       "arquivo": "audio/sfx/virada.wav",
-      "frame": 1066,
+      "frame": 794,
       "ganhoDb": -8
     },
     {
       "arquivo": "audio/sfx/virada.wav",
-      "frame": 1068,
+      "frame": 796,
       "ganhoDb": -7
     },
     {
       "arquivo": "audio/sfx/virada.wav",
-      "frame": 1071,
+      "frame": 799,
       "ganhoDb": -7
     },
     {
       "arquivo": "audio/sfx/virada.wav",
-      "frame": 1073,
+      "frame": 801,
       "ganhoDb": -6
     },
     {
-      "_quando": "acento seco final: o acento da bateria no 1272, 4 quadros depois de 'no ar.' (fim da voz no 1268); a bateria corta seco ali",
+      "_quando": "acento seco final: o acento da bateria no 982, 4 quadros depois de 'no ar.' (fim da voz no 978); a bateria corta seco ali",
       "arquivo": "audio/sfx/golpe.wav",
-      "frame": 1272,
+      "frame": 982,
       "ganhoDb": -8
     }
   ],
   "ducking": {
-    "_comentario": "Ducking leve e fixo sob a fala (as falas se juntam: vãos < 0,7 s); o arco fino está na automacao. Solta no vão 1066–1089 (0,77 s) e depois de 'no ar.'.",
+    "_comentario": "Ducking leve e fixo sob a fala; o arco fino está na automacao. Solta nos vãos ≥ 0,7 s e depois de 'no ar.'.",
     "profundidadeDb": -6,
     "ataqueMs": 80,
     "preRolagemMs": 120,

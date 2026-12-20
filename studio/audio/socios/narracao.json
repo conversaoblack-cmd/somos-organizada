@@ -1,7 +1,7 @@
 {
   "_comentario": "Narração da peça Sócios (copy: campanhas/2026-12-20-socios/03-copy.md). Voz primeiro: quadros = posição de cada fala no take editado (voz primeiro, sem esticar). texto = voz (por extenso); legenda = tela.",
   "fps": 30,
-  "duracaoFrames": 1309,
+  "duracaoFrames": 1018,
   "velocidade": 1,
   "voz": {
     "id": null,
@@ -26,37 +26,37 @@
     },
     {
       "id": "virada",
-      "frame": 169,
+      "frame": 114,
       "texto": "Agora, qualquer torcedor vira sócio pelo celular, de qualquer lugar.",
       "legenda": "Agora, qualquer torcedor vira **sócio** pelo celular, de qualquer lugar."
     },
     {
       "id": "adimplencia",
-      "frame": 333,
+      "frame": 232,
       "texto": "A mensalidade se cobra sozinha, todo mês. Sem ninguém correr atrás.",
       "legenda": "A mensalidade se cobra **sozinha**, todo mês. Sem ninguém correr atrás."
     },
     {
       "id": "beneficios",
-      "frame": 512,
+      "frame": 369,
       "texto": "E o sócio paga preço de sócio em todo evento e caravana, direto no celular. Acabou a lista de CPF.",
       "legenda": "E o sócio paga **preço de sócio** em todo evento e caravana, direto no celular. Acabou a lista de **CPF**."
     },
     {
       "id": "ganho",
-      "frame": 758,
+      "frame": 588,
       "texto": "E cada pagamento deixa de oito a dez por cento no caixa da torcida.",
       "legenda": "E cada pagamento deixa **8 a 10%** no caixa da **torcida**."
     },
     {
       "id": "virada-do-custo",
-      "frame": 977,
+      "frame": 726,
       "texto": "O que era custo, agora é receita.",
       "legenda": "O que era custo, agora é **receita**."
     },
     {
       "id": "fechamento",
-      "frame": 1089,
+      "frame": 806,
       "texto": "Somos Organizada. Cadastre sua torcida: você só paga quando estiver no ar.",
       "legenda": "Cadastre sua **torcida**. Você só paga quando estiver no ar."
     }

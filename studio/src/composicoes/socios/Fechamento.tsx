@@ -11,7 +11,7 @@ import {QUARTOS} from './AssinaturaA';
  * Medidas animadas pelo tamanho real (largura/altura), nunca por `scale`.
  */
 /** última palavra da voz ("ar") termina no quadro 1270 (`audio/socios/tempos.json`) */
-const FIM_DA_VOZ = 1270;
+const FIM_DA_VOZ = 980;
 export const LOGO = {x: 120, y: 560, tamanho: 160};
 const NOME_PX = 84;
 export const CTA = {y: 772, px: 62};

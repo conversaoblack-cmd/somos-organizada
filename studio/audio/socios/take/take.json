@@ -8,5 +8,16 @@
     "frases5e6": "regravacao-frases-5-6.mp3 (mesma voz e ajustes, Speed 0,88), +0,4 dB para casar o volume; trocada no trecho 24,60–32,80 s do take",
     "pausas": "+0,35 s de silêncio entre as duas perguntas do gancho; +0,28 s antes e +0,20 s depois do trecho regravado. Nenhuma fala esticada nem acelerada (V1)",
     "conferido": "whisper small: as 84 palavras na ordem"
-  }
+  },
+  "take2": {
+    "arquivo": "take2-elevenlabs.mp3",
+    "gerado": "2026-12-20 18:22 (dono, ElevenLabs)",
+    "voz": "Lucas Z - Warm, Credible Narrator",
+    "ajustes": "Speed 1,11 · Stability 50% · Similarity 75% · Style 6% · Speaker boost (do nome do arquivo)",
+    "duracaoS": 33.045,
+    "edicao": "nenhuma: falas cortadas nas pausas do próprio take; a voz posicionada reproduz o take inteiro (V1)",
+    "conferido": "whisper small: as 84 palavras na ordem",
+    "motivo": "dono pediu a peça em até ~30 s e preferiu gerar de novo a acelerar o take 1 por software"
+  },
+  "emUso": "take2"
 }

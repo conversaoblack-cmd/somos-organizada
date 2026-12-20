@@ -48,7 +48,10 @@ const FundoProduto: React.FC = () => (
 const deriva = (f: number, de: number, ate: number, px = 26) => -px * interpolate(f, [de, ate], [0, 1], clamp);
 
 /** Profundidade de campo dos macros: a tela inteira desfocada e escura em volta da janela nítida (quadro nunca vazio). */
-const CONTEXTO = {desfoque: 16, brilho: 0.38};
+/** tela inteira desfocada em volta da janela nítida: brilho perto do da janela (sem "caixa") e a cor do app (mesmo tom roxo da janela) */
+const CONTEXTO = {desfoque: 16, brilho: 0.6, saturacao: 0.85};
+/** plano 5: sem cor no desfoque (a barra verde da carteirinha atravessava o quadro; verde não é cor de marca) */
+const CONTEXTO5 = {...CONTEXTO, brilho: 0.4, saturacao: 0};
 
 /** Corte seco ↑: quanto o plano está deslocado (px) no quadro `f`, entre `de` e `ate` (entrada subindo, saída subindo). */
 function deslocamentoCorte(f: number, de: number, ate: number, {entra = true, sai = true} = {}) {
@@ -210,7 +213,7 @@ export const Plano5: React.FC = () => {
   return (
     <AbsoluteFill>
       <FundoProduto />
-      <MacroTela camadas={CAMADAS_PLANO5} cam={CAM5} janela={JANELA5} pluma={{topo: 30, base: 10, esq: 40, dir: 40}} dy={deslocamentoCorte(f, PLANO.p5, PLANO.p6) + deriva(f, PLANO.p5, PLANO.p6)} contexto={CONTEXTO} />
+      <MacroTela camadas={CAMADAS_PLANO5} cam={CAM5} janela={JANELA5} pluma={{topo: 30, base: 10, esq: 40, dir: 40}} dy={deslocamentoCorte(f, PLANO.p5, PLANO.p6) + deriva(f, PLANO.p5, PLANO.p6)} contexto={CONTEXTO5} />
     </AbsoluteFill>
   );
 };

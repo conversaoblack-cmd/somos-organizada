@@ -12,7 +12,7 @@ import {Plano3, Plano4, Plano5, Plano6, Plano7, Plano8} from './PlanosProduto';
 import {MOMENTO, PLANO, PRODUTO} from './tempos';
 
 /**
- * SÓCIOS (2026-12-20): "a arquibancada acende". 1080×1920, 30 fps, 1309 quadros (43,6 s) NO TEMPO DA VOZ (V1):
+ * SÓCIOS (2026-12-20): "a arquibancada acende". 1080×1920, 30 fps, 1018 quadros (33,9 s) NO TEMPO DA VOZ (V1):
  * `public/audio/socios/final.wav` (voz + trilha + SFX), tempos em `tempos.ts`, legenda pela `legenda.json`.
  * Capítulos (mundo da marca): 1, 2, assinatura A, 9, 10, 11, 12. Produto (telas reais, H7): 3 a 8 (`PlanosProduto.tsx`).
  *

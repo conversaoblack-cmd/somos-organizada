@@ -1,18 +1,18 @@
 {
-  "_comentario": "Bateria GRAVADA (Felix Blume, 'Batucada rehearsal in Chile', CC0; ver audio/LICENCAS.md). Mesmo trecho já ouvido e medido na apresentação: 30 compassos 2/4 de acento a acento (39,493 s → 83,150 s; pulso 82,46 BPM). Aqui cai entre o quadro 163 (o 1º acento junto do primeiro giro forte da 1ª assinatura A, que começa no 162; vão da voz 151–172, 'Agora' no 173) e o 1272 (o acento seguinte vira o golpe seco do fim, 4 quadros depois de 'no ar.', que acaba no 1268): razão 1.1810 → 97.38 BPM. A voz não é tocada (V1). Fica 'lá fora' (abafada) do 190 ao 977, debaixo da prova do produto, e abre na 'virada do custo'. Corte seco no 1272.",
+  "_comentario": "Bateria GRAVADA (Felix Blume, 'Batucada rehearsal in Chile', CC0; ver audio/LICENCAS.md). Take 2 da voz (33,9 s): 24 compassos 2/4 do mesmo trecho medido (39,493 s → 74,419 s = 39,493 + 24 × 1,45523; pulso 82,46 BPM). Cai entre o quadro 113 (1º acento junto do primeiro giro da 1ª assinatura A, que começa no 112; 'Agora' no 121) e o 982 (o acento seguinte vira o golpe seco do fim, 4 quadros depois de 'no ar.', que acaba no 978): razão 1,2057 → 99,42 BPM. A voz não é tocada (V1). Fica 'lá fora' (abafada) do 138 ao 730, debaixo da prova do produto, e abre na 'virada do custo'. Corte seco no 982.",
   "fonte": "audio/biblioteca/blume-batucada-valparaiso.mp3",
   "trecho": {
     "deS": 39.493,
-    "ateS": 83.15
+    "ateS": 74.419
   },
-  "frameInicioArquivo": 15.132,
-  "deFrame": 163,
-  "ateFrame": 1272,
+  "frameInicioArquivo": 40.583,
+  "deFrame": 113,
+  "ateFrame": 982,
   "ganhoDb": 0,
   "abafar": [
     {
-      "deFrame": 190,
-      "ateFrame": 977,
+      "deFrame": 138,
+      "ateFrame": 730,
       "lowpassHz": 700,
       "ganhoDb": -4,
       "entradaS": 1.2,

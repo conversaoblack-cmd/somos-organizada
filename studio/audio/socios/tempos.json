@@ -1,71 +1,71 @@
 {
   "fps": 30,
-  "duracaoFrames": 1309,
+  "duracaoFrames": 1018,
   "palavrasFaladas": 84,
-  "palavrasPorSegundo": 1.93,
+  "palavrasPorSegundo": 2.48,
   "falas": [
     {
       "id": "gancho",
       "frame": 0,
       "inicioMs": 0,
-      "fimMs": 5061,
-      "duracaoMs": 5061,
+      "fimMs": 3800,
+      "duracaoMs": 3800,
       "palavrasFaladas": 10,
-      "fimFrame": 152
+      "fimFrame": 114
     },
     {
       "id": "virada",
-      "frame": 169,
-      "inicioMs": 5633,
-      "fimMs": 10507,
-      "duracaoMs": 4874,
+      "frame": 114,
+      "inicioMs": 3800,
+      "fimMs": 7733,
+      "duracaoMs": 3933,
       "palavrasFaladas": 10,
-      "fimFrame": 316
+      "fimFrame": 232
     },
     {
       "id": "adimplencia",
-      "frame": 333,
-      "inicioMs": 11100,
-      "fimMs": 16397,
-      "duracaoMs": 5297,
+      "frame": 232,
+      "inicioMs": 7733,
+      "fimMs": 12300,
+      "duracaoMs": 4567,
       "palavrasFaladas": 11,
-      "fimFrame": 492
+      "fimFrame": 369
     },
     {
       "id": "beneficios",
-      "frame": 512,
-      "inicioMs": 17067,
-      "fimMs": 24629,
-      "duracaoMs": 7562,
+      "frame": 369,
+      "inicioMs": 12300,
+      "fimMs": 19600,
+      "duracaoMs": 7300,
       "palavrasFaladas": 20,
-      "fimFrame": 739
+      "fimFrame": 588
     },
     {
       "id": "ganho",
-      "frame": 758,
-      "inicioMs": 25267,
-      "fimMs": 32305,
-      "duracaoMs": 7038,
+      "frame": 588,
+      "inicioMs": 19600,
+      "fimMs": 24200,
+      "duracaoMs": 4600,
       "palavrasFaladas": 14,
-      "fimFrame": 970
+      "fimFrame": 726
     },
     {
       "id": "virada-do-custo",
-      "frame": 977,
-      "inicioMs": 32567,
-      "fimMs": 35528,
-      "duracaoMs": 2961,
+      "frame": 726,
+      "inicioMs": 24200,
+      "fimMs": 26867,
+      "duracaoMs": 2667,
       "palavrasFaladas": 7,
-      "fimFrame": 1066
+      "fimFrame": 807
     },
     {
       "id": "fechamento",
-      "frame": 1089,
-      "inicioMs": 36300,
-      "fimMs": 42327,
-      "duracaoMs": 6027,
+      "frame": 806,
+      "inicioMs": 26867,
+      "fimMs": 33045,
+      "duracaoMs": 6178,
       "palavrasFaladas": 12,
-      "fimFrame": 1270
+      "fimFrame": 992
     }
   ],
   "avisos": [],
