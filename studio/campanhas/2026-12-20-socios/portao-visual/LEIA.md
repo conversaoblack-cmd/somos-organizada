@@ -1,151 +1,171 @@
 # Portão visual · Sócios (20/12/2026)
 
 Feito pelos agentes 9, 10 e 11 (celular, luz, motion) sobre a direção de arte `../02-direcao-de-arte.md` e a copy v3
-aprovada (`../03-copy.md`). **A peça ainda não tem voz:** todos os tempos são provisórios (`src/composicoes/socios/tempos.ts`)
-e serão refeitos pelo `tempos.json` do take (V1).
+aprovada (`../03-copy.md`).
 
-Composição: `Socios` (pasta "Socios" no Studio), 1080×1920, 30 fps, 1035 quadros (34,5 s provisórios).
-Código em `studio/src/composicoes/socios/`, a legenda nova em `studio/src/biblioteca/LegendaPalavra.tsx` e a
-arquibancada em `studio/src/biblioteca/ArquibancadaTorcida.tsx`.
+**3ª rodada (voz final + produto):** a peça agora segue a voz real. São 1309 quadros (43,6 s) e os tempos vêm de
+`tempos.json`, `falas.json` e `legenda.json` (não editar à mão). O áudio da composição é
+`staticFile('audio/socios/final.wav')`, com voz, trilha e SFX. Os planos de produto 3 a 8 foram montados com as
+gravações reais e substituem os espaços reservados (`Reservado.tsx` foi apagado). Os stills de capítulo (2, 9, 10, 11 e
+12) foram refeitos nos quadros novos.
 
-**2ª rodada (revisão do diretor):** o plano 2 lia como cadeira de cinema. A placa virou cartão erguido por torcedor
-(mosaico de bandeirão) sobre uma arquibancada de concreto de verdade; o plano 11 virou bandeirão em faixas; o plano 10
-ganhou contraste atrás da legenda. Planos 2, 10, 11, os `-zona` e a prévia foram refeitos. Os planos 9 e 12 são os
-mesmos da 1ª rodada (conferido: diferença zero pixel a pixel).
+Composição: `Socios` (pasta "Socios" no Studio), 1080×1920, 30 fps, 1309 quadros. O código fica em
+`studio/src/composicoes/socios/`:
+- `tempos.ts`: a tabela que dirige tudo;
+- `telas.ts`: as gravações e os recortes de cada plano;
+- `PlanosProduto.tsx`;
+- `MacroTela.tsx`;
+- `legenda.ts`.
+
+O celular de marca está em `studio/src/biblioteca/CelularMarca.tsx` (a `Celular3D.tsx` da `Apresentacao` não mudou).
+
+## Linha do tempo (quadros, pela voz)
+
+O corte de cada plano cai no começo da fala dele e dentro de uma pausa medida no `voz.wav`.
+
+| Plano | Início | O que é |
+|---|---|---|
+| 1 | 0 | arquibancada (gancho) |
+| 2 | 97 | "E quantos são sócios?": luz da casa cai, sócios acendem de 116 a 150 |
+| 3 | 162 | **1ª assinatura** (placas em 162, 164, 166, 168); o celular frontal sobe até 186; **toque em "Quero este plano" no 320** (a bolinha aparece no 317 e some no 336) |
+| 4 | 333 | Z para dentro (sai do 321 no plano 3 e para no 350): "A mensalidade será cobrada automaticamente no cartão." |
+| 5 | 426 | corte seco ↑ para a macro "Você está em dia" |
+| 6 | 512 | celular girado (12° → 9° até o 552), ingresso "Sou sócio R$ 120 / Público R$ 150". **Sem toque.** |
+| 7 | 678 | Z (sai do 666 no plano 6 e para no 690) até "Preço de sócio liberado", parado |
+| 8 | 758 | corte seco ↑ para o card "Taxa de serviço (caixa)"; de 790 a 799 empurra até o valor |
+| 9 | 830 | o painel escurece e sobe (até o 840); "8 A 10%" entra no 835 (na palavra "oito") |
+| 10 | 968 | onda amarela (a partir do 970) |
+| 11 | 1032 | arquibancada acesa (bandeirão a partir do 1018); **2ª assinatura no 1066** (placas em 1066, 1068, 1071, 1073) |
+| 12 | 1091 | fechamento: o nome entra por volta do 1109 e o CTA no 1137 |
+
+Silêncios medidos no `voz.wav` (quadros): 70–75, 83–99, 150–171, 262–278, 310–335, 484–514, 733–760, 814–833, 967–979,
+1064–1091, 1129–1139, 1189–1199, 1256–1309.
 
 ## Arquivos
 
-Cada PNG tem a versão `-zona` com a zona essencial do `src/formatos.json` sobreposta (mesmo filtro do
-`scripts/evidencias.mjs`, verde-limão fora da paleta de propósito).
+Cada PNG tem a versão `-zona`, com a zona essencial do `src/formatos.json` sobreposta em verde-limão.
 
-| Arquivo | Quadro (s) | O que mostra | Herói |
+| Arquivo | Quadro | O que mostra | Herói |
 |---|---|---|---|
-| `plano-02-placas-acendendo.png` | 113 (3,77 s) | A arquibancada de concreto (degraus, corredores com corrimão, mureta entre os dois anéis) com um cartão erguido por torcedor, todos de costas (`#20242D`). Refletor de cima, névoa. Na pergunta "E quantos são sócios?", a luz da casa cai à metade e os sócios de hoje (~3% das placas) acendem em azul, uma a uma, de dentro, sem virar. Legenda: "sócios?" em amarelo. | as placas azuis acesas |
-| `plano-09-8-a-10.png` | 700 (23,3 s) | "8 A / 10%" em Archivo Black amarelo, sozinho no escuro, sem legenda. | o número |
-| `plano-10-onda-amarela.png` | 796 (26,5 s) | A maré amarela subindo a arquibancada (os cartões viram de baixo para cima). Os sócios azuis continuam acesos. Vinheta baixa na faixa da legenda. Legenda: "agora é **receita**". | a frente da onda amarela |
-| `plano-11-arquibancada-acesa.png` | 848 (28,3 s) | Extra (a direção pedia o 11 como styleframe): a arquibancada toda acesa formando um **bandeirão em faixas diagonais** azul e amarelo, que atravessa os dois anéis. É o "mais sócios" velado: a torcida inteira vira um mosaico só. | a arquibancada acesa |
-| `plano-12-fechamento.png` | 985 (32,8 s) | Logo (grade 2×2 + "SOMOS ORGANIZADA") e "CADASTRE SUA **TORCIDA**" numa linha. Legenda da garantia: "quando estiver". | o logo |
-| `previa-assinatura-a.mp4` | 92–201 (3,07–6,70 s) | Prévia sem áudio, 3,67 s, H.264 1080×1920 (abre no iPhone). Mostra as placas acendendo, depois a **assinatura A**: 4 placas grandes viram em rotateX, de baixo para cima, para o plano 3. | — |
-
-O verso da 1ª assinatura é o **espaço reservado** do plano 3, escuro e com um texto de rascunho, porque as telas reais
-estão sendo gravadas pelo agente 8 (H7). Por isso a segunda metade da virada aparece quase preta na prévia. Com o
-celular no plano 3, o verso terá o herói.
+| `plano-02-placas-acendendo.png` | 145 | os sócios de hoje acesos em azul na arquibancada de concreto; a luz da casa está a 50% | as placas azuis |
+| `plano-03-celular-frontal.png` | 300 | celular de marca de frente, com a tela `socio-planos` (plano mensal) na cor exata | o celular |
+| `plano-03b-toque.png` | 322 | o toque em "Quero este plano" e o começo do Z | o botão |
+| `plano-04-mensalidade.png` | 400 | macro sem moldura: "A mensalidade será cobrada automaticamente no cartão." | a frase |
+| `plano-05-em-dia.png` | 470 | macro da carteirinha: "Você está em dia" | a frase |
+| `plano-06-celular-girado.png` | 640 | celular girado, ingresso com "Sou sócio R$ 120 / Público R$ 150" | o celular |
+| `plano-07-preco-de-socio.png` | 720 | macro do aviso "Preço de sócio liberado" | o aviso |
+| `plano-08-card-caixa.png` | 780 | o card "Taxa de serviço (caixa)" inteiro, sem o cabeçalho com "Fatura" | o card |
+| `plano-08b-valor.png` | 815 | o mesmo card empurrado até o valor | o valor |
+| `plano-09-8-a-10.png` | 900 | "8 A / 10%" sozinho no escuro | o número |
+| `plano-10-onda-amarela.png` | 1000 | a maré amarela subindo a arquibancada | a frente da onda |
+| `plano-11-arquibancada-acesa.png` | 1060 | o bandeirão em faixas, logo antes da 2ª assinatura | a arquibancada acesa |
+| `plano-12-fechamento.png` | 1230 | logo, "CADASTRE SUA **TORCIDA**" e a legenda da garantia | o logo |
+| `previa-planos-3-a-5.mp4` | 300–469 | prévia sem áudio, 170 quadros (5,67 s), H.264 1080×1920: celular → toque → Z até a mensalidade → corte ↑ para "Você está em dia" | — |
+| `previa-assinatura-a.mp4` | — | **Desatualizada:** segue a linha do tempo antiga (sem voz, com o verso ainda reservado). Refazer com o comando abaixo, se a mesa quiser. | — |
 
 ## Medidas (no PNG final, 1080×1920)
 
 Brilho = luminância média Rec.709 (0–255). Referência: o fundo `#070A12` mede ≈ 9,9.
 
-| Plano | Herói | Brilho do fundo | Texto |
-|---|---|---|---|
-| 2 | ~17 cartões azuis (3% das placas), de ~20 a 85 px de largura (perspectiva), 1,2% da área. Brilho médio do cartão aceso: 80. | 21,4 (sem os cartões azuis nem a legenda); quadro inteiro: 22,7. A borda dos degraus chega a ~48 (p95 na frente), o resto fica em ~14 | legenda: borda esquerda do glifo em x = 123 (caixa em x = 120), topo do glifo em y = 1100 (caixa em 1090), Archivo 800 a 76 px |
-| 9 | "8 A 10%": caixa-alta de **213 px** nas duas linhas (300 px de corpo, razão 0,71), bloco x 133–775 e y 669–1139 (642 px de largura, 59% do quadro). Dentro da zona: a 2ª linha, abaixo de y 840, termina em x = 775 (limite 780). | 10,1 | sem legenda (frase de impacto) |
-| 10 | a onda amarela acima da legenda (y ≈ 450–1000), 10,7% do quadro em amarelo saturado. | quadro inteiro: 42,5 | **atrás da legenda: 21,8** (pixels de fundo na faixa y 1090–1180 do texto); ao lado do texto (x 680–960, y 1050–1200): média 22,3, máximo 28,5. Meta ≤ 60 |
-| 11 | o bandeirão: faixas diagonais de ~5 fileiras, 16,7% do quadro em amarelo saturado | quadro inteiro: 62,3 | — |
-| 12 | quadrado do logo 72 px (grade de 160 px), x 120–280 | 19,1 | "SOMOS": caixa-alta 59 px; nome até x = 937; CTA "CADASTRE SUA TORCIDA": caixa-alta ≈ 44 px (62 px × 0,71; o limiar da medida dá 43), x 123–958, y 780–822; legenda x 123–673, y 1100–1168 |
+**Planos de produto:**
 
-- **Determinismo:** o mesmo quadro renderizado 2 vezes dá o mesmo MD5, inclusive no meio das viradas (1ª rodada: 113, 145 e 866;
-  2ª rodada, com a arquibancada nova: 113 e 848).
-  Nada usa `Math.random`, relógio ou `useFrame`. As placas, a ordem das viradas e o atraso entre as 4 placas da
-  assinatura saem de `random('<semente>')`.
-- **Assinatura A, medida:** 14 quadros por placa. Atraso de 2 a 3 quadros entre placas, pela semente: 2+2+2 na 1ª e
-  2+3+2 na 2ª, então a 1ª dura 20 quadros (0,67 s). Ordem: baixo-esq., baixo-dir., cima-esq., cima-dir. Giro de 180°
-  em rotateX com a parte de baixo vindo para a frente e subindo. Curva de saída quadrática, sem quique.
-  A placa passa dos 90° no 4º quadro e chega devagar nos outros 10.
-- **Render na nuvem (swangle):** still 3D ≈ 4–6 s. A prévia (110 quadros, 4 abas) levou 31 s.
+| Plano | Recorte (largura visível) | Texto citado (caixa-alta) | Fundo | Quadro inteiro |
+|---|---|---|---|---|
+| 3 | celular com 719 px de largura e ~1500 de altura (78%); tela de 675 px | — (botão) | 10,6–10,9 (p95 13) | 19,5 |
+| 4 | janela de 940 px, 915 visíveis | "A" 43 px ("b" 46); "cobrada automaticamente" de x 215 a 940; linhas em y 474–710 | idem | 15,1 |
+| 5 | 888 visíveis | "V" 49 px; "Você está em dia" de x 313 a 873, y 494–546 | idem | 17,2 |
+| 6 | celular girado com 780 px | preços lidos na tela, sem macro | idem | 16,3 |
+| 7 | 899 visíveis | "P" 42 px; título de x 127 a 763; linha 2 de x 126 a 949, y 533–661 | idem | 17,6 |
+| 8 | card de 873 px | "T" 49 px; valor "R$" 63 px | idem | 18,6 |
+| 8b | card ampliado | "T" 62 px; valor 79 px | idem | 21,4 |
 
-## Conferência contra a jurisprudência e a §4 da `somos-direcao-reels`
+**Planos de capítulo (quadro inteiro):** 2: 23,4 · 9: 20,9 · 10: 37,8 · 11: 30,9 · 12: 19,3. As medidas de herói e
+de legenda da 2ª rodada continuam valendo: o desenho não mudou, só o quadro.
 
-| Regra | Situação |
-|---|---|
-| H1, um herói | Cumprida nos 5 stills. No plano 2, a luz da casa cai justamente para isso: com a casa acesa, os cartões apagados competiam com os azuis. |
-| H2, fundo quieto | Não há plano de produto nos stills. Nos de capítulo, o 9 tem o fundo no token (10,1). |
-| H4, sem rótulo | Nenhum nome, logo ou slogan antes da 2ª assinatura (quadro 856). As cores do logo nascem no verso das placas, e o nome entra no quadro 899. O texto "[rascunho] PLANO n…" dos espaços reservados é de trabalho e sai na montagem. |
-| H5, legenda | Sem caixa, 1 a 3 palavras, x = 120 e topo em y = 1090 fixos, Archivo 800 a 76 px, só branco + amarelo. Tempos provisórios, repartidos pelo tamanho das palavras. |
-| Zona segura | Todo texto dentro dela (ver os `-zona`). |
-| Névoa | Só nos planos 1–2. |
-| Verde | Nenhum. |
-| Q2: "poderia ser de outra marca?" | A arquibancada que acende, a placa que vira e o amarelo do caixa só fazem sentido aqui. O bandeirão do plano 11 agora é coisa de torcida organizada. |
+**Conferências:**
+- **Zona:** todo texto citado fica em x 120–960 e y < 840. A legenda fica no seu lugar (x 120, topo em y 1090) e não
+  cobre o texto citado.
+- **Nada proibido na tela:** nenhum e-mail `.test`, "Titulares", "Pagar.me em modo de teste", "Fatura: 7 dias" nem
+  quadro segurado visível nos stills.
+- **Cor da tela:** no frontal, a diferença contra o `planos-mensal.png` é 0 por canal no fundo e no botão roxo. A tela
+  vai como textura NoColorSpace em ShaderMaterial, sem tone mapping. A parte de baixo, sob a vinheta da legenda, é
+  escurecida de propósito.
+- **Prints contra a gravação:** diferença média ≤ 3,7. PNG de região contra o print: ≤ 1,6.
+- **Determinismo:** os quadros 172, 300, 340, 640 e 677, renderizados duas vezes, deram o mesmo MD5.
+- **Prévia:** sem quadro preto nem piscada (luma quadro a quadro). Câmera parada de verdade no plano 4: de 349 a 423, a
+  diferença entre quadros seguidos é 0 no MP4 decodificado.
+- **Ampliação:** só por tamanho (`MacroTela` põe cada PNG na largura final), nunca por `scale`. Para segurar, a nítida
+  ou o PNG; para o movimento, a fluida (`telas.ts`).
 
-## Decisões tomadas aqui (a aprovar)
+## Decisões desta rodada (a aprovar)
 
-1. **A luz da casa cai na pergunta "E quantos são sócios?"**: chave, recorte, refletor e névoa vão a 50% em 1 s, e só
-   os sócios brilham. Não estava na direção. Entrou porque, com a casa acesa, as placas apagadas competiam com as azuis
-   (H1).
-2. **Onda amarela = maré inteira** (todas as placas que não são sócios). Na primeira versão eram 46% aleatórias: virou
-   ruído de pixel e a frente da onda não se lia.
-3. *(Trocada na 2ª rodada pela decisão 9.)* **Plano 11: o azul se espalha a partir dos sócios de hoje**, em manchas
-   que crescem de cada placa azul do gancho. É a forma de mostrar "mais sócios" sem a voz dizer.
-4. **Curva da assinatura:** saída quadrática em vez da `ENTRADA` da marca. Com a `ENTRADA`, a placa passava dos 90° no
-   2º quadro e o giro não se lia na folha de contato. A borda da placa pega a luz enquanto gira, numa linha fina de 2 px.
-5. **"8 A 10%" em duas linhas.** Numa linha só, com caixa-alta de 213 px, o número teria ~1150 px de largura e não
-   cabe no quadro.
-6. **CTA com "TORCIDA" em amarelo**, seguindo o destaque da copy ("Cadastre sua **torcida**"). Todo o fechamento fica no
-   mesmo eixo da legenda, x = 120.
-7. **`Arquibancada3D` ganhou o modo `acende`** (a cor sobe de dentro, sem virar e sem clarão) e a prop `rugosidade`.
-   Os dois são opcionais e o padrão é o comportamento antigo, então a `Apresentacao` não muda.
-8. **Arquibancada nova (`ArquibancadaTorcida`, 2ª rodada):**
-   - Cartão fino em 3:2 retrato (0,38 × 0,56 m, 1,8 cm de espessura, canto de 2 cm), erguido a 1,45 m do degrau, à
-     frente de quem segura, inclinado ~9° para trás.
-   - Variação pela semente: altura ±8 cm, giro ±4° em X e Z, ±3° em Y, deslocamento lateral ±5 cm.
-   - Degraus: patamar 0,90 m e espelho 0,46 m, concreto escuro (patamar `#262A31`, espelho `#15181E`), 40 colunas ×
-     30 fileiras.
-   - Dois corredores de escada fora do centro (colunas 9 e 30), sem cartão, com corrimão.
-   - Uma passarela com mureta separa o anel de baixo do de cima (fileira 13), com guarda-corpo.
-   - Sem gente modelada.
-   - Cartão apagado = costas em concreto-azul `#20242D`. Aceso = face `#2E6BFF` com emissão própria (0,45 no gancho, 0,22
-     depois) e halo leve só no gancho.
-   - A câmera subindo, o refletor de cima, a luz da casa caindo à metade e a névoa só no gancho continuam iguais.
-9. **Plano 11 = bandeirão em faixas diagonais** (cada faixa tem ~5 fileiras de altura e ~8 colunas de largura), no
-   lugar das manchas. A virada para o bandeirão corre de baixo para cima em 24 quadros, logo depois da maré.
-10. **Plano 10: vinheta baixa mais forte e mais alta.** Vai de 0 em y ≈ 860 a 90% em y ≈ 1030 e fica em 90–92% até
-    y ≈ 1230 (a faixa da legenda). A onda continua lendo acima da legenda. A vinheta some antes da 2ª assinatura, como
-    antes.
+1. **Celular de marca novo (`CelularMarca`):**
+   - contorno com o canto medido do aparelho;
+   - corpo grafite metálico;
+   - ambiente de estádio próprio (refletor de cima, faixa azul atrás, faixa lateral);
+   - vidro de cobertura quase invisível.
+   Acima de ~2× não há moldura: os planos 4, 5, 7 e 8 são macros 2D da tela, numa janela com as bordas em degradê.
+2. **Z cruzando o corte:** a câmera acelera no fim do plano A e desacelera no começo do plano B. O corte fica dentro do
+   movimento e cai na pausa da voz.
+3. **Corte seco ↑ (5 e 8):** o plano novo entra subindo 150 px (`ENTRADA`, 8 quadros) e o anterior sai subindo 130 px
+   (`SAIDA`, 4 quadros).
+4. **Plano 9 sobre o plano 8:** o painel escurece e sobe 90 px, e o "8 A 10%" nasce em cima dele (`NumeroImpacto`
+   ganhou `fundo={false}`).
+5. **2ª assinatura no 1066** (pedido: no 1060 ou depois). O plano 11 começa no 1032, para "agora é receita" (amarelo)
+   não cair sobre o bandeirão amarelo. A vinheta da legenda fica até a legenda sair, inclusive nas faces da frente
+   durante a virada.
+6. **Legenda pela voz (`legenda.ts`):**
+   - lê o `legenda.json`;
+   - cola a pontuação solta na palavra anterior;
+   - destaca os `**…**` da narração;
+   - quebra por fala (`QUEBRAS_LEGENDA`);
+   - esconde a legenda sob o número (ganho, da 4ª palavra em diante) e sob o nome no fechamento (3 primeiras palavras).
+7. **Plano 7 parado:** a voz não tem respiro de 0,4 s antes de "CPF" ("de" vai de 714 a 719 e "CPF" começa no 719).
+   Por isso a câmera chega no 690 e fica parada até o corte.
+
+As decisões 1 a 10 das rodadas anteriores (luz da casa caindo, maré inteira, curva da assinatura, "8 A 10%" em duas
+linhas, CTA com "TORCIDA" em amarelo, arquibancada nova, bandeirão em faixas, vinheta do plano 10) continuam valendo.
 
 ## O que ficou fraco (honesto)
 
-- **A prévia só prova a metade da frente da assinatura.** O verso é o espaço reservado escuro: a placa vira para o
-  preto. A virada só vai ser julgada de verdade com o plano 3 gravado.
-- **Arquibancada (2ª rodada), conferida com a pergunta "um diretor de torcida reconhece a arquibancada dele?":**
-  - Sim no plano 2: degrau, corredor de escada e mureta leem, e os cartões são erguidos acima do degrau, tortos cada um a
-    seu modo.
-  - Pontos fracos:
-    - Os cartões são todos do mesmo tamanho e a fileira da frente fica grande (mosaico visto de dentro, não de longe).
-    - No anel de cima, longe, alguns cartões azuis parcialmente encobertos lembram bandeirinhas.
-    - Sem gente, o mosaico flutua: é a regra (nada de pessoa modelada), mas pede a voz e o som da torcida para completar.
-- **Plano 11:** em tamanho de celular as faixas diagonais leem como bandeirão. No PNG inteiro, a perspectiva quebra a
-  diagonal no anel de cima, que lê mais como xadrez. Se a mesa quiser mais limpeza: faixas horizontais por fileira
-  (leem iguais nos dois anéis) ou faixas mais largas.
-- **Plano 10:** a vinheta escurece também a metade de baixo da onda. A maré lê na metade de cima do quadro, e a frente
-  da onda passa atrás da legenda já escurecida.
-- **"sócios?" em amarelo:** a copy aprovada destaca a palavra, mas a regra da marca guarda o amarelo para "o que é da
-  torcida e entra". O dono decide.
-- **Plano 9 sem legenda:** "…no caixa da torcida" fica só na voz, porque frase de impacto e legenda nunca dividem o
-  quadro. A mesa decide se precisa.
-- **Fechamento apertado na largura:** o CTA termina em x = 958 e o limite da zona é 960. Nome e grade são do tamanho
-  máximo que cabe lado a lado (a direção pede "ao lado").
-- **Sem profundidade de campo nem motion blur:** o `postprocessing` não foi aprovado. As fileiras da frente ficam tão
-  nítidas quanto as do meio.
-- **Escuro no H.264:** reduzido, o MP4 mostrou leve mancha de croma no verso preto das placas. O PNG é limpo. Conferir
-  na recompressão do Instagram.
-- **Mac × nuvem:** os stills saíram do WebGL por software (swangle). Conferir um still 3D no Mac (angle) antes de
-  confiar na luz.
+- **`legenda.json` desalinhada em três pontos** (quem corrige é o alinhador, regerando o arquivo; não editei à mão):
+  - **Gancho:** "E" está no 83, mas a palavra começa no 98,6.
+  - **Ganho:** "deixa" está no 819, mas a palavra termina por volta do 814. A pausa real vai de 814 a 833,5 e "oito"
+    começa por volta do 836,5.
+  - **Fechamento:** a voz diz:
+    - "Somos Organizada" de 1091 a 1129;
+    - "Cadastre sua torcida" de 1139 a 1188;
+    - "você só paga…" de 1199 a 1267.
+
+    A legenda põe "Cadastre" no 1091 e "Você" no 1164, de 35 a 48 quadros adiantada. A legenda da garantia sai fora de
+    sincronia até o arquivo ser regerado.
+- **Palavras cortadas nas bordas em degradê:** "rá" e "n" no plano 4; o mesmo efeito aparece de leve nos planos 5 e 7.
+  É a entrada parcial na linha que foi pedida, mas o corte cai no meio de palavra.
+- **Janelas em faixa:** as macros têm de 380 a 420 px de altura e não ocupam 60–85% da área útil. O texto ficou grande
+  (≥ 42 px de caixa-alta), mas o quadro tem bastante escuro em cima e embaixo.
+- **Celular:** o corpo ainda é escuro, com a borda discreta, e não tem a pílula da câmera. Em 780 px lê como aparelho,
+  mas não brilha.
+- **Vinheta da legenda** sobre a parte de baixo da tela do celular (planos 3 e 6).
+- **Plano 9 longo (4,6 s)** e plano 8 curto (2,4 s), encadeados. Quem dita os dois é a voz.
+- **Mac × nuvem:** os stills 3D saíram do WebGL por software (swangle). Conferir um still no Mac antes de confiar na luz.
+- **Sem profundidade de campo nem motion blur** (`postprocessing` não aprovado).
 
 ## O que falta
 
-1. **Voz (V1):** take do dono → `tempos.json` → refazer `tempos.ts`, a legenda pelo `legenda.json` (precisão de ±2
-   quadros por palavra) e os cortes.
-2. **Planos 3–8 com as gravações reais** do agente 8 (`somos-celular-e-telas`), incluindo o verso da 1ª assinatura.
-3. **Aprovar no celular:** a legenda à esquerda (pendência 3 da direção), a assinatura A (pendência 1) e a luz que cai
-   no plano 2.
-4. **Som:** clique das placas acendendo (plano 2), giro das placas (assinaturas) e a batucada.
-5. **fx-gate e folha de contato completa** depois da montagem (`node scripts/evidencias.mjs`), e depois a mesa (meta 9,5).
+1. Regerar a `legenda.json` (os três pontos acima) e conferir de novo os stills 2 e 12.
+2. Reacertar o `mix.json` pelos quadros da tabela (2ª assinatura no 1066; toque no 320; sem toque no plano 6).
+3. Aprovar no celular: macros em faixa, celular de marca e Z cruzando o corte.
+4. fx-gate e folha de contato completa (`node scripts/evidencias.mjs`), e depois a mesa.
 
 ## Refazer
 
 ```bash
 cd studio
 npx tsc --noEmit
-npx remotion still Socios campanhas/2026-12-20-socios/portao-visual/plano-02-placas-acendendo.png --frame=113
-#   09: --frame=700 · 10: --frame=796 · 11: --frame=848 · 12: --frame=985
-npx remotion render Socios campanhas/2026-12-20-socios/portao-visual/previa-assinatura-a.mp4 --frames=92-201 --muted --concurrency=4
+npx remotion still Socios campanhas/2026-12-20-socios/portao-visual/plano-03-celular-frontal.png --frame=300
+#   03b: 322 · 04: 400 · 05: 470 · 06: 640 · 07: 720 · 08: 780 · 08b: 815
+#   02: 145 · 09: 900 · 10: 1000 · 11: 1060 · 12: 1230
+npx remotion render Socios campanhas/2026-12-20-socios/portao-visual/previa-planos-3-a-5.mp4 --frames=300-469 --muted --codec=h264 --concurrency=4
+# versão -zona (mesmo filtro do scripts/evidencias.mjs):
+ffmpeg -y -i plano-XX.png -vf "drawbox=x=120:y=270:w=840:h=570:color=0xC6FF00@0.9:t=3,drawbox=x=120:y=840:w=660:h=410:color=0xC6FF00@0.9:t=3" plano-XX-zona.png
 ```

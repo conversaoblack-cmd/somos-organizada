@@ -34,7 +34,8 @@
     }
   ],
   "avisos": [
-    "ganho: a legenda tem 9 palavras e a fala 14; legenda que resume a fala fica com tempo aproximado"
+    "ganho: a legenda tem 9 palavras e a fala 14; legenda que resume a fala fica com tempo aproximado",
+    "tempo por palavra refeito pelos trechos de fala medidos no voz.wav (silêncio e envelope RMS) e repartido por sílaba dentro de cada trecho (20/12/2026); trechos em audio/socios/SOM.md"
   ],
   "falas": [
     {
@@ -51,67 +52,67 @@
           "texto": "Quantos",
           "bloco": 0,
           "inicioMs": 0,
-          "fimMs": 560
+          "fimMs": 427
         },
         {
           "texto": "torcedores",
           "bloco": 0,
-          "inicioMs": 560,
-          "fimMs": 1360
+          "inicioMs": 427,
+          "fimMs": 1281
         },
         {
           "texto": "a",
           "bloco": 0,
-          "inicioMs": 1360,
-          "fimMs": 1520
+          "inicioMs": 1281,
+          "fimMs": 1495
         },
         {
           "texto": "sua",
           "bloco": 0,
-          "inicioMs": 1520,
-          "fimMs": 1760
+          "inicioMs": 1495,
+          "fimMs": 1708
         },
         {
           "texto": "torcida",
           "bloco": 0,
-          "inicioMs": 1760,
-          "fimMs": 2320
+          "inicioMs": 1708,
+          "fimMs": 2349
         },
         {
           "texto": "tem?",
           "bloco": 0,
-          "inicioMs": 2320,
-          "fimMs": 2759
+          "inicioMs": 2498,
+          "fimMs": 2780
         },
         {
           "texto": "E",
           "bloco": 0,
-          "inicioMs": 2759,
-          "fimMs": 3429
+          "inicioMs": 3286,
+          "fimMs": 3572
         },
         {
           "texto": "quantos",
           "bloco": 0,
-          "inicioMs": 3429,
-          "fimMs": 3988
+          "inicioMs": 3572,
+          "fimMs": 4144
         },
         {
           "texto": "são",
           "bloco": 0,
-          "inicioMs": 3988,
-          "fimMs": 4228
+          "inicioMs": 4144,
+          "fimMs": 4431
         },
         {
           "texto": "sócios",
           "bloco": 0,
-          "inicioMs": 4228,
-          "fimMs": 4708
+          "inicioMs": 4431,
+          "fimMs": 5003
         },
         {
           "texto": "?",
           "bloco": 0,
-          "inicioMs": 4708,
-          "fimMs": 4868
+          "inicioMs": 5003,
+          "fimMs": 5003
         }
       ]
     },
@@ -129,61 +130,61 @@
           "texto": "Agora,",
           "bloco": 0,
           "inicioMs": 60,
-          "fimMs": 433
+          "fimMs": 598
         },
         {
           "texto": "qualquer",
           "bloco": 0,
-          "inicioMs": 433,
-          "fimMs": 1029
+          "inicioMs": 598,
+          "fimMs": 956
         },
         {
           "texto": "torcedor",
           "bloco": 0,
-          "inicioMs": 1029,
-          "fimMs": 1625
+          "inicioMs": 956,
+          "fimMs": 1493
         },
         {
           "texto": "vira",
           "bloco": 0,
-          "inicioMs": 1625,
-          "fimMs": 1923
+          "inicioMs": 1493,
+          "fimMs": 1852
         },
         {
           "texto": "sócio",
           "bloco": 0,
-          "inicioMs": 1923,
-          "fimMs": 2295
+          "inicioMs": 1852,
+          "fimMs": 2210
         },
         {
           "texto": "pelo",
           "bloco": 0,
-          "inicioMs": 2295,
-          "fimMs": 2593
+          "inicioMs": 2210,
+          "fimMs": 2568
         },
         {
           "texto": "celular,",
           "bloco": 0,
-          "inicioMs": 2593,
-          "fimMs": 3230
+          "inicioMs": 2568,
+          "fimMs": 3106
         },
         {
           "texto": "de",
           "bloco": 0,
-          "inicioMs": 3230,
-          "fimMs": 3738
+          "inicioMs": 3622,
+          "fimMs": 3836
         },
         {
           "texto": "qualquer",
           "bloco": 0,
-          "inicioMs": 3738,
-          "fimMs": 4334
+          "inicioMs": 3836,
+          "fimMs": 4263
         },
         {
           "texto": "lugar.",
           "bloco": 0,
-          "inicioMs": 4334,
-          "fimMs": 4707
+          "inicioMs": 4263,
+          "fimMs": 4691
         }
       ]
     },
@@ -201,73 +202,73 @@
           "texto": "A",
           "bloco": 0,
           "inicioMs": 60,
-          "fimMs": 231
+          "fimMs": 276
         },
         {
           "texto": "mensalidade",
           "bloco": 0,
-          "inicioMs": 231,
-          "fimMs": 1171
+          "inicioMs": 276,
+          "fimMs": 1357
         },
         {
           "texto": "se",
           "bloco": 0,
-          "inicioMs": 1171,
-          "fimMs": 1342
+          "inicioMs": 1357,
+          "fimMs": 1574
         },
         {
           "texto": "cobra",
           "bloco": 0,
-          "inicioMs": 1342,
-          "fimMs": 1770
+          "inicioMs": 1574,
+          "fimMs": 2006
         },
         {
           "texto": "sozinha",
           "bloco": 0,
-          "inicioMs": 1770,
-          "fimMs": 2368
+          "inicioMs": 2124,
+          "fimMs": 2797
         },
         {
           "texto": ",",
           "bloco": 0,
-          "inicioMs": 2368,
-          "fimMs": 2539
+          "inicioMs": 2797,
+          "fimMs": 2797
         },
         {
           "texto": "todo",
           "bloco": 0,
-          "inicioMs": 2539,
-          "fimMs": 2881
+          "inicioMs": 3129,
+          "fimMs": 3513
         },
         {
           "texto": "mês.",
           "bloco": 0,
-          "inicioMs": 2881,
-          "fimMs": 3138
+          "inicioMs": 3513,
+          "fimMs": 3705
         },
         {
           "texto": "Sem",
           "bloco": 0,
-          "inicioMs": 3138,
-          "fimMs": 3500
+          "inicioMs": 3705,
+          "fimMs": 3897
         },
         {
           "texto": "ninguém",
           "bloco": 0,
-          "inicioMs": 3500,
-          "fimMs": 4099
+          "inicioMs": 3897,
+          "fimMs": 4282
         },
         {
           "texto": "correr",
           "bloco": 0,
-          "inicioMs": 4099,
-          "fimMs": 4612
+          "inicioMs": 4282,
+          "fimMs": 4666
         },
         {
           "texto": "atrás.",
           "bloco": 0,
-          "inicioMs": 4612,
-          "fimMs": 5039
+          "inicioMs": 4666,
+          "fimMs": 5050
         }
       ]
     },
@@ -285,127 +286,127 @@
           "texto": "E",
           "bloco": 0,
           "inicioMs": 60,
-          "fimMs": 238
+          "fimMs": 210
         },
         {
           "texto": "o",
           "bloco": 0,
-          "inicioMs": 238,
-          "fimMs": 416
+          "inicioMs": 210,
+          "fimMs": 360
         },
         {
           "texto": "sócio",
           "bloco": 0,
-          "inicioMs": 416,
-          "fimMs": 861
+          "inicioMs": 360,
+          "fimMs": 659
         },
         {
           "texto": "paga",
           "bloco": 0,
-          "inicioMs": 861,
-          "fimMs": 1217
+          "inicioMs": 659,
+          "fimMs": 959
         },
         {
           "texto": "preço",
           "bloco": 0,
-          "inicioMs": 1217,
-          "fimMs": 1663
+          "inicioMs": 959,
+          "fimMs": 1259
         },
         {
           "texto": "de",
           "bloco": 0,
-          "inicioMs": 1663,
-          "fimMs": 1841
+          "inicioMs": 1259,
+          "fimMs": 1409
         },
         {
           "texto": "sócio",
           "bloco": 0,
-          "inicioMs": 1841,
-          "fimMs": 2286
+          "inicioMs": 1409,
+          "fimMs": 1708
         },
         {
           "texto": "em",
           "bloco": 0,
-          "inicioMs": 2286,
-          "fimMs": 2464
+          "inicioMs": 1708,
+          "fimMs": 1858
         },
         {
           "texto": "todo",
           "bloco": 0,
-          "inicioMs": 2464,
-          "fimMs": 2820
+          "inicioMs": 1858,
+          "fimMs": 2158
         },
         {
           "texto": "evento",
           "bloco": 0,
-          "inicioMs": 2820,
-          "fimMs": 3354
+          "inicioMs": 2158,
+          "fimMs": 2608
         },
         {
           "texto": "e",
           "bloco": 0,
-          "inicioMs": 3354,
-          "fimMs": 3532
+          "inicioMs": 2608,
+          "fimMs": 2758
         },
         {
           "texto": "caravana,",
           "bloco": 0,
-          "inicioMs": 3532,
-          "fimMs": 4244
+          "inicioMs": 2758,
+          "fimMs": 3357
         },
         {
           "texto": "direto",
           "bloco": 0,
-          "inicioMs": 4244,
-          "fimMs": 4779
+          "inicioMs": 3465,
+          "fimMs": 4002
         },
         {
           "texto": "no",
           "bloco": 0,
-          "inicioMs": 4779,
-          "fimMs": 4957
+          "inicioMs": 4002,
+          "fimMs": 4180
         },
         {
           "texto": "celular.",
           "bloco": 0,
-          "inicioMs": 4957,
-          "fimMs": 5580
+          "inicioMs": 4180,
+          "fimMs": 4717
         },
         {
           "texto": "Acabou",
           "bloco": 0,
-          "inicioMs": 5580,
-          "fimMs": 6114
+          "inicioMs": 5443,
+          "fimMs": 5919
         },
         {
           "texto": "a",
           "bloco": 0,
-          "inicioMs": 6114,
-          "fimMs": 6292
+          "inicioMs": 5919,
+          "fimMs": 6077
         },
         {
           "texto": "lista",
           "bloco": 0,
-          "inicioMs": 6292,
-          "fimMs": 6737
+          "inicioMs": 6077,
+          "fimMs": 6394
         },
         {
           "texto": "de",
           "bloco": 0,
-          "inicioMs": 6737,
-          "fimMs": 6915
+          "inicioMs": 6394,
+          "fimMs": 6553
         },
         {
           "texto": "CPF",
           "bloco": 0,
-          "inicioMs": 6915,
-          "fimMs": 7182
+          "inicioMs": 6623,
+          "fimMs": 7083
         },
         {
           "texto": ".",
           "bloco": 0,
-          "inicioMs": 7182,
-          "fimMs": 7360
+          "inicioMs": 7083,
+          "fimMs": 7083
         }
       ]
     },
@@ -422,73 +423,73 @@
         {
           "texto": "E",
           "bloco": 0,
-          "inicioMs": 60,
-          "fimMs": 321
+          "inicioMs": 56,
+          "fimMs": 315
         },
         {
           "texto": "cada",
           "bloco": 0,
-          "inicioMs": 321,
-          "fimMs": 844
+          "inicioMs": 315,
+          "fimMs": 834
         },
         {
           "texto": "pagamento",
           "bloco": 0,
-          "inicioMs": 844,
-          "fimMs": 2019
+          "inicioMs": 834,
+          "fimMs": 1871
         },
         {
           "texto": "deixa",
           "bloco": 0,
-          "inicioMs": 2019,
-          "fimMs": 2799
+          "inicioMs": 1871,
+          "fimMs": 2390
         },
         {
           "texto": "8",
           "bloco": 0,
-          "inicioMs": 2799,
-          "fimMs": 3321
+          "inicioMs": 2515,
+          "fimMs": 3270
         },
         {
           "texto": "a",
           "bloco": 0,
-          "inicioMs": 3321,
-          "fimMs": 3583
+          "inicioMs": 3426,
+          "fimMs": 3722
         },
         {
           "texto": "10%",
           "bloco": 0,
-          "inicioMs": 3583,
-          "fimMs": 4627
+          "inicioMs": 3722,
+          "fimMs": 4906
         },
         {
           "texto": "no",
           "bloco": 0,
-          "inicioMs": 4627,
-          "fimMs": 4888
+          "inicioMs": 4906,
+          "fimMs": 5202
         },
         {
           "texto": "caixa",
           "bloco": 0,
-          "inicioMs": 4888,
-          "fimMs": 5541
+          "inicioMs": 5202,
+          "fimMs": 5794
         },
         {
           "texto": "da",
           "bloco": 0,
-          "inicioMs": 5541,
-          "fimMs": 5803
+          "inicioMs": 5794,
+          "fimMs": 6090
         },
         {
           "texto": "torcida",
           "bloco": 0,
-          "inicioMs": 5803,
-          "fimMs": 6717
+          "inicioMs": 6090,
+          "fimMs": 6978
         },
         {
           "texto": ".",
           "bloco": 0,
-          "inicioMs": 6717,
+          "inicioMs": 6978,
           "fimMs": 6978
         }
       ]
@@ -507,49 +508,49 @@
           "texto": "O",
           "bloco": 0,
           "inicioMs": 60,
-          "fimMs": 256
+          "fimMs": 245
         },
         {
           "texto": "que",
           "bloco": 0,
-          "inicioMs": 256,
-          "fimMs": 550
+          "inicioMs": 245,
+          "fimMs": 430
         },
         {
           "texto": "era",
           "bloco": 0,
-          "inicioMs": 550,
-          "fimMs": 844
+          "inicioMs": 430,
+          "fimMs": 799
         },
         {
           "texto": "custo,",
           "bloco": 0,
-          "inicioMs": 844,
-          "fimMs": 1333
+          "inicioMs": 799,
+          "fimMs": 1169
         },
         {
           "texto": "agora",
           "bloco": 0,
-          "inicioMs": 1333,
-          "fimMs": 1823
+          "inicioMs": 1367,
+          "fimMs": 2025
         },
         {
           "texto": "é",
           "bloco": 0,
-          "inicioMs": 1823,
-          "fimMs": 2019
+          "inicioMs": 2025,
+          "fimMs": 2245
         },
         {
           "texto": "receita",
           "bloco": 0,
-          "inicioMs": 2019,
-          "fimMs": 2705
+          "inicioMs": 2245,
+          "fimMs": 2903
         },
         {
           "texto": ".",
           "bloco": 0,
-          "inicioMs": 2705,
-          "fimMs": 2901
+          "inicioMs": 2903,
+          "fimMs": 2903
         }
       ]
     },
@@ -566,68 +567,68 @@
         {
           "texto": "Cadastre",
           "bloco": 0,
-          "inicioMs": 60,
-          "fimMs": 864
+          "inicioMs": 1664,
+          "fimMs": 2375
         },
         {
           "texto": "sua",
           "bloco": 0,
-          "inicioMs": 864,
-          "fimMs": 1165
+          "inicioMs": 2375,
+          "fimMs": 2611
         },
         {
           "texto": "torcida",
           "bloco": 0,
-          "inicioMs": 1165,
-          "fimMs": 2298
+          "inicioMs": 2611,
+          "fimMs": 3322
         },
         {
           "texto": ".",
           "bloco": 0,
-          "inicioMs": 2298,
-          "fimMs": 2499
+          "inicioMs": 3322,
+          "fimMs": 3322
         },
         {
           "texto": "Você",
           "bloco": 0,
-          "inicioMs": 2499,
-          "fimMs": 2901
+          "inicioMs": 3683,
+          "fimMs": 3995
         },
         {
           "texto": "só",
           "bloco": 0,
-          "inicioMs": 2901,
-          "fimMs": 3102
+          "inicioMs": 3995,
+          "fimMs": 4151
         },
         {
           "texto": "paga",
           "bloco": 0,
-          "inicioMs": 3102,
-          "fimMs": 3980
+          "inicioMs": 4151,
+          "fimMs": 4463
         },
         {
           "texto": "quando",
           "bloco": 0,
-          "inicioMs": 3980,
-          "fimMs": 4583
+          "inicioMs": 4463,
+          "fimMs": 4776
         },
         {
           "texto": "estiver",
           "bloco": 0,
-          "inicioMs": 4583,
-          "fimMs": 5286
+          "inicioMs": 4776,
+          "fimMs": 5244
         },
         {
           "texto": "no",
           "bloco": 0,
-          "inicioMs": 5286,
-          "fimMs": 5487
+          "inicioMs": 5244,
+          "fimMs": 5400
         },
         {
           "texto": "ar.",
           "bloco": 0,
-          "inicioMs": 5487,
-          "fimMs": 6027
+          "inicioMs": 5783,
+          "fimMs": 5955
         }
       ]
     }

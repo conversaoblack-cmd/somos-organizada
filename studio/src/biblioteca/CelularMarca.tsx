@@ -1,0 +1,353 @@
+import {useThree} from '@react-three/fiber';
+import {Video} from '@remotion/media';
+import {ThreeCanvas} from '@remotion/three';
+import React, {useCallback, useEffect, useLayoutEffect, useMemo, useState} from 'react';
+import {cancelRender, continueRender, delayRender, useRemotionEnvironment, useVideoConfig} from 'remotion';
+import * as THREE from 'three';
+import {COR} from '../marca/tokens';
+
+/**
+ * O CELULAR DA MARCA (evolução do `Celular3D`, que fica como está para a `Apresentacao`).
+ * Medidas, materiais, luz e cor: `.claude/skills/somos-celular-e-telas/references/celular-3d.md` e
+ * `somos-luz-e-acabamento/references/materiais-e-tela.md`.
+ *
+ * - Proporções do iPhone 17 do `device-frames`, sem marca: 1 unidade = 35,725 mm → corpo 2,000 × 4,188 × 0,224.
+ * - Canto CONTÍNUO (perfil medido, não arco de círculo); tela 1,8634 × 4,0326 (proporção exata da captura 1170:2532);
+ *   canto da tela = o mesmo perfil reduzido a 0,87 (aproximação: o `device-frames` não publica o da tela).
+ * - Sem logo, sem barra de status, sem pílula (a gravação não tem a faixa superior: seção 6 da referência).
+ * - Tela: textura `NoColorSpace` + material próprio que só amostra a textura (sem tone mapping, sem conversão dupla):
+ *   os bytes sRGB da captura chegam crus ao quadro. Mipmaps e anisotropia 8 (no frontal a captura é reduzida ~0,57×).
+ * - Reflexo: ambiente NOSSO (caixa escura, faixa branca de refletor no alto à frente, faixa azul de recorte atrás),
+ *   PMREM gerado uma vez por palco. Sem HDRI baixado.
+ * - Determinístico: nada de useFrame, relógio ou aleatório; pose e câmera vêm de fora, por quadro.
+ */
+
+export const TELA_LARGURA_PX = 1170;
+export const TELA_ALTURA_PX = 2532;
+
+/** Medidas em unidades (1 u = 35,725 mm). */
+export const CELULAR = {
+  corpoL: 2.0,
+  corpoA: 4.188,
+  corpoP: 0.224,
+  telaL: 1.8634,
+  telaA: (1.8634 * TELA_ALTURA_PX) / TELA_LARGURA_PX, // 4,0326
+} as const;
+
+/** Perfil do canto superior esquerdo (dx a partir da esquerda, dy a partir do topo), do topo para a lateral. */
+const PERFIL_CANTO: [number, number][] = [
+  [0.5383, 0],
+  [0.4067, 0.0006],
+  [0.2763, 0.0134],
+  [0.1556, 0.0633],
+  [0.0633, 0.1556],
+  [0.0134, 0.2763],
+  [0.0006, 0.4067],
+  [0, 0.5383],
+];
+
+/** Contorno com canto contínuo (`k` reduz o perfil: 1 no corpo, ~0,87 na tela). */
+export function contornoContinuo(w: number, h: number, k = 1) {
+  const p = PERFIL_CANTO.map(([dx, dy]) => [dx * k, dy * k] as [number, number]);
+  const pi = [...p].reverse();
+  const L = -w / 2;
+  const R = w / 2;
+  const T = h / 2;
+  const B = -h / 2;
+  const v = (x: number, y: number) => new THREE.Vector2(x, y);
+  const s = new THREE.Shape();
+  s.moveTo(L + p[0][0], T - p[0][1]);
+  s.splineThru(p.slice(1).map(([dx, dy]) => v(L + dx, T - dy))); // superior esquerdo
+  s.lineTo(L + pi[0][0], B + pi[0][1]);
+  s.splineThru(pi.slice(1).map(([dx, dy]) => v(L + dx, B + dy))); // inferior esquerdo
+  s.lineTo(R - p[0][0], B + p[0][1]);
+  s.splineThru(p.slice(1).map(([dx, dy]) => v(R - dx, B + dy))); // inferior direito
+  s.lineTo(R - pi[0][0], T - pi[0][1]);
+  s.splineThru(pi.slice(1).map(([dx, dy]) => v(R - dx, T - dy))); // superior direito
+  s.closePath();
+  return s;
+}
+
+/** ShapeGeometry com UV 0..1 (a padrão usa as coordenadas da forma, o que estica a textura). */
+function geometriaPlana(shape: THREE.Shape, w: number, h: number) {
+  const g = new THREE.ShapeGeometry(shape, 12);
+  const pos = g.attributes.position;
+  const uv = new Float32Array(pos.count * 2);
+  for (let i = 0; i < pos.count; i++) {
+    uv[i * 2] = (pos.getX(i) + w / 2) / w;
+    uv[i * 2 + 1] = (pos.getY(i) + h / 2) / h;
+  }
+  g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+  return g;
+}
+
+/** Material da tela: só amostra a textura (vezes o brilho). Sem tone mapping, sem conversão de cor. */
+function materialTela() {
+  return new THREE.ShaderMaterial({
+    uniforms: {mapa: {value: null}, brilho: {value: 1}, temMapa: {value: 0}},
+    vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+    fragmentShader:
+      'uniform sampler2D mapa; uniform float brilho; uniform float temMapa; varying vec2 vUv;' +
+      'void main(){ vec3 c = temMapa > 0.5 ? texture2D(mapa, vUv).rgb : vec3(0.02, 0.03, 0.05); gl_FragColor = vec4(c * brilho, 1.0); }',
+    toneMapped: false,
+  });
+}
+
+function prepararTextura(t: THREE.Texture) {
+  t.colorSpace = THREE.NoColorSpace;
+  t.anisotropy = 8;
+  t.generateMipmaps = true;
+  t.minFilter = THREE.LinearMipmapLinearFilter;
+  t.magFilter = THREE.LinearFilter;
+}
+
+const TexturaImagem: React.FC<{src: string; children: (t: THREE.Texture) => React.ReactNode}> = ({src, children}) => {
+  const [handle] = useState(() => delayRender(`tela ${src}`));
+  const [tex, setTex] = useState<THREE.Texture | null>(null);
+  const {advance, invalidate} = useThree();
+  const {isRendering} = useRemotionEnvironment();
+  useEffect(() => {
+    new THREE.TextureLoader().load(
+      src,
+      (t) => {
+        prepararTextura(t);
+        setTex(t);
+      },
+      undefined,
+      (e) => cancelRender(e),
+    );
+  }, [src]);
+  useEffect(() => {
+    if (!tex) return;
+    // o 1º advance só depois que a textura está ligada ao material (senão a tela sai vazia)
+    if (isRendering) advance(performance.now());
+    else invalidate();
+    continueRender(handle);
+  }, [tex, handle, advance, invalidate, isRendering]);
+  useEffect(() => () => tex?.dispose(), [tex]);
+  return tex ? <>{children(tex)}</> : null;
+};
+
+const TexturaVideo: React.FC<{src: string; trimBefore?: number; children: (t: THREE.Texture) => React.ReactNode}> = ({src, trimBefore, children}) => {
+  const [c] = useState(() => {
+    const canvas = new OffscreenCanvas(TELA_LARGURA_PX, TELA_ALTURA_PX);
+    const context = canvas.getContext('2d')!;
+    const texture = new THREE.CanvasTexture(canvas);
+    prepararTextura(texture);
+    return {context, texture};
+  });
+  const {invalidate, advance} = useThree();
+  const {isRendering} = useRemotionEnvironment();
+  const aoQuadro = useCallback(
+    (q: CanvasImageSource) => {
+      c.context.drawImage(q, 0, 0, TELA_LARGURA_PX, TELA_ALTURA_PX);
+      c.texture.needsUpdate = true;
+      if (isRendering) advance(performance.now());
+      else invalidate();
+    },
+    [c, advance, invalidate, isRendering],
+  );
+  useEffect(() => () => c.texture.dispose(), [c]);
+  return (
+    <>
+      <Video src={src} trimBefore={trimBefore} onVideoFrame={aoQuadro} muted headless />
+      {children(c.texture)}
+    </>
+  );
+};
+
+/** Fonte da tela: print (PNG 1170×2532) ou gravação (WebM VP9 1170×2532, a partir do quadro `trimBefore`). */
+export type FonteTela = {tipo: 'imagem'; src: string} | {tipo: 'video'; src: string; trimBefore: number};
+
+export type CelularMarcaProps = {
+  fonte?: FonteTela;
+  posicao?: [number, number, number];
+  /** [pitch, yaw, roll] em radianos; o giro da marca é yaw 8–13°, pitch ≤ 4°, roll 0 */
+  rotacao?: [number, number, number];
+  /** 0..1: brilho da tela */
+  brilhoTela?: number;
+  /** opacidade do vidro de cobertura (0 em plano de leitura) */
+  vidro?: number;
+};
+
+/** O aparelho (objeto da cena). Use dentro de <PalcoMarca>. */
+export const CelularMarca: React.FC<CelularMarcaProps> = ({fonte, posicao = [0, 0, 0], rotacao = [0, 0, 0], brilhoTela = 1, vidro = 0.07}) => {
+  const {corpoL, corpoA, corpoP, telaL, telaA} = CELULAR;
+  const geo = useMemo(() => {
+    const bisel = 0.045;
+    const corpo = new THREE.ExtrudeGeometry(contornoContinuo(corpoL - 2 * bisel, corpoA - 2 * bisel, (0.5383 - bisel) / 0.5383), {
+      depth: corpoP - 2 * bisel,
+      bevelEnabled: true,
+      bevelThickness: bisel,
+      bevelSize: bisel,
+      bevelSegments: 8,
+      curveSegments: 10,
+    });
+    corpo.translate(0, 0, -(corpoP - 2 * bisel) / 2);
+    // a frente é toda de vidro preto até um aro fino de metal (como o aparelho real)
+    const fL = corpoL - 0.05;
+    const fA = corpoA - 0.05;
+    const frente = geometriaPlana(contornoContinuo(fL, fA, (0.5383 - 0.025) / 0.5383), fL, fA);
+    const tela = geometriaPlana(contornoContinuo(telaL, telaA, 0.87), telaL, telaA);
+    return {corpo, frente, tela};
+  }, [corpoL, corpoA, corpoP, telaL, telaA]);
+  useEffect(() => () => Object.values(geo).forEach((g) => g.dispose()), [geo]);
+  const mat = useMemo(() => materialTela(), []);
+  useEffect(() => () => mat.dispose(), [mat]);
+  mat.uniforms.brilho.value = brilhoTela;
+
+  const zFrente = corpoP / 2 + 0.001;
+  const tela = (t: THREE.Texture | null) => {
+    mat.uniforms.mapa.value = t;
+    mat.uniforms.temMapa.value = t ? 1 : 0;
+    return <mesh geometry={geo.tela} position={[0, 0, zFrente + 0.003]} material={mat} />;
+  };
+  // botões (proporções do device-frames): 3 à esquerda, 1 à direita; saliência ~0,0126
+  const topo = corpoA / 2;
+  const botoes: [number, number, number][] = [
+    [-1, topo - 0.954, 0.193],
+    [-1, topo - 1.35, 0.314],
+    [-1, topo - 1.748, 0.314],
+    [1, topo - 1.549, 0.495],
+  ];
+  return (
+    <group position={posicao} rotation={rotacao}>
+      <mesh geometry={geo.corpo}>
+        <meshStandardMaterial color="#2A2F3A" metalness={0.9} roughness={0.3} envMapIntensity={1.6} />
+      </mesh>
+      {botoes.map(([lado, y, comp], i) => (
+        <mesh key={i} position={[lado * (corpoL / 2 - 0.001), y, 0]}>
+          <boxGeometry args={[0.026, comp, 0.085]} />
+          <meshStandardMaterial color="#232833" metalness={0.92} roughness={0.32} envMapIntensity={1.1} />
+        </mesh>
+      ))}
+      <mesh geometry={geo.frente} position={[0, 0, zFrente]}>
+        <meshStandardMaterial color="#05070C" metalness={0} roughness={0.14} envMapIntensity={0.7} />
+      </mesh>
+      {fonte?.tipo === 'imagem' ? (
+        <TexturaImagem src={fonte.src}>{(t) => tela(t)}</TexturaImagem>
+      ) : fonte?.tipo === 'video' ? (
+        <TexturaVideo src={fonte.src} trimBefore={fonte.trimBefore}>
+          {(t) => tela(t)}
+        </TexturaVideo>
+      ) : (
+        tela(null)
+      )}
+      {vidro > 0 ? (
+        // vidro de cobertura: camada fina que só reflete o ambiente (sem transmission)
+        <mesh geometry={geo.frente} position={[0, 0, zFrente + 0.006]}>
+          <meshPhysicalMaterial
+            color="#000000"
+            transparent
+            opacity={vidro}
+            roughness={0.06}
+            metalness={0}
+            clearcoat={1}
+            clearcoatRoughness={0.05}
+            depthWrite={false}
+            envMapIntensity={1.4}
+          />
+        </mesh>
+      ) : null}
+    </group>
+  );
+};
+
+/** Ambiente de reflexo do estádio: caixa escura, refletor branco-frio no alto à frente, recorte azul atrás de um lado. */
+const AmbienteEstadio: React.FC<{intensidade?: number}> = ({intensidade = 1.1}) => {
+  const {gl, scene} = useThree();
+  useLayoutEffect(() => {
+    const amb = new THREE.Scene();
+    amb.add(new THREE.Mesh(new THREE.BoxGeometry(30, 30, 30), new THREE.MeshBasicMaterial({color: new THREE.Color(COR.fundo), side: THREE.BackSide})));
+    const faixa = (w: number, h: number, cor: string, forca: number, pos: [number, number, number]) => {
+      const p = new THREE.Mesh(
+        new THREE.PlaneGeometry(w, h),
+        new THREE.MeshBasicMaterial({color: new THREE.Color(cor).multiplyScalar(forca), side: THREE.DoubleSide}),
+      );
+      p.position.set(...pos);
+      p.lookAt(0, 0, 0);
+      amb.add(p);
+    };
+    faixa(14, 2.2, '#E8EEFF', 3, [0, 9, 7]); // o refletor: largo, no alto à frente
+    faixa(1.2, 16, COR.azul, 1.5, [-9, 1, -6]); // o recorte azul, estreito, atrás à esquerda
+    faixa(1.6, 14, '#E8EEFF', 3.2, [9, 0, 1]); // faixa fria fraca do outro lado (corre pela borda no giro)
+    const pmrem = new THREE.PMREMGenerator(gl);
+    const rt = pmrem.fromScene(amb, 0.04);
+    scene.environment = rt.texture;
+    scene.environmentIntensity = intensidade;
+    return () => {
+      scene.environment = null;
+      rt.dispose();
+      pmrem.dispose();
+      amb.traverse((o) => {
+        if (o instanceof THREE.Mesh) {
+          o.geometry.dispose();
+          (o.material as THREE.Material).dispose();
+        }
+      });
+    };
+  }, [gl, scene, intensidade]);
+  return null;
+};
+
+export type CameraPalco = {posicao: [number, number, number]; alvo: [number, number, number]};
+export type RecortePalco = {x: number; y: number; w: number; h: number};
+
+const CameraDoPalco: React.FC<{cam: CameraPalco; recorte?: RecortePalco; total: {w: number; h: number}}> = ({cam, recorte, total}) => {
+  const {camera} = useThree();
+  useLayoutEffect(() => {
+    const c = camera as THREE.PerspectiveCamera;
+    c.position.set(...cam.posicao);
+    c.lookAt(...cam.alvo);
+    c.fov = 30;
+    c.aspect = total.w / total.h;
+    if (recorte) c.setViewOffset(total.w, total.h, recorte.x, recorte.y, recorte.w, recorte.h);
+    else c.clearViewOffset();
+    c.updateProjectionMatrix();
+  }, [camera, cam, recorte, total.w, total.h]);
+  return null;
+};
+
+/**
+ * Palco do celular da marca: fov 30 (S = 3582,7 ÷ d px por unidade no quadro 1080×1920), câmera por quadro, luz de
+ * estúdio (chave de cima e da frente, recorte azul fino por trás, preenchimento baixo) e o ambiente de reflexo.
+ * Fundo transparente: a cena desenha o fundo quieto por baixo (H2). Com `recorte`, desenha só aquele pedaço do quadro
+ * (as 4 placas da assinatura A mostram cada uma o seu quarto da MESMA imagem).
+ */
+export const PalcoMarca: React.FC<{cam: CameraPalco; recorte?: RecortePalco; children: React.ReactNode}> = ({cam, recorte, children}) => {
+  const {width, height} = useVideoConfig();
+  const r = recorte ?? {x: 0, y: 0, w: width, h: height};
+  return (
+    <ThreeCanvas
+      width={r.w}
+      height={r.h}
+      camera={{fov: 30, position: cam.posicao, near: 3, far: 40}}
+      gl={{antialias: true, preserveDrawingBuffer: true, alpha: true}}
+      style={{position: 'absolute', left: 0, top: 0}}
+    >
+      <CameraDoPalco cam={cam} recorte={recorte} total={{w: width, h: height}} />
+      <AmbienteEstadio />
+      <ambientLight intensity={0.12} />
+      <directionalLight position={[1.5, 6, 6]} intensity={1.6} color="#FFFFFF" />
+      <directionalLight position={[-4, 2, -5]} intensity={2.2} color={COR.azul} />
+      <directionalLight position={[4.5, 3, -3]} intensity={1.8} color="#E8EEFF" />
+      <directionalLight position={[-3, 5, 2]} intensity={0.8} color="#E8EEFF" />
+      {children}
+    </ThreeCanvas>
+  );
+};
+
+/** px por unidade no quadro com fov 30, à distância `d`. */
+export const pxPorUnidade = (d: number, alturaQuadro = 1920) => alturaQuadro / 2 / (d * Math.tan((15 * Math.PI) / 180));
+
+/**
+ * Projeção de um ponto da captura (px 3×) para o quadro, com o aparelho DE FRENTE (yaw/pitch/roll 0) e a câmera olhando
+ * reto para −z. Serve para o toque e para casar camadas 2D com a tela (só o frontal projeta exato).
+ */
+export function projetarNaTela(ponto: {x: number; y: number}, aparelho: [number, number, number], cam: CameraPalco, quadro = {w: 1080, h: 1920}) {
+  const d = cam.posicao[2] - (aparelho[2] + CELULAR.corpoP / 2 + 0.004);
+  const S = pxPorUnidade(d, quadro.h);
+  const Xw = aparelho[0] + (ponto.x / TELA_LARGURA_PX - 0.5) * CELULAR.telaL;
+  const Yw = aparelho[1] + (0.5 - ponto.y / TELA_ALTURA_PX) * CELULAR.telaA;
+  return {x: quadro.w / 2 + (Xw - cam.posicao[0]) * S, y: quadro.h / 2 - (Yw - cam.posicao[1]) * S, S};
+}

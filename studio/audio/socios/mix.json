@@ -133,25 +133,25 @@
       "ganhoDb": -8
     },
     {
-      "_quando": "assinatura A 2ª (MOMENTO.assinatura2 1052; placas em +0/+2/+5/+7, semente 'assinatura-2'); as duas primeiras caem no fim de 'receita' (até 1057): −6 dB",
+      "_quando": "assinatura A 2ª (MOMENTO.assinatura2 1066; placas em 1066/1068/1071/1073), depois do fim de 'receita'",
       "arquivo": "audio/sfx/virada.wav",
-      "frame": 1053,
-      "ganhoDb": -13
-    },
-    {
-      "arquivo": "audio/sfx/virada.wav",
-      "frame": 1055,
-      "ganhoDb": -13
-    },
-    {
-      "arquivo": "audio/sfx/virada.wav",
-      "frame": 1058,
+      "frame": 1066,
       "ganhoDb": -8
     },
     {
       "arquivo": "audio/sfx/virada.wav",
-      "frame": 1060,
+      "frame": 1068,
       "ganhoDb": -7
+    },
+    {
+      "arquivo": "audio/sfx/virada.wav",
+      "frame": 1071,
+      "ganhoDb": -7
+    },
+    {
+      "arquivo": "audio/sfx/virada.wav",
+      "frame": 1073,
+      "ganhoDb": -6
     },
     {
       "_quando": "acento seco final: o acento da bateria no 1272, 4 quadros depois de 'no ar.' (fim da voz no 1268); a bateria corta seco ali",

@@ -13,11 +13,12 @@ import {MOMENTO} from './tempos';
 export const CORPO_NUMERO = 300; // px; caixa-alta medida no still (ver portao-visual/LEIA.md)
 const LINHAS = ['8 A', '10%'];
 
-export const NumeroImpacto: React.FC = () => {
+/** `fundo={false}`: o número sobe por cima do painel que escurece (plano 8 → 9). */
+export const NumeroImpacto: React.FC<{fundo?: boolean}> = ({fundo = true}) => {
   const frame = useCurrentFrame();
   const saida = interpolate(frame, [MOMENTO.numeroSai, MOMENTO.numeroSai + 6], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: SAIDA});
   return (
-    <AbsoluteFill style={{backgroundColor: COR.fundo}}>
+    <AbsoluteFill style={{backgroundColor: fundo ? COR.fundo : undefined}}>
       <div
         style={{
           position: 'absolute',

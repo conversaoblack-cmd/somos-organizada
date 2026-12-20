@@ -39,12 +39,12 @@ export function linhaDoTempoSocios(c: number, l: number): EstadoPlaca[] {
     estados.push({cor: COR.azul, de: MOMENTO.sociosAcendemDe + t * (MOMENTO.sociosAcendemAte - MOMENTO.sociosAcendemDe), virada: 9, acende: true});
   } else {
     // plano 10, "o que era custo, agora é receita": a maré amarela sobe a arquibancada inteira, de baixo para cima
-    estados.push({cor: COR.amarelo, de: MOMENTO.ondaAmarelaDe + v * 62 + random(`socios-j-${c}-${l}`) * 8, virada: 12});
+    estados.push({cor: COR.amarelo, de: MOMENTO.ondaAmarelaDe + v * MOMENTO.ondaEspalha + random(`socios-j-${c}-${l}`) * 8, virada: 12});
   }
   // plano 11: o mosaico vira o bandeirão (de baixo para cima); só vira quem precisa trocar de cor
   const alvo = corDoBandeirao(c, l);
   const atual = socio ? COR.azul : COR.amarelo;
-  if (alvo !== atual) estados.push({cor: alvo, de: MOMENTO.tudoAcesoDe + v * 24 + random(`socios-k-${c}-${l}`) * 5, virada: 11});
+  if (alvo !== atual) estados.push({cor: alvo, de: MOMENTO.tudoAcesoDe + v * MOMENTO.bandeiraoEspalha + random(`socios-k-${c}-${l}`) * 5, virada: 11});
   return estados;
 }
 
