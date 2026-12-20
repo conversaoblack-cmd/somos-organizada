@@ -13,7 +13,8 @@ Primeira peça da nova direção: **curta, um tópico só** (jurisprudência C1)
   mais que falar de "sistema completo".
 - **Indicador e como medir:** retenção nos 3 s ≥ 60%, retenção média ≥ 50% (peça curta), toques no link da bio ≥ 1% das
   contas alcançadas, cadastros de torcida em 7 dias perguntando "como conheceu" (o site não registra `?src=`).
-- **Duração-alvo:** 15–25 s, vertical 1080×1920.
+- **Duração-alvo:** até 34 s, vertical 1080×1920. Era 15–25 s; o dono aprovou a copy de 84 palavras e, com o take 2 da
+  voz (33 s), decidiu em 20/12/2026: "33 segundos dá pra encaixar". Não cortar copy para caber em 25 s.
 - **Nível de auditoria:** Completa (primeira peça da nova direção) · **meta 9,5** (Q1).
 
 ## O que é verdade e pode ser dito (`conhecimento/verdade-do-produto.md`, `produto-na-pratica.md`)

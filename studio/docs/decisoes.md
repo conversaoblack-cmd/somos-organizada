@@ -230,3 +230,18 @@ embaixo, arquibancada de quadradinhos chamando atenção atrás, legenda): preci
   Stability 50, Similarity 75, Style 4. As frases 5 e 6 saíram corridas e foram regravadas a Speed 0,88. A emenda está
   em `audio/socios/take/take-editado.wav`, aprovada de ouvido. A peça passa a ter 43,6 s no tempo da voz. Lição: frase de
   número e de oferta pede Speed menor e reticências antes do número.
+
+## 20/12/2026 · Sócios: take 2 da voz, 33,9 s (dono)
+
+- **Duração:** o crítico da rodada 3 e o da 4 reprovaram os 43,6 s (C1). O dono não quis cortar copy nem acelerar o
+  take 1 por software (fiz versões de 30 e 32 s com rubberband para ele ouvir) e gerou a voz de novo: mesma voz, Speed
+  1,11, pausas de 0,3 s, take único (`audio/socios/take/take2-elevenlabs.mp3`, 33,0 s). "33 segundos dá pra encaixar":
+  a duração-alvo do briefing passou a ser até 34 s.
+- **Lição:** encurtar se resolve na geração da voz (Speed e `<break>`), nunca esticando ou acelerando o take depois (V1).
+  O ritmo fica igual em todas as frases, o que também resolveu a frase do "8 a 10%" mais lenta (V2).
+- **Sombra na metade da tela (dono viu no celular):** era o degradê escuro atrás da legenda, que apagava a metade de baixo
+  do quadro. A legenda agora tem só um halo nas letras (`HALO_LEGENDA` em `Socios.tsx`). Lição: contraste de legenda se
+  resolve na letra, nunca escurecendo o quadro.
+- **Crítico da rodada 4: VOLTA À DIREÇÃO DE ARTE** (mesa estimada 7,5–8). Abertos para a direção: carteirinha com QR,
+  macros maiores (H3: o crítico lê "40 px" como maiúscula; a barra lia como corpo, pergunta ao dono), caixa subindo
+  depois de um pagamento, placas azuis nas transições, "link na bio" no fechamento.
