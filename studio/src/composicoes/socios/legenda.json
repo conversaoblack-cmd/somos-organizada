@@ -13,72 +13,72 @@
       },
       {
         "text": "torcedores",
-        "startMs": 333,
-        "endMs": 900,
-        "timestampMs": 617,
+        "startMs": 366,
+        "endMs": 933,
+        "timestampMs": 650,
         "confidence": 1
       },
       {
         "text": "a",
-        "startMs": 900,
-        "endMs": 1000,
-        "timestampMs": 950,
+        "startMs": 933,
+        "endMs": 1033,
+        "timestampMs": 983,
         "confidence": 1
       },
       {
         "text": "sua",
-        "startMs": 1000,
-        "endMs": 1200,
-        "timestampMs": 1100,
+        "startMs": 1033,
+        "endMs": 1233,
+        "timestampMs": 1133,
         "confidence": 1
       },
       {
         "text": "torcida",
-        "startMs": 1200,
-        "endMs": 1633,
-        "timestampMs": 1417,
+        "startMs": 1233,
+        "endMs": 1666,
+        "timestampMs": 1450,
         "confidence": 1
       },
       {
         "text": "tem?",
-        "startMs": 1633,
-        "endMs": 2780,
-        "timestampMs": 2207,
+        "startMs": 1666,
+        "endMs": 2813,
+        "timestampMs": 2240,
         "confidence": 1
       },
       {
         "text": "E",
-        "startMs": 3267,
-        "endMs": 3400,
-        "timestampMs": 3334,
+        "startMs": 3300,
+        "endMs": 3433,
+        "timestampMs": 3367,
         "confidence": 1
       },
       {
         "text": "quantos",
-        "startMs": 3400,
-        "endMs": 3667,
-        "timestampMs": 3534,
+        "startMs": 3433,
+        "endMs": 3700,
+        "timestampMs": 3567,
         "confidence": 1
       },
       {
         "text": "são",
-        "startMs": 3667,
-        "endMs": 4233,
-        "timestampMs": 3950,
+        "startMs": 3700,
+        "endMs": 4266,
+        "timestampMs": 3983,
         "confidence": 1
       },
       {
         "text": "sócios",
-        "startMs": 4233,
-        "endMs": 5003,
-        "timestampMs": 4618,
+        "startMs": 4266,
+        "endMs": 5036,
+        "timestampMs": 4651,
         "confidence": 1
       },
       {
         "text": "?",
-        "startMs": 5003,
-        "endMs": 5403,
-        "timestampMs": 5203,
+        "startMs": 5036,
+        "endMs": 5436,
+        "timestampMs": 5236,
         "confidence": 1
       }
     ]
@@ -89,72 +89,72 @@
     "palavras": [
       {
         "text": "Agora,",
-        "startMs": 5733,
-        "endMs": 6231,
-        "timestampMs": 5982,
+        "startMs": 5766,
+        "endMs": 6264,
+        "timestampMs": 6015,
         "confidence": 1
       },
       {
         "text": "qualquer",
-        "startMs": 6266,
-        "endMs": 6633,
-        "timestampMs": 6450,
+        "startMs": 6299,
+        "endMs": 6666,
+        "timestampMs": 6483,
         "confidence": 1
       },
       {
         "text": "torcedor",
-        "startMs": 6633,
-        "endMs": 7126,
-        "timestampMs": 6880,
+        "startMs": 6666,
+        "endMs": 7159,
+        "timestampMs": 6913,
         "confidence": 1
       },
       {
         "text": "vira",
-        "startMs": 7200,
-        "endMs": 7433,
-        "timestampMs": 7317,
+        "startMs": 7233,
+        "endMs": 7466,
+        "timestampMs": 7350,
         "confidence": 1
       },
       {
         "text": "sócio",
-        "startMs": 7433,
-        "endMs": 7843,
-        "timestampMs": 7638,
+        "startMs": 7466,
+        "endMs": 7876,
+        "timestampMs": 7671,
         "confidence": 1
       },
       {
         "text": "pelo",
-        "startMs": 7900,
-        "endMs": 8200,
-        "timestampMs": 8050,
+        "startMs": 7933,
+        "endMs": 8233,
+        "timestampMs": 8083,
         "confidence": 1
       },
       {
         "text": "celular,",
-        "startMs": 8200,
-        "endMs": 8739,
-        "timestampMs": 8470,
+        "startMs": 8233,
+        "endMs": 8772,
+        "timestampMs": 8503,
         "confidence": 1
       },
       {
         "text": "de",
-        "startMs": 9200,
-        "endMs": 9300,
-        "timestampMs": 9250,
+        "startMs": 9233,
+        "endMs": 9333,
+        "timestampMs": 9283,
         "confidence": 1
       },
       {
         "text": "qualquer",
-        "startMs": 9300,
-        "endMs": 9666,
-        "timestampMs": 9483,
+        "startMs": 9333,
+        "endMs": 9699,
+        "timestampMs": 9516,
         "confidence": 1
       },
       {
         "text": "lugar.",
-        "startMs": 9666,
-        "endMs": 10324,
-        "timestampMs": 9995,
+        "startMs": 9699,
+        "endMs": 10357,
+        "timestampMs": 10028,
         "confidence": 1
       }
     ]
@@ -165,86 +165,86 @@
     "palavras": [
       {
         "text": "A",
-        "startMs": 11167,
-        "endMs": 11267,
-        "timestampMs": 11217,
+        "startMs": 11200,
+        "endMs": 11300,
+        "timestampMs": 11250,
         "confidence": 1
       },
       {
         "text": "mensalidade",
-        "startMs": 11267,
-        "endMs": 12067,
-        "timestampMs": 11667,
+        "startMs": 11300,
+        "endMs": 12100,
+        "timestampMs": 11700,
         "confidence": 1
       },
       {
         "text": "se",
-        "startMs": 12067,
-        "endMs": 12267,
-        "timestampMs": 12167,
+        "startMs": 12100,
+        "endMs": 12300,
+        "timestampMs": 12200,
         "confidence": 1
       },
       {
         "text": "cobra",
-        "startMs": 12267,
-        "endMs": 13106,
-        "timestampMs": 12687,
+        "startMs": 12300,
+        "endMs": 13139,
+        "timestampMs": 12720,
         "confidence": 1
       },
       {
         "text": "sozinha",
-        "startMs": 13133,
-        "endMs": 13897,
-        "timestampMs": 13515,
+        "startMs": 13166,
+        "endMs": 13930,
+        "timestampMs": 13548,
         "confidence": 1
       },
       {
         "text": ",",
-        "startMs": 13897,
-        "endMs": 14297,
-        "timestampMs": 14097,
+        "startMs": 13930,
+        "endMs": 14330,
+        "timestampMs": 14130,
         "confidence": 1
       },
       {
         "text": "todo",
-        "startMs": 14433,
-        "endMs": 14600,
-        "timestampMs": 14517,
+        "startMs": 14466,
+        "endMs": 14633,
+        "timestampMs": 14550,
         "confidence": 1
       },
       {
         "text": "mês.",
-        "startMs": 14600,
-        "endMs": 14900,
-        "timestampMs": 14750,
+        "startMs": 14633,
+        "endMs": 14933,
+        "timestampMs": 14783,
         "confidence": 1
       },
       {
         "text": "Sem",
-        "startMs": 14900,
-        "endMs": 15133,
-        "timestampMs": 15017,
+        "startMs": 14933,
+        "endMs": 15166,
+        "timestampMs": 15050,
         "confidence": 1
       },
       {
         "text": "ninguém",
-        "startMs": 15133,
-        "endMs": 15500,
-        "timestampMs": 15317,
+        "startMs": 15166,
+        "endMs": 15533,
+        "timestampMs": 15350,
         "confidence": 1
       },
       {
         "text": "correr",
-        "startMs": 15500,
-        "endMs": 15733,
-        "timestampMs": 15617,
+        "startMs": 15533,
+        "endMs": 15766,
+        "timestampMs": 15650,
         "confidence": 1
       },
       {
         "text": "atrás.",
-        "startMs": 15733,
-        "endMs": 16150,
-        "timestampMs": 15942,
+        "startMs": 15766,
+        "endMs": 16183,
+        "timestampMs": 15975,
         "confidence": 1
       }
     ]
@@ -255,149 +255,149 @@
     "palavras": [
       {
         "text": "E",
-        "startMs": 17100,
-        "endMs": 17234,
-        "timestampMs": 17167,
+        "startMs": 17133,
+        "endMs": 17267,
+        "timestampMs": 17200,
         "confidence": 1
       },
       {
         "text": "o",
-        "startMs": 17234,
-        "endMs": 17267,
-        "timestampMs": 17251,
+        "startMs": 17267,
+        "endMs": 17300,
+        "timestampMs": 17284,
         "confidence": 1
       },
       {
         "text": "sócio",
-        "startMs": 17267,
-        "endMs": 17700,
-        "timestampMs": 17484,
+        "startMs": 17300,
+        "endMs": 17733,
+        "timestampMs": 17517,
         "confidence": 1
       },
       {
         "text": "paga",
-        "startMs": 17700,
-        "endMs": 18000,
-        "timestampMs": 17850,
+        "startMs": 17733,
+        "endMs": 18033,
+        "timestampMs": 17883,
         "confidence": 1
       },
       {
         "text": "preço",
-        "startMs": 18000,
-        "endMs": 18300,
-        "timestampMs": 18150,
+        "startMs": 18033,
+        "endMs": 18333,
+        "timestampMs": 18183,
         "confidence": 1
       },
       {
         "text": "de",
-        "startMs": 18300,
-        "endMs": 18434,
-        "timestampMs": 18367,
+        "startMs": 18333,
+        "endMs": 18467,
+        "timestampMs": 18400,
         "confidence": 1
       },
       {
         "text": "sócio",
-        "startMs": 18434,
-        "endMs": 18734,
-        "timestampMs": 18584,
+        "startMs": 18467,
+        "endMs": 18767,
+        "timestampMs": 18617,
         "confidence": 1
       },
       {
         "text": "em",
-        "startMs": 18734,
-        "endMs": 18867,
-        "timestampMs": 18801,
+        "startMs": 18767,
+        "endMs": 18900,
+        "timestampMs": 18834,
         "confidence": 1
       },
       {
         "text": "todo",
-        "startMs": 18867,
-        "endMs": 19034,
-        "timestampMs": 18951,
+        "startMs": 18900,
+        "endMs": 19067,
+        "timestampMs": 18984,
         "confidence": 1
       },
       {
         "text": "evento",
-        "startMs": 19034,
-        "endMs": 19634,
-        "timestampMs": 19334,
+        "startMs": 19067,
+        "endMs": 19667,
+        "timestampMs": 19367,
         "confidence": 1
       },
       {
         "text": "e",
-        "startMs": 19634,
-        "endMs": 19767,
-        "timestampMs": 19701,
+        "startMs": 19667,
+        "endMs": 19800,
+        "timestampMs": 19734,
         "confidence": 1
       },
       {
         "text": "caravana,",
-        "startMs": 19767,
-        "endMs": 20424,
-        "timestampMs": 20096,
+        "startMs": 19800,
+        "endMs": 20457,
+        "timestampMs": 20129,
         "confidence": 1
       },
       {
         "text": "direto",
-        "startMs": 20534,
-        "endMs": 21034,
-        "timestampMs": 20784,
+        "startMs": 20567,
+        "endMs": 21067,
+        "timestampMs": 20817,
         "confidence": 1
       },
       {
         "text": "no",
-        "startMs": 21034,
-        "endMs": 21200,
-        "timestampMs": 21117,
+        "startMs": 21067,
+        "endMs": 21233,
+        "timestampMs": 21150,
         "confidence": 1
       },
       {
         "text": "celular.",
-        "startMs": 21200,
-        "endMs": 21784,
-        "timestampMs": 21492,
+        "startMs": 21233,
+        "endMs": 21817,
+        "timestampMs": 21525,
         "confidence": 1
       },
       {
         "text": "Acabou",
-        "startMs": 22467,
-        "endMs": 22934,
-        "timestampMs": 22701,
+        "startMs": 22500,
+        "endMs": 22967,
+        "timestampMs": 22734,
         "confidence": 1
       },
       {
         "text": "a",
-        "startMs": 22934,
-        "endMs": 23000,
-        "timestampMs": 22967,
+        "startMs": 22967,
+        "endMs": 23033,
+        "timestampMs": 23000,
         "confidence": 1
       },
       {
         "text": "lista",
-        "startMs": 23000,
-        "endMs": 23267,
-        "timestampMs": 23134,
+        "startMs": 23033,
+        "endMs": 23300,
+        "timestampMs": 23167,
         "confidence": 1
       },
       {
         "text": "de",
-        "startMs": 23267,
-        "endMs": 23400,
-        "timestampMs": 23334,
+        "startMs": 23300,
+        "endMs": 23433,
+        "timestampMs": 23367,
         "confidence": 1
       },
       {
         "text": "CPF",
-        "startMs": 23400,
-        "endMs": 24150,
-        "timestampMs": 23775,
+        "startMs": 23433,
+        "endMs": 24183,
+        "timestampMs": 23808,
         "confidence": 1
       },
       {
         "text": ".",
-        "startMs": 24150,
-        "endMs": 24550,
-        "timestampMs": 24350,
+        "startMs": 24183,
+        "endMs": 24583,
+        "timestampMs": 24383,
         "confidence": 1
       }
     ]
@@ -408,86 +408,86 @@
     "palavras": [
       {
         "text": "E",
-        "startMs": 25267,
-        "endMs": 25467,
-        "timestampMs": 25367,
+        "startMs": 25300,
+        "endMs": 25500,
+        "timestampMs": 25400,
         "confidence": 1
       },
       {
         "text": "cada",
-        "startMs": 25467,
-        "endMs": 25834,
-        "timestampMs": 25651,
+        "startMs": 25500,
+        "endMs": 25867,
+        "timestampMs": 25684,
         "confidence": 1
       },
       {
         "text": "pagamento",
-        "startMs": 25834,
-        "endMs": 26400,
-        "timestampMs": 26117,
+        "startMs": 25867,
+        "endMs": 26433,
+        "timestampMs": 26150,
         "confidence": 1
       },
       {
         "text": "deixa",
-        "startMs": 26400,
-        "endMs": 27734,
-        "timestampMs": 27067,
+        "startMs": 26433,
+        "endMs": 27767,
+        "timestampMs": 27100,
         "confidence": 1
       },
       {
         "text": "8",
-        "startMs": 27734,
-        "endMs": 28693,
-        "timestampMs": 28214,
+        "startMs": 27767,
+        "endMs": 28726,
+        "timestampMs": 28247,
         "confidence": 1
       },
       {
         "text": "a",
-        "startMs": 28693,
-        "endMs": 28989,
-        "timestampMs": 28841,
+        "startMs": 28726,
+        "endMs": 29022,
+        "timestampMs": 28874,
         "confidence": 1
       },
       {
         "text": "10%",
-        "startMs": 28989,
-        "endMs": 29967,
-        "timestampMs": 29478,
+        "startMs": 29022,
+        "endMs": 30000,
+        "timestampMs": 29511,
         "confidence": 1
       },
       {
         "text": "no",
-        "startMs": 29967,
-        "endMs": 30200,
-        "timestampMs": 30084,
+        "startMs": 30000,
+        "endMs": 30233,
+        "timestampMs": 30117,
         "confidence": 1
       },
       {
         "text": "caixa",
-        "startMs": 30200,
-        "endMs": 30834,
-        "timestampMs": 30517,
+        "startMs": 30233,
+        "endMs": 30867,
+        "timestampMs": 30550,
         "confidence": 1
       },
       {
         "text": "da",
-        "startMs": 30834,
-        "endMs": 31034,
-        "timestampMs": 30934,
+        "startMs": 30867,
+        "endMs": 31067,
+        "timestampMs": 30967,
         "confidence": 1
       },
       {
         "text": "torcida",
-        "startMs": 31034,
-        "endMs": 31534,
-        "timestampMs": 31284,
+        "startMs": 31067,
+        "endMs": 31567,
+        "timestampMs": 31317,
         "confidence": 1
       },
       {
         "text": ".",
-        "startMs": 31534,
-        "endMs": 31534,
-        "timestampMs": 31534,
+        "startMs": 31567,
+        "endMs": 31567,
+        "timestampMs": 31567,
         "confidence": 1
       }
     ]
@@ -498,58 +498,58 @@
     "palavras": [
       {
         "text": "O",
-        "startMs": 32634,
-        "endMs": 32800,
-        "timestampMs": 32717,
+        "startMs": 32667,
+        "endMs": 32833,
+        "timestampMs": 32750,
         "confidence": 1
       },
       {
         "text": "que",
-        "startMs": 32800,
-        "endMs": 32967,
-        "timestampMs": 32884,
+        "startMs": 32833,
+        "endMs": 33000,
+        "timestampMs": 32917,
         "confidence": 1
       },
       {
         "text": "era",
-        "startMs": 32967,
-        "endMs": 33234,
-        "timestampMs": 33101,
+        "startMs": 33000,
+        "endMs": 33267,
+        "timestampMs": 33134,
         "confidence": 1
       },
       {
         "text": "custo,",
-        "startMs": 33234,
-        "endMs": 33736,
-        "timestampMs": 33485,
+        "startMs": 33267,
+        "endMs": 33769,
+        "timestampMs": 33518,
         "confidence": 1
       },
       {
         "text": "agora",
-        "startMs": 33934,
-        "endMs": 34500,
-        "timestampMs": 34217,
+        "startMs": 33967,
+        "endMs": 34533,
+        "timestampMs": 34250,
         "confidence": 1
       },
       {
         "text": "é",
-        "startMs": 34500,
-        "endMs": 34667,
-        "timestampMs": 34584,
+        "startMs": 34533,
+        "endMs": 34700,
+        "timestampMs": 34617,
         "confidence": 1
       },
       {
         "text": "receita",
-        "startMs": 34667,
-        "endMs": 35470,
-        "timestampMs": 35069,
+        "startMs": 34700,
+        "endMs": 35503,
+        "timestampMs": 35102,
         "confidence": 1
       },
       {
         "text": ".",
-        "startMs": 35470,
-        "endMs": 35870,
-        "timestampMs": 35670,
+        "startMs": 35503,
+        "endMs": 35903,
+        "timestampMs": 35703,
         "confidence": 1
       }
     ]
@@ -560,79 +560,79 @@
     "palavras": [
       {
         "text": "Cadastre",
-        "startMs": 37933,
-        "endMs": 38367,
-        "timestampMs": 38150,
+        "startMs": 37966,
+        "endMs": 38400,
+        "timestampMs": 38183,
         "confidence": 1
       },
       {
         "text": "sua",
-        "startMs": 38367,
-        "endMs": 38633,
-        "timestampMs": 38500,
+        "startMs": 38400,
+        "endMs": 38666,
+        "timestampMs": 38533,
         "confidence": 1
       },
       {
         "text": "torcida",
-        "startMs": 38633,
-        "endMs": 39622,
-        "timestampMs": 39128,
+        "startMs": 38666,
+        "endMs": 39655,
+        "timestampMs": 39161,
         "confidence": 1
       },
       {
         "text": ".",
-        "startMs": 39622,
-        "endMs": 39933,
-        "timestampMs": 39778,
+        "startMs": 39655,
+        "endMs": 39966,
+        "timestampMs": 39811,
         "confidence": 1
       },
       {
         "text": "Você",
-        "startMs": 39933,
-        "endMs": 40133,
-        "timestampMs": 40033,
+        "startMs": 39966,
+        "endMs": 40166,
+        "timestampMs": 40066,
         "confidence": 1
       },
       {
         "text": "só",
-        "startMs": 40133,
-        "endMs": 40400,
-        "timestampMs": 40267,
+        "startMs": 40166,
+        "endMs": 40433,
+        "timestampMs": 40300,
         "confidence": 1
       },
       {
         "text": "paga",
-        "startMs": 40400,
-        "endMs": 40767,
-        "timestampMs": 40584,
+        "startMs": 40433,
+        "endMs": 40800,
+        "timestampMs": 40617,
         "confidence": 1
       },
       {
         "text": "quando",
-        "startMs": 40767,
-        "endMs": 41067,
-        "timestampMs": 40917,
+        "startMs": 40800,
+        "endMs": 41100,
+        "timestampMs": 40950,
         "confidence": 1
       },
       {
         "text": "estiver",
-        "startMs": 41067,
-        "endMs": 41400,
-        "timestampMs": 41234,
+        "startMs": 41100,
+        "endMs": 41433,
+        "timestampMs": 41267,
         "confidence": 1
       },
       {
         "text": "no",
-        "startMs": 41400,
-        "endMs": 41533,
-        "timestampMs": 41467,
+        "startMs": 41433,
+        "endMs": 41566,
+        "timestampMs": 41500,
         "confidence": 1
       },
       {
         "text": "ar.",
-        "startMs": 41533,
-        "endMs": 42255,
-        "timestampMs": 41894,
+        "startMs": 41566,
+        "endMs": 42288,
+        "timestampMs": 41927,
         "confidence": 1
       }
     ]
