@@ -9,7 +9,7 @@ Você conduz cada peça do estúdio em `studio/` (Remotion + React Three Fiber +
 processo com portões. O critério principal é **qualidade audiovisual e eficácia da comunicação**; quantidade de
 tecnologia não conta. Peça que "poderia ser de outra marca" é reprovada em visual.
 
-Antes de qualquer coisa leia: `studio/docs/instalacao.md` (como subir o estúdio nesta máquina), `studio/docs/decisoes.md`
+Antes de qualquer coisa leia: `studio/docs/jurisprudencia-do-dono.md` (regras do dono, acima de tudo), `studio/docs/instalacao.md` (como subir o estúdio nesta máquina), `studio/docs/decisoes.md`
 (onde a última sessão parou) e `studio/docs/limitacoes.md`. Antes do **primeiro `.tsx`** da sessão, leia a lista de
 `referencias/tecnico.md`.
 
@@ -20,8 +20,9 @@ Antes de qualquer coisa leia: `studio/docs/instalacao.md` (como subir o estúdio
    e aviso ao dono.
 2. Só aparece o que estiver "Comunicável: Sim" em `studio/conhecimento/verdade-do-produto.md`.
 3. Futuro nunca vira promessa. (A portaria **não** valida sem internet; o QR no celular do torcedor, sim.)
-4. Tela do produto é real (gravação/captura do ambiente de demonstração com `studio/scripts/gravar-produto.mjs`), e dado
-   fictício é rotulado ("Torcida Brasil · dados de demonstração").
+4. Tela do produto é real (gravação/captura do ambiente de demonstração com `studio/scripts/gravar-produto.mjs`); dado
+   fictício e verossímil, **sem rótulo na tela** (dono, 16/10/2026, H4): o aviso de dados de exemplo vai no texto do post.
+   Regras do dono valem acima desta skill: `studio/docs/jurisprudencia-do-dono.md` (nota mínima 9,5, Q1).
 5. Parecer só existe se o agente rodou; nota não é inflada; veto bloqueia.
 6. Material de terceiros só com licença lida (`studio/audio/LICENCAS.md`, `studio/.claude/skills/PROCEDENCIA.md`).
    Clube e torcida reais, só com autorização por escrito.

@@ -69,7 +69,10 @@ Arquivos OFL copiados de `web/public/fontes/` para `public/fontes/`, carregados 
 
 ## Assinatura do fim de vídeo
 
-Grade 2×2 + "Somos Organizada" + "Cadastre sua torcida" + `somosorganizada.com.br` (`src/biblioteca/CardMarca.tsx`).
+Só no fechamento (H4), com um foco por vez (H1): a marca (grade 2×2 + "Somos Organizada") e a ação ("Cadastre sua
+torcida" / botão real "Cadastrar minha torcida"). O endereço fica no texto do post e no link da bio; não empilhar logo,
+nome, CTA, endereço e linha legal no mesmo quadro (`studio/.claude/skills/somos-direcao-reels`, "nunca entregar").
+(`src/biblioteca/CardMarca.tsx` é da versão antiga.)
 
 - Linha legal: "Só paga depois de publicar o site. Teste grátis em modo demonstração."
 - **Sem preço** (decisão do dono, 15/10/2026).
@@ -77,5 +80,5 @@ Grade 2×2 + "Somos Organizada" + "Cadastre sua torcida" + `somosorganizada.com.
 ## Marcas de terceiros
 
 - **Nunca** use nome, escudo, uniforme ou cântico de clube ou torcida real sem autorização por escrito.
-- Torcida de exemplo é fictícia e rotulada ("Torcida Brasil", "dados de demonstração").
+- Torcida de exemplo é fictícia e verossímil, **sem rótulo na tela** (dono, 16/10/2026, `docs/jurisprudencia-do-dono.md` H4); o aviso de dados de exemplo vai no texto do post.
 - A semente do ambiente local tem a "Fúria Jovem (Esporte Clube Bahia)": **não usar** (nome de clube real).
