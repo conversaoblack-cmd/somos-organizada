@@ -232,7 +232,7 @@ export const Plano5: React.FC = () => {
 };
 
 // ======================================================================== PLANO 6: celular girado, compra do ingresso
-const P6 = {y: 0.42, d: 9.6, dZoom: 6.6, yawDe: 12, yawAte: 9, pitch: 2};
+const P6 = {y: 0.39, d: 8.5, dZoom: 6.6, yawDe: 12, yawAte: 9, pitch: 2};
 const grau = (g: number) => (g * Math.PI) / 180;
 
 function cenaPlano6(f: number) {
