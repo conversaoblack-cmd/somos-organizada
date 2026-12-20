@@ -5,7 +5,13 @@ aprovada (`../03-copy.md`). **A peça ainda não tem voz:** todos os tempos são
 e serão refeitos pelo `tempos.json` do take (V1).
 
 Composição: `Socios` (pasta "Socios" no Studio), 1080×1920, 30 fps, 1035 quadros (34,5 s provisórios).
-Código em `studio/src/composicoes/socios/` e a legenda nova em `studio/src/biblioteca/LegendaPalavra.tsx`.
+Código em `studio/src/composicoes/socios/`, a legenda nova em `studio/src/biblioteca/LegendaPalavra.tsx` e a
+arquibancada em `studio/src/biblioteca/ArquibancadaTorcida.tsx`.
+
+**2ª rodada (revisão do diretor):** o plano 2 lia como cadeira de cinema. A placa virou cartão erguido por torcedor
+(mosaico de bandeirão) sobre uma arquibancada de concreto de verdade; o plano 11 virou bandeirão em faixas; o plano 10
+ganhou contraste atrás da legenda. Planos 2, 10, 11, os `-zona` e a prévia foram refeitos. Os planos 9 e 12 são os
+mesmos da 1ª rodada (conferido: diferença zero pixel a pixel).
 
 ## Arquivos
 
@@ -14,10 +20,10 @@ Cada PNG tem a versão `-zona` com a zona essencial do `src/formatos.json` sobre
 
 | Arquivo | Quadro (s) | O que mostra | Herói |
 |---|---|---|---|
-| `plano-02-placas-acendendo.png` | 113 (3,77 s) | A arquibancada de placas apagadas (concreto `#20242D`), refletor de cima, névoa. Na pergunta "E quantos são sócios?", a luz da casa cai à metade e os sócios de hoje (~3% das placas) acendem em azul, uma a uma, de dentro, sem virar. Legenda: "sócios?" em amarelo. | as placas azuis acesas |
+| `plano-02-placas-acendendo.png` | 113 (3,77 s) | A arquibancada de concreto (degraus, corredores com corrimão, mureta entre os dois anéis) com um cartão erguido por torcedor, todos de costas (`#20242D`). Refletor de cima, névoa. Na pergunta "E quantos são sócios?", a luz da casa cai à metade e os sócios de hoje (~3% das placas) acendem em azul, uma a uma, de dentro, sem virar. Legenda: "sócios?" em amarelo. | as placas azuis acesas |
 | `plano-09-8-a-10.png` | 700 (23,3 s) | "8 A / 10%" em Archivo Black amarelo, sozinho no escuro, sem legenda. | o número |
-| `plano-10-onda-amarela.png` | 796 (26,5 s) | A maré amarela subindo a arquibancada (as placas viram de baixo para cima). Os sócios azuis continuam acesos. Legenda: "agora é **receita**". | a frente da onda amarela |
-| `plano-11-arquibancada-acesa.png` | 848 (28,3 s) | Extra (a direção pedia o 11 como styleframe): a arquibancada toda acesa, com o azul se espalhando a partir dos sócios de hoje. É o "mais sócios" velado. | a arquibancada acesa |
+| `plano-10-onda-amarela.png` | 796 (26,5 s) | A maré amarela subindo a arquibancada (os cartões viram de baixo para cima). Os sócios azuis continuam acesos. Vinheta baixa na faixa da legenda. Legenda: "agora é **receita**". | a frente da onda amarela |
+| `plano-11-arquibancada-acesa.png` | 848 (28,3 s) | Extra (a direção pedia o 11 como styleframe): a arquibancada toda acesa formando um **bandeirão em faixas diagonais** azul e amarelo, que atravessa os dois anéis. É o "mais sócios" velado: a torcida inteira vira um mosaico só. | a arquibancada acesa |
 | `plano-12-fechamento.png` | 985 (32,8 s) | Logo (grade 2×2 + "SOMOS ORGANIZADA") e "CADASTRE SUA **TORCIDA**" numa linha. Legenda da garantia: "quando estiver". | o logo |
 | `previa-assinatura-a.mp4` | 92–201 (3,07–6,70 s) | Prévia sem áudio, 3,67 s, H.264 1080×1920 (abre no iPhone). Mostra as placas acendendo, depois a **assinatura A**: 4 placas grandes viram em rotateX, de baixo para cima, para o plano 3. | — |
 
@@ -31,13 +37,14 @@ Brilho = luminância média Rec.709 (0–255). Referência: o fundo `#070A12` me
 
 | Plano | Herói | Brilho do fundo | Texto |
 |---|---|---|---|
-| 2 | 5 placas azuis inteiras ou quase, de 29 a 83 px de largura (perspectiva), 0,8% da área. Brilho médio da placa acesa: 63. | 15,8 (sem as placas azuis nem a legenda); quadro inteiro: 16,7 | legenda: borda esquerda do glifo em x = 123 (caixa em x = 120), topo do glifo em y = 1100 (caixa em 1090), Archivo 800 a 76 px |
+| 2 | ~17 cartões azuis (3% das placas), de ~20 a 85 px de largura (perspectiva), 1,2% da área. Brilho médio do cartão aceso: 80. | 21,4 (sem os cartões azuis nem a legenda); quadro inteiro: 22,7. A borda dos degraus chega a ~48 (p95 na frente), o resto fica em ~14 | legenda: borda esquerda do glifo em x = 123 (caixa em x = 120), topo do glifo em y = 1100 (caixa em 1090), Archivo 800 a 76 px |
 | 9 | "8 A 10%": caixa-alta de **213 px** nas duas linhas (300 px de corpo, razão 0,71), bloco x 133–775 e y 669–1139 (642 px de largura, 59% do quadro). Dentro da zona: a 2ª linha, abaixo de y 840, termina em x = 775 (limite 780). | 10,1 | sem legenda (frase de impacto) |
-| 10 | a onda ocupa 22,5% do quadro com placa amarela saturada. A frente está em y ≈ 556. | quadro inteiro: 53,4 (é capítulo; o teto de ~40 vale para plano de produto) | atrás da legenda (faixa 1090–1170): brilho 90,6, já com a vinheta baixa |
-| 11 | arquibancada inteira acesa | quadro inteiro: 64,8 | — |
+| 10 | a onda amarela acima da legenda (y ≈ 450–1000), 10,7% do quadro em amarelo saturado. | quadro inteiro: 42,5 | **atrás da legenda: 21,8** (pixels de fundo na faixa y 1090–1180 do texto); ao lado do texto (x 680–960, y 1050–1200): média 22,3, máximo 28,5. Meta ≤ 60 |
+| 11 | o bandeirão: faixas diagonais de ~5 fileiras, 16,7% do quadro em amarelo saturado | quadro inteiro: 62,3 | — |
 | 12 | quadrado do logo 72 px (grade de 160 px), x 120–280 | 19,1 | "SOMOS": caixa-alta 59 px; nome até x = 937; CTA "CADASTRE SUA TORCIDA": caixa-alta ≈ 44 px (62 px × 0,71; o limiar da medida dá 43), x 123–958, y 780–822; legenda x 123–673, y 1100–1168 |
 
-- **Determinismo:** o mesmo quadro renderizado 2 vezes dá o mesmo MD5, inclusive no meio das viradas (quadros 113, 145 e 866).
+- **Determinismo:** o mesmo quadro renderizado 2 vezes dá o mesmo MD5, inclusive no meio das viradas (1ª rodada: 113, 145 e 866;
+  2ª rodada, com a arquibancada nova: 113 e 848).
   Nada usa `Math.random`, relógio ou `useFrame`. As placas, a ordem das viradas e o atraso entre as 4 placas da
   assinatura saem de `random('<semente>')`.
 - **Assinatura A, medida:** 14 quadros por placa. Atraso de 2 a 3 quadros entre placas, pela semente: 2+2+2 na 1ª e
@@ -50,14 +57,14 @@ Brilho = luminância média Rec.709 (0–255). Referência: o fundo `#070A12` me
 
 | Regra | Situação |
 |---|---|
-| H1, um herói | Cumprida nos 5 stills. No plano 2, a luz da casa cai justamente para isso: com a casa acesa, as placas apagadas competiam com as azuis. |
+| H1, um herói | Cumprida nos 5 stills. No plano 2, a luz da casa cai justamente para isso: com a casa acesa, os cartões apagados competiam com os azuis. |
 | H2, fundo quieto | Não há plano de produto nos stills. Nos de capítulo, o 9 tem o fundo no token (10,1). |
 | H4, sem rótulo | Nenhum nome, logo ou slogan antes da 2ª assinatura (quadro 856). As cores do logo nascem no verso das placas, e o nome entra no quadro 899. O texto "[rascunho] PLANO n…" dos espaços reservados é de trabalho e sai na montagem. |
 | H5, legenda | Sem caixa, 1 a 3 palavras, x = 120 e topo em y = 1090 fixos, Archivo 800 a 76 px, só branco + amarelo. Tempos provisórios, repartidos pelo tamanho das palavras. |
 | Zona segura | Todo texto dentro dela (ver os `-zona`). |
 | Névoa | Só nos planos 1–2. |
 | Verde | Nenhum. |
-| Q2: "poderia ser de outra marca?" | A arquibancada que acende, a placa que vira e o amarelo do caixa só fazem sentido aqui. O plano 11 é o mais fraco nisso (ver abaixo). |
+| Q2: "poderia ser de outra marca?" | A arquibancada que acende, a placa que vira e o amarelo do caixa só fazem sentido aqui. O bandeirão do plano 11 agora é coisa de torcida organizada. |
 
 ## Decisões tomadas aqui (a aprovar)
 
@@ -66,8 +73,8 @@ Brilho = luminância média Rec.709 (0–255). Referência: o fundo `#070A12` me
    (H1).
 2. **Onda amarela = maré inteira** (todas as placas que não são sócios). Na primeira versão eram 46% aleatórias: virou
    ruído de pixel e a frente da onda não se lia.
-3. **Plano 11: o azul se espalha a partir dos sócios de hoje**, em manchas que crescem de cada placa azul do gancho. É a
-   forma de mostrar "mais sócios" sem a voz dizer.
+3. *(Trocada na 2ª rodada pela decisão 9.)* **Plano 11: o azul se espalha a partir dos sócios de hoje**, em manchas
+   que crescem de cada placa azul do gancho. É a forma de mostrar "mais sócios" sem a voz dizer.
 4. **Curva da assinatura:** saída quadrática em vez da `ENTRADA` da marca. Com a `ENTRADA`, a placa passava dos 90° no
    2º quadro e o giro não se lia na folha de contato. A borda da placa pega a luz enquanto gira, numa linha fina de 2 px.
 5. **"8 A 10%" em duas linhas.** Numa linha só, com caixa-alta de 213 px, o número teria ~1150 px de largura e não
@@ -76,18 +83,40 @@ Brilho = luminância média Rec.709 (0–255). Referência: o fundo `#070A12` me
    mesmo eixo da legenda, x = 120.
 7. **`Arquibancada3D` ganhou o modo `acende`** (a cor sobe de dentro, sem virar e sem clarão) e a prop `rugosidade`.
    Os dois são opcionais e o padrão é o comportamento antigo, então a `Apresentacao` não muda.
+8. **Arquibancada nova (`ArquibancadaTorcida`, 2ª rodada):**
+   - Cartão fino em 3:2 retrato (0,38 × 0,56 m, 1,8 cm de espessura, canto de 2 cm), erguido a 1,45 m do degrau, à
+     frente de quem segura, inclinado ~9° para trás.
+   - Variação pela semente: altura ±8 cm, giro ±4° em X e Z, ±3° em Y, deslocamento lateral ±5 cm.
+   - Degraus: patamar 0,90 m e espelho 0,46 m, concreto escuro (patamar `#262A31`, espelho `#15181E`), 40 colunas ×
+     30 fileiras.
+   - Dois corredores de escada fora do centro (colunas 9 e 30), sem cartão, com corrimão.
+   - Uma passarela com mureta separa o anel de baixo do de cima (fileira 13), com guarda-corpo.
+   - Sem gente modelada.
+   - Cartão apagado = costas em concreto-azul `#20242D`. Aceso = face `#2E6BFF` com emissão própria (0,45 no gancho, 0,22
+     depois) e halo leve só no gancho.
+   - A câmera subindo, o refletor de cima, a luz da casa caindo à metade e a névoa só no gancho continuam iguais.
+9. **Plano 11 = bandeirão em faixas diagonais** (cada faixa tem ~5 fileiras de altura e ~8 colunas de largura), no
+   lugar das manchas. A virada para o bandeirão corre de baixo para cima em 24 quadros, logo depois da maré.
+10. **Plano 10: vinheta baixa mais forte e mais alta.** Vai de 0 em y ≈ 860 a 90% em y ≈ 1030 e fica em 90–92% até
+    y ≈ 1230 (a faixa da legenda). A onda continua lendo acima da legenda. A vinheta some antes da 2ª assinatura, como
+    antes.
 
 ## O que ficou fraco (honesto)
 
 - **A prévia só prova a metade da frente da assinatura.** O verso é o espaço reservado escuro: a placa vira para o
   preto. A virada só vai ser julgada de verdade com o plano 3 gravado.
-- **As placas apagadas parecem cadeiras.** De perto, em fileiras com degrau, elas lembram assentos vazios de estádio
-  (ou de cinema). Para "torcedor que ainda não é sócio", o vazio funciona. O dono deve dizer se lê "placa da torcida"
-  ou "cadeira".
-- **Plano 11:** as manchas azul/amarelo lembram um pouco um mapa ou camuflagem. É o still menos "só nosso". Alternativa
-  se a mesa reprovar: as manchas formarem um padrão de bandeirão.
-- **Legenda do plano 10 sobre o amarelo:** brilho 90,6 atrás do texto mesmo com a vinheta baixa. Lê, mas é o ponto de
-  menor contraste da peça. "receita" em amarelo sobre placa amarela escurecida pede conferência no celular.
+- **Arquibancada (2ª rodada), conferida com a pergunta "um diretor de torcida reconhece a arquibancada dele?":**
+  - Sim no plano 2: degrau, corredor de escada e mureta leem, e os cartões são erguidos acima do degrau, tortos cada um a
+    seu modo.
+  - Pontos fracos:
+    - Os cartões são todos do mesmo tamanho e a fileira da frente fica grande (mosaico visto de dentro, não de longe).
+    - No anel de cima, longe, alguns cartões azuis parcialmente encobertos lembram bandeirinhas.
+    - Sem gente, o mosaico flutua: é a regra (nada de pessoa modelada), mas pede a voz e o som da torcida para completar.
+- **Plano 11:** em tamanho de celular as faixas diagonais leem como bandeirão. No PNG inteiro, a perspectiva quebra a
+  diagonal no anel de cima, que lê mais como xadrez. Se a mesa quiser mais limpeza: faixas horizontais por fileira
+  (leem iguais nos dois anéis) ou faixas mais largas.
+- **Plano 10:** a vinheta escurece também a metade de baixo da onda. A maré lê na metade de cima do quadro, e a frente
+  da onda passa atrás da legenda já escurecida.
 - **"sócios?" em amarelo:** a copy aprovada destaca a palavra, mas a regra da marca guarda o amarelo para "o que é da
   torcida e entra". O dono decide.
 - **Plano 9 sem legenda:** "…no caixa da torcida" fica só na voz, porque frase de impacto e legenda nunca dividem o

@@ -3,9 +3,10 @@ import {ThreeCanvas} from '@remotion/three';
 import React, {useLayoutEffect, useMemo} from 'react';
 import {AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig} from 'remotion';
 import * as THREE from 'three';
-import {Arquibancada3D, Refletor} from '../../biblioteca/Arquibancada3D';
+import {Refletor} from '../../biblioteca/Arquibancada3D';
+import {ArquibancadaTorcida} from '../../biblioteca/ArquibancadaTorcida';
 import {COR} from '../../marca/tokens';
-import {cameraNoQuadro, GEO, L, linhaDoTempoSocios, PLACA_APAGADA, TOPO, type Camera} from './mundo';
+import {cameraNoQuadro, linhaDoTempoSocios, PLACA_APAGADA, TOPO, type Camera} from './mundo';
 import {MOMENTO, PLANO} from './tempos';
 
 export type Recorte = {x: number; y: number; w: number; h: number};
@@ -50,7 +51,7 @@ export const MundoPlacas: React.FC<{
   const casa = frame < PLANO.p9 ? interpolate(frame, [MOMENTO.sociosAcendemDe - 12, MOMENTO.sociosAcendemDe + 18], [1, 0.5], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}) : 1;
   const alvoRefletor = useMemo(() => {
     const o = new THREE.Object3D();
-    o.position.set(0, 7.5, -6.5);
+    o.position.set(0, 5.5, -10);
     return o;
   }, []);
   return (
@@ -58,7 +59,7 @@ export const MundoPlacas: React.FC<{
       <ThreeCanvas width={r.w} height={r.h} camera={{fov: cam.fov, near: 2, far: 90}} gl={{antialias: true, preserveDrawingBuffer: true}}>
         <CameraSocios cam={cam} recorte={recorte} total={{w: width, h: height}} />
         <color attach="background" args={[COR.fundo]} />
-        <fog attach="fog" args={[COR.fundo, 16, 46]} />
+        <fog attach="fog" args={[COR.fundo, frame < PLANO.p11 ? 18 : 26, frame < PLANO.p11 ? 44 : 60]} />
         <ambientLight intensity={0.16 * casa} />
         {/* refletor: de cima e de trás (recorte nas bordas das placas e nos degraus) */}
         <directionalLight position={[0, 22, -40]} intensity={5 * casa} color="#E8EEFF" />
@@ -67,16 +68,12 @@ export const MundoPlacas: React.FC<{
         {/* o refletor do estádio desenha uma poça de luz no meio da arquibancada; as pontas caem no escuro */}
         <primitive object={alvoRefletor} />
         <spotLight position={[0, 30, 10]} target={alvoRefletor} angle={0.42} penumbra={1} decay={0} intensity={2.0 * casa} color="#E8EEFF" />
-        <Arquibancada3D
-          linhas={L}
+        <ArquibancadaTorcida
           placas={linhaDoTempoSocios}
           semente="socios"
-          jitter={0}
           apagada={PLACA_APAGADA}
-          rugosidade={0.62}
-          halo={frame < PLANO.p9 ? 2.1 : 1.7}
-          intensidadeHalo={frame < PLANO.p9 ? 0.22 : 0.06}
-          {...GEO}
+          emissao={frame < PLANO.p9 ? 0.45 : 0.22}
+          halo={frame < PLANO.p9 ? 0.16 : 0}
         />
         {/* os refletores do estádio, acima e atrás da última fileira */}
         <Refletor posicao={[-7.5, TOPO.y + 4.2, TOPO.z - 3]} intensidade={0.9} escala={5} />
@@ -106,7 +103,7 @@ export const MundoPlacas: React.FC<{
             opacity: base,
             pointerEvents: 'none',
             backgroundColor: 'rgba(0,0,0,0)',
-            backgroundImage: 'linear-gradient(180deg, rgba(7,10,18,0) 44%, rgba(7,10,18,0.82) 60%, rgba(7,10,18,0.86) 100%)',
+            backgroundImage: 'linear-gradient(180deg, rgba(7,10,18,0) 45%, rgba(7,10,18,0.9) 53.5%, rgba(7,10,18,0.92) 64%, rgba(7,10,18,0.8) 100%)',
           }}
         />
       ) : null}
