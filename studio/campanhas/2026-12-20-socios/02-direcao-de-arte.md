@@ -21,7 +21,7 @@ Isso é o "mais sócios" velado que o dono pediu: a voz nunca diz, a imagem most
   escuro: a placa apagada.
 - **Momentos:** só três vezes o mundo aparece com cor e matéria. No gancho, poucas placas acesas. Na virada do custo,
   uma onda amarela sobe. No fechamento, tudo aceso. Entre eles, o produto sozinho, grande, sobre fundo quieto (H2).
-- **Assinatura:** **A, a placa que vira** (pendente de confirmação do dono; é a recomendada). Aparece 2 vezes: na
+- **Assinatura:** **A, a placa que vira** (aprovada pelo dono, 20/12/2026). Aparece 2 vezes: na
   entrada do produto e no fechamento, onde as placas viram e formam a grade 2×2 do logo.
 
 Teste de troca: com o logo coberto, a arquibancada que acende, a placa que vira e o amarelo do caixa só podem ser nossos
@@ -135,6 +135,6 @@ Em todas: fluida + nítida, pt-BR, sem a faixa "Ambiente de teste da Pagar.me" n
 
 ## Pendências do dono
 
-1. Assinatura: **A (placa que vira)**, B ou C? A produção segue com a A até ele responder.
-2. Nome da torcida fictícia nas telas: **Guarda Violeta**?
+1. ~~Assinatura~~: **A, a placa que vira**. Aprovada pelo dono em 20/12/2026.
+2. ~~Nome da torcida fictícia~~: **Guarda Violeta**. Aprovado pelo dono em 20/12/2026.
 3. Legenda alinhada à esquerda (fica fora dos botões do Reels): aprovar no portão visual.

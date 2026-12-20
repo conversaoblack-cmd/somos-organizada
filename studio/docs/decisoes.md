@@ -212,3 +212,14 @@ embaixo, arquibancada de quadradinhos chamando atenção atrás, legenda): preci
 - **Antes de produzir:** pesquisa de skills em repositórios do GitHub, não só de motion: design, animação, 3D, efeitos e
   transições, com boas estrelas e também algo único para a Somos Organizada. Critério de adoção continua o de
   `.claude/skills/PROCEDENCIA.md` (licença lida, commit fixado, script executável revisado, teste de ativação).
+
+## 20/12/2026 · Sócios: copy v3, assinatura e torcida fictícia (dono)
+
+- **Copy v3 aprovada** (`campanhas/2026-12-20-socios/03-copy.md`). Nunca vender como "site": a Somos é estrutura e
+  ecossistema. O CTA fica "Cadastre sua torcida: você só paga quando estiver no ar". O benefício do sócio é o preço de
+  sócio automático no celular, em todo evento e caravana, sem lista de CPF. Loja, camisa e PDV ficam fora: não existem
+  no produto.
+- **Assinatura visual da marca: A, a placa que vira.** Vale para todas as peças (`somos-direcao-reels` §3).
+- **Torcida fictícia nas telas: "Guarda Violeta"** (roxo e branco), no lugar de "Torcida Brasil". Só no emulador local
+  (`scripts/semente-estudio.mjs`); sem rótulo na tela, com o aviso no post.
+- **Conceito da peça:** "a arquibancada acende" (`02-direcao-de-arte.md`).
