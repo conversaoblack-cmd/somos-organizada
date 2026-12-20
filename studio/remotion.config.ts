@@ -1,9 +1,19 @@
 import {Config} from '@remotion/cli/config';
-import {existsSync} from 'node:fs';
+import {existsSync, readdirSync} from 'node:fs';
 
-// Nuvem: usa o Chromium que já vem instalado (não baixa outro). Mac: `npx remotion browser ensure`.
-const CHROMIUM_NUVEM = '/opt/pw-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell';
-if (existsSync(CHROMIUM_NUVEM)) Config.setBrowserExecutable(CHROMIUM_NUVEM);
+// Nuvem: usa o Chromium que já vem instalado (não baixa outro); a versão muda quando a máquina é trocada, então procura
+// o headless_shell mais novo em /opt/pw-browsers. Mac: `npx remotion browser ensure`.
+const PW = '/opt/pw-browsers';
+const CHROMIUM_NUVEM = existsSync(PW)
+  ? readdirSync(PW)
+      .filter((d) => d.startsWith('chromium_headless_shell-'))
+      .sort()
+      .reverse()
+      // o layout mudou entre versões: chrome-linux/headless_shell (1194) e chrome-headless-shell-linux64/chrome-headless-shell (1243)
+      .flatMap((d) => [`${PW}/${d}/chrome-headless-shell-linux64/chrome-headless-shell`, `${PW}/${d}/chrome-linux/headless_shell`])
+      .find((c) => existsSync(c))
+  : undefined;
+if (CHROMIUM_NUVEM) Config.setBrowserExecutable(CHROMIUM_NUVEM);
 
 Config.setEntryPoint('src/index.ts');
 Config.setOverwriteOutput(true);

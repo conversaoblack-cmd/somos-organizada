@@ -38,7 +38,7 @@
  * Dado fictício sempre rotulado na peça ("Torcida Brasil · dados de demonstração").
  */
 import {execSync} from 'node:child_process';
-import {existsSync, mkdirSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
+import {existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
 import {join, resolve} from 'node:path';
 import {chromium} from 'playwright-core';
 import {rodar, sonda} from './lib/ff.mjs';
@@ -47,9 +47,14 @@ export const VIEWPORT = {width: 390, height: 844};
 export const ESCALA = 3;
 export const CAPTURA = {width: VIEWPORT.width * ESCALA, height: VIEWPORT.height * ESCALA};
 const SENHA_DEMO = 'senha123456';
+// nuvem: o Chromium muda de versão quando a máquina é trocada (1194, 1243…): procura o mais novo em /opt/pw-browsers
+const PW = '/opt/pw-browsers';
+const CHROMIUM_NUVEM = existsSync(PW)
+  ? readdirSync(PW).filter((d) => /^chromium-\d+$/.test(d)).sort().reverse().flatMap((d) => [`${PW}/${d}/chrome-linux64/chrome`, `${PW}/${d}/chrome-linux/chrome`])
+  : [];
 const CHROMIUMS = [
   process.env.CHROMIUM,
-  '/opt/pw-browsers/chromium-1194/chrome-linux/chrome',
+  ...CHROMIUM_NUVEM,
   '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
   '/Applications/Chromium.app/Contents/MacOS/Chromium',
 ].filter(Boolean);
