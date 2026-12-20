@@ -1,0 +1,107 @@
+{
+  "avaliador": "motion-review",
+  "rodada": 5,
+  "render": "out/socios-r10.mp4",
+  "veredito": "APROVA",
+  "evidencias_usadas": [
+    "auditoria/rodada-5/pacote.md",
+    "auditoria/rodada-4/pareceres/motion-review.json (o meu, para conferir problema por problema)",
+    "revisao/rodada-10/barra.md",
+    "revisao/rodada-10/qc.json",
+    "revisao/rodada-10/cintila.txt",
+    "revisao/rodada-10/evidencias/quadros/folha-r10.png",
+    "revisao/rodada-10/evidencias/quadros/q372.png, q380.png, q572.png, q580.png, q620.png, q630.png, q1010.png",
+    "revisao/rodada-10/evidencias/frames/t000.0, t025.5, t029.0, t030.0"
+  ],
+  "notas": {"gancho": 8.5, "visual": 9.0, "fidelidade": 9.0, "tecnica": 9.0},
+  "justificativa": {
+    "gancho": {
+      "natureza": "hipotese",
+      "texto": "Sem mudança nesta rodada. 'Quantos torcedores' aparece grande e centrado em 0,5 s, sobre a torcida erguendo os cartões; os sócios azuis entram no 1º segundo e 'sócios?' em azul fecha a pergunta em ~3,5 s. O quadro 0 continua sem texto (t000.0).",
+      "por_que_nao_e_10": "O quadro 0, que também vira prévia, é um palco escuro sem texto; a dor só fecha perto de 3 s.",
+      "metrica_que_confirma": "Taxa de pulo e retenção nos 3 s. Com ≥ 60% (meta do briefing) a nota se confirma; abaixo de 45%, cai para ≤ 7,5."
+    },
+    "visual": {
+      "natureza": "execucao",
+      "texto": "O único problema médio da rodada 4 foi resolvido. O fechamento agora fala a mesma língua da peça: marca no topo, 'Cadastre sua torcida' e 'Você só paga quando estiver no ar.' como frases de cena centradas, com uma palavra grande em amarelo, e 'LINK NA BIO' como botão centrado com contorno amarelo (t030.0, q1010). A frase do CPF sai antes de a câmera descer (q580). 'lista' riscada lê melhor que 'CPF' riscado (q572). O plano 5 chegou mais perto de 'Você está em dia' (q372). Fora isso a peça continua a da r9: texto de cena acima do aparelho, o caminho do dinheiro em cena clara, um herói por quadro. Sobram só detalhes baixos: o corte seco novo em q376 quebra a continuidade num ponto; o plano 5 ainda mostra o evento e o plano; dois rótulos da cena clara saem um pouco da zona; o pouso final não repete 'Cadastre sua torcida'; o quadro 0 segue vazio.",
+      "por_que_nao_e_10": "Detalhes baixos acumulados: o corte seco em q376, o plano 5 ainda com três cards, rótulos da cena clara fora da zona em 22–30 px, o pouso sem a ação escrita e o quadro 0 vazio."
+    },
+    "fidelidade": {
+      "natureza": "execucao",
+      "texto": "Avaliei só a marca visual. A semântica de cor se mantém: azul em sócio e torcida, amarelo no que entra ('preço de sócio', '8 a 10%', 'receita.', 'torcida'). O verde aparece só no status do app. O logo 2×2 está certo, e Archivo Black e Archivo estão em todo o sistema, agora também no fechamento.",
+      "por_que_nao_e_10": "O roxo da torcida fictícia segue dominando o miolo (4–19,6 s). 'no ar.' em amarelo (q1010) estica a regra 'amarelo = o que entra' (cosmético)."
+    },
+    "tecnica": {
+      "natureza": "execucao",
+      "texto": "QC 10/10 (−14,1 LUFS, TP −1,4 dBTP, sem preto nem congelado; parado só no pouso). O texto do fechamento subiu para o sistema de cena (64 px no corpo, botão em 48 px). Os vaivéns de 239, 376, 724 e 800 caem em corte ou assinatura; o do q113 continua. O som foi medido e não ouvido pelo estúdio.",
+      "por_que_nao_e_10": "Vaivém no q113, presente desde a rodada 1. O áudio não foi julgado de ouvido. A barra desta rodada registra a margem voz × música mínima em 7,4 dB (o golpe final, depois de 'no ar.'), e a da r9 dizia ≥ 10,2 dB: falta uma medida única."
+    }
+  },
+  "conferencia_rodada_4": [
+    {"n": 1, "problema": "Fechamento fora da linguagem nova, 'LINK NA BIO' ≈22 px", "status": "resolvido", "evidencia": "t030.0 (q900) 'Cadastre sua torcida' centrado; q960 e q1010 'Você só paga quando / estiver no ar.' com 'no ar.' grande e botão 'LINK NA BIO' centrado. Resíduo baixo: o pouso (q1010) não repete 'Cadastre sua torcida'."},
+    {"n": 2, "problema": "Plano 5 denso", "status": "em parte", "evidencia": "q372: a câmera chega perto e 'Você está em dia' fica maior, mas o card do evento e o 'Seu plano R$ 33,00' seguem no quadro, e a barra verde é o elemento mais saturado."},
+    {"n": 3, "problema": "Texto saindo sobre o cabeçalho (q585)", "status": "resolvido", "evidencia": "q580: a frase do CPF já está saindo acima do aparelho, sem cruzar o cabeçalho."},
+    {"n": 4, "problema": "'O que era custo,' sobre o amarelo", "status": "em parte", "evidencia": "t025.5 (q765): legível; o riscado a 75% se lê. 'O que era' ainda é branco sobre placas amarelas, só com halo."},
+    {"n": 5, "problema": "Quadro 0 sem texto", "status": "não resolvido", "evidencia": "t000.0 (q0) igual ao da r9."},
+    {"n": 6, "problema": "Vaivém no q113", "status": "não resolvido", "evidencia": "cintila.txt [113, 239, 376, 724, 800]."},
+    {"n": 7, "problema": "Texto cortado nas bordas no Z para a compra (q375)", "status": "resolvido (o Z saiu)", "evidencia": "q380: corte seco limpo para a compra, sem texto cortado."}
+  ],
+  "pontos_fortes": [
+    "O fechamento entrou no sistema da peça: frases centradas com uma palavra grande e o botão 'LINK NA BIO' (q1010).",
+    "O caminho do dinheiro ficou mais claro: parte das duas linhas do resumo (R$ 120 + R$ 12) e a 'taxa de 10%' bate com o que está na tela (q620, q630).",
+    "'lista' riscada diz o que acabou sem sugerir 'sem identificação' (q572).",
+    "Nenhum texto de cena cruza o conteúdo do app em nenhum quadro conferido."
+  ],
+  "problemas": [
+    {
+      "descricao": "NOVO (efeito do veto do produto). O Z no card do evento virou corte seco de 'Você está em dia' para a compra; a continuidade da regra 3 quebra nesse ponto.",
+      "gravidade": "baixa",
+      "criterio": "visual",
+      "evidencia": "q372 → q380; cintila.txt [376]",
+      "correcao": "Fazer um corte por correspondência: a linha 'Preço de sócio liberado nos ingressos…' do card 'Você está em dia' (q372, y≈400) desliza e vira o aviso 'Preço de sócio liberado' da compra (q380, y≈545) em 8 quadros, q368–376."
+    },
+    {
+      "descricao": "Plano 5 ainda mostra três cards; a barra verde de validade é o elemento mais saturado do quadro.",
+      "gravidade": "baixa",
+      "criterio": "visual",
+      "evidencia": "q372",
+      "correcao": "Assentar em k ≈ 1,15 centrado em 'Você está em dia', com 'Seu plano' fora do quadro."
+    },
+    {
+      "descricao": "Rótulos da cena clara saem um pouco da zona: 'ingresso → paga o evento' começa em x≈98, e '− tarifas' vai até x≈990.",
+      "gravidade": "baixa",
+      "criterio": "visual",
+      "evidencia": "q620, q630",
+      "correcao": "Afastar menos as duas partes: R$ 120 com o rótulo dentro de x ≥ 120, e '− tarifas' saindo para baixo do R$ 12 em vez de para a direita (x ≤ 960)."
+    },
+    {
+      "descricao": "O pouso final (o quadro que fica) não tem a ação escrita: mostra a marca, a garantia e 'LINK NA BIO', mas 'Cadastre sua torcida' sai antes.",
+      "gravidade": "baixa",
+      "criterio": "visual",
+      "evidencia": "t030.0 (q900) × q1010",
+      "correcao": "Manter 'Cadastre sua torcida' (corpo 64 px) acima da garantia até o fim, ou pôr o texto do botão como 'CADASTRE · LINK NA BIO'."
+    },
+    {
+      "descricao": "O quadro 0 é um palco escuro sem texto.",
+      "gravidade": "baixa",
+      "criterio": "gancho",
+      "evidencia": "t000.0 (q0)",
+      "correcao": "'Quantos' já no q0, em foco de 10 px chegando."
+    },
+    {
+      "descricao": "Vaivém no q113, sem mudança desde a rodada 1.",
+      "gravidade": "baixa",
+      "criterio": "tecnica",
+      "evidencia": "cintila.txt [113]",
+      "correcao": "Troca de face da placa em 2 quadros de mistura (q112–114)."
+    }
+  ],
+  "riscos": [
+    "O som segue julgado só por medida. A margem mínima voz × música aparece como 7,4 dB nesta barra e ≥ 10,2 dB na da r9; convém uma medida única antes de publicar (o 7,4 é o golpe depois de 'no ar.', fora da fala).",
+    "Sem 'Cadastre sua torcida' no quadro que fica, o print do fim (que é a imagem de muita gente que pausa) não diz a ação; a cadeira de marketing deve julgar o efeito no CTA.",
+    "O roxo da torcida fictícia segue dominando o miolo; em peças futuras, vale uma torcida fictícia com cor mais neutra."
+  ],
+  "argumento_contra_meu_veredito": "Dá para dizer que 9,0 no visual é inflar: o plano 5 continua denso desde a r7, o q113 vem desde a r1, o quadro 0 vazio desde a r6, e agora há mais um corte seco onde havia continuidade. Mantive 9,0 porque a âncora diz '9 = padrão profissional, só detalhes de baixa gravidade', e é o caso: o único médio da rodada 4 (fechamento) foi resolvido, e nada novo passou de baixo. Se a mesa achar que os baixos persistentes somam um médio, o visual volta para 8,5.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

@@ -1,0 +1,82 @@
+{
+  "avaliador": "roteirista",
+  "veredito": "APROVA",
+  "evidencias_usadas": [
+    "auditoria/rodada-5/pacote.md",
+    "auditoria/rodada-4/pareceres/roteirista.json (o meu, para conferir problema por problema)",
+    "revisao/rodada-10/barra.md",
+    "revisao/rodada-10/evidencias/quadros/folha-r10.png",
+    "quadros/q372.png", "quadros/q420.png", "quadros/q572.png", "quadros/q590.png", "quadros/q612.png", "quadros/q630.png",
+    "quadros/q1010.png",
+    "audio/socios/tempos.json (sem mudança; take 2)"
+  ],
+  "acompanhamento_rodada_4": [
+    {"problema": "Fala rápida (benefícios 2,74 p/s, ≈3,2 na 1ª frase; ganho 3,04 p/s) e 'preço de sócio' completo por ≈6–8 quadros", "situacao": "em parte", "prova": "A parte do texto foi resolvida: q420 mostra 'E o sócio paga / preço de sócio' inteira; a frase segura até 422 e sai até 428; em q430 'em todo' já entrou em 'todo'. 'preço de sócio' fica completa por ≈9–15 quadros, contra 6. A parte da voz não mudou: é o take 2."},
+    {"problema": "'− tarifas' pequeno e apagado (único registro do custo)", "situacao": "resolvido", "prova": "q630: '− tarifas' em 54 px, peso 700, tinta escura, no mesmo peso visual de 'taxa de 10%'."},
+    {"problema": "Luz nascendo em cima dos dígitos do 'R$ 12,00'", "situacao": "resolvido", "prova": "q590: o ponto de luz nasce à direita do '12,00' e o valor fica legível."},
+    {"problema": "Dois destaques no resultado ('8 a 10%' e 'da torcida' azul)", "situacao": "não resolvido", "prova": "folha-r10, q700: 'da torcida' continua em azul grande sob a caixa amarela."},
+    {"problema": "Planos 5 e 6 com telas cheias (herói dividindo o quadro)", "situacao": "em parte", "prova": "q372: a câmera chega perto (k 0,92) e 'Você está em dia' vira o maior bloco do quadro, mas 'SEU PRÓXIMO EVENTO' e 'SEU PLANO' continuam inteiros abaixo. O plano 6 (q420) não mudou."}
+  ],
+  "o_que_mudou_alem_do_que_pedi": [
+    "Melhorou: 'Acabou a ~~lista~~ de CPF.' (q572). Riscar 'lista', e não 'CPF', diz o que acabou (a lista, não a identificação). Agora a palavra que muda o sentido é a destacada (regra 1).",
+    "Melhorou: a cena do dinheiro parte de R$ 120 + R$ 12 (q612), e 'taxa de 10%' agora é 10% do que está na tela. A conta fecha no mudo.",
+    "Piorou um pouco: sem o toque no card do evento, o caminho do produto tem um corte seco (quadro 376) de 'Você está em dia' para a compra. A voz ('E o sócio paga preço de sócio em todo evento') explica o salto, e o toque antigo levava a uma tela que o produto não abre. A troca é certa, mas a continuidade perde um elo. Baixa."
+  ],
+  "notas": {"gancho": 9.0, "clareza": 8.75},
+  "justificativa": {
+    "gancho": {
+      "natureza": "hipotese",
+      "texto": "Sem mudança desde a r9: 'torcedores' em ≈136 px sobre a arquibancada que se enche (0,5 s), placas azuis dentro de 1,5 s e 'sócios?' em azul no mesmo tamanho. Tela e voz dizem o mesmo, e o loop fecha na arquibancada acesa.",
+      "por_que_nao_e_10": "A fala do gancho continua sem número nem perda explícita (copy aprovada), e o quadro 0 ainda não tem texto.",
+      "metrica_que_confirma": "retenção nos 3 s e taxa de pulo (meta ≥ 60% nos 3 s). Abaixo de 55%, a nota cai."
+    },
+    "clareza": {
+      "natureza": "execucao",
+      "texto": "Os baixos que eu tinha apontado na r4 foram quase todos resolvidos: '− tarifas' legível (q630), luz fora do valor (q590) e 'preço de sócio' com tempo de leitura (q420). Duas mudanças que outras cadeiras pediram também ajudam a clareza: 'lista' riscada em vez de 'CPF' (q572) e a cena do dinheiro partindo de R$ 120 + R$ 12, com a conta dos 10% fechando na tela (q612). No mudo, a peça se entende de ponta a ponta, e a oferta é um caminho, não um número solto.",
+      "por_que_nao_e_10": "Sobra a fala rápida do take 2 (benefícios ≈3,2 p/s na 1ª frase; ganho 3,04 p/s). No mudo ela não atrapalha mais (o texto da frase tem tempo de leitura), mas com som segue corrida. Isso continua sendo o problema médio que me impede de dar 9. Somam-se baixos: o corte seco em 376, os dois destaques em q700 e o plano 5 ainda com três cards."
+    }
+  },
+  "pontos_fortes": [
+    "'Acabou a ~~lista~~ de CPF.' (q572): o destaque está na palavra que muda o sentido.",
+    "Caminho do dinheiro que fecha a conta na tela: R$ 120 (ingresso → paga o evento) + R$ 12 (taxa de 10%) → − tarifas → 8 a 10% no caixa da torcida (q612–q700).",
+    "'preço de sócio' agora fica inteiro na tela com tempo de leitura (q420).",
+    "Fechamento na mesma linguagem do resto: 'Você só paga quando / estiver NO AR.' com um destaque e 'LINK NA BIO' em botão (q1010)."
+  ],
+  "problemas": [
+    {
+      "descricao": "A fala do take 2 continua acima de ~2,6 p/s em benefícios (2,74; ≈3,2 na 1ª frase) e em ganho (3,04). No mudo está resolvido pelo texto de frase; com som, segue corrida.",
+      "gravidade": "média",
+      "criterio": "clareza",
+      "evidencia": "tempos.json (benefícios 12,30–19,60 s; ganho 19,60–24,20 s)",
+      "correcao": "Take 3 (com o dono): cortar 'direto no celular' e regenerar 'benefícios' e 'ganho' em Speed 1,0 (≈2,46 e ≈2,75 p/s; total ≈34,0 s), refazendo frases.ts pelos tempos novos."
+    },
+    {
+      "descricao": "Corte seco de 'Você está em dia' para a compra: o caminho do produto perde um elo (necessário, porque o toque no card não leva à compra no produto).",
+      "gravidade": "baixa",
+      "criterio": "clareza",
+      "evidencia": "q372 → corte em 376 → q380",
+      "correcao": "Quadros 368–376: dar ao corte uma ponte verdadeira, com a câmera descendo até o card 'SEU PLANO', na linha 'Preço de sócio em todos os eventos' (é texto real da tela), e o corte entrando na compra sobre essa linha. Sem toque, sem prometer navegação que não existe."
+    },
+    {
+      "descricao": "Dois destaques no resultado ('8 a 10%' na caixa amarela e 'da torcida' em azul grande), contra a regra 1 da referência.",
+      "gravidade": "cosmética",
+      "criterio": "clareza",
+      "evidencia": "q700",
+      "correcao": "Quadros 660–724: 'no caixa da torcida' numa linha, Archivo 700 em tinta escura, sem azul."
+    },
+    {
+      "descricao": "O plano 5 ainda mostra três cards ('em dia', próximo evento, plano com benefícios) quando o herói é 'Você está em dia'.",
+      "gravidade": "baixa",
+      "criterio": "clareza",
+      "evidencia": "q372",
+      "correcao": "Quadros 355–375: subir o k de 0,92 para ≈1,10, centrado em 'Você está em dia', deixando 'SEU PLANO' fora do quadro."
+    }
+  ],
+  "riscos": [
+    "No pouso (q1010), 'Cadastre sua TORCIDA' não está mais no quadro final: só a marca, a garantia e 'LINK NA BIO'. Quem chega no fim não lê a ação. Fica com as cadeiras de cta; registro.",
+    "O gancho continua sem número na fala. Se a retenção nos 3 s ficar abaixo da média do perfil, a próxima peça precisa abrir com um número.",
+    "Não ouço: não julgo a pausa nem o impacto em 627–636."
+  ],
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

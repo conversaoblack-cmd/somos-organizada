@@ -1,0 +1,92 @@
+{
+  "avaliador": "estrategia-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Publicar só com: (1) capa escolhida e registrada na entrega com o quadro da r10: q700 ou t023.5 ('8 a 10%' + 'no caixa da torcida' inteiro) ou t003.5 ('E quantos são sócios?'). O 'quadro 690' da entrega é numeração da r7; na r10, t023.0 ainda não tem 'da torcida'. Nunca a miniatura padrão (quadro 0, arquibancada sem texto). (2) entrega.md e Drive apontando para out/socios-r10.mp4 (hoje: socios-r8.mp4, linhas 3 e 33). (3) licença comercial da voz confirmada pelo dono (linha 94). (4) link da bio para https://somosorganizada.com.br/cadastro testado e equipe escalada para aprovar vídeos de verificação e perguntar 'como conheceu' (linhas 63–65; falta cumprir).",
+  "evidencias_usadas": [
+    "campanhas/2026-12-20-socios/auditoria/rodada-5/pacote.md",
+    "campanhas/2026-12-20-socios/auditoria/rodada-4/pareceres/estrategia-review.json (o meu próprio parecer)",
+    "campanhas/2026-12-20-socios/revisao/rodada-10/barra.md",
+    "campanhas/2026-12-20-socios/revisao/rodada-10/evidencias/quadros/folha-r10.png (q345–q1010)",
+    "campanhas/2026-12-20-socios/revisao/rodada-10/evidencias/quadros/q630.png",
+    "campanhas/2026-12-20-socios/revisao/rodada-10/evidencias/quadros/q1010.png",
+    "campanhas/2026-12-20-socios/revisao/rodada-10/evidencias/folha.png (t000.0–t033.5)",
+    "campanhas/2026-12-20-socios/entrega.md (busca por render, capa, 8 a 10%, licença, painel, equipe; linhas 60–84 lidas)",
+    "campanhas/2026-12-20-socios/referencia-editorial.md (rodada 4; não mudou)",
+    "rodadas anteriores (não mudaram): audio/socios/tempos.json, 01-briefing.md, 03-copy.md, conhecimento/verdade-do-produto.md, conhecimento/publico.md, auditoria/rubrica.md"
+  ],
+  "revisao_da_rodada_anterior": [
+    {
+      "problema": "Nenhuma capa escolhida; miniatura padrão = quadro 0 (baixa)",
+      "status": "não resolvido (e a referência de quadro ficou velha)",
+      "prova": "entrega.md linhas 68–69 iguais: 'a mesa se dividiu', 'sem capa escolhida, a miniatura é o quadro 0'. O 'quadro 690' citado é da r7; na r10 o t023.0 mostra '8 a 10% / no caixa' sem 'da torcida' (folha.png), e o quadro completo é o q700 / t023.5."
+    },
+    {
+      "problema": "A base do '8 a 10%' não fechava no teto: 'cada pagamento' ancorado em R$ 132 (baixa)",
+      "status": "resolvido",
+      "prova": "q596–q620 / t020.5: a cena parte do preço, com R$ 120 e R$ 12 subindo do resumo e o total sumindo junto com ele. q630: 'R$ 12 / taxa de 10%' ao lado de 'R$ 120 / ingresso → paga o evento', ou seja, 10% do que está na tela; '− tarifas' sai dos R$ 12. A conta que o tesoureiro faz agora fecha. O post (linha 44) continua 'de cada pagamento', o que é aceitável com o vídeo coerente."
+    },
+    {
+      "problema": "Saiu a escala do caixa e a tela da diretoria (baixa)",
+      "status": "em parte",
+      "prova": "Vídeo igual (sem painel). entrega.md linhas 76–77: a resposta pronta para comentários agora cita 'o que sobra fica no caixa da torcida, que a diretoria acompanha no painel'. O texto do post não ganhou a linha do painel."
+    },
+    {
+      "problema": "Condições de publicação (render certo, licença, link da bio, equipe)",
+      "status": "não resolvido",
+      "prova": "entrega.md: render 8 (linhas 3 e 33), licença 'a confirmar' (94), link e equipe listados (63–65) mas não cumpridos."
+    }
+  ],
+  "o_que_piorou": [
+    "O pouso (a imagem que fica) perdeu a ação. Na r9, 'CADASTRE SUA TORCIDA' ficava até o fim. Na r10, 'Cadastre sua torcida' vive cerca de 1,5 s (t029.5–t030.5) e é trocada pela garantia: de t031.5 ao fim (q1010) o quadro diz 'SOMOS ORGANIZADA · Você só paga quando estiver no ar. · LINK NA BIO', e não diz o que fazer no link. O botão 'LINK NA BIO' (contorno amarelo, 48 px) compensa boa parte, porque o destino ficou muito mais forte que na r9. Gravidade baixa.",
+    "Na jornada, o corte seco de 'Você está em dia' para a compra (376) tira o elo 'tocou no evento → comprou' (correção exigida pelo produto, que era fato errado). Para o objetivo, a perda é pequena: a sequência adesão → em dia → preço de sócio continua legível (t011.0–t019.0)."
+  ],
+  "notas": {"objetivo": 9.0},
+  "justificativa": {
+    "objetivo": {
+      "natureza": "hipotese",
+      "texto": "A prova central do objetivo ficou mais sólida. O caminho do dinheiro agora parte do preço (R$ 120 + R$ 12, 'taxa de 10%' de verdade, '− tarifas' legível), e o '8 a 10% no caixa da torcida' (q700) sai de uma conta que fecha. É a hipótese do briefing posta em imagem, sem imprecisão para o tesoureiro achar. 'Acabou a lista de CPF' riscando 'lista' (q572) vende o fim do trabalho, não o fim da identificação, o que é melhor para a diretoria. O destino da ação virou botão ('LINK NA BIO', q1010), o elemento mais acionável que a peça já teve. Sem verba paga, custo marginal perto de zero. Mantenho 9 e não subo: a capa continua sem escolha, a escala do caixa não voltou ao post, e o pouso final perdeu o 'cadastre'. São três pontos baixos, a âncora 9.",
+      "por_que_nao_e_10": "(a) Capa não escolhida; a miniatura padrão (quadro 0) é a imagem mais fraca, no passo perfil → link da bio. (b) O pouso não nomeia a ação: 'Você só paga quando estiver no ar' + 'LINK NA BIO', sem 'Cadastre sua torcida'. (c) A escala do caixa (total do mês) só aparece na resposta de comentário, não no post. (d) O ganho continua aos 20–24 s de 33,9 s (voz e duração do dono), e só a retenção mostra se o público chega lá.",
+      "metrica_que_confirma": "Retenção aos 20 s (quadro 596, início do caminho do dinheiro) ≥ 45% e toques no link da bio ≥ 1% das contas alcançadas confirmam o 9. Cadastros de torcida em 7 dias acima da semana anterior, com 'como conheceu' = Instagram, sustentam acima de 9. Toques na bio < 0,5% ou retenção aos 20 s < 40% derrubam para 8."
+    }
+  },
+  "pontos_fortes": [
+    "Caminho do dinheiro que fecha a conta: R$ 120 paga o evento, R$ 12 é a taxa de 10%, saem as tarifas, sobram 8 a 10% no caixa (q604–q700).",
+    "'LINK NA BIO' como botão centrado e amarelo (q960–q1010): o destino é a coisa mais clara do fechamento.",
+    "'Acabou a lista de CPF' com 'lista' riscada (q572): promete menos trabalho para a diretoria, sem sugerir que o sócio deixa de ser identificado.",
+    "Taxa visível antes de pagar no resumo real (t019.5): responde à objeção 'taxa escondida'.",
+    "Jornada do torcedor no mesmo aparelho e agora fiel ao produto (sem o toque que levava ao lugar errado)."
+  ],
+  "problemas": [
+    {
+      "descricao": "Capa não escolhida; a entrega cita quadros de render antigo e, sem escolha, a miniatura é o quadro 0 (arquibancada sem texto).",
+      "gravidade": "baixa",
+      "criterio": "objetivo",
+      "evidencia": "entrega.md linhas 68–69; folha.png r10: t000.0 sem texto, t023.0 incompleto, t023.5/q700 completo.",
+      "correcao": "Na entrega, trocar por 'Capa: q700 da r10 (8 a 10% no caixa da torcida)' ou 't003.5 da r10 (E quantos são sócios?)', escolhida pelo dono antes de publicar."
+    },
+    {
+      "descricao": "O pouso final não nomeia a ação: depois de t031.5 o quadro mostra a garantia e o botão, sem 'Cadastre sua torcida'.",
+      "gravidade": "baixa",
+      "criterio": "objetivo",
+      "evidencia": "q1010 / t033.0–t033.5: 'Você só paga quando estiver no ar.' + 'LINK NA BIO'; 'Cadastre sua torcida' só em t029.5–t030.5.",
+      "correcao": "Quadros 945–1018: texto do botão 'CADASTRE PELO LINK NA BIO' (mesmo contorno amarelo, 48 px, peso 800; alargar o botão). Não muda a frase de cena nem a voz e põe ação + destino no quadro que fica."
+    },
+    {
+      "descricao": "A escala do caixa (o total do mês) só está na resposta de comentário; o post fala do ganho por pagamento e não do acúmulo que a hipótese do briefing pede.",
+      "gravidade": "baixa",
+      "criterio": "objetivo",
+      "evidencia": "entrega.md linha 44 (post) × linhas 76–77 (nota de comentário).",
+      "correcao": "No post, depois da frase do caixa (linha 44): 'No painel, a diretoria vê o caixa do mês somando a cada venda.'"
+    }
+  ],
+  "riscos": [
+    "Publicar o render errado: entrega aponta para a r8, sem o caminho do dinheiro nem a correção do veto.",
+    "'8 a 10%' depende da tarifa do meio de pagamento; no cartão a sobra pode ficar abaixo de 8% (nota de comentário já prevê).",
+    "Atribuição fraca: sem ?src= e sem campo 'como conheceu'; depende da equipe perguntar.",
+    "'O que era custo, agora é receita' pode ser lido como 'a plataforma se paga'.",
+    "Publicar antes de confirmar a licença comercial da voz.",
+    "Fila de vídeos de verificação parados em Solicitações esfria a diretoria convencida."
+  ],
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

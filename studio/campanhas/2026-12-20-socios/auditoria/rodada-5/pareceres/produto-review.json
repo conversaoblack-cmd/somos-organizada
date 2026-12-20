@@ -1,0 +1,90 @@
+{
+  "avaliador": "produto-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "O veto da rodada 4 cai: o toque no card 'Seu próximo evento' e o Z nele saíram (q345, q366, q372 → corte seco em q380). Fica a condição de sempre: antes de publicar, o link da bio do @somosorganizada precisa apontar para https://somosorganizada.com.br/cadastro (entrega.md, 'Para publicar', item 3; a rota existe em web/src/App.tsx:198). O fechamento agora tem um botão 'LINK NA BIO' em destaque, e publicar sem o link certo vira veto.",
+  "evidencias_usadas": [
+    "auditoria/rodada-5/pacote.md",
+    "auditoria/rodada-4/pareceres/produto-review.json (o meu próprio parecer)",
+    "revisao/rodada-10/evidencias/quadros/q345.png",
+    "revisao/rodada-10/evidencias/quadros/q366.png",
+    "revisao/rodada-10/evidencias/quadros/q372.png",
+    "revisao/rodada-10/evidencias/quadros/q380.png",
+    "revisao/rodada-10/evidencias/quadros/q572.png",
+    "revisao/rodada-10/evidencias/quadros/q596.png",
+    "revisao/rodada-10/evidencias/quadros/q612.png",
+    "revisao/rodada-10/evidencias/quadros/q630.png",
+    "revisao/rodada-10/evidencias/quadros/q640.png",
+    "revisao/rodada-10/evidencias/quadros/q880.png",
+    "revisao/rodada-10/evidencias/quadros/q935.png",
+    "revisao/rodada-10/evidencias/quadros/q960.png",
+    "revisao/rodada-10/evidencias/quadros/q1010.png",
+    "revisao/rodada-10/evidencias/frames/t030.0.png",
+    "fatos de produto já conferidos na rodada 4 e não reabertos: Carteirinha.tsx:526-531, 726-728; CheckoutIngresso.tsx:342-352; CheckoutSocio.tsx:331-332; PainelSocio.tsx:92, 122"
+  ],
+  "acompanhamento_rodada_4": [
+    {"problema": "VETO: o toque em 'Seu próximo evento · Caravana para a Final' levava à compra; no produto ele abre o QR do ingresso já comprado", "status": "resolvido", "prova": "q345, q366 e q372: nenhuma bolinha de toque; a câmera chega perto de 'Você está em dia' e não do card. Em q380 há corte seco para a compra, sem relação de causa. O SFX do toque saiu do mix, segundo o pacote; não ouvi, porque o estúdio não ouve áudio."},
+    {"problema": "A adesão salta do toque em 'Quero este plano' para o sucesso", "status": "não resolvido", "prova": "Plano 3 inalterado (pacote: 'Não mudou: telas'); toque em 'Quero este plano' e depois 'Agora você é sócio!'. Elisão com a ordem certa."},
+    {"problema": "'LINK NA BIO' pequeno e cinza, entrando aos 31,7 s", "status": "resolvido", "prova": "q960 e q1010: botão centrado com contorno amarelo e texto branco em negrito (48 px), em y ≈ 1190, abaixo da garantia. É o elemento de ação mais legível do fechamento."}
+  ],
+  "piorou": [
+    {"descricao": "No pouso final, a ação e o destino não aparecem juntos. Pela regra 1 da referência, a frase sai inteira, e 'Cadastre sua torcida' (t030.0) sai antes de 'Você só paga quando estiver no ar' (q935). Os últimos ~2 s (q960–q1010) ficam com logo + garantia + 'LINK NA BIO', sem o verbo da ação. Na r7 'CADASTRE SUA TORCIDA' ficava até o fim. Quem chega ao fim vê o link sem ler o que fazer lá (a voz disse, mas a peça é para assistir sem som).", "evidencia": "t030.0 ('Cadastre sua torcida') → q935 ('Você…') → q1010 (sem 'Cadastre')"}
+  ],
+  "residuos_do_veto": "O toque saiu, mas a inconsistência de estado continua visível de uma cena para a outra. A carteirinha mostra 'Ingressos 1' e 'SEU PRÓXIMO EVENTO · Caravana para a Final' (q366, q372), e logo depois vem a compra da mesma Caravana com 'Preço de sócio liberado' (q380). No produto, quem já tem o ingresso de sócio do evento veria 'Você já usou o preço de sócio neste evento' (CheckoutIngresso.tsx:351-352). Sem o toque, os dois momentos deixam de ser causa e efeito e passam a ser cenas separadas, então não é mais caminho errado. Só um espectador muito atento reconstrói a contradição. Registro como baixa, com a correção completa da rodada 4: regravar a carteirinha antes da compra.",
+  "notas": {"clareza": 9.2, "fidelidade": 9.0, "cta": 9.0},
+  "justificativa": {
+    "clareza": {
+      "natureza": "execucao",
+      "texto": "Sem o toque falso, o caminho mostrado é só o que o produto faz: plano, toque, sucesso, 'Ver minha carteirinha', carteirinha, 'em dia' e, por corte, a compra com preço de sócio. A frase fica em cima e o celular embaixo, sem cobrir preço (q572). O caminho do dinheiro ficou mais exato: parte das duas linhas do resumo (R$ 120 e R$ 12, q596–q612), então 'taxa de 10%' é 10% do que está na tela. '− tarifas' está legível (q630) e o resultado é '8 a 10%' (q640). Para o diretor leigo, é a sequência mais fácil de seguir das 5 rodadas.",
+      "por_que_nao_e_10": "A adesão continua saltando do toque para o sucesso. A carteirinha já chega rolada depois de 'Ver minha carteirinha'. E a contradição de estado entre a carteirinha (ingresso da Caravana já comprado, q372) e a compra da mesma Caravana com preço de sócio (q380) continua ali para quem prestar atenção. Todos de gravidade baixa."
+    },
+    "fidelidade": {
+      "natureza": "execucao",
+      "texto": "O motivo do veto saiu: nenhum elemento do produto faz o que não faz (q345–q380). As telas são reais e inteiras, a rolagem sintética continua dentro dos elementos fixos que o app tem, e os números do caminho do dinheiro são os da compra real (R$ 120 + R$ 12 de 10%). Não aparece nada de 'Comunicável: Não', faixa de teste, rótulo ou clube real.",
+      "por_que_nao_e_10": "Sobram três itens de gravidade baixa: a contradição de estado entre carteirinha e compra (q372 → q380), a elisão da adesão e a carteirinha que chega rolada. O rótulo 'ingresso → paga o evento' (q630) diz um destino do dinheiro que é decisão da diretoria, não regra do produto (os R$ 120 caem na conta da torcida). É coerente com a intenção do dono ('o ingresso só precisa pagar o evento'), mas não é recurso do sistema."
+    },
+    "cta": {
+      "natureza": "hipotese",
+      "texto": "O destino ficou forte: 'LINK NA BIO' é um botão de contorno amarelo, centrado, em negrito (q960, q1010), abaixo da garantia verdadeira 'Você só paga quando estiver NO AR.'. 'Cadastre sua TORCIDA' aparece antes como frase de cena (t030.0), com a voz. É um passo só, a oferta é verdadeira e /cadastro existe.",
+      "por_que_nao_e_10": "No pouso final, a ação 'Cadastre sua torcida' não está mais na tela junto com o link (q1010). O gesto pedido (cadastrar a torcida) continua sem ser mostrado. O link da bio continua pendente.",
+      "metrica_que_confirma": "cliques no link da bio ≥ 1% das contas alcançadas e cadastros de torcida em 7 dias (pergunta 'como conheceu'). Se os cliques ficarem abaixo de 1% com retenção média ≥ 50%, a nota cai."
+    }
+  },
+  "pontos_fortes": [
+    "O veto foi corrigido como pedi, no menor número de quadros, sem mexer em voz, copy nem caminho do dinheiro (q345–q380).",
+    "O caminho do dinheiro agora parte das duas linhas reais do resumo, e '10%' é 10% do valor na tela (q596–q640). É a explicação de caixa mais exata da peça.",
+    "O 'LINK NA BIO' virou um alvo claro (q1010).",
+    "Seguem os pontos das rodadas anteriores: telas reais e inteiras, frase em cima e celular embaixo, nada 'Comunicável: Não'."
+  ],
+  "problemas": [
+    {
+      "descricao": "Contradição de estado entre cenas: a carteirinha mostra o ingresso da Caravana já comprado ('Ingressos 1', 'Seu próximo evento'), e logo depois vem a compra da mesma Caravana com 'Preço de sócio liberado'. O produto mostraria 'Você já usou o preço de sócio neste evento'.",
+      "gravidade": "baixa",
+      "criterio": "fidelidade",
+      "evidencia": "q366, q372 → q380",
+      "correcao": "Correção completa: regravar socio-carteirinha antes de socio-ingresso (ordem na semente do estúdio), para a carteirinha não ter 'Ingressos 1' nem 'Seu próximo evento'. Correção rápida: nos quadros 355–375, segurar a câmera em 'Você está em dia' com k ≥ 1,1, de modo que o card 'Seu próximo evento' fique abaixo da borda do aparelho."
+    },
+    {
+      "descricao": "A adesão salta do toque em 'Quero este plano' para 'Agora você é sócio!', sem sinal dos passos. A ordem está certa; é elisão.",
+      "gravidade": "baixa",
+      "criterio": "clareza",
+      "evidencia": "plano 3 → plano 4 (toque no quadro 228, corte no 239)",
+      "correcao": "Dentro do Z (quadros 229–239), passe 3 a 4 quadros de 'adesao-conta.png' e 'adesao-pronto-para-assinar.png', ou registre a elisão como decisão do dono em decisoes.md."
+    },
+    {
+      "descricao": "No pouso final aparecem o link e a garantia, mas não a ação: 'Cadastre sua torcida' sai antes de 'Você só paga…' entrar.",
+      "gravidade": "baixa",
+      "criterio": "cta",
+      "evidencia": "t030.0 → q935 → q1010",
+      "correcao": "Quadros 952–1018: escrever dentro do botão 'CADASTRE SUA TORCIDA · LINK NA BIO', ou pôr uma linha 'Cadastre sua torcida' de 36 px logo acima do botão a partir do quadro 952. Assim ação e destino fecham juntos."
+    }
+  ],
+  "riscos": [
+    "O link da bio continua pendente, e o fechamento agora aponta para ele com um botão.",
+    "'ingresso → paga o evento' (q630): se alguém perguntar nos comentários, a resposta é que o dinheiro todo cai na conta da torcida e a diretoria decide. As notas da entrega.md ainda não têm essa linha.",
+    "O verde semântico do produto continua no 'em dia' (q366, q372). Não é cor de marca.",
+    "A rolagem sintética continua fiel desde que a câmera não desça até o fundo liso abaixo do card 'Seu plano'."
+  ],
+  "argumento_contra_meu_veredito": "Dá para dizer que a contradição de estado (ingresso da Caravana já comprado na carteirinha e, em seguida, a compra da mesma Caravana com preço de sócio) continua sendo um 'estado que o produto não mostraria', e que tirar o toque só escondeu a causa. Por esse raciocínio, o veto deveria continuar até regravar a carteirinha. Derrubo o veto porque a minha regra veta caminho errado: tela, botão ou ordem que o produto não permite. Sem o toque, cada tela é um estado real e verdadeiro no seu momento, e a sequência deixou de afirmar que uma leva à outra. A contradição só aparece para quem cruza 'Ingressos 1' e 'Seu próximo evento' com a compra seguinte, e não ensina ao diretor nenhum gesto falso. Por isso fica como problema baixo, com a correção completa registrada.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

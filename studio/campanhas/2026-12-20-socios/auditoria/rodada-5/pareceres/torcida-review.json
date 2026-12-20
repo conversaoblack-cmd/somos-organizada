@@ -1,0 +1,69 @@
+{
+  "avaliador": "torcida-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Só a que resta desde a rodada 1: o dono ouve o trecho da batucada de Felix Blume (39,493 a 83,150 s; na peça, quadros 163 a 1272) e confirma que não há canto, grito de puxador nem chamada reconhecível de bateria de torcida real, registrando em audio/LICENCAS.md. Se houver, entra audio/socios/trilha.wav (sintetizada) no lugar, sem mexer na voz. A condição do 'CPF' riscado, posta na rodada 4, foi cumprida (q572).",
+  "evidencias_usadas": [
+    "auditoria/rodada-5/pacote.md",
+    "auditoria/rodada-4/pareceres/torcida-review.json (o meu)",
+    "revisao/rodada-10/evidencias/quadros/q372.png",
+    "revisao/rodada-10/evidencias/quadros/q572.png",
+    "revisao/rodada-10/evidencias/quadros/q620.png",
+    "revisao/rodada-10/evidencias/quadros/q700.png",
+    "revisao/rodada-10/evidencias/quadros/q1010.png",
+    "das rodadas 1 a 4, sem reabrir: marca.md, publico.md, rubrica.md, jurisprudencia-do-dono.md, decisoes.md, briefing, direção de arte, copy, entrega.md, referencia-editorial.md, audio/LICENCAS.md, audio/socios/SOM.md"
+  ],
+  "notas": {"fidelidade": 9.0, "objetivo": 9.0},
+  "justificativa": {
+    "fidelidade": {
+      "natureza": "execucao",
+      "texto": "O problema médio que esta cadeira abriu na r9 foi corrigido. Agora 'lista' é a palavra grande e riscada, e 'de CPF.' fica em texto normal (q572): o que acabou é a planilha, e o CPF do sócio continua. O quadro não lê mais como 'sem identificação' nem serve de print fora de contexto. O resto segue: torcida fictícia (Guarda Violeta) sem rótulo na tela (H4); vocabulário de organizada ('Caravana para a Final', 'Preço de sócio liberado nos ingressos no seu nome', q372); sem clube real, rival, pirotecnia ou pessoa filmada; azul e amarelo da marca no caminho do dinheiro (q700) e no fechamento (q1010); verde só dentro do app.",
+      "por_que_nao_e_10": "A batucada ainda não foi ouvida, e esse é o item que dá veto nesta cadeira (média, pendente com o dono). Volto à nota das rodadas 1 a 3, quando só esse item estava aberto."
+    },
+    "objetivo": {
+      "natureza": "hipotese",
+      "texto": "Igual à r9 no que pesa para a arquibancada. O caminho do dinheiro presta contas na tela: R$ 120 do ingresso, agora 'ingresso → paga o evento', e R$ 12 da 'taxa de 10%', que agora fecha a conta do que está na tela (q620). Depois vêm as tarifas e '8 a 10%' 'no caixa da torcida' (q700). Responde à suspeita de 'caixa em cima do sócio' sem a palavra 'lucro'. O fechamento usa uma palavra em destaque e um botão 'LINK NA BIO' legível (q1010), o que ajuda a diretoria a dar o passo.",
+      "por_que_nao_e_10": "A diretoria continua sem aparecer conferindo o caixa: o painel saiu na r9 e não voltou. Os cartões do gancho sobem sem gente. 33,9 s continua longo para quem vê no mudo.",
+      "metrica_que_confirma": "Confirma: retenção média ≥ 50% (a cena clara do 19 ao 24 s deve segurar), cliques no link da bio ≥ 1% do alcance e cadastros de torcida em 7 dias (perguntando 'como conheceu'). Derruba: retenção nos 3 s abaixo de 60% ou comentários de torcedor contra a taxa em proporção relevante aos de diretoria."
+    }
+  },
+  "revisao_dos_problemas_da_rodada_4": [
+    {"problema": "'CPF' riscado lia como 'sem identificação' (média, fidelidade)", "situacao": "resolvido", "prova": "q572: 'Acabou a ~~lista~~ / de CPF.', risco só em 'lista' e 'CPF' em texto normal"},
+    {"problema": "Batucada sem confirmação de ouvido (média, fidelidade)", "situacao": "não resolvido", "prova": "pacote da rodada 5 ('Não mudou: ... trilha'); nenhuma confirmação do dono registrada"},
+    {"problema": "Diretoria não aparece conferindo o caixa (baixa, objetivo)", "situacao": "não resolvido (era opcional)", "prova": "q700: o caminho termina em '8 a 10% / no caixa da torcida', sem o rótulo 'Taxa de serviço (caixa)' do painel"},
+    {"problema": "Risco: cena clara com 'cara de banco'", "situacao": "igual, atenuado", "prova": "q620: 'ingresso → paga o evento' fala a língua da tesouraria; o fundo segue cinza-gelo"},
+    {"problema": "Risco: bandeirão azul e amarelo lido como cor de clube", "situacao": "igual (baixo)", "prova": "q1010, desfocado e escuro"}
+  ],
+  "o_que_piorou": "Nada no que esta cadeira olha. O mais perto disso: na pausa sem o toque (q355–375), a câmera chega perto de 'Você está em dia', e a barra verde de validade fica maior no quadro (q372). É uso permitido (status dentro do app, marca.md), mas por 0,7 s é a maior área de cor saturada do quadro.",
+  "pontos_fortes": [
+    "'Acabou a ~~lista~~ de CPF.' (q572): o destaque agora cai na palavra certa. O que acabou é o trabalho manual, não a identificação do sócio.",
+    "O caminho do dinheiro fecha a conta do que está na tela e fala como tesoureiro: 'ingresso → paga o evento', 'taxa de 10%' (q620), '8 a 10% no caixa da torcida' (q700).",
+    "Vocabulário de organizada nítido e verossímil, com a Guarda Violeta fictícia e sem rótulo (q372).",
+    "Fechamento limpo, só com cores da marca, e um passo claro ('LINK NA BIO', q1010).",
+    "Continua: sem verde de marca, sem rival, sem pirotecnia, sem clube real, sem pessoa filmada, sem 'lucro'."
+  ],
+  "problemas": [
+    {
+      "descricao": "Batucada de terceiros ainda sem a confirmação de ouvido de que não tem canto, grito de puxador ou chamada reconhecível de torcida real (cântico real dá veto; o estúdio não ouve).",
+      "gravidade": "media",
+      "criterio": "fidelidade",
+      "evidencia": "pacote da rodada 5 (trilha sem mudança); audio/socios/SOM.md (pendência do dono); a bateria entra no quadro 163",
+      "correcao": "Dono ouve 39,493 a 83,150 s da gravação e registra 'sem canto' em audio/LICENCAS.md (coluna 'Lida por / em'). Se houver voz ou chamada, montar só com audio/socios/trilha.wav do quadro 163 ao 1272."
+    },
+    {
+      "descricao": "A diretoria não aparece conferindo o caixa: o caminho do dinheiro termina no número, não no lugar onde a diretoria vê o dinheiro.",
+      "gravidade": "baixa",
+      "criterio": "objetivo",
+      "evidencia": "q700",
+      "correcao": "Opcional, sem mudar a voz: abaixo de 'da torcida' (≈ q700), o rótulo real do painel 'Taxa de serviço (caixa)' em tinta escura, 40 px, como destino do valor."
+    }
+  ],
+  "riscos": [
+    "Barra verde de validade maior no quadro na pausa (q372). Uso permitido, dentro do app. Não pede mudança.",
+    "Cena clara toda em cinza-gelo (19 a 24 s): o trecho com mais 'cara de banco'. Medir a retenção nesse trecho.",
+    "Bandeirão do fechamento em faixas azul e amarelo pode ser lido como cor de clube. Risco baixo: desfocado e escuro.",
+    "A licença comercial da ElevenLabs (voz) segue pendente com o dono. Não é critério desta cadeira, mas impede publicar.",
+    "Não confirmei de forma independente se existe uma torcida real chamada 'Guarda Violeta'. Confio na busca registrada em 02-direcao-de-arte.md."
+  ],
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}
