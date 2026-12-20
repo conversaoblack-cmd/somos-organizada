@@ -1,0 +1,88 @@
+{
+  "avaliador": "estrategia-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "As mesmas da rodada 1, nenhuma cumprida ainda: (1) link da bio do @somosorganizada apontando para https://somosorganizada.com.br/cadastro e testado no celular antes do post; (2) licença comercial da ElevenLabs (voz Lucas Z) confirmada pelo dono; (3) entrega.md e a pasta do Drive apontando para o render que for aprovado (hoje out/socios-r6.mp4; o entrega.md ainda cita socios-r3.mp4 nas linhas 3 e 9); (4) equipe escalada para assistir e aprovar os vídeos de verificação nos 7 dias seguintes ao post.",
+  "evidencias_usadas": [
+    "campanhas/2026-12-20-socios/auditoria/rodada-2/pacote.md",
+    "campanhas/2026-12-20-socios/auditoria/rodada-1/pareceres/estrategia-review.json (o meu próprio parecer)",
+    "campanhas/2026-12-20-socios/revisao/rodada-6/evidencias/folha.png",
+    "campanhas/2026-12-20-socios/revisao/rodada-6/barra.md",
+    "campanhas/2026-12-20-socios/revisao/rodada-6/qc.json",
+    "campanhas/2026-12-20-socios/entrega.md (busca por render, capa, verificação e link na bio)",
+    "audio/socios/tempos.json (rodada 1; voz não mudou)",
+    "campanhas/2026-12-20-socios/01-briefing.md e 03-copy.md (rodada 1; não mudaram)",
+    "conhecimento/verdade-do-produto.md e conhecimento/publico.md (rodada 1)",
+    "auditoria/rubrica.md (rodada 1)"
+  ],
+  "revisao_da_rodada_anterior": [
+    {
+      "problema": "Fechamento sem o destino do CTA ('link na bio') na tela nem na voz (média)",
+      "status": "não resolvido",
+      "prova": "folha.png r6, t029.5–t033.5 (quadros 885–1005): logo + 'CADASTRE SUA TORCIDA' sobre o bandeirão desfocado, legenda 'Você só paga quando estiver no ar'; nenhum 'link na bio'. Ficou fora desta correção por decisão do dono; continuo pontuando o que vejo."
+    },
+    {
+      "problema": "Ganho (8 a 10%) chega aos 21 s; capa no quadro 690 e ganho na 2ª linha do post (baixa)",
+      "status": "não resolvido",
+      "prova": "Voz e tempos iguais (ganho 19,6–24,2 s; folha r6 t021.5–t024.0). entrega.md não traz capa definida e o texto do post não mudou. Efeito indireto a favor: o gancho com movimento desde o quadro 0 (t000.0–t001.5) pode segurar mais gente até os 21 s, mas isso é hipótese do gancho, não correção deste problema."
+    },
+    {
+      "problema": "Atrito do vídeo de verificação não previsto nas notas de resposta aos comentários (baixa)",
+      "status": "não resolvido",
+      "prova": "entrega.md sem menção a vídeo de verificação (busca por 'verifica' sem resultado)."
+    },
+    {
+      "problema": "Condição: entrega.md apontando para o render certo",
+      "status": "não resolvido",
+      "prova": "entrega.md linhas 3 e 9 ainda citam studio/out/socios-r3.mp4; o render em avaliação é o r6."
+    }
+  ],
+  "notas": {"objetivo": 8.0},
+  "justificativa": {
+    "objetivo": {
+      "natureza": "hipotese",
+      "texto": "A peça continua servindo ao objetivo do briefing (F com D, diretoria, uma ação), sem verba paga. A correção mexeu em gancho e visual e trouxe dois ganhos que tocam o objetivo: (a) o amarelo da legenda agora marca só as palavras de ganho ('preço de sócio', '8 a 10%', 'receita', 'torcida'), o que deixa a mensagem de dinheiro legível no mudo; (b) a frente da carteirinha ('GUARDA VIOLETA · SÓCIO OFICIAL', t010.0–t010.5) mostra o que o torcedor ganha ao virar sócio, que é o argumento velado de 'mais sócios'. Os dois ajudam o funil, mas nenhum dos meus problemas foi corrigido, e o médio (destino do CTA) segura a nota na âncora 8.",
+      "por_que_nao_e_10": "O fechamento continua pedindo 'CADASTRE SUA TORCIDA' sem dizer onde (t029.5–t033.5), e o ganho que mais vende para a diretoria só chega aos 21 s de 33,9 s, sem capa nem post que o antecipem. Não subo a nota pelo gancho melhor: o efeito dele no objetivo depende da curva de retenção, que só o post publicado mostra.",
+      "metrica_que_confirma": "Toques no link da bio ≥ 1% das contas alcançadas e cadastros de torcida nos 7 dias acima da semana anterior confirmam o 8. Retenção aos 21 s ≥ 45% (antes do '8 a 10%') justificaria subir para 8,5 numa próxima peça com este formato. Retenção abaixo de 40% aos 21 s ou toques na bio < 0,5% derrubam para 7."
+    }
+  },
+  "pontos_fortes": [
+    "Amarelo só nas palavras de ganho: a hierarquia da legenda agora conta a oferta para quem assiste no mudo.",
+    "Carteirinha de frente (t010.0–t010.5) dá corpo ao benefício do sócio, que sustenta o objetivo velado de mais sócios.",
+    "Gancho com movimento desde o quadro 0 (cartões subindo fileira a fileira) aumenta a chance de o público chegar ao ganho e ao CTA.",
+    "Fechamento com bandeirão desfocado (t028.0–t033.5) deixa de ser tela preta chapada no momento do pedido.",
+    "Público, ação única, reversão de risco verdadeira e custo marginal baixo continuam como na rodada 1."
+  ],
+  "problemas": [
+    {
+      "descricao": "O fechamento não mostra nem fala o destino do CTA: 'CADASTRE SUA TORCIDA' sem 'link na bio'. Para peça de aquisição, o próximo passo fica só no texto do post. Não resolvido desde a rodada 1 (fora desta correção por decisão do dono).",
+      "gravidade": "media",
+      "criterio": "objetivo",
+      "evidencia": "folha.png r6, t029.5–t033.5 (quadros 885–1018).",
+      "correcao": "Quadros 960–1018: abaixo de 'CADASTRE SUA TORCIDA', linha 'LINK NA BIO' em Archivo, mesma altura de caixa da linha de cima, branco, dentro da zona inferior (y ≤ 1250 px). Está no fechamento, então não fere H4."
+    },
+    {
+      "descricao": "A oferta (8 a 10% no caixa) chega aos 21 s de 33,9 s e nada fora do play a antecipa. Não resolvido.",
+      "gravidade": "baixa",
+      "criterio": "objetivo",
+      "evidencia": "folha.png r6, t021.5–t024.0; entrega.md sem capa definida e com o texto do post igual.",
+      "correcao": "Capa do Reels = quadro 690 do r6 (t023.0, '8 A 10% NO CAIXA DA TORCIDA'). No texto do post, 2ª linha: 'Cada pagamento deixa de 8 a 10% no caixa da torcida.' (antes do 'mais')."
+    },
+    {
+      "descricao": "Atrito do funil fora da peça: o cadastro termina com vídeo de verificação na sede e aprovação manual; as notas de resposta aos comentários não preparam a diretoria. Não resolvido.",
+      "gravidade": "baixa",
+      "criterio": "objetivo",
+      "evidencia": "entrega.md, seção 'Notas para quem responde comentários': sem menção ao vídeo de verificação.",
+      "correcao": "Acrescentar às notas: 'O cadastro pede um vídeo curto gravado na sede, para ninguém se passar pela sua torcida.' Não pôr no vídeo."
+    }
+  ],
+  "riscos": [
+    "entrega.md ainda manda subir socios-r3.mp4 ao Drive: risco real de publicar o render errado, sem as correções de gancho e visual.",
+    "Atribuição fraca: sem ?src= e sem campo 'como conheceu' no cadastro (conferido na rodada 1); a equipe precisa perguntar na aprovação.",
+    "'O que era custo, agora é receita' pode ser lido como 'a plataforma se paga'; para torcida pequena não se paga. Resposta pronta para comentários, sem citar preço.",
+    "Comentários de torcedor ('então eu pago 10% a mais'); resposta pronta.",
+    "Publicar antes de confirmar a licença comercial da voz.",
+    "Fila de vídeos de verificação parados em Solicitações esfria a diretoria convencida."
+  ],
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

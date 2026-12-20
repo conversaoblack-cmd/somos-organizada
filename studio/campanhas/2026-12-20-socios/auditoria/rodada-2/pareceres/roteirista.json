@@ -1,0 +1,74 @@
+{
+  "avaliador": "roteirista",
+  "veredito": "APROVA",
+  "evidencias_usadas": [
+    "auditoria/rodada-2/pacote.md",
+    "auditoria/rodada-1/pareceres/roteirista.json (o meu, para conferir problema por problema)",
+    "revisao/rodada-6/barra.md",
+    "revisao/rodada-6/evidencias/folha.png",
+    "rodada-6 frames/t000.0.png", "frames/t000.5.png", "frames/t001.0.png", "frames/t001.5.png", "frames/t002.0.png",
+    "frames/t003.0.png", "frames/t007.0.png", "frames/t008.5.png", "frames/t010.0.png", "frames/t013.0.png",
+    "frames/t013.5.png", "frames/t020.0.png", "frames/t031.0.png",
+    "audio/socios/tempos.json e audio/socios/falas.json (os mesmos da rodada 1; voz sem mudança)"
+  ],
+  "acompanhamento_rodada_1": [
+    {"problema": "Gancho sem dor/perda/número e sem interrupção de padrão em 0–1,5 s", "situacao": "em parte", "prova": "t000.0–t001.5: a arquibancada abre vazia e os cartões sobem fileira por fileira com a câmera andando. Há movimento desde o quadro 0, e a imagem 'conta' os torcedores junto com a pergunta. Continua monocromático: o contraste azul só chega a partir de t003.0 (a minha sugestão de antecipar as placas azuis para o quadro 30 não entrou). Dor, perda e número dependem da copy, que não mudou."},
+    {"problema": "Legenda sobre o par de preços no plano 6", "situacao": "resolvido", "prova": "t013.5: SOU SÓCIO R$ 120,00 × PÚBLICO R$ 150,00 e 'Preço de sócio liberado' ficam acima da legenda; 'preço' cai no vão entre 'Quantidade' e o resumo. t013.0: tela livre."},
+    {"problema": "Trechos acima de 2,6 p/s (benefícios 2,74; ganho 3,04) e página 'preço de sócio' completa por ≈8 quadros", "situacao": "não resolvido", "prova": "tempos.json igual ao da rodada 1 (voz fora da correção por decisão do dono). t013.5 mostra só 'preço'; 'de sócio' entra em 13,50–13,77 s e a página troca em ≈13,97 s."},
+    {"problema": "'Custo' da virada nunca mostrado", "situacao": "não resolvido", "prova": "copy e post sem mudança (24,4–26,4 s; 31,0–32,6 s)."},
+    {"problema": "Quadros do pacote desalinhados e quadro 0 ausente", "situacao": "resolvido", "prova": "t000.0 existe; t001.0 mostra 'a sua' (fala em 1,00 s) e t001.5 mostra 'tem?' (fala em 1,50 s); t009.5 ainda está no plano 4 e t010.0 no 5 (corte no quadro 289 = 9,63 s)."}
+  ],
+  "notas": {"gancho": 8.0, "clareza": 8.0},
+  "justificativa": {
+    "gancho": {
+      "natureza": "hipotese",
+      "texto": "Melhorou de verdade no ponto que dependia de execução. O quadro 0 já tem evento (cartões subindo e câmera andando), e a arquibancada que se enche fileira por fileira em 0–1,5 s é a imagem literal de 'Quantos torcedores a sua torcida tem?': a tela e a voz dizem o mesmo. A 2ª pergunta com as placas azuis (t003.0) e o payoff da arquibancada acesa em 24–27 s continuam fortes.",
+      "por_que_nao_e_10": "Entre 0 e 1,5 s ainda não há dor, perda nem número (copy aprovada, fora da correção), e tudo é cinza: o 1º quadro, que é a miniatura (t000.0), é uma arquibancada escura e quase vazia com 'Quantos'. A tensão (muitos × poucos sócios) só chega entre 2,3 e 3,5 s.",
+      "metrica_que_confirma": "taxa de pulo e retenção nos 3 s (meta do briefing: ≥ 60%). Se a curva despencar antes de 2,3 s, a ausência de tensão em 0–1,5 s se confirma. Retenção ≥ 60% derruba a minha ressalva."
+    },
+    "clareza": {
+      "natureza": "execucao",
+      "texto": "O problema de execução que eu tinha apontado foi resolvido: no plano 6, a prova (preços e aviso) fica livre da legenda (t013.5). Outras mudanças ajudaram a leitura no mudo: o plano 4 mostra o parágrafo inteiro ('A mensalidade será cobrada automaticamente no cartão', t008.5); o plano 5 abre na carteirinha 'GUARDA VIOLETA · SÓCIO OFICIAL' antes de 'Você está em dia' (t010.0); o card do caixa aparece inteiro com 'Total arrecadado' (t020.0). Uma ideia por plano e a voz complementando a tela continuam valendo.",
+      "por_que_nao_e_10": "Sobra um problema médio: a fala de benefícios (2,74 p/s; ≈3,2 p/s na 1ª frase) e a de ganho (3,04 p/s) seguem acima do limite, com a página 'preço de sócio' completa por ≈8 quadros. Sobra também um baixo: o 'custo' da virada nunca é mostrado. Os dois dependem de voz e copy, que ficaram fora da correção."
+    }
+  },
+  "pontos_fortes": [
+    "Gancho: a arquibancada se enche fileira por fileira durante 'Quantos torcedores a sua torcida tem?'. Há movimento desde o quadro 0, e a imagem ilustra a pergunta (t000.0–t001.5).",
+    "A 2ª pergunta com poucas placas azuis (t003.0) e a arquibancada inteira acesa em 24–27 s fecham o loop do gancho.",
+    "Plano 6: a prova R$ 120,00 × R$ 150,00 e 'Preço de sócio liberado' ficam inteiras acima da legenda (t013.5).",
+    "Plano 5: a carteirinha 'SÓCIO OFICIAL' (t010.0) dá corpo ao 'sócio' antes de 'Você está em dia'.",
+    "O amarelo da legenda ficou só nas palavras de ganho ('preço', '8 a 10%', 'receita', 'torcida'): um destaque por ideia.",
+    "Pacote com quadros no tempo exato: dá para conferir a sincronia legenda × voz (t001.0, t001.5)."
+  ],
+  "problemas": [
+    {
+      "descricao": "O gancho segue sem dor, perda ou número em 0–1,5 s, e é todo cinza. O contraste muitos × poucos (as placas azuis) só chega a partir de 2,3 s. O 1º quadro (miniatura) é uma arquibancada escura e quase vazia.",
+      "gravidade": "média",
+      "criterio": "gancho",
+      "evidencia": "t000.0 (poucos cartões cinza, 'Quantos'), t001.5 (arquibancada cheia, toda cinza), t003.0 (primeiras placas azuis)",
+      "correcao": "Sem mexer na voz: acender as primeiras 3–5 placas azuis já entre os quadros 30 e 45, enquanto a arquibancada termina de encher, completando os ~3% em 'sócios?' (quadro ≈100). O azul que aparece no meio do cinza dentro de 1,5 s planta a pergunta antes de ela ser dita. Na miniatura (quadro 0), escolher a capa do Reels no quadro ≈95 (arquibancada cheia + placas azuis + 'sócios?'), já que o 1º quadro é quase vazio."
+    },
+    {
+      "descricao": "As falas de benefícios (20 palavras em 7,3 s = 2,74 p/s; a 1ª frase tem ≈3,2 p/s) e de ganho (14 palavras faladas em 4,6 s = 3,04 p/s) continuam acima de ~2,6 p/s. A página 'preço de sócio' fica completa por ≈8 quadros. Atenuantes: '8 A 10% NO CAIXA DA TORCIDA' fica 3,1 s na tela, e 'Preço de sócio liberado' aparece no plano 6 (t013.5) e na macro do plano 7.",
+      "gravidade": "média",
+      "criterio": "clareza",
+      "evidencia": "tempos.json (benefícios 12,30–19,60 s; ganho 19,60–24,20 s); t013.5 só com 'preço'",
+      "correcao": "Igual à rodada 1, por decisão do dono: cortar 'direto no celular' (repete 'pelo celular' de 6 s) e regenerar as falas 'benefícios' e 'ganho' em Speed 1,0 (≈2,46 e ≈2,75 p/s; total ≈34,0 s)."
+    },
+    {
+      "descricao": "A virada 'O que era custo, agora é receita' converte um custo que a peça não mostrou (as tarifas do Pix/cartão). Logo depois vem 'você só paga quando estiver no ar'.",
+      "gravidade": "baixa",
+      "criterio": "clareza",
+      "evidencia": "24,4–26,4 s e 31,0–32,6 s",
+      "correcao": "No texto do post, subir para logo depois do gancho a linha 'A taxa de serviço paga as tarifas do Pix e do cartão; o que sobra, de 8 a 10%, fica no caixa'."
+    }
+  ],
+  "riscos": [
+    "Over delivery continua faltando: a peça entrega produto, não um aprendizado que a diretoria leve sem cadastrar (copy v2 aprovada; registro, não pontuo).",
+    "CTA sem 'link na bio' na tela e com gesto diferente do mostrado (fora da correção; é das cadeiras de cta).",
+    "Sem a escolha de capa, a miniatura no perfil pode ser o quadro 0, quase vazio, o que enfraquece quem chega pelo grid.",
+    "O estúdio não ouve: não sei se 'de oito a dez por cento' soa embolado no take 2."
+  ],
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

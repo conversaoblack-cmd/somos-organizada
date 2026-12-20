@@ -1,0 +1,146 @@
+{
+  "avaliador": "motion-review",
+  "rodada": 2,
+  "render": "out/socios-r6.mp4",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "1) Plano 4 (q239–289): mostrar só a frase 'A mensalidade será cobrada automaticamente no cartão.' (2 linhas) dentro de x 120–960, com caixa-alta ≥ 34 px. Hoje o parágrafo inteiro vai de x≈106 a 974 (sai da zona essencial nos dois lados) e tem ≈27 px. 2) Plano 5 (q316–375): tirar o retângulo de cantos vivos atrás de 'Você está em dia', com o mesmo tratamento já aplicado nos planos 7 e 8 (raio do componente e pluma).",
+  "evidencias_usadas": [
+    "auditoria/rodada-2/pacote.md",
+    "auditoria/rodada-1/pareceres/motion-review.json (o meu, para conferir problema por problema)",
+    "revisao/rodada-6/barra.md",
+    "revisao/rodada-6/qc.json",
+    "revisao/rodada-6/cintila.txt",
+    "revisao/rodada-6/vazio.txt",
+    "revisao/rodada-6/evidencias/folha.png",
+    "revisao/rodada-6/evidencias/folha-zona.png",
+    "revisao/rodada-6/evidencias/frames/t000.0, t000.5, t001.0, t002.0, t004.0, t004.5, t006.5, t007.0, t007.5, t008.5, t009.5, t010.0, t010.5, t011.5, t012.5, t013.5, t014.5, t018.5, t020.0, t021.0, t024.0, t026.0, t030.0, t033.5"
+  ],
+  "notas": {"gancho": 7.5, "visual": 7.5, "fidelidade": 8.5, "tecnica": 8.0},
+  "justificativa": {
+    "gancho": {
+      "natureza": "hipotese",
+      "texto": "Melhorou. Agora há movimento com sentido desde o quadro 0: a torcida ergue os cartões fileira por fileira, da frente para o fundo, enquanto a voz pergunta 'Quantos torcedores…' (t000.0 q0 → t000.5 q15 → t001.0 q30 → t002.0 q60). A imagem passa a responder à pergunta. A paleta continua toda cinza até as placas azuis em q86 (t003.0). O quadro 0 é o mais vazio da abertura: palco escuro com ~20 cartões e 'Quantos'. O refletor 'mais forte' quase não se lê. Em 0–1,5 s ainda não há cor nem ponto focal claro, só a textura dos cartões subindo.",
+      "por_que_nao_e_10": "Sem cor e sem herói até 2,9 s. O primeiro quadro é escuro e esparso, e a dor ('poucos são sócios') continua só depois de 2,9 s.",
+      "metrica_que_confirma": "Taxa de pulo e retenção nos 3 s. Com retenção ≥ 60% (meta do briefing) a nota vai para 8; abaixo de 45%, a abertura cinza foi o motivo e a nota cai para ≤ 6,5."
+    },
+    "visual": {
+      "natureza": "execucao",
+      "texto": "Subiu. O único problema alto (legenda sobre texto do app) foi resolvido nos planos 3 e 6. O plano 3 ganhou um empurrão com motivo até o botão e o dedo visível. Planos 7 e 8 mostram o card inteiro, com o raio dele. A carteirinha agora se reconhece. O fechamento ganhou profundidade com o bandeirão desfocado. Os capítulos da marca continuam o ponto alto. Ficam médios: o plano 4 piorou (parágrafo pequeno e fora da zona); o plano 5 ainda tem a caixa retangular; o miolo continua roxo, e a luz azul quase não aparece; a abertura segue monocromática; a garantia não fica no pouso. O miolo de produto continua em linguagem de interface bem acabada, que poderia ser de outra marca.",
+      "por_que_nao_e_10": "Restam vários problemas médios (plano 4, plano 5, roxo dominante, abertura cinza, pouso sem a garantia) e baixos (legenda sobre o amarelo, barra branca na carteirinha)."
+    },
+    "fidelidade": {
+      "natureza": "execucao",
+      "texto": "Avaliei só a marca visual. Paleta sem verde, logo 2×2 certo (t030.0) e Archivo Black nos títulos e no CTA. O amarelo da legenda agora vai só nas palavras de ganho ('preço' t013.5, 'receita' t026.0, 'TORCIDA'); 'torcedores' (t000.5) e 'CPF' (t018.5) estão brancos. A semântica de cor ficou certa.",
+      "por_que_nao_e_10": "O roxo da torcida fictícia segue dominando 4–21 s, e a carteirinha roxa (t010.0) aumenta esse trecho. A luz azul da marca atrás do celular é um filete quase invisível (t006.5, t013.5)."
+    },
+    "tecnica": {
+      "natureza": "execucao",
+      "texto": "O QC segue 10/10 (−14,1 LUFS, −1,5 dBTP, sem preto nem congelado). O toque agora se vê (q204–228), o card do caixa fica inteiro e a cintilação do q239 sumiu. Pioraram a leitura e o tamanho no plano 4: 15 palavras a ≈27 px em 1,67 s, com a frase essencial de 7 palavras precisando de 2,6 s. Ficaram sem mudança os preços do plano 6 (≈28 px) e o vaivém no q113. O estúdio continua sem ouvir o áudio.",
+      "por_que_nao_e_10": "Regressão no plano 4, preços do plano 6 abaixo de 40 px, q113 e áudio não julgado (batucada e SFX ainda com o dono)."
+    }
+  },
+  "conferencia_rodada_1": [
+    {"n": 1, "problema": "Legenda sobre texto do app", "status": "resolvido", "evidencia": "t004.5 (q135), t006.5 (q195), t007.5 (q225): legenda no vão entre os cards. t012.5–t017.0: legenda entre 'Quantidade' e o resumo, preços e aviso acima. Resíduo baixo: em t014.5 (q435) 'evento' encosta na borda de cima do resumo (≈0–20 px), e em t004.0 (q120) 'Agora' passa sobre um fragmento do botão durante o giro (transitório)."},
+    {"n": 2, "problema": "Caixa retangular nas macros", "status": "em parte", "evidencia": "Resolvido nos planos 7 (t018.5 q555, card inteiro com raio) e 8 (t020.0 q600). No fim do plano 8 (t021.0 q630) a janela é arredondada, mas ainda corta o card abaixo do valor. Não resolvido no plano 5: t011.5 (q345) e t012.0 mostram 'Você está em dia' num retângulo lavanda de cantos vivos sobre fundo cinza."},
+    {"n": 3, "problema": "Tempo de leitura curto", "status": "em parte (piorou no plano 4)", "evidencia": "Plano 8: card inteiro em q588–630 e a janela final com 3 palavras ('(caixa) R$ 1.228,50', 1,4 s), resolvido. Plano 4 (t008.5 q255, t009.5 q285): agora é o parágrafo inteiro, 15 palavras a ≈27 px em 1,67 s; a frase essencial de 7 palavras pede 2,6 s. Piorou."},
+    {"n": 4, "problema": "Toque curto e invisível", "status": "resolvido", "evidencia": "t007.0 (q210) e t007.5 (q225): bolinha pousada no 'Quero este plano'; pousa em 204 e toca em 228 (pacote). O fim atravessa o Z e não dá para medir pela folha."},
+    {"n": 5, "problema": "Celular parado com deriva", "status": "resolvido", "evidencia": "t006.5 (q195) → t007.5 (q225): o celular cresce com o botão centrado (empurrão 1,00 → 1,15×)."},
+    {"n": 6, "problema": "Gancho inerte", "status": "em parte", "evidencia": "t000.0 (q0) → t001.0 (q30): cartões subindo fileira a fileira e câmera andando, resolvido. Continua cinza até q86 (t003.0), o refletor quase não se lê e t000.0 é o quadro mais vazio."},
+    {"n": 7, "problema": "Carteirinha irreconhecível", "status": "resolvido em parte", "evidencia": "t010.0 (q300) e t010.5 (q315): frente legível com escudo, 'GUARDA VIOLETA · SÓCIO OFICIAL', chip e foto. Novo: barra branca vertical na borda direita (x≈920–940, y≈400–1740), com cara de artefato. A janela corta a carteirinha no meio (o nome fica borrado), e depois 'Você está em dia' volta para a caixa (item 2)."},
+    {"n": 8, "problema": "Fechamento chapado", "status": "em parte", "evidencia": "t028.0–t033.5: bandeirão desfocado e escuro atrás do logo, com 3 planos; vazio.txt só acusa 63% em 27,75 s (era 75–87%). A garantia continua só na legenda e não está no pouso (t033.5)."},
+    {"n": 9, "problema": "Legenda sobre a arquibancada amarela", "status": "não resolvido", "evidencia": "t025.0 (q750) 'era custo' em branco sobre amarelo; t026.0 (q780) 'receita' em amarelo sobre placas amarelas e azuis."},
+    {"n": 10, "problema": "Roxo domina o miolo", "status": "em parte (mínimo)", "evidencia": "t006.5 (q195) e t013.5 (q405): a luz azul aparece só como filete na borda esquerda do aparelho. t010.0: a carteirinha roxa aumenta o roxo."},
+    {"n": 11, "problema": "Amarelo como destaque genérico", "status": "resolvido", "evidencia": "t000.5 'torcedores' branco; t018.5 (q555) 'CPF' branco; amarelo em 'preço' (t013.5), 'receita' (t026.0) e 'TORCIDA' (t030.0)."},
+    {"n": 12, "problema": "Preços do plano 6 a 28–32 px", "status": "não resolvido", "evidencia": "t013.5 (q405): 'R$ 120,00' com caixa-alta ≈28 px; barra B9 'sem mudança'."},
+    {"n": 13, "problema": "Vaivém no q113", "status": "não resolvido", "evidencia": "cintila.txt [113]. O do q239 sumiu."}
+  ],
+  "pontos_fortes": [
+    "Abertura com ação e metáfora: a torcida ergue os cartões fileira por fileira desde o quadro 0 (t000.0 → t001.0).",
+    "Legenda fora do texto do app nos planos 3 e 6, com a página já rolada (t004.5, t013.5).",
+    "Movimento com motivo no plano 3: empurrão até o botão e dedo visível pousando antes do toque (t006.5 → t007.5).",
+    "Macros dos planos 7 e 8 com o card inteiro e o raio dele (t018.5, t020.0); carteirinha reconhecível (t010.0).",
+    "Fechamento com profundidade (bandeirão desfocado) mantendo o logo e o CTA na zona (t030.0).",
+    "Amarelo da legenda restrito ao ganho, coerente com a semântica da marca."
+  ],
+  "problemas": [
+    {
+      "descricao": "NOVO (regressão do item 3). O plano 4 mostra o parágrafo inteiro da tela de sucesso: 15 palavras, caixa-alta ≈27 px. As linhas vão de x≈106 a 974 e saem da zona essencial (x 120–960) nos dois lados, e ficam 1,67 s na tela para uma frase essencial que pede 2,6 s.",
+      "gravidade": "media",
+      "criterio": "visual",
+      "evidencia": "t008.5 (q255), t009.5 (q285), folha-zona.png 8,5–9,5 s; barra B9 'f 0,86 ≈ 27 px'",
+      "correcao": "q239–289: janela só nas 2 linhas 'A mensalidade será cobrada automaticamente no / cartão.' com f ≥ 1,1 (caixa-alta ≥ 34 px), linhas dentro de x 120–960. 'Sua carteirinha digital já está disponível.' fica desfocada no contexto. Assentar em q249."
+    },
+    {
+      "descricao": "A caixa retangular continua no plano 5: 'Você está em dia' sobre um retângulo lavanda de cantos vivos, com o contexto cinza e sem saturação.",
+      "gravidade": "media",
+      "criterio": "visual",
+      "evidencia": "t011.5 (q345), t012.0 (q360)",
+      "correcao": "Mesmo tratamento dos planos 7 e 8: janela com o raio do componente da carteirinha e pluma de 44–70 px, contexto com saturação ≥ 0,6 e diferença de luma na borda ≤ 2."
+    },
+    {
+      "descricao": "A abertura continua monocromática: cinza até q86, sem ponto de cor nem herói em 0–1,5 s; o quadro 0 é o mais escuro e vazio.",
+      "gravidade": "media",
+      "criterio": "gancho",
+      "evidencia": "t000.0 (q0), t000.5 (q15), t001.0 (q30), t002.0 (q60)",
+      "correcao": "Em q0–20, a 1ª fileira já ocupando o terço de baixo (não ~20 cartões soltos). Em q30 (palavra 'torcedores'), um cartão perto da câmera acende em azul #2E6BFF e apaga. Cone do refletor visível na névoa sobre as fileiras da frente (luma do herói ≥ 2× a do fundo)."
+    },
+    {
+      "descricao": "O roxo da torcida segue dominando 4–21 s; a luz azul da marca atrás do celular é quase imperceptível, e a carteirinha roxa aumenta o trecho.",
+      "gravidade": "media",
+      "criterio": "fidelidade",
+      "evidencia": "t006.5 (q195), t010.0 (q300), t013.5 (q405)",
+      "correcao": "Luz de recorte azul #2E6BFF na borda do aparelho, com intensidade visível (halo de 40–60 px a ~25% atrás do celular nos planos 3 e 6). Contexto das macros com um toque de azul na vinheta em vez de roxo puro."
+    },
+    {
+      "descricao": "A garantia ('você só paga quando estiver no ar') aparece só na legenda e não fica no pouso.",
+      "gravidade": "baixa",
+      "criterio": "visual",
+      "evidencia": "t032.5 (q975) 'no ar' na legenda; t033.0 e t033.5 só com logo e CTA",
+      "correcao": "Escrever 'VOCÊ SÓ PAGA QUANDO ESTIVER NO AR' em Archivo 44 px sob o CTA a partir de q929, até o fim."
+    },
+    {
+      "descricao": "NOVO. Barra branca vertical na borda direita da carteirinha, com cara de artefato da janela ou do brilho, descendo até a área desfocada.",
+      "gravidade": "baixa",
+      "criterio": "visual",
+      "evidencia": "t010.0 (q300), t010.5 (q315): x≈920–940, y≈400–1740",
+      "correcao": "Conferir a origem (borda da captura ou reflexo). Se for a borda da gravação, recortar 20 px à direita da região da carteirinha em telas.ts."
+    },
+    {
+      "descricao": "Legenda sobre a arquibancada amarela, sustentada só pelo halo (sem mudança).",
+      "gravidade": "baixa",
+      "criterio": "visual",
+      "evidencia": "t025.0 (q750), t026.0 (q780)",
+      "correcao": "q733–806: reforçar o halo das letras (opacidade 0,85, raio 10 px). Se 'receita' continuar amarela, pôr a fileira de placas atrás da linha da legenda (y 1080–1200) em azul durante q765–792, para o amarelo da palavra não se perder."
+    },
+    {
+      "descricao": "Preços do plano 6 com caixa-alta ≈28 px (H3 pede ≥ 40), sem mudança.",
+      "gravidade": "baixa",
+      "criterio": "tecnica",
+      "evidencia": "t013.5 (q405), t014.5 (q435)",
+      "correcao": "Aumentar a tela do celular no plano 6 de 780 para ~900 px de largura entre q420 e q515."
+    },
+    {
+      "descricao": "Vaivém de luma no q113 (giro da 1ª assinatura), sem mudança.",
+      "gravidade": "baixa",
+      "criterio": "tecnica",
+      "evidencia": "cintila.txt [113]",
+      "correcao": "Fazer a troca de face da placa em 2 quadros de mistura (q112–114)."
+    },
+    {
+      "descricao": "NOVO (cosmético). A legenda 'Agora' passa sobre um fragmento do botão roxo durante o giro da assinatura.",
+      "gravidade": "cosmetica",
+      "criterio": "visual",
+      "evidencia": "t004.0 (q120)",
+      "correcao": "Entre q112 e q128, manter a face com tela do app fora da faixa y 1080–1200 (ou girar essa placa por último)."
+    }
+  ],
+  "riscos": [
+    "A barra é medida por quem construiu (B8 'a confirmar pela mesa'). Confirmei os planos 7 e 8, mas não o plano 5.",
+    "O estúdio continua sem ouvir o áudio (batucada e SFX com o dono); a margem voz × música no fechamento com o golpe é de 7,4 dB (rodada 1).",
+    "O quadro final ainda não diz onde agir ('link na bio'); ficou fora da correção por decisão do dono, mas pesa no teste do mudo.",
+    "O miolo de produto (4–21 s) continua em linguagem de interface bem acabada. Mesmo com tudo acima corrigido, o visual dificilmente passa de 8,5 sem um gesto próprio da marca dentro desses planos (por exemplo, uma placa azul ou amarela atravessando o corte entre as macros)."
+  ],
+  "argumento_contra_meu_veredito": "Pela letra da cadeira, deveria vetar: 'texto essencial fora da zona essencial' é motivo de veto, e o parágrafo do plano 4 sai da zona por ≈14 px de cada lado (t008.5, folha-zona 8,5–9,5 s). Além disso, está menor e com menos tempo do que na rodada 1, ou seja, foi uma regressão. Mantive APROVA COM CONDIÇÃO por três razões: a sobra está na faixa de cima (y≈530–660), onde a interface do Reels não cobre nada; o texto continua legível; e a legenda ('A mensalidade se cobra sozinha') carrega a mensagem no mudo. A correção é simples e está na condição. Se a mesa ler a regra ao pé da letra, o veto se derruba com a correção 1 da condição.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

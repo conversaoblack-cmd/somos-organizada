@@ -1,0 +1,89 @@
+{
+  "avaliador": "produto-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "A mesma da rodada 1: antes de publicar, o link da bio do @somosorganizada precisa apontar para https://somosorganizada.com.br/cadastro (a rota existe: web/src/App.tsx:198). Some-se a isso o arquivo certo: o MP4 publicado precisa ser o r6 (out/socios-r6.mp4); a entrega.md ainda manda o r3 para o Drive.",
+  "evidencias_usadas": [
+    "auditoria/rodada-2/pacote.md",
+    "auditoria/rodada-1/pareceres/produto-review.json (o meu próprio parecer)",
+    "revisao/rodada-6/evidencias/folha.png",
+    "revisao/rodada-6/evidencias/frames/t006.5.png",
+    "revisao/rodada-6/evidencias/frames/t007.0.png",
+    "revisao/rodada-6/evidencias/frames/t007.5.png",
+    "revisao/rodada-6/evidencias/frames/t009.0.png",
+    "revisao/rodada-6/evidencias/frames/t010.0.png",
+    "revisao/rodada-6/evidencias/frames/t010.5.png",
+    "revisao/rodada-6/evidencias/frames/t011.0.png",
+    "revisao/rodada-6/evidencias/frames/t012.5.png",
+    "revisao/rodada-6/evidencias/frames/t013.5.png",
+    "revisao/rodada-6/evidencias/frames/t016.5.png",
+    "revisao/rodada-6/evidencias/frames/t018.0.png",
+    "revisao/rodada-6/evidencias/frames/t020.0.png",
+    "revisao/rodada-6/barra.md",
+    "campanhas/2026-12-20-socios/entrega.md (busca: bio, r5, r6)",
+    "public/socios/telas/carteirinha.png (para conferir se as listras e o chip do plano 5 são do produto)",
+    "produto (para conferir fatos): web/src/modulos/conta/Carteirinha.tsx:116, 225, 228 (Chip, 'Sócio oficial')"
+  ],
+  "acompanhamento_rodada_1": [
+    {"problema": "A legenda cobria 'R$ 120,00' do card SOU SÓCIO e o resumo da compra (plano 6)", "status": "resolvido", "prova": "t012.5, t013.5 e t016.5: 'SOU SÓCIO R$ 120,00 × PÚBLICO R$ 150,00' e 'Preço de sócio liberado' ficam inteiros acima da legenda, que cai no vão entre 'Quantidade' e o resumo. Em t013.5 e t016.5 a legenda encosta na borda de cima do resumo (cerca de 20 px de folga, barra B5), sem cobrir texto."},
+    {"problema": "A adesão saltava do toque direto para o sucesso, sem sinal dos passos", "status": "não resolvido", "prova": "t007.5 (bolinha no botão, toque no quadro 228) → t008.0 ('Agora você é sócio!'). Continua elisão; a ordem segue certa."},
+    {"problema": "'Você está em dia' solto; não se reconhecia a carteirinha", "status": "resolvido (em grande parte)", "prova": "t010.0–t010.5: frente da carteirinha real (escudo, 'GUARDA VIOLETA · SÓCIO OFICIAL', chip, foto 'GF'), conferida com carteirinha.png e Carteirinha.tsx:116/225/228. O que sobra: o macro 'Você está em dia' (t011.0–t012.0) ainda tem o contexto em cinza, e o QR não aparece."},
+    {"problema": "O CTA não diz onde cadastrar; link da bio pendente", "status": "não resolvido (fora desta correção por decisão do dono)", "prova": "t029.5–t033.5: só 'CADASTRE SUA TORCIDA'; entrega.md, item 3, segue pendente."}
+  ],
+  "notas": {"clareza": 9.0, "fidelidade": 9.0, "cta": 8.0},
+  "justificativa": {
+    "clareza": {
+      "natureza": "execucao",
+      "texto": "O caminho agora se lê sem esforço. Em t006.5–t007.5 aparece a página de planos já rolada com o botão livre e a bolinha do dedo pousada em 'Quero este plano'. Em t009.0 vem o parágrafo inteiro do sucesso ('Sua carteirinha digital já está disponível. A mensalidade será cobrada automaticamente no cartão.'). Em t010.0 o diretor leigo reconhece a carteirinha como carteirinha, e em t011.0 vê 'Você está em dia'. Na compra, em t012.5–t016.5, os dois preços e o aviso ficam inteiros e livres. Em t018.0 'Preço de sócio liberado' aparece com o card inteiro, e em t020.0 o card do caixa com rótulo, valor e 'Total arrecadado'. O problema médio da rodada 1 sumiu.",
+      "por_que_nao_e_10": "A adesão continua saltando do toque para o sucesso (t007.5 → t008.0), e um leigo pode ler 'um toque e virou sócio'. O 'Você está em dia' (t011.0) segue sobre cinza, sem dizer de onde vem, embora agora venha logo depois da carteirinha. Em t013.5 e t016.5 a legenda encosta no resumo da compra, sem cobrir. São detalhes de gravidade baixa."
+    },
+    "fidelidade": {
+      "natureza": "execucao",
+      "texto": "Todas as telas continuam reais. As novas também: a frente da carteirinha (t010.0) bate com o print carteirinha.png do produto, e as listras verticais e o chip são do componente (Carteirinha.tsx:116, 228), não artefato. O plano 4 agora mostra o parágrafo inteiro do produto, sem a janela começando no meio da frase. Nos planos 7 e 8 os cards aparecem inteiros, sem retângulo de recorte. No cabeçalho da compra aparece o botão 'Carteirinha', que é o estado real de quem está logado como sócio (t013.5). Seguem ausentes os itens 'Comunicável: Não', a faixa de teste da Pagar.me, rótulos, clube real, preço da plataforma e a frase de offline/portaria. A luz azul atrás do celular e o bandeirão do fechamento são cenário, não tela do produto.",
+      "por_que_nao_e_10": "A elisão dos passos da adesão continua (t007.5 → t008.0). O contexto do 'Você está em dia' continua dessaturado (t011.0), e ali o produto mostra a cor da torcida. A taxa bruta de 10% no card ('Taxa de serviço (caixa) R$ 1.228,50') convive com a fala '8 a 10%', o que é coerente com C2, mas o número da tela não é a mesma coisa que a frase."
+    },
+    "cta": {
+      "natureza": "hipotese",
+      "texto": "Não mudou (decisão do dono). É um passo só, a oferta é verdadeira ('você só paga quando estiver no ar') e o destino /cadastro existe. O bandeirão desfocado atrás do logo (t028.0–t033.5) não muda o que o CTA pede nem para onde leva.",
+      "por_que_nao_e_10": "O vídeo continua sem dizer para onde ir ('link na bio' só no texto do post), e o gesto pedido (cadastrar a torcida) não é mostrado. O link da bio continua pendente.",
+      "metrica_que_confirma": "cliques no link da bio ≥ 1% das contas alcançadas e cadastros de torcida em 7 dias (pergunta 'como conheceu'). Se a retenção média passar de 50% e os cliques ficarem abaixo de 1%, a nota cai: a peça segurou o público e o CTA não converteu."
+    }
+  },
+  "pontos_fortes": [
+    "O plano 6 está corrigido como pedi: 'SOU SÓCIO R$ 120,00 × PÚBLICO R$ 150,00' e 'Preço de sócio liberado' ficam livres durante toda a fala do preço (t012.5–t016.5).",
+    "A carteirinha agora aparece como carteirinha, com a tela real do produto (t010.0). Isso fecha o terceiro item do objetivo do briefing ('carteirinha no celular').",
+    "Os macros mostram o texto inteiro do produto (parágrafo do sucesso em t009.0, card inteiro em t018.0 e t020.0), sem a janela cortando frase.",
+    "Seguem os pontos da rodada 1: procedência completa, ordem do produto respeitada e nada 'Comunicável: Não'."
+  ],
+  "problemas": [
+    {
+      "descricao": "A adesão salta do toque em 'Quero este plano' direto para 'Agora você é sócio!', sem sinal dos passos (conta, endereço, cartão). Não é caminho errado (a ordem está certa), mas comprime o produto.",
+      "gravidade": "baixa",
+      "criterio": "clareza",
+      "evidencia": "t007.5 → t008.0 (toque no quadro 228, corte no 239)",
+      "correcao": "Entre os quadros 229 e 239, dentro do Z, passe 3 a 4 quadros de 'adesao-conta.png' e 'adesao-pronto-para-assinar.png' (já gravados) como um flash da sequência. Ou o dono aceita a elisão e ela fica registrada em decisoes.md."
+    },
+    {
+      "descricao": "O macro 'Você está em dia' segue com o contexto em cinza (saturação 0). É a única tela da peça que não aparece com a cor que tem no produto, e logo depois da carteirinha roxa o corte para o cinza parece outra tela.",
+      "gravidade": "baixa",
+      "criterio": "fidelidade",
+      "evidencia": "t011.0–t012.0 (plano 5, depois da rolagem 316–326)",
+      "correcao": "Plano 5, quadros 326–375: saturação do contexto 0,85 e brilho 0,6, os mesmos valores dos outros macros (barra B12 da rodada 5)."
+    },
+    {
+      "descricao": "O CTA não diz onde cadastrar ('link na bio' só no texto do post), e o link da bio para /cadastro segue pendente.",
+      "gravidade": "média",
+      "criterio": "cta",
+      "evidencia": "t029.5–t033.5; entrega.md, 'Para publicar', item 3",
+      "correcao": "Obrigatório: link da bio = https://somosorganizada.com.br/cadastro antes de publicar. Recomendado (fica para o dono, que tirou isso desta correção): 'LINK NA BIO' pequeno abaixo de 'CADASTRE SUA TORCIDA' a partir do quadro 929."
+    }
+  ],
+  "riscos": [
+    "A entrega.md ainda cita o render 3 (socios-r3.mp4) como MP4 de entrega. Se ninguém atualizar, vai para o Drive e para o Reels uma versão que a mesa não aprovou. Atualize para out/socios-r6.mp4 (ou o render final) antes de publicar.",
+    "A carteirinha mostra, desfocado, o selo 'ATIVO' com bolinha verde (t010.0, perto de y 630). É verde semântico do produto, não cor de marca, e está desfocado. Registro só para a cadeira de marca não ler como verde de marca.",
+    "Os benefícios da torcida fictícia ('Kit de boas-vindas', 'Voto nas assembleias', '2 meses grátis') continuam visíveis em t007.0–t007.5 e podem ser tomados por recurso da plataforma. Avise quem responde comentários.",
+    "'GUARDA VIOLETA' (cabeçalho e carteirinha) segue sendo tratado como dado fictício dentro da tela real, não como rótulo (H4). Se o dono ler diferente, a correção bate de frente com H7."
+  ],
+  "argumento_contra_meu_veredito": "Dá para dizer que, com o dedo pousado no botão por 0,8 s (quadros 204–228, t007.0–t007.5) e o corte direto para 'Agora você é sócio!', a peça agora afirma com ainda mais ênfase que um toque faz o torcedor virar sócio. É uma ordem que o produto não permite em um gesto (a adesão tem 4 passos), e pela letra da minha definição isso seria veto. Mantenho a aprovação porque o corte é uma elisão de montagem com Z (não há continuidade de toque para toque), a ordem mostrada é a do produto e a voz diz 'pelo celular, de qualquer lugar', não 'em um toque'. Por isso registro o problema como baixo e peço a decisão do dono.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

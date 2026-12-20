@@ -1,0 +1,144 @@
+{
+  "avaliador": "marketing-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Mantida da rodada 1 e ainda não cumprida: (1) entrega.md tem de apontar para o render que for publicado (hoje diz out/socios-r3.mp4 e 'render 3' nas linhas 3 e 9; o auditado agora é out/socios-r6.mp4) e o MP4 do Drive tem de ser esse render; (2) o link da bio do @somosorganizada tem de estar em https://somosorganizada.com.br/cadastro na hora de publicar.",
+  "evidencias_usadas": [
+    "auditoria/rodada-2/pacote.md",
+    "auditoria/rodada-1/pareceres/marketing-review.json (o meu, para o acompanhamento)",
+    "revisao/rodada-6/evidencias/folha.png",
+    "revisao/rodada-6/evidencias/frames/t000.0.png",
+    "revisao/rodada-6/evidencias/frames/t001.0.png",
+    "revisao/rodada-6/evidencias/frames/t002.0.png",
+    "revisao/rodada-6/evidencias/frames/t003.0.png",
+    "revisao/rodada-6/evidencias/frames/t008.5.png",
+    "revisao/rodada-6/evidencias/frames/t010.0.png",
+    "revisao/rodada-6/evidencias/frames/t015.5.png",
+    "revisao/rodada-6/evidencias/frames/t020.0.png",
+    "revisao/rodada-6/evidencias/frames/t033.5.png",
+    "campanhas/2026-12-20-socios/entrega.md (grep: continua socios-r3.mp4)",
+    "Mesmas fontes da rodada 1 sem mudança declarada (tempos.json, legenda.json, briefing, copy, verdade-do-produto, publico, marca, jurisprudência, rubrica, split.ts, tipos.ts, Landing.tsx)"
+  ],
+  "acompanhamento_rodada_1": [
+    {
+      "problema": "Fechamento sem o caminho do CTA ('link na bio' ou endereço)",
+      "status": "não resolvido",
+      "evidencia": "t033.5: logo + 'CADASTRE SUA TORCIDA' sobre o bandeirão desfocado, sem 'link na bio'. O pacote diz que ficou fora por decisão do dono.",
+      "observacao": "O bandeirão desfocado (1,00 → 1,04) tira o fechamento do preto chapado e ajuda a retenção no fim, mas não diz para onde ir."
+    },
+    {
+      "problema": "Abertura escura e quase parada; a dor só aparece em ~3 s",
+      "status": "em parte",
+      "evidencia": "t000.0 (poucos cartões, 1ª fileira subindo) → t001.0 (arquibancada cheia) → t002.0 (cheia, câmera mais alta): há mudança grande e legível no 1º segundo e o quadro 0 já tem ação. Mas as placas azuis só aparecem em t003.0 (2 placas) e t003.5. A minha correção (azul fraco já nos quadros 0–45) não foi feita.",
+      "observacao": "Nota: na rodada 1 o extrator tinha atraso de ~0,45 s, então o meu '2,3–3,0 s' para a dor era na verdade ~2,8–3,5 s. Hoje a dor continua em ~3,0 s. A pergunta de abertura é a mesma, de orgulho, e com o amarelo agora reservado ao ganho, 'torcedores' deixou de ser destacado."
+    },
+    {
+      "problema": "Taxa paga pelo torcedor não legível (risco de leitura 'diretoria lucra em cima do sócio')",
+      "status": "não resolvido",
+      "evidencia": "t015.5: o celular ficou maior e a legenda caiu no vão, deixando o resumo livre. Mas a linha 'Taxa de serviço (10%) R$ 12,00' continua secundária e pequena (≈ 28 px na altura de 1080) e sem a câmera segurar nela.",
+      "observacao": "Melhorou a composição, não a leitura da taxa."
+    },
+    {
+      "problema": "'8 a 10%' sem 'aproximadamente'; ajuste sugerido no texto do post",
+      "status": "não resolvido",
+      "evidencia": "entrega.md: texto do post igual ao da rodada 1 ('o resto, de 8 a 10% de cada pagamento, vira caixa').",
+      "observacao": "A frase da voz foi confirmada pelo dono (C2); o ajuste era só no post."
+    },
+    {
+      "problema": "entrega.md aponta para o render errado",
+      "status": "não resolvido (piorou: agora são 3 renders de diferença)",
+      "evidencia": "entrega.md linhas 3 e 9: socios-r3.mp4; pacote da rodada 2: out/socios-r6.mp4.",
+      "observacao": "É a condição do veredito."
+    }
+  ],
+  "notas": {
+    "objetivo": 8.5,
+    "clareza": 9,
+    "gancho": 8,
+    "fidelidade": 9,
+    "cta": 8
+  },
+  "justificativa": {
+    "objetivo": {
+      "natureza": "hipotese",
+      "texto": "As duas metades do objetivo continuam cobertas, e a carteirinha agora aparece de frente (t010.0: escudo, 'GUARDA VIOLETA · SÓCIO OFICIAL'). Isso prova em imagem o terceiro item do briefing ('carteirinha no celular'), que antes só aparecia como 'Você está em dia' sobre cinza. A arquibancada que se enche de cartões (t000.0 → t001.0) reforça o 'é a minha torcida' antes do 'quantos são sócios?'.",
+      "por_que_nao_e_10": "Igual à rodada 1: o '8 A 10%' e o 'custo vira receita' seguem sem dizer, na peça, que a taxa é paga pelo torcedor e mostrada antes de pagar (t015.5, linha pequena). O risco de comentário do torcedor e de 'promessa de dinheiro' (publico.md) não mudou. A nota não sobe porque copy e voz não mudaram.",
+      "metrica_que_confirma": "cadastros de torcida em 7 dias ('como conheceu' = Instagram) e toques no link da bio ≥ 1% das contas alcançadas; derruba se houver alcance com cliques < 0,5% ou se os comentários forem majoritariamente de torcedor questionando a taxa."
+    },
+    "clareza": {
+      "natureza": "execucao",
+      "texto": "Melhorou de forma objetiva no mudo:\n- t008.5: o parágrafo inteiro do app ('Sua carteirinha digital já está disponível. A mensalidade será cobrada automaticamente no cartão.') aparece nítido e separado da legenda, que fica no vão abaixo.\n- t010.0: a carteirinha de frente é lida em 1 s.\n- t015.5: preços, 'Preço de sócio liberado' e resumo ficam acima e abaixo da legenda, sem ela cobrir 'SOU SÓCIO R$ 120,00'.\n- t020.0: o card do caixa aparece inteiro (rótulo, valor, 'Total arrecadado') na mesma hora de 'E cada'.\n- Amarelo só no ganho: uma cor com um sentido.",
+      "por_que_nao_e_10": "O '8 A 10%' na tela ainda não diz 'de cada pagamento' (depende da legenda lida 1 s antes, 20,07–20,53 s). A taxa paga pelo torcedor continua sem leitura confortável (t015.5). O texto do app no macro (≈ 36 px na altura de 1080, t008.5) fica no limite do H3 (40 px)."
+    },
+    "gancho": {
+      "natureza": "hipotese",
+      "texto": "O quadro 0 já tem ação: poucos cartões e a 1ª fileira subindo (t000.0). No 1º segundo a torcida ergue os cartões e enche a arquibancada (t001.0), com a câmera andando (t002.0 mais alta). Isso é movimento real nos primeiros 1,5 s, ligado à voz ('Quantos torcedores a sua torcida tem?'), e a imagem é nossa: a torcida que se levanta. Voz e texto dizem o mesmo desde 0,1 s.",
+      "por_que_nao_e_10": "A abertura ainda é uma pergunta de orgulho, não dor, perda ou promessa concreta em 0–1,5 s (rubrica). A tensão 'são poucos sócios' só chega em ~3,0 s (t003.0, 2 placas azuis), no limite da janela dos 3 s. Os cartões erguidos são cinza sobre fundo cinza-azulado escuro (t001.0, t002.0): o movimento lê, mas o contraste do herói é baixo para um feed claro. A legenda 'Quantos' em branco de 76 px fica sobre os cartões em t000.0.",
+      "metrica_que_confirma": "taxa de pulo e retenção nos 3 s (meta ≥ 60%); se ficar entre 50% e 60%, o próximo passo é antecipar o azul (placas fracas já no quadro 0)."
+    },
+    "fidelidade": {
+      "natureza": "execucao",
+      "texto": "Sem mudança de afirmação: tudo continua 'Comunicável: Sim'. As telas novas são do produto real: carteirinha (t010.0), parágrafo da tela de sucesso (t008.5) e card do caixa inteiro (t020.0). A carteirinha aparece como identificação do sócio, sem sugerir leitura na portaria. Na marca: luz azul atrás do celular, bandeirão azul e amarelo no fechamento (t033.5), amarelo só no ganho, sem verde, sem Conversão Black e sem rótulo antes do fechamento (H4).",
+      "por_que_nao_e_10": "O mesmo da rodada 1: 'de oito a dez por cento' sem o 'aproximadamente' do dono. No cartão, na venda da sede principal, a sobra pode ficar abaixo de 8% (split.ts; Landing.tsx:512), e o post não foi ajustado."
+    },
+    "cta": {
+      "natureza": "hipotese",
+      "texto": "Um passo só, oferta verdadeira e sem preço, como antes. O fundo do fechamento agora tem matéria (bandeirão desfocado chegando, t033.5) em vez de preto chapado, o que reduz a sensação de quadro parado nos últimos ~6 s.",
+      "por_que_nao_e_10": "Não mudou o essencial: nem a voz nem a tela dizem 'link na bio' (t033.5). O gesto mostrado continua sendo o do torcedor ('Quero este plano'), não o da diretoria se cadastrando.",
+      "metrica_que_confirma": "toques no link da bio ≥ 1% das contas alcançadas e cadastros em 7 dias; retenção média ≥ 50% com toques < 0,5% aponta para o fechamento sem destino."
+    }
+  },
+  "pontos_fortes": [
+    "Gancho com ação no quadro 0 e uma imagem própria: a torcida erguendo os cartões fileira por fileira (t000.0 → t001.0).",
+    "Macros legíveis e inteiros: parágrafo da tela de sucesso (t008.5), carteirinha de frente (t010.0), card do caixa com rótulo, valor e total (t020.0).",
+    "A legenda não cobre mais o produto (t015.5: no vão entre 'Quantidade' e o resumo).",
+    "Amarelo reservado ao ganho ('preço de sócio', '8 a 10%', 'receita', 'torcida'), coerente com a semântica da marca (amarelo = o que entra na torcida).",
+    "O fechamento sobre o bandeirão azul e amarelo fecha o conceito 'a arquibancada acende' e deixa de ser preto chapado.",
+    "Promessa, oferta e afirmações seguem dentro do produto real, sem preço da plataforma."
+  ],
+  "problemas": [
+    {
+      "descricao": "Fechamento sem o caminho do CTA: nem 'link na bio' nem endereço na voz ou na tela (fora desta correção por decisão do dono; continua valendo).",
+      "gravidade": "media",
+      "criterio": "cta",
+      "evidencia": "t033.5",
+      "correcao": "Quadros 993–1018 (33,1–33,9 s, depois do fim da legenda em 32,60 s): 'LINK NA BIO' em Archivo 800, 48 px, #A1A5AC, em y = 1090, entrada de 6 quadros. Sem endereço nem linha legal empilhados (marca.md)."
+    },
+    {
+      "descricao": "A dor (poucos sócios) só aparece em ~3,0 s; nos primeiros 1,5 s o gancho é movimento + pergunta de orgulho, com cartões cinza de contraste baixo.",
+      "gravidade": "baixa",
+      "criterio": "gancho",
+      "evidencia": "t000.0, t001.0, t002.0 (só cinza), t003.0 (primeiras 2 placas azuis)",
+      "correcao": "Entre os cartões que sobem nos quadros 0–45, 3 a 5 já em azul #2E6BFF a ~35% de intensidade (as mesmas que acendem depois), chegando a 100% em 'sócios' (quadro 89). Assim, o 'poucos são sócios' fica visível no 1º segundo sem mexer na voz. Opcional: subir +10% o brilho dos cartões erguidos nos quadros 0–30."
+    },
+    {
+      "descricao": "A taxa paga pelo torcedor e mostrada antes de pagar não é lida na peça; o ganho de 8–10% fica sem a contrapartida de transparência.",
+      "gravidade": "baixa",
+      "criterio": "objetivo",
+      "evidencia": "t015.5 (linha 'Taxa de serviço (10%) R$ 12,00' ≈ 28 px); t023.5",
+      "correcao": "No plano 375–515, segurar a câmera no bloco do resumo ('Ingresso 1 · Sócio / Taxa de serviço (10%) / Total') por ~15 quadros (ex.: 470–485), com a linha da taxa ≥ 40 px no quadro final. A voz não muda."
+    },
+    {
+      "descricao": "Texto do post com '8 a 10%' sem 'em geral/aproximadamente'.",
+      "gravidade": "baixa",
+      "criterio": "fidelidade",
+      "evidencia": "entrega.md, texto do post (igual à rodada 1); functions/src/dominio/split.ts; web/src/landing/Landing.tsx:512",
+      "correcao": "Trocar 'o resto, de 8 a 10% de cada pagamento, vira caixa' por 'o resto, em geral de 8 a 10% de cada pagamento, vira caixa (depende das tarifas do contrato)'."
+    },
+    {
+      "descricao": "entrega.md aponta para o render errado (r3; o auditado agora é r6).",
+      "gravidade": "media",
+      "criterio": "cta",
+      "evidencia": "entrega.md linhas 3 e 9 × pacote da rodada 2 (out/socios-r6.mp4)",
+      "correcao": "Atualizar entrega.md para o render aprovado (r6 ou o seguinte), com QC, LUFS e pasta de revisão da rodada 6, e subir esse MP4 ao Drive."
+    }
+  ],
+  "riscos": [
+    "Comentários de torcedor sobre a taxa (o Reels chega a eles): preparar a resposta padrão com a frase longa da verdade-do-produto.",
+    "'Quanto custa?' nos comentários: responder sem preço, com 'mensalidade fixa, sem porcentagem das vendas, só paga quando estiver no ar'.",
+    "Licença comercial da voz na ElevenLabs ainda com o dono.",
+    "Publicar o render errado enquanto o entrega.md apontar para o r3.",
+    "Preços da torcida fictícia na tela (R$ 30/300, R$ 120/150, R$ 1.228,50) não são preço da plataforma; o aviso de dado fictício está no post."
+  ],
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}
