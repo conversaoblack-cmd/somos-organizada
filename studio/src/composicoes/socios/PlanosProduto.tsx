@@ -161,15 +161,24 @@ export const Plano3: React.FC<{recorte?: RecortePalco}> = ({recorte}) => {
 };
 
 // ======================================================================== PLANO 4: Z para dentro da tela, sem moldura
-/** Janela do macro: 940 px de largura (87% de 1080), acima da legenda; a frase citada fica entre y 480 e 740. */
-const JANELA4: Regiao = {x: 70, y: 380, w: 940, h: 420};
+/** Janela de chegada (do Z do plano 3): larga, com a tela inteira em volta da frase. */
+const JANELA4_DE: Regiao = {x: 70, y: 380, w: 940, h: 420};
 /** chega do Z do plano 3 (o celular a d 6,4 mostra a captura a f ≈ 0,89) */
 const CAM4_DE: CameraMacro = {cx: 585, cy: 720, f: 0.89};
 /**
- * "cobrada automaticamente" (x 438–1024 da captura) inteira e centrada, com "cartão." embaixo: a frase inteira não cabe
- * com 40 px (LEIA.md), então a câmera entra em parte da linha. f 1,3: caixa-alta 66/6×1,3×3 ≈ 43 px.
+ * Fim: só "será cobrada automaticamente no / cartão." inteiro, nenhuma letra cortada (medido no PNG 6×: o vão entre
+ * "mensalidade" e "será" vai de x 352 a 366 da captura; a linha acaba em 1087; a linha de cima termina em y 674,5 e a
+ * de baixo em 810). f 1,22: caixa-alta 36 × 1,22 ≈ 44 px. A borda esquerda da janela cai no vão (x 352 → −2 px).
  */
-const CAM4_ATE: CameraMacro = {cx: 715, cy: 722, f: 1.3};
+const JANELA4_ATE: Regiao = {x: 75, y: 500, w: 930, h: 200};
+const CAM4_ATE: CameraMacro = {cx: 734.8, cy: 757.5, f: 1.22};
+const PLUMA4_DE = {topo: 60, base: 60, esq: 80, dir: 80};
+const PLUMA4_ATE = {topo: 20, base: 30, esq: 10, dir: 30};
+
+const mix = (a: number, b: number, t: number) => a + (b - a) * t;
+const misturarJanela = (a: Regiao, b: Regiao, t: number): Regiao => ({x: mix(a.x, b.x, t), y: mix(a.y, b.y, t), w: mix(a.w, b.w, t), h: mix(a.h, b.h, t)});
+type Pluma = {topo: number; base: number; esq: number; dir: number};
+const misturarPluma = (a: Pluma, b: Pluma, t: number): Pluma => ({topo: mix(a.topo, b.topo, t), base: mix(a.base, b.base, t), esq: mix(a.esq, b.esq, t), dir: mix(a.dir, b.dir, t)});
 
 export const Plano4: React.FC = () => {
   const f = useCurrentFrame();
@@ -180,8 +189,8 @@ export const Plano4: React.FC = () => {
       <MacroTela
         camadas={CAMADAS_PLANO4}
         cam={misturarCamera(CAM4_DE, CAM4_ATE, t)}
-        janela={JANELA4}
-        pluma={{topo: 60, base: 60, esq: 80, dir: 80}}
+        janela={misturarJanela(JANELA4_DE, JANELA4_ATE, t)}
+        pluma={misturarPluma(PLUMA4_DE, PLUMA4_ATE, t)}
         dy={deslocamentoCorte(f, PLANO.p4, PLANO.p5, {entra: false})}
       />
     </AbsoluteFill>
@@ -238,11 +247,17 @@ export const Plano6: React.FC = () => {
 };
 
 // ======================================================================== PLANO 7: Z para dentro, "Preço de sócio liberado"
-const JANELA7: Regiao = {x: 70, y: 420, w: 940, h: 380};
+const JANELA7_DE: Regiao = {x: 70, y: 420, w: 940, h: 380};
 /** chega do Z do plano 6 (d 6,6 → f ≈ 0,86) */
 const CAM7_DE: CameraMacro = {cx: 563.5, cy: 812, f: 0.9};
-/** título (caixa-alta 58/6×3 = 29 px na captura) × 1,42 ≈ 41 px; "Seu ingresso sai por R$ 120,00." (x 271–856) inteiro */
-const CAM7_ATE: CameraMacro = {cx: 563.5, cy: 812, f: 1.42};
+/**
+ * Fim: escudo + "Preço de sócio liberado" + "Seu ingresso sai por R$ 120,00." inteiros (x 171,5–852 da captura) e a
+ * linha "Acompanhantes..." fora (começa em y 878; o escudo acaba em 865,5). f 1,38: caixa-alta do título 30 × 1,38 ≈ 41 px.
+ */
+const JANELA7_ATE: Regiao = {x: 40, y: 470, w: 1000, h: 258};
+const CAM7_ATE: CameraMacro = {cx: 511.75, cy: 783.5, f: 1.38};
+const PLUMA7_DE = {topo: 50, base: 50, esq: 40, dir: 120};
+const PLUMA7_ATE = {topo: 24, base: 12, esq: 30, dir: 30};
 
 export const Plano7: React.FC = () => {
   const f = useCurrentFrame();
@@ -253,8 +268,8 @@ export const Plano7: React.FC = () => {
       <MacroTela
         camadas={CAMADAS_PLANO7}
         cam={misturarCamera(CAM7_DE, CAM7_ATE, t)}
-        janela={JANELA7}
-        pluma={{topo: 50, base: 50, esq: 40, dir: 120}}
+        janela={misturarJanela(JANELA7_DE, JANELA7_ATE, t)}
+        pluma={misturarPluma(PLUMA7_DE, PLUMA7_ATE, t)}
         dy={deslocamentoCorte(f, PLANO.p7, PLANO.p8, {entra: false})}
       />
     </AbsoluteFill>
