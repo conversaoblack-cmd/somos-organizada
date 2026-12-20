@@ -25,13 +25,17 @@ sem revisão; teste de ativação (dispara em pedido de vídeo, não em tela do 
 | `gsap-performance` | idem | idem | MIT | transforms e custo por quadro | idem |
 | `gsap-react` | idem | idem | MIT | refs e limpeza em React | idem |
 | `gsap-frameworks` | idem | idem | MIT | completa o pacote oficial (o prompt pede) | idem |
+| `device-frames`, `filming-software`, `photographing-software` | github.com/ibelick/skills `skills/<nome>` | `9cbc21ecaadc099e4ba6478b051b615cbe9d066a` (11/12/2026) | MIT (`LICENSE-ibelick-skills`) | celular com medidas reais; filmar software com um foco por vez e câmera com números; capturar no tamanho do aparelho (pesquisa 20/12/2026, pedido do dono) | nota do estúdio no topo (vertical, narração, sem tremor, tela real); as outras 12 skills do repositório não entraram |
+| `threejs-*` (13: fundamentals, geometry, materials, lighting, textures, shaders, postprocessing, animation, loaders, asset-pipeline, performance, interaction, react-three-fiber) | github.com/CloudAI-X/threejs-skills `skills/` | `0e181866f095b5f06d005133876e926515390d95` (19/10/2026) | MIT (`LICENSE-threejs-skills`) | referência correta de three r18x e R3F v9 para a arquibancada, o celular e a luz | nota do estúdio no topo (render determinístico, sem `useFrame`/relógio/`Math.random` sem semente) |
+| `device-3d-stage` | github.com/sub-level/marketing-videos `.claude/skills/device-3d-stage` | `696073f596079c137cb8dffa00c4bb56dc508308` (06/10/2026) | MIT (`LICENSE-marketing-videos`) | celular 3D no Remotion com a gravação real na tela, cor fiel, as causas de quadro preto | nota do estúdio: `@remotion/*` = 4.0.535, WebM VP9, `references/*.tsx` só como referência (revisados: sem rede, sem `eval`, fora do `tsconfig`) |
+| `threejs-cinematic-scenes` | github.com/michaelheina/threejs-cinematic-skill-for-agents `skills/` | `97cabb3a2703d4793ac7ae94aba950fd8318267a` (10/12/2026) | MIT (`LICENSE-threejs-cinematic`) | acabamento de publicidade: cadeia de pós, grade de filme, câmera, cintilação | nota do estúdio: portar para `@react-three/postprocessing`, grão por quadro; o exemplo (`example/`) não entrou |
 
 **Puladas de propósito:**
 - `remotion-maps`: mapas e voos geográficos não servem à marca;
 - `remotion-saas`: Player, Lambda e render em servidor; o estúdio renderiza local;
 - `gsap-scrolltrigger`: vídeo não tem rolagem.
 
-**Scripts executáveis:** nenhum ficou. Os arquivos `agents/openai.yaml` de cada skill são metadados para outro cliente
+**Scripts executáveis:** nenhum ficou. (`device-3d-stage/references/*.tsx|.ts` é código de referência React, revisado, fora do `tsconfig`; não roda sozinho.) Os arquivos `agents/openai.yaml` de cada skill são metadados para outro cliente
 (não executam nada).
 
 ## Licenças
@@ -40,6 +44,10 @@ sem revisão; teste de ativação (dispara em pedido de vídeo, não em tela do 
   que segue a **Remotion License**: grátis para pessoa física e empresa com até 3 funcionários; acima disso, Company License.
   Confirmar a situação da Conversão Black com o dono (registrado em `studio/docs/instalacao.md`).
 - **Skills do GSAP:** MIT (cópia em `LICENSE-gsap-skills`).
+- **ibelick/skills, CloudAI-X/threejs-skills, sub-level/marketing-videos, michaelheina/threejs-cinematic-skill-for-agents:**
+  MIT (cópias `LICENSE-*` nesta pasta).
+- **Bibliotecas de referência** (não são skills ativas): motionmaxxing (Apache-2.0, com `NOTICE`) e motion-video-kit (MIT)
+  em `studio/docs/referencias/` (ver o README de lá).
 
 ## Atualizar
 
