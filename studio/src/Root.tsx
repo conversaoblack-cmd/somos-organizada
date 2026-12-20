@@ -7,6 +7,8 @@ import {EstudoArquibancada} from './composicoes/apresentacao/EstudoArquibancada'
 import {StyleframeProva} from './composicoes/apresentacao/StyleframeProva';
 import {StyleframeCaixa} from './composicoes/apresentacao/StyleframeCaixa';
 import {Apresentacao} from './composicoes/apresentacao/Apresentacao';
+import {Socios} from './composicoes/socios/Socios';
+import {DURACAO_SOCIOS} from './composicoes/socios/tempos';
 import {FORMATOS, FPS} from './formatos';
 import {carregarFontes} from './marca/fontes';
 
@@ -37,6 +39,9 @@ export const Root: React.FC = () => {
         <Composition id="EstudoArquibancada" component={EstudoArquibancada} durationInFrames={150} fps={FPS} width={v.width} height={v.height} />
         <Composition id="StyleframeCaixa" component={StyleframeCaixa} durationInFrames={90} fps={FPS} width={v.width} height={v.height} />
         <Composition id="StyleframeProva" component={StyleframeProva} durationInFrames={90} fps={FPS} width={v.width} height={v.height} />
+      </Folder>
+      <Folder name="Socios">
+        <Composition id="Socios" component={Socios} durationInFrames={DURACAO_SOCIOS} fps={FPS} width={v.width} height={v.height} />
       </Folder>
       <Folder name="Testes">
         <Composition id="TesteKit" component={TesteKit} durationInFrames={180} fps={FPS} width={v.width} height={v.height} />

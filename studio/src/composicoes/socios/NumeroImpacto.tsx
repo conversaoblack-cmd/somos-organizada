@@ -1,0 +1,51 @@
+import React from 'react';
+import {AbsoluteFill, interpolate, useCurrentFrame} from 'remotion';
+import {ENTRADA, SAIDA} from '../../lib/movimento';
+import {COR, FONTE} from '../../marca/tokens';
+import {MOMENTO} from './tempos';
+
+/**
+ * Plano 9: "8 A 10%" sozinho, Archivo Black, amarelo, 200–240 px de altura de caixa-alta, sobre o fundo escuro.
+ * Chega grande e desacelera subindo (corrente ↑), nunca cresce do zero; sai subindo para o corte seco na onda amarela.
+ * Cada linha sobe de dentro de uma máscara (o número "sobe do valor", como a direção pede), 3 quadros de atraso.
+ * Sem legenda neste plano (frase de impacto e legenda nunca ao mesmo tempo).
+ */
+export const CORPO_NUMERO = 300; // px; caixa-alta medida no still (ver portao-visual/LEIA.md)
+const LINHAS = ['8 A', '10%'];
+
+export const NumeroImpacto: React.FC = () => {
+  const frame = useCurrentFrame();
+  const saida = interpolate(frame, [MOMENTO.numeroSai, MOMENTO.numeroSai + 6], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: SAIDA});
+  return (
+    <AbsoluteFill style={{backgroundColor: COR.fundo}}>
+      <div
+        style={{
+          position: 'absolute',
+          left: 120,
+          top: 650,
+          fontFamily: FONTE.titulo,
+          fontSize: CORPO_NUMERO,
+          lineHeight: 0.86,
+          letterSpacing: '-0.045em',
+          color: COR.amarelo,
+          textTransform: 'uppercase',
+          fontVariantNumeric: 'lining-nums',
+          transform: `translateY(${-saida * 420}px)`,
+        }}
+      >
+        {LINHAS.map((t, i) => {
+          const p = interpolate(frame, [MOMENTO.numeroEntra + i * 3, MOMENTO.numeroEntra + i * 3 + 12], [0, 1], {
+            extrapolateLeft: 'clamp',
+            extrapolateRight: 'clamp',
+            easing: ENTRADA,
+          });
+          return (
+            <div key={i} style={{overflow: 'hidden', paddingTop: 8, marginTop: -8}}>
+              <div style={{transform: `translateY(${(1 - p) * 100}%)`, whiteSpace: 'nowrap'}}>{t}</div>
+            </div>
+          );
+        })}
+      </div>
+    </AbsoluteFill>
+  );
+};

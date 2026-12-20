@@ -13,7 +13,14 @@ import {ENTRADA} from '../lib/movimento';
  * Determinístico: tudo vem do frame e da semente. Sem useFrame. Atualiza as instâncias em layout effect (antes do render
  * do ThreeCanvas no quadro).
  */
-export type EstadoPlaca = {cor: string; de: number; virada?: number; pisca?: boolean};
+export type EstadoPlaca = {
+  cor: string;
+  de: number;
+  virada?: number;
+  pisca?: boolean;
+  /** acende de dentro, SEM virar: a cor sobe do estado anterior em `virada` quadros, sem clarão (o sócio que acende) */
+  acende?: boolean;
+};
 export type LinhaDoTempoPlaca = (coluna: number, linha: number) => EstadoPlaca[];
 
 export type Arquibancada3DProps = {
@@ -37,6 +44,8 @@ export type Arquibancada3DProps = {
   /** tamanho do brilho atrás da placa acesa (× lado) e intensidade: contido, nunca "balada" */
   halo?: number;
   intensidadeHalo?: number;
+  /** rugosidade do plástico da placa (padrão 0,45; a skill de luz pede 0,55–0,7 para placa fosca) */
+  rugosidade?: number;
 };
 
 const ESCURA = new THREE.Color(COR.superficie2);
@@ -128,18 +137,20 @@ export const Arquibancada3D: React.FC<Arquibancada3DProps> = (props) => {
       const virada = atual?.virada ?? 9;
       const p = atual ? Math.min(1, Math.max(0, (frame - atual.de - d.j) / virada)) : 1;
       const e = ENTRADA(p);
-      // rotação: de -π (verso) a 0 (frente); troca a cor na metade
-      const ang = atual ? -Math.PI * (1 - e) : 0;
-      const frente = !atual || e >= 0.5;
+      const acendeDeDentro = !!atual?.acende;
+      // rotação: de -π (verso) a 0 (frente); troca a cor na metade. No modo `acende`, não gira: a cor sobe de dentro.
+      const ang = atual && !acendeDeDentro ? -Math.PI * (1 - e) : 0;
+      const frente = !atual || acendeDeDentro || e >= 0.5;
       if (antes) anterior.set(antes.cor);
       else anterior.copy(corApagada);
-      if (atual && frente) cor.set(atual.cor);
+      if (acendeDeDentro && atual) cor.copy(anterior).lerp(new THREE.Color(atual.cor), e);
+      else if (atual && frente) cor.set(atual.cor);
       else cor.copy(atual ? anterior : corApagada);
       // pisca: placa vermelha que "falha" (problema), determinística
       let brilho = 1;
       if (atual?.pisca && frente) brilho = 0.55 + 0.45 * (random(`${semente}-p-${i}-${Math.floor(frame / 4)}`) > 0.35 ? 1 : 0.2);
       // flash ao acender
-      if (atual && frente && p < 1) brilho *= 1 + 0.6 * (1 - p);
+      if (atual && frente && p < 1 && !acendeDeDentro) brilho *= 1 + 0.6 * (1 - p);
       tmp.position.copy(d.pos);
       tmp.rotation.set(ang, 0, 0);
       tmp.scale.setScalar(1);
@@ -153,7 +164,8 @@ export const Arquibancada3D: React.FC<Arquibancada3DProps> = (props) => {
       tmp.scale.setScalar(acesa ? lado * (props.halo ?? 1.9) : 0.0001);
       tmp.updateMatrix();
       h.setMatrixAt(i, tmp.matrix);
-      h.setColorAt(i, cor.clone().multiplyScalar(acesa ? (props.intensidadeHalo ?? 0.16) * brilho : 0));
+      const corHalo = acendeDeDentro && atual ? new THREE.Color(atual.cor).multiplyScalar(e) : cor.clone();
+      h.setColorAt(i, corHalo.multiplyScalar(acesa ? (props.intensidadeHalo ?? 0.16) * brilho : 0));
     }
     m.instanceMatrix.needsUpdate = true;
     if (m.instanceColor) m.instanceColor.needsUpdate = true;
@@ -174,7 +186,7 @@ export const Arquibancada3D: React.FC<Arquibancada3DProps> = (props) => {
   return (
     <group>
       <instancedMesh ref={placasRef} args={[geo, undefined, n]} frustumCulled={false}>
-        <meshStandardMaterial color="#FFFFFF" roughness={0.45} metalness={0.05} />
+        <meshStandardMaterial color="#FFFFFF" roughness={props.rugosidade ?? 0.45} metalness={0.05} />
       </instancedMesh>
       <instancedMesh ref={halosRef} args={[undefined, undefined, n]} frustumCulled={false} renderOrder={-1}>
         <planeGeometry args={[1, 1]} />

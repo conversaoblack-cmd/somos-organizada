@@ -1,0 +1,90 @@
+import React from 'react';
+import {AbsoluteFill, interpolate, useCurrentFrame} from 'remotion';
+import {ENTRADA, FIRME} from '../../lib/movimento';
+import {COR, FONTE, MARCA} from '../../marca/tokens';
+import {QUARTOS} from './AssinaturaA';
+
+/**
+ * Planos 11–12: depois da 2ª assinatura, as costas das 4 placas (as cores do logo) formam a grade 2×2 em quadro
+ * inteiro, que encolhe (Z para trás: a chegada da marca) até o logo, ao lado de "Somos Organizada". Depois, uma linha:
+ * "CADASTRE SUA TORCIDA". A garantia fica na legenda (voz). Tudo alinhado no mesmo eixo da legenda (x = 120).
+ * Medidas animadas pelo tamanho real (largura/altura), nunca por `scale`.
+ */
+export const LOGO = {x: 120, y: 560, tamanho: 160};
+const NOME_PX = 84;
+export const CTA = {y: 772, px: 62};
+
+/** Geometria de cada quadrado do logo (proporções do icone.svg: quadrado 18, vão 4, canto 4, numa grade de 40). */
+function quadradoDoLogo(i: number) {
+  const vao = LOGO.tamanho * (4 / 40);
+  const lado = (LOGO.tamanho - vao) / 2;
+  const col = i % 2;
+  const lin = Math.floor(i / 2);
+  return {x: LOGO.x + col * (lado + vao), y: LOGO.y + lin * (lado + vao), w: lado, h: lado, r: lado * (4 / 18)};
+}
+
+const Linha: React.FC<{texto: React.ReactNode; de: number; style: React.CSSProperties}> = ({texto, de, style}) => {
+  const frame = useCurrentFrame();
+  const p = interpolate(frame, [de, de + 12], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: ENTRADA});
+  return (
+    <div style={{overflow: 'hidden', paddingTop: 6, marginTop: -6, paddingBottom: 6, marginBottom: -6}}>
+      <div style={{...style, transform: `translateY(${(1 - p) * 105}%)`, whiteSpace: 'nowrap'}}>{texto}</div>
+    </div>
+  );
+};
+
+export const Fechamento: React.FC<{
+  /** quadro global em que a grade (vão `vao`, canto `raio`) começa a encolher */
+  inicio: number;
+  vao: number;
+  raio: number;
+  ctaEntra: number;
+}> = ({inicio, vao, raio, ctaEntra}) => {
+  const frame = useCurrentFrame();
+  const t = FIRME(interpolate(frame, [inicio, inicio + 30], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}));
+  const nomeDe = inicio + 22;
+  const [nome1, nome2] = MARCA.nome.toUpperCase().split(' ');
+  return (
+    <AbsoluteFill style={{backgroundColor: COR.fundo}}>
+      {QUARTOS.map((q, i) => {
+        const de = {x: q.x + vao / 2, y: q.y + vao / 2, w: q.w - vao, h: q.h - vao, r: raio};
+        const ate = quadradoDoLogo(i);
+        const v = (k: keyof typeof de) => de[k] + (ate[k] - de[k]) * t;
+        return (
+          <div
+            key={i}
+            style={{position: 'absolute', left: v('x'), top: v('y'), width: v('w'), height: v('h'), borderRadius: v('r'), backgroundColor: MARCA.grade[i]}}
+          />
+        );
+      })}
+      <div
+        style={{
+          position: 'absolute',
+          left: LOGO.x + LOGO.tamanho + LOGO.tamanho * 0.26,
+          top: LOGO.y + LOGO.tamanho / 2,
+          transform: 'translateY(-50%)',
+          fontFamily: FONTE.titulo,
+          fontSize: NOME_PX,
+          lineHeight: 0.92,
+          letterSpacing: '-0.01em',
+          color: COR.texto,
+        }}
+      >
+        <Linha texto={nome1} de={nomeDe} style={{}} />
+        <Linha texto={nome2} de={nomeDe + 3} style={{}} />
+      </div>
+      <div style={{position: 'absolute', left: LOGO.x, top: CTA.y, fontFamily: FONTE.titulo, fontSize: CTA.px, lineHeight: 1, letterSpacing: '-0.02em', color: COR.texto}}>
+        {/* "Cadastre sua **torcida**" (copy v3): o amarelo é o que é da torcida */}
+        <Linha
+          texto={
+            <>
+              CADASTRE SUA <span style={{color: COR.amarelo}}>TORCIDA</span>
+            </>
+          }
+          de={ctaEntra}
+          style={{}}
+        />
+      </div>
+    </AbsoluteFill>
+  );
+};
