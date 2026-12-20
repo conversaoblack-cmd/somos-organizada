@@ -288,9 +288,9 @@ export const Plano7: React.FC = () => {
 };
 
 // ======================================================================== PLANO 8 (e a ligação com o 9): o card do caixa
-const JANELA8: Regiao = {x: 70, y: 250, w: 940, h: 740};
-/** o card inteiro (x 48–566, y 629–1049 da captura) com margem: 870 px de largura */
-const CAM8_CARD: CameraMacro = {cx: 307, cy: 839, f: 1.68};
+const JANELA8: Regiao = {x: 150, y: 250, w: 780, h: 740}; // 780 px: a borda do card fica fora da zona (x 120–960)
+/** o card inteiro (x 48–566, y 629–1049 da captura): f 1,45 → 751 px de largura (89% da zona de 840 px, B3) */
+const CAM8_CARD: CameraMacro = {cx: 307, cy: 839, f: 1.45};
 /** "a câmera vai até o valor": 1,25×, com o rótulo "Taxa de serviço (caixa)" ainda no quadro */
 const CAM8_VALOR: CameraMacro = {cx: 245, cy: 829, f: 2.1};
 
