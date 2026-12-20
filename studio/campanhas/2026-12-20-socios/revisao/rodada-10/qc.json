@@ -1,0 +1,36 @@
+{
+  "gerado": "2026-12-20T22:01:09.945Z",
+  "alvo": {
+    "lufs": -14,
+    "toleranciaLufs": 1,
+    "truePeakMax": -1,
+    "fps": 30,
+    "toleranciaDuracao": 0.1,
+    "derivaMax": 0.1
+  },
+  "formato": "vertical",
+  "medidas": {
+    "arquivo": "out/socios-r10.mp4",
+    "bytes": 41751542,
+    "duracao": 33.941,
+    "largura": 1080,
+    "altura": 1920,
+    "fps": 30,
+    "codec": "h264",
+    "pixFmt": "yuv420p",
+    "espacoDeCor": "bt709",
+    "primarias": "bt709",
+    "transferencia": "bt709",
+    "bitrateVideo": 9516458,
+    "deriva": 0.008,
+    "integradoLufs": -14.1,
+    "faixaLu": 1.9,
+    "truePeakDbtp": -1.4,
+    "volumeMedioDb": -17.2,
+    "segmentosPretos": [],
+    "congelados": []
+  },
+  "problemas": [],
+  "nota": 10,
+  "falhaCritica": false
+}

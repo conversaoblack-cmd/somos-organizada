@@ -159,12 +159,6 @@
       "ganhoDb": -9
     },
     {
-      "_quando": "r9: toque no próximo evento (PRODUTO.toque5 364), na pausa 355–375",
-      "arquivo": "audio/sfx/toque.wav",
-      "frame": 364,
-      "ganhoDb": -9
-    },
-    {
       "_quando": "r9: a virada escuro → claro (a luz abre do 'R$ 12,00', 589): a mudança de cena mais importante da peça",
       "arquivo": "audio/sfx/sopro.wav",
       "frame": 589,

@@ -1,0 +1,132 @@
+{
+  "avaliador": "motion-review",
+  "rodada": 4,
+  "render": "out/socios-r9.mp4",
+  "veredito": "APROVA",
+  "evidencias_usadas": [
+    "auditoria/rodada-4/pacote.md",
+    "campanhas/2026-12-20-socios/referencia-editorial.md",
+    "auditoria/rodada-3/pareceres/motion-review.json (o meu, para conferir problema por problema)",
+    "revisao/rodada-9/barra.md",
+    "revisao/rodada-9/qc.json",
+    "revisao/rodada-9/cintila.txt",
+    "revisao/rodada-9/cortes.txt",
+    "revisao/rodada-9/parado.txt",
+    "revisao/rodada-9/evidencias/folha-zona.png",
+    "revisao/rodada-9/evidencias/quadros/folha-r9.png",
+    "revisao/rodada-9/evidencias/quadros/q372.png, q590.png, q596.png, q620.png, q628.png",
+    "revisao/rodada-9/evidencias/frames/t000.0, t000.5, t001.5, t003.5, t005.5, t007.0, t009.5, t010.0, t011.5, t012.5, t013.0, t019.0, t019.5, t020.5, t023.5, t024.5, t025.5, t026.5"
+  ],
+  "notas": {"gancho": 8.5, "visual": 8.5, "fidelidade": 9.0, "tecnica": 8.5},
+  "justificativa": {
+    "gancho": {
+      "natureza": "hipotese",
+      "texto": "Subiu. Em 0,5 s (q15) a frase 'Quantos torcedores' já está centrada sobre a torcida que ergue os cartões, com 'torcedores' grande em Archivo Black (t000.5). Em 1,5 s (q45) a frase está completa e os sócios da frente aparecem em azul (t001.5). Em 3,5 s, 'sócios?' em azul grande responde à pergunta junto com as placas azuis (t003.5). No mudo, o gancho agora se entende só pela tela. O quadro 0 segue sem texto e cinza (t000.0), e nos primeiros 1,5 s ainda há só a pergunta, sem dor nem promessa concreta.",
+      "por_que_nao_e_10": "O quadro 0 é um palco escuro e esparso sem texto. A dor ('poucos são sócios') só fecha em 2,9–3,5 s.",
+      "metrica_que_confirma": "Taxa de pulo e retenção nos 3 s. Com ≥ 60% (meta do briefing) a nota se confirma; abaixo de 45%, cai para ≤ 7,5 e o quadro 0 sem texto é o primeiro suspeito."
+    },
+    "visual": {
+      "natureza": "execucao",
+      "texto": "Melhor rodada da peça; a referência do dono foi aplicada de verdade. 1) Texto de cena por frase, centrado, com uma palavra-chave grande e em cor, sempre acima do aparelho e sem tocar no conteúdo (t005.5, t009.5, t011.5, t019.0). 2) O caminho do dinheiro em cena clara: resumo da compra → R$ 132,00 → R$ 120 / R$ 12 → '− tarifas' → '8 a 10%' na caixa amarela → 'da torcida' em azul. Um herói por quadro (q596, t020.5, q620, q628, t023.5). 3) Continuidade: o produto virou um aparelho contínuo, com toques que abrem a próxima tela (q228, q286, q364); a luz nasce do 'R$ 12,00' (q590→q596); o único corte seco é a pontuação claro→escuro em q724. 4) 'custo' riscado → 'receita' na caixa amarela sobre a arquibancada (t026.5). Restam detalhes: o fechamento ficou fora do sistema novo (bloco à esquerda, 'LINK NA BIO' ≈22 px); o plano 5 é denso, com a barra verde como elemento mais saturado; o texto que sai passa por cima do cabeçalho do app em q585; 'O que era custo,' em branco sobre placas amarelas; o quadro 0 vazio.",
+      "por_que_nao_e_10": "O fechamento (20% da peça) não acompanhou a linguagem nova e tem texto abaixo de 44 px. Somam-se quatro detalhes baixos (plano 5 denso, texto saindo sobre o cabeçalho em q585, contraste em t025.5, quadro 0 vazio). A cena clara é limpa, mas sem material da marca além das cores."
+    },
+    "fidelidade": {
+      "natureza": "execucao",
+      "texto": "Avaliei só a marca visual. A semântica de cor ficou exemplar: azul em 'sócios?', 'sócio' e 'da torcida'; amarelo só no que entra para a torcida ('preço de sócio', '8 a 10%', 'receita.'). O verde aparece só dentro do app, no status 'em dia', como a regra permite. Archivo Black nos destaques e Archivo no corpo; logo 2×2 inalterado.",
+      "por_que_nao_e_10": "O roxo da torcida fictícia segue dominando o miolo (4–19,6 s), e a barra verde de validade ainda é o elemento mais saturado do plano 5 (t011.5)."
+    },
+    "tecnica": {
+      "natureza": "execucao",
+      "texto": "QC 10/10 (−14,1 LUFS, TP −1,4 dBTP, sem preto nem congelado; parado só no pouso, 0,9 s). Os vaivéns de 239, 724 e 800 caem em corte ou assinatura (724 é a virada claro→escuro de propósito); 113 continua. O texto de cena tem 64 px no corpo e até 136 px no destaque, e a frase entra com a voz. A pausa antes do resultado está medida na barra (trilha a −24 dB em 627–635, impacto em 636), mas o estúdio não ouve áudio: tomo a medida como dado, sem julgar de ouvido.",
+      "por_que_nao_e_10": "Texto do fechamento abaixo de 44 px, vaivém no q113, e som não julgado de ouvido (batucada e SFX com o dono)."
+    }
+  },
+  "conferencia_rodada_3": [
+    {"n": 1, "problema": "Plano 4: parágrafo fora da zona e leitura curta", "status": "resolvido", "evidencia": "t009.5 (q285): tela de sucesso inteira; o parágrafo vai de x≈164 a 916, dentro da zona. A frase de cena 'A mensalidade se cobra sozinha,' fica acima do aparelho."},
+    {"n": 2, "problema": "Plano 8: 'Fatura: 7 dias' e cards competindo", "status": "resolvido (o painel saiu)", "evidencia": "q590–q596: a cena do caixa agora nasce do resumo da compra; não há cabeçalho de fatura em nenhum quadro de 19,6–24,1 s."},
+    {"n": 3, "problema": "Empurrão do plano 8 com rótulos cortados e faixa preta", "status": "resolvido", "evidencia": "O empurrão não existe mais. Na cena clara, um número por vez (t020.5, q620, t023.5). Resíduo cosmético: no meio do Z para a compra (t012.5, q375), o texto do app passa cortado pelas bordas durante a entrada da câmera."},
+    {"n": 4, "problema": "Legenda encostando na carteirinha", "status": "resolvido", "evidencia": "t010.0 (q300) e t011.5 (q345): o texto fica acima do aparelho, sem tocar em conteúdo."},
+    {"n": 5, "problema": "Placa azul chapada nos cortes", "status": "resolvido (removida)", "evidencia": "A continuidade agora é pelos toques reais: q286 'Ver minha carteirinha', q364 'Caravana para a Final' (q372)."},
+    {"n": 6, "problema": "Plano 5 denso, barra verde competindo", "status": "não resolvido", "evidencia": "t011.5 (q345) e q372: 'Você está em dia', barra verde, próximo evento e 'Seu plano R$ 33,00' no mesmo quadro. O toque em 'Caravana para a Final' (q364) dá função a parte disso."},
+    {"n": 7, "problema": "Abertura cinza em q0 e q15", "status": "em parte", "evidencia": "q15 (t000.5) agora tem 'Quantos torcedores' grande e centrado. q0 (t000.0) segue sem texto e cinza."},
+    {"n": 8, "problema": "Texto pequeno no fechamento", "status": "não resolvido", "evidencia": "Fechamento inalterado (folha-zona 31,0–33,5 s): 'LINK NA BIO' ≈22 px de caixa-alta em cinza, garantia ≈28 px."},
+    {"n": 9, "problema": "Vaivém no q113", "status": "não resolvido", "evidencia": "cintila.txt [113, 239, 724, 800]. 239, 724 e 800 estão em corte ou assinatura; 113 segue no meio do giro."},
+    {"n": 10, "problema": "Roxo domina o miolo", "status": "em parte", "evidencia": "O azul entra nas palavras de cena ('sócio' t005.5, 'da torcida' t023.5), mas o aparelho e a tela continuam roxos de 4 a 19,6 s."}
+  ],
+  "regras_da_referencia": [
+    {"regra": 1, "texto": "Frase com uma palavra destacada", "aplicada": "sim", "evidencia": "t000.5 'torcedores', t003.5 'sócios?', t005.5 'sócio', t009.5 'sozinha,', t011.5 'ninguém', t019.0 'CPF' riscado, t026.5 'receita.'"},
+    {"regra": 2, "texto": "Animar o caminho, não a palavra", "aplicada": "sim", "evidencia": "q596 resumo → t020.5 R$ 132,00 → q620 R$ 120 / R$ 12 → q628 '− tarifas' → t023.5 '8 a 10%' no caixa da torcida"},
+    {"regra": 3, "texto": "Continuidade", "aplicada": "sim", "evidencia": "toques q228, q286, q364; Z para dentro do botão e do card; luz nascendo do 'R$ 12,00' (q590→q596); corte seco só em q724"},
+    {"regra": 4, "texto": "Ritmo de luz", "aplicada": "sim", "evidencia": "única cena clara 19,6–24,1 s, entre o produto escuro e a arquibancada escura (cintila 724: 214 → 40 de luma)"},
+    {"regra": 5, "texto": "Som com função e pausa antes do resultado", "aplicada": "medida, não ouvida", "evidencia": "barra.md: trilha a −24 dB em 627–635, impacto em 636; SFX nos toques e na virada"},
+    {"regra": 6, "texto": "Texto e objeto não brigam", "aplicada": "quase", "evidencia": "texto sempre acima do aparelho; exceções em q585 (t019.5: a frase saindo passa sobre o cabeçalho e o aviso) e t025.5 ('O que era custo,' em branco sobre placas amarelas)"},
+    {"regra": 7, "texto": "Um herói por quadro, centrado; loop", "aplicada": "em parte", "evidencia": "cena clara e capítulos com um herói; plano 5 denso (t011.5); fechamento à esquerda, fora do sistema centrado; não fecha em loop com a abertura"}
+  ],
+  "pontos_fortes": [
+    "O caminho do dinheiro (19,6–24,1 s) é a melhor cena da peça: mostra quanto entrou, para onde foi e quanto sobrou, com a pausa antes do resultado e a caixa amarela no '8 a 10%'.",
+    "O texto de cena virou tipografia de cena: frase centrada, uma palavra grande e em cor, sempre fora do conteúdo do app.",
+    "O produto agora é um fluxo contínuo num aparelho só, com toques reais abrindo cada tela; acabaram os cortes e as placas de costura.",
+    "A virada 'custo' riscado → 'receita.' na caixa amarela sobre a arquibancada é a assinatura editorial da peça (t026.5).",
+    "Semântica de cor exemplar: azul = sócio e torcida, amarelo = o que entra."
+  ],
+  "problemas": [
+    {
+      "descricao": "O fechamento ficou fora da linguagem nova: bloco à esquerda, quatro níveis de texto, 'LINK NA BIO' com ≈22 px de caixa-alta em cinza e garantia com ≈28 px, enquanto o resto da peça usa frase centrada com uma palavra grande.",
+      "gravidade": "media",
+      "criterio": "visual",
+      "evidencia": "folha-zona 29,5–33,5 s; t033.5 (q1005) na rodada 3, sem mudança",
+      "correcao": "q929–1018: frase centrada 'Você só paga quando estiver no ar.' em Archivo 700 64 px, com 'no ar.' em Archivo Black 136 px. 'LINK NA BIO' em ≥ 40 px, branco ou azul #2E6BFF. Logo e 'CADASTRE SUA TORCIDA' centrados acima."
+    },
+    {
+      "descricao": "Plano 5 denso: 'Você está em dia', a barra verde de validade, o próximo evento e o card 'Seu plano' disputam o quadro; a barra verde é o elemento mais saturado.",
+      "gravidade": "baixa",
+      "criterio": "visual",
+      "evidencia": "t011.5 (q345), q372",
+      "correcao": "q326–360: câmera em k ≈ 1,2 centrada entre 'Você está em dia' e 'Caravana para a Final', deixando 'Seu plano' fora do quadro até o toque de q364."
+    },
+    {
+      "descricao": "Na saída de 'Acabou a lista de CPF.', a frase em fade passa por cima do cabeçalho do app e do aviso enquanto a página sobe (dupla exposição de texto).",
+      "gravidade": "baixa",
+      "criterio": "visual",
+      "evidencia": "t019.5 (q585)",
+      "correcao": "Zerar a opacidade da frase até q578, antes de a página começar a subir, ou atrasar a subida até a frase sair."
+    },
+    {
+      "descricao": "'O que era custo,' em branco sobre as placas amarelas da onda, sustentado só pelo halo.",
+      "gravidade": "baixa",
+      "criterio": "visual",
+      "evidencia": "t025.5 (q765)",
+      "correcao": "Entre q733 e q775, manter as fileiras atrás da linha do texto (y 760–860) ainda apagadas, com a onda passando por baixo, ou reforçar o halo (opacidade 0,85, raio 10 px)."
+    },
+    {
+      "descricao": "O quadro 0 é um palco escuro sem texto; a frase só aparece com a voz (q3 em diante).",
+      "gravidade": "baixa",
+      "criterio": "gancho",
+      "evidencia": "t000.0 (q0) × t000.5 (q15)",
+      "correcao": "Mostrar 'Quantos' já no q0 em foco de 10 px (chegando), para o 1º quadro, que vira capa e prévia, ter texto."
+    },
+    {
+      "descricao": "Vaivém no q113 (giro da 1ª assinatura), sem mudança desde a rodada 1.",
+      "gravidade": "baixa",
+      "criterio": "tecnica",
+      "evidencia": "cintila.txt [113]",
+      "correcao": "Troca de face da placa em 2 quadros de mistura (q112–114)."
+    },
+    {
+      "descricao": "No meio do Z para a compra, o texto do app passa cortado pelas duas bordas do quadro.",
+      "gravidade": "cosmetica",
+      "criterio": "visual",
+      "evidencia": "t012.5 (q375)",
+      "correcao": "Encurtar o Z de entrada para que a tela da compra já chegue com as bordas do card dentro de x 40–1040."
+    }
+  ],
+  "riscos": [
+    "A pausa antes do resultado e os SFX novos (toques 286 e 364, sopro 589, impacto 636) são o centro da regra 5 e foram só medidos, não ouvidos pelo estúdio. Se o dono ouvir o impacto alto ou o silêncio curto, a cena perde força.",
+    "A rolagem sintética deixa fundo liso no rodapé da tela no plano 5 (y > 1850): visualmente passa como fim de página, mas é a cadeira de produto que julga a fidelidade.",
+    "A cena clara usa fundo cinza-claro e tipografia preta, linguagem próxima da referência; só a caixa amarela e o azul a marcam como da marca. Em peças futuras, vale dar à cena clara um elemento material da marca (a placa).",
+    "Não há loop: o fechamento não volta à arquibancada do começo (a regra 7 da referência fala em loop)."
+  ],
+  "argumento_contra_meu_veredito": "Dá para dizer que estou premiando a reforma, e não o resultado. O fechamento (20% da peça, onde está o CTA) não mudou e contradiz a linguagem nova. O plano 5 segue denso, e a regra mais nova da referência (som com função e pausa) não foi julgada de ouvido por ninguém do estúdio. Com isso o visual ficaria em 8,0 e a técnica em 8,0. Mantive 8,5 porque os dois problemas médios da rodada 3 foram eliminados pela raiz, as 4 primeiras regras da referência estão aplicadas com prova quadro a quadro, e o que sobra é um médio (fechamento) e detalhes baixos.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

@@ -8,7 +8,7 @@ import {MundoPlacas} from './MundoPlacas';
 /**
  * Planos 11–12: depois da 2ª assinatura, as costas das 4 placas (as cores do logo) formam a grade 2×2 em quadro
  * inteiro, que encolhe (Z para trás: a chegada da marca) até o logo, ao lado de "Somos Organizada". Depois, uma linha:
- * "CADASTRE SUA TORCIDA", a garantia escrita ("VOCÊ SÓ PAGA / QUANDO ESTIVER NO AR.", com a voz; mesa r2: só na voz ela
+ * (r9: a ação e a garantia são frases de cena em `frases.ts`) "CADASTRE SUA TORCIDA", a garantia escrita ("VOCÊ SÓ PAGA / QUANDO ESTIVER NO AR.", com a voz; mesa r2: só na voz ela
  * não pousava) e "LINK NA BIO" (mesa r2: o post manda para a bio e o vídeo não dizia). Tudo no eixo da legenda (x = 120).
  * Medidas animadas pelo tamanho real (largura/altura), nunca por `scale`.
  */
@@ -18,11 +18,35 @@ const FIM_DA_VOZ = 980;
 const POUSO = FIM_DA_VOZ + 14;
 export const LOGO = {x: 120, y: 560, tamanho: 160};
 const NOME_PX = 84;
-export const CTA = {y: 772, px: 62};
-/** garantia: 2 linhas no tipo do título, menores que a ação (maiúscula ≈ 32 px) */
-const GARANTIA = {y: 862, px: 44, entrelinha: 52};
-// mesa r3: cinza a 34 px era a linha mais fraca do bloco; branco a 44 px (maiúscula ≈ 31 px)
-const LINK = {y: 1000, px: 44};
+/** mesa r3/r4: o link era a linha mais fraca do bloco (34 px cinza; depois 44 px solto). Agora um botão centrado. */
+const LINK = {y: 1190, px: 48};
+
+const BotaoBio: React.FC<{de: number}> = ({de}) => {
+  const frame = useCurrentFrame();
+  const p = interpolate(frame, [de, de + 10], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: ENTRADA});
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        left: 540,
+        top: LINK.y,
+        transform: `translate(-50%, -50%) translateY(${(1 - p) * 16}px)`,
+        opacity: p,
+        padding: '22px 52px',
+        borderRadius: 999,
+        border: `4px solid ${COR.amarelo}`,
+        fontFamily: FONTE.corpo,
+        fontWeight: 800,
+        fontSize: LINK.px,
+        letterSpacing: '0.1em',
+        color: COR.texto,
+        whiteSpace: 'nowrap',
+      }}
+    >
+      LINK NA BIO
+    </div>
+  );
+};
 
 /** Geometria de cada quadrado do logo (proporções do icone.svg: quadrado 18, vão 4, canto 4, numa grade de 40). */
 function quadradoDoLogo(i: number) {
@@ -48,11 +72,8 @@ export const Fechamento: React.FC<{
   inicio: number;
   vao: number;
   raio: number;
-  ctaEntra: number;
-  garantiaEntra: number;
-  garantia2Entra: number;
   linkEntra: number;
-}> = ({inicio, vao, raio, ctaEntra, garantiaEntra, garantia2Entra, linkEntra}) => {
+}> = ({inicio, vao, raio, linkEntra}) => {
   const frame = useCurrentFrame();
   const t = FIRME(interpolate(frame, [inicio, inicio + 30], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}));
   const nomeDe = inicio + 22;
@@ -96,36 +117,9 @@ export const Fechamento: React.FC<{
         <Linha texto={nome1} de={nomeDe} style={{}} />
         <Linha texto={nome2} de={nomeDe + 3} style={{}} />
       </div>
-      <div style={{position: 'absolute', left: LOGO.x, top: CTA.y, fontFamily: FONTE.titulo, fontSize: CTA.px, lineHeight: 1, letterSpacing: '-0.02em', color: COR.texto}}>
-        {/* "Cadastre sua **torcida**" (copy v3): o amarelo é o que é da torcida */}
-        <Linha
-          texto={
-            <>
-              CADASTRE SUA <span style={{color: COR.amarelo}}>TORCIDA</span>
-            </>
-          }
-          de={ctaEntra}
-          style={{}}
-        />
-      </div>
-      <div style={{position: 'absolute', left: LOGO.x, top: GARANTIA.y, fontFamily: FONTE.titulo, fontSize: GARANTIA.px, lineHeight: `${GARANTIA.entrelinha}px`, color: COR.texto}}>
-        <Linha texto="VOCÊ SÓ PAGA" de={garantiaEntra} style={{}} />
-        <Linha texto="QUANDO ESTIVER NO AR." de={garantia2Entra} style={{}} />
-      </div>
-      <div
-        style={{
-          position: 'absolute',
-          left: LOGO.x,
-          top: LINK.y,
-          fontFamily: FONTE.corpo,
-          fontWeight: 700,
-          fontSize: LINK.px,
-          letterSpacing: '0.14em',
-          color: COR.texto,
-        }}
-      >
-        <Linha texto="LINK NA BIO" de={linkEntra} style={{}} />
-      </div>
+      {/* mesa r4: o fechamento entra na linguagem nova. A ação e a garantia são frases de cena (`frases.ts`, centradas,
+          uma palavra destacada) e "LINK NA BIO" é um botão (o que é para tocar tem cara de botão), 48 px */}
+      <BotaoBio de={linkEntra} />
       </AbsoluteFill>
     </AbsoluteFill>
   );

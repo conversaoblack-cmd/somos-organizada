@@ -15,7 +15,7 @@ import {ENTRADA, FIRME, SAIDA} from '../../lib/movimento';
 import {COR} from '../../marca/tokens';
 import {
   BOTAO_CARTEIRINHA,
-  CARD_EVENTO,
+  EM_DIA_CENTRO,
   RESUMO,
   ROLAGEM_EM_DIA,
   ROLAGEM_PLANO3,
@@ -236,8 +236,10 @@ const CHAVES_SOCIO: Chave[] = [
   {f: PLANO.p5 + 17, e: topo(400, 0.6)},
   // "Sem ninguém correr atrás." são duas linhas: a tela desce de novo até y 480 enquanto a página rola
   {f: PRODUTO.rola5De + 2, e: topo(480, 0.6)},
-  {f: PRODUTO.toque5, e: topo(476, 0.615)},
-  {f: PLANO.p6, e: e(CARD_EVENTO.x, CARD_EVENTO.y, 960, 2.6), ease: SAIDA},
+  {f: PRODUTO.toque5 - 4, e: topo(476, 0.615)},
+  // veto produto r4: o card "Seu próximo evento" é o ingresso já comprado (abre o QR, não a compra). Sem toque nele: na
+  // pausa a câmera chega perto de "Você está em dia" (motion r4: plano 5 denso) e o corte seco leva à compra
+  {f: PLANO.p6, e: e(585, EM_DIA_CENTRO, 880, 0.92), ease: FIRME},
 ];
 /** depois da rolagem real (gravação), a página segue até o próximo evento */
 const rolagemSocio = (f: number) => rolar(f, PRODUTO.rola5De + PRODUTO.rola5, PRODUTO.rola5De + PRODUTO.rola5 + 16, ROLAGEM_EM_DIA);
@@ -249,10 +251,7 @@ export const PlanoSocio: React.FC = () => (
     chaves={CHAVES_SOCIO}
     de={PLANO.p4}
     derivaPx={0}
-    toques={[
-      {f: PRODUTO.toque4, ponto: BOTAO_CARTEIRINHA},
-      {f: PRODUTO.toque5, ponto: CARD_EVENTO},
-    ]}
+    toques={[{f: PRODUTO.toque4, ponto: BOTAO_CARTEIRINHA}]}
     rolagem={rolagemSocio}
   />
 );

@@ -75,7 +75,7 @@ export const Socios: React.FC = () => {
       />
     );
   } else {
-    cena = <Fechamento inicio={FIM_ASSINATURA_2} vao={VAO_GRADE} raio={RAIO_GRADE} ctaEntra={MOMENTO.ctaEntra} garantiaEntra={MOMENTO.garantiaEntra} garantia2Entra={MOMENTO.garantia2Entra} linkEntra={MOMENTO.linkEntra} />;
+    cena = <Fechamento inicio={FIM_ASSINATURA_2} vao={VAO_GRADE} raio={RAIO_GRADE} linkEntra={MOMENTO.linkEntra} />;
   }
 
   return (

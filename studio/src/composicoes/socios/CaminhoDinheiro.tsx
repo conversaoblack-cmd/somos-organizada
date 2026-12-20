@@ -15,8 +15,9 @@ import {PLANO} from './tempos';
  * torcida" (674–711).
  *  588  o resumo REAL da compra (Ingresso R$ 120,00 · Taxa R$ 12,00 · Total R$ 132,00) é redesenhado em cima da tela,
  *       no mesmo lugar; a luz clara abre a partir do "R$ 12,00" (corte invisível: escuro → claro, a virada da peça).
- *  600  o total sobe e vira o heroi: "cada pagamento / R$ 132,00".
- *  616  "deixa": o total se divide no que entrou: R$ 120,00 (o ingresso, vai para o evento) e R$ 12,00 (a taxa).
+ *  600  as linhas do ingresso (R$ 120) e da taxa (R$ 12 = 10% do preço) sobem e viram as duas partes (mesa r4: partir do
+ *       total de R$ 132 fazia a conta "12/132 = 9,1%" não fechar com os 10%).
+ *  616  "deixa": cada parte ganha o seu destino: o ingresso paga o evento; a taxa de 10%.
  *  622  pra onde foi: o ingresso sai apagando; das taxas sai a parte das tarifas.
  *  631  pausa: o que sobrou vai para o centro e segura.
  *  636  o resultado: "8 a 10%" na caixa amarela; 674 "no caixa da torcida".
@@ -87,7 +88,8 @@ export const CaminhoDinheiro: React.FC = () => {
   const luz = p(f, T.luzDe, T.luzAte, FIRME);
   const raio = luz * 2300;
 
-  // o total vira o heroi, depois divide
+  // estratégia r4: "R$ 12 é 9,1% de R$ 132": a conta parte do PREÇO. As linhas do ingresso e da taxa sobem e viram as
+  // duas partes (R$ 120 + R$ 12 = 10% do preço); o total some com o resumo
   const sobe = p(f, T.sobe, T.divide - 2);
   const divide = p(f, T.divide, T.divide + 10);
   const sai = p(f, T.sai, T.pausa + 2, FIRME);
@@ -97,20 +99,15 @@ export const CaminhoDinheiro: React.FC = () => {
 
   const totalV = val(RESUMO.total);
   const ingV = val(RESUMO.ingresso);
-  // heroi: "R$ 132,00" no centro (y 640, 132 px)
-  // o valor do total é alinhado à direita na tela: o centro do heroi começa meia largura (≈ 2,7 em) à esquerda
-  const heroiX = mix(totalV.x - 2.7 * 48 * kTela, 540, sobe);
-  const heroiY = mix(totalV.y, 640, sobe);
-  const heroiPx = mix(48 * kTela, 132, sobe);
-  const heroi = 1 - divide;
-
-  // as duas partes: R$ 120,00 (ingresso → evento) à esquerda, R$ 12,00 (taxa) à direita
-  const parteY = mix(640, 800, divide);
-  const ingX = mix(540, 300, divide) - 120 * sai;
-  const ingOp = divide * (1 - sai);
-  const taxaX = mix(mix(540, 790, divide), 540, centro);
-  const taxaY = mix(parteY, 790, centro);
-  const taxaOp = divide * (1 - resultado);
+  const partes = p(f, T.sobe - 1, T.sobe + 4);
+  // as duas partes saem do lugar exato do valor na tela (alinhado à direita: o centro fica meia largura à esquerda)
+  const ingX = mix(ingV.x - 2.5 * 40 * kTela, 330, sobe) - 120 * sai;
+  const parteY = mix(ingV.y, 720, sobe);
+  const ingOp = partes * (1 - sai);
+  const taxaX = mix(mix(taxaV.x - 2.2 * 40 * kTela, 760, sobe), 540, centro);
+  const taxaY = mix(mix(taxaV.y, 720, sobe), 790, centro);
+  const taxaOp = partes * (1 - resultado);
+  const parteDe = (_y: number) => mix(40 * kTela, 92, sobe);
   // a parte das tarifas sai da taxa
   const tarifaX = mix(taxaX, 900, sai);
   const tarifaY = mix(taxaY + 30, 1060, sai);
@@ -125,7 +122,7 @@ export const CaminhoDinheiro: React.FC = () => {
       <AbsoluteFill
         style={{
           backgroundColor: 'transparent',
-          clipPath: `circle(${raio}px at ${taxaV.x - 60}px ${taxaV.y}px)`,
+          clipPath: `circle(${raio}px at ${taxaV.x + 50}px ${taxaV.y}px)`,
         }}
       >
         <AbsoluteFill
@@ -138,7 +135,7 @@ export const CaminhoDinheiro: React.FC = () => {
 
         {/* o resumo da compra, no lugar exato da tela, só DENTRO da luz (fora dela a tela real continua: sem texto dobrado) */}
       {linhasResumo > 0.01 ? (
-        <AbsoluteFill style={{clipPath: `circle(${raio}px at ${taxaV.x - 60}px ${taxaV.y}px)`}}>
+        <AbsoluteFill style={{clipPath: `circle(${raio}px at ${taxaV.x + 50}px ${taxaV.y}px)`}}>
           <Texto x={rot(RESUMO.ingresso).x} y={rot(RESUMO.ingresso).y} px={40 * kTela} cor={CINZA} alinha="esquerda" opacidade={linhasResumo}>
             Ingresso 1 · Sócio
           </Texto>
@@ -154,6 +151,9 @@ export const CaminhoDinheiro: React.FC = () => {
           <Texto x={rot(RESUMO.total).x} y={rot(RESUMO.total).y} px={50 * kTela} cor={TINTA} peso={700} alinha="esquerda" opacidade={linhasResumo}>
             Total
           </Texto>
+          <Texto x={totalV.x} y={totalV.y} px={50 * kTela} cor={TINTA} peso={700} alinha="direita" opacidade={linhasResumo}>
+            R$ 132,00
+          </Texto>
         </AbsoluteFill>
       ) : null}
 
@@ -163,36 +163,29 @@ export const CaminhoDinheiro: React.FC = () => {
           {f < T.divide ? 'cada pagamento' : 'cada pagamento deixa'}
         </Texto>
 
-        {/* o total: do resumo para o centro */}
-        {heroi > 0.01 ? (
-          <Texto x={heroiX} y={heroiY} px={heroiPx} cor={TINTA} peso="titulo" opacidade={heroi * p(f, T.luzDe + 5, T.luzDe + 8)}>
-            R$ 132,00
-          </Texto>
-        ) : null}
-
         {/* o que entrou e pra onde foi */}
         {ingOp > 0.01 ? (
           <>
-            <Texto x={ingX} y={parteY} px={92} cor={TINTA} peso="titulo" opacidade={ingOp} blur={sai * 6}>
+            <Texto x={ingX} y={parteY} px={parteDe(0)} cor={TINTA} peso="titulo" opacidade={ingOp} blur={sai * 6}>
               R$ 120
             </Texto>
-            <Texto x={ingX} y={parteY + 78} px={40} cor={CINZA} peso={600} opacidade={ingOp}>
-              ingresso → evento
+            <Texto x={ingX} y={parteY + 78} px={40} cor={CINZA} peso={600} opacidade={ingOp * divide}>
+              ingresso → paga o evento
             </Texto>
           </>
         ) : null}
         {taxaOp > 0.01 ? (
           <>
-            <Texto x={taxaX} y={taxaY} px={mix(92, 110, centro)} cor={TINTA} peso="titulo" opacidade={taxaOp}>
+            <Texto x={taxaX} y={taxaY} px={mix(parteDe(0), 110, centro)} cor={TINTA} peso="titulo" opacidade={taxaOp}>
               R$ 12
             </Texto>
-            <Texto x={taxaX} y={taxaY + 78} px={40} cor={CINZA} peso={600} opacidade={taxaOp * (1 - centro)}>
+            <Texto x={taxaX} y={taxaY + 78} px={40} cor={CINZA} peso={600} opacidade={taxaOp * divide * (1 - centro)}>
               taxa de 10%
             </Texto>
           </>
         ) : null}
         {tarifaOp > 0.01 ? (
-          <Texto x={tarifaX} y={tarifaY} px={44} cor={CINZA} peso={600} opacidade={tarifaOp} blur={sai * 3}>
+          <Texto x={tarifaX} y={tarifaY} px={54} cor="#3A3F4A" peso={700} opacidade={tarifaOp} blur={sai * 3}>
             − tarifas
           </Texto>
         ) : null}

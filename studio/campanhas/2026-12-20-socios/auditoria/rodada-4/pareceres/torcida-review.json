@@ -1,0 +1,83 @@
+{
+  "avaliador": "torcida-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "(1) A mesma das rodadas 1 a 3, ainda aberta: o dono ouve o trecho da batucada de Felix Blume (39,493 a 83,150 s; na peça, quadros 163 a 1272) e confirma que não há canto, grito de puxador nem chamada reconhecível de bateria de torcida real, registrando em audio/LICENCAS.md. Se houver, entra audio/socios/trilha.wav (sintetizada) no lugar. (2) Nova nesta rodada: tirar o risco de cima de 'CPF' em 'Acabou a lista de CPF.' (q575, t019.0). Riscar a palavra 'lista' em vez de 'CPF' (src/composicoes/socios/frases.ts, frase dos quadros ~540–588), ou destacar 'CPF' sem risco. O que acabou é a planilha; o CPF do sócio continua no cadastro.",
+  "evidencias_usadas": [
+    "auditoria/rodada-4/pacote.md",
+    "campanhas/2026-12-20-socios/referencia-editorial.md",
+    "auditoria/rodada-3/pareceres/torcida-review.json (o meu)",
+    "revisao/rodada-9/evidencias/folha.png",
+    "revisao/rodada-9/evidencias/quadros/q330.png",
+    "revisao/rodada-9/evidencias/quadros/q575.png",
+    "revisao/rodada-9/evidencias/quadros/q620.png",
+    "revisao/rodada-9/evidencias/quadros/q640.png",
+    "revisao/rodada-9/evidencias/quadros/q660.png",
+    "revisao/rodada-9/evidencias/quadros/q790.png",
+    "grep 'igual para todos|Acabou a lista|CPF|prest' em campanhas/2026-12-20-socios/entrega.md",
+    "das rodadas 1 a 3, sem reabrir: marca.md, publico.md, rubrica.md, jurisprudencia-do-dono.md, decisoes.md, 01-briefing.md, 02-direcao-de-arte.md, 03-copy.md, audio/LICENCAS.md, audio/socios/SOM.md"
+  ],
+  "notas": {"fidelidade": 8.5, "objetivo": 9.0},
+  "justificativa": {
+    "fidelidade": {
+      "natureza": "execucao",
+      "texto": "Na cultura de torcida, quase tudo ficou igual ou melhor. Guarda Violeta segue fictícia e verossímil, sem rótulo na tela (H4), sem clube real, sem pessoa filmada, sem pirotecnia nem rival. O vocabulário de organizada está na tela, nítido: 'Caravana para a Final', 'Prioridade nas caravanas', 'Voto nas assembleias', 'Você está em dia · Preço de sócio liberado nos ingressos no seu nome' (q330). A cena clara do caminho do dinheiro (q620 a q660) usa cinza-gelo neutro, amarelo do caixa e azul em 'da torcida': nada de verde, nada de cor de clube. O verde segue só dentro do app (barra de validade, q330), como a marca permite. A rolagem sintética, com fundo liso nos últimos ~70 px do 'em dia', é questão de fidelidade ao produto, e quem julga é o produto-review. Não mexe com a representação da torcida.",
+      "por_que_nao_e_10": "Dois problemas médios. (1) A batucada ainda não foi ouvida, e é o item que dá veto nesta cadeira. (2) Piorou na r9: 'CPF' riscado em letra grande (q575). Para quem é de fora (imprensa, autoridade, parceiro que a copy quer alcançar), um CPF riscado ao lado do nome de uma torcida organizada lê como 'sem identificação'. Isso desfaz o que estava resolvido na r7. Organizada vive cobrada por cadastro de associado e por lista de passageiros na caravana, e o quadro pode circular como print fora de contexto. No mudo, a tela desse momento não diz 'no seu nome'; isso aparece só antes, em q330."
+    },
+    "objetivo": {
+      "natureza": "hipotese",
+      "texto": "O caminho do dinheiro (q620 a q660) é o maior ganho da peça para a arquibancada. Mostra R$ 132,00 pagos, R$ 120 do ingresso para o evento, R$ 12 da taxa de 10%, as tarifas saindo e 8 a 10% no caixa da torcida. É prestação de contas na tela: o tesoureiro vê para onde vai cada real, e o torcedor que pagar a taxa vê que ela não some. Isso responde na própria peça à suspeita de 'caixa em cima do sócio', e a resposta escrita agora está em entrega.md ('A taxa é igual para todos, aparece antes de pagar...'). 'Custo' riscado vira 'receita' na caixa amarela (q790), sem 'lucro'. A torcida segue como protagonista do gancho e do fechamento.",
+      "por_que_nao_e_10": "O painel da diretoria saiu, e com ele a única imagem da diretoria conferindo o caixa: agora ela é só quem recebe a mensagem. Os cartões ainda sobem sem gente no gancho. 33,9 s continua longo para quem vê no mudo. O risco do 'CPF' riscado é descontado em fidelidade, não aqui, para não contar duas vezes.",
+      "metrica_que_confirma": "Confirma: retenção média ≥ 50% (a cena clara do caminho do dinheiro deve segurar do 19 ao 24 s), cliques no link da bio ≥ 1% do alcance e cadastros de torcida em 7 dias. Derruba: retenção nos 3 s abaixo de 60%, comentários de torcedor contra a taxa em proporção relevante aos de diretoria, ou print do 'CPF riscado' circulando fora de contexto."
+    }
+  },
+  "revisao_dos_problemas_da_rodada_3": [
+    {"problema": "Batucada sem confirmação de ouvido de que não tem canto", "situacao": "não resolvido", "prova": "pacote da rodada 4 ('Não mudou: ... batucada'); nenhuma confirmação do dono registrada"},
+    {"problema": "Sem resposta pronta para o torcedor que reclamar da taxa", "situacao": "resolvido", "prova": "entrega.md linha 76 ('Reclamação da taxa: A taxa é igual para todos, aparece antes de pagar, e o que sobra fica no caixa da torcida...') e, na tela, o caminho do dinheiro q620 a q660"},
+    {"problema": "'Acabou a lista de CPF' (resolvido na r3 pela nota e pelo 'no seu nome' em tela)", "situacao": "voltou como problema (piorou)", "prova": "q575 / t019.0: 'CPF' riscado em Archivo Black sobre a tela de compra; a nota de entrega.md linha 74 continua, mas o quadro vale sozinho no mudo"},
+    {"problema": "Risco: cartões que sobem sem mão", "situacao": "igual", "prova": "folha r9, 0,0 a 2,5 s"},
+    {"problema": "Risco: verde nítido dentro do app", "situacao": "igual (uso permitido)", "prova": "q330, barra de validade"},
+    {"problema": "Risco: bandeirão azul e amarelo lido como cor de clube", "situacao": "igual (baixo)", "prova": "folha r9, 28 a 33,5 s"}
+  ],
+  "o_que_piorou": "O 'CPF' riscado (q575, t019.0). A regra 1 da referência pede destacar a palavra que muda o sentido, mas a palavra escolhida para riscar mudou o sentido para pior: o que acabou é a lista (a planilha manual), não o CPF. Fora isso, perdeu-se o painel da diretoria (a diretoria conferindo o caixa), que agora só aparece pelo caminho do dinheiro.",
+  "regras_da_referencia_pelo_olhar_desta_cadeira": "1 (frase com uma palavra destacada): aplicada; o destaque é sempre o que é da torcida ('sócios?', 'preço de sócio', '8 a 10%', 'da torcida', 'receita'), com a exceção do 'CPF' riscado. 2 (animar o caminho): aplicada, e é o que mais serve à transparência que a arquibancada cobra (q620 a q660). 3 a 7: sem impacto cultural a apontar. A continuidade sucesso → carteirinha → 'Caravana para a Final' → compra acompanha a vida real do sócio de organizada.",
+  "pontos_fortes": [
+    "O caminho do dinheiro (q620 a q660) é prestação de contas na tela: ingresso para o evento, taxa de 10%, tarifas saindo, 8 a 10% no caixa da torcida. Fala a língua do tesoureiro sem prometer 'lucro'.",
+    "A continuidade segue o dia do sócio de organizada: virou sócio → carteirinha 'em dia' → 'Caravana para a Final' → preço de sócio na compra (q330 → q575).",
+    "Vocabulário de organizada nítido (caravana, assembleias, prioridade nas caravanas, ingresso no nome do sócio).",
+    "'Custo' riscado → 'receita' na arquibancada amarela e azul (q790): virada de festa, não de cifrão.",
+    "As notas de comentário agora cobrem a taxa, o CPF e a verificação por vídeo.",
+    "Continua: sem verde de marca, sem rival, sem pirotecnia, sem clube real, sem rótulo na tela."
+  ],
+  "problemas": [
+    {
+      "descricao": "'CPF' riscado em letra grande na frase 'Acabou a lista de CPF.' Para quem é de fora (imprensa, autoridade, parceiro), um CPF riscado ao lado de uma torcida organizada lê como 'sem identificação do torcedor', tema sensível para organizada (cadastro de associados, lista de passageiros de caravana). O quadro pode virar print fora de contexto. O que acabou é a planilha manual, não o CPF.",
+      "gravidade": "media",
+      "criterio": "fidelidade",
+      "evidencia": "q575 / t019.0 (o risco segue em t019.5 na folha)",
+      "correcao": "Em src/composicoes/socios/frases.ts, na frase 'Acabou a lista de CPF.' (quadros ~540–588), passar o efeito riscado de 'CPF' para 'lista' (destaque em Archivo Black riscado em 'lista'; 'CPF' em Archivo 700, sem risco). Alternativa: destacar 'CPF' em branco sem risco. A voz não muda (V1)."
+    },
+    {
+      "descricao": "Batucada de terceiros ainda sem a confirmação de ouvido de que não tem canto, grito de puxador ou chamada reconhecível de torcida real (cântico real dá veto; o estúdio não ouve).",
+      "gravidade": "media",
+      "criterio": "fidelidade",
+      "evidencia": "pacote da rodada 4 (batucada sem mudança); audio/socios/SOM.md (pendência do dono); a bateria entra no quadro 163",
+      "correcao": "Dono ouve 39,493 a 83,150 s da gravação e registra 'sem canto' em audio/LICENCAS.md. Se houver voz ou chamada, montar só com audio/socios/trilha.wav do quadro 163 ao 1272."
+    },
+    {
+      "descricao": "Com a saída do painel, a diretoria não aparece mais conferindo o caixa. A peça mostra o caminho do dinheiro do lado de quem paga, não o de quem presta contas.",
+      "gravidade": "baixa",
+      "criterio": "objetivo",
+      "evidencia": "folha r9, 20,0 a 24,0 s (cena clara sem nenhuma tela da diretoria)",
+      "correcao": "Opcional, sem mudar a voz: no fim do caminho (≈ q700, 'da torcida'), deixar por baixo do '8 a 10%' o rótulo real do painel 'Taxa de serviço (caixa)' em tinta escura, como destino do valor. O caixa passa a ser da torcida e visível para a diretoria."
+    }
+  ],
+  "riscos": [
+    "Print do quadro q575 ('Acabou a lista de ~~CPF~~' com o escudo de uma organizada) circulando fora de contexto, enquanto o risco não sair.",
+    "A cena clara, toda em cinza-gelo, é o único trecho sem nenhum sinal de arquibancada. Para a diretoria é a hora da conta, e não fere a cultura, mas é o trecho com mais 'cara de banco' (o que afasta, segundo publico.md). Medir a retenção do 19 ao 24 s.",
+    "Bandeirão do fechamento em faixas azul e amarelo pode ser lido como cor de clube. Risco baixo: desfocado e escuro.",
+    "A licença comercial da ElevenLabs (voz) segue pendente com o dono. Não é critério desta cadeira, mas impede publicar.",
+    "Não confirmei de forma independente se existe uma torcida real chamada 'Guarda Violeta'. Confio na busca registrada em 02-direcao-de-arte.md."
+  ],
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

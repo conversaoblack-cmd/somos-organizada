@@ -1,0 +1,104 @@
+{
+  "avaliador": "estrategia-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Publicar só com: (1) capa escolhida, q100 ('E quantos são sócios?', agora com a pergunta inteira) ou q700 ('8 a 10% no caixa da torcida', cena clara), nunca a miniatura padrão (t000.0 é arquibancada escura, sem texto, sem herói); (2) entrega.md e Drive apontando para out/socios-r9.mp4 (hoje citam socios-r8.mp4 nas linhas 3 e 33); (3) licença comercial da ElevenLabs confirmada pelo dono (linha 94: 'a confirmar'); (4) link da bio para https://somosorganizada.com.br/cadastro testado no celular e equipe escalada para aprovar os vídeos de verificação e perguntar 'como conheceu' (já listados na entrega, linhas 64–65; falta cumprir).",
+  "evidencias_usadas": [
+    "campanhas/2026-12-20-socios/auditoria/rodada-4/pacote.md",
+    "campanhas/2026-12-20-socios/referencia-editorial.md",
+    "campanhas/2026-12-20-socios/auditoria/rodada-3/pareceres/estrategia-review.json (o meu próprio parecer)",
+    "campanhas/2026-12-20-socios/revisao/rodada-9/barra.md",
+    "campanhas/2026-12-20-socios/revisao/rodada-9/evidencias/quadros/folha-r9.png (q040–q790)",
+    "campanhas/2026-12-20-socios/revisao/rodada-9/evidencias/quadros/q620.png",
+    "campanhas/2026-12-20-socios/revisao/rodada-9/evidencias/quadros/q700.png",
+    "campanhas/2026-12-20-socios/revisao/rodada-9/evidencias/frames/t000.0.png",
+    "campanhas/2026-12-20-socios/revisao/rodada-9/evidencias/frames/t033.5.png",
+    "campanhas/2026-12-20-socios/entrega.md (busca por render, capa, 8 a 10%, licença, link; linhas 1–12 lidas). Aviso de independência: o cabeçalho da entrega traz a média por avaliador da rodada 3 em objetivo; vi sem procurar e não usei. A nota abaixo parte só do meu parecer da rodada 3 e das evidências da r9.",
+    "rodadas anteriores (não mudaram): audio/socios/tempos.json, 01-briefing.md, 03-copy.md, conhecimento/verdade-do-produto.md, conhecimento/publico.md, auditoria/rubrica.md, functions/src/dominio/split.ts"
+  ],
+  "revisao_da_rodada_anterior": [
+    {
+      "problema": "'LINK NA BIO' fraco: cinza, o menor texto do fechamento (baixa)",
+      "status": "resolvido",
+      "prova": "t033.5 da r9: 'LINK NA BIO' em branco, espaçado, legível sob a garantia. Ainda é a linha menor, mas deixou de ser rodapé apagado."
+    },
+    {
+      "problema": "Capa sem o ganho; ganho só no 3º parágrafo do post (baixa)",
+      "status": "em parte",
+      "prova": "As duas candidatas ficaram boas na r9: q100 mostra a pergunta inteira 'E quantos são sócios?' (antes só 'sócios?'), e q660–q700 mostram '8 a 10%' na caixa amarela sobre fundo claro, a imagem mais limpa da peça. Mas entrega.md (linhas 68–69) registra a mesa dividida e nenhuma capa escolhida: 'sem capa escolhida, a miniatura é o quadro 0', e t000.0 é arquibancada escura sem texto. O texto do post não mudou (linha 44)."
+    },
+    {
+      "problema": "'Fatura: 7 dias' à vista no painel (baixa)",
+      "status": "resolvido",
+      "prova": "O painel da diretoria saiu da peça. q586–q605: o '8 a 10%' nasce do resumo da compra (Ingresso R$ 120,00 · Taxa de serviço (10%) R$ 12,00 · Total R$ 132,00), sem cabeçalho de fatura."
+    },
+    {
+      "problema": "Condições de publicação (licença, link da bio, equipe, render certo)",
+      "status": "em parte",
+      "prova": "Link da bio e equipe agora estão listados na entrega (linhas 64–65), ainda sem cumprir. Licença 'a confirmar' (linha 94). A entrega aponta para socios-r8.mp4, não para a r9 em avaliação."
+    }
+  ],
+  "o_que_piorou": [
+    "A base do percentual ficou explícita e não fecha no teto: a cena ancora 'cada pagamento' em R$ 132,00 (q596–q605), divide em R$ 120 + R$ 12 (q620) e chega a '8 a 10%' (q700). Mas R$ 12 é 9,1% de R$ 132, antes das tarifas: os 10% só existem sobre o valor do ingresso (R$ 120). Quando o número era abstrato, ninguém fazia a conta; agora o tesoureiro faz. Não é informação falsa: a faixa é fala do dono (C2, '≈ 8 a 10% de cada transação') e a taxa é 10% do preço. Mas é uma imprecisão que o público mais desconfiado vai achar. Gravidade baixa.",
+    "Com o painel, saiu a única tela da própria diretoria e a escala do caixa (R$ 1.228,50 no mês). A hipótese do briefing é 'o caixa da torcida crescendo a cada pagamento'; a r9 mostra o mecanismo por pagamento (R$ 12), não o acúmulo. Para torcida grande, 'R$ 12' pode soar pequeno. A virada da arquibancada para amarelo e azul (q750–q790) sugere o acúmulo, mas não o prova. Gravidade baixa; troca consciente por continuidade (regra 3) e caminho do dinheiro (regra 2).",
+    "entrega.md voltou a apontar para um render que não é o avaliado (r8 em vez de r9)."
+  ],
+  "regras_da_referencia": {
+    "1_frase_com_uma_palavra": "aplicada: q040 'torcedores', q100 'sócios?', q286 'sozinha,', q330 'ninguém', q400 'preço de sócio', q575 'CPF' riscado, q790 'custo' → 'receita'.",
+    "2_caminho_do_dinheiro": "aplicada, e é o ganho que mais conta para o objetivo: entrou R$ 132 (q596) → R$ 120 para o evento + R$ 12 de taxa (q620) → '− tarifas' (q628–q634) → sobrou '8 a 10%' no caixa da torcida (q640–q700). Ressalva: 'quanto sobrou' aparece como faixa, não como valor, e a base não fecha no teto (ver o que piorou).",
+    "3_continuidade": "aplicada no produto: toques em 228, 286 e 364; a luz nasce do 'R$ 12,00' da compra (588–596). Corte seco só em 724 (claro → escuro, como pontuação) e nas assinaturas.",
+    "4_ritmo_de_luz": "aplicada: a única cena clara (588–724) é a do dinheiro, entre o produto escuro e a arquibancada escura.",
+    "5_som_com_funcao": "aplicada pela medida (trilha a −24 dB em 627–635, impacto em 636; barra.md). Não ouço áudio: julgo pela medida.",
+    "6_texto_e_objeto": "aplicada: texto acima do vidro (y ≤ 465, barra.md; q150–q575).",
+    "7_um_heroi": "aplicada na maior parte. O 'loop fecha no começo' não se aplica (o fechamento não mudou); não pesa no meu critério."
+  },
+  "notas": {"objetivo": 9.0},
+  "justificativa": {
+    "objetivo": {
+      "natureza": "hipotese",
+      "texto": "O objetivo (1) do briefing é a diretoria entender que o sócio roda sozinho e que a torcida ganha em cada pagamento. A r9 transforma a segunda metade de afirmação em prova. Primeiro, o resumo real da compra mostra 'Taxa de serviço (10%) R$ 12,00' antes de pagar (q586–q605), o que derruba a objeção de 'taxa escondida' (publico.md). Depois, o caminho do dinheiro mostra de onde vem o caixa: R$ 132 → R$ 120 do evento + R$ 12 da taxa → tarifas saem → 8 a 10% no caixa (q596–q700). E a primeira metade virou uma jornada contínua do torcedor no mesmo aparelho: adere (228), recebe a carteirinha (286–300), fica em dia (330–364), compra com preço de sócio (400–575). Essa é a cadeia que faz o diretor imaginar 'mais sócios'. Os dois problemas que restavam no funil da r3 foram resolvidos (LINK NA BIO legível em t033.5; 'Fatura' fora). Sem verba paga, custo marginal perto de zero. Sobram só pontos de gravidade baixa, o que é a âncora 9.",
+      "por_que_nao_e_10": "(a) Não há capa escolhida, e a miniatura padrão (t000.0) é a imagem mais fraca da peça, no passo do perfil que leva ao link da bio. (b) A base do '8 a 10%' não fecha no teto sobre R$ 132. (c) A escala do caixa e a tela da diretoria saíram. (d) O ganho continua aos 21 s de 33,9 s (voz e duração decididas pelo dono), e só a retenção diz se o público chega lá.",
+      "metrica_que_confirma": "Retenção aos 20 s (início do caminho do dinheiro, quadro 588) ≥ 45% e toques no link da bio ≥ 1% das contas alcançadas confirmam o 9. Cadastros de torcida em 7 dias acima da semana anterior, com 'como conheceu' = Instagram, sustentam acima de 9. Toques na bio < 0,5%, retenção aos 20 s < 40% ou comentários de 'deu menos que 8%' derrubam para 8."
+    }
+  },
+  "pontos_fortes": [
+    "Caminho do dinheiro (q596–q700): o tesoureiro vê de onde sai o caixa, com o número real da compra. É a hipótese do briefing posta em imagem.",
+    "Taxa visível antes de pagar no resumo real (q586): resposta à objeção 'taxa escondida' sem dizer uma palavra a mais.",
+    "Jornada contínua do torcedor (toques 228, 286, 364): adesão → carteirinha → em dia → próximo evento → preço de sócio. O objetivo velado (mais sócios) fica visível.",
+    "Gancho com a pergunta inteira e 'sócios?' em azul (q100): serve também de capa.",
+    "Fechamento completo e legível: ação, garantia e 'LINK NA BIO' em branco (t033.5).",
+    "Cena clara única no momento do ganho: o '8 a 10%' (q700) é a imagem mais memorável e compartilhável da peça."
+  ],
+  "problemas": [
+    {
+      "descricao": "Nenhuma capa escolhida; a miniatura padrão é o quadro 0 (arquibancada escura, sem texto). No perfil, quem decide clicar na bio vê a imagem mais fraca da peça.",
+      "gravidade": "baixa",
+      "criterio": "objetivo",
+      "evidencia": "entrega.md linhas 68–69; t000.0 da r9.",
+      "correcao": "Capa = q700 da r9 ('8 a 10%' na caixa amarela + 'no caixa da torcida', fundo claro: destoa na grade escura do perfil e mostra o ganho). Se o dono preferir o gancho, q100 ('E quantos são sócios?'). Registrar a escolha na entrega."
+    },
+    {
+      "descricao": "A cena ancora 'cada pagamento' em R$ 132,00 e entrega '8 a 10%'; sobre R$ 132 a taxa inteira é 9,1%, então o teto de 10% só vale sobre o preço (R$ 120). O tesoureiro que fizer a conta acha a diferença.",
+      "gravidade": "baixa",
+      "criterio": "objetivo",
+      "evidencia": "q605 ('cada pagamento' + R$ 132,00), q620 (R$ 120 / R$ 12, 'taxa de 10%'), q700 ('8 a 10%').",
+      "correcao": "Sem mexer em voz nem vídeo: no post (linha 44), trocar por 'em geral de 8 a 10% do valor de cada ingresso e mensalidade'; nas notas de comentário, explicar que os 10% são cobrados em cima do preço e que as tarifas saem desses 10%. Se houver nova versão do vídeo: em q596–q605, subir 'R$ 120,00' como herói e mostrar '+ R$ 12' entrando, para a base ser o preço."
+    },
+    {
+      "descricao": "A escala do caixa (o total do mês) e a única tela da diretoria saíram com o painel; a peça mostra o ganho por pagamento, não o acúmulo que a hipótese do briefing pede ('caixa crescendo').",
+      "gravidade": "baixa",
+      "criterio": "objetivo",
+      "evidencia": "r9 sem painel (pacote: 'O painel da diretoria saiu da peça'); q620 'R$ 12'.",
+      "correcao": "Sem mudar o vídeo: no post, depois da frase do caixa, uma linha com o painel ('No painel, a diretoria vê o caixa do mês somando a cada venda.'). Numa próxima peça, abrir a cena do caixa com o card 'Taxa de serviço (caixa)' cortado abaixo do cabeçalho."
+    }
+  ],
+  "riscos": [
+    "Publicar o render errado: entrega.md aponta para a r8.",
+    "'8 a 10%' depende da tarifa do meio de pagamento (as tarifas não estão no código; split.ts só divide). No cartão, a sobra pode ficar abaixo de 8%, e a cena agora convida à conta.",
+    "Atribuição fraca: sem ?src= e sem campo 'como conheceu'; depende de a equipe perguntar.",
+    "'O que era custo, agora é receita' pode ser lido como 'a plataforma se paga'; para torcida pequena não se paga.",
+    "Publicar antes de confirmar a licença comercial da voz.",
+    "Fila de vídeos de verificação parados em Solicitações esfria a diretoria convencida."
+  ],
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

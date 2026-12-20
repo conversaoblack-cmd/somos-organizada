@@ -1,0 +1,105 @@
+{
+  "avaliador": "produto-review",
+  "veredito": "VETA",
+  "correcao_que_derruba_o_veto": "Tirar o toque em 'Caravana para a Final' (quadro 364) e o Z para dentro do card (até 374). A passagem da carteirinha para a compra não pode parecer causada por esse card. No produto, 'Seu próximo evento' é o INGRESSO que o sócio já tem (Carteirinha.tsx:526-531, 726-728: proximo é um Ingresso e o link vai para /{torcida}/socio/ingressos?abrir={id}, que abre o ingresso com o QR, não a compra). Basta corte seco como pontuação no quadro 375, ou o celular saindo e voltando sem toque. Melhor ainda: regravar a carteirinha ANTES da compra (semente-estudio.mjs, ordem das capturas), para que a carteirinha não mostre o ingresso da Caravana ('Ingressos 1' e o card 'Seu próximo evento'). Com isso, a continuidade verdadeira passa a ser '← Ver site' → aba Eventos → card do evento → compra, que existe no produto. Mantém-se a condição das rodadas anteriores: o link da bio precisa apontar para https://somosorganizada.com.br/cadastro antes de publicar.",
+  "evidencias_usadas": [
+    "auditoria/rodada-4/pacote.md",
+    "campanhas/2026-12-20-socios/referencia-editorial.md",
+    "auditoria/rodada-3/pareceres/produto-review.json (o meu próprio parecer)",
+    "revisao/rodada-9/evidencias/folha.png",
+    "revisao/rodada-9/evidencias/quadros/q190.png",
+    "revisao/rodada-9/evidencias/quadros/q226.png",
+    "revisao/rodada-9/evidencias/quadros/q286.png",
+    "revisao/rodada-9/evidencias/quadros/q300.png",
+    "revisao/rodada-9/evidencias/quadros/q330.png",
+    "revisao/rodada-9/evidencias/quadros/q364.png",
+    "revisao/rodada-9/evidencias/quadros/q372.png",
+    "revisao/rodada-9/evidencias/quadros/q400.png",
+    "revisao/rodada-9/evidencias/quadros/q575.png",
+    "revisao/rodada-9/evidencias/quadros/q596.png",
+    "revisao/rodada-9/evidencias/quadros/q620.png",
+    "revisao/rodada-9/evidencias/quadros/q628.png",
+    "revisao/rodada-9/evidencias/quadros/q660.png",
+    "campanhas/2026-12-20-socios/captura/socio-ingresso.json (busca: a compra é da 'Caravana para a Final')",
+    "public/socios/telas/socio-ingresso-origem.json e socio-carteirinha-origem.json (lidos na rodada 1: compra gravada às 14:55:14, carteirinha às 14:56:49, depois da compra)",
+    "produto (para contestar fatos): web/src/modulos/conta/Carteirinha.tsx:526-531, 726-739 (card 'Seu próximo evento' = ingresso já comprado, link para /socio/ingressos?abrir=); web/src/modulos/publico/CheckoutIngresso.tsx:118, 342-352 (com o preço de sócio já usado no evento, a tela mostra 'Você já usou o preço de sócio neste evento', não 'Preço de sócio liberado'); web/src/modulos/publico/CheckoutSocio.tsx:331-332 ('Ver minha carteirinha' leva a /{torcida}/socio: caminho certo); web/src/modulos/conta/PainelSocio.tsx:92, 122 (cabeçalho e abas sticky: a rolagem sintética por baixo deles é fiel)"
+  ],
+  "acompanhamento_rodada_3": [
+    {"problema": "Contador 'Fatura: 7 dias' no painel da diretoria", "status": "resolvido", "prova": "O painel saiu da peça. Em q586–q700 o caixa nasce da compra do sócio (q596, q620, q660), sem cabeçalho de painel."},
+    {"problema": "Adesão salta do toque para o sucesso", "status": "não resolvido", "prova": "q226 (toque em 'Quero este plano') → t008.0 ('Agora você é sócio!'). Continua elisão com a ordem certa."},
+    {"problema": "'LINK NA BIO' pequeno e cinza, entrando aos 31,7 s", "status": "não resolvido (fechamento não mudou)", "prova": "t032.0–t033.5 na folha.png da rodada 9: o mesmo bloco da r7."}
+  ],
+  "piorou": [
+    {"descricao": "Caminho errado e estado que o produto não mostra. O dedo toca o card 'SEU PRÓXIMO EVENTO · Caravana para a Final' da carteirinha (q364, q372), a câmera entra nele, e a próxima tela é 'Comprar ingresso · Passo 1 de 3' da mesma Caravana com 'Preço de sócio liberado' (q400). No produto, esse card É o ingresso que o sócio já comprou (Carteirinha.tsx:526-531, 726-728) e o toque abre o ingresso com o QR (/socio/ingressos?abrir=), não a compra. E se o sócio já tem o ingresso de sócio dessa Caravana, a compra mostraria 'Você já usou o preço de sócio neste evento. Novos ingressos saem pelo valor público.' (CheckoutIngresso.tsx:351-352). O 'Preço de sócio liberado' do vídeo é de antes da compra: a gravação da compra é das 14:55 e a da carteirinha, com o ingresso já comprado ('Ingressos 1'), das 14:56. A montagem inverteu a ordem e criou uma causa que não existe.", "evidencia": "q364 (toque), q372 (toque e Z), q400 (compra com 'Preço de sócio liberado'); no meio, a passagem 364–375"}
+  ],
+  "regras_da_referencia": {
+    "1_frase_com_uma_palavra": "aplicada: q286 'sozinha,', q330 'ninguém', q575 'CPF' riscado, q400 'preço de sócio'. A frase inteira em cima do celular deixa o texto do app livre.",
+    "2_caminho_do_dinheiro": "aplicada e com números reais da compra: R$ 132,00 → R$ 120 (ingresso → evento) + R$ 12 (taxa de 10%) → '− tarifas' → '8 a 10%' (q596, q620, q628, q660). Coerente com a verdade do produto ('cobre as tarifas; o que sobra vira caixa') e com C2.",
+    "3_continuidade": "aplicada, mas um dos elos é falso: 'Ver minha carteirinha' → carteirinha é o caminho real (CheckoutSocio.tsx:331); 'Seu próximo evento' → compra não existe (motivo do veto). Continuidade dentro do produto só vale pelo link que o produto tem.",
+    "4_ritmo_de_luz": "aplicada: escuro no produto, claro no caminho do dinheiro (q596–q660), escuro na arquibancada.",
+    "5_som_com_funcao": null,
+    "6_texto_e_objeto_nao_brigam": "aplicada: frase em cima e celular embaixo; nenhum preço coberto (q400, q575).",
+    "7_um_heroi_por_quadro": "aplicada nos quadros que abri (q300 carteirinha, q330 'em dia', q620 os dois valores, q660 '8 a 10%')."
+  },
+  "rolagem_sintetica": "Não fere a fidelidade, dentro dos limites declarados. O conteúdo que rola é o print real, e o cabeçalho e as abas que ficam parados são sticky no produto (PainelSocio.tsx:92 e 122; a página da torcida também tem cabeçalho fixo). Rolar por baixo deles é o que o aparelho faz, só que num ritmo escolhido. O fundo liso nos últimos ~70 px do 'em dia' (q330, abaixo do card 'Seu plano') é cosmético: aparece na borda inferior do aparelho, sem texto e sem estado inventado. Registro como risco, não como problema.",
+  "notas": {"clareza": 8.8, "fidelidade": 7.5, "cta": 8.8},
+  "justificativa": {
+    "clareza": {
+      "natureza": "execucao",
+      "texto": "A peça ficou muito mais legível para o diretor leigo. A frase inteira fica em cima e o celular embaixo, sem nada cobrindo o app (q400, q575). O caminho do torcedor tem toques visíveis (q226, q286). O caminho do dinheiro mostra, com os números da própria compra, quanto entrou (R$ 132,00), para onde foi (R$ 120 para o evento, R$ 12 de taxa), o que sai (tarifas) e o que sobra (8 a 10%) (q596–q660). É a explicação do caixa mais clara das 4 rodadas.",
+      "por_que_nao_e_10": "O elo carteirinha → compra ensina um caminho falso: o diretor vê que tocar no próximo evento abre a compra com preço de sócio, e não é isso que o produto faz (q364–q400). A adesão continua saltando do toque para o sucesso (q226 → t008.0). A carteirinha já chega rolada depois de 'Ver minha carteirinha' (q300), quando o produto abre no topo com 'Olá, Gabriel', mas é elisão pequena."
+    },
+    "fidelidade": {
+      "natureza": "execucao",
+      "texto": "As telas continuam reais e inteiras. A rolagem sintética respeita os elementos fixos que o app tem. O caminho do dinheiro usa os números reais da compra e a regra que a verdade do produto descreve. O painel com 'Fatura' saiu. Não aparece nada de 'Comunicável: Não', faixa de teste, rótulo nem clube real. Mas a montagem 364–400 mostra um botão fazendo o que ele não faz e um estado ('Preço de sócio liberado' para quem já tem o ingresso de sócio da Caravana) que o produto não mostraria (CheckoutIngresso.tsx:351-352). É exatamente o que a minha cadeira veta.",
+      "por_que_nao_e_10": "Há um problema alto (caminho errado + estado impossível, q364–q400), e por isso a âncora é 7. Fica em 7,5 porque o resto ficou mais fiel do que na r7 (sem 'Fatura', números da compra real) e a correção é tirar 10 quadros. Restam a elisão da adesão (q226 → t008.0) e a carteirinha que chega rolada (q300). Um detalhe da cena clara: as linhas do resumo (q596) aparecem como tinta escura sobre fundo claro, um tema claro que o app não tem. Leio como passagem para o gráfico, não como tela."
+    },
+    "cta": {
+      "natureza": "hipotese",
+      "texto": "Não mudou desde a r7: 'CADASTRE SUA TORCIDA / VOCÊ SÓ PAGA QUANDO ESTIVER NO AR. / LINK NA BIO'. É um passo só, a oferta é verdadeira e diz o destino; /cadastro existe. O caminho do dinheiro antes do fechamento dá ao diretor o motivo do clique.",
+      "por_que_nao_e_10": "'LINK NA BIO' continua pequeno e cinza e só entra aos 31,7 s. O gesto pedido (cadastrar a torcida) não é mostrado. O link da bio continua pendente.",
+      "metrica_que_confirma": "cliques no link da bio ≥ 1% das contas alcançadas e cadastros de torcida em 7 dias (pergunta 'como conheceu'). Se a retenção até 32 s for baixa e os cliques ficarem abaixo de 1%, a nota cai: o CTA escrito chega tarde."
+    }
+  },
+  "pontos_fortes": [
+    "O caminho do dinheiro com os números reais da compra (R$ 132 → R$ 120 + R$ 12 → − tarifas → 8 a 10%, q596–q660) é a explicação mais clara e mais fiel do caixa da torcida das 4 rodadas, e aplica a regra 2 da referência sem inventar número.",
+    "Com a frase em cima e o celular embaixo, nenhum texto do app fica coberto (q400, q575).",
+    "'Ver minha carteirinha' → carteirinha é um elo de continuidade verdadeiro (CheckoutSocio.tsx:331), com toque visível (q286).",
+    "A rolagem sintética é honesta: print real por baixo de cabeçalho e abas que são sticky no produto.",
+    "O 'Fatura: 7 dias' da r7 sumiu com a saída do painel."
+  ],
+  "problemas": [
+    {
+      "descricao": "Caminho errado e estado impossível: tocar em 'SEU PRÓXIMO EVENTO · Caravana para a Final' na carteirinha leva, no vídeo, à compra da mesma Caravana com 'Preço de sócio liberado'. No produto o card é o ingresso já comprado (o toque abre o QR), e quem já usou o preço de sócio no evento vê 'Você já usou o preço de sócio neste evento'.",
+      "gravidade": "alta",
+      "criterio": "fidelidade",
+      "evidencia": "q364, q372 → q400 (passagem 364–375). Código: Carteirinha.tsx:526-531, 726-728; CheckoutIngresso.tsx:342-352. Ordem real das gravações: compra às 14:55:14, carteirinha às 14:56:49.",
+      "correcao": "Quadros 355–375: tirar a bolinha do toque (364) e o Z para dentro do card. Passar para a compra no quadro 375 por corte seco, ou com o celular saindo e entrando, sem toque. De preferência, enquadrar o fim do plano 5 em 'Você está em dia' (q330) sem levar a câmera até o card do evento. Correção completa: regravar socio-carteirinha antes de socio-ingresso (ordem na semente do estúdio), para a carteirinha não ter 'Ingressos 1' nem 'Seu próximo evento'. Aí a continuidade real é o toque em '← Ver site' → aba Eventos → card 'Caravana para a Final' → compra."
+    },
+    {
+      "descricao": "A adesão salta do toque em 'Quero este plano' para 'Agora você é sócio!', sem sinal dos passos (conta, endereço, cartão). Ordem certa, elisão.",
+      "gravidade": "baixa",
+      "criterio": "clareza",
+      "evidencia": "q226 → t008.0",
+      "correcao": "Dentro do Z (quadros 229–239), passe 3 a 4 quadros de 'adesao-conta.png' e 'adesao-pronto-para-assinar.png', ou registre a elisão como decisão do dono em decisoes.md."
+    },
+    {
+      "descricao": "'LINK NA BIO' é o menor texto do fechamento, em cinza, e entra aos 31,7 s.",
+      "gravidade": "baixa",
+      "criterio": "cta",
+      "evidencia": "t032.0–t033.5 (a partir do quadro 952)",
+      "correcao": "Quadro 929 até o fim: 'LINK NA BIO' em branco 100% (ou amarelo, como 'TORCIDA'), com cerca de 32 px de maiúscula, entrando junto com 'VOCÊ SÓ PAGA'."
+    }
+  ],
+  "riscos": [
+    "Link da bio ainda pendente (entrega.md, 'Para publicar', item 3). A tela diz 'LINK NA BIO'.",
+    "Rolagem sintética: fundo liso nos últimos ~70 px do 'em dia' (q330). É cosmético, mas se a câmera descer mais nesse trecho o vazio vira tela inventada. Mantenha a câmera onde está.",
+    "Arrivo da carteirinha já rolada (q300) depois de 'Ver minha carteirinha': o produto abre /socio no topo ('Olá, Gabriel · Matrícula · Sócio em dia'). É elisão aceitável, mas some-se às outras.",
+    "Verde semântico do produto no 'em dia' (escudo e barra de validade, q330) continua. Não é cor de marca; a cadeira de marca pode ler diferente.",
+    "A frase 'R$ 120 · ingresso → evento' (q620) diz que o valor do ingresso paga o evento. No produto, os R$ 120 também caem na conta da torcida, que decide como gastar. A seta lê como destino do dinheiro, não como regra do sistema. É coerente com a intenção do dono ('o ingresso só precisa pagar o evento'), mas não é recurso do produto.",
+    "Os benefícios da torcida fictícia ('Voto nas assembleias', 'Prioridade nas caravanas') aparecem grandes (q330) e podem ser lidos como recurso da plataforma."
+  ],
+  "argumento_contra_meu_veredito": "O veto pode parecer desproporcional. O toque dura meio segundo, a frase falada naquele momento ('Sem ninguém correr atrás') não fala do evento, a compra mostrada é real e o preço de sócio existe. Um diretor leigo provavelmente não vai reconstruir que o card é um ingresso já comprado nem que o preço de sócio já teria sido usado, e com 9,0 de meta isso custaria a rodada extra por um detalhe que quase ninguém vê. Mantenho o veto porque a minha cadeira existe para isso. O toque ensina um caminho que o produto não tem e mostra um estado que o produto não mostraria, e o diretor que se cadastrar e repetir o gesto vai ver o QR do ingresso, não a compra. Além disso, a correção que derruba o veto é tirar cerca de 10 quadros (toque e Z), sem mexer em voz, copy nem no caminho do dinheiro.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

@@ -108,6 +108,8 @@ export const BOTAO_CARTEIRINHA = {x: 585, y: 972};
 /** "Você está em dia" rola mais `ROLAGEM_EM_DIA` px até o próximo evento ficar acima da zona segura */
 export const ROLAGEM_EM_DIA = 300;
 export const CARD_EVENTO = {x: 560, y: 1572 - ROLAGEM_EM_DIA};
+/** o card "Você está em dia" (y 825–1350 da captura) na página rolada: o alvo da câmera na pausa antes da compra */
+export const EM_DIA_CENTRO = 1088 - ROLAGEM_EM_DIA;
 export const TRECHOS_PLANO3_R9: TrechoCelular[] = [{de: PLANO.p3, tipo: 'imagem', arquivo: T('planos-mensal.png'), fixo: FIXO_TOPO}];
 export const TRECHOS_SOCIO: TrechoCelular[] = [
   {de: PLANO.p4, tipo: 'imagem', arquivo: T('adesao-sucesso.png'), fixo: FIXO_TOPO},

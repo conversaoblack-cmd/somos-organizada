@@ -1,0 +1,104 @@
+{
+  "avaliador": "roteirista",
+  "veredito": "APROVA",
+  "evidencias_usadas": [
+    "auditoria/rodada-4/pacote.md",
+    "campanhas/2026-12-20-socios/referencia-editorial.md",
+    "auditoria/rodada-3/pareceres/roteirista.json (o meu, para conferir problema por problema)",
+    "revisao/rodada-9/barra.md",
+    "revisao/rodada-9/evidencias/folha.png",
+    "revisao/rodada-9/evidencias/quadros/folha-r9.png",
+    "quadros/q330.png", "quadros/q590.png", "quadros/q620.png", "quadros/q628.png", "quadros/q700.png", "quadros/q790.png",
+    "frames/t000.5.png", "frames/t001.5.png", "frames/t003.0.png", "frames/t014.0.png", "frames/t014.5.png",
+    "src/composicoes/socios/frases.ts (linhas 13–24, só para saber em que quadro cada frase sai e conferir o tempo de leitura de 'preço de sócio')",
+    "audio/socios/tempos.json e falas.json (sem mudança; take 2)"
+  ],
+  "acompanhamento_rodada_3": [
+    {"problema": "Fala rápida: benefícios 2,74 p/s (≈3,2 na 1ª frase), ganho 3,04 p/s; 'preço de sócio' completo por ≈8 quadros", "situacao": "não resolvido (em parte atenuado)", "prova": "O take 2 foi mantido. O texto por frase agora fica inteiro na tela até a próxima frase, o que melhora a leitura no mudo. Mas 'preço de sócio' só fica completo de ≈q413 até a saída da frase em q419 (frases.ts, linha 20; t014.0 com a frase ainda saindo, t014.5 já em 'em todo')."},
+    {"problema": "Plano 8: painel com quatro números competindo", "situacao": "resolvido", "prova": "O painel saiu. O caminho do dinheiro tem um herói por vez: R$ 132,00 (q596) → R$ 120 | R$ 12 (q620) → R$ 12 − tarifas (q628) → '8 a 10%' (q640–q700)."},
+    {"problema": "Plano 5: tela carregada e legenda encostando no card 'SEU PLANO'", "situacao": "em parte", "prova": "q330: a frase 'Sem ninguém' fica acima do celular e não toca mais o conteúdo (regra 6). A tela continua com três cards (em dia, próximo evento, plano com quatro benefícios)."},
+    {"problema": "'Custo' da virada nunca mostrado", "situacao": "em parte", "prova": "q628: '− tarifas' sai da taxa logo antes de 'O que era custo' (q750–q790). Agora o custo existe na tela, mas em cinza e pequeno."},
+    {"problema": "Gancho sem número nem perda na fala", "situacao": "não (é copy), com a execução bem melhor", "prova": "t000.5: 'torcedores' em ≈136 px no centro, em 0,5 s, sobre a arquibancada que se enche; t001.5: placas azuis; t003.0: 'sócios?' azul no mesmo tamanho. A fala é a mesma."}
+  ],
+  "regras_da_referencia": {
+    "1_frase_com_uma_palavra": "aplicada, com uma exceção. Frase inteira com uma palavra-chave em cor e tamanho em todas as cenas (t000.5, t003.0, q330, t014.0, q790). Exceção: no resultado (q700) há dois destaques ao mesmo tempo, '8 a 10%' na caixa amarela e 'da torcida' em azul.",
+    "2_caminho_nao_palavra": "aplicada. Quanto entrou (R$ 132,00), para onde foi (R$ 120 → evento), quanto saiu (− tarifas), quanto sobrou (8 a 10% no caixa), q596–q700.",
+    "3_continuidade": "aplicada. Toques em 228, 286 e 364 abrem a próxima tela; o R$ 12,00 da compra vira a luz da cena clara (q590). Os cortes secos ficam como pontuação (724).",
+    "4_luz": "aplicada. A cena clara (588–724) é a única e marca a virada do dinheiro; a volta ao escuro vem na arquibancada.",
+    "5_som": null,
+    "5_som_motivo": "Não ouço. Pelo pacote e pela barra, há pausa com a trilha a −24 dB em 627–635 antes do '8' (636). A estrutura está certa, mas não julgo o efeito.",
+    "6_texto_e_objeto": "aplicada. O texto fica acima do celular em todas as telas de produto (t014.0, q330); a barra mede o vidro em y ≥ 400–446 e o texto até y 465.",
+    "7_um_heroi": "quase toda aplicada. No caminho do dinheiro há um herói por vez. Os planos 5 (q330) e 6 (t014.0) ainda mostram telas cheias de itens, com o herói (em dia / preço de sócio) dividindo o quadro."
+  },
+  "o_que_piorou": [
+    "q590: o ponto de luz que abre a cena clara nasce em cima dos dígitos do 'R$ 12,00' ('R$ 1●00'), justo no valor que faz a ponte. Baixa.",
+    "q700: dois destaques no mesmo quadro ('8 a 10%' amarelo e 'da torcida' azul), contra a regra 1 da própria referência. Cosmética.",
+    "'− tarifas' (q628) é o único registro visual do custo e é o menor e mais apagado elemento da cena (cinza sobre o fundo claro). Baixa."
+  ],
+  "notas": {"gancho": 9.0, "clareza": 8.5},
+  "justificativa": {
+    "gancho": {
+      "natureza": "hipotese",
+      "texto": "Em 0,5 s, a pergunta vira título: 'Quantos / torcedores / a sua torcida tem?', com 'torcedores' em ≈136 px no centro, sobre a arquibancada que se enche fileira por fileira (t000.5). Em 1,0–1,5 s, poucas placas azuis já aparecem no meio do cinza (t001.5). Em 'sócios?' (t003.0), a palavra azul do mesmo tamanho responde à cor das placas. No mudo, o gancho agora para o dedo pela tipografia e conta a lacuna pela imagem dentro de 1,5 s. Texto e voz dizem o mesmo, e o loop fecha na arquibancada acesa.",
+      "por_que_nao_e_10": "A fala continua sem número nem perda explícita (copy aprovada). A tensão verbal só fecha em 'sócios?' (≈3 s). O quadro 0 é a arquibancada vazia ainda sem texto; a capa no quadro ≈95, sugerida no entrega.md, cobre o grid, mas não o autoplay.",
+      "metrica_que_confirma": "retenção nos 3 s e taxa de pulo (meta ≥ 60% nos 3 s). Retenção abaixo de 55% derruba o 9: a falta de número pesou. Na média do perfil ou acima, ele se confirma."
+    },
+    "clareza": {
+      "natureza": "execucao",
+      "texto": "O caminho do produto agora é seguível sem corte: plano → toque → sucesso → toque em 'Ver minha carteirinha' → carteirinha → em dia → toque na caravana → compra com preço de sócio → o R$ 12,00 da taxa vira a cena do dinheiro. É exatamente o que este critério mede. A oferta deixou de ser um número solto: 'cada pagamento deixa' fica como cabeçalho enquanto R$ 132,00 se divide, as tarifas saem e sobra '8 a 10% no caixa da torcida' (q596–q700). Com isso, 'custo' e 'receita' ganham sentido logo antes da virada. O texto por frase fica inteiro até a próxima frase e nunca cobre a tela.",
+      "por_que_nao_e_10": "Sobra o problema médio da fala rápida (take 2), agora atenuado pelo texto por frase, mas com 'preço de sócio' completo por ≈6–8 quadros. Somam-se baixos: '− tarifas' pequeno e apagado sendo o único registro do custo, os planos 5 e 6 com telas cheias e o ponto de luz sobre o 'R$ 12,00' em q590."
+    }
+  },
+  "pontos_fortes": [
+    "Gancho tipográfico: 'torcedores' e 'sócios?' em ≈136 px sobre a arquibancada, com as placas azuis contando a lacuna dentro de 1,5 s (t000.5, t001.5, t003.0).",
+    "O caminho do dinheiro (q596–q700) aplica a regra 2 da referência e explica a oferta no mudo: R$ 132,00 → R$ 120 ingresso → evento / R$ 12 taxa → − tarifas → 8 a 10% no caixa da torcida.",
+    "Continuidade por toques reais (228, 286, 364) e o R$ 12,00 da compra virando a cena clara: o produto se lê como um caminho, não como telas soltas.",
+    "'custo' riscado → 'receita' na caixa amarela (q790) logo depois de as tarifas aparecerem: a virada agora tem antecedente.",
+    "O texto nunca cobre a tela (t014.0, q330): a regra 6 da referência é cumprida na peça toda."
+  ],
+  "problemas": [
+    {
+      "descricao": "As falas de benefícios (2,74 p/s; a 1ª frase tem ≈3,2 p/s) e de ganho (3,04 p/s) continuam acima de ~2,6 p/s. Na tela, 'preço de sócio' fica completo só de ≈q413 a q419, quando a frase sai.",
+      "gravidade": "média",
+      "criterio": "clareza",
+      "evidencia": "tempos.json (benefícios 12,30–19,60 s; ganho 19,60–24,20 s); frases.ts linha 20 (ate: 419); t014.0 ainda com a frase, t014.5 já em 'em todo'",
+      "correcao": "Take 3 (com o dono): cortar 'direto no celular' e regenerar 'benefícios' e 'ganho' em Speed 1,0. Sem o take: em frases.ts, segurar o bloco 'E o sócio paga / preço de sócio' até q427 e fazer 'em todo evento' entrar em 'todo' (q428). O 'em' aparece 7 quadros depois da voz, só num monossílabo, e 'preço de sócio' ganha ≈14 quadros completo."
+    },
+    {
+      "descricao": "'− tarifas' é o único registro visual do custo que a virada transforma em receita, e é o elemento menor e mais apagado da cena clara.",
+      "gravidade": "baixa",
+      "criterio": "clareza",
+      "evidencia": "q628: '− tarifas' em cinza, menor que 'taxa de 10%', no canto direito",
+      "correcao": "Quadros 616–637: '− tarifas' no mesmo tamanho do rótulo 'taxa de 10%' (ou maior) e na tinta escura dos valores (#11141B), saindo do R$ 12 para baixo, com o R$ 12 encolhendo levemente (escala 1,0 → 0,9) enquanto a tarifa sai. O custo vira um gesto visível, sem inventar valor."
+    },
+    {
+      "descricao": "O ponto de luz que abre a cena clara nasce em cima dos dígitos do 'R$ 12,00', o valor que faz a ponte para o caminho do dinheiro.",
+      "gravidade": "baixa",
+      "criterio": "clareza",
+      "evidencia": "q590 ('R$ 1●00')",
+      "correcao": "Quadros 588–594: começar a luz 40 px à direita do valor (depois do '00') ou atrás dele (z abaixo do texto), para que 'R$ 12,00' fique legível até a luz cobrir a tela."
+    },
+    {
+      "descricao": "No resultado, há dois destaques ao mesmo tempo ('8 a 10%' na caixa amarela e 'da torcida' em azul grande), contra a regra 1 da referência.",
+      "gravidade": "cosmética",
+      "criterio": "clareza",
+      "evidencia": "q700",
+      "correcao": "Quadros 660–724: 'no caixa da torcida' numa linha só, Archivo 700 na tinta escura, com o mesmo peso de 'no caixa'. O único destaque fica sendo '8 a 10%'."
+    },
+    {
+      "descricao": "Os planos 5 e 6 ainda mostram telas inteiras e cheias (três cards; checkout com passos, preços, aviso, quantidade e resumo). O herói divide o quadro.",
+      "gravidade": "baixa",
+      "criterio": "clareza",
+      "evidencia": "q330 (em dia + próximo evento + plano com quatro benefícios); t014.0",
+      "correcao": "Plano 5, quadros 326–362: câmera k +0,12 centrada em 'Você está em dia' até o card do evento, deixando 'SEU PLANO' fora do quadro antes do toque em 364."
+    }
+  ],
+  "riscos": [
+    "O gancho continua dependendo da imagem para a tensão: se a retenção nos 3 s ficar abaixo da média do perfil, a próxima peça precisa de um número na fala de abertura.",
+    "Over delivery continua faltando como insight fora do produto. O caminho do dinheiro é o mais perto disso que a peça chega (ensina de onde sai o caixa).",
+    "Não julgo o som (pausa e impacto em 627–636). Se o impacto soar alto demais, ele compete com 'oito', que é a palavra que a voz precisa entregar.",
+    "A rolagem sintética e os ~70 px de fundo liso no 'em dia' são questão de fidelidade, não minha. Não pontuei."
+  ],
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

@@ -78,7 +78,7 @@ const PalavraCena: React.FC<{p: Palavra; f: number; grandePx: number}> = ({p, f,
         fontSize: grande ? grandePx : NORMAL_PX,
         letterSpacing: grande ? '-0.03em' : '-0.01em',
         color: cor,
-        opacity: k * (1 - 0.55 * risco),
+        opacity: k * (1 - 0.25 * risco), // mesa r4: a 45% "custo" sumia na arquibancada amarela
         filter: k < 1 ? `blur(${(1 - k) * 10}px)` : undefined,
         transform: `translateY(${(1 - k) * 14}px)`,
         backgroundColor: caixa ? `rgba(255,204,0,${k})` : undefined,

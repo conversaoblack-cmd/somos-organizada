@@ -17,9 +17,15 @@ export const FRASES: Frase[] = [
   {bloco: 'adimplencia', linhas: ['A mensalidade', 'se cobra {sozinha,|branco}'], y: Y_PRODUTO, ate: 288},
   {bloco: 'adimplencia', linhas: ['todo mês.'], y: 310, ate: 316},
   {bloco: 'adimplencia', linhas: ['Sem {ninguém|branco}', 'correr atrás.'], y: Y_PRODUTO, ate: 362},
-  {bloco: 'beneficios', linhas: ['E o sócio paga', '{preço de sócio|amarelo}'], y: Y_PRODUTO, ate: 419},
-  {bloco: 'beneficios', linhas: ['em todo evento', 'e caravana,'], y: Y_PRODUTO, ate: 468},
+  // roteirista r4: "preço de sócio" ficava inteiro só 6 quadros; segura até 422 e a frase seguinte entra em "todo"
+  {bloco: 'beneficios', linhas: ['E o sócio paga', '{preço de sócio|amarelo}'], y: Y_PRODUTO, ate: 422},
+  {bloco: 'beneficios', linhas: ['em todo evento', 'e caravana,'], y: Y_PRODUTO, ate: 468, de: 428},
   {bloco: 'beneficios', linhas: ['direto no celular.'], y: Y_PRODUTO, ate: 513},
-  {bloco: 'beneficios', linhas: ['Acabou a lista', 'de {CPF.|risco@566}'], y: Y_PRODUTO, ate: 582},
+  // torcida e marketing r4: riscar "CPF" lia como "sem identificação"; o que acaba é a LISTA (o ingresso segue nominal).
+  // Sai em 576 (motion r4: não passar por cima do cabeçalho quando a câmera desce)
+  {bloco: 'beneficios', linhas: ['Acabou a {lista|risco@560}', 'de CPF.'], y: Y_PRODUTO, ate: 576},
   {bloco: 'virada-do-custo', linhas: ['O que era {custo,|risco@763}', 'agora é {receita.|caixa}'], y: 860, ate: 800},
+  // fechamento (mesa r4): a ação e a garantia na linguagem nova, centradas, embaixo da marca
+  {bloco: 'fechamento', linhas: ['Cadastre sua {torcida|amarelo}'], y: 900, ate: 921},
+  {bloco: 'fechamento', linhas: ['Você só paga quando', 'estiver {no ar.|amarelo}'], y: 930, ate: 1100, de: 927},
 ];

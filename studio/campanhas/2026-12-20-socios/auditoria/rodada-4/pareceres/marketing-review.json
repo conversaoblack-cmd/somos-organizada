@@ -1,0 +1,169 @@
+{
+  "avaliador": "marketing-review",
+  "veredito": "APROVA",
+  "condicao": null,
+  "evidencias_usadas": [
+    "auditoria/rodada-4/pacote.md",
+    "campanhas/2026-12-20-socios/referencia-editorial.md",
+    "auditoria/rodada-3/pareceres/marketing-review.json (o meu, para o acompanhamento)",
+    "revisao/rodada-9/evidencias/folha.png",
+    "revisao/rodada-9/evidencias/quadros/q040.png",
+    "revisao/rodada-9/evidencias/quadros/q100.png",
+    "revisao/rodada-9/evidencias/quadros/q260.png",
+    "revisao/rodada-9/evidencias/quadros/q330.png",
+    "revisao/rodada-9/evidencias/quadros/q575.png",
+    "revisao/rodada-9/evidencias/quadros/q590.png",
+    "revisao/rodada-9/evidencias/quadros/q620.png",
+    "revisao/rodada-9/evidencias/quadros/q628.png",
+    "revisao/rodada-9/evidencias/quadros/q640.png",
+    "revisao/rodada-9/evidencias/quadros/q700.png",
+    "revisao/rodada-9/evidencias/quadros/q790.png",
+    "campanhas/2026-12-20-socios/entrega.md (lido na rodada 3; o pacote não declara mudança)",
+    "Mesmas fontes das rodadas anteriores sem mudança declarada (verdade-do-produto, publico, marca, jurisprudência, rubrica, briefing, copy, split.ts, Landing.tsx)",
+    "Não abri: onda.png, mix.json, barra.md, código das cenas novas (som e técnica não são da minha competência; regra 5 da referência fica sem julgamento meu)"
+  ],
+  "acompanhamento_rodada_3": [
+    {
+      "problema": "'LINK NA BIO' pequeno, cinza e curto",
+      "status": "não resolvido",
+      "evidencia": "folha t031.5–t033.5: fechamento igual ao da r7 (o pacote declara que o fechamento não mudou).",
+      "observacao": "Continua a linha mais fraca do bloco e a que leva ao clique."
+    },
+    {
+      "problema": "Fechamento com 4 camadas de texto",
+      "status": "não resolvido",
+      "evidencia": "folha t032.0–t033.5: logo e nome, 'CADASTRE SUA TORCIDA', garantia em 2 linhas, 'LINK NA BIO'.",
+      "observacao": "Fora do escopo desta correção."
+    },
+    {
+      "problema": "Gancho: pergunta, cartões de contraste baixo, placas azuis pequenas",
+      "status": "em parte (melhorou)",
+      "evidencia": "q040 (1,33 s): 'Quantos / torcedores / a sua torcida' centrado, com 'torcedores' em ~136 px branco, legível no mudo desde t000.5, e as placas azuis já visíveis. q100 (3,33 s): 'E quantos são / sócios?' com 'sócios?' grande em azul, a mesma cor das placas acesas.",
+      "observacao": "O texto deixou de brigar com os cartões e liga a palavra à imagem (azul = sócio). Continua sendo uma pergunta, as placas continuam pequenas e o quadro 0 não tem texto (entra com a voz em 0,1 s)."
+    },
+    {
+      "problema": "Plano 5 com informação demais em volta de 'Você está em dia'",
+      "status": "em parte",
+      "evidencia": "q330: o frame ainda tem 3 blocos (em dia, próximo evento, plano com 4 benefícios), mas agora com papel: a página segue até o evento e há o toque em 'Caravana para a Final' (364), que abre a compra. O texto 'Sem ninguém' fica em cima do celular, fora da tela do app.",
+      "observacao": "A densidade agora conta o caminho (regra 3), não é sobra."
+    },
+    {
+      "problema": "(r1–r3) O '8 A 10%' na tela não dizia 'de cada pagamento'; a taxa paga pelo torcedor só aparecia pequena",
+      "status": "resolvido",
+      "evidencia": "q620/q628/q640/q700: 'cada pagamento deixa' fica fixo no topo enquanto R$ 132,00 se divide em R$ 120 (ingresso → evento) e R$ 12 (taxa de 10%), sai '− tarifas' e bate '8 a 10%' / 'no caixa da torcida'. q575/q590: o resumo real da compra (Ingresso R$ 120,00 · Taxa de serviço (10%) R$ 12,00 · Total R$ 132,00) é o ponto de partida.",
+      "observacao": "É a contrapartida de transparência que pedi desde a rodada 1: o espectador vê que o torcedor paga R$ 132, que R$ 12 são a taxa, que as tarifas saem dela e que o resto é o caixa. O '8 a 10%' deixa de ser um número solto e vira a sobra de uma compra real."
+    }
+  ],
+  "o_que_piorou": [
+    "'custo' riscado sobre a arquibancada amarela e azul fica quase ilegível (q790: letras claras, com risco, sobre placas saturadas). A virada se entende pelo 'receita.' na caixa amarela, mas a metade 'era custo' some no mudo. É texto em cima de fundo ativo, contra a regra 6 da referência.",
+    "'CPF' riscado (q575) pode ser lido como 'não precisa mais de CPF', quando o que acaba é a lista. O ingresso continua nominal (verdade-do-produto). É uma ambiguidade nova, criada pelo destaque da palavra errada.",
+    "'R$ 120 ingresso → evento' (q620) simplifica: o valor do ingresso também cai na conta da torcida, que paga o evento com ele. É a leitura da intenção do dono ('o ingresso só precisa pagar o evento'), não informação falsa, mas pode levar a diretoria a achar que o ingresso 'não é dela'."
+  ],
+  "regras_da_referencia": {
+    "1_frase_com_uma_palavra": "aplicada: frase inteira, uma palavra grande e em cor (q040 'torcedores', q100 'sócios?', q700 '8 a 10%', q790 'receita'). Exceção: o 'CPF' riscado destaca a palavra que não muda o sentido (o sentido está em 'acabou a lista').",
+    "2_caminho_nao_palavra": "aplicada, e é a melhor mudança da peça para o marketing: R$ 132 → R$ 120 + R$ 12 → − tarifas → 8 a 10% no caixa (q620–q700). Falta o 'quanto sobrou' em reais (ex.: '≈ R$ 10'): o caminho pula do valor para a porcentagem.",
+    "3_continuidade": "aplicada no produto: toque em 'Ver minha carteirinha' (286), rolagem, toque em 'Caravana para a Final' (364), a compra, o R$ 12 que vira a cena clara (589–605). A placa azul dos cortes saiu.",
+    "4_ritmo_de_luz": "aplicada: a única cena clara (589–724) é a do dinheiro, entre o produto escuro e a arquibancada escura.",
+    "5_som_com_funcao": "null (não ouço o áudio e não abri onda nem mix; fica com as cadeiras de técnica e motion)",
+    "6_texto_e_objeto_nao_brigam": "aplicada no produto (q260, q330, q575: frase em cima, celular embaixo). Falha em q790 ('custo' sobre as placas).",
+    "7_um_heroi": "aplicada na maior parte; exceção é o fechamento, com 4 camadas de texto."
+  },
+  "notas": {
+    "objetivo": 9.5,
+    "clareza": 9,
+    "gancho": 9,
+    "fidelidade": 9.5,
+    "cta": 9
+  },
+  "justificativa": {
+    "objetivo": {
+      "natureza": "hipotese",
+      "texto": "As duas metades do objetivo aparecem como um caminho só, sem salto:\n- o sócio roda sozinho: adesão (q260), carteirinha, 'Você está em dia' (q330), preço de sócio na compra (q575);\n- a torcida ganha em cada pagamento: o R$ 12 da própria compra vira a cena do dinheiro, que termina em '8 a 10% no caixa da torcida' (q700).\nO risco que segurava a nota desde a rodada 1 (um ganho de 8–10% sem contrapartida, com cara de promessa de dinheiro e de taxa escondida para o torcedor que vê o Reels) agora é desmontado na própria peça. Aparece quem paga (R$ 132), quanto é a taxa (R$ 12, 10%), que as tarifas saem dela e o que sobra.",
+      "por_que_nao_e_10": "'O que era custo, agora é receita' continua sendo a frase mais 'dinheiro' da peça, e a palavra 'custo' quase não se lê (q790). O caminho não mostra o valor que sobra em reais: fecha numa porcentagem, que é mais abstrata que 'R$ 10 no caixa'. O 'ingresso → evento' pode passar a ideia de que o valor do ingresso sai da torcida.",
+      "metrica_que_confirma": "retenção média ≥ 50% com a curva sem queda em 19–24 s (a cena clara) e toques no link da bio ≥ 1% das contas alcançadas; cadastros de torcida em 7 dias. Derruba se os comentários forem majoritariamente de torcedor contra a taxa ou se houver alcance com toques < 0,5%."
+    },
+    "clareza": {
+      "natureza": "execucao",
+      "texto": "No mudo, a peça agora se entende de ponta a ponta. A frase inteira fica na tela, com a palavra que importa grande (q040, q100, q575, q700), sempre em cima do celular e nunca por cima do conteúdo que se lê (q260, q330, q575). O produto é um caminho contínuo, conduzido por toques, e o número central passou a ter sujeito na tela ('cada pagamento deixa' fixo acima do '8 a 10%', q700). Foi a minha pendência de clareza mais antiga.",
+      "por_que_nao_e_10": "Três resíduos baixos:\n- 'custo' riscado quase ilegível sobre a arquibancada (q790);\n- 'CPF' riscado, que destaca a palavra errada e abre a leitura 'sem CPF' (q575);\n- o fechamento com 4 camadas de texto (t033.5), que não mudou.\nSão 3 pontos baixos, por isso fica em 9 e não em 9,5."
+    },
+    "gancho": {
+      "natureza": "hipotese",
+      "texto": "O primeiro segundo agora tem tudo junto: a torcida erguendo os cartões, a palavra 'torcedores' grande e legível no mudo desde ~0,3 s (folha t000.5) e as primeiras placas azuis já à vista (q040). Em 3,3 s 'sócios?' chega em azul, na mesma cor das placas acesas (q100). Texto e imagem dizem a mesma coisa e se explicam: azul é sócio. A pergunta 'muitos torcedores × poucos sócios' fica concreta em imagem.",
+      "por_que_nao_e_10": "Continua sendo uma pergunta, e a resposta ('qualquer torcedor vira sócio pelo celular') só chega em ~3,7 s. As placas azuis são pequenas e espalhadas, então a lacuna pede um olhar atento no feed. O quadro 0 é a arquibancada sem texto (o texto entra com a voz, em 0,1 s).",
+      "metrica_que_confirma": "taxa de pulo e retenção nos 3 s (meta ≥ 60%). Abaixo de 55%, testar a capa no quadro ≈ 100 ('E quantos são sócios?' em azul) e placas azuis maiores nas fileiras da frente."
+    },
+    "fidelidade": {
+      "natureza": "execucao",
+      "texto": "Toda afirmação segue 'Comunicável: Sim'. O caminho do dinheiro é a forma mais fiel que a peça já teve de dizer a taxa, e bate com a frase aprovada da verdade-do-produto ('paga pelo torcedor, aparece antes de pagar e fica com a torcida: cobre as tarifas e o resto vira caixa'):\n- os números vêm do resumo real da compra (q575: R$ 120,00 + R$ 12,00 = R$ 132,00);\n- o '− tarifas' explica por que é '8 a 10%' e não '10%', o que reduz o meu resíduo sobre a fala sem 'aproximadamente'.\nTelas reais e inteiras (H7).\nRolagem sintética: o conteúdo é o print real, só o movimento é simulado, num sentido só e abaixo do cabeçalho medido. Não fere a fidelidade, porque nenhum elemento é inventado. O fundo liso nos últimos ~70 px do 'em dia' omite itens que existem, sem acrescentar nada que não exista: cosmético.",
+      "por_que_nao_e_10": "Resíduos baixos:\n- 'CPF' riscado pode sugerir que o CPF deixou de ser preciso, mas o ingresso continua nominal;\n- 'ingresso → evento' simplifica o destino do valor do ingresso, que também cai na conta da torcida;\n- a fala continua 'de oito a dez por cento' sem 'aproximadamente' (atenuado pelo '− tarifas' na tela e pelo 'em geral' no post);\n- os benefícios do plano fictício (q330: 'Prioridade nas caravanas', 'Voto nas assembleias') são texto da torcida, não recurso da plataforma."
+    },
+    "cta": {
+      "natureza": "hipotese",
+      "texto": "Igual à rodada 3: um passo, garantia escrita com a voz, 'LINK NA BIO' na tela, o post repete o caminho e a entrega manda apontar a bio para /cadastro. Sem preço.",
+      "por_que_nao_e_10": "'LINK NA BIO' continua pequeno, cinza e só por 2,2 s, abaixo de 3 camadas de texto (t033.5). O gesto de cadastrar a torcida não aparece; os toques da peça são todos do torcedor. Não mudou nesta rodada, então a nota não muda.",
+      "metrica_que_confirma": "toques no link da bio ≥ 1% das contas alcançadas e cadastros em 7 dias; retenção média ≥ 50% com toques < 0,5% aponta para o fechamento."
+    }
+  },
+  "pontos_fortes": [
+    "O caminho do dinheiro (q620–q700) transforma o '8 a 10%' na sobra de uma compra real: resolve de uma vez a contrapartida de transparência e o risco de 'promessa de dinheiro'.",
+    "O produto virou uma história contínua guiada por toques (adesão → carteirinha → em dia → caravana → compra → taxa), e cada tela tem motivo para estar ali.",
+    "Frase inteira na tela com uma palavra-chave: a peça é compreensível no mudo do começo ao fim.",
+    "O gancho liga palavra e imagem pela cor: 'sócios?' em azul sobre as placas azuis (q100).",
+    "A cena clara é usada uma vez só, no momento do ganho: a virada de luz marca a mensagem central.",
+    "Continua tudo dentro do produto real e da verdade-do-produto, sem preço da plataforma."
+  ],
+  "problemas": [
+    {
+      "descricao": "'custo' riscado quase ilegível sobre a arquibancada saturada; a metade 'era custo' da virada some no mudo.",
+      "gravidade": "baixa",
+      "criterio": "clareza",
+      "evidencia": "q790",
+      "correcao": "Quadros 724–806: dar a 'O que era custo,' o mesmo halo escuro das letras da legenda (HALO_LEGENDA) ou uma faixa #070A12 a 70% só atrás da linha. Manter 'custo' em #F1F4FA com risco em #EF4444 (perigo = o problema, marca.md) para o riscado ler como 'acabou'."
+    },
+    {
+      "descricao": "'CPF' riscado destaca a palavra errada: o que acaba é a lista, não o CPF (o ingresso continua nominal).",
+      "gravidade": "baixa",
+      "criterio": "fidelidade",
+      "evidencia": "q575",
+      "correcao": "Quadros ~540–588: riscar 'lista de CPF' inteiro (ou só 'lista'), deixando 'Acabou' como a palavra grande. A voz não muda."
+    },
+    {
+      "descricao": "O caminho do dinheiro fecha em porcentagem sem mostrar quanto sobrou em reais (a referência pede 'quanto realmente sobrou').",
+      "gravidade": "baixa",
+      "criterio": "objetivo",
+      "evidencia": "q628 ('− tarifas' sem valor) → q640/q700 ('8 a 10%')",
+      "correcao": "Quadros 628–636 (na pausa antes do resultado): o 'R$ 12' encolhe para '≈ R$ 10' por 6–8 quadros antes de virar a caixa '8 a 10%'. Conferir o valor com a tarifa típica do Pix e manter o '≈'."
+    },
+    {
+      "descricao": "'R$ 120 ingresso → evento' pode sugerir que o valor do ingresso não é da torcida.",
+      "gravidade": "baixa",
+      "criterio": "fidelidade",
+      "evidencia": "q620",
+      "correcao": "Trocar o rótulo 'ingresso → evento' por 'ingresso → paga o evento' (é a frase do dono na verdade-do-produto: 'o ingresso só precisa pagar o evento')."
+    },
+    {
+      "descricao": "'LINK NA BIO' pequeno, cinza e curto (pendente desde a rodada 3).",
+      "gravidade": "baixa",
+      "criterio": "cta",
+      "evidencia": "t033.5",
+      "correcao": "Quadros 940–1018: Archivo 800, 44–48 px, #F1F4FA, entrando em 940."
+    },
+    {
+      "descricao": "Fechamento com 4 camadas de texto (pendente desde a rodada 3).",
+      "gravidade": "baixa",
+      "criterio": "clareza",
+      "evidencia": "t033.5",
+      "correcao": "A partir do quadro 929, a garantia substitui 'CADASTRE SUA TORCIDA' (já dito e lido em 29,1–30,9 s), com 'LINK NA BIO' logo abaixo."
+    }
+  ],
+  "riscos": [
+    "Comentários de torcedor sobre a taxa: agora a própria peça mostra a conta (R$ 132 = R$ 120 + R$ 12), o que ajuda a resposta pronta da entrega.",
+    "'Quanto custa?' nos comentários: responder sem preço da plataforma.",
+    "Licença comercial da voz na ElevenLabs e link da bio em /cadastro: passos 2 e 3 da entrega, antes de publicar.",
+    "A rolagem sintética revoga uma regra do próprio estúdio. Se a mesa ou o dono quiserem só rolagem gravada, o plano 'em dia' precisa ser regravado; o conteúdo, hoje, é fiel.",
+    "Preços e benefícios da torcida fictícia podem ser lidos como da plataforma; o aviso de dado fictício está no post."
+  ],
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}
