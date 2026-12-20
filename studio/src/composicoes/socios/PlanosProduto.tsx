@@ -36,7 +36,7 @@ const FundoProduto: React.FC = () => (
   <AbsoluteFill
     style={{
       backgroundColor: COR.fundo,
-      backgroundImage: 'radial-gradient(ellipse 620px 900px at 50% 42%, rgba(200,214,255,0.05) 0%, rgba(200,214,255,0) 100%)',
+      backgroundImage: 'radial-gradient(ellipse 620px 900px at 50% 42%, rgba(46,107,255,0.10) 0%, rgba(46,107,255,0) 100%)',
     }}
   />
 );
@@ -59,6 +59,9 @@ const VinhetaLegenda: React.FC = () => (
  * somada ao movimento de entrada e saída (sem degrau onde a entrada termina), sempre para cima (a corrente da peça).
  */
 const deriva = (f: number, de: number, ate: number, px = 26) => -px * interpolate(f, [de, ate], [0, 1], clamp);
+
+/** Profundidade de campo dos macros: a tela inteira desfocada e escura em volta da janela nítida (quadro nunca vazio). */
+const CONTEXTO = {desfoque: 16, brilho: 0.38};
 
 /** Corte seco ↑: quanto o plano está deslocado (px) no quadro `f`, entre `de` e `ate` (entrada subindo, saída subindo). */
 function deslocamentoCorte(f: number, de: number, ate: number, {entra = true, sai = true} = {}) {
@@ -201,7 +204,9 @@ export const Plano4: React.FC = () => {
         janela={misturarJanela(JANELA4_DE, JANELA4_ATE, t)}
         pluma={misturarPluma(PLUMA4_DE, PLUMA4_ATE, t)}
         dy={deslocamentoCorte(f, PLANO.p4, PLANO.p5, {entra: false}) + deriva(f, PLANO.p4, PLANO.p5)}
+        contexto={CONTEXTO}
       />
+      <VinhetaLegenda />
     </AbsoluteFill>
   );
 };
@@ -220,13 +225,14 @@ export const Plano5: React.FC = () => {
   return (
     <AbsoluteFill>
       <FundoProduto />
-      <MacroTela camadas={CAMADAS_PLANO5} cam={CAM5} janela={JANELA5} pluma={{topo: 30, base: 10, esq: 40, dir: 40}} dy={deslocamentoCorte(f, PLANO.p5, PLANO.p6) + deriva(f, PLANO.p5, PLANO.p6)} />
+      <MacroTela camadas={CAMADAS_PLANO5} cam={CAM5} janela={JANELA5} pluma={{topo: 30, base: 10, esq: 40, dir: 40}} dy={deslocamentoCorte(f, PLANO.p5, PLANO.p6) + deriva(f, PLANO.p5, PLANO.p6)} contexto={CONTEXTO} />
+      <VinhetaLegenda />
     </AbsoluteFill>
   );
 };
 
 // ======================================================================== PLANO 6: celular girado, compra do ingresso
-const P6 = {y: 0.12, d: 9.2, dZoom: 6.6, yawDe: 12, yawAte: 9, pitch: 2};
+const P6 = {y: 0.42, d: 9.6, dZoom: 6.6, yawDe: 12, yawAte: 9, pitch: 2};
 const grau = (g: number) => (g * Math.PI) / 180;
 
 function cenaPlano6(f: number) {
@@ -282,17 +288,21 @@ export const Plano7: React.FC = () => {
         janela={misturarJanela(JANELA7_DE, JANELA7_ATE, t)}
         pluma={misturarPluma(PLUMA7_DE, PLUMA7_ATE, t)}
         dy={deslocamentoCorte(f, PLANO.p7, PLANO.p8, {entra: false}) + deriva(f, PLANO.p7, PLANO.p8)}
+        contexto={CONTEXTO}
       />
+      <VinhetaLegenda />
     </AbsoluteFill>
   );
 };
 
 // ======================================================================== PLANO 8 (e a ligação com o 9): o card do caixa
-const JANELA8: Regiao = {x: 150, y: 250, w: 780, h: 740}; // 780 px: a borda do card fica fora da zona (x 120–960)
+const JANELA8: Regiao = {x: 150, y: 310, w: 780, h: 460}; // 780 px: dentro da zona (x 120–960)
 /** o card inteiro (x 48–566, y 629–1049 da captura): f 1,45 → 751 px de largura (89% da zona de 840 px, B3) */
-const CAM8_CARD: CameraMacro = {cx: 307, cy: 839, f: 1.45};
+const CAM8_CARD: CameraMacro = {cx: 307, cy: 750, f: 1.45};
+// a borda de baixo da janela fica acima de "Total arrecadado" (y 913,5 da captura, que repetia o valor): só rótulo e valor
+// nítidos (rótulo y 693–789,5, valor 837–885, medidos no PNG 6×); o resto do painel fica no contexto desfocado
 /** "a câmera vai até o valor": 1,25×, com o rótulo "Taxa de serviço (caixa)" ainda no quadro */
-const CAM8_VALOR: CameraMacro = {cx: 245, cy: 829, f: 2.1};
+const CAM8_VALOR: CameraMacro = {cx: 245, cy: 794, f: 2.1};
 
 export const Plano8: React.FC = () => {
   const f = useCurrentFrame();
@@ -308,10 +318,12 @@ export const Plano8: React.FC = () => {
         camadas={CAMADAS_PLANO8}
         cam={misturarCamera(CAM8_CARD, CAM8_VALOR, t)}
         janela={JANELA8}
-        pluma={{topo: 50, base: 50, esq: 40, dir: 40}}
+        pluma={{topo: 14, base: 20, esq: 40, dir: 40}}
         dy={deslocamentoCorte(f, PLANO.p8, PLANO.p9, {sai: false}) + sobe + deriva(f, PLANO.p8, PRODUTO.escurece9Ate, 30)}
         escuro={escuro}
+        contexto={CONTEXTO}
       />
+      {escuro < 0.5 ? <VinhetaLegenda /> : null}
     </AbsoluteFill>
   );
 };

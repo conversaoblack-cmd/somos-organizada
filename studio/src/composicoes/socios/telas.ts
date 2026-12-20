@@ -82,5 +82,6 @@ export const CAMADAS_PLANO7: Camada[] = [
 // ---------------------------------------------------------------- plano 8: diretoria-caixa, card do caixa
 /** só o card (região já sem o cabeçalho com "Fatura"): print 6× da região x18 y599 w579 h482 (estado 8,53–12,33 s) */
 export const CAMADAS_PLANO8: Camada[] = [
+  inteira('visao-geral-caixa.png'), // contexto desfocado (MacroTela.contexto); o card 6× por cima
   {src: T('card-caixa-6x.png'), regiao: {x: 18, y: 599, w: 579, h: 482}, larguraReal: 1158, alturaReal: 963},
 ];

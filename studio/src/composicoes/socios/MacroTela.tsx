@@ -27,13 +27,19 @@ export const MacroTela: React.FC<{
   dy?: number;
   /** 0..1: o painel escurece (ligação com o "8 A 10%") */
   escuro?: number;
-}> = ({camadas, cam, janela, pluma = {topo: 50, base: 50, esq: 70, dir: 70}, dy = 0, escuro = 0}) => {
+  /**
+   * Profundidade de campo: a 1ª camada (a tela inteira) ocupa o quadro todo, desfocada e escura, na MESMA câmera; a
+   * janela nítida é o foco. O quadro nunca fica vazio e o que sai da janela sai desfocado de propósito, não cortado.
+   */
+  contexto?: {desfoque: number; brilho: number};
+}> = ({camadas, cam, janela, pluma = {topo: 50, base: 50, esq: 70, dir: 70}, dy = 0, escuro = 0, contexto}) => {
   const {cx, cy, f} = cam;
   const meioX = janela.w / 2;
   const meioY = janela.h / 2;
   const h = `linear-gradient(to right, transparent 0px, black ${pluma.esq}px, black ${janela.w - pluma.dir}px, transparent ${janela.w}px)`;
   const v = `linear-gradient(to bottom, transparent 0px, black ${pluma.topo}px, black ${janela.h - pluma.base}px, transparent ${janela.h}px)`;
-  return (
+  const fundo = contexto ? camadas[0] : null;
+  const nitido = (
     <div
       style={{
         position: 'absolute',
@@ -64,6 +70,29 @@ export const MacroTela: React.FC<{
       ))}
       {escuro > 0 ? <div style={{position: 'absolute', inset: 0, backgroundColor: `rgba(7,10,18,${escuro})`}} /> : null}
     </div>
+  );
+  if (!fundo || !contexto) return nitido;
+  return (
+    <>
+      <Img
+        src={fundo.src}
+        style={{
+          position: 'absolute',
+          left: janela.x + meioX + (fundo.regiao.x - cx) * f,
+          top: janela.y + dy + meioY + (fundo.regiao.y - cy) * f,
+          width: fundo.regiao.w * f,
+          height: fundo.regiao.h * f,
+          maxWidth: 'none',
+          filter: `blur(${contexto.desfoque}px) brightness(${contexto.brilho * (1 - escuro)})`,
+          // a borda da tela desfocada some no escuro da cena (nunca uma faixa dura onde a captura acaba)
+          maskImage: 'linear-gradient(to right, transparent 0%, black 12%, black 88%, transparent 100%), linear-gradient(to bottom, transparent 0%, black 6%, black 94%, transparent 100%)',
+          WebkitMaskImage: 'linear-gradient(to right, transparent 0%, black 12%, black 88%, transparent 100%), linear-gradient(to bottom, transparent 0%, black 6%, black 94%, transparent 100%)',
+          maskComposite: 'intersect',
+          WebkitMaskComposite: 'source-in',
+        }}
+      />
+      {nitido}
+    </>
   );
 };
 
