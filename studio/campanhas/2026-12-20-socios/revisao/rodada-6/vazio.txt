@@ -12,8 +12,6 @@
   9.00s vazio   57%
   9.25s vazio   56%
   9.50s vazio   57%
- 10.25s vazio   59%
- 10.50s vazio   70%
  10.75s vazio   68%
  11.00s vazio   69%
  11.25s vazio   68%

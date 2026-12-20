@@ -1,5 +1,5 @@
 {
-  "gerado": "2026-12-20T19:23:22.622Z",
+  "gerado": "2026-12-20T19:31:34.346Z",
   "alvo": {
     "lufs": -14,
     "toleranciaLufs": 1,
@@ -11,7 +11,7 @@
   "formato": "vertical",
   "medidas": {
     "arquivo": "out/socios-r6.mp4",
-    "bytes": 42781780,
+    "bytes": 42758376,
     "duracao": 33.941,
     "largura": 1080,
     "altura": 1920,
@@ -21,7 +21,7 @@
     "espacoDeCor": "bt709",
     "primarias": "bt709",
     "transferencia": "bt709",
-    "bitrateVideo": 9759247,
+    "bitrateVideo": 9753729,
     "deriva": 0.008,
     "integradoLufs": -14.1,
     "faixaLu": 2,
