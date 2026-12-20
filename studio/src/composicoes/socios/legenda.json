@@ -430,15 +430,15 @@
       {
         "text": "deixa",
         "startMs": 26400,
-        "endMs": 27657,
-        "timestampMs": 27029,
+        "endMs": 27734,
+        "timestampMs": 27067,
         "confidence": 1
       },
       {
         "text": "8",
         "startMs": 27734,
-        "endMs": 28537,
-        "timestampMs": 28136,
+        "endMs": 28693,
+        "timestampMs": 28214,
         "confidence": 1
       },
       {
@@ -451,43 +451,43 @@
       {
         "text": "10%",
         "startMs": 28989,
-        "endMs": 30173,
-        "timestampMs": 29581,
+        "endMs": 29967,
+        "timestampMs": 29478,
         "confidence": 1
       },
       {
         "text": "no",
-        "startMs": 30173,
-        "endMs": 30469,
-        "timestampMs": 30321,
+        "startMs": 29967,
+        "endMs": 30200,
+        "timestampMs": 30084,
         "confidence": 1
       },
       {
         "text": "caixa",
-        "startMs": 30469,
-        "endMs": 31061,
-        "timestampMs": 30765,
+        "startMs": 30200,
+        "endMs": 30834,
+        "timestampMs": 30517,
         "confidence": 1
       },
       {
         "text": "da",
-        "startMs": 31061,
-        "endMs": 31357,
-        "timestampMs": 31209,
+        "startMs": 30834,
+        "endMs": 31034,
+        "timestampMs": 30934,
         "confidence": 1
       },
       {
         "text": "torcida",
-        "startMs": 31357,
-        "endMs": 32245,
-        "timestampMs": 31801,
+        "startMs": 31034,
+        "endMs": 31534,
+        "timestampMs": 31284,
         "confidence": 1
       },
       {
         "text": ".",
-        "startMs": 32245,
-        "endMs": 32645,
-        "timestampMs": 32445,
+        "startMs": 31534,
+        "endMs": 31534,
+        "timestampMs": 31534,
         "confidence": 1
       }
     ]

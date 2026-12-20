@@ -309,7 +309,7 @@ export const Plano8: React.FC = () => {
         cam={misturarCamera(CAM8_CARD, CAM8_VALOR, t)}
         janela={JANELA8}
         pluma={{topo: 50, base: 50, esq: 40, dir: 40}}
-        dy={deslocamentoCorte(f, PLANO.p8, PLANO.p9, {sai: false}) + sobe}
+        dy={deslocamentoCorte(f, PLANO.p8, PLANO.p9, {sai: false}) + sobe + deriva(f, PLANO.p8, PRODUTO.escurece9Ate, 30)}
         escuro={escuro}
       />
     </AbsoluteFill>

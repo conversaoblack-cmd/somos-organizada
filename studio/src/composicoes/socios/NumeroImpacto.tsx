@@ -12,6 +12,9 @@ import {MOMENTO} from './tempos';
  */
 export const CORPO_NUMERO = 300; // px; caixa-alta medida no still (ver portao-visual/LEIA.md)
 const LINHAS = ['8 A', '10%'];
+/** complemento na voz "no caixa da torcida": branco (o amarelo é só o dinheiro), Archivo Black, 2 linhas na zona */
+const COMPLEMENTO = ['NO CAIXA', 'DA TORCIDA'];
+const CORPO_COMPLEMENTO = 92;
 
 /** `fundo={false}`: o número sobe por cima do painel que escurece (plano 8 → 9). */
 export const NumeroImpacto: React.FC<{fundo?: boolean}> = ({fundo = true}) => {
@@ -32,7 +35,7 @@ export const NumeroImpacto: React.FC<{fundo?: boolean}> = ({fundo = true}) => {
           textTransform: 'uppercase',
           fontVariantNumeric: 'lining-nums',
           // deriva: o número continua subindo devagar enquanto a voz fala (nunca congela; barra B2)
-          transform: `translateY(${-saida * 420 - 34 * interpolate(frame, [MOMENTO.numeroEntra, MOMENTO.numeroSai], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})}px)`,
+          transform: `translateY(${-saida * 420 - 220 * ENTRADA(interpolate(frame, [MOMENTO.legendaVolta - 8, MOMENTO.legendaVolta + 6], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})) - 34 * interpolate(frame, [MOMENTO.numeroEntra, MOMENTO.numeroSai], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})}px)`,
         }}
       >
         {LINHAS.map((t, i) => {
@@ -44,6 +47,18 @@ export const NumeroImpacto: React.FC<{fundo?: boolean}> = ({fundo = true}) => {
           return (
             <div key={i} style={{overflow: 'hidden', paddingTop: 8, marginTop: -8}}>
               <div style={{transform: `translateY(${(1 - p) * 100}%)`, whiteSpace: 'nowrap'}}>{t}</div>
+            </div>
+          );
+        })}
+        {COMPLEMENTO.map((t, i) => {
+          const p = interpolate(frame, [MOMENTO.legendaVolta + i * 3, MOMENTO.legendaVolta + i * 3 + 12], [0, 1], {
+            extrapolateLeft: 'clamp',
+            extrapolateRight: 'clamp',
+            easing: ENTRADA,
+          });
+          return (
+            <div key={`c${i}`} style={{overflow: 'hidden', paddingTop: 8, marginTop: i === 0 ? 40 : -8, fontSize: CORPO_COMPLEMENTO, lineHeight: 0.95, letterSpacing: '-0.01em', color: COR.texto}}>
+              <div style={{transform: `translateY(${(1 - p) * 105}%)`, whiteSpace: 'nowrap'}}>{t}</div>
             </div>
           );
         })}

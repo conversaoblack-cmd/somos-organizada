@@ -443,13 +443,13 @@
           "texto": "deixa",
           "bloco": 0,
           "inicioMs": 1133,
-          "fimMs": 2390
+          "fimMs": 2467
         },
         {
           "texto": "8",
           "bloco": 0,
           "inicioMs": 2467,
-          "fimMs": 3270
+          "fimMs": 3426
         },
         {
           "texto": "a",
@@ -461,37 +461,37 @@
           "texto": "10%",
           "bloco": 0,
           "inicioMs": 3722,
-          "fimMs": 4906
+          "fimMs": 4700
         },
         {
           "texto": "no",
           "bloco": 0,
-          "inicioMs": 4906,
-          "fimMs": 5202
+          "inicioMs": 4700,
+          "fimMs": 4933
         },
         {
           "texto": "caixa",
           "bloco": 0,
-          "inicioMs": 5202,
-          "fimMs": 5794
+          "inicioMs": 4933,
+          "fimMs": 5567
         },
         {
           "texto": "da",
           "bloco": 0,
-          "inicioMs": 5794,
-          "fimMs": 6090
+          "inicioMs": 5567,
+          "fimMs": 5767
         },
         {
           "texto": "torcida",
           "bloco": 0,
-          "inicioMs": 6090,
-          "fimMs": 6978
+          "inicioMs": 5767,
+          "fimMs": 6267
         },
         {
           "texto": ".",
           "bloco": 0,
-          "inicioMs": 6978,
-          "fimMs": 7378
+          "inicioMs": 6267,
+          "fimMs": 6267
         }
       ]
     },

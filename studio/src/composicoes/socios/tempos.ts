@@ -47,6 +47,12 @@ export const MOMENTO = {
   assinatura1: PLANO.p3,
   /** "8 A 10%" sobe na palavra "oito" (fala "de" 833,5 → "oito" ≈ 836,5, medido no voz.wav), 2 quadros antes */
   numeroEntra: 835,
+  /**
+   * "no caixa da torcida" (voz: "no" 900, medido no voz.wav): o número sobe e "NO CAIXA / DA TORCIDA" entra embaixo,
+   * na mesma tipografia (uma frase só, H1; a legenda continua oculta), 1 quadro antes. Sem isso o plano ficava 4,6 s no
+   * mesmo quadro (B7) e quem assiste sem som não lia de quem é o dinheiro.
+   */
+  legendaVolta: 899,
   /** o número sobe e sai (corte seco ↑ para a onda) */
   numeroSai: PLANO.p10 - 6,
   /** onda amarela, de baixo para cima, durante "O que era custo" */
