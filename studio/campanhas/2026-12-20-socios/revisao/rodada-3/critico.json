@@ -1,0 +1,34 @@
+{
+  "veredito": "MAIS UMA PASSADA",
+  "problemas": [
+    {"id": "P1", "gravidade": "alta", "codigo": "C1", "quadro": "f0000–f1308", "regiao": "peça inteira", "medida": "43,65 s contra 15–25 s (+75%); a copy estimava 33–35 s; pausas entre falas somam 4,1 s; fechamento 7,3 s", "correcao": "Pausa entre falas ≤ 10 quadros (−2,3 s); fechamento ≤ 4,5 s, corte 0,8 s depois de 'no ar' (42,33 s); levar ao dono a saída da frase 4 para o post (−7,6 s), meta ≤ 30 s."},
+    {"id": "P2", "gravidade": "alta", "codigo": "H3", "quadro": "f0380", "regiao": "quadro inteiro (texto em x 166–914, y 536–646); também f0469 e f0718", "medida": "95% dos blocos vazios e escuros; altura-x de 26 px (≈ 37 px de maiúscula); 'Preço de sócio liberado' com maiúscula de 31 px; palavras cortadas pela borda em f0333–f0340 e f0678–f0690; sem carteirinha/QR", "correcao": "Plano 5 = tela real da carteirinha (QR, 'Sócio oficial', 'Você está em dia') com 760–800 px de largura e texto ≥ 44 px; plano 4 com a frase inteira, sem pan, escala ×1,2; plano 7 com escala ×1,45 e máscara fechada antes da 3ª linha desde f0678."},
+    {"id": "P3", "gravidade": "media", "codigo": "H1", "quadro": "f0595", "regiao": "x 120–960, y 1090–1170 (legenda sobre a tela do celular)", "medida": "legenda sobre 'Total R$ 132,00' e 'Quero este plano'; véu escurece ≈ 1/3 de baixo da tela, inclusive 'Taxa de serviço (10%) R$ 12,00'", "correcao": "Planos 3 e 6 com a câmera dentro da tela, sem moldura, em y 270–1060, x 120–960; faixa da legenda livre; sem véu."},
+    {"id": "P4", "gravidade": "media", "codigo": "H7", "quadro": "f0794", "regiao": "x 234–830, y 326–939", "medida": "R$ 1.228,50 parado de f0758 a f0830; 'Total arrecadado' repete o mesmo valor; a hipótese do briefing (caixa crescendo) não aparece", "correcao": "Capturar o painel antes e depois do pagamento do ingresso, contar o valor de um para o outro (+R$ 12,00) e recortar só o rótulo e o valor."},
+    {"id": "P5", "gravidade": "media", "codigo": "V2", "quadro": "f0758–f0968", "regiao": "áudio (voz.wav 25,3–32,3 s)", "medida": "4,34 sílabas/s faladas contra 6,67 na frase anterior (−35%); respiração de 0,6 s depois de 'deixa'; média de 1,93 palavra/s", "correcao": "Gerar 'ganho' de novo a Speed 0,95 como as outras frases; reticência ≤ 0,35 s só antes de 'oito'; meta de ≥ 5,3 sílabas/s."},
+    {"id": "P6", "gravidade": "media", "codigo": "Q2", "quadro": "f0165–f0975", "regiao": "quadro inteiro", "medida": "0,000 de pixels #2E6BFF por quadro de 5,5 a 32,5 s (62% da peça); miolo preto + violeta da torcida fictícia", "correcao": "Fundo dos planos de produto em azul-noite da marca (#2E6BFF a 6–8% sobre #05080F) e as placas azuis como transição em f0333, f0512 e f0758."},
+    {"id": "P7", "gravidade": "baixa", "codigo": "H2", "quadro": "f1080", "regiao": "x 120–680, y 1100–1165", "medida": "'receita' #FFCC00 sobre a placa amarela (contraste ≈ 1:1) em f1070–f1088; legenda fica 0,8 s além da voz", "correcao": "Tirar a legenda em f1066; escurecer a onda a 40% atrás de y 1080–1180 em f1040–f1066."},
+    {"id": "P8", "gravidade": "baixa", "codigo": "C3", "quadro": "f1200", "regiao": "y 1200–1920 vazio; logo x 120–958, y 548–811", "medida": "logo parado ≈ 6,6 s; sem 'link na bio' nem o botão real", "correcao": "Print do botão real 'Cadastrar minha torcida' a 800 px + 'link na bio' (Archivo, 44 px) em y 900–1100."},
+    {"id": "P9", "gravidade": "baixa", "codigo": "H5", "quadro": "f0480", "regiao": "x 120–700, y 1100–1240", "medida": "quebra em 2 linhas a x ≈ 700 com a zona indo até 960; a altura do bloco muda", "correcao": "Largura máxima da legenda de 840 px (x 120–960)."},
+    {"id": "P10", "gravidade": "baixa", "codigo": "H1", "quadro": "f0048", "regiao": "quadro inteiro", "medida": "arquibancada cinza parada (luminância mediana 0,013); a 1ª placa azul só em 4,0 s", "correcao": "2–3 placas azuis acesas desde f0000."},
+    {"id": "P11", "gravidade": "cosmetica", "codigo": "H1", "quadro": "f0836", "regiao": "x 120–700, y 560–640", "medida": "'8 A' atravessa o cartão do caixa por 2 quadros; 'A' maiúsculo lê como letra", "correcao": "Cartão some antes de f0835; escrever '8 a 10%'."}
+  ],
+  "jurisprudencia": {
+    "H1": {"cumpre": false, "evidencia": "f0469: 'Você está em dia' e a legenda 'ninguém correr', dois textos brancos de peso parecido; f0595: legenda sobre o texto do app."},
+    "H2": {"cumpre": false, "evidencia": "Fundo calmo nos planos de produto, mas há placas amarelas saturadas atrás de 'receita' em f1040–f1088."},
+    "H3": {"cumpre": false, "evidencia": "f0380: altura-x de 26 px; f0718: maiúscula de 31 px; textos do celular nos planos 3 e 6 com ≈ 14–22 px. A regra é ≥ 40 px."},
+    "H4": {"cumpre": true, "evidencia": "'SOMOS ORGANIZADA' só a partir de f1100; 'Guarda Violeta' é a torcida fictícia dentro da tela real."},
+    "H5": {"cumpre": true, "evidencia": "Sem caixa, ≤ 3 palavras, topo y ≈ 1100 e x 120 fixos, destaque amarelo, início em 0–2 quadros (conferi 'sozinha', 'CPF', 'receita'). Ressalvas em P7 e P9."},
+    "H6": {"cumpre": true, "evidencia": "f0620: aparelho 3D com borda, botão lateral e inclinação; nos recortes a câmera entra sem moldura."},
+    "H7": {"cumpre": true, "evidencia": "Telas de captura/*.json do app (emulador, Guarda Violeta); o cartão do caixa é o real de VisaoGeral.tsx:337, mas lê redundante (P4)."},
+    "V1": {"cumpre": true, "evidencia": "falas.json com velocidade 1 em todas as falas; cortes só em silêncio."},
+    "V2": {"cumpre": false, "evidencia": "Média de 1,93 palavra/s; 'ganho' a 4,34 sílabas/s contra 6,67 em 'benefícios' (−35%)."},
+    "V3": {"cumpre": true, "evidencia": "audio/LICENCAS.md linhas 9 (batucada CC0) e 11 (síntese própria)."},
+    "C1": {"cumpre": false, "evidencia": "Um tópico, mas com 43,65 s contra 15–25 s."},
+    "C2": {"cumpre": true, "evidencia": "f0952 '8 A 10% NO CAIXA DA TORCIDA'; voz 'de oito a dez por cento no caixa da torcida'."},
+    "C3": {"cumpre": true, "evidencia": "Narração = copy v3 aprovada."},
+    "C4": {"cumpre": true, "evidencia": "Sem preço de plano da plataforma, sem verde nem vermelho (varredura de cor em 175 quadros), torcida fictícia, sem portaria."},
+    "Q2": {"cumpre": false, "evidencia": "Azul da marca ausente de 5,5 a 32,5 s; miolo genérico. Capítulos (placas, onda, assinatura) são próprios."}
+  },
+  "quadro_print": "f0952"
+}
