@@ -223,3 +223,6 @@ embaixo, arquibancada de quadradinhos chamando atenção atrás, legenda): preci
 - **Torcida fictícia nas telas: "Guarda Violeta"** (roxo e branco), no lugar de "Torcida Brasil". Só no emulador local
   (`scripts/semente-estudio.mjs`); sem rótulo na tela, com o aviso no post.
 - **Conceito da peça:** "a arquibancada acende" (`02-direcao-de-arte.md`).
+- **Arquibancada aprovada pelo dono (20/12/2026):** cartões finos erguidos sobre degraus de concreto
+  (`src/biblioteca/ArquibancadaTorcida.tsx`), onda amarela e bandeirão em faixas. A primeira versão, com cara de
+  poltronas, foi reprovada pelo diretor antes de ir ao dono.
