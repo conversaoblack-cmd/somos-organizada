@@ -1,7 +1,7 @@
 {
-  "_comentario": "Narração da peça Sócios (copy: campanhas/2026-12-20-socios/03-copy.md). Voz primeiro: os quadros aqui são provisórios; a montagem segue o tempo real do take. texto = voz (por extenso); legenda = tela.",
+  "_comentario": "Narração da peça Sócios (copy: campanhas/2026-12-20-socios/03-copy.md). Voz primeiro: quadros = posição de cada fala no take editado (voz primeiro, sem esticar). texto = voz (por extenso); legenda = tela.",
   "fps": 30,
-  "duracaoFrames": 990,
+  "duracaoFrames": 1309,
   "velocidade": 1,
   "voz": {
     "id": null,
@@ -26,37 +26,37 @@
     },
     {
       "id": "virada",
-      "frame": 150,
+      "frame": 169,
       "texto": "Agora, qualquer torcedor vira sócio pelo celular, de qualquer lugar.",
       "legenda": "Agora, qualquer torcedor vira **sócio** pelo celular, de qualquer lugar."
     },
     {
       "id": "adimplencia",
-      "frame": 300,
+      "frame": 333,
       "texto": "A mensalidade se cobra sozinha, todo mês. Sem ninguém correr atrás.",
       "legenda": "A mensalidade se cobra **sozinha**, todo mês. Sem ninguém correr atrás."
     },
     {
       "id": "beneficios",
-      "frame": 430,
+      "frame": 512,
       "texto": "E o sócio paga preço de sócio em todo evento e caravana, direto no celular. Acabou a lista de CPF.",
       "legenda": "E o sócio paga **preço de sócio** em todo evento e caravana, direto no celular. Acabou a lista de **CPF**."
     },
     {
       "id": "ganho",
-      "frame": 570,
+      "frame": 758,
       "texto": "E cada pagamento deixa de oito a dez por cento no caixa da torcida.",
       "legenda": "E cada pagamento deixa **8 a 10%** no caixa da **torcida**."
     },
     {
       "id": "virada-do-custo",
-      "frame": 720,
+      "frame": 977,
       "texto": "O que era custo, agora é receita.",
       "legenda": "O que era custo, agora é **receita**."
     },
     {
       "id": "fechamento",
-      "frame": 810,
+      "frame": 1089,
       "texto": "Somos Organizada. Cadastre sua torcida: você só paga quando estiver no ar.",
       "legenda": "Cadastre sua **torcida**. Você só paga quando estiver no ar."
     }

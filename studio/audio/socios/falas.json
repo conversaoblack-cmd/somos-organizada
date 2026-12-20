@@ -1,0 +1,635 @@
+{
+  "take": "take-editado.wav",
+  "tipoTake": "manual",
+  "guia": "whisper",
+  "silencio": {
+    "db": -40,
+    "minimo": 0.1
+  },
+  "velocidadeGlobal": 1,
+  "cortes": [
+    {
+      "inicio": 5.00137,
+      "fim": 5.69056
+    },
+    {
+      "inicio": 10.4445,
+      "fim": 11.168
+    },
+    {
+      "inicio": 16.3446,
+      "fim": 17.1239
+    },
+    {
+      "inicio": 24.5656,
+      "fim": 25.3279
+    },
+    {
+      "inicio": 32.2457,
+      "fim": 32.6165
+    },
+    {
+      "inicio": 35.4572,
+      "fim": 36.3621
+    }
+  ],
+  "avisos": [
+    "ganho: a legenda tem 9 palavras e a fala 14; legenda que resume a fala fica com tempo aproximado"
+  ],
+  "falas": [
+    {
+      "id": "gancho",
+      "arquivo": "falas/gancho.wav",
+      "duracaoMs": 5061,
+      "velocidade": 1,
+      "noTake": {
+        "de": 0,
+        "ate": 5.061369999999999
+      },
+      "palavras": [
+        {
+          "texto": "Quantos",
+          "bloco": 0,
+          "inicioMs": 0,
+          "fimMs": 560
+        },
+        {
+          "texto": "torcedores",
+          "bloco": 0,
+          "inicioMs": 560,
+          "fimMs": 1360
+        },
+        {
+          "texto": "a",
+          "bloco": 0,
+          "inicioMs": 1360,
+          "fimMs": 1520
+        },
+        {
+          "texto": "sua",
+          "bloco": 0,
+          "inicioMs": 1520,
+          "fimMs": 1760
+        },
+        {
+          "texto": "torcida",
+          "bloco": 0,
+          "inicioMs": 1760,
+          "fimMs": 2320
+        },
+        {
+          "texto": "tem?",
+          "bloco": 0,
+          "inicioMs": 2320,
+          "fimMs": 2759
+        },
+        {
+          "texto": "E",
+          "bloco": 0,
+          "inicioMs": 2759,
+          "fimMs": 3429
+        },
+        {
+          "texto": "quantos",
+          "bloco": 0,
+          "inicioMs": 3429,
+          "fimMs": 3988
+        },
+        {
+          "texto": "são",
+          "bloco": 0,
+          "inicioMs": 3988,
+          "fimMs": 4228
+        },
+        {
+          "texto": "sócios",
+          "bloco": 0,
+          "inicioMs": 4228,
+          "fimMs": 4708
+        },
+        {
+          "texto": "?",
+          "bloco": 0,
+          "inicioMs": 4708,
+          "fimMs": 4868
+        }
+      ]
+    },
+    {
+      "id": "virada",
+      "arquivo": "falas/virada.wav",
+      "duracaoMs": 4874,
+      "velocidade": 1,
+      "noTake": {
+        "de": 5.63056,
+        "ate": 10.5045
+      },
+      "palavras": [
+        {
+          "texto": "Agora,",
+          "bloco": 0,
+          "inicioMs": 60,
+          "fimMs": 433
+        },
+        {
+          "texto": "qualquer",
+          "bloco": 0,
+          "inicioMs": 433,
+          "fimMs": 1029
+        },
+        {
+          "texto": "torcedor",
+          "bloco": 0,
+          "inicioMs": 1029,
+          "fimMs": 1625
+        },
+        {
+          "texto": "vira",
+          "bloco": 0,
+          "inicioMs": 1625,
+          "fimMs": 1923
+        },
+        {
+          "texto": "sócio",
+          "bloco": 0,
+          "inicioMs": 1923,
+          "fimMs": 2295
+        },
+        {
+          "texto": "pelo",
+          "bloco": 0,
+          "inicioMs": 2295,
+          "fimMs": 2593
+        },
+        {
+          "texto": "celular,",
+          "bloco": 0,
+          "inicioMs": 2593,
+          "fimMs": 3230
+        },
+        {
+          "texto": "de",
+          "bloco": 0,
+          "inicioMs": 3230,
+          "fimMs": 3738
+        },
+        {
+          "texto": "qualquer",
+          "bloco": 0,
+          "inicioMs": 3738,
+          "fimMs": 4334
+        },
+        {
+          "texto": "lugar.",
+          "bloco": 0,
+          "inicioMs": 4334,
+          "fimMs": 4707
+        }
+      ]
+    },
+    {
+      "id": "adimplencia",
+      "arquivo": "falas/adimplencia.wav",
+      "duracaoMs": 5297,
+      "velocidade": 1,
+      "noTake": {
+        "de": 11.107999999999999,
+        "ate": 16.4046
+      },
+      "palavras": [
+        {
+          "texto": "A",
+          "bloco": 0,
+          "inicioMs": 60,
+          "fimMs": 231
+        },
+        {
+          "texto": "mensalidade",
+          "bloco": 0,
+          "inicioMs": 231,
+          "fimMs": 1171
+        },
+        {
+          "texto": "se",
+          "bloco": 0,
+          "inicioMs": 1171,
+          "fimMs": 1342
+        },
+        {
+          "texto": "cobra",
+          "bloco": 0,
+          "inicioMs": 1342,
+          "fimMs": 1770
+        },
+        {
+          "texto": "sozinha",
+          "bloco": 0,
+          "inicioMs": 1770,
+          "fimMs": 2368
+        },
+        {
+          "texto": ",",
+          "bloco": 0,
+          "inicioMs": 2368,
+          "fimMs": 2539
+        },
+        {
+          "texto": "todo",
+          "bloco": 0,
+          "inicioMs": 2539,
+          "fimMs": 2881
+        },
+        {
+          "texto": "mês.",
+          "bloco": 0,
+          "inicioMs": 2881,
+          "fimMs": 3138
+        },
+        {
+          "texto": "Sem",
+          "bloco": 0,
+          "inicioMs": 3138,
+          "fimMs": 3500
+        },
+        {
+          "texto": "ninguém",
+          "bloco": 0,
+          "inicioMs": 3500,
+          "fimMs": 4099
+        },
+        {
+          "texto": "correr",
+          "bloco": 0,
+          "inicioMs": 4099,
+          "fimMs": 4612
+        },
+        {
+          "texto": "atrás.",
+          "bloco": 0,
+          "inicioMs": 4612,
+          "fimMs": 5039
+        }
+      ]
+    },
+    {
+      "id": "beneficios",
+      "arquivo": "falas/beneficios.wav",
+      "duracaoMs": 7562,
+      "velocidade": 1,
+      "noTake": {
+        "de": 17.0639,
+        "ate": 24.6256
+      },
+      "palavras": [
+        {
+          "texto": "E",
+          "bloco": 0,
+          "inicioMs": 60,
+          "fimMs": 238
+        },
+        {
+          "texto": "o",
+          "bloco": 0,
+          "inicioMs": 238,
+          "fimMs": 416
+        },
+        {
+          "texto": "sócio",
+          "bloco": 0,
+          "inicioMs": 416,
+          "fimMs": 861
+        },
+        {
+          "texto": "paga",
+          "bloco": 0,
+          "inicioMs": 861,
+          "fimMs": 1217
+        },
+        {
+          "texto": "preço",
+          "bloco": 0,
+          "inicioMs": 1217,
+          "fimMs": 1663
+        },
+        {
+          "texto": "de",
+          "bloco": 0,
+          "inicioMs": 1663,
+          "fimMs": 1841
+        },
+        {
+          "texto": "sócio",
+          "bloco": 0,
+          "inicioMs": 1841,
+          "fimMs": 2286
+        },
+        {
+          "texto": "em",
+          "bloco": 0,
+          "inicioMs": 2286,
+          "fimMs": 2464
+        },
+        {
+          "texto": "todo",
+          "bloco": 0,
+          "inicioMs": 2464,
+          "fimMs": 2820
+        },
+        {
+          "texto": "evento",
+          "bloco": 0,
+          "inicioMs": 2820,
+          "fimMs": 3354
+        },
+        {
+          "texto": "e",
+          "bloco": 0,
+          "inicioMs": 3354,
+          "fimMs": 3532
+        },
+        {
+          "texto": "caravana,",
+          "bloco": 0,
+          "inicioMs": 3532,
+          "fimMs": 4244
+        },
+        {
+          "texto": "direto",
+          "bloco": 0,
+          "inicioMs": 4244,
+          "fimMs": 4779
+        },
+        {
+          "texto": "no",
+          "bloco": 0,
+          "inicioMs": 4779,
+          "fimMs": 4957
+        },
+        {
+          "texto": "celular.",
+          "bloco": 0,
+          "inicioMs": 4957,
+          "fimMs": 5580
+        },
+        {
+          "texto": "Acabou",
+          "bloco": 0,
+          "inicioMs": 5580,
+          "fimMs": 6114
+        },
+        {
+          "texto": "a",
+          "bloco": 0,
+          "inicioMs": 6114,
+          "fimMs": 6292
+        },
+        {
+          "texto": "lista",
+          "bloco": 0,
+          "inicioMs": 6292,
+          "fimMs": 6737
+        },
+        {
+          "texto": "de",
+          "bloco": 0,
+          "inicioMs": 6737,
+          "fimMs": 6915
+        },
+        {
+          "texto": "CPF",
+          "bloco": 0,
+          "inicioMs": 6915,
+          "fimMs": 7182
+        },
+        {
+          "texto": ".",
+          "bloco": 0,
+          "inicioMs": 7182,
+          "fimMs": 7360
+        }
+      ]
+    },
+    {
+      "id": "ganho",
+      "arquivo": "falas/ganho.wav",
+      "duracaoMs": 7038,
+      "velocidade": 1,
+      "noTake": {
+        "de": 25.2679,
+        "ate": 32.3057
+      },
+      "palavras": [
+        {
+          "texto": "E",
+          "bloco": 0,
+          "inicioMs": 60,
+          "fimMs": 321
+        },
+        {
+          "texto": "cada",
+          "bloco": 0,
+          "inicioMs": 321,
+          "fimMs": 844
+        },
+        {
+          "texto": "pagamento",
+          "bloco": 0,
+          "inicioMs": 844,
+          "fimMs": 2019
+        },
+        {
+          "texto": "deixa",
+          "bloco": 0,
+          "inicioMs": 2019,
+          "fimMs": 2799
+        },
+        {
+          "texto": "8",
+          "bloco": 0,
+          "inicioMs": 2799,
+          "fimMs": 3321
+        },
+        {
+          "texto": "a",
+          "bloco": 0,
+          "inicioMs": 3321,
+          "fimMs": 3583
+        },
+        {
+          "texto": "10%",
+          "bloco": 0,
+          "inicioMs": 3583,
+          "fimMs": 4627
+        },
+        {
+          "texto": "no",
+          "bloco": 0,
+          "inicioMs": 4627,
+          "fimMs": 4888
+        },
+        {
+          "texto": "caixa",
+          "bloco": 0,
+          "inicioMs": 4888,
+          "fimMs": 5541
+        },
+        {
+          "texto": "da",
+          "bloco": 0,
+          "inicioMs": 5541,
+          "fimMs": 5803
+        },
+        {
+          "texto": "torcida",
+          "bloco": 0,
+          "inicioMs": 5803,
+          "fimMs": 6717
+        },
+        {
+          "texto": ".",
+          "bloco": 0,
+          "inicioMs": 6717,
+          "fimMs": 6978
+        }
+      ]
+    },
+    {
+      "id": "virada-do-custo",
+      "arquivo": "falas/virada-do-custo.wav",
+      "duracaoMs": 2961,
+      "velocidade": 1,
+      "noTake": {
+        "de": 32.5565,
+        "ate": 35.5172
+      },
+      "palavras": [
+        {
+          "texto": "O",
+          "bloco": 0,
+          "inicioMs": 60,
+          "fimMs": 256
+        },
+        {
+          "texto": "que",
+          "bloco": 0,
+          "inicioMs": 256,
+          "fimMs": 550
+        },
+        {
+          "texto": "era",
+          "bloco": 0,
+          "inicioMs": 550,
+          "fimMs": 844
+        },
+        {
+          "texto": "custo,",
+          "bloco": 0,
+          "inicioMs": 844,
+          "fimMs": 1333
+        },
+        {
+          "texto": "agora",
+          "bloco": 0,
+          "inicioMs": 1333,
+          "fimMs": 1823
+        },
+        {
+          "texto": "é",
+          "bloco": 0,
+          "inicioMs": 1823,
+          "fimMs": 2019
+        },
+        {
+          "texto": "receita",
+          "bloco": 0,
+          "inicioMs": 2019,
+          "fimMs": 2705
+        },
+        {
+          "texto": ".",
+          "bloco": 0,
+          "inicioMs": 2705,
+          "fimMs": 2901
+        }
+      ]
+    },
+    {
+      "id": "fechamento",
+      "arquivo": "falas/fechamento.wav",
+      "duracaoMs": 6027,
+      "velocidade": 1,
+      "noTake": {
+        "de": 36.302099999999996,
+        "ate": 42.329042
+      },
+      "palavras": [
+        {
+          "texto": "Cadastre",
+          "bloco": 0,
+          "inicioMs": 60,
+          "fimMs": 864
+        },
+        {
+          "texto": "sua",
+          "bloco": 0,
+          "inicioMs": 864,
+          "fimMs": 1165
+        },
+        {
+          "texto": "torcida",
+          "bloco": 0,
+          "inicioMs": 1165,
+          "fimMs": 2298
+        },
+        {
+          "texto": ".",
+          "bloco": 0,
+          "inicioMs": 2298,
+          "fimMs": 2499
+        },
+        {
+          "texto": "Você",
+          "bloco": 0,
+          "inicioMs": 2499,
+          "fimMs": 2901
+        },
+        {
+          "texto": "só",
+          "bloco": 0,
+          "inicioMs": 2901,
+          "fimMs": 3102
+        },
+        {
+          "texto": "paga",
+          "bloco": 0,
+          "inicioMs": 3102,
+          "fimMs": 3980
+        },
+        {
+          "texto": "quando",
+          "bloco": 0,
+          "inicioMs": 3980,
+          "fimMs": 4583
+        },
+        {
+          "texto": "estiver",
+          "bloco": 0,
+          "inicioMs": 4583,
+          "fimMs": 5286
+        },
+        {
+          "texto": "no",
+          "bloco": 0,
+          "inicioMs": 5286,
+          "fimMs": 5487
+        },
+        {
+          "texto": "ar.",
+          "bloco": 0,
+          "inicioMs": 5487,
+          "fimMs": 6027
+        }
+      ]
+    }
+  ]
+}

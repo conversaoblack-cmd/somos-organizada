@@ -1,6 +1,12 @@
 {
   "tipo": "manual",
-  "arquivo": "take-elevenlabs.mp3",
+  "arquivo": "take-editado.wav",
   "importadoEm": "2026-12-20T15:15:41.895Z",
-  "origem": "ElevenLabs (gerado pelo dono no site)"
+  "origem": "ElevenLabs (gerado pelo dono no site)",
+  "edicao": {
+    "base": "take-elevenlabs.mp3 (Lucas Z, Speed 0,95)",
+    "frases5e6": "regravacao-frases-5-6.mp3 (mesma voz e ajustes, Speed 0,88), +0,4 dB para casar o volume; trocada no trecho 24,60–32,80 s do take",
+    "pausas": "+0,35 s de silêncio entre as duas perguntas do gancho; +0,28 s antes e +0,20 s depois do trecho regravado. Nenhuma fala esticada nem acelerada (V1)",
+    "conferido": "whisper small: as 84 palavras na ordem"
+  }
 }

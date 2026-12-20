@@ -1,0 +1,73 @@
+{
+  "fps": 30,
+  "duracaoFrames": 1309,
+  "palavrasFaladas": 84,
+  "palavrasPorSegundo": 1.93,
+  "falas": [
+    {
+      "id": "gancho",
+      "frame": 0,
+      "inicioMs": 0,
+      "fimMs": 5061,
+      "duracaoMs": 5061,
+      "palavrasFaladas": 10,
+      "fimFrame": 152
+    },
+    {
+      "id": "virada",
+      "frame": 169,
+      "inicioMs": 5633,
+      "fimMs": 10507,
+      "duracaoMs": 4874,
+      "palavrasFaladas": 10,
+      "fimFrame": 316
+    },
+    {
+      "id": "adimplencia",
+      "frame": 333,
+      "inicioMs": 11100,
+      "fimMs": 16397,
+      "duracaoMs": 5297,
+      "palavrasFaladas": 11,
+      "fimFrame": 492
+    },
+    {
+      "id": "beneficios",
+      "frame": 512,
+      "inicioMs": 17067,
+      "fimMs": 24629,
+      "duracaoMs": 7562,
+      "palavrasFaladas": 20,
+      "fimFrame": 739
+    },
+    {
+      "id": "ganho",
+      "frame": 758,
+      "inicioMs": 25267,
+      "fimMs": 32305,
+      "duracaoMs": 7038,
+      "palavrasFaladas": 14,
+      "fimFrame": 970
+    },
+    {
+      "id": "virada-do-custo",
+      "frame": 977,
+      "inicioMs": 32567,
+      "fimMs": 35528,
+      "duracaoMs": 2961,
+      "palavrasFaladas": 7,
+      "fimFrame": 1066
+    },
+    {
+      "id": "fechamento",
+      "frame": 1089,
+      "inicioMs": 36300,
+      "fimMs": 42327,
+      "duracaoMs": 6027,
+      "palavrasFaladas": 12,
+      "fimFrame": 1270
+    }
+  ],
+  "avisos": [],
+  "erros": []
+}
