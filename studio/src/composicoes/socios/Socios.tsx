@@ -1,16 +1,15 @@
 import {Audio} from '@remotion/media';
 import React, {useMemo} from 'react';
 import {AbsoluteFill, staticFile, useCurrentFrame} from 'remotion';
-import {LegendaPalavra} from '../../biblioteca/LegendaPalavra';
 import {MARCA} from '../../marca/tokens';
 import {AssinaturaA, duracaoAssinatura} from './AssinaturaA';
 import {Fechamento} from './Fechamento';
-import {palavrasDaVoz} from './legenda';
+import {FRASES} from './frases';
+import {LegendaFrase, montarFrases} from './LegendaFrase';
 import {MundoPlacas} from './MundoPlacas';
-import {NumeroImpacto} from './NumeroImpacto';
-import {PlacaCorte} from './PlacaCorte';
-import {Plano3, Plano4, Plano5, Plano6, Plano7, Plano8} from './PlanosProduto';
-import {MOMENTO, PLANO, PRODUTO} from './tempos';
+import {CaminhoDinheiro} from './CaminhoDinheiro';
+import {Plano3, PlanoCompra, PlanoSocio} from './PlanosProduto';
+import {MOMENTO, PLANO} from './tempos';
 
 /**
  * SÓCIOS (2026-12-20): "a arquibancada acende". 1080×1920, 30 fps, 1018 quadros (33,9 s) NO TEMPO DA VOZ (V1):
@@ -24,19 +23,6 @@ const RAIO_GRADE = 44;
 const FIM_ASSINATURA_1 = MOMENTO.assinatura1 + duracaoAssinatura('assinatura-1');
 const FIM_ASSINATURA_2 = MOMENTO.assinatura2 + duracaoAssinatura('assinatura-2');
 
-/**
- * Vinheta baixa só no mundo aceso (planos 10–11), para a legenda ler sobre as placas acesas. Com a voz, "agora é
- * receita" vai até a 2ª assinatura: a vinheta fica até a legenda sair e se desfaz durante a virada das placas (nas duas
- * faces da frente, para não "pular").
- */
-/**
- * Halo da legenda: escurece só em volta das letras (raio ~1 palavra), para ler sobre as placas acesas e sobre o app.
- * Substitui o degradê que escurecia a metade de baixo do quadro (o dono viu como "sombra na metade da tela", 20/12).
- */
-const HALO_LEGENDA =
-  '0 0 3px rgba(7,10,18,1), 0 0 3px rgba(7,10,18,1), 0 0 8px rgba(7,10,18,0.95), 0 0 16px rgba(7,10,18,0.95), 0 0 30px rgba(7,10,18,0.85), 0 0 30px rgba(7,10,18,0.85), 0 0 56px rgba(7,10,18,0.7)';
-
-
 /** Névoa só no gancho (planos 1–2): o único plano da peça com névoa visível. */
 function nevoaNoQuadro(f: number) {
   return f < PLANO.p3 ? 1 : 0;
@@ -44,7 +30,7 @@ function nevoaNoQuadro(f: number) {
 
 export const Socios: React.FC = () => {
   const f = useCurrentFrame();
-  const palavras = useMemo(() => palavrasDaVoz(), []);
+  const frases = useMemo(() => montarFrases(FRASES), []);
 
   let cena: React.ReactNode;
   if (f < MOMENTO.assinatura1) {
@@ -62,22 +48,16 @@ export const Socios: React.FC = () => {
     );
   } else if (f < PLANO.p4) {
     cena = <Plano3 />;
-  } else if (f < PLANO.p5) {
-    cena = <Plano4 />;
   } else if (f < PLANO.p6) {
-    cena = <Plano5 />;
-  } else if (f < PLANO.p7) {
-    cena = <Plano6 />;
+    cena = <PlanoSocio />;
   } else if (f < PLANO.p8) {
-    cena = <Plano7 />;
-  } else if (f < PLANO.p9) {
-    cena = <Plano8 />;
+    cena = <PlanoCompra />;
   } else if (f < PLANO.p10) {
-    // o painel escurece e o valor sobe enquanto o "8 A 10%" chega (H2: depois, o número fica sozinho no escuro)
+    // o "R$ 12,00" da taxa sai da tela e vira o caminho do dinheiro (a cena clara)
     cena = (
       <AbsoluteFill style={{backgroundColor: '#070A12'}}>
-        {f < PRODUTO.escurece9Ate ? <Plano8 /> : null}
-        <NumeroImpacto fundo={false} />
+        {f < PLANO.p8 + 14 ? <PlanoCompra ate={PLANO.p8 + 14} /> : null}
+        <CaminhoDinheiro />
       </AbsoluteFill>
     );
   } else if (f < MOMENTO.assinatura2) {
@@ -101,9 +81,7 @@ export const Socios: React.FC = () => {
   return (
     <AbsoluteFill style={{backgroundColor: '#070A12'}}>
       {cena}
-      {/* o gesto da marca nos cortes secos entre telas (4→5, 5→6, 7→8) */}
-      <PlacaCorte cortes={[PLANO.p5, PLANO.p6, PLANO.p8]} />
-      <LegendaPalavra palavras={palavras} oculta={(q) => q >= PLANO.p9 && q < PLANO.p10} sombra={HALO_LEGENDA} />
+      <LegendaFrase frases={frases} />
       <Audio src={staticFile('audio/socios/final.wav')} />
     </AbsoluteFill>
   );

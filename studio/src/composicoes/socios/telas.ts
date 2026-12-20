@@ -20,7 +20,10 @@ export type Regiao = {x: number; y: number; w: number; h: number};
 export type Camada = {src: string; regiao: Regiao; larguraReal: number; alturaReal: number};
 
 /** Um pedaço de tela no celular 3D: a partir do quadro global `de`, uma gravação (em `rec` s dela) ou um print. */
-export type TrechoCelular = {de: number; tipo: 'video'; arquivo: string; rec: number; velocidade?: number} | {de: number; tipo: 'imagem'; arquivo: string};
+export type TrechoCelular = ({de: number; tipo: 'video'; arquivo: string; rec: number; velocidade?: number} | {de: number; tipo: 'imagem'; arquivo: string}) & {
+  /** cabeçalho fixo do app nesta tela (px da captura): o que está abaixo rola (`CelularMarca.rolagem`) */
+  fixo?: number;
+};
 
 /** segundo da gravação que está na tela no quadro global `quadro`, dado que `recNoQuadro` s cai no quadro `ancora` */
 const recEm = (quadro: number, recNoQuadro: number, ancora: number) => recNoQuadro + (quadro - ancora) / FPS_SOCIOS;
@@ -84,3 +87,36 @@ export const TRECHOS_PLANO7: TrechoCelular[] = [{de: PLANO.p7, tipo: 'imagem', a
 
 // ---------------------------------------------------------------- plano 8: diretoria-caixa, visão geral (estado 8,53–12,33 s)
 export const TRECHOS_PLANO8: TrechoCelular[] = [{de: PLANO.p8, tipo: 'imagem', arquivo: T('visao-geral-caixa.png')}];
+
+// ---------------------------------------------------------------- r9: o caminho real do sócio, no MESMO celular
+/**
+ * Referência editorial do dono (20/12): cada tela nasce da anterior, e o texto de cena nunca briga com a tela (o texto
+ * fica em cima, a tela começa logo abaixo dele). Para o trecho que importa caber abaixo do texto, a PÁGINA rola por baixo
+ * do cabeçalho fixo do app (como o aparelho faz), em vez de a câmera subir e pôr o cabeçalho atrás do texto.
+ * Cabeçalho fixo medido nas capturas: o topo "GUARDA VIOLETA" até y 162; na carteirinha rolada, cabeçalho + abas até 440.
+ *
+ * Sucesso → toque em "Ver minha carteirinha" → a carteirinha já no cartão (quadro 11,70 s da fluida, parado 2 quadros
+ * na gravação: `carteirinha-rolada.png`) → a ROLAGEM REAL (fluida 11,71–12,57 s, 3,5×: 8 quadros) → "Você está em
+ * dia" → a página segue rolando até o próximo evento → toque em "Caravana para a Final" → Z → a compra.
+ */
+export const FIXO_TOPO = 162;
+export const FIXO_CARTEIRINHA = 440;
+/** toque em "Quero este plano" com a página rolada `ROLAGEM_PLANO3` px (coordenada mostrada na tela) */
+export const ROLAGEM_PLANO3 = 420;
+export const TOQUE_PLANO_ROLADO = {x: TOQUE_PLANO.x, y: TOQUE_PLANO.y - ROLAGEM_PLANO3};
+export const BOTAO_CARTEIRINHA = {x: 585, y: 972};
+/** "Você está em dia" rola mais `ROLAGEM_EM_DIA` px até o próximo evento ficar acima da zona segura */
+export const ROLAGEM_EM_DIA = 300;
+export const CARD_EVENTO = {x: 560, y: 1572 - ROLAGEM_EM_DIA};
+export const TRECHOS_PLANO3_R9: TrechoCelular[] = [{de: PLANO.p3, tipo: 'imagem', arquivo: T('planos-mensal.png'), fixo: FIXO_TOPO}];
+export const TRECHOS_SOCIO: TrechoCelular[] = [
+  {de: PLANO.p4, tipo: 'imagem', arquivo: T('adesao-sucesso.png'), fixo: FIXO_TOPO},
+  {de: PLANO.p5, tipo: 'imagem', arquivo: T('carteirinha-rolada.png'), fixo: FIXO_CARTEIRINHA},
+  {de: PRODUTO.rola5De, tipo: 'video', arquivo: T('socio-carteirinha.webm'), rec: 11.71, velocidade: VELOCIDADE_ROLAGEM5, fixo: FIXO_CARTEIRINHA},
+  {de: PRODUTO.rola5De + PRODUTO.rola5, tipo: 'imagem', arquivo: T('carteirinha-em-dia.png'), fixo: FIXO_CARTEIRINHA},
+];
+export const TRECHOS_COMPRA: TrechoCelular[] = [{de: PLANO.p6, tipo: 'imagem', arquivo: T('ingresso-preco-de-socio.png'), fixo: FIXO_TOPO}];
+/** o resumo da compra (`ingresso-preco-de-socio.png`): card x 112–1058, y 1333–1723; valores alinhados à direita em x 1007 */
+export const RESUMO = {card: {x: 112, y: 1333, w: 946, h: 390}, ingresso: 1410, taxa: 1495, total: 1632, valorDireita: 1007, rotuloEsquerda: 163};
+/** na pausa depois de "CPF" a página rola até o resumo (o "R$ 12,00" da taxa vira o caminho do dinheiro) */
+export const ROLAGEM_RESUMO = 560;

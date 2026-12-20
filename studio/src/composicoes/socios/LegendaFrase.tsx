@@ -1,0 +1,142 @@
+import React from 'react';
+import {interpolate, useCurrentFrame} from 'remotion';
+import {COR, FONTE} from '../../marca/tokens';
+import legendaJson from './legenda.json';
+
+/**
+ * TEXTO DE CENA por frase (referência editorial do dono, 20/12/2026: `campanhas/2026-12-20-socios/referencia-editorial.md`).
+ * No lugar da legenda que pulava palavra por palavra: a frase centrada, em linhas, com UMA palavra destacada por cor e
+ * tamanho (a que muda o sentido). Cada palavra chega com a voz (foco que chega, subida curta, sem pulo); a frase sai
+ * inteira. Dispositivos: palavra riscada (`risco`) e palavra na caixa amarela (`caixa`, o "lucrei" da peça).
+ *
+ * Marcação das linhas: palavras separadas por espaço, na ordem da voz (`legenda.json`); `{texto|estilo}` destaca:
+ * `azul`, `amarelo`, `branco` (grande), `risco@Q` (grande, riscada no quadro Q), `caixa` (grande, na caixa amarela),
+ * `menor` (palavra que não é dita: rótulo). Pontuação solta da voz ("?", ".") gruda na palavra anterior.
+ *
+ * Função pura do quadro.
+ */
+type Estilo = 'normal' | 'azul' | 'amarelo' | 'branco' | 'caixa';
+type Palavra = {texto: string; de: number; estilo: Estilo; riscaEm?: number};
+export type Frase = {bloco: string; linhas: string[]; y: number; ate: number; de?: number};
+type FraseMontada = {de: number; ate: number; y: number; linhas: Palavra[][]};
+
+const LEAD = 2;
+const CHEGA = 5;
+const SAI = 6;
+const NORMAL_PX = 64;
+const GRANDE_PX = 136;
+
+type BlocoJson = {id: string; palavras: {text: string; startMs: number}[]};
+const q = (ms: number) => Math.round((ms / 1000) * 30);
+
+function palavrasDoBloco(id: string) {
+  const b = (legendaJson as BlocoJson[]).find((x) => x.id.replace(/-\d+$/, '') === id);
+  if (!b) throw new Error(`bloco ${id} não está na legenda.json`);
+  return b.palavras.filter((p) => !/^[.,;:!?]+$/.test(p.text)).map((p) => q(p.startMs) - LEAD);
+}
+
+const cursores: Record<string, number> = {};
+
+export function montarFrases(frases: Frase[]): FraseMontada[] {
+  for (const k of Object.keys(cursores)) delete cursores[k];
+  return frases.map((fr) => {
+    const tempos = palavrasDoBloco(fr.bloco);
+    const linhas = fr.linhas.map((linha) =>
+      (linha.match(/\{[^}]+\}|\S+/g) ?? []).map((tok): Palavra => {
+        const m = tok.match(/^\{(.+)\|(\w+)(?:@(\d+))?\}$/);
+        const texto = m ? m[1] : tok;
+        const nome = m ? m[2] : 'normal';
+        const estilo = (nome === 'risco' ? 'branco' : nome) as Estilo;
+        const i = cursores[fr.bloco] ?? 0;
+        cursores[fr.bloco] = i + texto.split(/\s+/).length; // "preço de sócio" são 3 palavras da voz
+        return {texto, de: tempos[i] ?? tempos[tempos.length - 1], estilo, riscaEm: m?.[3] ? Number(m[3]) : undefined};
+      }),
+    );
+    const de = fr.de ?? Math.min(...linhas.flat().map((p) => p.de));
+    return {de, ate: fr.ate, y: fr.y, linhas};
+  });
+}
+
+const HALO =
+  '0 0 3px rgba(7,10,18,0.95), 0 0 10px rgba(7,10,18,0.9), 0 0 24px rgba(7,10,18,0.8), 0 0 48px rgba(7,10,18,0.6)';
+
+const PalavraCena: React.FC<{p: Palavra; f: number; grandePx: number}> = ({p, f, grandePx}) => {
+  const k = interpolate(f, [p.de, p.de + CHEGA], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const grande = p.estilo !== 'normal';
+  const cor = p.estilo === 'azul' ? COR.azul : p.estilo === 'amarelo' ? COR.amarelo : p.estilo === 'caixa' ? COR.sobreAmarelo : COR.texto;
+  const risco = p.riscaEm !== undefined ? interpolate(f, [p.riscaEm, p.riscaEm + 7], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}) : 0;
+  const caixa = p.estilo === 'caixa';
+  return (
+    <span
+      style={{
+        position: 'relative',
+        display: 'inline-block',
+        margin: grande ? '0 0.14em' : '0 0.13em',
+        padding: caixa ? '0 0.16em 0.04em' : 0,
+        fontFamily: grande ? FONTE.titulo : FONTE.corpo,
+        fontWeight: grande ? 400 : 700,
+        fontSize: grande ? grandePx : NORMAL_PX,
+        letterSpacing: grande ? '-0.03em' : '-0.01em',
+        color: cor,
+        opacity: k * (1 - 0.55 * risco),
+        filter: k < 1 ? `blur(${(1 - k) * 10}px)` : undefined,
+        transform: `translateY(${(1 - k) * 14}px)`,
+        backgroundColor: caixa ? `rgba(255,204,0,${k})` : undefined,
+        borderRadius: caixa ? 10 : undefined,
+        textShadow: caixa ? undefined : HALO,
+      }}
+    >
+      {p.texto}
+      {p.riscaEm !== undefined ? (
+        <span
+          style={{
+            position: 'absolute',
+            left: '-0.04em',
+            top: '54%',
+            height: 10,
+            width: `${risco * 108}%`,
+            backgroundColor: COR.texto,
+            borderRadius: 5,
+            boxShadow: '0 0 12px rgba(7,10,18,0.8)',
+          }}
+        />
+      ) : null}
+    </span>
+  );
+};
+
+export const LegendaFrase: React.FC<{frases: FraseMontada[]}> = ({frases}) => {
+  const f = useCurrentFrame();
+  const fr = frases.find((x) => f >= x.de && f < x.ate + SAI);
+  if (!fr) return null;
+  const sai = interpolate(f, [fr.ate, fr.ate + SAI], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        left: 60,
+        right: 60,
+        top: fr.y,
+        transform: `translateY(-50%) translateY(${-18 * sai}px)`,
+        textAlign: 'center',
+        opacity: 1 - sai,
+        filter: sai > 0 ? `blur(${sai * 12}px)` : undefined,
+      }}
+    >
+      {fr.linhas.map((linha, i) => {
+        const grande = linha.some((p) => p.estilo !== 'normal');
+        // a linha cabe em 940 px: Archivo Black ≈ 0,66 em por caractere, Archivo 700 ≈ 0,54
+        const curtos = linha.filter((p) => p.estilo === 'normal').reduce((a, p) => a + p.texto.length + 1, 0);
+        const longos = linha.filter((p) => p.estilo !== 'normal').reduce((a, p) => a + p.texto.length + 0.6, 0);
+        const grandePx = longos ? Math.min(GRANDE_PX, (940 - curtos * NORMAL_PX * 0.54) / (longos * 0.66)) : GRANDE_PX;
+        return (
+          <div key={i} style={{lineHeight: grande ? 1.02 : 1.12, whiteSpace: 'nowrap'}}>
+            {linha.map((p, j) => (
+              <PalavraCena key={j} p={p} f={f} grandePx={grandePx} />
+            ))}
+          </div>
+        );
+      })}
+    </div>
+  );
+};

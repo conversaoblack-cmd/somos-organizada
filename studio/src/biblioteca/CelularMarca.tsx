@@ -84,11 +84,14 @@ function geometriaPlana(shape: THREE.Shape, w: number, h: number) {
 /** Material da tela: só amostra a textura (vezes o brilho). Sem tone mapping, sem conversão de cor. */
 function materialTela() {
   return new THREE.ShaderMaterial({
-    uniforms: {mapa: {value: null}, brilho: {value: 1}, temMapa: {value: 0}},
+    uniforms: {mapa: {value: null}, brilho: {value: 1}, temMapa: {value: 0}, rolagem: {value: 0}, fixo: {value: 0}},
     vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
     fragmentShader:
-      'uniform sampler2D mapa; uniform float brilho; uniform float temMapa; varying vec2 vUv;' +
-      'void main(){ vec3 c = temMapa > 0.5 ? texture2D(mapa, vUv).rgb : vec3(0.02, 0.03, 0.05); gl_FragColor = vec4(c * brilho, 1.0); }',
+      'uniform sampler2D mapa; uniform float brilho; uniform float temMapa; uniform float rolagem; uniform float fixo; varying vec2 vUv;' +
+      // rolagem da página por baixo do cabeçalho fixo (fração da altura, a partir do topo); além do fim da captura: o fundo
+      'void main(){ float y = 1.0 - vUv.y; if (y > fixo) y += rolagem;' +
+      ' vec2 uv = y > 1.0 ? vec2(0.01, 0.0005) : vec2(vUv.x, 1.0 - y);' +
+      ' vec3 c = temMapa > 0.5 ? texture2D(mapa, uv).rgb : vec3(0.02, 0.03, 0.05); gl_FragColor = vec4(c * brilho, 1.0); }',
     toneMapped: false,
   });
 }
@@ -169,10 +172,16 @@ export type CelularMarcaProps = {
   brilhoTela?: number;
   /** opacidade do vidro de cobertura (0 em plano de leitura) */
   vidro?: number;
+  /**
+   * Rolagem da página em px da captura (a partir do print parado): o que está abaixo de `fixo` (o cabeçalho fixo do app,
+   * px da captura) sobe `rolagem` px, como o aparelho faz ao rolar. 0 = a captura como foi gravada.
+   */
+  rolagem?: number;
+  fixo?: number;
 };
 
 /** O aparelho (objeto da cena). Use dentro de <PalcoMarca>. */
-export const CelularMarca: React.FC<CelularMarcaProps> = ({fonte, posicao = [0, 0, 0], rotacao = [0, 0, 0], brilhoTela = 1, vidro = 0.07}) => {
+export const CelularMarca: React.FC<CelularMarcaProps> = ({fonte, posicao = [0, 0, 0], rotacao = [0, 0, 0], brilhoTela = 1, vidro = 0.07, rolagem = 0, fixo = 0}) => {
   const {corpoL, corpoA, corpoP, telaL, telaA} = CELULAR;
   const geo = useMemo(() => {
     const bisel = 0.045;
@@ -196,6 +205,8 @@ export const CelularMarca: React.FC<CelularMarcaProps> = ({fonte, posicao = [0, 
   const mat = useMemo(() => materialTela(), []);
   useEffect(() => () => mat.dispose(), [mat]);
   mat.uniforms.brilho.value = brilhoTela;
+  mat.uniforms.rolagem.value = rolagem / TELA_ALTURA_PX;
+  mat.uniforms.fixo.value = fixo / TELA_ALTURA_PX;
 
   const zFrente = corpoP / 2 + 0.001;
   const tela = (t: THREE.Texture | null) => {

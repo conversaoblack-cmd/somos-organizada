@@ -1,72 +1,69 @@
 import React from 'react';
 import {AbsoluteFill, interpolate, Sequence, useCurrentFrame} from 'remotion';
-import {CELULAR, CelularMarca, PalcoMarca, projetarNaTela, pxPorUnidade, TELA_ALTURA_PX, TELA_LARGURA_PX, type CameraPalco, type RecortePalco} from '../../biblioteca/CelularMarca';
+import {
+  CELULAR,
+  CelularMarca,
+  PalcoMarca,
+  projetarNaTela,
+  pxPorUnidade,
+  TELA_ALTURA_PX,
+  TELA_LARGURA_PX,
+  type CameraPalco,
+  type RecortePalco,
+} from '../../biblioteca/CelularMarca';
 import {ENTRADA, FIRME, SAIDA} from '../../lib/movimento';
 import {COR} from '../../marca/tokens';
 import {
-  AVISO_LIBERADO,
-  TOQUE_PLANO,
-  TRECHOS_PLANO3,
-  TRECHOS_PLANO4,
-  TRECHOS_PLANO5,
-  TRECHOS_PLANO6,
-  TRECHOS_PLANO7,
-  TRECHOS_PLANO8,
+  BOTAO_CARTEIRINHA,
+  CARD_EVENTO,
+  RESUMO,
+  ROLAGEM_EM_DIA,
+  ROLAGEM_PLANO3,
+  ROLAGEM_RESUMO,
+  TOQUE_PLANO_ROLADO,
+  TRECHOS_COMPRA,
+  TRECHOS_PLANO3_R9,
+  TRECHOS_SOCIO,
   type TrechoCelular,
 } from './telas';
 import {PLANO, PRODUTO} from './tempos';
 
 /**
- * PLANOS DE PRODUTO (3 a 8) da peça "Sócios", com as telas REAIS gravadas (H7). Direção: `02-direcao-de-arte.md`
- * (planos e livro de costuras); câmera e nitidez: `somos-celular-e-telas`. Um herói por plano (H1), fundo quieto (H2),
- * texto citado com caixa-alta ≥ 40 px (H3), celular crível ou sem moldura acima de ~2× (H6).
+ * PLANOS DE PRODUTO da peça "Sócios" (r9), com as telas REAIS gravadas (H7), inteiras e nítidas no celular 3D
+ * (decisão do dono, 20/12: nada de janela sobre desfoque).
  *
- * Costuras (corrente sempre para cima ou para dentro):
- *   assinatura A → 3 (o celular sobe no verso das placas) · 3 → 4 Z (acelera até o corte no toque, chega desacelerando)
- *   4 → 5 → 6 corte seco ↑ · 6 → 7 Z · 7 → 8 corte seco ↑ · 8 → 9 o painel escurece e o valor sobe (o "8 A 10%" nasce dali).
+ * Referência editorial do dono (`campanhas/2026-12-20-socios/referencia-editorial.md`): cada tela nasce da anterior,
+ * no MESMO aparelho. Três movimentos:
+ *   3 (112–239): os planos → empurrão até "Quero este plano" → toque → Z para dentro;
+ *   sócio (239–375): "Agora você é sócio!" → toque em "Ver minha carteirinha" → a carteirinha → rolagem real →
+ *     "Você está em dia" → toque no próximo evento → Z para dentro;
+ *   compra (375–588): preço de sócio (os dois preços e o aviso) → na pausa a câmera desce até o resumo, e o "R$ 12,00"
+ *     da taxa vira o caminho do dinheiro (`CaminhoDinheiro.tsx`).
+ * O texto de cena fica em cima (y ≈ 255–465, `frases.ts`) e a TELA começa logo abaixo dele (topo do vidro em y ≈ 400–490):
+ * o texto nunca cobre a tela. Para o trecho que importa caber até y 1250, a página rola por baixo do cabeçalho fixo do
+ * app (`rolagem`), como no aparelho; a câmera só chega perto nos toques e no Z.
  */
 
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 const QUADRO = {w: 1080, h: 1920};
 
-/**
- * Fundo quieto das cenas de produto: o preto da marca com a luz AZUL da marca atrás do herói (mesa r1: o roxo da torcida
- * dominava metade da peça e a marca sumia do quadro). Brilho ainda baixo (pico ≈ 30): recorte, não holofote.
- */
+/** Fundo quieto: o preto da marca com a luz azul atrás do aparelho. */
 const FundoProduto: React.FC = () => (
   <AbsoluteFill
     style={{
       backgroundColor: COR.fundo,
-      backgroundImage: 'radial-gradient(ellipse 600px 880px at 50% 44%, rgba(46,107,255,0.22) 0%, rgba(46,107,255,0.08) 55%, rgba(46,107,255,0) 100%)',
+      backgroundImage: 'radial-gradient(ellipse 640px 900px at 50% 62%, rgba(46,107,255,0.24) 0%, rgba(46,107,255,0.08) 55%, rgba(46,107,255,0) 100%)',
     }}
   />
 );
 
-/**
- * Deriva: o quadro nunca congela (barra B2: nada parado > 0,6 s). Velocidade constante do começo ao fim do plano,
- * somada ao movimento de entrada e saída (sem degrau onde a entrada termina), sempre para cima (a corrente da peça).
- */
-const deriva = (f: number, de: number, ate: number, px = 26) => -px * interpolate(f, [de, ate], [0, 1], clamp);
-
-/** Corte seco ↑: quanto o plano está deslocado (px) no quadro `f`, entre `de` e `ate` (entrada subindo, saída subindo). */
-function deslocamentoCorte(f: number, de: number, ate: number, {entra = true, sai = true} = {}) {
-  let dy = 0;
-  if (entra) dy += 150 * (1 - ENTRADA(interpolate(f, [de, de + PRODUTO.entrada], [0, 1], clamp)));
-  if (sai) dy -= 130 * SAIDA(interpolate(f, [ate - PRODUTO.saida, ate], [0, 1], clamp));
-  return dy;
-}
-
-/**
- * O toque do dedo (como a bolinha de toque da gravação de tela do iPhone): branca e translúcida, aparece 3 quadros antes,
- * afunda no toque e some. Tamanho animado por largura/altura reais (nunca `scale`). Sem anel colorido, sem pulso.
- */
-const ToqueDedo: React.FC<{x: number; y: number; toque: number; raio?: number; chega?: number}> = ({x, y, toque, raio = 44, chega = 3}) => {
+/** O toque do dedo (bolinha da gravação de tela do iPhone): chega `chega` quadros antes, afunda no toque e some. */
+const ToqueDedo: React.FC<{x: number; y: number; toque: number; raio?: number; chega?: number}> = ({x, y, toque, raio = 44, chega = 8}) => {
   const f = useCurrentFrame();
-  if (f < toque - chega || f > toque + 16) return null;
-  // chega com antecedência (mesa r1: o gesto durava 0,63 s e não aparecia em quadro nenhum) e fica pousada até o toque
+  if (f < toque - chega || f > toque + 14) return null;
   const entra = interpolate(f, [toque - chega, toque - chega + 5], [0, 1], clamp);
   const afunda = interpolate(f, [toque, toque + 3, toque + 7], [0, 1, 0.4], clamp);
-  const some = interpolate(f, [toque + 8, toque + 16], [1, 0], clamp);
+  const some = interpolate(f, [toque + 7, toque + 14], [1, 0], clamp);
   const r = raio * (1 - 0.16 * afunda);
   return (
     <div
@@ -85,14 +82,8 @@ const ToqueDedo: React.FC<{x: number; y: number; toque: number; raio?: number; c
   );
 };
 
-/** A tela do celular por trechos (corte seco entre fontes num quadro parado; o vídeo começa em `rec` da gravação). */
-const TelaPorTrechos: React.FC<{trechos: TrechoCelular[]; ate: number; posicao: [number, number, number]; rotacao: [number, number, number]; vidro: number}> = ({
-  trechos,
-  ate,
-  posicao,
-  rotacao,
-  vidro,
-}) => (
+/** A tela do celular por trechos (troca de fonte num quadro parado ou num toque; o vídeo começa em `rec` da gravação). */
+const TelaPorTrechos: React.FC<{trechos: TrechoCelular[]; ate: number; rotacao: [number, number, number]; rolagem: number}> = ({trechos, ate, rotacao, rolagem}) => (
   <>
     {trechos.map((t, i) => {
       const fim = trechos[i + 1]?.de ?? ate;
@@ -100,9 +91,11 @@ const TelaPorTrechos: React.FC<{trechos: TrechoCelular[]; ate: number; posicao: 
         <Sequence key={`${t.arquivo}-${t.de}`} from={t.de} durationInFrames={fim - t.de} layout="none">
           <CelularMarca
             fonte={t.tipo === 'video' ? {tipo: 'video', src: t.arquivo, trimBefore: Math.round(t.rec * 30), velocidade: t.velocidade} : {tipo: 'imagem', src: t.arquivo}}
-            posicao={posicao}
+            posicao={[0, 0, 0]}
             rotacao={rotacao}
-            vidro={vidro}
+            vidro={0.04}
+            rolagem={rolagem}
+            fixo={t.fixo ?? 0}
           />
         </Sequence>
       );
@@ -110,70 +103,20 @@ const TelaPorTrechos: React.FC<{trechos: TrechoCelular[]; ate: number; posicao: 
   </>
 );
 
-/** Camadas 2D desenhadas em quadro inteiro, recortadas para o pedaço `recorte` (as placas da assinatura A). */
 const Recorte2D: React.FC<{recorte?: RecortePalco; children: React.ReactNode}> = ({recorte, children}) =>
-  recorte ? (
-    <div style={{position: 'absolute', left: -recorte.x, top: -recorte.y, width: QUADRO.w, height: QUADRO.h}}>{children}</div>
-  ) : (
-    <>{children}</>
-  );
+  recorte ? <div style={{position: 'absolute', left: -recorte.x, top: -recorte.y, width: QUADRO.w, height: QUADRO.h}}>{children}</div> : <>{children}</>;
 
-// ======================================================================== PLANO 3: celular frontal
-/** O aparelho fica um pouco acima do centro: o botão do plano termina em y ≈ 1035, acima da faixa da legenda. */
-const P3 = {y: 0.1, d: 10, dZoom: 6.4};
-
-function cenaPlano3(f: number) {
-  const sobe = ENTRADA(interpolate(f, [PLANO.p3, PRODUTO.celularSobeAte], [0, 1], clamp));
-  const posicao: [number, number, number] = [0, P3.y - 1.5 * (1 - sobe), 0];
-  // Z para dentro, acelerando (SAIDA) até o corte, mirando o botão tocado
-  const z = SAIDA(interpolate(f, [PRODUTO.zoom3De, PLANO.p4], [0, 1], clamp));
-  const alvoX = (TOQUE_PLANO.x / 1170 - 0.5) * CELULAR.telaL;
-  const alvoY = posicao[1] + (0.5 - TOQUE_PLANO.y / 2532) * CELULAR.telaA;
-  // empurrão até o botão (mesa r1: o celular ficava 2,5 s esperando o toque): 1,00× → 1,15× e 35% do caminho até o
-  // botão entre "pelo celular" e o toque; o Z continua dali sem degrau
-  const k = FIRME(interpolate(f, [PRODUTO.empurra3De, PRODUTO.toque3], [0, 1], clamp));
-  const perto = 0.35 * k * (1 - z) + z;
-  const cx = alvoX * perto;
-  const cy = alvoY * perto;
-  // dolly lento antes do empurrão (deriva): o aparelho nunca fica congelado
-  const d0 = P3.d - 0.2 * interpolate(f, [PLANO.p3, PRODUTO.empurra3De], [0, 1], clamp) - (P3.d - 0.2 - P3.d / 1.15) * k;
-  const cam: CameraPalco = {posicao: [cx, cy, d0 + (P3.dZoom - d0) * z], alvo: [cx, cy, 0]};
-  return {posicao, cam};
-}
-
-export const Plano3: React.FC<{recorte?: RecortePalco}> = ({recorte}) => {
-  const f = useCurrentFrame();
-  const {posicao, cam} = cenaPlano3(f);
-  const toque = projetarNaTela(TOQUE_PLANO, posicao, cam);
-  return (
-    <AbsoluteFill style={{overflow: 'hidden', width: recorte?.w, height: recorte?.h}}>
-      <Recorte2D recorte={recorte}>
-        <FundoProduto />
-      </Recorte2D>
-      <PalcoMarca cam={cam} recorte={recorte}>
-        <TelaPorTrechos trechos={TRECHOS_PLANO3} ate={PLANO.p4} posicao={posicao} rotacao={[0, 0, 0]} vidro={0} />
-      </PalcoMarca>
-      <Recorte2D recorte={recorte}>
-          <ToqueDedo x={toque.x} y={toque.y} toque={PRODUTO.toque3} raio={0.09 * toque.S} chega={PRODUTO.toque3 - PRODUTO.dedoChega} />
-      </Recorte2D>
-    </AbsoluteFill>
-  );
-};
-
-// ======================================================================== ENQUADRE da tela inteira no celular (planos 4, 5, 7, 8)
+// ======================================================================== enquadre e câmera por chaves
 /**
- * Dono (20/12, sobre a r6): "tá com blur, tá com uma caixa para mostrar só um quadradinho, sendo que poderia mostrar o
- * print inteiro". Do plano 4 ao 8 o print fica INTEIRO no celular, nítido, sem desfoque e sem janela; a câmera chega
- * perto do trecho que importa (como nos planos 3 e 6).
- *
- * Enquadre = o ponto `ancora` da captura (px 3×) cai no ponto `quadro` (px do quadro 1080×1920) com a captura a `k` px do
- * quadro por px da captura (k 0,57 = o aparelho inteiro; 0,92 = a tela de borda a borda; 1,6 = um card). O aparelho fica
- * quase de frente: o giro é de poucos graus e a projeção do enquadre continua valendo (erro de poucos px).
+ * Enquadre = o ponto `ancora` da captura (px 3×) cai no ponto `quadro` do quadro com `k` px do quadro por px da
+ * captura (0,92 = a tela de borda a borda). O aparelho fica de frente (giro de poucos graus).
  */
 type Ponto = {x: number; y: number};
 type Enquadre = {ancora: Ponto; quadro: Ponto; k: number};
 const Z_TELA = CELULAR.corpoP / 2 + 0.004;
-const D_REF = 1 / pxPorUnidade(1); // d × S
+const D_REF = 1 / pxPorUnidade(1);
+const grau = (g: number) => (g * Math.PI) / 180;
+const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 
 function cameraDoEnquadre(e: Enquadre, dy = 0): CameraPalco {
   const S = (e.k * TELA_LARGURA_PX) / CELULAR.telaL;
@@ -184,140 +127,157 @@ function cameraDoEnquadre(e: Enquadre, dy = 0): CameraPalco {
   return {posicao: [cx, cy, Z_TELA + 1 / (S * D_REF)], alvo: [cx, cy, 0]};
 }
 
-const mix = (a: number, b: number, t: number) => a + (b - a) * t;
+/** k mistura em escala logarítmica (o Z acelera de verdade, sem "freio" no fim). */
 const misturarEnquadre = (a: Enquadre, b: Enquadre, t: number): Enquadre => ({
   ancora: {x: mix(a.ancora.x, b.ancora.x, t), y: mix(a.ancora.y, b.ancora.y, t)},
   quadro: {x: mix(a.quadro.x, b.quadro.x, t), y: mix(a.quadro.y, b.quadro.y, t)},
-  k: mix(a.k, b.k, t),
+  k: Math.exp(mix(Math.log(a.k), Math.log(b.k), t)),
 });
 
-/** O celular quase de frente: o giro anda poucos graus num sentido só (o reflexo corre pela borda, o texto não entorta). */
+type Chave = {f: number; e: Enquadre; ease?: (t: number) => number};
+
+function enquadreNoQuadro(f: number, chaves: Chave[]): Enquadre {
+  if (f <= chaves[0].f) return chaves[0].e;
+  for (let i = 1; i < chaves.length; i++) {
+    const a = chaves[i - 1];
+    const b = chaves[i];
+    if (f <= b.f) return misturarEnquadre(a.e, b.e, (b.ease ?? FIRME)((f - a.f) / (b.f - a.f)));
+  }
+  return chaves[chaves.length - 1].e;
+}
+
+/** Deriva para cima (o quadro nunca congela, B2): px por quadro, constante. */
+const deriva = (f: number, de: number, ate: number, px: number) => -px * interpolate(f, [de, ate], [0, 1], clamp);
+
+/** O aparelho quase de frente: o giro anda poucos graus num sentido só. */
 const giroLeve = (f: number, de: number, ate: number, yawDe = 5, yawAte = 2): [number, number, number] => [
   grau(1.2),
   grau(-mix(yawDe, yawAte, FIRME(interpolate(f, [de, ate], [0, 1], clamp)))),
   0,
 ];
 
-const TelaInteira: React.FC<{trechos: TrechoCelular[]; ate: number; cam: CameraPalco; rotacao: [number, number, number]; escuro?: number}> = ({
-  trechos,
-  ate,
-  cam,
-  rotacao,
-  escuro = 0,
-}) => (
-  <AbsoluteFill>
-    <FundoProduto />
-    <PalcoMarca cam={cam}>
-      <TelaPorTrechos trechos={trechos} ate={ate} posicao={[0, 0, 0]} rotacao={rotacao} vidro={0.04} />
-    </PalcoMarca>
-    {escuro > 0 ? <AbsoluteFill style={{backgroundColor: COR.fundo, opacity: escuro}} /> : null}
-  </AbsoluteFill>
-);
+const e = (ax: number, ay: number, qy: number, k: number, qx = 540): Enquadre => ({ancora: {x: ax, y: ay}, quadro: {x: qx, y: qy}, k});
+/** a tela inteira na largura `k`, com o topo do vidro em `topo` (y do quadro): o texto de cena fica acima disso */
+const topo = (y: number, k: number): Enquadre => e(585, 0, y, k);
+/** rolagem da página (px da captura) que chega em `px` entre os quadros `de` e `ate` (desacelera como o dedo solto) */
+const rolar = (f: number, de: number, ate: number, px: number, ease = ENTRADA) => px * ease(interpolate(f, [de, ate], [0, 1], clamp));
 
-// ======================================================================== PLANO 4: "Agora você é sócio!"
-/**
- * Chega do Z do plano 3 continuando para dentro, desacelerando: a tela de sucesso inteira, de borda a borda (k 0,80 →
- * 0,84). Escudo y 150–375, título 450–555, parágrafo 615–825, botão 894–1056 da captura; no fim o botão acaba em y ≈ 1060
- * do quadro e a legenda cai no escuro da tela, embaixo dele. Parágrafo com maiúscula ≈ 31 px.
- */
-// mesa r3: a k 0,92 o parágrafo saía 46 px da zona de cada lado; a 0,84 ele fica em x 117–963 (maiúscula ≈ 28 px)
-const P4_DE: Enquadre = {ancora: {x: 585, y: 600}, quadro: {x: 540, y: 660}, k: 0.74};
-const P4_ATE: Enquadre = {ancora: {x: 585, y: 600}, quadro: {x: 540, y: 640}, k: 0.84};
-
-export const Plano4: React.FC = () => {
+const CelularContinuo: React.FC<{
+  trechos: TrechoCelular[];
+  ate: number;
+  chaves: Chave[];
+  derivaPx: number;
+  de: number;
+  toques: {f: number; ponto: Ponto; chega?: number}[];
+  recorte?: RecortePalco;
+  /** rolagem da página no quadro (px da captura); os pontos de toque e as chaves já estão na tela rolada */
+  rolagem?: (f: number) => number;
+}> = ({trechos, ate, chaves, derivaPx, de, toques, recorte, rolagem}) => {
   const f = useCurrentFrame();
-  const t = ENTRADA(interpolate(f, [PLANO.p4, PRODUTO.zoom4Ate + 12], [0, 1], clamp));
-  const dy = deslocamentoCorte(f, PLANO.p4, PLANO.p5, {entra: false}) + deriva(f, PLANO.p4, PLANO.p5);
-  const cam = cameraDoEnquadre(misturarEnquadre(P4_DE, P4_ATE, t), dy);
-  return <TelaInteira trechos={TRECHOS_PLANO4} ate={PLANO.p5} cam={cam} rotacao={giroLeve(f, PLANO.p4, PLANO.p5)} />;
-};
-
-// ======================================================================== PLANO 5: a carteirinha, a rolagem real, "Você está em dia"
-/**
- * A carteirinha GRANDE (escudo, "GUARDA VIOLETA · SÓCIO OFICIAL", foto e o nome; cartão x 48–1125, y 804–2514 da captura)
- * em "todo mês"; na pausa a página rola de verdade (a gravação) até "Você está em dia" (cartão y 840–1390 depois da
- * rolagem), para "Sem ninguém correr atrás". A câmera fica no mesmo eixo (quem rola é a página) e se aproxima devagar.
- * Âncora y 1115 no quadro 515: o nome e o número acabam acima da legenda. Junto com a rolagem a âncora desce para o
- * quadro 558: a legenda cai no vão entre o card do próximo evento e o do plano (y 1710–1760 da captura rolada).
- */
-const P5_DE: Enquadre = {ancora: {x: 585, y: 1115}, quadro: {x: 540, y: 515}, k: 0.86};
-const P5_ATE: Enquadre = {ancora: {x: 585, y: 1115}, quadro: {x: 540, y: 515}, k: 0.94};
-const P5_DESCE = 43;
-
-export const Plano5: React.FC = () => {
-  const f = useCurrentFrame();
-  const t = interpolate(f, [PLANO.p5, PLANO.p6], [0, 1], clamp);
-  const desce = P5_DESCE * FIRME(interpolate(f, [PRODUTO.rola5De, PRODUTO.rola5De + PRODUTO.rola5 + 6], [0, 1], clamp));
-  const dy = deslocamentoCorte(f, PLANO.p5, PLANO.p6) + deriva(f, PLANO.p5, PLANO.p6) + desce;
-  const cam = cameraDoEnquadre(misturarEnquadre(P5_DE, P5_ATE, t), dy);
-  return <TelaInteira trechos={TRECHOS_PLANO5} ate={PLANO.p6} cam={cam} rotacao={giroLeve(f, PLANO.p5, PLANO.p6)} />;
-};
-
-// ======================================================================== PLANO 6: celular girado, compra do ingresso
-const P6 = {y: -0.293, d: 8.5, dZoom: 6.6, yawDe: 12, yawAte: 9, pitch: 2};
-const grau = (g: number) => (g * Math.PI) / 180;
-
-function cenaPlano6(f: number) {
-  const sobe = deslocamentoCorte(f, PLANO.p6, PLANO.p7, {sai: false}) / (3582.7 / P6.d); // px → unidades
-  const posicao: [number, number, number] = [0.05, P6.y - sobe, 0];
-  const yaw = P6.yawDe + (P6.yawAte - P6.yawDe) * FIRME(interpolate(f, [PLANO.p6, PRODUTO.giro6Ate], [0, 1], clamp));
-  const rotacao: [number, number, number] = [grau(P6.pitch), grau(-yaw), 0];
-  const z = SAIDA(interpolate(f, [PRODUTO.zoom6De, PLANO.p7], [0, 1], clamp));
-  const ax = posicao[0] + (AVISO_LIBERADO.x / 1170 - 0.5) * CELULAR.telaL * Math.cos(grau(yaw));
-  const ay = posicao[1] + (0.5 - AVISO_LIBERADO.y / 2532) * CELULAR.telaA;
-  const d = P6.d - 0.35 * interpolate(f, [PLANO.p6, PRODUTO.zoom6De], [0, 1], clamp); // dolly lento (deriva)
-  const cam: CameraPalco = {posicao: [ax * z, ay * z, d + (P6.dZoom - d) * z], alvo: [ax * z, ay * z, 0]};
-  return {posicao, rotacao, cam};
-}
-
-export const Plano6: React.FC = () => {
-  const f = useCurrentFrame();
-  const {posicao, rotacao, cam} = cenaPlano6(f);
+  const cam = cameraDoEnquadre(enquadreNoQuadro(f, chaves), deriva(f, de, ate, derivaPx));
   return (
-    <AbsoluteFill>
-      <FundoProduto />
-      <PalcoMarca cam={cam}>
-        <TelaPorTrechos trechos={TRECHOS_PLANO6} ate={PLANO.p7} posicao={posicao} rotacao={rotacao} vidro={0.08} />
+    <AbsoluteFill style={{overflow: 'hidden', width: recorte?.w, height: recorte?.h}}>
+      <Recorte2D recorte={recorte}>
+        <FundoProduto />
+      </Recorte2D>
+      <PalcoMarca cam={cam} recorte={recorte}>
+        <TelaPorTrechos trechos={trechos} ate={ate} rotacao={giroLeve(f, de, ate)} rolagem={rolagem ? rolagem(f) : 0} />
       </PalcoMarca>
+      <Recorte2D recorte={recorte}>
+        {toques.map((t) => {
+          const p = projetarNaTela(t.ponto, [0, 0, 0], cam);
+          return <ToqueDedo key={t.f} x={p.x} y={p.y} toque={t.f} raio={Math.min(60, 0.09 * p.S)} chega={t.chega} />;
+        })}
+      </Recorte2D>
     </AbsoluteFill>
   );
 };
 
-// ======================================================================== PLANO 7: Z para dentro, "Preço de sócio liberado"
+// ======================================================================== PLANO 3: os planos → "Quero este plano" → Z
 /**
- * A mesma tela do plano 6, de frente e perto: os dois preços (SOU SÓCIO R$ 120,00 / PÚBLICO R$ 150,00, y 411–633 da
- * captura) e o aviso "Preço de sócio liberado" (y 699–975) juntos, de borda a borda. A legenda cai no vão entre
- * "Quantidade" e o resumo (y 1260–1335 → âncora 1297 no quadro 1128). Chega do Z do plano 6 (k ≈ 0,87) desacelerando.
+ * A tela inteira com o topo logo abaixo do texto (k 0,74: o card do Sócio Mensal, o preço e os benefícios); em "pelo
+ * celular" a página rola até o botão (420 px) e a câmera chega um pouco; o dedo pousa em "lugar" e toca na pausa; Z para
+ * dentro do botão até o corte.
  */
-const P7_DE: Enquadre = {ancora: {x: 585, y: 1297}, quadro: {x: 540, y: 1128}, k: 0.87};
-const P7_ATE: Enquadre = {ancora: {x: 585, y: 1297}, quadro: {x: 540, y: 1128}, k: 0.98};
+const CHAVES_3: Chave[] = [
+  {f: PLANO.p3, e: topo(765, 0.74)},
+  {f: PLANO.p3 + 26, e: topo(490, 0.74), ease: ENTRADA},
+  {f: PRODUTO.empurra3De, e: topo(488, 0.745)},
+  {f: PRODUTO.toque3, e: e(TOQUE_PLANO_ROLADO.x, TOQUE_PLANO_ROLADO.y, 1190, 0.77)},
+  {f: PLANO.p4, e: e(TOQUE_PLANO_ROLADO.x, TOQUE_PLANO_ROLADO.y, 960, 2.6), ease: SAIDA},
+];
+const rolagem3 = (f: number) => rolar(f, 176, 202, ROLAGEM_PLANO3);
 
-export const Plano7: React.FC = () => {
-  const f = useCurrentFrame();
-  const t = ENTRADA(interpolate(f, [PLANO.p7, PRODUTO.zoom7Ate + 10], [0, 1], clamp));
-  const dy = deslocamentoCorte(f, PLANO.p7, PLANO.p8, {entra: false}) + deriva(f, PLANO.p7, PLANO.p8);
-  const cam = cameraDoEnquadre(misturarEnquadre(P7_DE, P7_ATE, t), dy);
-  return <TelaInteira trechos={TRECHOS_PLANO7} ate={PLANO.p8} cam={cam} rotacao={giroLeve(f, PLANO.p7, PLANO.p8, 4, 1.5)} />;
-};
+export const Plano3: React.FC<{recorte?: RecortePalco}> = ({recorte}) => (
+  <CelularContinuo
+    trechos={TRECHOS_PLANO3_R9}
+    ate={PLANO.p4}
+    chaves={CHAVES_3}
+    de={PLANO.p3}
+    derivaPx={0}
+    toques={[{f: PRODUTO.toque3, ponto: TOQUE_PLANO_ROLADO, chega: PRODUTO.toque3 - PRODUTO.dedoChega}]}
+    recorte={recorte}
+    rolagem={rolagem3}
+  />
+);
 
-// ======================================================================== PLANO 8 (e a ligação com o 9): o caixa
+// ======================================================================== SÓCIO: sucesso → carteirinha → em dia → evento
 /**
- * Só o card "Taxa de serviço (caixa) R$ 1.228,50" (x 48–566, y 630–1050 da captura), grande, com a câmera chegando devagar.
- * Mesa r3: o painel inteiro trazia o cabeçalho com "Fatura: 7 dias" (a cobrança da plataforma, proibida na peça), 4
- * números com o mesmo peso e, no empurrão, rótulos do card vizinho cortados e o preto fora da tela. A k ≥ 1,78 o quadro
- * cabe entre a borda da tela (x 0) e o card vizinho (x 608): nada cortado, nada de fora. Legenda no vão abaixo do card.
+ * Sucesso (escudo 150 → botão 1056 da captura, k 0,72: y 600–1250) chega do Z abrindo; toque em "Ver minha carteirinha";
+ * a carteirinha (cartão 804 → nome 1716, k 0,74: y 580–1255); a página rola de verdade até "Você está em dia" (card
+ * 840 → próximo evento 1715, k 0,76: y 575–1240); toque no evento; Z para dentro dele até o corte.
  */
-const P8_PAINEL: Enquadre = {ancora: {x: 304, y: 1075}, quadro: {x: 540, y: 1128}, k: 1.78};
-const P8_VALOR: Enquadre = {ancora: {x: 304, y: 1075}, quadro: {x: 540, y: 1128}, k: 1.86};
+const CHAVES_SOCIO: Chave[] = [
+  {f: PLANO.p4, e: e(585, 603, 936, 1.25)},
+  {f: PLANO.p4 + 18, e: topo(490, 0.74), ease: ENTRADA},
+  {f: PRODUTO.toque4, e: topo(488, 0.745)},
+  // "todo mês." é uma linha só: a carteirinha inteira sobe até y 400
+  {f: PLANO.p5 + 12, e: topo(400, 0.6), ease: ENTRADA},
+  {f: PLANO.p5 + 17, e: topo(400, 0.6)},
+  // "Sem ninguém correr atrás." são duas linhas: a tela desce de novo até y 480 enquanto a página rola
+  {f: PRODUTO.rola5De + 2, e: topo(480, 0.6)},
+  {f: PRODUTO.toque5, e: topo(476, 0.615)},
+  {f: PLANO.p6, e: e(CARD_EVENTO.x, CARD_EVENTO.y, 960, 2.6), ease: SAIDA},
+];
+/** depois da rolagem real (gravação), a página segue até o próximo evento */
+const rolagemSocio = (f: number) => rolar(f, PRODUTO.rola5De + PRODUTO.rola5, PRODUTO.rola5De + PRODUTO.rola5 + 16, ROLAGEM_EM_DIA);
 
-export const Plano8: React.FC = () => {
-  const f = useCurrentFrame();
-  const t = FIRME(interpolate(f, [PLANO.p8, PLANO.p9], [0, 1], clamp));
-  // plano 9: o painel escurece e o valor sobe; o "8 A 10%" chega por cima (NumeroImpacto)
-  const escuro = interpolate(f, [PLANO.p9, PRODUTO.escurece9Ate], [0, 1], {...clamp, easing: FIRME});
-  const sobe = -90 * SAIDA(interpolate(f, [PLANO.p9, PRODUTO.escurece9Ate], [0, 1], clamp));
-  if (escuro >= 1) return null;
-  const dy = deslocamentoCorte(f, PLANO.p8, PLANO.p9, {sai: false}) + sobe + deriva(f, PLANO.p8, PRODUTO.escurece9Ate, 30);
-  const cam = cameraDoEnquadre(misturarEnquadre(P8_PAINEL, P8_VALOR, t), dy);
-  return <TelaInteira trechos={TRECHOS_PLANO8} ate={PLANO.p9 + 30} cam={cam} rotacao={giroLeve(f, PLANO.p8, PRODUTO.escurece9Ate, 4, 1.5)} escuro={escuro} />;
-};
+export const PlanoSocio: React.FC = () => (
+  <CelularContinuo
+    trechos={TRECHOS_SOCIO}
+    ate={PLANO.p6}
+    chaves={CHAVES_SOCIO}
+    de={PLANO.p4}
+    derivaPx={0}
+    toques={[
+      {f: PRODUTO.toque4, ponto: BOTAO_CARTEIRINHA},
+      {f: PRODUTO.toque5, ponto: CARD_EVENTO},
+    ]}
+    rolagem={rolagemSocio}
+  />
+);
+
+// ======================================================================== COMPRA: preço de sócio → resumo
+/**
+ * Chega do Z abrindo; a tela inteira logo abaixo do texto (k 0,74: os dois preços e o aviso "Preço de sócio liberado");
+ * na pausa depois de "CPF" a página rola até o resumo e a câmera chega perto do "R$ 12,00" da taxa, que vira o caminho do
+ * dinheiro.
+ */
+export const ENQUADRE_RESUMO: Enquadre = e(585, RESUMO.taxa - ROLAGEM_RESUMO, 900, 0.98);
+const CHAVES_COMPRA: Chave[] = [
+  {f: PLANO.p6, e: e(585, 693, 905, 1.3)},
+  {f: PLANO.p6 + 18, e: topo(490, 0.74), ease: ENTRADA},
+  {f: PRODUTO.resumoDe + 14, e: topo(484, 0.76)},
+  {f: PLANO.p8, e: ENQUADRE_RESUMO},
+];
+const rolagemCompra = (f: number) => rolar(f, PRODUTO.resumoDe, PRODUTO.resumoDe + 20, ROLAGEM_RESUMO, FIRME);
+
+/** `ate` além de p8: fica por baixo da luz clara do caminho do dinheiro enquanto ela abre. */
+export const PlanoCompra: React.FC<{ate?: number}> = ({ate = PLANO.p8}) => (
+  <CelularContinuo trechos={TRECHOS_COMPRA} ate={ate} chaves={CHAVES_COMPRA} de={PLANO.p6} derivaPx={0} toques={[]} rolagem={rolagemCompra} />
+);
+
+/** Onde um ponto do resumo (px da captura) está no quadro no fim da compra (o caminho do dinheiro começa daqui). */
+export function pontoNoResumo(ponto: Ponto) {
+  return projetarNaTela({x: ponto.x, y: ponto.y - ROLAGEM_RESUMO}, [0, 0, 0], cameraDoEnquadre(ENQUADRE_RESUMO));
+}

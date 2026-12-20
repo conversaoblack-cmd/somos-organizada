@@ -97,7 +97,13 @@ export const PRODUTO = {
   zoom4Ate: PLANO.p4 + 10,
   /** plano 5: a frente da carteirinha fica ~1 s ("todo mês") e a página rola até "Você está em dia" no fim da pausa (316–326), antes de "ninguém" (325) */
   rola5De: 316,
-  rola5: 10,
+  rola5: 8,
+  /** r9: toque em "Ver minha carteirinha" na vírgula de "sozinha," (286–290); a carteirinha abre em p5 */
+  toque4: 286,
+  /** r9: toque no próximo evento ("Caravana para a Final") na pausa 355–375; Z até o corte em p6 */
+  toque5: 364,
+  /** r9: a câmera desce até o resumo da compra na pausa 571–589 (o "R$ 12,00" vira o caminho do dinheiro) */
+  resumoDe: 566,
   /** plano 6: o celular girado chega subindo; o giro anda 3° num sentido só e para antes da rolagem da página */
   giro6Ate: PLANO.p6 + 40,
   /** Z para dentro, acelerando até o corte, no aviso "Preço de sócio liberado" */

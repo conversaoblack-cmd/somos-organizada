@@ -1,5 +1,5 @@
 {
-  "_comentario": "Mix da peça Sócios, take 2 da voz (V1: voz.wav intocada). Trilha = tensão sintetizada (partitura.json) + bateria gravada CC0 (batucada.json). Arco na 'automacao': gancho quase em silêncio, bateria entra no giro das placas (113), meio abafado e baixo, sobe na virada do custo, incha no giro das placas (793–806), cheia no fechamento, golpe seco no 982. SFX só em ação real (ver SOM.md).",
+  "_comentario": "Mix da peça Sócios, take 2 da voz (V1: voz.wav intocada). Trilha = tensão sintetizada (partitura.json) + bateria gravada CC0 (batucada.json). Arco na 'automacao': gancho quase em silêncio, bateria entra no giro das placas (113), meio abafado e baixo, sobe na virada do custo, incha no giro das placas (793–806), cheia no fechamento, golpe seco no 982. SFX só em ação real (ver SOM.md). r9 (referência editorial do dono): SFX só nas mudanças importantes (toques reais, a virada para a luz, o resultado); silêncio da trilha antes do '8 a 10%'.",
   "trilha": {
     "arquivo": "audio/socios/trilha-batucada.wav",
     "ganhoDb": 0,
@@ -37,6 +37,26 @@
       },
       {
         "frame": 160,
+        "db": -6
+      },
+      {
+        "frame": 620,
+        "db": -6
+      },
+      {
+        "frame": 627,
+        "db": -24
+      },
+      {
+        "frame": 635,
+        "db": -24
+      },
+      {
+        "frame": 637,
+        "db": -4.5
+      },
+      {
+        "frame": 672,
         "db": -6
       },
       {
@@ -131,6 +151,30 @@
       "arquivo": "audio/sfx/toque.wav",
       "frame": 228,
       "ganhoDb": -8
+    },
+    {
+      "_quando": "r9: toque em 'Ver minha carteirinha' (PRODUTO.toque4 286), na vírgula de 'sozinha,'",
+      "arquivo": "audio/sfx/toque.wav",
+      "frame": 286,
+      "ganhoDb": -9
+    },
+    {
+      "_quando": "r9: toque no próximo evento (PRODUTO.toque5 364), na pausa 355–375",
+      "arquivo": "audio/sfx/toque.wav",
+      "frame": 364,
+      "ganhoDb": -9
+    },
+    {
+      "_quando": "r9: a virada escuro → claro (a luz abre do 'R$ 12,00', 589): a mudança de cena mais importante da peça",
+      "arquivo": "audio/sfx/sopro.wav",
+      "frame": 589,
+      "ganhoDb": -19
+    },
+    {
+      "_quando": "r9 (referência do dono: 'uma pausa antes do resultado cria a expectativa'): a trilha cai a −24 dB em 627–635 e o resultado '8 a 10%' bate em 636",
+      "arquivo": "audio/sfx/impacto.wav",
+      "frame": 636,
+      "ganhoDb": -16
     },
     {
       "_quando": "assinatura A 2ª (MOMENTO.assinatura2 794; placas em +0/+2/+5/+7), na pausa depois de 'receita' (793–810)",
