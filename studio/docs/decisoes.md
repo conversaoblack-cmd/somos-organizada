@@ -226,3 +226,7 @@ embaixo, arquibancada de quadradinhos chamando atenção atrás, legenda): preci
 - **Arquibancada aprovada pelo dono (20/12/2026):** cartões finos erguidos sobre degraus de concreto
   (`src/biblioteca/ArquibancadaTorcida.tsx`), onda amarela e bandeirão em faixas. A primeira versão, com cara de
   poltronas, foi reprovada pelo diretor antes de ir ao dono.
+- **Voz final aprovada pelo dono (20/12/2026):** Lucas Z (Warm, Credible Narrator), Multilingual v2, Speed 0,95,
+  Stability 50, Similarity 75, Style 4. As frases 5 e 6 saíram corridas e foram regravadas a Speed 0,88. A emenda está
+  em `audio/socios/take/take-editado.wav`, aprovada de ouvido. A peça passa a ter 43,6 s no tempo da voz. Lição: frase de
+  número e de oferta pede Speed menor e reticências antes do número.
