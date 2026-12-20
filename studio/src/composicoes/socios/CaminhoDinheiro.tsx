@@ -101,15 +101,15 @@ export const CaminhoDinheiro: React.FC = () => {
   const ingV = val(RESUMO.ingresso);
   const partes = p(f, T.sobe - 1, T.sobe + 4);
   // as duas partes saem do lugar exato do valor na tela (alinhado à direita: o centro fica meia largura à esquerda)
-  const ingX = mix(ingV.x - 2.5 * 40 * kTela, 330, sobe) - 120 * sai;
+  const ingX = mix(ingV.x - 2.5 * 40 * kTela, 370, sobe) - 120 * sai; // motion r5: o rótulo começava em x 98 (fora da zona)
   const parteY = mix(ingV.y, 720, sobe);
   const ingOp = partes * (1 - sai);
-  const taxaX = mix(mix(taxaV.x - 2.2 * 40 * kTela, 760, sobe), 540, centro);
+  const taxaX = mix(mix(taxaV.x - 2.2 * 40 * kTela, 790, sobe), 540, centro);
   const taxaY = mix(mix(taxaV.y, 720, sobe), 790, centro);
   const taxaOp = partes * (1 - resultado);
   const parteDe = (_y: number) => mix(40 * kTela, 92, sobe);
   // a parte das tarifas sai da taxa
-  const tarifaX = mix(taxaX, 900, sai);
+  const tarifaX = mix(taxaX, 850, sai); // motion r5: ia até x 990
   const tarifaY = mix(taxaY + 30, 1060, sai);
   const tarifaOp = interpolate(f, [T.sai, T.sai + 3, T.pausa, T.pausa + 6], [0, 1, 1, 0], clamp);
 

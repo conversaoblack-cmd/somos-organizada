@@ -19,7 +19,8 @@ const POUSO = FIM_DA_VOZ + 14;
 export const LOGO = {x: 120, y: 560, tamanho: 160};
 const NOME_PX = 84;
 /** mesa r3/r4: o link era a linha mais fraca do bloco (34 px cinza; depois 44 px solto). Agora um botão centrado. */
-const LINK = {y: 1190, px: 48};
+// mesa r5 (produto, roteirista, estratégia, marketing): o pouso mostrava o caminho sem a ação; o botão diz as duas
+const LINK = {y: 1190, px: 40};
 
 const BotaoBio: React.FC<{de: number}> = ({de}) => {
   const frame = useCurrentFrame();
@@ -32,7 +33,7 @@ const BotaoBio: React.FC<{de: number}> = ({de}) => {
         top: LINK.y,
         transform: `translate(-50%, -50%) translateY(${(1 - p) * 16}px)`,
         opacity: p,
-        padding: '22px 52px',
+        padding: '22px 44px',
         borderRadius: 999,
         border: `4px solid ${COR.amarelo}`,
         fontFamily: FONTE.corpo,
@@ -43,7 +44,7 @@ const BotaoBio: React.FC<{de: number}> = ({de}) => {
         whiteSpace: 'nowrap',
       }}
     >
-      LINK NA BIO
+      CADASTRE PELO LINK NA BIO
     </div>
   );
 };

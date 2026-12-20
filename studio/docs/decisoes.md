@@ -296,3 +296,12 @@ embaixo, arquibancada de quadradinhos chamando atenção atrás, legenda): preci
   texto sai dobrado (giro do aparelho ≠ projeção plana).
 - **Fluxo de trabalho:** `npx remotion bundle` uma vez + `npx remotion still <bundle> …` em paralelo faz 20 quadros em
   ~30 s (sem empacotar a cada quadro).
+- **Mesa r4: 8,78 BLOQUEADA (veto do produto).** O toque no card "Seu próximo evento" levava à compra, mas no produto
+  esse card é o ingresso já comprado e abre o QR (`web/src/modulos/conta/Carteirinha.tsx:726`); a marketing aprovou o
+  mesmo trecho sem conferir. **Lição:** todo toque mostrado na peça é conferido no código do produto (para onde o
+  elemento leva) antes de ir à mesa; continuidade bonita não vale um caminho que o produto não faz.
+- **Mesa r5 (r10): 9,07, na meta do dono (9,0)**, sem veto. A r11 aplica só as condições de publicação (o botão final
+  diz "CADASTRE PELO LINK NA BIO"; rótulos da cena clara dentro da zona), sem nova rodada. O que segura abaixo de 9,5:
+  gancho falado sem número (copy) e a fala rápida do take 2.
+- **Conta na tela tem que fechar:** a cena do dinheiro partia do total (R$ 132) e "10%" não batia (12/132 = 9,1%).
+  Número na tela é conferido como o tesoureiro confere.

@@ -1,0 +1,182 @@
+{
+  "situacao": "ABAIXO DA META",
+  "nota": 9.07,
+  "cobertura": 1,
+  "meta": 9.5,
+  "nota_execucao": {
+    "nota": 9.08,
+    "cobertura": 1,
+    "criterios": [
+      "clareza",
+      "visual",
+      "fidelidade",
+      "tecnica"
+    ]
+  },
+  "previsao_de_conteudo": {
+    "nota": 9.07,
+    "cobertura": 1,
+    "criterios": [
+      "objetivo",
+      "gancho",
+      "cta"
+    ]
+  },
+  "criterios": {
+    "objetivo": {
+      "media": 9.17,
+      "peso": 0.2,
+      "natureza": "hipotese",
+      "notas": [
+        {
+          "avaliador": "estrategia-review",
+          "nota": 9
+        },
+        {
+          "avaliador": "marketing-review",
+          "nota": 9.5
+        },
+        {
+          "avaliador": "torcida-review",
+          "nota": 9
+        }
+      ]
+    },
+    "clareza": {
+      "media": 9.15,
+      "peso": 0.15,
+      "natureza": "execucao",
+      "notas": [
+        {
+          "avaliador": "marketing-review",
+          "nota": 9.5
+        },
+        {
+          "avaliador": "produto-review",
+          "nota": 9.2
+        },
+        {
+          "avaliador": "roteirista",
+          "nota": 8.75
+        }
+      ]
+    },
+    "gancho": {
+      "media": 8.83,
+      "peso": 0.15,
+      "natureza": "hipotese",
+      "notas": [
+        {
+          "avaliador": "marketing-review",
+          "nota": 9
+        },
+        {
+          "avaliador": "motion-review",
+          "nota": 8.5
+        },
+        {
+          "avaliador": "roteirista",
+          "nota": 9
+        }
+      ]
+    },
+    "visual": {
+      "media": 9,
+      "peso": 0.15,
+      "natureza": "execucao",
+      "notas": [
+        {
+          "avaliador": "motion-review",
+          "nota": 9
+        }
+      ]
+    },
+    "fidelidade": {
+      "media": 9.13,
+      "peso": 0.15,
+      "natureza": "execucao",
+      "notas": [
+        {
+          "avaliador": "marketing-review",
+          "nota": 9.5
+        },
+        {
+          "avaliador": "motion-review",
+          "nota": 9
+        },
+        {
+          "avaliador": "produto-review",
+          "nota": 9
+        },
+        {
+          "avaliador": "torcida-review",
+          "nota": 9
+        }
+      ]
+    },
+    "cta": {
+      "media": 9.25,
+      "peso": 0.1,
+      "natureza": "hipotese",
+      "notas": [
+        {
+          "avaliador": "marketing-review",
+          "nota": 9.5
+        },
+        {
+          "avaliador": "produto-review",
+          "nota": 9
+        }
+      ]
+    },
+    "tecnica": {
+      "media": 9,
+      "peso": 0.1,
+      "natureza": "execucao",
+      "notas": [
+        {
+          "avaliador": "motion-review",
+          "nota": 9
+        }
+      ]
+    }
+  },
+  "bloqueios": [],
+  "descartadas": [],
+  "cadeiras": [
+    {
+      "avaliador": "estrategia-review",
+      "veredito": "APROVA COM CONDIÇÃO"
+    },
+    {
+      "avaliador": "marketing-review",
+      "veredito": "APROVA"
+    },
+    {
+      "avaliador": "motion-review",
+      "veredito": "APROVA"
+    },
+    {
+      "avaliador": "produto-review",
+      "veredito": "APROVA COM CONDIÇÃO"
+    },
+    {
+      "avaliador": "roteirista",
+      "veredito": "APROVA"
+    },
+    {
+      "avaliador": "torcida-review",
+      "veredito": "APROVA COM CONDIÇÃO"
+    }
+  ],
+  "arquivos": [
+    "estrategia-review.json",
+    "marketing-review.json",
+    "motion-review.json",
+    "produto-review.json",
+    "roteirista.json",
+    "torcida-review.json"
+  ],
+  "qc": null,
+  "erros": []
+}
