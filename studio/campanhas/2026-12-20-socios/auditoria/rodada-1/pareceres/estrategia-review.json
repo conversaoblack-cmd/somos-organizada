@@ -1,0 +1,69 @@
+{
+  "avaliador": "estrategia-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Publicar só com: (1) link da bio do @somosorganizada apontando para https://somosorganizada.com.br/cadastro e testado no celular antes do post; (2) licença comercial da ElevenLabs (voz Lucas Z) confirmada pelo dono; (3) entrega.md e a pasta do Drive apontando para out/socios-r5.mp4 (hoje a entrega ainda cita socios-r3.mp4); (4) equipe escalada para assistir e aprovar os vídeos de verificação nos 7 dias seguintes ao post.",
+  "evidencias_usadas": [
+    "campanhas/2026-12-20-socios/auditoria/rodada-1/pacote.md",
+    "campanhas/2026-12-20-socios/revisao/rodada-5/evidencias/folha.png",
+    "campanhas/2026-12-20-socios/revisao/rodada-5/evidencias/evidencias.json",
+    "campanhas/2026-12-20-socios/revisao/rodada-5/barra.md",
+    "campanhas/2026-12-20-socios/revisao/rodada-5/qc.json",
+    "audio/socios/tempos.json",
+    "campanhas/2026-12-20-socios/01-briefing.md",
+    "campanhas/2026-12-20-socios/03-copy.md",
+    "campanhas/2026-12-20-socios/entrega.md",
+    "conhecimento/verdade-do-produto.md",
+    "conhecimento/publico.md",
+    "docs/jurisprudencia-do-dono.md",
+    "auditoria/rubrica.md",
+    "produto (contestação de fato): grep em web/src e functions/src por campo 'como conheceu'/origem do cadastro: não existe"
+  ],
+  "notas": {"objetivo": 8.0},
+  "justificativa": {
+    "objetivo": {
+      "natureza": "hipotese",
+      "texto": "Tipo F com D bate com o briefing: um tópico (estrutura de sócio), público certo (a voz fala com quem manda: 'a sua torcida', 'caixa da torcida'), ação única (cadastrar). A peça empurra o funil no ponto em que a diretoria trava: o que ela ganha (8 a 10% no caixa, 21,0–24,1 s) e o risco de pagar à toa ('só paga quando estiver no ar', 31,0–33,0 s), e prova cada promessa com tela real (adesão 3,7–8,0 s, cobrança automática 8,0–9,6 s, 'Você está em dia' 9,6–12,5 s, preço de sócio 12,5–19,6 s, card do caixa 19,6–21,0 s). Sem verba paga: Reels orgânico, custo marginal de publicar perto de zero (trilha CC0, SFX sintetizados; voz já gerada).",
+      "por_que_nao_e_10": "O fechamento (27,0–33,9 s) diz 'CADASTRE SUA TORCIDA' mas não diz onde: nem a tela nem a voz falam 'link na bio', e quem assiste no mudo sem abrir a legenda do post não tem o próximo passo. E a promessa que mais vende para a diretoria (8 a 10%) só chega aos 21 s (62% da peça); com retenção média-alvo de 50%, metade do público sai antes de ver o ganho e o CTA.",
+      "metrica_que_confirma": "Toques no link da bio ≥ 1% das contas alcançadas e solicitações de cadastro de torcida nos 7 dias acima da semana anterior confirmam o 8; curva de retenção abaixo de 40% aos 21 s (antes do '8 a 10%') ou toques na bio < 0,5% derrubam para 7."
+    }
+  },
+  "pontos_fortes": [
+    "Público e objetivo alinhados: a peça fala com quem decide e paga (diretoria), não com o torcedor comum; a frase do ganho foi escrita como 'deixa no caixa' para não virar 'a diretoria lucra em cima do sócio' quando o Reels chegar ao torcedor.",
+    "CTA com reversão de risco verdadeira ('você só paga quando estiver no ar', saas.ts): ataca a objeção de quem decide e deixa a decisão para hoje.",
+    "Cada promessa tem prova em tela real do produto, na ordem do benefício (adesão → adimplência → benefício do sócio → caixa).",
+    "Custo marginal baixo: canal orgânico, trilha CC0, SFX próprios, sem preço de plano (evita objeção de preço no topo do funil).",
+    "Texto do post completa o que o vídeo não diz (dinheiro direto na conta, Somos sem porcentagem, 'link na bio', aviso de dados fictícios)."
+  ],
+  "problemas": [
+    {
+      "descricao": "O fechamento não mostra nem fala o destino do CTA: 'CADASTRE SUA TORCIDA' sem 'link na bio'. Para peça de aquisição, o próximo passo fica só no texto do post, que boa parte do público do Reels não abre.",
+      "gravidade": "media",
+      "criterio": "objetivo",
+      "evidencia": "folha.png t029.0–t033.0 (quadros 870–1018): logo + 'CADASTRE SUA TORCIDA', legenda 'Você só paga quando estiver no ar'; nenhum 'link na bio'.",
+      "correcao": "Quadros 960–1018 (do fim de 'no ar' ao pouso): abaixo de 'CADASTRE SUA TORCIDA', linha 'LINK NA BIO' em Archivo, mesma altura de caixa da linha de cima, branco, dentro da zona inferior (y ≤ 1250 px). Fica no fechamento, então não fere H4."
+    },
+    {
+      "descricao": "A promessa de maior peso para a diretoria (8 a 10% no caixa) chega aos 21 s de 33,9 s. Com a meta de retenção média de 50%, o espectador típico sai antes. A duração e a ordem da copy são decisão do dono (não pedir corte), mas dá para levar o ganho para quem vê a peça fora do play: capa e primeira linha do post.",
+      "gravidade": "baixa",
+      "criterio": "objetivo",
+      "evidencia": "tempos.json: fala 'ganho' 19,6–24,2 s; folha.png t021.0–t023.5 ('8 A 10% / NO CAIXA DA TORCIDA').",
+      "correcao": "Capa do Reels = quadro 690 (t023.0, '8 A 10% NO CAIXA DA TORCIDA'), que é o que aparece na grade do perfil para quem vai clicar na bio. Texto do post: manter a pergunta na 1ª linha e trazer na 2ª 'Cada pagamento deixa de 8 a 10% no caixa da torcida.' (antes do 'mais')."
+    },
+    {
+      "descricao": "Atrito do funil fora da peça: depois do /cadastro vem o vídeo de verificação gravado na sede (documento, sede, 2+ testemunhas) e a aprovação manual da equipe. Nada no post prepara a diretoria para isso; quem chega achando que é 'cadastrar e pronto' abandona no passo do vídeo.",
+      "gravidade": "baixa",
+      "criterio": "objetivo",
+      "evidencia": "entrega.md (texto do post e notas para comentários): sem menção ao vídeo de verificação; CLAUDE.md/verificacaoVideo.ts: cadastro termina com o vídeo.",
+      "correcao": "Nas notas para quem responde comentários (entrega.md), acrescentar: 'O cadastro pede um vídeo curto gravado na sede, para ninguém se passar pela sua torcida.' Não pôr no vídeo."
+    }
+  ],
+  "riscos": [
+    "Atribuição fraca: o site não registra ?src= e o cadastro não tem campo 'como conheceu' (conferido em web/src e functions/src). A equipe precisa perguntar na aprovação; sem isso, a métrica de cadastros vira chute.",
+    "'O que era custo, agora é receita' pode ser lido como 'a plataforma se paga'. Para torcida pequena (ex.: 30 sócios × R$ 30), 8 a 10% do volume não cobre a mensalidade da plataforma. Preparar a resposta dos comentários sem citar preço (decisão do dono).",
+    "O Reels também chega ao torcedor: comentários do tipo 'então eu pago 10% a mais'. O post já diz que a taxa aparece antes de pagar; manter a resposta pronta.",
+    "Publicar antes de confirmar a licença comercial da voz expõe a peça a ser derrubada depois de ganhar alcance.",
+    "Capacidade de aprovação: um pico de cadastros com vídeos parados em Solicitações esfria a diretoria que acabou de se convencer."
+  ],
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

@@ -1,0 +1,83 @@
+{
+  "avaliador": "torcida-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Antes de publicar, o dono ouve o trecho da batucada de Felix Blume (39,493 a 83,150 s, entra no quadro 163) e confirma que não há canto, grito de puxador nem chamada reconhecível de bateria de torcida real (pendência já registrada em audio/socios/SOM.md). Se houver, entra a trilha sintetizada do estúdio (audio/socios/trilha.wav) no lugar, sem mexer na voz.",
+  "evidencias_usadas": [
+    "auditoria/rodada-1/pacote.md",
+    "revisao/rodada-5/evidencias/folha.png",
+    "revisao/rodada-5/evidencias/frames/t002.5.png",
+    "revisao/rodada-5/evidencias/frames/t004.5.png",
+    "revisao/rodada-5/evidencias/frames/t010.0.png",
+    "revisao/rodada-5/evidencias/frames/t012.5.png",
+    "revisao/rodada-5/evidencias/frames/t013.0.png",
+    "revisao/rodada-5/evidencias/frames/t019.5.png",
+    "revisao/rodada-5/evidencias/frames/t025.5.png",
+    "revisao/rodada-5/evidencias/frames/t026.5.png",
+    "01-briefing.md",
+    "02-direcao-de-arte.md",
+    "03-copy.md",
+    "entrega.md",
+    "studio/marca/marca.md",
+    "studio/conhecimento/publico.md",
+    "studio/auditoria/rubrica.md",
+    "studio/docs/jurisprudencia-do-dono.md",
+    "studio/docs/decisoes.md (linhas 200-248)",
+    "studio/audio/LICENCAS.md",
+    "studio/audio/socios/SOM.md",
+    "grep 'CPF' em studio/conhecimento/*.md"
+  ],
+  "notas": {"fidelidade": 9.0, "objetivo": 8.5},
+  "justificativa": {
+    "fidelidade": {
+      "natureza": "execucao",
+      "texto": "Nenhum clube, escudo, uniforme, cântico ou torcida real em quadro algum. A torcida de exemplo, Guarda Violeta (roxo e branco, escudo 'GV' fictício, t004.5), é verossímil e não leva rótulo na tela (H4); o aviso 'Telas reais do sistema com dados fictícios.' está no texto do post (entrega.md). A arquibancada é de placas 3D, sem pessoa filmada (sem autorização de imagem a pedir), sem sinalizador, fumaça colorida, briga ou provocação. Sem verde como cor de marca: azul #2E6BFF e amarelo #FFCC00 na arquibancada (t025.5) e na assinatura (t026.5); o roxo das telas é o da torcida fictícia, dentro do produto. A língua é de arquibancada e sem caricatura: 'Presente em 12 distritos', 'Voto nas assembleias', 'Prioridade nas caravanas' (t004.5), 'Ônibus saindo da Sede Central às 13h, ingresso do setor da torcida incluso... documento com foto' (t013.0), 'Caravana para a Final' (t010.0). A torcida nunca é tratada como problema: a diretoria é quem organiza e o caixa é 'da torcida', não 'da diretoria'. A batucada é CC0, de banda de ensaio em Valparaíso, registrada em LICENCAS.md como 'não é torcida'.",
+      "por_que_nao_e_10": "A ausência de canto ou grito de torcida na batucada ainda não foi confirmada de ouvido (o estúdio não ouve; pendência do dono), e eu não posso julgar o áudio. 'Acabou a lista de CPF' (17,2-19,6 s) pode ser lida por gente de fora (imprensa, MP, PM, que a copy diz querer alcançar) como 'acabou a identificação do torcedor', tema sensível para organizada, que precisa manter cadastro de associados e lista de passageiro de caravana; o quadro (Preço de sócio liberado) desfaz isso só para quem lê a tela."
+    },
+    "objetivo": {
+      "natureza": "hipotese",
+      "texto": "Do ponto de vista da arquibancada, a peça fala com a diretoria como protagonista e toca no orgulho ('Quantos torcedores a sua torcida tem?') e na distância até o sócio, o que vale para torcida grande e pequena. A metáfora da placa que acende e vira é cultura de organizada de verdade (mosaico de cartões), e o fechamento em onda e bandeirão é festa, não bagunça. 'Deixa no caixa da torcida' e 'receita' em vez de 'lucro' protegem a diretoria da acusação de lucrar em cima do sócio, e a taxa aparece na tela antes de pagar ('+ R$ 3,00 de taxa de serviço', t004.5; '+ R$ 12,00 de taxa', t013.0), o que combina com o 'transparente' da marca.",
+      "por_que_nao_e_10": "O Reels também chega ao torcedor, e a dupla '8 a 10% no caixa' + 'o que era custo, agora é receita' pode virar comentário de 'a diretoria cobra taxa do sócio para fazer caixa'. A resposta pronta existe só em parte em entrega.md. A arquibancada é abstrata, sem nenhum sinal de festa da própria torcida (faixa, bandeira, bateria) antes do 24 s, e 33,9 s é longo para o público no mudo.",
+      "metrica_que_confirma": "cadastros de torcida nos 7 dias seguintes (perguntando 'como conheceu') e cliques no link da bio ≥ 1% do alcance confirmam. Derruba: retenção nos 3 s abaixo de 60% ou comentários de torcedor contra a taxa em proporção relevante aos comentários de diretoria."
+    }
+  },
+  "pontos_fortes": [
+    "Torcida fictícia verossímil (Guarda Violeta), com vocabulário de organizada nas telas reais: distritos, assembleias, caravana, Sede Central, setor da torcida, documento com foto (t004.5, t013.0).",
+    "A placa que vira conversa com o mosaico de cartões, que é prática real de arquibancada organizada pela diretoria. É respeito à cultura, não caricatura.",
+    "Zero violência, pirotecnia, rival ou clube real; nenhuma pessoa filmada; paleta da marca sem verde.",
+    "'Caixa da torcida' e 'receita' em vez de 'lucro' e 'diretoria': a peça não expõe a diretoria a acusação de lucrar em cima do sócio.",
+    "A taxa de serviço aparece na tela, antes de pagar (t004.5, t013.0): transparência que a arquibancada cobra.",
+    "Sem rótulo de dado fictício na tela (H4), com o aviso no texto do post."
+  ],
+  "problemas": [
+    {
+      "descricao": "Batucada de terceiros ainda sem a confirmação de ouvido de que não tem canto, grito de puxador ou chamada reconhecível de torcida real. A regra da cadeira veta cântico real de torcida, e o estúdio não ouve o áudio.",
+      "gravidade": "media",
+      "criterio": "fidelidade",
+      "evidencia": "audio/socios/SOM.md (Pendências: 'Dono: ouvir o trecho da Blume'); a bateria entra no quadro 163 (5,43 s) e vai até o 1272 (42,4 s no mix)",
+      "correcao": "Dono ouve 39,493 a 83,150 s da gravação e registra 'sem canto' em audio/LICENCAS.md (coluna 'Lida por / em'). Se houver voz ou chamada, montar a trilha só com audio/socios/trilha.wav (sintetizada) do quadro 163 ao 1272, sem mexer na voz."
+    },
+    {
+      "descricao": "'Acabou a lista de CPF' pode ser lida por gente de fora (imprensa, autoridade) como fim da identificação do torcedor. Para organizada, cadastro de associado e lista de passageiro de caravana são cobrança de autoridade. O sentido real (a planilha manual para liberar preço de sócio) só aparece para quem lê a tela.",
+      "gravidade": "baixa",
+      "criterio": "fidelidade",
+      "evidencia": "t017.0-t019.5 (voz 'Acabou a lista de CPF.' sobre 'Preço de sócio liberado / Seu ingresso sai por R$ 120,00')",
+      "correcao": "Sem mexer na voz (aprovada, V1): incluir em entrega.md, 'Notas para quem responde comentários', a linha: 'A lista que acabou é a planilha de CPF para liberar preço de sócio. O sócio continua cadastrado com CPF, e o ingresso sai no nome dele, conferido com documento.' Opcional: no texto do post, trocar 'sem lista de CPF' por 'sem planilha de CPF para liberar o preço'."
+    },
+    {
+      "descricao": "Falta resposta pronta para o torcedor que reclamar da taxa ('a diretoria faz caixa em cima do sócio'). O Reels chega também à arquibancada.",
+      "gravidade": "baixa",
+      "criterio": "objetivo",
+      "evidencia": "t021.0-t024.0 ('8 A 10% NO CAIXA DA TORCIDA') + t025.5 ('agora é receita'); entrega.md, Notas para quem responde comentários",
+      "correcao": "Acrescentar em entrega.md: 'A taxa aparece antes de pagar, é igual para todos, e o que sobra vai para o caixa da torcida (caravana, bandeirão, sede), que a diretoria presta contas no painel.' Usar só o que for verdade no produto."
+    }
+  ],
+  "riscos": [
+    "Gancho (0-2,5 s, t002.5): placas cinza em pé, na névoa e no escuro, podem lembrar lápides por um instante. 'Cemitério' é provocação comum entre torcidas. Medir a taxa de pulo nos 3 s. Se ficar abaixo do esperado, uma luz de refletor mais quente ou uma placa azul mais cedo resolve.",
+    "Arquibancada em azul e amarelo (t025.5): são as cores da marca, mas torcedor de rival de clube azul e amarelo pode ler como cor de clube. É risco baixo e não pede mudança.",
+    "No meio do giro (t026.5), a placa amarela na sombra fica cor de mostarda (#8A7008 aprox.). A matiz ainda é amarela, não verde, mas em tela ruim pode puxar para oliva. Quem decide é o motion.",
+    "A licença comercial da ElevenLabs (voz) está pendente com o dono. Não é critério desta cadeira, mas impede publicar.",
+    "Não confirmei de forma independente se existe uma torcida real chamada 'Guarda Violeta'. Confio na busca registrada em 02-direcao-de-arte.md."
+  ],
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

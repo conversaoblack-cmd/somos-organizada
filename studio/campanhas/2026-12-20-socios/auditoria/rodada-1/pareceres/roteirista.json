@@ -1,0 +1,96 @@
+{
+  "avaliador": "roteirista",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Plano 6 (quadros 375–426): a legenda não pode cobrir o par de preços SOU SÓCIO R$ 120,00 × PÚBLICO R$ 150,00 (é a prova da fala). Antes da rodada 2, o pacote precisa ser refeito com os quadros no tempo certo (os PNG estão ≈0,45 s adiantados em relação ao rótulo, e o quadro 0, que é a miniatura do gancho, ficou fora).",
+  "evidencias_usadas": [
+    "auditoria/rodada-1/pacote.md",
+    "auditoria/rodada-1/qc.json",
+    "studio/auditoria/rubrica.md",
+    "studio/docs/jurisprudencia-do-dono.md",
+    "01-briefing.md",
+    "03-copy.md",
+    "revisao/rodada-5/barra.md",
+    "revisao/rodada-5/cortes.txt",
+    "revisao/rodada-5/evidencias/evidencias.json",
+    "revisao/rodada-5/evidencias/folha.png",
+    "frames/t000.0.png", "frames/t000.5.png", "frames/t001.0.png", "frames/t003.0.png", "frames/t005.0.png",
+    "frames/t008.0.png", "frames/t010.5.png", "frames/t012.5.png", "frames/t013.0.png", "frames/t013.5.png",
+    "frames/t014.0.png", "frames/t015.5.png", "frames/t017.5.png", "frames/t020.0.png", "frames/t023.0.png",
+    "frames/t025.5.png", "frames/t031.0.png",
+    "audio/socios/tempos.json",
+    "audio/socios/falas.json",
+    "src/composicoes/socios/legenda.json",
+    "src/composicoes/socios/legenda.ts (para conferir as quebras de página e a legenda oculta, porque t013.5 está sem legenda com a voz falando)",
+    "src/composicoes/socios/tempos.ts linhas 95–124 (QUEBRAS_LEGENDA e LEGENDA_OCULTA, mesmo motivo)"
+  ],
+  "notas": {"gancho": 7.5, "clareza": 7.5},
+  "justificativa": {
+    "gancho": {
+      "natureza": "hipotese",
+      "texto": "Texto e voz dizem o mesmo e a pergunta tem autorrelevância ('a sua torcida'). A tensão de verdade, porém, só chega entre 2,3 e 3,5 s: é a 2ª pergunta ('E quantos são sócios?') com poucas placas acendendo em azul no meio de uma arquibancada cinza (t003.0). Essa é a melhor imagem da peça e se entende no mudo. Entre 0 e 1,5 s há só uma arquibancada cinza-escura parada e a pergunta 'Quantos torcedores a sua torcida tem?', que se responde com orgulho e não gera dor, perda nem número (t000.0, t000.5, t001.0). O loop fecha bem: a arquibancada toda acesa entre 25 e 27 s responde à pergunta do gancho.",
+      "por_que_nao_e_10": "Entre 0 e 1,5 s não há dor, perda nem promessa concreta com número, e não há interrupção de padrão (cor e movimento só a partir de ≈2,3 s). Também não vi o quadro 0, que é a miniatura no feed, porque o pacote começa em ≈0,45 s real.",
+      "metrica_que_confirma": "taxa de pulo e retenção nos 3 s (meta do briefing: ≥ 60%). Retenção ≥ 60% com pulo baixo derruba a minha nota. Se a curva cair antes de 2,3 s, ela se confirma."
+    },
+    "clareza": {
+      "natureza": "execucao",
+      "texto": "Cada plano tem uma ideia, a voz complementa a tela ('Sem ninguém correr atrás' sobre 'Você está em dia'; 'Acabou a lista de CPF' sobre 'Preço de sócio liberado') e a frase de impacto '8 A 10% / NO CAIXA DA TORCIDA' fica sozinha na tela por ≈3,1 s, sem legenda. No mudo, a peça se entende de ponta a ponta. Ritmo médio de 2,48 p/s (tempos.json). Há dois problemas médios. (1) No plano 6, a legenda cai em cima do par de preços, que é a prova da cena. (2) Dois trechos passam de 2,6 p/s: benefícios com 2,74 p/s (a 1ª frase tem 15 palavras em 4,7 s, ≈3,2 p/s) e ganho com 3,04 p/s. A página 'preço de sócio' (destaque da copy) fica completa por só ≈8 quadros. Ambos são atenuados porque a tela escreve a mesma informação em tamanho grande logo depois.",
+      "por_que_nao_e_10": "A legenda cobre o preço no plano 6 e dois trechos passam de 2,6 p/s, com a página-chave 'preço de sócio' completa por menos que o orçamento de leitura. Além disso, o 'custo' da virada nunca foi mostrado antes de virar 'receita'."
+    }
+  },
+  "pontos_fortes": [
+    "2ª pergunta do gancho com resposta visual imediata (poucas placas azuis numa arquibancada cinza, t003.0): lacuna e contraste que se entendem no mudo.",
+    "Payoff do gancho: a arquibancada que acende inteira (24,1–27,0 s) fecha o loop aberto em 3 s.",
+    "A voz complementa a tela e não lê o que está escrito: 'Sem ninguém correr atrás' × 'Você está em dia'; 'Acabou a lista de CPF' × 'Preço de sócio liberado'.",
+    "'8 A 10% / NO CAIXA DA TORCIDA' fica sozinha na tela ≈3,1 s, com a legenda oculta: frase de impacto com orçamento de leitura folgado.",
+    "Vocabulário da diretoria ('correr atrás', 'lista de CPF', 'caravana'): especificidade e autorrelevância sem rir do problema.",
+    "Frases curtas (≤ 15 palavras), legenda de ≤ 3 palavras sem caixa, toda fala escrita (legenda, tela ou logo).",
+    "CTA escrito na tela e reversão de risco verdadeira ('você só paga quando estiver no ar' = 'só paga depois de publicar')."
+  ],
+  "problemas": [
+    {
+      "descricao": "Entre 0 e 1,5 s não há dor, perda nem número, e não há interrupção de padrão: a arquibancada está cinza-escura e parada, com a 1ª pergunta (que se responde com orgulho). A tensão e a primeira cor só chegam com 'E quantos são sócios?' e as placas azuis, a partir do quadro 69 (2,3 s).",
+      "gravidade": "média",
+      "criterio": "gancho",
+      "evidencia": "t000.0, t000.5, t001.0 (real ≈0,45–1,45 s): fundo cinza sem cor nem evento, legenda 'Quantos torcedores' / 'a sua' / 'tem?'; t003.0: primeiras placas azuis",
+      "correcao": "Sem mexer na voz aprovada: (a) a partir do quadro 0, empurrão de câmera de 4% em 0–45 e refletores do estádio acendendo em 0–12 (o 1º quadro deixa de ser cinza chapado); (b) antecipar o acendimento das placas azuis do quadro 69 para o quadro 30, uma a uma (≈1 a cada 4 quadros), completando em ≈106 ('sócios?'). Assim o contraste 'muitos × poucos' aparece dentro de 1,5 s, durante a 1ª pergunta."
+    },
+    {
+      "descricao": "No plano 6, a legenda fica em cima do par de preços SOU SÓCIO R$ 120,00 × PÚBLICO R$ 150,00, que é a prova da fala 'preço de sócio'. O R$ 120,00 fica ilegível justamente quando a voz diz 'E o sócio paga preço…'.",
+      "gravidade": "média",
+      "criterio": "clareza",
+      "evidencia": "t012.5 (real ≈12,95 s): 'E o sócio' sobre 'R$ 120,00'; t013.0 (real ≈13,45 s): 'preço' sobre o mesmo cartão; só fica livre depois da rolagem do quadro 426–432 (t014.0)",
+      "correcao": "Quadros 375–426: começar o checkout já rolado como no quadro 432 (ou subir o conteúdo ≈410 px em 1080p). Os cartões SOU SÓCIO/PÚBLICO ficam em y ≈ 180–350 px, como em t015.5, e a legenda (y ≈ 1110–1180 px, posição fixa, H5) passa a cair sobre o resumo/Continuar."
+    },
+    {
+      "descricao": "Dois trechos passam de ~2,6 p/s: benefícios com 20 palavras em 7,3 s (2,74 p/s; a 1ª frase, 'E o sócio paga… direto no celular', tem 15 palavras em 4,7 s, ≈3,2 p/s) e ganho com 14 palavras faladas em 4,6 s (3,04 p/s). A página 'preço de sócio' (destaque da copy) dura 0,7 s e fica completa por ≈8 quadros. O take está em Speed 1,11, e a copy pedia 0,95. Atenuantes: '8 A 10% NO CAIXA DA TORCIDA' fica escrito 3,1 s e 'Preço de sócio liberado' tem macro de 2,4 s (17,2–19,6 s).",
+      "gravidade": "média",
+      "criterio": "clareza",
+      "evidencia": "tempos.json (benefícios 12,30–19,60 s, 20 palavras; ganho 19,60–24,20 s, 14 palavras); falas.json ('preço' 13,33 s, 'sócio' 13,77–14,03 s, 'em' 14,03 s); t013.5 (real ≈13,95 s) sem legenda, na troca de página",
+      "correcao": "Decisão do dono (copy e voz aprovadas): cortar 'direto no celular' da frase 4, que repete 'pelo celular' de 6 s, e regenerar só as falas 'benefícios' e 'ganho' em Speed 1,0. Estimativa: benefícios ≈6,9 s com 17 palavras (2,46 p/s), ganho ≈5,1 s (2,75 p/s, aceitável porque o número fica escrito), duração total ≈34,0 s, dentro do teto. Se o dono mantiver o take, não há correção de legenda possível sem quebrar a sincronia (H5)."
+    },
+    {
+      "descricao": "A virada 'O que era custo, agora é receita' vira um custo que a peça nunca mostrou nem nomeou (as tarifas do Pix/cartão, segundo a copy). Logo depois, 'você só paga quando estiver no ar' pode soar contraditório para um tesoureiro desconfiado ('se é receita, por que pago?').",
+      "gravidade": "baixa",
+      "criterio": "clareza",
+      "evidencia": "24,4–26,4 s ('O que era custo, agora é receita.') e 31,0–32,6 s ('Você só paga quando estiver no ar.'); nenhum plano anterior mostra custo",
+      "correcao": "Na peça, nada sem o dono. No texto do post, a 1ª linha depois do gancho responde 'custo de quê': 'A taxa de serviço paga as tarifas do Pix e do cartão; o que sobra, de 8 a 10%, fica no caixa' (já está no rascunho do 03-copy.md; subir para o começo)."
+    },
+    {
+      "descricao": "Os quadros do pacote estão ≈0,45 s (≈13 quadros) adiantados em relação ao rótulo: o PNG 'tX' mostra o vídeo em ≈X+0,45 s. Por isso o quadro 0 e os primeiros ≈0,45 s do gancho (a miniatura do feed) não estão nas evidências, e quem ler os rótulos vai achar que a legenda vem 0,5 s antes da voz.",
+      "gravidade": "baixa",
+      "criterio": "gancho",
+      "evidencia": "t009.5 já mostra o plano 5, mas o corte é no quadro 289 (9,63 s, cortes.txt); t014.0 já mostra a rolagem dos quadros 426–432 (14,2–14,4 s); t001.0 mostra 'tem?', mas a palavra começa em 1,50 s (falas.json); t000.5 mostra 'a sua' sem 'torcida' (0,93–1,13 s)",
+      "correcao": "Regerar evidencias/frames com seek exato pelo quadro (quadro N = N/30 s, primeiro PNG = quadro 0) e conferir com cortes.txt: o quadro 288 tem que estar no plano 4, e o 289 no plano 5."
+    }
+  ],
+  "riscos": [
+    "Estrutura: o problema (parte 2) só aparece implícito (poucas placas azuis) e o insight além do produto (over delivery) falta. A peça entrega produto, não um aprendizado que a diretoria leve sem cadastrar. Foi escolha da copy v2 aprovada pelo dono; registro, não pontuo.",
+    "O CTA não repete o gesto mostrado (o toque mostrado é do torcedor em 'Quero este plano'; o pedido é para a diretoria cadastrar) e não há 'link na bio' na tela. Fica com as cadeiras de cta.",
+    "O fechamento tem 6,9 s quase estáticos (27,0–33,9 s): pode puxar a retenção média para baixo, ainda que não afete cliques.",
+    "A arquibancada inteira acesa pode ser lida como 'todo torcedor vira sócio'. Está ancorada em 'agora é receita' (metáfora), mas é bom observar os comentários.",
+    "O estúdio não ouve: não julguei se 'de oito a dez por cento' soa embolado no take 2. A batucada e os SFX ainda esperam aprovação do dono.",
+    "Sem a correção dos quadros do pacote, outras cadeiras podem apontar uma dessincronia de legenda de 0,5 s que não existe no vídeo."
+  ],
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

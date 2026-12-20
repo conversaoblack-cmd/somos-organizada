@@ -1,0 +1,169 @@
+{
+  "avaliador": "motion-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Tirar a legenda de cima do texto do produto nos planos 3 e 6 (quadros 121–160 e 376–440) e trocar a janela nítida retangular das macros por um recorte que siga o componente, com a borda esfumada (quadros 239–289, 515–588, 588–630). Os dois itens são de execução e não pedem mudar a voz.",
+  "evidencias_usadas": [
+    "auditoria/rodada-1/pacote.md",
+    "revisao/rodada-5/evidencias/folha.png",
+    "revisao/rodada-5/evidencias/folha-zona.png",
+    "revisao/rodada-5/evidencias/onda.png",
+    "revisao/rodada-5/evidencias/evidencias.json",
+    "revisao/rodada-5/evidencias/frames/t000.0, t000.5, t001.0, t003.0, t003.5, t004.0, t004.5, t005.0, t005.5, t006.0, t006.5, t007.0, t007.5, t008.0, t009.0, t010.0, t012.0, t012.5, t013.0, t014.0, t015.0, t016.5, t017.0, t018.5, t019.5, t020.5, t021.0, t022.0, t023.5, t024.0, t024.5, t025.5, t026.0, t026.5, t027.0, t027.5, t029.5, t031.0, t033.0",
+    "revisao/rodada-5/barra.md",
+    "revisao/rodada-5/qc.json",
+    "revisao/rodada-5/cortes.txt",
+    "revisao/rodada-5/vazio.txt",
+    "revisao/rodada-5/parado.txt",
+    "revisao/rodada-5/cintila.txt",
+    "revisao/rodada-5/evid.log",
+    "audio/socios/tempos.json",
+    "audio/socios/mix.json",
+    "audio/socios/SOM.md",
+    "src/composicoes/socios/legenda.json (busca de palavras: Quantos, E, deixa, receita, Cadastre, Você, no ar.)",
+    "src/composicoes/socios/tempos.ts (para contestar o quadro do toque e dos planos)",
+    "src/composicoes/socios/PlanosProduto.tsx e MacroTela.tsx (só a busca por 'toque' e 'janela': duração da bolinha de toque e máscara da janela)",
+    "scripts/evidencias.mjs (linha 65: filtro fps com round=down, para contestar o quadro de cada tNNN)",
+    "campanhas/2026-12-20-socios/01-briefing.md",
+    "campanhas/2026-12-20-socios/02-direcao-de-arte.md",
+    "campanhas/2026-12-20-socios/portao-visual/LEIA.md",
+    "docs/jurisprudencia-do-dono.md",
+    "docs/decisoes.md (16/10 e 20/12)",
+    "marca/marca.md (busca: logo, verde, Archivo)",
+    "marca/logos/icone.svg",
+    "auditoria/rubrica.md"
+  ],
+  "notas": {"gancho": 7.0, "visual": 7.0, "fidelidade": 8.5, "tecnica": 8.0},
+  "justificativa": {
+    "gancho": {
+      "natureza": "hipotese",
+      "texto": "A pergunta 'Quantos torcedores a sua torcida tem?' fala direto com a diretoria, e a legenda diz o mesmo que a voz (t000.0 = q14 'Quantos torcedores'; t000.5 = q29 'a sua'). A imagem de 0 a 2,8 s é uma arquibancada cinza, dessaturada e escura, que só sobe devagar. q14 e q29 são quase o mesmo quadro, e nada acontece até as placas azuis acenderem no q86 (t002.5–t003.0). A resposta visual (os poucos sócios) é boa, mas chega aos 2,9 s, quando o polegar já decidiu. Em 0–1,5 s não há dor, perda nem promessa concreta, só a pergunta.",
+      "por_que_nao_e_10": "O quadro de 0,5 s e o de 1,0 s não param o polegar: são um campo cinza de baixo contraste, sem herói e sem cor. A dor ('poucos são sócios') só aparece em q86–106.",
+      "metrica_que_confirma": "Taxa de pulo e retenção nos 3 s. Com retenção ≥ 60% (meta do briefing) a nota sobe para 7,5–8; abaixo de 45%, cai para ≤ 6."
+    },
+    "visual": {
+      "natureza": "execucao",
+      "texto": "Os três capítulos do mundo da marca são próprios e de nível publicitário: as placas azuis acendendo (t003.0), a onda amarela que sobe (t024.5), o bandeirão em faixas com os refletores (t025.5–t026.0) e as placas que viram e formam a grade 2×2 do logo (t026.5–t027.5). Não poderiam ser de outra marca. O miolo de produto (4,0–21,0 s, metade da peça) cai em linguagem genérica de interface: um celular sobre preto com deriva lenta, e macros cuja janela nítida forma uma caixa retangular visível. A legenda passa por cima do texto do app em 5 quadros. O '8 A 10%' é tipografia boa sobre preto chapado, num plano só. O fechamento é um cartão plano e parado por 6,4 s, com 75–87% do quadro vazio. A direção de arte do conceito foi aprovada pelo dono (arquibancada e assinatura A); macros e celular ficaram 'a aprovar' no portão.",
+      "por_que_nao_e_10": "Há um problema alto (legenda sobre texto essencial do produto) e vários médios (caixa retangular nas macros, deriva sem motivo no plano 3, carteirinha irreconhecível, fechamento chapado, gancho inerte). Só o gancho e os capítulos finais têm 3 planos de profundidade e luz com motivo."
+    },
+    "fidelidade": {
+      "natureza": "execucao",
+      "texto": "Avaliei só a marca visual. A paleta é azul #2E6BFF e amarelo #FFCC00, e não vi verde em nenhum quadro (as telas do app são roxas, da torcida fictícia). O logo 2×2 está certo, na ordem azul, amarelo / amarelo, branco-gelo, com quadrados arredondados conforme marca/logos/icone.svg (t029.5). Archivo Black está em '8 A 10%', 'NO CAIXA DA TORCIDA', logotipo e CTA; a legenda usa Archivo pesada. O amarelo do caixa está certo no número e na onda. H4 é cumprida: nenhum rótulo ou assinatura antes do fechamento.",
+      "por_que_nao_e_10": "O roxo da Guarda Violeta domina de q112 a q630 (cerca de 50% da peça), e azul e amarelo da marca somem do quadro nesse trecho (média). O amarelo também serve de destaque genérico de legenda ('torcedores', 'sozinha', 'CPF'), o que dilui a semântica 'amarelo = o que entra'; 'CPF' é o problema e sai em amarelo (baixa)."
+    },
+    "tecnica": {
+      "natureza": "execucao",
+      "texto": "O QC passa limpo: 10/10, 1080×1920, 30 fps, −14,1 LUFS, −1,5 dBTP, sem preto nem congelado. Os cues de som caem nos eventos do mix.json: cliques em 87–105 com as placas acendendo em 86–106, giros em 113–119 e 794–801 nas assinaturas, toque em 228 e golpe em 982 depois de 'no ar.' (voz termina em 978). A legenda fica na zona essencial em todos os quadros (x 120–766, topo y≈1090). Na leitura de motion há quatro problemas. Leitura curta: o card do caixa fica 1,4 s para 6 palavras (precisa 2,3 s), e a frase da mensalidade fica nítida 1,1 s (janela larga 1,67 s) para 5 palavras (precisa 2,0 s). A bolinha de toque dura 0,63 s (q225–244) e não aparece em nenhum quadro da folha. Os preços do plano 6 têm maiúscula de ≈28–32 px. Há um vaivém no q113, no meio do giro.",
+      "por_que_nao_e_10": "O estúdio não ouve áudio e a batucada e os SFX ainda não foram aprovados pelo dono, então desconto a parte sonora que não pude julgar. Somam-se os problemas médios de leitura (tempo e tamanho) e o toque curto."
+    }
+  },
+  "pontos_fortes": [
+    "Conceito visual próprio e coerente: placas apagadas = torcedores, azuis = sócios (t003.0, q104), onda amarela = caixa (t024.5, q749), placas que viram e formam o logo (t026.5→t027.5, q809→q839). Passa no teste de troca de marca nos capítulos.",
+    "A costura do '8 A 10%' é bem feita: o painel escurece e o número nasce no lugar do valor (t020.5→t021.0, q629→q644). 'NO CAIXA DA TORCIDA' entra com máscara de revelação (t022.0, q674), e o número sobe para dar lugar a ela (t023.5).",
+    "A corrente sempre para cima (cortes secos ↑, onda ↑, número ↑) dá unidade de direção aos cortes.",
+    "Legenda limpa e constante: sem caixa, ≤ 3 palavras, x 120 / y 1090, dentro da zona em todos os quadros e oculta durante a frase de impacto e o CTA.",
+    "Som casado à imagem quadro a quadro (mix.json × tempos.ts) e master dentro do alvo (−14,1 LUFS, −1,5 dBTP)."
+  ],
+  "problemas": [
+    {
+      "descricao": "A legenda cobre texto essencial do app (dois sistemas de texto no mesmo ponto, H1/H5). 'qualquer' sobre 'Sócio Mensal / O jeito mais fácil…'; 'qualquer torcedor' sobre o botão 'Quero este plano' (botão em y≈1170–1256); 'E o sócio' e 'preço' sobre 'SOU SÓCIO R$ 120,00' justo quando a voz diz 'preço de sócio'; 'em todo' sobre 'Ingresso 1 · Sócio / Taxa de serviço (10%)'.",
+      "gravidade": "alta",
+      "criterio": "visual",
+      "evidencia": "t004.0 (q134), t004.5 (q149), t012.5 (q389), t013.0 (q404), t014.0 (q434)",
+      "correcao": "Plano 3: termine a rolagem da página durante o giro (q112–128), para que de q121 em diante o vão entre os cards 'Sócio Mensal' e 'Sócio Anual' (y≈1130–1165, como em q164) já esteja na faixa da legenda. Plano 6: de q376 a q515, ponha a gravação já rolada no estado de q464 (SOU SÓCIO / PÚBLICO em y≈180–350 e o aviso em y≈385–590) e suba o celular ~120 px, de modo que a faixa da legenda (y 1080–1200) caia sobre 'Quantidade / Máx. 6 por compra', que não é essencial. Critério de aceite: nenhum glifo da legenda a menos de 16 px de texto do app."
+    },
+    {
+      "descricao": "A janela nítida das macros aparece como caixa retangular de cantos vivos ('sombra quadrada') e corta o componente. No plano 4, a faixa escura atrás de 'será cobrada automaticamente no / cartão.' começa no meio da frase. No plano 7, a janela corta o card 'Preço de sócio liberado' na horizontal, com a 3ª linha borrada e borda dura à direita (x≈950). No plano 8, um retângulo mais claro que o fundo envolve o card arredondado 'Taxa de serviço (caixa)', com uma faixa clara acima do topo do card.",
+      "gravidade": "media",
+      "criterio": "visual",
+      "evidencia": "t008.0 (q254), t017.0 (q524), t018.5 (q569), t019.5 (q599), t020.5 (q629)",
+      "correcao": "Na MacroTela, use uma janela com o raio do próprio card (raio da captura × f, ≈ 24–36 px no quadro) e pluma ≥ 40 px nos 4 lados. Iguale o brilho do contexto ao da janela na borda (diferença de luma ≤ 2) e não corte componente ao meio: plano 7 com o card inteiro (3 linhas), plano 8 com o card inteiro ou só a linha '(caixa) R$ 1.228,50'. No plano 4, use uma janela que comece em 'A mensalidade' (2 linhas em x 120–960)."
+    },
+    {
+      "descricao": "Tempo de leitura abaixo da régua (palavras × 0,3 + 0,5). O card 'Taxa de serviço (caixa) R$ 1.228,50' (6 palavras, precisa 2,3 s) fica 1,4 s (q588–630). 'será cobrada automaticamente no cartão.' (5 palavras, precisa 2,0 s) fica nítida 1,1 s (q256–289), ou 1,67 s contando a janela larga desde q239, e ainda divide a atenção com a legenda.",
+      "gravidade": "media",
+      "criterio": "tecnica",
+      "evidencia": "t019.5 (q599), t020.5 (q629), t007.5 (q239), t008.0 (q254), t009.0 (q284)",
+      "correcao": "Plano 8: comece já empurrado no valor (empurra8 em q588–596 em vez de 614–621), com só '(caixa) R$ 1.228,50' nítido (3 palavras = 1,4 s, cabe). Plano 4: chegue na janela final em q245 (Z de 6 quadros em vez de 17), dando 1,5 s de frase parada."
+    },
+    {
+      "descricao": "O único gesto do produto (o toque em 'Quero este plano') dura 19 quadros (q225–244, 0,63 s, abaixo de 1,5 s) e fica escondido na troca de plano: não aparece em nenhum quadro da folha (t007.0 = q224 ainda sem dedo; t007.5 = q239 já é o plano 4).",
+      "gravidade": "media",
+      "criterio": "visual",
+      "evidencia": "t007.0 (q224), t007.5 (q239); PlanosProduto.tsx ToqueDedo (toque−3 a toque+16); tempos.ts toque3 = 228",
+      "correcao": "Mostre o dedo chegando 1 s antes e sem sobrar depois do toque. A bolinha entra em q186, afunda no toque em q216 (pausa depois de 'lugar') e some até q231 (45 quadros = 1,5 s). Mova o SFX 'toque' do mix.json para q216 e o zoom3De para q217."
+    },
+    {
+      "descricao": "O celular fica 2,5 s esperando o toque, só com a deriva lenta ('flutuar' sem motivo). 'pelo celular, de qualquer lugar' não ganha imagem.",
+      "gravidade": "media",
+      "criterio": "visual",
+      "evidencia": "t005.0 (q164) a t007.0 (q224): mesmo enquadramento, cabeçalho de y≈236 para 222",
+      "correcao": "Troque a deriva por um movimento com motivo: push de 1,00× para 1,15× centrado no botão 'Quero este plano' entre q150 e q216, com ease-in que vira o Z. Alternativa: adiante o toque para a pausa q194–200 e mostre um passo real da adesão até q228."
+    },
+    {
+      "descricao": "O gancho é visualmente inerte. A arquibancada é cinza, dessaturada e escura, com q14 e q29 praticamente iguais. A névoa e o refletor do gancho mal se leem, e o 1º evento visual (as placas azuis) só chega em q86.",
+      "gravidade": "media",
+      "criterio": "gancho",
+      "evidencia": "t000.0 (q14), t000.5 (q29), t001.0 (q44), t002.5 (q89)",
+      "correcao": "q0–45: refletor de cima com cone visível na névoa sobre as fileiras da frente (luma do herói ≥ 2× a do fundo). Em q30 (palavra 'torcedores'), uma placa perto da câmera acende em azul; as outras seguem em q86–106."
+    },
+    {
+      "descricao": "No plano 5 (2,9 s), a carteirinha não se reconhece: é uma linha nítida 'Você está em dia' sobre uma tela cinza borrada (saturação 0), sem QR nem 'Sócio oficial', com 68–73% de área vazia.",
+      "gravidade": "media",
+      "criterio": "visual",
+      "evidencia": "t010.0 (q314), t012.0 (q374); vazio.txt 9,75–12,25 s",
+      "correcao": "Use uma janela em q289–375 que inclua o topo da carteirinha ('Sócio oficial' + QR + 'Você está em dia'), com saturação do contexto ≥ 0,6, para o objeto se ler como carteirinha."
+    },
+    {
+      "descricao": "O fechamento é chapado e parado: um só plano 2D por 6,4 s (q825–1018), com 75–87% do quadro vazio. A arquibancada some, e a garantia ('você só paga quando estiver no ar') só aparece na legenda e não fica no pouso.",
+      "gravidade": "media",
+      "criterio": "visual",
+      "evidencia": "t027.5 (q839) a t033.0 (q1004); vazio.txt 27,75–33,75 s",
+      "correcao": "Deixe a arquibancada acesa desfocada atrás do logo (2º plano, luma ≤ 25) e um push de 1,00 para 1,04 entre q840 e q1000. Escreva 'VOCÊ SÓ PAGA QUANDO ESTIVER NO AR' em Archivo 44 px sob o CTA a partir de q929, até o pouso."
+    },
+    {
+      "descricao": "Contraste da legenda sobre a arquibancada amarela: 'era custo' em branco sobre placas amarelas e 'receita' em amarelo sobre placas amarelas e azuis, sustentadas só pelo halo.",
+      "gravidade": "baixa",
+      "criterio": "visual",
+      "evidencia": "t024.5 (q749), t025.5 (q779), t026.0 (q794)",
+      "correcao": "Entre q733 e q806, deixe 'receita' em branco (sem o destaque amarelo sobre o fundo amarelo) e reforce o halo das letras (opacidade 0,85, raio 10 px), sem escurecer o quadro (decisão do dono de 20/12)."
+    },
+    {
+      "descricao": "O roxo da torcida fictícia domina 4,0–21,0 s (cerca de 50% da peça), e o azul e o amarelo da marca não aparecem nesse trecho. Quem assiste pode associar o roxo à Somos Organizada.",
+      "gravidade": "media",
+      "criterio": "fidelidade",
+      "evidencia": "t004.0 (q134) a t020.5 (q629), na folha.png",
+      "correcao": "Sem mexer na tela do app: luz de recorte azul #2E6BFF atrás do celular nos planos 3 e 6 (≈ 15% de intensidade na borda do aparelho) e a placa azul da assinatura deixando o verso azul visível até o celular assentar (q112–136)."
+    },
+    {
+      "descricao": "O amarelo é usado como destaque genérico de legenda ('torcedores', 'sócios?', 'sozinha', 'CPF'), o que dilui a semântica 'amarelo = o que entra para a torcida'. 'CPF' (o problema) sai em amarelo.",
+      "gravidade": "baixa",
+      "criterio": "fidelidade",
+      "evidencia": "t000.0 (q14), t009.0 (q284), t018.5 (q569)",
+      "correcao": "Mantenha uma só cor de destaque (H5), mas restrita às palavras de ganho ('receita', 'caixa', 'sócio'). Tire o destaque de 'CPF' e de 'torcedores' (narracao.json, marcação **…**)."
+    },
+    {
+      "descricao": "No plano 6, os preços que provam o benefício (SOU SÓCIO R$ 120,00 × PÚBLICO R$ 150,00) aparecem com maiúscula de ≈28–32 px num celular girado, abaixo dos 40 px de H3.",
+      "gravidade": "baixa",
+      "criterio": "tecnica",
+      "evidencia": "t014.0 (q434), t015.0 (q464), t016.5 (q509); barra.md B4 'no limite'",
+      "correcao": "Aumente o celular do plano 6 de 780 para ~900 px de largura de tela entre q420 e q515, ou adiante o Z do plano 7 para levar os preços a ≥ 40 px."
+    },
+    {
+      "descricao": "Vaivém de luma no q113, no meio do giro da 1ª assinatura, que não é corte seco.",
+      "gravidade": "baixa",
+      "criterio": "tecnica",
+      "evidencia": "cintila.txt [113]; t003.5 (q119) mostra o giro em andamento",
+      "correcao": "Confira q111–115 quadro a quadro. Se for a troca de face da placa, faça a transição da face em 2 quadros (mistura) em vez de 1."
+    }
+  ],
+  "riscos": [
+    "Os rótulos das evidências estão deslocados. scripts/evidencias.mjs usa fps=2:round=down, que guarda o ÚLTIMO quadro de cada meio segundo: tNNN.N mostra o quadro 15×(2·NNN.N)+14, cerca de 0,47 s depois do rótulo (t007.5 = q239, primeiro quadro do plano 4; t020.5 = q629, um quadro antes de o painel escurecer). O quadro 0,0 s não está no pacote. Toda cadeira que citar 'o quadro de 0,5 s' está vendo ~1,0 s. Correção: extrair com select='not(mod(n\\,15))' e -vsync 0.",
+    "O estúdio não ouviu o áudio: batucada, SFX e o plano comercial da ElevenLabs ainda estão com o dono. A margem voz × música cai para 8,3 dB na virada do custo e 7,4 dB no fechamento com o golpe (barra.md B9).",
+    "barra.md B3, B4 e B6 não foram remedidos na rodada 5 ('sem mudança desde a rodada 4'). O crítico da rodada 4 pediu volta à direção de arte em itens que seguem iguais (carteirinha com QR, macros maiores).",
+    "O quadro final não diz onde agir ('link na bio'); no mudo, o CTA depende do texto do post (cta é de outras cadeiras, mas afeta o teste do mudo).",
+    "Macros, celular de marca e Z cruzando o corte ficaram 'a aprovar' no portão visual (portao-visual/LEIA.md). Se o dono reprovar, os planos 3–8 mudam."
+  ],
+  "argumento_contra_meu_veredito": "Daria para VETAR. O veto da cadeira vale para 'texto essencial ilegível', e o texto que prova o benefício (SOU SÓCIO R$ 120,00) está coberto pela legenda justo quando a voz diz 'preço de sócio' (q389–404). O card que prova o dinheiro no caixa fica 1,4 s para 2,3 s de leitura. Na prática, no mudo, as duas provas centrais do produto não se leem no momento em que importam. Mantive APROVA COM CONDIÇÃO porque os mesmos preços ficam legíveis de q420 a q515 (≈3,2 s, acima dos 2,6 s exigidos) e de novo na macro do plano 7, e o '8 A 10% NO CAIXA DA TORCIDA' carrega a mensagem do caixa por 2,8 s. O texto essencial chega a ser lido, mas tarde e com esforço.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

@@ -1,0 +1,107 @@
+{
+  "avaliador": "produto-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Antes de publicar, o link da bio do @somosorganizada precisa apontar para https://somosorganizada.com.br/cadastro (passo 3 da entrega.md, ainda pendente). A rota existe: web/src/App.tsx:198. Sem esse link, o CTA leva a lugar nenhum e a condição vira veto.",
+  "evidencias_usadas": [
+    "auditoria/rodada-1/pacote.md",
+    "revisao/rodada-5/evidencias/folha.png",
+    "revisao/rodada-5/evidencias/evidencias.json",
+    "revisao/rodada-5/evidencias/frames/t004.0.png",
+    "revisao/rodada-5/evidencias/frames/t004.5.png",
+    "revisao/rodada-5/evidencias/frames/t005.0.png",
+    "revisao/rodada-5/evidencias/frames/t006.5.png",
+    "revisao/rodada-5/evidencias/frames/t007.0.png",
+    "revisao/rodada-5/evidencias/frames/t007.5.png",
+    "revisao/rodada-5/evidencias/frames/t008.5.png",
+    "revisao/rodada-5/evidencias/frames/t010.5.png",
+    "revisao/rodada-5/evidencias/frames/t012.5.png",
+    "revisao/rodada-5/evidencias/frames/t013.0.png",
+    "revisao/rodada-5/evidencias/frames/t014.0.png",
+    "revisao/rodada-5/evidencias/frames/t015.5.png",
+    "revisao/rodada-5/evidencias/frames/t017.5.png",
+    "revisao/rodada-5/evidencias/frames/t019.5.png",
+    "revisao/rodada-5/evidencias/frames/t020.5.png",
+    "revisao/rodada-5/evidencias/frames/t023.0.png",
+    "revisao/rodada-5/evidencias/frames/t031.0.png",
+    "revisao/rodada-5/barra.md",
+    "src/composicoes/socios/tempos.ts",
+    "src/composicoes/socios/telas.ts",
+    "src/composicoes/socios/legenda.json (busca: sócios, Agora, qualquer, lugar)",
+    "public/socios/telas/socio-planos-origem.json",
+    "public/socios/telas/socio-adesao-cartao-origem.json",
+    "public/socios/telas/socio-carteirinha-origem.json",
+    "public/socios/telas/socio-ingresso-origem.json",
+    "public/socios/telas/diretoria-caixa-origem.json",
+    "campanhas/2026-12-20-socios/01-briefing.md",
+    "campanhas/2026-12-20-socios/entrega.md",
+    "conhecimento/verdade-do-produto.md",
+    "docs/jurisprudencia-do-dono.md",
+    "auditoria/rubrica.md",
+    "produto (para conferir fatos): web/src/modulos/admin/VisaoGeral.tsx:333, web/src/modulos/publico/CheckoutSocio.tsx:329, web/src/modulos/conta/Carteirinha.tsx:671, web/src/modulos/publico/CheckoutIngresso.tsx:347, web/src/modulos/admin/Eventos.tsx:613-616, web/src/App.tsx:198"
+  ],
+  "notas": {"clareza": 8.5, "fidelidade": 9.0, "cta": 8.0},
+  "justificativa": {
+    "clareza": {
+      "natureza": "execucao",
+      "texto": "O caminho do torcedor dá para seguir no mudo: página da torcida com os planos, toque em 'Quero este plano' (quadro 228), 'Agora você é sócio!' com 'será cobrada automaticamente no cartão', 'Você está em dia', compra com SOU SÓCIO R$ 120,00 × PÚBLICO R$ 150,00, 'Preço de sócio liberado' e o card 'Taxa de serviço (caixa)' da diretoria. É uma ideia por plano e a ordem é a do produto. Quem paga a taxa aparece na própria tela ('+ R$ 3,00 de taxa de serviço' em t005.0; 'Taxa de serviço (10%) R$ 12,00' em t015.5).",
+      "por_que_nao_e_10": "Durante 'E o sócio paga preço...' (t012.5–t013.0, cerca de 1 s) a legenda fica em cima de 'R$ 120,00' do card SOU SÓCIO, o número que a frase está vendendo, e em t014.0 cobre 'Ingresso 1 · Sócio / Taxa de serviço (10%)'. A adesão pula do toque direto para o sucesso, sem sinal dos passos que existem no meio. O 'Você está em dia' aparece solto, sem QR nem 'Sócio oficial', e o diretor leigo não reconhece ali uma carteirinha."
+    },
+    "fidelidade": {
+      "natureza": "execucao",
+      "texto": "Todas as telas são do produto real, gravadas no ambiente local de demonstração, e os 5 origem.json citam gravar-produto.mjs, commit e semente. Conferi no código os textos de cada macro: 'Taxa de serviço (caixa)' + 'Total arrecadado' (VisaoGeral.tsx:333-337), 'A mensalidade será cobrada automaticamente no cartão.' (CheckoutSocio.tsx:329), 'Você está em dia' (Carteirinha.tsx:671) e 'Preço de sócio liberado' (CheckoutIngresso.tsx:347). Nada do que é 'Comunicável: Não' aparece: sem preço de plano da plataforma, sem limite de plano, sem domínio, sem painel da equipe, sem portaria e sem frase de offline. Não aparece 'Fúria Jovem' nem clube real. As faixas 'Ambiente de teste da Pagar.me' e 'Ambiente de teste: nenhuma cobrança real' foram escondidas na gravação ('ocultado' em todos os origem.json) e não aparecem em nenhum quadro. Não há rótulo nem assinatura antes do fechamento (H4). Os números batem entre si: 10% de R$ 30 = R$ 3, de R$ 120 = R$ 12, total R$ 132. E 'em todo evento' é verdade porque todo evento tem o campo valorSocio (Eventos.tsx:613-616).",
+      "por_que_nao_e_10": "Há elisão e estilização sobre a tela real. O toque leva direto ao sucesso e esconde os passos da adesão (conta, endereço, cartão). O macro do plano 5 tira a cor do contexto (saturação 0, barra B12), então a carteirinha não aparece com as cores que tem no produto. O card mostra a taxa bruta (10%) enquanto a voz fala em 8 a 10% líquidos: é coerente com C2 e com o rótulo do próprio produto, mas o número da tela não é a mesma coisa que a frase. Detalhe de procedência: a gravação dos planos é do commit 70827c1 e as outras são do da158db."
+    },
+    "cta": {
+      "natureza": "hipotese",
+      "texto": "É um passo só ('Cadastre sua torcida'), escrito na tela e dito pela voz, com uma oferta verdadeira ('você só paga quando estiver no ar' = só paga depois de publicar; verdade-do-produto, linha 23). O destino /cadastro existe (App.tsx:198, botões da Landing).",
+      "por_que_nao_e_10": "O vídeo não diz para onde ir: não tem 'link na bio' nem endereço na tela ou na voz, e isso só aparece no texto do post. O gesto pedido (cadastrar a torcida) também não é o gesto mostrado (a adesão do torcedor), então o diretor leigo não vê o primeiro passo dele. E o link da bio ainda está pendente na entrega.md.",
+      "metrica_que_confirma": "cliques no link da bio ≥ 1% das contas alcançadas e cadastros de torcida nos 7 dias (pergunta 'como conheceu'). Se a retenção média passar de 50% e os cliques ficarem abaixo de 1%, a nota cai: a peça segurou o público e o CTA não converteu."
+    }
+  },
+  "pontos_fortes": [
+    "As telas são todas do produto real, com procedência completa nos origem.json, e o fluxo segue a ordem que o produto permite: planos → toque → sucesso → carteirinha → compra com preço de sócio → caixa da diretoria.",
+    "A taxa de 10% paga pelo torcedor está visível na própria tela antes da afirmação '8 a 10% no caixa' ('+ R$ 3,00 de taxa de serviço', 'Taxa de serviço (10%) R$ 12,00'). Isso sustenta a frase sem inventar estado.",
+    "Os macros isolam frases reais que dizem o mesmo que a voz: 'será cobrada automaticamente no cartão' em 'se cobra sozinha', 'Preço de sócio liberado' em 'Acabou a lista de CPF', 'Taxa de serviço (caixa)' em 'cada pagamento deixa'.",
+    "Não aparece rótulo, assinatura, aviso de teste, clube real, preço da plataforma nem frase de offline ou portaria."
+  ],
+  "problemas": [
+    {
+      "descricao": "A legenda cobre o preço de sócio no momento em que a voz fala dele. 'E o sócio' e 'preço' ficam em cima de 'R$ 120,00' do card SOU SÓCIO, e 'em todo' em cima de 'Ingresso 1 · Sócio / Taxa de serviço (10%)'.",
+      "gravidade": "média",
+      "criterio": "clareza",
+      "evidencia": "t012.5, t013.0, t014.0 (rótulos do pacote; os quadros reais caem cerca de 0,4 s depois, ver riscos). Plano 6, quadros 375–420.",
+      "correcao": "Plano 6 (quadros 375–420): suba o celular cerca de 180 px no quadro de 1080×1920, para que a linha 'SOU SÓCIO / R$ 120,00' fique acima de y ≈ 1000 e a legenda (fixa, H5, linha em y ≈ 1130) caia no aviso ou no espaço entre os cards. Outra saída: comece a gravação com a página já rolada até o estado de t015.5, com o resumo 'Total R$ 132,00' abaixo da legenda. Confira no quadro 400 que 'R$ 120,00' e 'R$ 150,00' ficam livres."
+    },
+    {
+      "descricao": "A adesão salta do toque em 'Quero este plano' direto para 'Agora você é sócio!', sem nenhum sinal de que há passos no meio (conta, endereço, cartão). O leigo pode entender 'um toque e virou sócio'. Não é caminho errado (a ordem está certa), mas comprime o que o produto faz.",
+      "gravidade": "baixa",
+      "criterio": "clareza",
+      "evidencia": "t007.0 → t007.5/t008.0; toque no quadro 228, corte no 239 (tempos.ts).",
+      "correcao": "Sem mexer na voz: entre os quadros 229 e 239, passe 3 a 4 quadros de 'adesao-conta.png' ou 'adesao-pronto-para-assinar.png' (já gravados, em socio-planos-origem.json e socio-adesao-cartao-origem.json) dentro do Z, como um flash da sequência. Ou aceite a elisão e registre a decisão."
+    },
+    {
+      "descricao": "O 'Você está em dia' aparece solto, sem QR e sem 'Sócio oficial', e o contexto em cinza. O diretor não reconhece a carteirinha, que é parte do objetivo do briefing ('carteirinha no celular').",
+      "gravidade": "baixa",
+      "criterio": "clareza",
+      "evidencia": "t010.5 (plano 5, quadros 289–375)",
+      "correcao": "Plano 5: comece em 'carteirinha.png' (com QR e 'Sócio oficial', print de socio-carteirinha-origem.json) por cerca de 20 quadros (289–309) e entre no macro 'carteirinha-em-dia-6x.png' em 'todo mês', ou deixe o contexto com saturação de cerca de 0,6, como nos outros macros (B12), para o QR roxo aparecer desfocado."
+    },
+    {
+      "descricao": "O CTA no vídeo não diz onde cadastrar: sem 'link na bio' e sem endereço. O link da bio para /cadastro ainda está pendente (entrega.md, passo 3).",
+      "gravidade": "média",
+      "criterio": "cta",
+      "evidencia": "t029.0–t033.0 (fechamento, quadros 810–1018); entrega.md, 'Para publicar', item 3.",
+      "correcao": "Obrigatório: link da bio = https://somosorganizada.com.br/cadastro antes de publicar. Recomendado: no fechamento, a partir do quadro 929 ('você só paga…'), uma linha pequena 'LINK NA BIO' abaixo de 'CADASTRE SUA TORCIDA' (Archivo, branco 70%). Não use o domínio por extenso, para não competir com o logo."
+    }
+  ],
+  "riscos": [
+    "Os quadros de evidência parecem estar cerca de 0,4 s (12 a 14 quadros) depois do rótulo, o que infiro pelas evidências. A legenda 'qualquer' (startMs 4467, adiantada 2 quadros = 4,40 s) já está em t004.0. 'sócios' (2967 ms) está em t002.5. O '8 A 10%' (numeroEntra 635 = 21,17 s; o painel só termina de escurecer em 640) já está inteiro em t021.0. 'Agora você é sócio!' aparece em t007.5, embora o toque seja no quadro 228 (7,6 s). Isso não é defeito do vídeo, mas as cadeiras que citarem o quadro pelo rótulo do pacote vão errar o número do quadro. Confira o gerador de evidências.",
+    "Leitura literal da minha definição: 'nome da torcida de exemplo na tela é problema'. 'GUARDA VIOLETA' aparece no cabeçalho real do site (t004.0–t007.0, t012.5). Tratei como dado fictício dentro da tela real (H4 proíbe rótulo sobreposto, não os dados do produto; o pacote e o briefing preveem a Guarda Violeta). Se o dono ler diferente, a correção exige mexer na tela real, o que bate de frente com H7.",
+    "'Kit de boas-vindas', 'Voto nas assembleias', '2 meses grátis' e 'Prioridade nas caravanas' são benefícios escritos pela diretoria fictícia, e o espectador pode tomar por recurso da plataforma. Quem responde comentários deve saber disso (vale acrescentar às notas da entrega.md).",
+    "A entrega.md ainda cita o render 3 (socios-r3.mp4). Se alguém subir o arquivo errado para o Drive, o que vai publicado não é o que a mesa avaliou.",
+    "As gravações vêm de dois commits do produto (70827c1 nos planos, da158db no resto). Se a tela de planos mudou entre eles, a peça mistura versões. Não vi diferença visível."
+  ],
+  "argumento_contra_meu_veredito": "Dá para defender o VETO por 'caminho errado'. O vídeo mostra um toque em 'Quero este plano' seguido de 'Agora você é sócio!', e no produto isso não acontece em um toque: a adesão tem 4 passos (conta, endereço com CEP, cartão). Pela letra da minha definição, 'ordem que o produto não permite' cobre exatamente mostrar um estado (sucesso) logo depois de um gesto que não leva a ele. Também dá para defender nota de CTA mais baixa (≤ 7), porque o vídeo, sozinho, não leva a lugar nenhum. Mantenho APROVA COM CONDIÇÃO porque a ordem mostrada é a do produto (plano antes de sucesso, sucesso antes de carteirinha), o corte é uma elisão de montagem com Z e sem continuidade de toque, e a voz diz 'vira sócio pelo celular', não 'em um toque'.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

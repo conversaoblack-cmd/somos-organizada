@@ -10,7 +10,7 @@
  *   onda.png                   forma de onda do áudio, com marcas de segundo
  *   evidencias.json            índice (tempos, arquivos, formato, zona usada)
  */
-import {existsSync, mkdirSync, readdirSync, rmSync, writeFileSync} from 'node:fs';
+import {existsSync, mkdirSync, rmSync, writeFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {fracao, rodar, sonda} from './lib/ff.mjs';
 import {formatoDoTamanho} from './lib/formatos.mjs';
@@ -60,18 +60,17 @@ export function evidencias(video, pasta, {passo = 0.5, largura = 540} = {}) {
   const tempos = [];
   for (let t = 0; t < duracao - 1e-6; t += passo) tempos.push(Number(t.toFixed(3)));
   const fpsSaida = 1 / passo;
-  rodar('ffmpeg', [
-    '-v', 'error', '-y', '-i', video,
-    '-vf', `fps=${fpsSaida}:start_time=0:round=down,scale=${largura}:${altura}:flags=lanczos`,
-    '-frames:v', String(tempos.length),
-    '-start_number', '0',
-    join(dirFrames, 'q%04d.png'),
-  ]);
-  const gerados = readdirSync(dirFrames).filter((f) => f.startsWith('q')).sort();
-  const quadros = gerados.map((f, i) => {
-    const t = tempos[i] ?? i * passo;
+  // Um ffmpeg por tempo, com -ss antes do -i (busca exata: decodifica e descarta até o pts >= t).
+  // O filtro fps=1/passo que estava aqui entregava o quadro ~0,45 s DEPOIS do tempo do nome
+  // (medido em 20/12/2026 na peça Sócios: t009.5 = vídeo em 9,95 s), e a mesa citava quadros errados.
+  const quadros = tempos.map((t) => {
     const nome = `t${t.toFixed(1).padStart(5, '0')}.png`;
-    rodar('mv', [join(dirFrames, f), join(dirFrames, nome)]);
+    rodar('ffmpeg', [
+      '-v', 'error', '-y', '-ss', String(t), '-i', video,
+      '-frames:v', '1',
+      '-vf', `scale=${largura}:${altura}:flags=lanczos`,
+      join(dirFrames, nome),
+    ]);
     return {t, arquivo: `frames/${nome}`};
   });
 

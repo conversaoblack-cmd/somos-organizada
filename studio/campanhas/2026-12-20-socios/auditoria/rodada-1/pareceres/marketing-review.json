@@ -1,0 +1,122 @@
+{
+  "avaliador": "marketing-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Antes de publicar: (1) entrega.md aponta para out/socios-r5.mp4 (hoje diz socios-r3.mp4 e 'render 3'), e o MP4 do Drive é o r5; (2) o link da bio do @somosorganizada está em https://somosorganizada.com.br/cadastro no momento da publicação.",
+  "evidencias_usadas": [
+    "auditoria/rodada-1/pacote.md",
+    "auditoria/rodada-1/qc.json",
+    "revisao/rodada-5/evidencias/folha.png",
+    "revisao/rodada-5/evidencias/frames/t000.5.png",
+    "revisao/rodada-5/evidencias/frames/t003.0.png",
+    "revisao/rodada-5/evidencias/frames/t008.5.png",
+    "revisao/rodada-5/evidencias/frames/t010.5.png",
+    "revisao/rodada-5/evidencias/frames/t016.0.png",
+    "revisao/rodada-5/evidencias/frames/t020.5.png",
+    "revisao/rodada-5/evidencias/frames/t023.5.png",
+    "revisao/rodada-5/evidencias/frames/t033.0.png",
+    "audio/socios/tempos.json",
+    "src/composicoes/socios/legenda.json",
+    "campanhas/2026-12-20-socios/01-briefing.md",
+    "campanhas/2026-12-20-socios/02-direcao-de-arte.md",
+    "campanhas/2026-12-20-socios/03-copy.md",
+    "campanhas/2026-12-20-socios/entrega.md",
+    "conhecimento/verdade-do-produto.md",
+    "conhecimento/publico.md",
+    "marca/marca.md",
+    "docs/jurisprudencia-do-dono.md",
+    "docs/decisoes.md (20/12/2026)",
+    "auditoria/rubrica.md",
+    "produto (para contestar fatos): functions/src/config.ts:40 (taxaServicoPct 10), functions/src/dominio/split.ts (tarifas na sede principal saem do total; na subsede a taxa vai inteira), web/src/lib/tipos.ts:112 (valorSocio obrigatório em todo Evento), web/src/landing/Landing.tsx:29,438,512 (tarifas dependem do contrato)"
+  ],
+  "notas": {
+    "objetivo": 8.5,
+    "clareza": 8.5,
+    "gancho": 7.5,
+    "fidelidade": 9,
+    "cta": 8
+  },
+  "justificativa": {
+    "objetivo": {
+      "natureza": "hipotese",
+      "texto": "Cumpre as duas metades do objetivo do briefing: 'o sócio roda sozinho' (adesão pelo celular 3,7–8,0 s; 'se cobra sozinha' 8,0–9,6 s; 'Você está em dia' 9,6–12,5 s; preço de sócio 12,5–19,6 s) e 'a torcida ganha em cada pagamento' (card do caixa 19,6–21,0 s; '8 A 10% NO CAIXA DA TORCIDA' 21,0–24,1 s). Fala do desejo (tempo: 'sem ninguém correr atrás'; controle: 'você está em dia'; caixa), não de feature. Um tópico só (C1). O 'mais sócios' velado é mostrado pela arquibancada que acende (3,0 s poucas placas azuis → 26,0 s toda acesa).",
+      "por_que_nao_e_10": "A virada 'o que era custo, agora é receita' e o '8 A 10%' em 220 px aproximam a peça de 'promessa de dinheiro' (o que afasta, segundo publico.md), e o vídeo não diz que a taxa é paga pelo torcedor e mostrada antes de pagar (só aparece, pequena, na linha 'Taxa de serviço (10%) R$ 12,00' em t016.0). Como o Reels chega também ao torcedor, há risco de comentário 'a diretoria ganha em cima do sócio'. O post resolve; a peça, sozinha, não.",
+      "metrica_que_confirma": "cadastros de torcida nos 7 dias (com 'como conheceu' = Instagram) e toques no link da bio ≥ 1% das contas alcançadas; derruba se o alcance vier mas cliques < 0,5% ou se os comentários forem majoritariamente de torcedor questionando a taxa."
+    },
+    "clareza": {
+      "natureza": "execucao",
+      "texto": "Uma ideia por plano e o caminho do produto é seguível no mudo: legenda palavra a palavra sincronizada (legenda.json casa com as falas), frase real da tela isolada em cada macro ('será cobrada automaticamente no cartão.' t008.5; 'Você está em dia' t010.5; 'Preço de sócio liberado' t017.0) e frase de impacto sem legenda concorrente (t023.5).",
+      "por_que_nao_e_10": "Nos macros com o resto da tela desfocado, a frase do app fica menor que a legenda e às vezes no mesmo bloco visual (t008.5: 'será cobrada automaticamente no cartão.' ≈ 44 px na altura de 1080 × legenda 76 px logo abaixo), e o leitor no mudo lê primeiro a legenda. Em 12,5–14,0 s o checkout entra pequeno e girado antes do zoom (folha 12.5–14.0). O '8 A 10%' no mudo depende de ter lido 'pagamento' 1 s antes (20,07–20,53 s): na tela o número não diz 'de cada pagamento'."
+    },
+    "gancho": {
+      "natureza": "hipotese",
+      "texto": "Pergunta direta à diretoria, voz e texto dizem o mesmo desde 0,1 s ('Quantos' em 100 ms), e a imagem tem identidade (arquibancada de placas, t000.5). A dor (poucos sócios) aparece em imagem em 2,3–3,7 s, com as placas azuis raras (t003.0), ainda dentro da janela de 3 s.",
+      "por_que_nao_e_10": "De 0 a 2,3 s o quadro é uma arquibancada escura e quase parada (folha 0.0–2.0 praticamente iguais; movimento inferido como lento) e a primeira pergunta ('quantos torcedores a sua torcida tem?') é de orgulho, não de dor, perda ou promessa concreta, como a rubrica pede para 0–1,5 s. A tensão útil ('e quantos são sócios?' + placas azuis) só chega em 2,3–3,0 s. Legenda branca de 76 px sobre placas cinza tem contraste baixo (t000.5).",
+      "metrica_que_confirma": "taxa de pulo e retenção nos 3 s (meta ≥ 60%); se ficar abaixo de 50%, a abertura escura de 2,3 s é a primeira suspeita."
+    },
+    "fidelidade": {
+      "natureza": "execucao",
+      "texto": "Toda afirmação tem 'Comunicável: Sim': adesão pelo celular (CheckoutSocio), mensalidade que se cobra sozinha (frase da marca; tela real 'cobrada automaticamente no cartão'), carteirinha 'Você está em dia', preço de sócio em todo evento e caravana (conferi: valorSocio é obrigatório em todo Evento, web/src/lib/tipos.ts:112), taxa de 10% que fica com a torcida (config.ts:40), 'só paga quando estiver no ar' = 'só paga depois de publicar'. Frase '8 a 10% no caixa da torcida' confirmada pelo dono (C2, copy v3 aprovada). Sem 'lucro', sem jargão, sem preço de plano da plataforma, sem Conversão Black, sem verde de marca, sem rótulo na tela (H4), marca só no fechamento (t027.5+).",
+      "por_que_nao_e_10": "'De oito a dez por cento' sai sem o 'aproximadamente' da fala do dono. Pelo split.ts, na venda da sede principal as tarifas da Pagar.me saem do total e a Landing diz que elas 'dependem do contrato de cada torcida'; em venda no cartão a sobra da taxa pode ficar abaixo de 8% do preço. O número está aprovado pelo dono, mas é a afirmação mais exposta a contestação."
+    },
+    "cta": {
+      "natureza": "hipotese",
+      "texto": "Um passo só ('Cadastre sua torcida'), dito pela voz e escrito na tela (t033.0), com a oferta verdadeira que tira o risco ('você só paga quando estiver no ar', legenda 30,97–32,60 s). Sem preço. O post fecha com 'Cadastre sua torcida: link na bio' e o fluxo previsto é bio → /cadastro (botão 'Cadastrar minha torcida').",
+      "por_que_nao_e_10": "A peça não diz onde fazer o cadastro: nem 'link na bio' nem o endereço aparecem na voz ou no fechamento (t033.0). Quem vê no feed sem abrir a legenda do post fica sem o caminho. O crítico da rodada 4 já tinha listado 'link na bio no fechamento' como ponto aberto (decisoes.md, 20/12/2026). O gesto mostrado na peça é do torcedor ('Quero este plano'), não o da diretoria se cadastrando, então o CTA não repete um gesto visto.",
+      "metrica_que_confirma": "toques no link da bio ≥ 1% das contas alcançadas e cadastros de torcida em 7 dias; se a retenção média for ≥ 50% e os toques < 0,5%, o fechamento sem 'link na bio' é a causa provável."
+    }
+  },
+  "pontos_fortes": [
+    "Um tópico, uma promessa contável: o sócio roda sozinho e cada pagamento deixa caixa. É o desejo da diretoria (tempo e controle), não a lista de recursos.",
+    "Todas as afirmações batem com o produto real e com a verdade-do-produto; conferi no código o 'em todo evento' (valorSocio obrigatório) e a taxa de 10% (config.ts:40).",
+    "Metáfora visual própria e mensurável: a arquibancada que acende (t003.0 poucas placas azuis → t026.0 toda acesa) mostra 'mais sócios' sem prometer número.",
+    "Oferta de risco zero no CTA ('você só paga quando estiver no ar'), verdadeira e sem preço.",
+    "Texto do post coerente com a peça, mais completo na explicação da taxa (paga pelo torcedor, mostrada antes, cobre as tarifas), com aviso de dado fictício e o CTA com link na bio; comentário fixado repete o gancho e puxa conversa.",
+    "Medição definida no briefing e na entrega com indicador do Instagram + cadastros em 7 dias com 'como conheceu' (o site não registra ?src=)."
+  ],
+  "problemas": [
+    {
+      "descricao": "Fechamento sem o caminho do CTA: nem 'link na bio' nem endereço na voz ou na tela.",
+      "gravidade": "media",
+      "criterio": "cta",
+      "evidencia": "t029.5–t033.0 (só logo + 'CADASTRE SUA TORCIDA' + legenda da garantia); decisoes.md 20/12/2026 (ponto aberto do crítico da rodada 4)",
+      "correcao": "Quadros 993–1018 (33,1–33,9 s, depois do fim da legenda em 32,60 s): trocar a legenda por 'LINK NA BIO' em Archivo 800, 48 px, #A1A5AC, na mesma linha de base da legenda (y = 1090), entrada de 6 quadros. Ou estender a placa 'CADASTRE SUA TORCIDA' com '· LINK NA BIO' a partir do quadro 980. Não empilhar endereço nem linha legal (marca.md)."
+    },
+    {
+      "descricao": "Abertura de 2,3 s escura e quase parada com pergunta de orgulho; a dor (poucos sócios) só vira imagem em 2,3–3,0 s.",
+      "gravidade": "media",
+      "criterio": "gancho",
+      "evidencia": "folha 0.0–2.0 (quadros quase idênticos), t000.5 (legenda branca sobre placas cinza), t003.0 (placas azuis)",
+      "correcao": "Quadros 0–45: já começar com 3–5 placas azuis acesas e fracas (≈ 30% da intensidade final), subindo para 100% em 'sócios' (quadro 89), para o vazio de sócios estar no 1º segundo; câmera com subida visível desde o quadro 0 (ex.: +6% de escala em 0–69). Legenda do gancho com 'torcedores' em amarelo já no quadro 11 (como está) e halo mais forte nas letras para contraste sobre o concreto."
+    },
+    {
+      "descricao": "O ganho de 8–10% aparece sem dizer que a taxa é paga pelo torcedor e mostrada antes de pagar; risco de leitura 'a diretoria lucra em cima do sócio' e de 'taxa escondida' (afasta, publico.md).",
+      "gravidade": "baixa",
+      "criterio": "objetivo",
+      "evidencia": "t016.0 (linha 'Taxa de serviço (10%) R$ 12,00' pequena, durante 'direto no celular'); t023.5 (só '8 A 10% NO CAIXA DA TORCIDA')",
+      "correcao": "Sem mexer na voz: no plano 375–515, segurar o zoom no bloco 'Ingresso · Sócio / Taxa de serviço (10%) / Total' por ~15 quadros (ex.: 470–485) para a linha da taxa ficar legível (≥ 40 px no quadro final). Manter a explicação completa no texto do post (já está)."
+    },
+    {
+      "descricao": "'De oito a dez por cento' sem o 'aproximadamente' do dono; no cartão, na sede principal, a sobra da taxa depois das tarifas pode ficar abaixo de 8% (split.ts; Landing.tsx:512 diz que as tarifas dependem do contrato).",
+      "gravidade": "baixa",
+      "criterio": "fidelidade",
+      "evidencia": "21,20–22,47 s (legenda '8 a 10%'), t023.5; functions/src/dominio/split.ts; web/src/landing/Landing.tsx:512",
+      "correcao": "Não refazer a voz (frase confirmada pelo dono, C2). No post, trocar 'o resto, de 8 a 10% de cada pagamento, vira caixa' por 'o resto, em geral de 8 a 10% de cada pagamento, vira caixa (depende das tarifas do contrato)'. Nas respostas a comentários, usar 'aproximadamente'."
+    },
+    {
+      "descricao": "entrega.md desatualizada: aponta para out/socios-r3.mp4 e 'render 3'; a peça auditada é out/socios-r5.mp4. Risco de publicar o render errado (com a voz antiga de 43,6 s).",
+      "gravidade": "media",
+      "criterio": "cta",
+      "evidencia": "entrega.md linhas 3 e 9 × qc.json (medidas.arquivo = out/socios-r5.mp4)",
+      "correcao": "Atualizar entrega.md para out/socios-r5.mp4, QC 10/10, −14,1 LUFS, −1,5 dBTP, revisao/rodada-5, e subir o r5 ao Drive."
+    }
+  ],
+  "riscos": [
+    "Comentários de torcedor sobre a taxa ('a diretoria ganha em cima da gente'): o Reels chega também ao torcedor. Preparar resposta padrão com a frase longa da verdade-do-produto (paga pelo torcedor, mostrada antes, cobre as tarifas, o resto vira caixa).",
+    "Pergunta 'quanto custa?' nos comentários: a resposta continua sem preço (decisão do dono), com 'mensalidade fixa, sem porcentagem das vendas, só paga quando estiver no ar' e o link da bio / WhatsApp comercial.",
+    "Licença comercial da voz (ElevenLabs) ainda com o dono: não publicar antes.",
+    "Fechamento parado de ~6 s (28,0–33,9 s) com logo e CTA: pode derrubar a retenção média no fim; o loop do Reels ajuda.",
+    "Preços da torcida fictícia na tela (R$ 30/R$ 300 dos planos de sócio, R$ 120/R$ 150 do ingresso, R$ 1.228,50 no caixa) não são preço da plataforma e não ferem a decisão do dono; alguém pode confundir com preço da Somos. O aviso de dado fictício está no post."
+  ],
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}
