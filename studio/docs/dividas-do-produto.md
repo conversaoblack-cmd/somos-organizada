@@ -5,6 +5,7 @@ sessão do produto decide o que fazer.
 
 | Data | O que | Onde (rota/tela) | Como reproduzir | Impacto no vídeo | Contorno usado | Avisado ao dono |
 |---|---|---|---|---|---|---|
+| 20/12/2026 | Tela "Agora você é sócio!" abre com a página ainda rolada: o escudo do topo fica meio escondido sob o cabeçalho (o "Pagamento confirmado!" do ingresso abre no topo) | `/{torcida}/associar/{plano}` → pagamento com cartão → Assinar (`web/src/modulos/publico/CheckoutSocio.tsx`, bloco `if (concluido)`, sem rolar para o topo) | celular 390×844, rolar até o botão "Assinar" (scrollY ≈ 600) e assinar | o escudo sai cortado no `adesao-sucesso.png` e no bloco 4×; a frase da mensalidade sai inteira | recorte só do título e da frase (`adesao-sucesso-frase-6x.png`) | relatório do agente de captura ao coordenador (20/12/2026) |
 
 ## Promessas da página inicial que o código não confirma (15/10/2026, levantamento do estúdio)
 

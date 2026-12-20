@@ -1,0 +1,79 @@
+{
+  "_comentario": "Plano 5: carteirinha do sócio recém-associado (Gabriel, gravação socio-adesao-cartao): 'Sócio oficial' no cartão e, rolando, 'Você está em dia'. Semente: testes-e2e/semear.mjs (dev-local.sh) + studio/scripts/semente-estudio.mjs (Guarda Violeta).",
+  "base": "http://127.0.0.1:4173",
+  "_base": "build de produção apontado para os emuladores (vite build/preview --mode emulador, porta 4173, como testes-e2e/navegador.sh)",
+  "conta": "gabriel.santos@exemplo.test",
+  "entrarEm": "/brasil/socio",
+  "ocultar": [
+    {
+      "seletor": "button[aria-label^='Ajuda']"
+    },
+    {
+      "texto": "Ambiente de teste da Pagar.me"
+    },
+    {
+      "texto": "Ambiente de teste: nenhuma cobrança real"
+    }
+  ],
+  "passos": [
+    {
+      "acao": "tocar",
+      "texto": "Pular",
+      "exato": true,
+      "opcional": true
+    },
+    {
+      "acao": "esperar",
+      "texto": "Sócio oficial"
+    },
+    {
+      "acao": "pausa",
+      "ms": 2500
+    },
+    {
+      "acao": "print",
+      "nome": "carteirinha"
+    },
+    {
+      "acao": "print",
+      "nome": "carteirinha-socio-oficial-6x",
+      "regiao": {
+        "texto": "Sócio oficial",
+        "exato": true,
+        "subir": 2,
+        "folga": 12
+      },
+      "escala": 6
+    },
+    {
+      "acao": "rolar",
+      "texto": "Você está em dia",
+      "exato": true,
+      "margem": 300,
+      "duracao": 1400
+    },
+    {
+      "acao": "pausa",
+      "ms": 1800
+    },
+    {
+      "acao": "print",
+      "nome": "carteirinha-em-dia"
+    },
+    {
+      "acao": "print",
+      "nome": "carteirinha-em-dia-6x",
+      "regiao": {
+        "texto": "Você está em dia",
+        "exato": true,
+        "subir": 2,
+        "folga": 14
+      },
+      "escala": 6
+    },
+    {
+      "acao": "pausa",
+      "ms": 1500
+    }
+  ]
+}

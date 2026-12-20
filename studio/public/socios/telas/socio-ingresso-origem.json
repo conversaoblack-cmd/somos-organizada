@@ -1,0 +1,131 @@
+{
+  "fonte": "produto real, ambiente local de demonstração (testes-e2e/dev-local.sh)",
+  "avisoNoPost": "Telas reais do sistema com dados fictícios.",
+  "base": "http://127.0.0.1:4173",
+  "conta": "gabriel.santos@exemplo.test",
+  "commitDoProduto": "da158db8480d590ea0ca5a17327f866d1ee1b536",
+  "gravadoEm": "2026-12-20T14:55:14.354Z",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "escala": 3,
+  "navegador": "/opt/pw-browsers/chromium-1243/chrome-linux64/chrome",
+  "dimensoes": {
+    "ingresso-preco-de-socio.png": [
+      1170,
+      2532
+    ],
+    "ingresso-preco-de-socio-liberado-6x.png": [
+      2016,
+      684
+    ],
+    "ingresso-sou-socio-4x.png": [
+      1344,
+      2140
+    ],
+    "ingresso-confirmado.png": [
+      1170,
+      2532
+    ],
+    "socio-ingresso.webm": [
+      1170,
+      2532
+    ],
+    "socio-ingresso-nitida.webm": [
+      1170,
+      2532
+    ]
+  },
+  "prints": [
+    {
+      "nome": "ingresso-preco-de-socio",
+      "arquivo": "ingresso-preco-de-socio.png",
+      "ms": 17389
+    },
+    {
+      "nome": "ingresso-preco-de-socio-liberado-6x",
+      "arquivo": "ingresso-preco-de-socio-liberado-6x.png",
+      "ms": 17562,
+      "escala": 6,
+      "regiaoCss": {
+        "x": 27,
+        "y": 222.4375,
+        "width": 336,
+        "height": 114
+      },
+      "regiaoNaCaptura3x": {
+        "x": 81,
+        "y": 667,
+        "width": 1008,
+        "height": 342
+      }
+    },
+    {
+      "nome": "ingresso-sou-socio-4x",
+      "arquivo": "ingresso-sou-socio-4x.png",
+      "ms": 17771,
+      "escala": 4,
+      "regiaoCss": {
+        "x": 27,
+        "y": 126.4375,
+        "width": 336,
+        "height": 535
+      },
+      "regiaoNaCaptura3x": {
+        "x": 81,
+        "y": 379,
+        "width": 1008,
+        "height": 1605
+      }
+    },
+    {
+      "nome": "ingresso-confirmado",
+      "arquivo": "ingresso-confirmado.png",
+      "ms": 29989
+    }
+  ],
+  "ocultado": [
+    {
+      "seletor": "button[aria-label^='Ajuda']"
+    },
+    {
+      "texto": "Ambiente de teste da Pagar.me"
+    },
+    {
+      "texto": "Ambiente de teste: nenhuma cobrança real"
+    }
+  ],
+  "configuracaoDoAparelho": [
+    "idioma pt-BR",
+    "corretor ortográfico desligado",
+    "busca de CEP respondida no aparelho (ViaCEP simulado): 41820020"
+  ],
+  "quadrosDaFluida": {
+    "usados": 244,
+    "descartadosAmpliados": 46
+  },
+  "errosNoConsole": [],
+  "roteiro": "campanhas/2026-12-20-socios/captura/socio-ingresso.json",
+  "semente": "testes-e2e/semear.mjs (dev-local.sh) + studio/scripts/semente-estudio.mjs (Guarda Violeta; conta da adesão: gabriel.santos@exemplo.test)",
+  "gravador": "studio/scripts/gravar-produto.mjs",
+  "arquivos": {
+    "fluida": "socio-ingresso.webm",
+    "nitida": "socio-ingresso-nitida.webm",
+    "marcas": "socio-ingresso-marcas.json",
+    "prints": [
+      "ingresso-preco-de-socio.png",
+      "ingresso-preco-de-socio-liberado-6x.png",
+      "ingresso-sou-socio-4x.png",
+      "ingresso-confirmado.png"
+    ]
+  },
+  "conversao": {
+    "comando": "ffmpeg -i gravacao.mp4 -c:v libvpx-vp9 -crf 18 -b:v 0 -deadline good -cpu-used 2 -row-mt 1 -pix_fmt yuv420p -an <fluxo>.webm (e o mesmo para gravacao-nitida.mp4 → <fluxo>-nitida.webm)",
+    "origem": [
+      "gravacao.mp4 (h264, 1170×2532, 30 fps)",
+      "gravacao-nitida.mp4 (h264, 1170×2532, 30 fps)"
+    ],
+    "saida": "VP9, 1170×2532, 30/1 fps, yuv420p, sem áudio (conferido com ffprobe)"
+  }
+}

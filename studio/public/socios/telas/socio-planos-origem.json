@@ -1,0 +1,94 @@
+{
+  "fonte": "produto real, ambiente local de demonstração (testes-e2e/dev-local.sh)",
+  "avisoNoPost": "Telas reais do sistema com dados fictícios.",
+  "base": "http://127.0.0.1:4173",
+  "conta": null,
+  "commitDoProduto": "70827c14eb8292e47df7ba8d9bac6be08ad23f8e",
+  "gravadoEm": "2026-12-20T14:41:07.354Z",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "escala": 3,
+  "navegador": "/opt/pw-browsers/chromium-1243/chrome-linux64/chrome",
+  "dimensoes": {
+    "planos-mensal.png": [
+      1170,
+      2532
+    ],
+    "adesao-plano.png": [
+      1170,
+      2532
+    ],
+    "adesao-conta.png": [
+      1170,
+      2532
+    ],
+    "socio-planos.webm": [
+      1170,
+      2532
+    ],
+    "socio-planos-nitida.webm": [
+      1170,
+      2532
+    ]
+  },
+  "prints": [
+    {
+      "nome": "planos-mensal",
+      "arquivo": "planos-mensal.png",
+      "ms": 9629
+    },
+    {
+      "nome": "adesao-plano",
+      "arquivo": "adesao-plano.png",
+      "ms": 11927
+    },
+    {
+      "nome": "adesao-conta",
+      "arquivo": "adesao-conta.png",
+      "ms": 14369
+    }
+  ],
+  "ocultado": [
+    {
+      "seletor": "button[aria-label^='Ajuda']"
+    },
+    {
+      "texto": "Ambiente de teste da Pagar.me"
+    },
+    {
+      "texto": "Ambiente de teste: nenhuma cobrança real"
+    }
+  ],
+  "configuracaoDoAparelho": [
+    "idioma pt-BR",
+    "corretor ortográfico desligado"
+  ],
+  "quadrosDaFluida": {
+    "usados": 121,
+    "descartadosAmpliados": 11
+  },
+  "errosNoConsole": [],
+  "roteiro": "campanhas/2026-12-20-socios/captura/socio-planos.json",
+  "semente": "testes-e2e/semear.mjs (dev-local.sh) + studio/scripts/semente-estudio.mjs (Guarda Violeta; conta da adesão: gabriel.santos@exemplo.test)",
+  "gravador": "studio/scripts/gravar-produto.mjs",
+  "arquivos": {
+    "fluida": "socio-planos.webm",
+    "nitida": "socio-planos-nitida.webm",
+    "marcas": "socio-planos-marcas.json",
+    "prints": [
+      "planos-mensal.png",
+      "adesao-plano.png",
+      "adesao-conta.png"
+    ]
+  },
+  "conversao": {
+    "comando": "ffmpeg -i gravacao.mp4 -c:v libvpx-vp9 -crf 18 -b:v 0 -deadline good -cpu-used 2 -row-mt 1 -pix_fmt yuv420p -an <fluxo>.webm (e o mesmo para gravacao-nitida.mp4 → <fluxo>-nitida.webm)",
+    "origem": [
+      "gravacao.mp4 (h264, 1170×2532, 30 fps)",
+      "gravacao-nitida.mp4 (h264, 1170×2532, 30 fps)"
+    ],
+    "saida": "VP9, 1170×2532, 30/1 fps, yuv420p, sem áudio (conferido com ffprobe)"
+  }
+}

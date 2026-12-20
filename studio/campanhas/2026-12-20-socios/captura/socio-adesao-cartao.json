@@ -1,0 +1,198 @@
+{
+  "_comentario": "Plano 4: adesão ao Sócio Mensal com cartão (cartão de teste 4000 0000 0000 0010, que a Pagar.me simulada do testes-e2e aprova) → 'Agora você é sócio!' com 'A mensalidade será cobrada automaticamente no cartão.' Conta criada pela semente do estúdio (gabriel.santos@exemplo.test); dados pessoais preenchidos rápido (não são assunto), cartão digitado letra a letra. Semente: testes-e2e/semear.mjs (dev-local.sh) + studio/scripts/semente-estudio.mjs (Guarda Violeta). Uma adesão por conta e por CPF (o produto recusa 'Este CPF já está cadastrado como sócio nesta torcida.'): para regravar, conta nova (CONTA_ADESAO na semente) e outro CPF válido aqui.",
+  "base": "http://127.0.0.1:4173",
+  "_base": "build de produção apontado para os emuladores (vite build/preview --mode emulador, porta 4173, como testes-e2e/navegador.sh)",
+  "conta": "gabriel.santos@exemplo.test",
+  "entrarEm": "/brasil/conta",
+  "viacep": {
+    "41820020": {
+      "logradouro": "Rua Edgar Santos",
+      "bairro": "Stiep",
+      "localidade": "Salvador",
+      "uf": "BA"
+    }
+  },
+  "ocultar": [
+    {
+      "seletor": "button[aria-label^='Ajuda']"
+    },
+    {
+      "texto": "Ambiente de teste da Pagar.me"
+    },
+    {
+      "texto": "Ambiente de teste: nenhuma cobrança real"
+    }
+  ],
+  "passos": [
+    {
+      "acao": "tocar",
+      "texto": "Pular",
+      "exato": true,
+      "opcional": true
+    },
+    {
+      "acao": "abrir",
+      "url": "/brasil/associar/mensal",
+      "ms": 1800
+    },
+    {
+      "acao": "pausa",
+      "ms": 800
+    },
+    {
+      "acao": "tocar",
+      "nome": "continuar",
+      "texto": "Continuar",
+      "exato": true,
+      "depoisMs": 900
+    },
+    {
+      "acao": "digitar",
+      "rotulo": "CPF",
+      "exato": true,
+      "texto": "48317529088"
+    },
+    {
+      "acao": "digitar",
+      "rotulo": "Data de nascimento",
+      "exato": true,
+      "texto": "1996-04-18"
+    },
+    {
+      "acao": "digitar",
+      "rotulo": "Celular (WhatsApp)",
+      "exato": true,
+      "texto": "71987654321"
+    },
+    {
+      "acao": "digitar",
+      "rotulo": "CEP",
+      "exato": true,
+      "texto": "41820020",
+      "depoisMs": 900
+    },
+    {
+      "acao": "digitar",
+      "rotulo": "Número",
+      "exato": true,
+      "texto": "120"
+    },
+    {
+      "acao": "pausa",
+      "ms": 600
+    },
+    {
+      "acao": "tocar",
+      "nome": "ir-para-pagamento",
+      "texto": "Ir para pagamento",
+      "depoisMs": 1000
+    },
+    {
+      "acao": "tocar",
+      "nome": "cartao-de-credito",
+      "texto": "Cartão de crédito",
+      "exato": true,
+      "depoisMs": 900
+    },
+    {
+      "acao": "digitar",
+      "rotulo": "Número do cartão",
+      "exato": true,
+      "texto": "4000000000000010",
+      "lento": 120
+    },
+    {
+      "acao": "digitar",
+      "rotulo": "Nome impresso no cartão",
+      "exato": true,
+      "texto": "GABRIEL F SANTOS",
+      "lento": 90
+    },
+    {
+      "acao": "digitar",
+      "rotulo": "Validade",
+      "exato": true,
+      "texto": "1231",
+      "lento": 140
+    },
+    {
+      "acao": "digitar",
+      "rotulo": "CVV",
+      "exato": true,
+      "texto": "123",
+      "lento": 140
+    },
+    {
+      "acao": "digitar",
+      "rotulo": "CEP do endereço de cobrança",
+      "exato": true,
+      "texto": "41820020",
+      "lento": 120,
+      "depoisMs": 900
+    },
+    {
+      "acao": "digitar",
+      "rotulo": "Número",
+      "exato": true,
+      "texto": "120",
+      "lento": 140
+    },
+    {
+      "acao": "pausa",
+      "ms": 500
+    },
+    {
+      "acao": "tocar",
+      "nome": "aceite",
+      "texto": "Li e aceito o estatuto",
+      "depoisMs": 900
+    },
+    {
+      "acao": "print",
+      "nome": "adesao-pronto-para-assinar"
+    },
+    {
+      "acao": "tocar",
+      "nome": "assinar",
+      "texto": "Assinar ·",
+      "depoisMs": 200
+    },
+    {
+      "acao": "esperar",
+      "texto": "Agora você é sócio!",
+      "timeout": 30000
+    },
+    {
+      "acao": "pausa",
+      "ms": 2500
+    },
+    {
+      "acao": "print",
+      "nome": "adesao-sucesso"
+    },
+    {
+      "acao": "print",
+      "nome": "adesao-sucesso-frase-6x",
+      "regiao": {
+        "texto": "A mensalidade será cobrada automaticamente",
+        "folga": 14
+      },
+      "escala": 6
+    },
+    {
+      "acao": "print",
+      "nome": "adesao-sucesso-bloco-4x",
+      "regiao": {
+        "texto": "Agora você é sócio!",
+        "exato": true,
+        "subir": 1,
+        "folga": 16
+      },
+      "escala": 4
+    },
+    {
+      "acao": "pausa",
+      "ms": 1500
+    }
+  ]
+}

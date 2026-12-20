@@ -1,0 +1,199 @@
+{
+  "_comentario": "Planos 6 e 7: o mesmo sócio compra a 'Caravana para a Final' (sócio R$ 120,00 · público R$ 150,00): 'Sou sócio' marcado e o aviso 'Preço de sócio liberado'; depois titular, cartão e 'Pagamento confirmado!' (a compra entra no caixa do plano 8). O passo Titulares mostra o e-mail da conta (@exemplo.test): não usar esse trecho. Semente: testes-e2e/semear.mjs (dev-local.sh) + studio/scripts/semente-estudio.mjs (Guarda Violeta). Preço de sócio vale uma vez por evento: regravar com o mesmo sócio mostra 'Você já usou o preço de sócio neste evento'; use outro sócio ou outro evento.",
+  "base": "http://127.0.0.1:4173",
+  "_base": "build de produção apontado para os emuladores (vite build/preview --mode emulador, porta 4173, como testes-e2e/navegador.sh)",
+  "conta": "gabriel.santos@exemplo.test",
+  "entrarEm": "/brasil/conta",
+  "viacep": {
+    "41820020": {
+      "logradouro": "Rua Edgar Santos",
+      "bairro": "Stiep",
+      "localidade": "Salvador",
+      "uf": "BA"
+    }
+  },
+  "ocultar": [
+    {
+      "seletor": "button[aria-label^='Ajuda']"
+    },
+    {
+      "texto": "Ambiente de teste da Pagar.me"
+    },
+    {
+      "texto": "Ambiente de teste: nenhuma cobrança real"
+    }
+  ],
+  "passos": [
+    {
+      "acao": "tocar",
+      "texto": "Pular",
+      "exato": true,
+      "opcional": true
+    },
+    {
+      "acao": "abrir",
+      "url": "/brasil",
+      "ms": 2000
+    },
+    {
+      "acao": "pausa",
+      "ms": 1200
+    },
+    {
+      "acao": "rolar",
+      "texto": "Caravana para a Final",
+      "exato": true,
+      "margem": 300,
+      "duracao": 1200
+    },
+    {
+      "acao": "pausa",
+      "ms": 800
+    },
+    {
+      "acao": "tocar",
+      "nome": "evento-caravana",
+      "texto": "Caravana para a Final",
+      "exato": true,
+      "depoisMs": 1800
+    },
+    {
+      "acao": "tocar",
+      "nome": "comprar-ingresso",
+      "texto": "Comprar ingresso",
+      "exato": true,
+      "depoisMs": 1500
+    },
+    {
+      "acao": "rolar",
+      "texto": "Sou sócio",
+      "exato": true,
+      "margem": 150,
+      "duracao": 900
+    },
+    {
+      "acao": "pausa",
+      "ms": 1800
+    },
+    {
+      "acao": "print",
+      "nome": "ingresso-preco-de-socio"
+    },
+    {
+      "acao": "print",
+      "nome": "ingresso-preco-de-socio-liberado-6x",
+      "regiao": {
+        "texto": "Preço de sócio liberado",
+        "exato": true,
+        "subir": 2,
+        "folga": 10
+      },
+      "escala": 6
+    },
+    {
+      "acao": "print",
+      "nome": "ingresso-sou-socio-4x",
+      "regiao": {
+        "texto": "Sou sócio",
+        "exato": true,
+        "subir": 4,
+        "folga": 10
+      },
+      "escala": 4
+    },
+    {
+      "acao": "pausa",
+      "ms": 800
+    },
+    {
+      "acao": "tocar",
+      "nome": "continuar",
+      "texto": "Continuar",
+      "exato": true,
+      "depoisMs": 1000
+    },
+    {
+      "acao": "tocar",
+      "nome": "ir-para-pagamento",
+      "texto": "Ir para pagamento",
+      "depoisMs": 1000
+    },
+    {
+      "acao": "tocar",
+      "nome": "cartao-de-credito",
+      "texto": "Cartão de crédito",
+      "exato": true,
+      "depoisMs": 800
+    },
+    {
+      "acao": "digitar",
+      "rotulo": "Número do cartão",
+      "exato": true,
+      "texto": "4000000000000010",
+      "lento": 45
+    },
+    {
+      "acao": "digitar",
+      "rotulo": "Nome impresso no cartão",
+      "exato": true,
+      "texto": "GABRIEL F SANTOS",
+      "lento": 45
+    },
+    {
+      "acao": "digitar",
+      "rotulo": "Validade",
+      "exato": true,
+      "texto": "1231",
+      "lento": 45
+    },
+    {
+      "acao": "digitar",
+      "rotulo": "CVV",
+      "exato": true,
+      "texto": "123",
+      "lento": 45
+    },
+    {
+      "acao": "digitar",
+      "rotulo": "CEP do endereço de cobrança",
+      "exato": true,
+      "texto": "41820020",
+      "lento": 45,
+      "depoisMs": 900
+    },
+    {
+      "acao": "digitar",
+      "rotulo": "Número",
+      "exato": true,
+      "texto": "120",
+      "lento": 45
+    },
+    {
+      "acao": "pausa",
+      "ms": 500
+    },
+    {
+      "acao": "tocar",
+      "nome": "pagar",
+      "texto": "Pagar R$",
+      "depoisMs": 200
+    },
+    {
+      "acao": "esperar",
+      "texto": "Pagamento confirmado!",
+      "timeout": 30000
+    },
+    {
+      "acao": "pausa",
+      "ms": 2500
+    },
+    {
+      "acao": "print",
+      "nome": "ingresso-confirmado"
+    },
+    {
+      "acao": "pausa",
+      "ms": 1000
+    }
+  ]
+}

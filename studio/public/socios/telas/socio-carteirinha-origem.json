@@ -1,0 +1,130 @@
+{
+  "fonte": "produto real, ambiente local de demonstração (testes-e2e/dev-local.sh)",
+  "avisoNoPost": "Telas reais do sistema com dados fictícios.",
+  "base": "http://127.0.0.1:4173",
+  "conta": "gabriel.santos@exemplo.test",
+  "commitDoProduto": "da158db8480d590ea0ca5a17327f866d1ee1b536",
+  "gravadoEm": "2026-12-20T14:56:49.747Z",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "escala": 3,
+  "navegador": "/opt/pw-browsers/chromium-1243/chrome-linux64/chrome",
+  "dimensoes": {
+    "carteirinha.png": [
+      1170,
+      2532
+    ],
+    "carteirinha-socio-oficial-6x.png": [
+      1362,
+      384
+    ],
+    "carteirinha-em-dia.png": [
+      1170,
+      2532
+    ],
+    "carteirinha-em-dia-6x.png": [
+      2064,
+      543
+    ],
+    "socio-carteirinha.webm": [
+      1170,
+      2532
+    ],
+    "socio-carteirinha-nitida.webm": [
+      1170,
+      2532
+    ]
+  },
+  "prints": [
+    {
+      "nome": "carteirinha",
+      "arquivo": "carteirinha.png",
+      "ms": 8936
+    },
+    {
+      "nome": "carteirinha-socio-oficial-6x",
+      "arquivo": "carteirinha-socio-oficial-6x.png",
+      "ms": 10489,
+      "escala": 6,
+      "regiaoCss": {
+        "x": 24,
+        "y": 276,
+        "width": 227.078125,
+        "height": 64
+      },
+      "regiaoNaCaptura3x": {
+        "x": 72,
+        "y": 828,
+        "width": 681,
+        "height": 192
+      }
+    },
+    {
+      "nome": "carteirinha-em-dia",
+      "arquivo": "carteirinha-em-dia.png",
+      "ms": 15097
+    },
+    {
+      "nome": "carteirinha-em-dia-6x",
+      "arquivo": "carteirinha-em-dia-6x.png",
+      "ms": 15358,
+      "escala": 6,
+      "regiaoCss": {
+        "x": 23,
+        "y": 286.140625,
+        "width": 344,
+        "height": 90.5
+      },
+      "regiaoNaCaptura3x": {
+        "x": 69,
+        "y": 858,
+        "width": 1032,
+        "height": 272
+      }
+    }
+  ],
+  "ocultado": [
+    {
+      "seletor": "button[aria-label^='Ajuda']"
+    },
+    {
+      "texto": "Ambiente de teste da Pagar.me"
+    },
+    {
+      "texto": "Ambiente de teste: nenhuma cobrança real"
+    }
+  ],
+  "configuracaoDoAparelho": [
+    "idioma pt-BR",
+    "corretor ortográfico desligado"
+  ],
+  "quadrosDaFluida": {
+    "usados": 141,
+    "descartadosAmpliados": 57
+  },
+  "errosNoConsole": [],
+  "roteiro": "campanhas/2026-12-20-socios/captura/socio-carteirinha.json",
+  "semente": "testes-e2e/semear.mjs (dev-local.sh) + studio/scripts/semente-estudio.mjs (Guarda Violeta; conta da adesão: gabriel.santos@exemplo.test)",
+  "gravador": "studio/scripts/gravar-produto.mjs",
+  "arquivos": {
+    "fluida": "socio-carteirinha.webm",
+    "nitida": "socio-carteirinha-nitida.webm",
+    "marcas": "socio-carteirinha-marcas.json",
+    "prints": [
+      "carteirinha.png",
+      "carteirinha-socio-oficial-6x.png",
+      "carteirinha-em-dia.png",
+      "carteirinha-em-dia-6x.png"
+    ]
+  },
+  "conversao": {
+    "comando": "ffmpeg -i gravacao.mp4 -c:v libvpx-vp9 -crf 18 -b:v 0 -deadline good -cpu-used 2 -row-mt 1 -pix_fmt yuv420p -an <fluxo>.webm (e o mesmo para gravacao-nitida.mp4 → <fluxo>-nitida.webm)",
+    "origem": [
+      "gravacao.mp4 (h264, 1170×2532, 30 fps)",
+      "gravacao-nitida.mp4 (h264, 1170×2532, 30 fps)"
+    ],
+    "saida": "VP9, 1170×2532, 30/1 fps, yuv420p, sem áudio (conferido com ffprobe)"
+  }
+}

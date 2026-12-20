@@ -1,0 +1,57 @@
+{
+  "captura": {
+    "width": 1170,
+    "height": 2532
+  },
+  "escala": 3,
+  "marcas": [
+    {
+      "nome": "evento-caravana",
+      "x": 339,
+      "y": 901,
+      "w": 732,
+      "h": 70,
+      "ms": 10630
+    },
+    {
+      "nome": "comprar-ingresso",
+      "x": 111,
+      "y": 1225,
+      "w": 948,
+      "h": 84,
+      "ms": 12582
+    },
+    {
+      "nome": "continuar",
+      "x": 111,
+      "y": 1786,
+      "w": 948,
+      "h": 168,
+      "ms": 18653
+    },
+    {
+      "nome": "ir-para-pagamento",
+      "x": 381,
+      "y": 1183,
+      "w": 678,
+      "h": 168,
+      "ms": 19780
+    },
+    {
+      "nome": "cartao-de-credito",
+      "x": 318,
+      "y": 934,
+      "w": 594,
+      "h": 72,
+      "ms": 20923
+    },
+    {
+      "nome": "pagar",
+      "x": 381,
+      "y": 1183,
+      "w": 678,
+      "h": 168,
+      "ms": 26605
+    }
+  ]
+}

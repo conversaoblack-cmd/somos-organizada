@@ -1,0 +1,107 @@
+{
+  "fonte": "produto real, ambiente local de demonstração (testes-e2e/dev-local.sh)",
+  "avisoNoPost": "Telas reais do sistema com dados fictícios.",
+  "base": "http://127.0.0.1:4173",
+  "conta": "diretoria@brasil.test",
+  "commitDoProduto": "da158db8480d590ea0ca5a17327f866d1ee1b536",
+  "gravadoEm": "2026-12-20T14:57:24.795Z",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "escala": 3,
+  "navegador": "/opt/pw-browsers/chromium-1243/chrome-linux64/chrome",
+  "dimensoes": {
+    "visao-geral-topo.png": [
+      1170,
+      2532
+    ],
+    "visao-geral-caixa.png": [
+      1170,
+      2532
+    ],
+    "card-caixa-6x.png": [
+      1158,
+      963
+    ],
+    "diretoria-caixa.webm": [
+      1170,
+      2532
+    ],
+    "diretoria-caixa-nitida.webm": [
+      1170,
+      2532
+    ]
+  },
+  "prints": [
+    {
+      "nome": "visao-geral-topo",
+      "arquivo": "visao-geral-topo.png",
+      "ms": 6962
+    },
+    {
+      "nome": "visao-geral-caixa",
+      "arquivo": "visao-geral-caixa.png",
+      "ms": 10645
+    },
+    {
+      "nome": "card-caixa-6x",
+      "arquivo": "card-caixa-6x.png",
+      "ms": 10808,
+      "escala": 6,
+      "regiaoCss": {
+        "x": 6,
+        "y": 199.5,
+        "width": 193,
+        "height": 160.5
+      },
+      "regiaoNaCaptura3x": {
+        "x": 18,
+        "y": 599,
+        "width": 579,
+        "height": 482
+      }
+    }
+  ],
+  "ocultado": [
+    {
+      "seletor": "button[aria-label^='Ajuda']"
+    },
+    {
+      "texto": "Ambiente de teste da Pagar.me"
+    },
+    {
+      "texto": "Ambiente de teste: nenhuma cobrança real"
+    }
+  ],
+  "configuracaoDoAparelho": [
+    "idioma pt-BR",
+    "corretor ortográfico desligado"
+  ],
+  "quadrosDaFluida": {
+    "usados": 137,
+    "descartadosAmpliados": 14
+  },
+  "errosNoConsole": [],
+  "roteiro": "campanhas/2026-12-20-socios/captura/diretoria-caixa.json",
+  "semente": "testes-e2e/semear.mjs (dev-local.sh) + studio/scripts/semente-estudio.mjs (Guarda Violeta; conta da adesão: gabriel.santos@exemplo.test)",
+  "gravador": "studio/scripts/gravar-produto.mjs",
+  "arquivos": {
+    "fluida": "diretoria-caixa.webm",
+    "nitida": "diretoria-caixa-nitida.webm",
+    "marcas": "diretoria-caixa-marcas.json",
+    "prints": [
+      "visao-geral-topo.png",
+      "visao-geral-caixa.png",
+      "card-caixa-6x.png"
+    ]
+  },
+  "conversao": {
+    "comando": "ffmpeg -i gravacao.mp4 -c:v libvpx-vp9 -crf 18 -b:v 0 -deadline good -cpu-used 2 -row-mt 1 -pix_fmt yuv420p -an <fluxo>.webm (e o mesmo para gravacao-nitida.mp4 → <fluxo>-nitida.webm)",
+    "origem": [
+      "gravacao.mp4 (h264, 1170×2532, 30 fps)",
+      "gravacao-nitida.mp4 (h264, 1170×2532, 30 fps)"
+    ],
+    "saida": "VP9, 1170×2532, 30/1 fps, yuv420p, sem áudio (conferido com ffprobe)"
+  }
+}

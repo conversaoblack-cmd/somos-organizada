@@ -1,0 +1,90 @@
+{
+  "_comentario": "Plano 3 da direção de arte (Sócios, 20/12/2026): página da torcida → aba 'Seja sócio' → plano mensal → toque em 'Quero este plano' → começo da adesão (passo Plano e, depois, 'Crie seu acesso'). Visitante sem conta. Semente: testes-e2e/semear.mjs (dev-local.sh) + studio/scripts/semente-estudio.mjs (Guarda Violeta).",
+  "base": "http://127.0.0.1:4173",
+  "_base": "build de produção apontado para os emuladores (vite build/preview --mode emulador, porta 4173, como testes-e2e/navegador.sh)",
+  "ocultar": [
+    {
+      "seletor": "button[aria-label^='Ajuda']"
+    },
+    {
+      "texto": "Ambiente de teste da Pagar.me"
+    },
+    {
+      "texto": "Ambiente de teste: nenhuma cobrança real"
+    }
+  ],
+  "passos": [
+    {
+      "acao": "abrir",
+      "url": "/brasil",
+      "ms": 2000
+    },
+    {
+      "acao": "pausa",
+      "ms": 1500
+    },
+    {
+      "acao": "tocar",
+      "nome": "aba-seja-socio",
+      "texto": "Seja sócio",
+      "exato": true,
+      "depoisMs": 800
+    },
+    {
+      "acao": "pausa",
+      "ms": 1500
+    },
+    {
+      "acao": "rolar",
+      "texto": "Sócio Mensal",
+      "exato": true,
+      "margem": 130,
+      "duracao": 1400
+    },
+    {
+      "acao": "pausa",
+      "ms": 1600
+    },
+    {
+      "acao": "print",
+      "nome": "planos-mensal"
+    },
+    {
+      "acao": "tocar",
+      "nome": "quero-este-plano",
+      "texto": "Quero este plano",
+      "depoisMs": 400
+    },
+    {
+      "acao": "esperar",
+      "texto": "Passo 1 de 4"
+    },
+    {
+      "acao": "pausa",
+      "ms": 1600
+    },
+    {
+      "acao": "print",
+      "nome": "adesao-plano"
+    },
+    {
+      "acao": "tocar",
+      "nome": "continuar",
+      "texto": "Continuar",
+      "exato": true,
+      "depoisMs": 400
+    },
+    {
+      "acao": "esperar",
+      "texto": "Crie seu acesso"
+    },
+    {
+      "acao": "pausa",
+      "ms": 1600
+    },
+    {
+      "acao": "print",
+      "nome": "adesao-conta"
+    }
+  ]
+}

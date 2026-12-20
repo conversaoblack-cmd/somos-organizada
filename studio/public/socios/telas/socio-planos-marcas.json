@@ -1,0 +1,33 @@
+{
+  "captura": {
+    "width": 1170,
+    "height": 2532
+  },
+  "escala": 3,
+  "marcas": [
+    {
+      "nome": "aba-seja-socio",
+      "x": 585,
+      "y": 501,
+      "w": 522,
+      "h": 144,
+      "ms": 3724
+    },
+    {
+      "nome": "quero-este-plano",
+      "x": 123,
+      "y": 1307,
+      "w": 924,
+      "h": 156,
+      "ms": 9676
+    },
+    {
+      "nome": "continuar",
+      "x": 48,
+      "y": 2120,
+      "w": 1074,
+      "h": 168,
+      "ms": 12045
+    }
+  ]
+}

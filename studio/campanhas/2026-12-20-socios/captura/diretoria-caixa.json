@@ -1,0 +1,68 @@
+{
+  "_comentario": "Plano 8: painel da diretoria → Visão geral → cartão 'Taxa de serviço (caixa)' do mês, já com a mensalidade e o ingresso gravados antes (rode depois de socio-adesao-cartao e socio-ingresso). Semente: testes-e2e/semear.mjs (dev-local.sh) + studio/scripts/semente-estudio.mjs (Guarda Violeta).",
+  "base": "http://127.0.0.1:4173",
+  "_base": "build de produção apontado para os emuladores (vite build/preview --mode emulador, porta 4173, como testes-e2e/navegador.sh)",
+  "conta": "diretoria@brasil.test",
+  "entrarEm": "/brasil/admin",
+  "ocultar": [
+    {
+      "seletor": "button[aria-label^='Ajuda']"
+    },
+    {
+      "texto": "Ambiente de teste da Pagar.me"
+    },
+    {
+      "texto": "Ambiente de teste: nenhuma cobrança real"
+    }
+  ],
+  "passos": [
+    {
+      "acao": "tocar",
+      "texto": "Pular",
+      "exato": true,
+      "opcional": true
+    },
+    {
+      "acao": "esperar",
+      "texto": "Taxa de serviço (caixa)"
+    },
+    {
+      "acao": "pausa",
+      "ms": 1800
+    },
+    {
+      "acao": "print",
+      "nome": "visao-geral-topo"
+    },
+    {
+      "acao": "rolar",
+      "texto": "Ingressos (mês)",
+      "exato": true,
+      "margem": 110,
+      "duracao": 1400
+    },
+    {
+      "acao": "pausa",
+      "ms": 1800
+    },
+    {
+      "acao": "print",
+      "nome": "visao-geral-caixa"
+    },
+    {
+      "acao": "print",
+      "nome": "card-caixa-6x",
+      "regiao": {
+        "texto": "Taxa de serviço (caixa)",
+        "exato": true,
+        "subir": 2,
+        "folga": 10
+      },
+      "escala": 6
+    },
+    {
+      "acao": "pausa",
+      "ms": 1500
+    }
+  ]
+}

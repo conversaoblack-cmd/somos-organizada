@@ -1,0 +1,131 @@
+{
+  "fonte": "produto real, ambiente local de demonstração (testes-e2e/dev-local.sh)",
+  "avisoNoPost": "Telas reais do sistema com dados fictícios.",
+  "base": "http://127.0.0.1:4173",
+  "conta": "gabriel.santos@exemplo.test",
+  "commitDoProduto": "da158db8480d590ea0ca5a17327f866d1ee1b536",
+  "gravadoEm": "2026-12-20T14:53:17.237Z",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "escala": 3,
+  "navegador": "/opt/pw-browsers/chromium-1243/chrome-linux64/chrome",
+  "dimensoes": {
+    "adesao-pronto-para-assinar.png": [
+      1170,
+      2532
+    ],
+    "adesao-sucesso.png": [
+      1170,
+      2532
+    ],
+    "adesao-sucesso-frase-6x.png": [
+      2316,
+      600
+    ],
+    "adesao-sucesso-bloco-4x.png": [
+      1560,
+      1600
+    ],
+    "socio-adesao-cartao.webm": [
+      1170,
+      2532
+    ],
+    "socio-adesao-cartao-nitida.webm": [
+      1170,
+      2532
+    ]
+  },
+  "prints": [
+    {
+      "nome": "adesao-pronto-para-assinar",
+      "arquivo": "adesao-pronto-para-assinar.png",
+      "ms": 22075
+    },
+    {
+      "nome": "adesao-sucesso",
+      "arquivo": "adesao-sucesso.png",
+      "ms": 25312
+    },
+    {
+      "nome": "adesao-sucesso-frase-6x",
+      "arquivo": "adesao-sucesso-frase-6x.png",
+      "ms": 25460,
+      "escala": 6,
+      "regiaoCss": {
+        "x": 2,
+        "y": 191,
+        "width": 386,
+        "height": 100
+      },
+      "regiaoNaCaptura3x": {
+        "x": 6,
+        "y": 573,
+        "width": 1158,
+        "height": 300
+      }
+    },
+    {
+      "nome": "adesao-sucesso-bloco-4x",
+      "arquivo": "adesao-sucesso-bloco-4x.png",
+      "ms": 25707,
+      "escala": 4,
+      "regiaoCss": {
+        "x": 0,
+        "y": 1,
+        "width": 390,
+        "height": 400
+      },
+      "regiaoNaCaptura3x": {
+        "x": 0,
+        "y": 3,
+        "width": 1170,
+        "height": 1200
+      }
+    }
+  ],
+  "ocultado": [
+    {
+      "seletor": "button[aria-label^='Ajuda']"
+    },
+    {
+      "texto": "Ambiente de teste da Pagar.me"
+    },
+    {
+      "texto": "Ambiente de teste: nenhuma cobrança real"
+    }
+  ],
+  "configuracaoDoAparelho": [
+    "idioma pt-BR",
+    "corretor ortográfico desligado",
+    "busca de CEP respondida no aparelho (ViaCEP simulado): 41820020"
+  ],
+  "quadrosDaFluida": {
+    "usados": 103,
+    "descartadosAmpliados": 22
+  },
+  "errosNoConsole": [],
+  "roteiro": "campanhas/2026-12-20-socios/captura/socio-adesao-cartao.json",
+  "semente": "testes-e2e/semear.mjs (dev-local.sh) + studio/scripts/semente-estudio.mjs (Guarda Violeta; conta da adesão: gabriel.santos@exemplo.test)",
+  "gravador": "studio/scripts/gravar-produto.mjs",
+  "arquivos": {
+    "fluida": "socio-adesao-cartao.webm",
+    "nitida": "socio-adesao-cartao-nitida.webm",
+    "marcas": "socio-adesao-cartao-marcas.json",
+    "prints": [
+      "adesao-pronto-para-assinar.png",
+      "adesao-sucesso.png",
+      "adesao-sucesso-frase-6x.png",
+      "adesao-sucesso-bloco-4x.png"
+    ]
+  },
+  "conversao": {
+    "comando": "ffmpeg -i gravacao.mp4 -c:v libvpx-vp9 -crf 18 -b:v 0 -deadline good -cpu-used 2 -row-mt 1 -pix_fmt yuv420p -an <fluxo>.webm (e o mesmo para gravacao-nitida.mp4 → <fluxo>-nitida.webm)",
+    "origem": [
+      "gravacao.mp4 (h264, 1170×2532, 30 fps)",
+      "gravacao-nitida.mp4 (h264, 1170×2532, 30 fps)"
+    ],
+    "saida": "VP9, 1170×2532, 30/1 fps, yuv420p, sem áudio (conferido com ffprobe)"
+  }
+}
