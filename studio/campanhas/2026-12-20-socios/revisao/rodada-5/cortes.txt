@@ -1,0 +1,16 @@
+4.667 s (quadro 140) score 3.1
+4.867 s (quadro 146) score 3.6
+5.067 s (quadro 152) score 3.0
+9.633 s (quadro 289) score 3.9
+12.500 s (quadro 375) score 3.3
+14.200 s (quadro 426) score 3.2
+14.400 s (quadro 432) score 3.4
+19.600 s (quadro 588) score 2.9
+22.200 s (quadro 666) score 4.1
+24.067 s (quadro 722) score 2.7
+24.133 s (quadro 724) score 3.8
+25.800 s (quadro 774) score 3.9
+25.833 s (quadro 775) score 2.7
+26.667 s (quadro 800) score 2.8
+26.700 s (quadro 801) score 2.6
+26.733 s (quadro 802) score 3.7
