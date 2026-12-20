@@ -11,7 +11,7 @@
  * - cobertura < 80% do peso = rodada INCONCLUSIVA;
  * - bloqueios valem independentemente da média: gravidade crítica, informacao_falsa, desalinhado_objetivo,
  *   veto em pé, falha crítica no QC;
- * - meta: ≥ 9,0 e nenhum bloqueio. Nunca arredonde para cima para bater meta.
+ * - meta: ≥ 9,5 (criterios.json) e nenhum bloqueio. Nunca arredonde para cima para bater meta.
  */
 import {existsSync, readdirSync, readFileSync, writeFileSync} from 'node:fs';
 import {basename, join} from 'node:path';

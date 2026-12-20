@@ -12,7 +12,7 @@
     "torcida-review": ["fidelidade", "objetivo"],
     "qc": ["tecnica"]
   },
-  "meta": 9.0,
+  "meta": 9.5,
   "cobertura_minima": 0.8,
   "vereditos": ["APROVA", "APROVA COM CONDIÇÃO", "VETA"],
   "gravidades": ["critica", "alta", "media", "baixa", "cosmetica"]

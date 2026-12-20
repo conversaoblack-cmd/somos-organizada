@@ -16,7 +16,9 @@ plano, painel interno da equipe); caminho errado (tela ou botão que não existe
 ## O que conferir
 
 - Toda tela é do **produto real**, gravada no ambiente de demonstração (`assets/**/origem.json` diz de onde veio) e
-  rotulada "Torcida Brasil · dados de demonstração". Nada de mockup que imita tela.
+  com dados fictícios **sem rótulo na tela** (decisão do dono, 16/10/2026: o aviso "dados fictícios" vai no texto do
+  post; ver `studio/docs/jurisprudencia-do-dono.md`, H4). Rótulo, assinatura ou nome da torcida de exemplo na tela é
+  problema. Nada de mockup que imita tela.
 - O estado mostrado existe no produto (sem toast, modal ou número que o produto não mostraria). Se precisar, abra o
   componente citado na `verdade-do-produto.md` e diga qual.
 - **A frase exata** do offline: "o QR aparece no celular do torcedor mesmo sem internet". Nunca "a portaria funciona
@@ -38,7 +40,7 @@ plano, painel interno da equipe); caminho errado (tela ou botão que não existe
 - **Declare tudo o que abriu** em `evidencias_usadas`. Movimento entre frames é inferido; quando não dá para julgar,
   a nota é `null`, nunca chute.
 - **Independência:** não abra `auditoria/rodada-*/pareceres/` nem `resultado.json`. Você não vê o parecer das outras cadeiras.
-- **Sem inflar:** use as âncoras de `studio/auditoria/rubrica.md`. A meta (9,0) é do estúdio, não sua. Nota só nos seus critérios
+- **Sem inflar:** use as âncoras de `studio/auditoria/rubrica.md`. A meta (9,5) é do estúdio, não sua. Nota só nos seus critérios
   (nota fora da competência é descartada).
 - Todo problema traz **evidência** (frame/tempo) e **correção** concreta (com frame e valor quando for de execução).
 - Nos critérios de **hipótese** (objetivo, gancho, cta), diga qual métrica do post publicado confirma ou derruba a nota:

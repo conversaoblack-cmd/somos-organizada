@@ -32,7 +32,7 @@ Nota fora da competência é **descartada** pelo `pontuar.mjs` (e listada no res
 
 - Média das notas não nulas de cada critério; média ponderada com os pesos renormalizados.
 - Menos de 80% do peso avaliável = rodada **INCONCLUSIVA**.
-- **Meta:** ≥ 9,0 e nenhum bloqueio.
+- **Meta:** ≥ 9,5 e nenhum bloqueio (decisão do dono, 16/10/2026).
 - Reporte separado: **nota de execução** (clareza, visual, fidelidade, técnica) e **previsão de conteúdo** (objetivo, gancho, cta).
 - Nos critérios de hipótese, cada avaliador diz **qual métrica do post publicado confirma ou derruba** a nota:
   taxa de pulo e retenção nos 3 s, retenção média, cliques no link da bio, cadastros de torcida no período.

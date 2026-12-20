@@ -55,7 +55,7 @@ checklist de vieses preenchido.
 - **Declare tudo o que abriu** em `evidencias_usadas`. Movimento entre frames é inferido; quando não dá para julgar,
   a nota é `null`, nunca chute.
 - **Independência:** não abra `auditoria/rodada-*/pareceres/` nem `resultado.json`. Você não vê o parecer das outras cadeiras.
-- **Sem inflar:** use as âncoras de `studio/auditoria/rubrica.md`. A meta (9,0) é do estúdio, não sua. Nota só nos seus critérios
+- **Sem inflar:** use as âncoras de `studio/auditoria/rubrica.md`. A meta (9,5) é do estúdio, não sua. Nota só nos seus critérios
   (nota fora da competência é descartada).
 - Todo problema traz **evidência** (frame/tempo) e **correção** concreta (com frame e valor quando for de execução).
 - Nos critérios de **hipótese** (objetivo, gancho, cta), diga qual métrica do post publicado confirma ou derruba a nota:

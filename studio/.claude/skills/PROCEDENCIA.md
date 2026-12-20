@@ -54,3 +54,17 @@ sem revisão; teste de ativação (dispara em pedido de vídeo, não em tela do 
 1. Clonar de novo, comparar com esta pasta e reaplicar os ajustes da tabela.
 2. Trocar o commit e a data aqui.
 3. Refazer o teste de ativação (`studio/docs/testes-ativacao/`).
+
+## Skills próprias (20/12/2026)
+
+Escritas para o estúdio, com texto e código nossos; as referências de terceiros que inspiraram cada uma estão na seção
+"Procedência" do próprio `SKILL.md` (repositório, commit, licença). Todas obedecem a `docs/jurisprudencia-do-dono.md`,
+que vence qualquer skill de terceiros.
+
+| Skill | Faz | Observação |
+|---|---|---|
+| `somos-direcao-reels` | formato de 15–25 s em 4 tempos, medidas de harmonia, transições, assinatura da marca | assinatura A/B/C aguarda o dono |
+| `somos-celular-e-telas` | celular 3D, recorte das telas gravadas, captura do produto | |
+| `somos-legenda-e-voz` | voz primeiro (ElevenLabs), normalização pt-BR, legenda por palavra, mix | legenda à esquerda (x = 120) vai ao portão visual |
+| `somos-luz-e-acabamento` | luz, materiais, pós-processamento determinístico, fx-gate, render | `postprocessing` ≥ 6.39.5 (three 0.186) ainda **não** instalado; precisa de aval |
+| `somos-revisao` | portão antes da mesa: barra medida B1–B12, conferência da jurisprudência, crítico limpo | corta em 9,5 |
