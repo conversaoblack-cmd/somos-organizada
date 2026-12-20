@@ -9,14 +9,14 @@ Cole o bloco abaixo INTEIRO numa geração só (um take único: a voz fica igual
 - Não corte nem edite o arquivo: o estúdio corta nas pausas.
 
 ```
-Ainda cobrando mensalidade no grupo? <break time="0.8s" /> Agora o torcedor vira sócio pelo site da torcida. <break time="0.8s" /> A mensalidade se cobra sozinha: no cartão, todo mês; no Pix, com lembrete. <break time="0.8s" /> E a carteirinha fica no celular. <break time="0.8s" /> De cada pagamento, oito a dez por cento ficam no caixa da torcida. <break time="0.8s" /> Somos Organizada. Cadastre sua torcida.
+Quantos torcedores a sua torcida tem? ... E quantos são sócios? <break time="0.8s" /> Agora, qualquer torcedor vira sócio pelo celular, no site da própria torcida. <break time="0.8s" /> A mensalidade se cobra sozinha, todo mês. Sem ninguém correr atrás. <break time="0.8s" /> E o sócio ganha carteirinha no celular e preço de sócio no ingresso. <break time="0.8s" /> E cada pagamento deixa de oito a dez por cento no caixa da torcida. <break time="0.8s" /> O que era custo, agora é receita. <break time="0.8s" /> Somos Organizada. Cadastre sua torcida: você só paga quando o site estiver no ar.
 ```
 
 ## Direção de voz
 
-- **Teste antes de gerar tudo:** gere só as 2 primeiras frases e a da taxa com 2 ou 3 vozes candidatas e escolha a que soa como diretoria conversando com diretoria: firme, sem sorriso no começo, sem voz de locutor.
-- **Ritmo:** o vídeo vai ser montado em cima da voz (a voz vem primeiro), então NÃO precisa caber em tempo nenhum. Só não pode correr: se as frases saírem coladas ou apressadas, baixe Speed para 0,9; se arrastarem, suba para 1,0.
-- **Arco:** começo sério (ênfase em "não entrou"); "caderno" e "print" sem ironia; "Agora a torcida tem um painel só" sobe a energia; sócio, ingresso e dinheiro confiantes ("uma vez só" bem separado); "O ingresso só precisa pagar o evento" e a frase da taxa mais baixas, quase de confidência; final com orgulho, "Cadastre sua torcida" como convite.
-- **Pronúncia:** "QR" = quê-érre (se sair "kiú-ar", troque no texto por quê-érre); "Pix" = píks; "sub-sede" já está escrito separado para não sair "subsídio"; "dez por cento" bem claro.
+- **Teste antes de gerar tudo:** gere só o gancho, a frase dos oito a dez por cento e o fechamento com 2 ou 3 vozes candidatas e escolha a que soa como diretoria conversando com diretoria: firme, segura, sem voz de locutor.
+- **Ritmo:** o vídeo vai ser montado em cima da voz (a voz vem primeiro), então NÃO precisa caber em tempo nenhum. Só não pode correr: se as frases saírem coladas, baixe Speed para 0,9; se arrastarem, suba para 1,0.
+- **Arco:** gancho em duas perguntas, a segunda mais lenta e com uma pausa antes ("E quantos são sócios?"); "Agora" abre a virada com mais energia; mensalidade e benefícios em tom de quem resolve, sem pressa; "oito a dez por cento" bem separado e firme; "O que era custo, agora é receita" mais baixo, como quem conta um segredo; fechamento confiante, "só paga quando o site estiver no ar" como garantia, não como letra miúda.
+- **Pronúncia:** "Pix" = píks; "oito a dez por cento" claro, sem engolir o "a".
 - **Se uma frase sair ruim**, gere de novo só ela com o mesmo ajuste e me mande o arquivo dela junto: eu troco no take.
 

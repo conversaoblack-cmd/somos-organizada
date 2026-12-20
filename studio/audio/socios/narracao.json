@@ -1,51 +1,57 @@
 {
   "_comentario": "Narração da peça Sócios (copy: campanhas/2026-12-20-socios/03-copy.md). Voz primeiro: os quadros aqui são provisórios; a montagem segue o tempo real do take. texto = voz (por extenso); legenda = tela.",
   "fps": 30,
-  "duracaoFrames": 720,
+  "duracaoFrames": 990,
   "velocidade": 1,
   "voz": {
     "id": null,
     "modelo": "eleven_multilingual_v2",
     "nome": "voz de NARRAÇÃO (não de anúncio), masculina, 30 a 45 anos, português do Brasil, timbre médio-grave, tom de conversa de quem já foi diretoria. Na Voice Library: Language = Portuguese, Accent = Brazilian, categoria Narrative & Story ou Conversational. Evite vozes marcadas Excited, Cheerful, Advertisement, Announcer ou Energetic",
     "ajustesTexto": "Stability 60% · Similarity 75% · Style 0% a 10% · Speaker boost ligado · Speed 0,95",
-    "direcao": "- **Teste antes de gerar tudo:** gere só as 2 primeiras frases e a da taxa com 2 ou 3 vozes candidatas e escolha a que soa como diretoria conversando com diretoria: firme, sem sorriso no começo, sem voz de locutor.\n- **Ritmo:** o vídeo vai ser montado em cima da voz (a voz vem primeiro), então NÃO precisa caber em tempo nenhum. Só não pode correr: se as frases saírem coladas ou apressadas, baixe Speed para 0,9; se arrastarem, suba para 1,0.\n- **Arco:** começo sério (ênfase em \"não entrou\"); \"caderno\" e \"print\" sem ironia; \"Agora a torcida tem um painel só\" sobe a energia; sócio, ingresso e dinheiro confiantes (\"uma vez só\" bem separado); \"O ingresso só precisa pagar o evento\" e a frase da taxa mais baixas, quase de confidência; final com orgulho, \"Cadastre sua torcida\" como convite.\n- **Pronúncia:** \"QR\" = quê-érre (se sair \"kiú-ar\", troque no texto por quê-érre); \"Pix\" = píks; \"sub-sede\" já está escrito separado para não sair \"subsídio\"; \"dez por cento\" bem claro.\n- **Se uma frase sair ruim**, gere de novo só ela com o mesmo ajuste e me mande o arquivo dela junto: eu troco no take."
+    "direcao": "- **Teste antes de gerar tudo:** gere só o gancho, a frase dos oito a dez por cento e o fechamento com 2 ou 3 vozes candidatas e escolha a que soa como diretoria conversando com diretoria: firme, segura, sem voz de locutor.\n- **Ritmo:** o vídeo vai ser montado em cima da voz (a voz vem primeiro), então NÃO precisa caber em tempo nenhum. Só não pode correr: se as frases saírem coladas, baixe Speed para 0,9; se arrastarem, suba para 1,0.\n- **Arco:** gancho em duas perguntas, a segunda mais lenta e com uma pausa antes (\"E quantos são sócios?\"); \"Agora\" abre a virada com mais energia; mensalidade e benefícios em tom de quem resolve, sem pressa; \"oito a dez por cento\" bem separado e firme; \"O que era custo, agora é receita\" mais baixo, como quem conta um segredo; fechamento confiante, \"só paga quando o site estiver no ar\" como garantia, não como letra miúda.\n- **Pronúncia:** \"Pix\" = píks; \"oito a dez por cento\" claro, sem engolir o \"a\".\n- **Se uma frase sair ruim**, gere de novo só ela com o mesmo ajuste e me mande o arquivo dela junto: eu troco no take."
   },
   "falas": [
     {
       "id": "gancho",
       "frame": 0,
-      "texto": "Ainda cobrando mensalidade no grupo?",
-      "legenda": "Ainda cobrando **mensalidade** no grupo?"
+      "texto": "Quantos torcedores a sua torcida tem? ... E quantos são sócios?",
+      "legenda": "Quantos **torcedores** a sua torcida tem? E quantos são **sócios**?"
     },
     {
       "id": "virada",
-      "frame": 90,
-      "texto": "Agora o torcedor vira sócio pelo site da torcida.",
-      "legenda": "Agora o torcedor vira **sócio** pelo site da torcida."
+      "frame": 150,
+      "texto": "Agora, qualquer torcedor vira sócio pelo celular, no site da própria torcida.",
+      "legenda": "Agora, qualquer torcedor vira **sócio** pelo celular, no site da própria torcida."
     },
     {
-      "id": "cobranca",
-      "frame": 210,
-      "texto": "A mensalidade se cobra sozinha: no cartão, todo mês; no Pix, com lembrete.",
-      "legenda": "A mensalidade se cobra **sozinha**. **Cartão** todo mês, **Pix** com lembrete."
+      "id": "adimplencia",
+      "frame": 300,
+      "texto": "A mensalidade se cobra sozinha, todo mês. Sem ninguém correr atrás.",
+      "legenda": "A mensalidade se cobra **sozinha**, todo mês. Sem ninguém correr atrás."
     },
     {
-      "id": "carteirinha",
-      "frame": 360,
-      "texto": "E a carteirinha fica no celular.",
-      "legenda": "E a **carteirinha** fica no celular."
+      "id": "beneficios",
+      "frame": 430,
+      "texto": "E o sócio ganha carteirinha no celular e preço de sócio no ingresso.",
+      "legenda": "E o sócio ganha **carteirinha** no celular e **preço de sócio** no ingresso."
     },
     {
       "id": "ganho",
-      "frame": 450,
-      "texto": "De cada pagamento, oito a dez por cento ficam no caixa da torcida.",
-      "legenda": "De cada pagamento, **8 a 10%** ficam no caixa da **torcida**."
+      "frame": 570,
+      "texto": "E cada pagamento deixa de oito a dez por cento no caixa da torcida.",
+      "legenda": "E cada pagamento deixa **8 a 10%** no caixa da **torcida**."
+    },
+    {
+      "id": "virada-do-custo",
+      "frame": 720,
+      "texto": "O que era custo, agora é receita.",
+      "legenda": "O que era custo, agora é **receita**."
     },
     {
       "id": "fechamento",
-      "frame": 600,
-      "texto": "Somos Organizada. Cadastre sua torcida.",
-      "legenda": "Cadastre sua **torcida**."
+      "frame": 810,
+      "texto": "Somos Organizada. Cadastre sua torcida: você só paga quando o site estiver no ar.",
+      "legenda": "Cadastre sua **torcida**. Só paga quando o site estiver no ar."
     }
   ]
 }

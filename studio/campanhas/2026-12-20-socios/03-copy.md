@@ -1,40 +1,92 @@
-# Copy · Sócios (2026-12-20)
+# Copy · Sócios (2026-12-20) · versão 2
 
-Escrita pelo diretor (pedido do dono: "a copy eu mesmo quero que você monte"). Público: diretoria de torcida organizada,
-quem cobra mensalidade no grupo e fecha o caixa. Linguagem de arquibancada e de diretoria: curta, direta, sem jargão de
-agência, sem "plataforma completa". Um tópico só (C1): **o sócio que se paga sozinho e enche o caixa da torcida**.
+Escrita pelo diretor. A v1 (dor do "cobrar no grupo") foi aprovada como clara e objetiva, mas o dono pediu mais:
+
+> "Imagine que grupos e marcas de todo mundo vão querer patrocinar a nossa empresa e ser parceiros justamente por essa
+> copy, pela nossa estratégia, pelo nosso profissionalismo."
+
+O que mudou da v1 para a v2:
+
+- **Gancho que serve para qualquer torcida.** Há torcida que não cobra no grupo nem em lugar nenhum. A pergunta agora
+  é sobre o tamanho da oportunidade: quantos torcedores ela tem e quantos são sócios.
+- **Promessa do novo,** com as objeções quebradas uma a uma.
+- **Lucro como oferta irresistível:** o que era custo agora é receita.
+- **Objetivo velado:** a torcida ganha muito mais sócios. Nunca dizemos "mais sócios", mas tudo leva a isso.
+
+Público: a diretoria de torcida organizada, das grandes às pequenas. Também fala com quem avalia a empresa (parceiros,
+patrocinadores, imprensa), que precisa ver um projeto sério.
 
 ## A ideia em uma linha
 
-Hoje o sócio é cobrado na mão, no grupo. Com a Somos Organizada ele se associa pelo site da torcida, a mensalidade se
-cobra sozinha e cada pagamento deixa de 8 a 10% no caixa da torcida.
+A torcida tem milhares de torcedores e poucos sócios. Agora qualquer um vira sócio pelo celular, a mensalidade se cobra
+sozinha, o sócio ganha benefícios e cada pagamento deixa de 8 a 10% no caixa da torcida. O que era custo virou receita.
 
-## Narração e legenda (≈ 49 palavras faladas · ≈ 22–24 s com a voz de narração)
+## Narração e legenda (81 palavras · ≈ 32–34 s com a voz de narração)
 
-| # | Batida | Narração (texto exato para a voz) | Legenda (blocos de 1–3 palavras; **destaque**) | Na tela (produto real) |
-|---|---|---|---|---|
-| 1 | Gancho (0–3 s) | Ainda cobrando mensalidade no grupo? | Ainda cobrando · **mensalidade** · no grupo? | Abertura de capítulo: arquibancada no escuro; poucas placas acesas (quem pagou), muitas apagadas. Sem produto. |
-| 2 | Virada (3–7 s) | Agora o torcedor vira sócio pelo site da torcida. | Agora o torcedor · vira **sócio** · pelo site · da torcida. | Site da torcida, aba "Seja sócio": os planos (mensal e anual) e o toque em um deles. |
-| 3 | Cobrança (7–12 s) | A mensalidade se cobra sozinha: no cartão, todo mês; no Pix, com lembrete. | A mensalidade · se cobra **sozinha**. · **Cartão** todo mês, · **Pix** com lembrete. | Adesão: escolha de pagamento (cartão / Pix) → tela de sucesso "A mensalidade será cobrada automaticamente no cartão." |
-| 4 | Carteirinha (12–15 s) | E a carteirinha fica no celular. | E a **carteirinha** · fica no celular. | Carteirinha digital: "Sócio oficial", "Você está em dia". |
-| 5 | Ganho (15–20 s) | De cada pagamento, oito a dez por cento ficam no caixa da torcida. | De cada pagamento, · **8 a 10%** · ficam no caixa · da **torcida**. | Painel da diretoria: card "Taxa de serviço (caixa)" subindo. Número grande "8–10%" é o herói do quadro. |
-| 6 | Fechamento (20–24 s) | Somos Organizada. Cadastre sua torcida. | Cadastre · sua **torcida**. | Capítulo final: arquibancada acesa; marca (única vez, H4); botão real "Cadastrar minha torcida"; linha "Plano mensal fixo, sem % das vendas. Só paga depois de publicar o site." |
+| # | Batida | Objeção que derruba | Narração (texto exato para a voz) | Legenda (**destaque**) | Prova real que sustenta |
+|---|---|---|---|---|---|
+| 1 | Gancho | "Isso não é pra minha torcida" | Quantos torcedores a sua torcida tem? … E quantos são sócios? | Quantos **torcedores** a sua torcida tem? · E quantos são **sócios**? | (pergunta; sem produto) |
+| 2 | Promessa | "Dar trabalho para o torcedor se associar" | Agora, qualquer torcedor vira sócio pelo celular, no site da própria torcida. | Agora, qualquer torcedor · vira **sócio** pelo celular, · no site da própria torcida. | Página da torcida, planos de sócio (`PaginaTorcida.tsx`, `CheckoutSocio.tsx`) |
+| 3 | Adimplência | "O sócio entra e depois para de pagar" / "Alguém tem que cobrar" | A mensalidade se cobra sozinha, todo mês. Sem ninguém correr atrás. | A mensalidade se cobra **sozinha**, · todo mês. · Sem ninguém correr atrás. | Cartão recorrente; Pix com lembrete por e-mail na geração e no vencimento (`avisos.ts`) |
+| 4 | Benefício do sócio | "Por que o torcedor pagaria?" | E o sócio ganha carteirinha no celular e preço de sócio no ingresso. | E o sócio ganha **carteirinha** no celular · e **preço de sócio** no ingresso. | `Carteirinha.tsx` ("Sócio oficial", "Você está em dia"); "Preço de sócio liberado" (`CheckoutIngresso.tsx`) |
+| 5 | Oferta | "O que a torcida ganha com isso?" | E cada pagamento deixa de oito a dez por cento no caixa da torcida. | E cada pagamento deixa · **8 a 10%** · no caixa da **torcida**. | Taxa de serviço de 10% que fica com a torcida, já sem as tarifas (`config.ts`, card "Taxa de serviço (caixa)") |
+| 6 | Virada do custo | "Sistema é despesa" | O que era custo, agora é receita. | O que era custo, · agora é **receita**. | Mesma taxa: ela paga as tarifas e a sobra vira caixa |
+| 7 | CTA | "E se não der certo? Vou pagar à toa?" | Somos Organizada. Cadastre sua torcida: você só paga quando o site estiver no ar. | Cadastre sua **torcida**. · Só paga quando o site · estiver no ar. | "Só paga depois de publicar" (`saas.ts`, `Landing.tsx`) |
 
-## Decisões de copy
+## Por que cada escolha
 
-- **Gancho em pergunta de dor real** ("cobrando mensalidade no grupo"): é o dia a dia do tesoureiro e repete o formato do
-  gancho que o dono aprovou na apresentação ("Quanto da mensalidade não entrou este mês?").
-- **"Mensalidade que se cobra sozinha"** e "Cartão todo mês, Pix com lembrete" vêm da apresentação aprovada (C3).
-- **"Lucro" × "caixa":** a narração diz "ficam no caixa da torcida", não "lucro". Motivo: quem paga os 10% é o torcedor,
-  e o Reels vai ser visto também por torcedor; "a torcida lucra em cima do pagamento" pode virar "a diretoria lucra com o
-  sócio" nos comentários. "Caixa da torcida" diz o mesmo ganho sem esse risco. **Troca possível, se o dono preferir:**
-  "De cada pagamento, a torcida lucra de oito a dez por cento." (mesmo tempo de fala).
-- **"De 8 a 10%"** é o que sobra para a torcida depois das tarifas do Pix e do cartão (C2; a taxa é de 10%, paga pelo
-  torcedor e mostrada antes de pagar). Nada de valores em reais na fala.
-- **Sem nome da marca até o fechamento** na tela (H4). A voz diz "Somos Organizada" só no fechamento.
-- **Ficou fora de propósito:** ingresso, portaria, eventos e subsedes (são outras peças, C1).
+- **Duas perguntas no gancho.** A primeira faz a diretoria pensar no tamanho da torcida (orgulho). A segunda, depois de
+  uma pausa, mostra a distância entre torcedor e sócio (oportunidade). Vale para quem cobra no grupo, para quem cobra
+  na sede e para quem nunca cobrou.
+- **"Qualquer torcedor… pelo celular":** derruba a barreira de adesão e diz, sem falar, que a base de sócios vai crescer.
+- **"Sem ninguém correr atrás":** a adimplência é a dor de toda tesouraria. A gente promete o resultado (sócio em dia),
+  não a ferramenta.
+- **Benefícios reais:** é o motivo para o torcedor virar sócio, e por isso o argumento velado de "mais sócios".
+- **"Deixa no caixa"** em vez de "a torcida lucra":
+  - diz o mesmo ganho;
+  - não dá margem a "a diretoria lucra em cima do sócio" nos comentários, já que o Reels também chega ao torcedor;
+  - a palavra "lucro" também está na lista de "nunca" da marca (`marca/marca.md`).
+  - O peso de oferta irresistível fica com a frase 6.
+- **"O que era custo, agora é receita":** é a virada que o dono pediu. Curta, para ser a frase mais lembrada e a mais
+  compartilhada por parceiros.
+- **CTA com garantia:** "só paga quando o site estiver no ar" tira o risco de quem decide. Isso é o que faz uma
+  diretoria grande se cadastrar hoje e não "depois da reunião".
+- **Marca só no fechamento** (H4). A voz diz "Somos Organizada" uma vez.
+
+## Ficou fora, e por quê
+
+- **Loja virtual com desconto de sócio e PDVs.** Não existem no produto hoje (não há módulo de loja nem de ponto de venda
+  em `web/` ou `functions/`). Pela regra "futuro nunca vira promessa", não podem entrar. Quando forem lançados, viram
+  uma peça própria ("o sócio também compra com desconto").
+- **"Dinheiro direto na conta da torcida, a Somos não fica com porcentagem das vendas".** É verdadeiro e forte para
+  parceiros, mas alongaria a peça. Vai no texto do post.
+- Ingresso, portaria, eventos e subsedes ficam para outras peças (C1).
+
+## Texto do post (rascunho)
+
+> Quantos torcedores a sua torcida tem? E quantos são sócios?
+>
+> Com a Somos Organizada, a torcida ganha site próprio com plano de sócio. O torcedor se associa pelo celular, a
+> mensalidade se cobra sozinha (cartão todo mês, Pix com lembrete) e o sócio tem carteirinha digital e preço de sócio
+> nos ingressos.
+>
+> A taxa de serviço de 10% é paga pelo torcedor, aparece antes de pagar e fica com a torcida: cobre as tarifas e o resto,
+> de 8 a 10% de cada pagamento, vira caixa. O dinheiro cai direto na conta da torcida; a Somos não fica com porcentagem
+> das vendas. Mensalidade fixa, e você só paga depois que o site estiver no ar.
+>
+> Cadastre sua torcida: link na bio.
+>
+> *Telas reais do sistema com dados fictícios.*
+
+Comentário fixado: "Sua torcida já tem quantos sócios? Conta aqui 👇"
+
+## Duração
+
+Com 81 palavras, a peça passa um pouco dos 25 s do molde (C1). Ela também é peça de posicionamento, por isso aceitei
+≈ 33 s. Para chegar a ≈ 28 s, o corte é tirar a frase 4 (benefícios) e deixá-la para o post. Isso enfraquece o
+argumento velado de "mais sócios", e por isso não é o que recomendo.
 
 ## Texto para a ElevenLabs (voz primeiro, V1)
 
-Configuração em `audio/socios/take/PARA-ELEVENLABS.md` (voz de narração brasileira, Stability 60, Similarity 75,
-Style 0–10, Speed 0,95).
+Configuração e direção atualizadas em `audio/socios/take/PARA-ELEVENLABS.md`: voz de narração brasileira, Stability 60,
+Similarity 75, Style 0–10, Speed 0,95.
