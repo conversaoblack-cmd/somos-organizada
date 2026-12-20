@@ -1,0 +1,68 @@
+{
+  "gerado": "2026-12-20T15:51:37.776Z",
+  "alvo": {
+    "lufs": -14,
+    "toleranciaLufs": 1,
+    "truePeakMax": -1,
+    "fps": 30,
+    "toleranciaDuracao": 0.1,
+    "derivaMax": 0.1
+  },
+  "formato": "vertical",
+  "medidas": {
+    "arquivo": "out/socios.mp4",
+    "bytes": 48302548,
+    "duracao": 43.648,
+    "largura": 1080,
+    "altura": 1920,
+    "fps": 30,
+    "codec": "h264",
+    "pixFmt": "yuv420p",
+    "espacoDeCor": "bt709",
+    "primarias": "bt709",
+    "transferencia": "bt709",
+    "bitrateVideo": 8529358,
+    "deriva": 0.015,
+    "integradoLufs": -14,
+    "faixaLu": 3,
+    "truePeakDbtp": -1.5,
+    "volumeMedioDb": -17.7,
+    "segmentosPretos": [],
+    "congelados": [
+      {
+        "inicio": 28.2667,
+        "fim": 32.1333
+      },
+      {
+        "inicio": 38.1667,
+        "fim": 39.9333
+      },
+      {
+        "inicio": 41.5333,
+        "fim": 42.6667
+      }
+    ]
+  },
+  "problemas": [
+    {
+      "gravidade": "media",
+      "criterio": "visual",
+      "descricao": "quadro parado de 28.27 a 32.13 s (≥ 1 s sem movimento; tem motivo?)",
+      "evidencia": "freezedetect"
+    },
+    {
+      "gravidade": "media",
+      "criterio": "visual",
+      "descricao": "quadro parado de 38.17 a 39.93 s (≥ 1 s sem movimento; tem motivo?)",
+      "evidencia": "freezedetect"
+    },
+    {
+      "gravidade": "media",
+      "criterio": "visual",
+      "descricao": "quadro parado de 41.53 a 42.67 s (≥ 1 s sem movimento; tem motivo?)",
+      "evidencia": "freezedetect"
+    }
+  ],
+  "nota": 7,
+  "falhaCritica": false
+}

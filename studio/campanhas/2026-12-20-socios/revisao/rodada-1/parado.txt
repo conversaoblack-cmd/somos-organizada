@@ -1,0 +1,4 @@
+[freezedetect @ 0x55c577470980] lavfi.freezedetect.freeze_start: 26.5667
+[freezedetect @ 0x55c577470980] lavfi.freezedetect.freeze_duration: 1.1
+[freezedetect @ 0x55c577470980] lavfi.freezedetect.freeze_end: 27.6667
+[freezedetect @ 0x55c577470980] lavfi.freezedetect.freeze_start: 42.6667

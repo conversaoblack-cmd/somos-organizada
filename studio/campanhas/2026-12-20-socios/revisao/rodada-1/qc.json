@@ -1,0 +1,48 @@
+{
+  "gerado": "2026-12-20T16:07:35.499Z",
+  "alvo": {
+    "lufs": -14,
+    "toleranciaLufs": 1,
+    "truePeakMax": -1,
+    "fps": 30,
+    "toleranciaDuracao": 0.1,
+    "derivaMax": 0.1
+  },
+  "formato": "vertical",
+  "medidas": {
+    "arquivo": "out/socios-r1.mp4",
+    "bytes": 50310323,
+    "duracao": 43.648,
+    "largura": 1080,
+    "altura": 1920,
+    "fps": 30,
+    "codec": "h264",
+    "pixFmt": "yuv420p",
+    "espacoDeCor": "bt709",
+    "primarias": "bt709",
+    "transferencia": "bt709",
+    "bitrateVideo": 8897431,
+    "deriva": 0.015,
+    "integradoLufs": -14,
+    "faixaLu": 3,
+    "truePeakDbtp": -1.5,
+    "volumeMedioDb": -17.7,
+    "segmentosPretos": [],
+    "congelados": [
+      {
+        "inicio": 26.5667,
+        "fim": 27.6667
+      }
+    ]
+  },
+  "problemas": [
+    {
+      "gravidade": "media",
+      "criterio": "visual",
+      "descricao": "quadro parado de 26.57 a 27.67 s (≥ 1 s sem movimento; tem motivo?)",
+      "evidencia": "freezedetect"
+    }
+  ],
+  "nota": 9,
+  "falhaCritica": false
+}

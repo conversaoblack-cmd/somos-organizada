@@ -30,3 +30,7 @@ campanhas/**/*.mp4
 campanhas/**/04-portao-visual/sf-*.png
 # capturas brutas: as usadas na peça ficam em public/apresentacao/telas/; aqui só origem e marcas
 assets/**/*.png
+# revisão (somos-revisao): quadros e folhas ficam só na máquina; o Git guarda medidas e relatórios
+campanhas/**/revisao/**/evidencias/
+campanhas/**/revisao/**/q/
+campanhas/**/revisao/**/yavg.txt

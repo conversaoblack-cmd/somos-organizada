@@ -1,0 +1,1 @@
+[freezedetect @ 0x558e3fe3e540] lavfi.freezedetect.freeze_start: 42.6667
