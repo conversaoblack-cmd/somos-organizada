@@ -1,5 +1,32 @@
 # Texto para a ElevenLabs · socios
 
+## Take 3 (20/12/2026): só 2 frases, para a correção final da mesa
+
+A mesa mediu duas frases rápidas demais para ler a legenda: "benefícios" (≈ 3,2 palavras/s na 1ª parte) e "ganho"
+(3,04). O resto do take 2 fica como está. Gere **só estas 2 frases**, cada uma numa geração separada, com a MESMA voz e
+os MESMOS ajustes do take 2, mudando só o Speed:
+
+- **Voz:** Lucas Z - Warm, Credible Narrator · **Modelo:** Eleven Multilingual v2
+- **Ajustes:** Stability 50% · Similarity 75% · Style 6% · Speaker boost ligado · **Speed 1,0** (o take 2 foi 1,11)
+- **Download:** MP3 44,1 kHz 128 kbps ou maior. Não corte nem edite.
+- Gere 2 vezes cada e mande a que soar mais parecida com o resto do take 2 (mesma energia, sem virar locutor).
+
+**Frase 1 (benefícios)**, já sem "direto no celular" (repetia o "pelo celular" dos 6 s):
+
+```
+E o sócio paga preço de sócio em todo evento e caravana. Acabou a lista de CPF.
+```
+
+**Frase 2 (ganho):** "oito a dez por cento" bem separado e firme, sem engolir o "a".
+
+```
+E cada pagamento deixa de oito a dez por cento no caixa da torcida.
+```
+
+---
+
+# Take 2 (histórico)
+
 **Take 2 (20/12/2026, peça de até 30 s):** mesma voz aprovada (Lucas Z), mais rápida e com pausas curtas. Cole o bloco
 abaixo INTEIRO numa geração só (um take único: voz e ritmo iguais do começo ao fim, inclusive a frase dos oito a dez por
 cento, que no take 1 saiu mais lenta). Gere 2 ou 3 vezes e mande a que soar mais natural.
