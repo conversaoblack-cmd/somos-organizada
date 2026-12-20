@@ -16,5 +16,5 @@ Respostas do construtor com evidência (não é nota). "Sim" = cumpre.
 | V3 música | sim | Batucada e efeitos em `audio/LICENCAS.md`; mix −14 LUFS, voz ≥ 10 LU acima da música em todas as falas. |
 | C1 curta, um tópico | não | Um tópico (estrutura de sócio + o que fica no caixa), mas 43,6 s contra a duração-alvo do briefing de 15–25 s. A copy aprovada tem 84 palavras; caber em 25 s exige mudar a copy ou o alvo: decisão do dono (pergunta aberta). |
 | C2 8 a 10% | sim | "deixa de oito a dez por cento no caixa da torcida": frase da copy v3 aprovada pelo dono em 20/12. |
-| C4 | sim | Sem preço de plano da plataforma (o R$ 30,00 é o plano de sócio da torcida fictícia); verde só no estado real do produto (não aparece mais); sem clube ou torcida reais; não fala de portaria. |
+| C4 | sim | Sem preço de plano da plataforma (o R$ 30,00 é o plano de sócio da torcida fictícia); verde só no estado real do produto: CORREÇÃO depois do crítico, o desfoque do plano 5 mostra a barra e o ícone verdes da carteirinha (f0434–f0511, faixa em y 1038–1056); a frase "não aparece mais" copiada da rodada 3 estava errada; sem clube ou torcida reais; não fala de portaria. |
 | Q2 | a julgar | Pergunta para o crítico e a mesa. |

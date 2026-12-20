@@ -1,0 +1,50 @@
+{
+  "veredito": "VOLTA À DIREÇÃO DE ARTE",
+  "nota_estimada_mesa": "7,5–8",
+  "verificacao": [
+    {"id": "P1", "status": "CONTINUA", "quadro": "f0000–f1308: 43,65 s; áudio idêntico ao do r3 (md5 da faixa 019d3410…); fechamento f1091–f1308 = 7,3 s"},
+    {"id": "P2", "status": "EM PARTE", "quadro": "f0380 e f0470: vazio liso caiu de 87–94% para 59–78% (tela desfocada em volta), mas o herói continua 'será cobrada automaticamente no / cartão.' (maiúscula ≈ 37 px) e 'Você está em dia' sem QR nem 'Sócio oficial'; f0334–f0336 'ua carteirinha', 'nsalidade' cortados pela borda; f0679–f0688 'Acompanhantes pagam o valor públic' cortado; plano 7 com maiúscula de 33 px"},
+    {"id": "P3", "status": "EM PARTE", "quadro": "f0600–f0640 OK ('Total R$ 132,00' em y ≈ 1045, acima da legenda); f0540–f0560 'preço' em cima de 'SOU SÓCIO R$ 120,00'; f0670–f0677 'Acabou' em cima de 'Taxa de serviço (10%)'; véu ainda escurece o terço de baixo da tela"},
+    {"id": "P4", "status": "EM PARTE", "quadro": "f0762/f0790/f0828: R$ 1.228,50 parado o plano inteiro; 'Total arrecadado R$ 1.228,50' saiu da janela, mas aparece desfocado logo abaixo"},
+    {"id": "P5", "status": "CONTINUA", "quadro": "voz.wav e faixa de áudio sem mudança (mesmo md5 do r3)"},
+    {"id": "P6", "status": "EM PARTE", "quadro": "f0180–f0960: 0,00–0,07% de pixels azul-marca saturados; fundo só puxa ao azul (B−R 6–12 nos pretos); placas azuis como transição em f0333/f0512/f0758 não entraram"},
+    {"id": "P7", "status": "CONTINUA", "quadro": "f1078: 'receita' #FFCC00 sobre a placa amarela"},
+    {"id": "P8", "status": "CONTINUA", "quadro": "f1200: logo + 'CADASTRE SUA TORCIDA' em y ≈ 540–820, y 1200–1920 vazio, sem botão real nem 'link na bio'"},
+    {"id": "P9", "status": "CONTINUA", "quadro": "f0480: 'ninguém correr / atrás' quebra em x ≈ 700"},
+    {"id": "P10", "status": "CONTINUA", "quadro": "f0000–f0120: 0,000% de azul; 1ª placa azul em f0135 (4,5 s)"},
+    {"id": "P11", "status": "CONTINUA", "quadro": "f0836: '8 A' sobe por cima do card do caixa desfocado; 'A' maiúsculo"}
+  ],
+  "problemas": [
+    {"id": "P1", "gravidade": "alta", "codigo": "C1", "quadro": "f0000–f1308", "regiao": "peça inteira", "medida": "43,65 s contra 15–25 s (+75%); nenhuma mudança de som ou corte desde o r3", "correcao": "Levar ao dono hoje: frase 4 para o post (−7,6 s), pausas ≤ 10 quadros (−2,3 s), fechamento ≤ 4,5 s; meta ≤ 30 s."},
+    {"id": "P2", "gravidade": "media", "codigo": "H3", "quadro": "f0380, f0470, f0718", "regiao": "janelas nítidas x 160–940, y 520–660", "medida": "maiúscula 37 px (plano 4) e 33 px (plano 7) contra ≥ 40 px; carteirinha sem QR; palavras cortadas em f0334–f0336 e f0679–f0688", "correcao": "Plano 5 = carteirinha real com QR e 'Sócio oficial' a 760–800 px; planos 4 e 7 com escala ≥ ×1,2 e janela fechada na frase inteira desde o 1º quadro."},
+    {"id": "P3", "gravidade": "media", "codigo": "H1", "quadro": "f0545, f0676", "regiao": "x 120–960, y 1090–1170", "medida": "legenda sobre 'SOU SÓCIO R$ 120,00' (a prova de 'preço de sócio') e sobre 'Taxa de serviço (10%)'", "correcao": "Manter a tela inteira do plano 6 em y 270–1060 durante todo o plano (não só em f0600–f0640) e tirar o véu."},
+    {"id": "P4", "gravidade": "media", "codigo": "H7", "quadro": "f0790", "regiao": "x 230–830, y 320–720", "medida": "valor parado 2,4 s; hipótese do briefing (caixa crescendo) não aparece", "correcao": "Captura antes/depois do pagamento e contagem de R$ 1.216,50 para R$ 1.228,50."},
+    {"id": "P5", "gravidade": "media", "codigo": "V2", "quadro": "f0758–f0968", "regiao": "áudio", "medida": "frase do ganho 35% mais lenta que a anterior (inalterada)", "correcao": "Novo take da frase 5 a Speed 0,95, decisão do dono."},
+    {"id": "P6", "gravidade": "media", "codigo": "Q2", "quadro": "f0180–f0960", "regiao": "quadro inteiro", "medida": "azul-marca saturado ≤ 0,07% por quadro em 27 s; miolo preto + violeta", "correcao": "Placas azuis da marca como transição nos cortes f0333, f0512, f0758."},
+    {"id": "P12", "gravidade": "baixa", "codigo": "H2", "quadro": "f0434–f0511", "regiao": "faixa x 0–1080, y 1038–1056 e círculo x 0–60, y 560–640", "medida": "verde NOVO (0 px no r3; 13–38 mil px no r4, crescendo até o corte): o desfoque revela a barra e o ícone verdes da carteirinha atravessando o quadro logo acima da legenda; a jurisprudência do construtor diz que o verde 'não aparece mais'", "correcao": "Desfocar com dessaturação (ou recortar acima de y 1000) e corrigir a frase da jurisprudência."},
+    {"id": "P13", "gravidade": "baixa", "codigo": "H6", "quadro": "f0718, f0470", "regiao": "janela nítida", "medida": "fundo da janela mais claro que o entorno (luma 22 contra 9 em f0718; 13 contra 7 em f0470), borda reta em menos de 40 px: lê como caixa atrás do texto", "correcao": "Aplicar o mesmo escurecimento (0,38) dentro e fora da janela; só o desfoque muda."},
+    {"id": "P7", "gravidade": "baixa", "codigo": "H2", "quadro": "f1078", "regiao": "x 120–700, y 1100–1165", "medida": "amarelo sobre amarelo (≈ 1:1)", "correcao": "Tirar a legenda em f1066."},
+    {"id": "P8", "gravidade": "baixa", "codigo": "C3", "quadro": "f1200", "regiao": "y 1200–1920", "medida": "fechamento 7,3 s sem ação clara", "correcao": "Botão real + 'link na bio' em y 900–1100."},
+    {"id": "P9", "gravidade": "baixa", "codigo": "H5", "quadro": "f0480", "regiao": "x 120–700, y 1100–1240", "medida": "quebra a 700 px", "correcao": "Largura 840 px."},
+    {"id": "P10", "gravidade": "baixa", "codigo": "H1", "quadro": "f0048", "regiao": "quadro inteiro", "medida": "0% de azul até f0120", "correcao": "2–3 placas acesas desde f0000."},
+    {"id": "P11", "gravidade": "cosmetica", "codigo": "H1", "quadro": "f0836", "regiao": "x 120–700, y 800–910", "medida": "'8 A' cruza o card; 'A' lê como letra", "correcao": "Card some antes de f0834; '8 a 10%'."}
+  ],
+  "jurisprudencia": {
+    "H1": {"cumpre": false, "evidencia": "f0545 legenda sobre R$ 120,00; f0380 o título desfocado 'Agora você é sócio!' é maior que o herói nítido."},
+    "H2": {"cumpre": false, "evidencia": "f1078 'receita' sobre placa amarela; f0434–f0511 faixa verde no fundo desfocado."},
+    "H3": {"cumpre": false, "evidencia": "Maiúscula 37/33 px nos planos 4 e 7; plano 6 'Total' ≈ 24 px. A barra usa 28 px, a regra diz ≥ 40 px."},
+    "H4": {"cumpre": true, "evidencia": "Marca só a partir de f1091."},
+    "H5": {"cumpre": true, "evidencia": "Sem caixa, ≤ 3 palavras, y 1090 fixo; ressalva P9."},
+    "H6": {"cumpre": true, "evidencia": "f0600 aparelho 3D; ressalva P13 (janela lê como caixa)."},
+    "H7": {"cumpre": true, "evidencia": "Telas reais da Guarda Violeta; card parado (P4)."},
+    "V1": {"cumpre": true, "evidencia": "Áudio idêntico ao r3, velocidade 1."},
+    "V2": {"cumpre": false, "evidencia": "Frase do ganho −35% de ritmo, inalterada."},
+    "V3": {"cumpre": true, "evidencia": "audio/LICENCAS.md."},
+    "C1": {"cumpre": false, "evidencia": "43,65 s."},
+    "C2": {"cumpre": true, "evidencia": "f0952 e voz '8 a 10% no caixa da torcida'."},
+    "C3": {"cumpre": true, "evidencia": "Copy v3."},
+    "C4": {"cumpre": true, "evidencia": "Verde só como estado real da carteirinha (P12); sem preço da plataforma nem torcida real."},
+    "Q2": {"cumpre": false, "evidencia": "Miolo de 27 s sem o azul da marca; só um tom azulado no preto."}
+  },
+  "quadro_print": "f0952"
+}
