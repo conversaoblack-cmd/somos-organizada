@@ -91,7 +91,7 @@ export function pontuar(pareceres, qc = null) {
   let situacao;
   if (inconclusiva) situacao = 'INCONCLUSIVA';
   else if (bloqueios.length) situacao = 'BLOQUEADA';
-  else if (geral.nota >= CRIT.meta) situacao = 'ATINGE A META';
+  else if (geral.nota >= CRIT.meta - 1e-9) situacao = 'ATINGE A META'; // tolerância só de ponto flutuante (9,4999… de média de 9,5)
   else situacao = 'ABAIXO DA META';
 
   return {

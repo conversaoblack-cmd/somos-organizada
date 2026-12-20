@@ -1,0 +1,176 @@
+{
+  "_comentario": "Mix da peça Sócios, no tempo da voz aprovada (V1: voz.wav intocada). Trilha = tensão sintetizada (partitura.json) + bateria gravada CC0 (batucada.json). O arco é a 'automacao' (dB somados ao ducking): gancho quase em silêncio, entrada da bateria no vão 150–171, meio abafado e baixo, sobe na virada do custo, incha no giro das placas (1066–1089), cheia no fechamento, golpe seco no 1272. SFX só em ação real (ver SOM.md); quadros marcados 'visual' dependem de src/composicoes/socios/tempos.ts.",
+  "trilha": {
+    "arquivo": "audio/socios/trilha-batucada.wav",
+    "ganhoDb": 0,
+    "inicioS": 0.504388,
+    "fadeInS": 0,
+    "fadeOutS": 0,
+    "automacao": [
+      {
+        "frame": 0,
+        "db": -4
+      },
+      {
+        "frame": 90,
+        "db": 1
+      },
+      {
+        "frame": 150,
+        "db": 1
+      },
+      {
+        "frame": 158,
+        "db": 2
+      },
+      {
+        "frame": 170,
+        "db": 2
+      },
+      {
+        "frame": 173,
+        "db": -7.5
+      },
+      {
+        "frame": 200,
+        "db": -7.5
+      },
+      {
+        "frame": 230,
+        "db": -6
+      },
+      {
+        "frame": 960,
+        "db": -6
+      },
+      {
+        "frame": 977,
+        "db": -7.5
+      },
+      {
+        "frame": 1057,
+        "db": -5.5
+      },
+      {
+        "frame": 1062,
+        "db": -5.5
+      },
+      {
+        "frame": 1070,
+        "db": -2
+      },
+      {
+        "frame": 1082,
+        "db": -2
+      },
+      {
+        "frame": 1090,
+        "db": -6.8
+      },
+      {
+        "frame": 1272,
+        "db": -6.8
+      }
+    ]
+  },
+  "sfx": [
+    {
+      "_quando": "placas acendendo em azul, uma a uma (MOMENTO.sociosAcendemDe 116 → Ate 150); os de 128–145 mais baixos: 'sócios'",
+      "arquivo": "audio/sfx/clique.wav",
+      "frame": 117,
+      "ganhoDb": -12
+    },
+    {
+      "arquivo": "audio/sfx/clique.wav",
+      "frame": 122,
+      "ganhoDb": -14
+    },
+    {
+      "arquivo": "audio/sfx/clique.wav",
+      "frame": 128,
+      "ganhoDb": -16
+    },
+    {
+      "arquivo": "audio/sfx/clique.wav",
+      "frame": 134,
+      "ganhoDb": -17
+    },
+    {
+      "arquivo": "audio/sfx/clique.wav",
+      "frame": 139,
+      "ganhoDb": -16
+    },
+    {
+      "arquivo": "audio/sfx/clique.wav",
+      "frame": 145,
+      "ganhoDb": -15
+    },
+    {
+      "_quando": "assinatura A 1ª (MOMENTO.assinatura1 162; placas em +0/+2/+4/+6, semente 'assinatura-1'); som 1 quadro depois do início de cada giro",
+      "arquivo": "audio/sfx/virada.wav",
+      "frame": 163,
+      "ganhoDb": -8
+    },
+    {
+      "arquivo": "audio/sfx/virada.wav",
+      "frame": 165,
+      "ganhoDb": -7
+    },
+    {
+      "arquivo": "audio/sfx/virada.wav",
+      "frame": 167,
+      "ganhoDb": -7
+    },
+    {
+      "arquivo": "audio/sfx/virada.wav",
+      "frame": 169,
+      "ganhoDb": -6
+    },
+    {
+      "_quando": "toque em 'Quero este plano' (PRODUTO.toque3 320), no vão da voz 310–335",
+      "arquivo": "audio/sfx/toque.wav",
+      "frame": 320,
+      "ganhoDb": -8
+    },
+    {
+      "_quando": "assinatura A 2ª (MOMENTO.assinatura2 1052; placas em +0/+2/+5/+7, semente 'assinatura-2'); as duas primeiras caem no fim de 'receita' (até 1057): −6 dB",
+      "arquivo": "audio/sfx/virada.wav",
+      "frame": 1053,
+      "ganhoDb": -13
+    },
+    {
+      "arquivo": "audio/sfx/virada.wav",
+      "frame": 1055,
+      "ganhoDb": -13
+    },
+    {
+      "arquivo": "audio/sfx/virada.wav",
+      "frame": 1058,
+      "ganhoDb": -8
+    },
+    {
+      "arquivo": "audio/sfx/virada.wav",
+      "frame": 1060,
+      "ganhoDb": -7
+    },
+    {
+      "_quando": "acento seco final: o acento da bateria no 1272, 4 quadros depois de 'no ar.' (fim da voz no 1268); a bateria corta seco ali",
+      "arquivo": "audio/sfx/golpe.wav",
+      "frame": 1272,
+      "ganhoDb": -8
+    }
+  ],
+  "ducking": {
+    "_comentario": "Ducking leve e fixo sob a fala (as falas se juntam: vãos < 0,7 s); o arco fino está na automacao. Solta no vão 1066–1089 (0,77 s) e depois de 'no ar.'.",
+    "profundidadeDb": -6,
+    "ataqueMs": 80,
+    "preRolagemMs": 120,
+    "releaseMs": 350,
+    "vaoMinimoS": 0.7
+  },
+  "margemMinimaDb": 8,
+  "alvo": {
+    "lufs": -14,
+    "truePeakDbtp": -1
+  }
+}

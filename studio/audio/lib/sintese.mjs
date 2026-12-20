@@ -166,6 +166,28 @@ export const SFX = {
     const n = amostras(1.4);
     return soma([tom(n, 90, 38, 0.06, 0.6), 0.9], [env(biquad(ruido(n, rnd), 'lp', 400), 0.002, 0.08), 0.5]);
   },
+  // placa acendendo (peça Sócios): estalo leve de relé/refletor, curto e seco, sem nota musical que dispute com a voz
+  clique: (rnd) => {
+    const n = amostras(0.09);
+    const estalo = env(biquad(biquad(ruido(n, rnd), 'hp', 2200), 'peak', 3800, 1.4, 5), 0.0003, 0.004);
+    const corpo = env(biquad(ruido(n, rnd), 'bp', 1100, 1.2), 0.0005, 0.012);
+    return soma([estalo, 0.55], [corpo, 0.3]);
+  },
+  // dedo tocando a tela do celular: batida macia de vidro, médio-grave, ~40 ms
+  toque: (rnd) => {
+    const n = amostras(0.08);
+    const corpo = tom(n, 520, 340, 0.006, 0.014);
+    const ponta = env(biquad(ruido(n, rnd), 'bp', 2400, 1.5), 0.0003, 0.003);
+    return soma([corpo, 0.5], [ponta, 0.25]);
+  },
+  // acento seco final: surdos de primeira e segunda + caixa juntos, cauda cortada em ~0,7 s (não é "impacto" de cinema)
+  golpe: (rnd) => {
+    const n = amostras(0.75);
+    const y = soma([INSTRUMENTOS.surdo1(rnd, 1), 1], [INSTRUMENTOS.surdo2(rnd, 1), 0.8], [INSTRUMENTOS.caixa(rnd, 1), 0.75]).slice(0, n);
+    const corte = amostras(0.25);
+    for (let i = n - corte; i < n; i++) y[i] *= (n - i) / corte;
+    return y;
+  },
 };
 
 /** Coloca um som mono numa trilha estéreo (Float32 intercalado), com ganho e pan (-1..1). */

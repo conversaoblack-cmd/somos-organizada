@@ -15,10 +15,16 @@ Leis: V1 (voz primeiro) e V3 (música com licença). Ferramentas: `audio/montar-
 `ducking` no `mix.json`: `ataqueMs` 80, `preRolagemMs` 120 (a música começa a descer antes da primeira sílaba),
 `releaseMs` 350, `vaoMinimoS` 0,7 (vão menor que isso continua abaixado: a música não "bombeia" entre frases);
 `regioes` para mudar a profundidade num trecho (ex.: abertura só com batucada, sem voz).
+Quando as falas ficam a menos de 0,7 s umas das outras, o ducking junta tudo num bloco só e `regioes` (lida no início do
+bloco) não muda nada no meio. Aí o arco vai em `trilha.automacao`: pontos `{frame, db}`, interpolados em dB e somados ao
+ducking (exemplo: `audio/socios/mix.json`).
 
 ## Margem voz × música (≥ 8 dB por fala)
 
-O `montar-trilha` ainda não imprime a margem. Até imprimir, meça por fala:
+O `montar-trilha` mede e imprime a margem de cada fala (voz × trilha e voz × trilha + SFX, loudness integrado no intervalo
+da fala, antes do master) e grava em `mix-resultado.json`. Com `"margemMinimaDb": 8` no `mix.json` (toda peça nova), fala
+abaixo disso reprova. Confira também janela a janela (400 ms) onde a palavra soa: a média da fala esconde ponta de palavra
+afogada. O jeito manual, se precisar:
 1. Loudness da voz no intervalo da fala (`tempos.json`: `inicioMs`–`fimMs`), por exemplo
    `ffmpeg -ss <ini> -to <fim> -i public/audio/<peca>/voz.wav -af ebur128 -f null -` (valor integrado do trecho).
 2. Loudness da trilha **no mesmo trecho e já abaixada**: exporte a trilha sem voz com o mesmo ducking (um `mix-*.json` com a
@@ -26,7 +32,6 @@ O `montar-trilha` ainda não imprime a margem. Até imprimir, meça por fala:
 3. Margem = voz − música. Menos de 8 dB em qualquer fala: aprofunde o ducking só naquela região ou baixe a trilha. Não suba a voz
    isolada (muda o master).
 
-Automatizar a margem no `montar-trilha` (imprimir por fala e reprovar < 8 dB) é pendência de implementação.
 
 ## Master
 
