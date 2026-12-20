@@ -1,0 +1,141 @@
+{
+  "avaliador": "marketing-review",
+  "veredito": "APROVA",
+  "condicao": null,
+  "evidencias_usadas": [
+    "auditoria/rodada-3/pacote.md",
+    "auditoria/rodada-2/pareceres/marketing-review.json (o meu, para o acompanhamento)",
+    "campanhas/2026-12-20-socios/entrega.md (versão atualizada para a r7)",
+    "revisao/rodada-7/evidencias/folha.png",
+    "revisao/rodada-7/evidencias/frames/t001.0.png",
+    "revisao/rodada-7/evidencias/frames/t008.5.png",
+    "revisao/rodada-7/evidencias/frames/t010.0.png",
+    "revisao/rodada-7/evidencias/frames/t011.0.png",
+    "revisao/rodada-7/evidencias/frames/t018.5.png",
+    "revisao/rodada-7/evidencias/frames/t019.5.png",
+    "revisao/rodada-7/evidencias/frames/t020.5.png",
+    "revisao/rodada-7/evidencias/frames/t031.0.png",
+    "revisao/rodada-7/evidencias/frames/t033.5.png",
+    "Mesmas fontes das rodadas 1 e 2 sem mudança declarada (tempos.json, legenda.json, briefing, copy, verdade-do-produto, publico, marca, jurisprudência, rubrica, split.ts, tipos.ts, Landing.tsx)"
+  ],
+  "acompanhamento_rodada_2": [
+    {
+      "problema": "Fechamento sem o caminho do CTA ('link na bio')",
+      "status": "resolvido (com ressalva de execução)",
+      "evidencia": "t033.5: 'LINK NA BIO' abaixo de 'CADASTRE SUA TORCIDA' e da garantia; entra no quadro 952 e fica até o fim. t031.0: a garantia escrita entra com a voz ('VOCÊ SÓ PAGA').",
+      "observacao": "Ficou menor e mais apagado que o pedido: ≈ 28 px de corpo na altura de 1080, cinza, contra os 48 px da minha correção, e só por 2,2 s."
+    },
+    {
+      "problema": "A dor (poucos sócios) só aparecia em ~3,0 s",
+      "status": "resolvido",
+      "evidencia": "t001.0: 5 placas azuis já visíveis entre os cartões cinza durante 'a sua' (entram em ~q14, 'torcedores'), e viram azul cheio em 'são sócios?' (86–106). O 'poucos são sócios' aparece no 1º segundo, sem mudar a voz.",
+      "observacao": "Era exatamente a correção pedida (azul fraco nos quadros 0–45)."
+    },
+    {
+      "problema": "Taxa paga pelo torcedor não legível",
+      "status": "resolvido em grande parte",
+      "evidencia": "t011.0: card do plano com 'R$ 30,00 do plano + R$ 3,00 de taxa de serviço' legível, abaixo de 'Você está em dia'. t018.5: o plano 7 em close mostra o resumo inteiro, com 'Taxa de serviço (10%) R$ 12,00' ≈ 34 px na altura de 1080, por ~2 s.",
+      "observacao": "A transparência agora é vista duas vezes na tela real. Voz e legenda continuam sem dizer 'paga pelo torcedor' (copy fechada); o post diz."
+    },
+    {
+      "problema": "'8 a 10%' sem ressalva no post",
+      "status": "resolvido",
+      "evidencia": "entrega.md, texto do post: 'o resto, em geral de 8 a 10% de cada pagamento, vira caixa'; nota para quem responde comentários explica as tarifas diferentes de Pix e cartão.",
+      "observacao": "A voz segue sem 'aproximadamente' (frase confirmada pelo dono, C2)."
+    },
+    {
+      "problema": "entrega.md com o render errado",
+      "status": "resolvido",
+      "evidencia": "entrega.md linhas 3 e 9: studio/out/socios-r7.mp4 e revisao/rodada-7.",
+      "observacao": "Era a condição das rodadas 1 e 2: caiu."
+    }
+  ],
+  "o_que_piorou": [
+    "Fechamento com 4 camadas de texto empilhadas (logo e nome, 'CADASTRE SUA TORCIDA', a garantia em 2 linhas, 'LINK NA BIO'; t033.5). Fica perto do que marca.md pede para evitar ('não empilhar logo, nome, CTA, endereço e linha legal'). A hierarquia funciona (tamanhos decrescentes, um bloco à esquerda), por isso é baixa.",
+    "Com a tela inteira, cada plano de produto tem mais informação ao mesmo tempo (t011.0: 'Você está em dia', próximo evento e card do plano com 4 benefícios). No mudo continua legível, mas o herói disputa com o contexto mais que nos closes da r6."
+  ],
+  "notas": {
+    "objetivo": 9,
+    "clareza": 9,
+    "gancho": 8.5,
+    "fidelidade": 9.5,
+    "cta": 9
+  },
+  "justificativa": {
+    "objetivo": {
+      "natureza": "hipotese",
+      "texto": "As duas metades do objetivo do briefing estão provadas na tela real e inteira:\n- o sócio roda sozinho: sucesso da adesão (t008.5), carteirinha (t010.0), 'Você está em dia' (t011.0), preço de sócio (t018.5);\n- a torcida ganha em cada pagamento: o painel da diretoria inteiro, com o caixa (t020.5), e depois o '8 A 10%'.\nA contrapartida que faltava, a taxa paga pelo torcedor e mostrada antes de pagar, aparece legível duas vezes (t011.0, t018.5). O 'mais sócios' velado agora começa no 1º segundo (t001.0, poucas placas azuis). O fechamento diz para onde ir.",
+      "por_que_nao_e_10": "A virada 'o que era custo, agora é receita' e o '8 A 10%' gigante seguem perto da 'promessa de dinheiro' que afasta parte do público (publico.md). A peça também chega ao torcedor, e só a tela, não a fala, mostra que a taxa é dele e aparece antes de pagar.",
+      "metrica_que_confirma": "cadastros de torcida em 7 dias ('como conheceu' = Instagram) e toques no link da bio ≥ 1% das contas alcançadas; derruba com alcance bom e toques < 0,5%, ou com comentários majoritariamente de torcedor contra a taxa."
+    },
+    "clareza": {
+      "natureza": "execucao",
+      "texto": "No mudo o caminho do produto se lê de ponta a ponta, sem desfoque nem janela:\n- tela de sucesso inteira com 'Agora você é sócio!' e o parágrafo da cobrança automática (t008.5);\n- carteirinha com nome, número e 'ATIVO' (t010.0);\n- 'Você está em dia' com a validade (t011.0);\n- os dois preços e o aviso juntos (t018.5);\n- os 4 cards do painel (t020.5).\nA legenda cai nos vãos entre os cards, e a garantia escrita substitui a legenda no fechamento.",
+      "por_que_nao_e_10": "Com a tela inteira entra mais informação por plano: em t011.0 há 3 blocos e 4 benefícios ao redor de 'Você está em dia', e a legenda 'Sem ninguém' encosta no card do plano. O texto de corpo do app fica em ≈ 36 px na altura de 1080 (t008.5), no limite do H3. O '8 A 10%' na tela ainda não diz 'de cada pagamento'."
+    },
+    "gancho": {
+      "natureza": "hipotese",
+      "texto": "O quadro 0 já tem ação (a torcida erguendo os cartões). Em ~0,5 s aparecem as primeiras placas azuis, e em t001.0 se lê 'muitos torcedores, poucos sócios' antes de a voz perguntar 'quantos são sócios?'. Imagem, voz e legenda dizem a mesma coisa, e a imagem é da marca.",
+      "por_que_nao_e_10": "A abertura continua sendo uma pergunta, não uma promessa concreta, e a resposta da peça ('qualquer torcedor vira sócio pelo celular') só chega em 3,7 s. Os cartões cinza sobre fundo cinza-azulado escuro (t001.0) têm contraste baixo para um feed claro. As placas azuis são pequenas e espalhadas: no celular, rolando, a leitura 'poucos sócios' pede atenção.",
+      "metrica_que_confirma": "taxa de pulo e retenção nos 3 s (meta ≥ 60%); se ficar abaixo de 55%, testar uma capa e uma abertura com as placas azuis maiores e mais perto da câmera."
+    },
+    "fidelidade": {
+      "natureza": "execucao",
+      "texto": "Todas as telas são do produto real, agora inteiras: sucesso da adesão, carteirinha, 'Você está em dia', checkout com preço de sócio e taxa, painel da diretoria. Os números do painel são coerentes entre si: Taxa de serviço (caixa) R$ 1.228,50 = 10% de Ingressos R$ 9.410,00 + Sócios R$ 2.875,00 (t020.5). A carteirinha aparece como identificação ('Toque para ver o QR de conferência'), sem sugerir leitura na portaria. O post agora traz 'em geral de 8 a 10%' e as notas de comentário corrigem as armadilhas (portaria lê ingresso, não carteirinha). Marca certa: amarelo só no ganho, azul de ação, sem verde de marca (o verde só aparece dentro do app, t011.0), sem rótulo antes do fechamento, sem Conversão Black, sem preço da plataforma.",
+      "por_que_nao_e_10": "Resíduo baixo: a voz diz 'de oito a dez por cento' sem 'aproximadamente'. No cartão, na sede principal, a sobra pode ficar abaixo de 8% (split.ts). O dono confirmou a frase e o post qualifica. Os benefícios do plano na tela ('Prioridade nas caravanas', 'Voto nas assembleias', t011.0) são texto que a torcida fictícia escreveu, não recurso da plataforma; alguém pode ler como recurso."
+    },
+    "cta": {
+      "natureza": "hipotese",
+      "texto": "Um passo ('CADASTRE SUA TORCIDA'), oferta verdadeira escrita na tela junto com a voz ('VOCÊ SÓ PAGA / QUANDO ESTIVER NO AR.', t031.0 → t033.5) e o destino ('LINK NA BIO', do quadro 952 ao fim). O post repete o caminho e a entrega manda apontar a bio para /cadastro. Sem preço.",
+      "por_que_nao_e_10": "'LINK NA BIO' é a linha mais fraca do bloco (≈ 28 px, cinza, só 2,2 s), embora seja a que leva ao clique. Ela fica abaixo de 3 outras camadas de texto (t033.5). O gesto de cadastrar a torcida nunca é mostrado: o único toque da peça é o do torcedor ('Quero este plano').",
+      "metrica_que_confirma": "toques no link da bio ≥ 1% das contas alcançadas e cadastros de torcida em 7 dias; retenção média ≥ 50% com toques < 0,5% aponta para o fechamento."
+    }
+  },
+  "pontos_fortes": [
+    "As cinco pendências de marketing das rodadas anteriores foram atendidas: link na bio, dor no 1º segundo, taxa visível, ressalva do 8–10% no post e entrega no render certo.",
+    "O produto real aparece inteiro e nítido em todos os planos (t008.5, t010.0, t011.0, t018.5, t020.5): é a prova mais forte de que a promessa é contável.",
+    "A transparência da taxa aparece na própria tela do torcedor duas vezes ('R$ 30,00 do plano + R$ 3,00 de taxa de serviço'; 'Taxa de serviço (10%) R$ 12,00'), o que desarma a leitura de taxa escondida.",
+    "O gancho mostra a lacuna (muitos torcedores, poucos sócios) antes de a voz perguntar.",
+    "A garantia escrita no fechamento tira o risco da decisão mesmo no mudo.",
+    "A entrega tem notas de resposta a comentários que evitam as armadilhas conhecidas (preço, taxa, carteirinha na portaria, vídeo de verificação)."
+  ],
+  "problemas": [
+    {
+      "descricao": "'LINK NA BIO' pequeno, cinza e curto: é a linha que leva ao clique e é a mais fraca do bloco.",
+      "gravidade": "baixa",
+      "criterio": "cta",
+      "evidencia": "t033.5 (≈ 28 px, cinza, entra no quadro 952)",
+      "correcao": "Quadros 952–1018: 'LINK NA BIO' em Archivo 800, 44–48 px, #F1F4FA (ou amarelo #FFCC00, se o diretor de arte aceitar como ação), entrando em 940 em vez de 952."
+    },
+    {
+      "descricao": "Fechamento com 4 camadas de texto (logo e nome, CTA, garantia, link na bio): o olho tem de escolher.",
+      "gravidade": "baixa",
+      "criterio": "clareza",
+      "evidencia": "t033.5; marca.md ('não empilhar logo, nome, CTA, endereço e linha legal')",
+      "correcao": "Na 929, a garantia pode substituir 'CADASTRE SUA TORCIDA' em vez de somar (o CTA já foi dito e lido em 29,1–30,9 s), com 'LINK NA BIO' logo abaixo. Ficam 3 camadas em vez de 4."
+    },
+    {
+      "descricao": "A abertura segue em pergunta, com cartões cinza de contraste baixo; as placas azuis são pequenas para o celular.",
+      "gravidade": "baixa",
+      "criterio": "gancho",
+      "evidencia": "t001.0",
+      "correcao": "Quadros 0–60: subir 10–15% o brilho dos cartões erguidos e trazer 1–2 placas azuis para as 3 fileiras mais perto da câmera (maiores no quadro). Usar o quadro ≈ 95 como capa (a entrega já sugere)."
+    },
+    {
+      "descricao": "Planos de produto com mais informação ao redor do herói depois da troca para tela inteira.",
+      "gravidade": "baixa",
+      "criterio": "clareza",
+      "evidencia": "t011.0 ('Você está em dia' + próximo evento + plano com 4 benefícios; legenda 'Sem ninguém' encostando no card)",
+      "correcao": "Plano 5, quadros 326–375: câmera em k ≈ 1,2 sobre o card 'Você está em dia', deixando só a borda do card do evento, com a legenda no vão abaixo dele."
+    }
+  ],
+  "riscos": [
+    "Comentários de torcedor sobre a taxa: a resposta está pronta na entrega (paga pelo torcedor, mostrada antes, cobre as tarifas, em geral 8 a 10% vira caixa).",
+    "'Quanto custa?' nos comentários: responder sem preço (mensalidade fixa, sem porcentagem das vendas, só paga quando estiver no ar).",
+    "Licença comercial da voz na ElevenLabs ainda com o dono (passo 2 da entrega): não publicar antes.",
+    "O link da bio precisa estar em /cadastro na hora da publicação (passo 3 da entrega); se não estiver, o 'LINK NA BIO' leva ao lugar errado.",
+    "Preços e benefícios da torcida fictícia (R$ 30/R$ 33, R$ 120/R$ 150, 'Voto nas assembleias') podem ser lidos como da plataforma; o aviso de dado fictício está no post."
+  ],
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

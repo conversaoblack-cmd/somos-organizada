@@ -217,11 +217,12 @@ const TelaInteira: React.FC<{trechos: TrechoCelular[]; ate: number; cam: CameraP
 // ======================================================================== PLANO 4: "Agora você é sócio!"
 /**
  * Chega do Z do plano 3 continuando para dentro, desacelerando: a tela de sucesso inteira, de borda a borda (k 0,80 →
- * 0,92). Escudo y 150–375, título 450–555, parágrafo 615–825, botão 894–1056 da captura; no fim o botão acaba em y ≈ 1060
+ * 0,84). Escudo y 150–375, título 450–555, parágrafo 615–825, botão 894–1056 da captura; no fim o botão acaba em y ≈ 1060
  * do quadro e a legenda cai no escuro da tela, embaixo dele. Parágrafo com maiúscula ≈ 31 px.
  */
-const P4_DE: Enquadre = {ancora: {x: 585, y: 600}, quadro: {x: 540, y: 660}, k: 0.8};
-const P4_ATE: Enquadre = {ancora: {x: 585, y: 600}, quadro: {x: 540, y: 640}, k: 0.92};
+// mesa r3: a k 0,92 o parágrafo saía 46 px da zona de cada lado; a 0,84 ele fica em x 117–963 (maiúscula ≈ 28 px)
+const P4_DE: Enquadre = {ancora: {x: 585, y: 600}, quadro: {x: 540, y: 660}, k: 0.74};
+const P4_ATE: Enquadre = {ancora: {x: 585, y: 600}, quadro: {x: 540, y: 640}, k: 0.84};
 
 export const Plano4: React.FC = () => {
   const f = useCurrentFrame();
@@ -301,16 +302,17 @@ export const Plano7: React.FC = () => {
 
 // ======================================================================== PLANO 8 (e a ligação com o 9): o caixa
 /**
- * O painel da diretoria inteiro (Ingressos e Sócios do mês em cima, y 279–591; "Taxa de serviço (caixa) R$ 1.228,50"
- * x 48–566, y 630–1050) e, em "pagamento", a câmera vai até o card do caixa (k 0,92 → 1,6: valor com maiúscula ≈ 60 px).
- * A legenda cai no vão entre os cards e a "Receita dos últimos 6 meses" (y 1050–1101).
+ * Só o card "Taxa de serviço (caixa) R$ 1.228,50" (x 48–566, y 630–1050 da captura), grande, com a câmera chegando devagar.
+ * Mesa r3: o painel inteiro trazia o cabeçalho com "Fatura: 7 dias" (a cobrança da plataforma, proibida na peça), 4
+ * números com o mesmo peso e, no empurrão, rótulos do card vizinho cortados e o preto fora da tela. A k ≥ 1,78 o quadro
+ * cabe entre a borda da tela (x 0) e o card vizinho (x 608): nada cortado, nada de fora. Legenda no vão abaixo do card.
  */
-const P8_PAINEL: Enquadre = {ancora: {x: 585, y: 1075}, quadro: {x: 540, y: 1128}, k: 0.92};
-const P8_VALOR: Enquadre = {ancora: {x: 307, y: 1075}, quadro: {x: 540, y: 1128}, k: 1.6};
+const P8_PAINEL: Enquadre = {ancora: {x: 304, y: 1075}, quadro: {x: 540, y: 1128}, k: 1.78};
+const P8_VALOR: Enquadre = {ancora: {x: 304, y: 1075}, quadro: {x: 540, y: 1128}, k: 1.86};
 
 export const Plano8: React.FC = () => {
   const f = useCurrentFrame();
-  const t = ENTRADA(interpolate(f, [PRODUTO.empurra8De, PRODUTO.empurra8Ate], [0, 1], clamp));
+  const t = FIRME(interpolate(f, [PLANO.p8, PLANO.p9], [0, 1], clamp));
   // plano 9: o painel escurece e o valor sobe; o "8 A 10%" chega por cima (NumeroImpacto)
   const escuro = interpolate(f, [PLANO.p9, PRODUTO.escurece9Ate], [0, 1], {...clamp, easing: FIRME});
   const sobe = -90 * SAIDA(interpolate(f, [PLANO.p9, PRODUTO.escurece9Ate], [0, 1], clamp));

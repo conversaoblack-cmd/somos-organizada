@@ -74,8 +74,8 @@ export const MOMENTO = {
   /** a garantia escrita, com a voz: "Você só paga" (929) e "quando estiver no ar" (947), 2 quadros antes */
   garantiaEntra: 927,
   garantia2Entra: 945,
-  /** "LINK NA BIO" depois da garantia: fica 2,2 s até o fim */
-  linkEntra: 952,
+  /** "LINK NA BIO" com "estiver no ar": fica 2,6 s até o fim */
+  linkEntra: 940,
 } as const;
 
 /**
@@ -104,9 +104,6 @@ export const PRODUTO = {
   zoom6De: PLANO.p7 - 12,
   /** plano 7: já dentro, desacelerando, e segura parado */
   zoom7Ate: PLANO.p7 + 12,
-  /** plano 8: o card inteiro; em "pagamento" a câmera vai até o valor (1,25× em 0,3 s) */
-  empurra8De: 614,
-  empurra8Ate: 621,
   /** plano 9: o painel escurece e o valor sobe enquanto o "8 A 10%" chega */
   escurece9Ate: PLANO.p9 + 10,
   /** corte seco ↑: o plano que sai sobe nos últimos `saida` quadros; o que entra chega subindo em `entrada` */

@@ -21,7 +21,8 @@ const NOME_PX = 84;
 export const CTA = {y: 772, px: 62};
 /** garantia: 2 linhas no tipo do título, menores que a ação (maiúscula ≈ 32 px) */
 const GARANTIA = {y: 862, px: 44, entrelinha: 52};
-const LINK = {y: 1000, px: 34};
+// mesa r3: cinza a 34 px era a linha mais fraca do bloco; branco a 44 px (maiúscula ≈ 31 px)
+const LINK = {y: 1000, px: 44};
 
 /** Geometria de cada quadrado do logo (proporções do icone.svg: quadrado 18, vão 4, canto 4, numa grade de 40). */
 function quadradoDoLogo(i: number) {
@@ -120,7 +121,7 @@ export const Fechamento: React.FC<{
           fontWeight: 700,
           fontSize: LINK.px,
           letterSpacing: '0.14em',
-          color: COR.texto2,
+          color: COR.texto,
         }}
       >
         <Linha texto="LINK NA BIO" de={linkEntra} style={{}} />

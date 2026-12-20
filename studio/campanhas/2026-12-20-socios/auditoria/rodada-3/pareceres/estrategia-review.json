@@ -1,0 +1,95 @@
+{
+  "avaliador": "estrategia-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Publicar só com: (1) licença comercial da ElevenLabs (voz Lucas Z) confirmada pelo dono (entrega.md, Licenças: ainda 'a confirmar'); (2) link da bio do @somosorganizada apontando para https://somosorganizada.com.br/cadastro e testado no celular antes do post (o vídeo agora manda para lá: 'LINK NA BIO' em t033.5); (3) equipe escalada para assistir e aprovar os vídeos de verificação nos 7 dias seguintes e para perguntar 'como conheceu' na aprovação (a entrega diz 'perguntando', mas não diz quem pergunta).",
+  "evidencias_usadas": [
+    "campanhas/2026-12-20-socios/auditoria/rodada-3/pacote.md",
+    "campanhas/2026-12-20-socios/auditoria/rodada-2/pareceres/estrategia-review.json (o meu próprio parecer)",
+    "campanhas/2026-12-20-socios/revisao/rodada-7/barra.md",
+    "campanhas/2026-12-20-socios/revisao/rodada-7/evidencias/frames/t003.0.png",
+    "campanhas/2026-12-20-socios/revisao/rodada-7/evidencias/frames/t020.0.png",
+    "campanhas/2026-12-20-socios/revisao/rodada-7/evidencias/frames/t031.5.png",
+    "campanhas/2026-12-20-socios/revisao/rodada-7/evidencias/frames/t033.5.png",
+    "campanhas/2026-12-20-socios/entrega.md (versão atualizada para a r7)",
+    "produto (contestação de fato, '8 a 10%'): functions/src/dominio/split.ts, linhas 1-40; as tarifas não estão no código (dependem do contrato Pagar.me), então não dá para contestar a faixa; fica como risco",
+    "rodada 1 (não mudaram): audio/socios/tempos.json, 01-briefing.md, 03-copy.md, conhecimento/verdade-do-produto.md, conhecimento/publico.md, auditoria/rubrica.md"
+  ],
+  "revisao_da_rodada_anterior": [
+    {
+      "problema": "Fechamento sem o destino do CTA ('link na bio') (média)",
+      "status": "resolvido, com ressalva de hierarquia",
+      "prova": "t033.5: 'LINK NA BIO' escrito abaixo da garantia, do quadro 952 ao fim (2,2 s), dentro da zona. Ressalva: é o menor texto do quadro e o único em cinza (maiúscula ≈ 22 px no quadro de 1080), mais fraco que 'VOCÊ SÓ PAGA / QUANDO ESTIVER NO AR.'. O destino aparece, mas é a última coisa que o olho lê. A ressalva vira problema de gravidade baixa."
+    },
+    {
+      "problema": "Ganho (8 a 10%) aos 21 s sem nada fora do play que o antecipe: capa no quadro 690 e ganho na 2ª linha do post (baixa)",
+      "status": "em parte",
+      "prova": "entrega.md agora define capa, mas é o gancho (quadro ≈ 95, 'E quantos são sócios?'), não o ganho. O texto do post continua com o '8 a 10%' só no 3º parágrafo. O vídeo não mudou de ordem (ganho em t021.5–t024.0, decisão do dono). Ressalva sobre a capa escolhida: no quadro 95 a legenda mostra só a página 'sócios?' (t003.0), não a pergunta inteira."
+    },
+    {
+      "problema": "Atrito do vídeo de verificação fora das notas de resposta aos comentários (baixa)",
+      "status": "resolvido",
+      "prova": "entrega.md, 'Notas para quem responde comentários', 4º item: vídeo gravado na sede (documento, sede, 2 testemunhas), antifraude."
+    },
+    {
+      "problema": "Condição: entrega.md apontando para o render certo",
+      "status": "resolvido",
+      "prova": "entrega.md linhas 3 e 9: studio/out/socios-r7.mp4."
+    },
+    {
+      "problema": "Condições de publicação: licença da voz, link da bio, equipe para aprovação",
+      "status": "não resolvido",
+      "prova": "entrega.md, Licenças: voz 'a confirmar pelo dono'; 'Para publicar', passos 2 e 3 ainda em aberto; nada sobre a escala da equipe."
+    }
+  ],
+  "o_que_piorou": [
+    "t020.0 (painel inteiro, quadros 588–610): o selo 'Fatura: 7 dias' do topo do painel entrou no quadro junto com 'E cada'. Na janela da r6 ele não aparecia. É a fatura da própria plataforma, à vista no plano que prepara 'o que era custo, agora é receita', numa peça que não mostra preço. Gravidade baixa: texto pequeno, menos de 1 s, antes do empurrão para o card do caixa."
+  ],
+  "notas": {"objetivo": 8.5},
+  "justificativa": {
+    "objetivo": {
+      "natureza": "hipotese",
+      "texto": "O problema médio que segurava a nota em 8 foi resolvido. O fechamento agora escreve a ação, a garantia e o destino ('CADASTRE SUA TORCIDA', 'VOCÊ SÓ PAGA / QUANDO ESTIVER NO AR.', 'LINK NA BIO'; t033.5), e quem assiste no mudo tem o próximo passo. Ficou melhor para o objetivo: o painel inteiro da diretoria (t020.0) mostra 'Sócios (mês) R$ 2.875,00' ao lado de 'Taxa de serviço (caixa) R$ 1.228,50', que é a linguagem de tesoureiro, e a conta fecha (10% de 12.285). O post diz 'em geral de 8 a 10%', o que tira a promessa de dinheiro exata, uma das coisas que afastam esse público. A entrega prepara as respostas sobre CPF, taxa e vídeo de verificação. Sem verba paga; o custo marginal continua perto de zero.",
+      "por_que_nao_e_10": "Sobram três pontos baixos que tocam os dois passos decisivos do funil, ver o ganho e saber onde clicar: (a) 'LINK NA BIO' é o texto mais fraco do fechamento (cinza, o menor); (b) o ganho continua aos 21 s de 33,9 s e nem a capa nem a 2ª linha do post o antecipam; (c) 'Fatura: 7 dias' à vista no painel (t020.0). Também não dou 9 porque a peça de 34 s com a oferta em 62% da duração é aposta. Só a curva de retenção diz se o público chega lá, e meu critério é hipótese.",
+      "metrica_que_confirma": "Toques no link da bio ≥ 1% das contas alcançadas e retenção aos 21 s ≥ 45% confirmam o 8,5. Cadastros de torcida nos 7 dias acima da semana anterior, com 'como conheceu' = Instagram, levam a 9. Toques na bio < 0,5% ou retenção aos 21 s < 40% derrubam para 7,5."
+    }
+  },
+  "pontos_fortes": [
+    "Fechamento completo: ação, garantia verdadeira (saas.ts) e destino escritos na tela, com a voz (t031.5–t033.5).",
+    "Painel da diretoria inteiro: 'Sócios (mês)' e 'Taxa de serviço (caixa)' falam a língua do tesoureiro e provam o ganho com número coerente (t020.0).",
+    "Post com 'em geral de 8 a 10%': protege a confiança, porque não promete um número exato de dinheiro.",
+    "Notas de comentário cobrem as três objeções previsíveis (CPF, taxa, vídeo de verificação).",
+    "Entrega aponta para o render certo (r7)."
+  ],
+  "problemas": [
+    {
+      "descricao": "'LINK NA BIO' existe, mas é o elemento de menor peso do fechamento: cinza, maiúscula ≈ 22 px, abaixo de duas linhas brancas maiores. O destino da ação, que é o passo que gera receita, fica na hierarquia de rodapé.",
+      "gravidade": "baixa",
+      "criterio": "objetivo",
+      "evidencia": "t033.5 (quadro 1005): linha 'LINK NA BIO' em cinza sob 'QUANDO ESTIVER NO AR.'.",
+      "correcao": "Quadros 952–1018: 'LINK NA BIO' em branco 100% (ou no amarelo do destaque, já usado em 'TORCIDA'), maiúscula ≈ 30 px no quadro de 1080 (a mesma da garantia), com 24 px de respiro acima."
+    },
+    {
+      "descricao": "O ganho continua aos 21 s, e a capa escolhida é o gancho, não o ganho. No quadro 95 a legenda mostra só 'sócios?', então na grade do perfil a capa não diz o que a torcida ganha.",
+      "gravidade": "baixa",
+      "criterio": "objetivo",
+      "evidencia": "entrega.md ('Capa do Reels': quadro ≈ 95); t003.0 (só 'sócios?' na tela); ganho em t021.5–t024.0.",
+      "correcao": "Capa = quadro 690 da r7 (t023.0, '8 A 10% NO CAIXA DA TORCIDA'). Se o dono preferir o gancho, subir uma capa própria com a pergunta inteira ('E quantos são sócios?') sobre o quadro 95. No post, 2ª linha: 'Cada pagamento deixa, em geral, de 8 a 10% no caixa da torcida.'"
+    },
+    {
+      "descricao": "Piorou na r7: 'Fatura: 7 dias' (cobrança da própria plataforma) à vista no topo do painel, no plano que prepara 'o que era custo, agora é receita'.",
+      "gravidade": "baixa",
+      "criterio": "objetivo",
+      "evidencia": "t020.0 (quadros 588–610): selo 'Fatura: 7 dias' no cabeçalho do painel.",
+      "correcao": "Quadros 588–610: abrir o enquadre já abaixo do cabeçalho (começar nos cards 'Ingressos (mês)' / 'Sócios (mês)'), sem mexer na tela gravada (H7), e seguir o empurrão para o card do caixa como está."
+    }
+  ],
+  "riscos": [
+    "'8 a 10%' depende da tarifa do meio de pagamento, e as tarifas não estão no código (split.ts só divide; o contrato é da Pagar.me). Em cartão, a sobra pode ficar abaixo de 8%. O post já diz 'em geral' e a nota de comentário explica; o vídeo diz a faixa sem ressalva (decisão C2 do dono). Se aparecer reclamação de 'deu menos', a resposta pronta precisa vir com a conta.",
+    "Atribuição fraca: sem ?src= e sem campo 'como conheceu' no cadastro; a entrega não diz quem pergunta.",
+    "'O que era custo, agora é receita' pode ser lido como 'a plataforma se paga'; para torcida pequena não se paga. Agora com 'Fatura' à vista no painel, a pergunta de preço nos comentários fica mais provável.",
+    "Publicar antes de confirmar a licença comercial da voz.",
+    "Fila de vídeos de verificação parados em Solicitações esfria a diretoria convencida."
+  ],
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

@@ -1,0 +1,83 @@
+{
+  "avaliador": "roteirista",
+  "veredito": "APROVA",
+  "evidencias_usadas": [
+    "auditoria/rodada-3/pacote.md",
+    "auditoria/rodada-2/pareceres/roteirista.json (o meu, para conferir problema por problema)",
+    "revisao/rodada-7/barra.md",
+    "revisao/rodada-7/evidencias/folha.png",
+    "rodada-7 frames/t000.5.png", "frames/t001.0.png", "frames/t003.0.png", "frames/t009.5.png", "frames/t011.0.png",
+    "frames/t012.5.png", "frames/t018.0.png", "frames/t019.5.png", "frames/t020.5.png", "frames/t033.5.png",
+    "campanhas/2026-12-20-socios/entrega.md (texto do post, capa e notas de comentário: para conferir os problemas 'custo' e 'miniatura')",
+    "audio/socios/tempos.json e falas.json (sem mudança; take 2)"
+  ],
+  "acompanhamento_rodada_2": [
+    {"problema": "Gancho sem dor/perda/número em 0–1,5 s e todo cinza; contraste azul só a partir de 2,3 s; quadro 0 quase vazio como miniatura", "situacao": "em parte (o que era de execução foi resolvido)", "prova": "t001.0: 4 placas azuis já acesas no meio da arquibancada cinza durante 'a sua torcida', e o contraste muitos × poucos chega dentro de 1,5 s, como pedi. t003.0: viram azul cheio em 'sócios?'. A miniatura foi resolvida no entrega.md (capa no quadro ≈95). Sobra o que é copy: a pergunta falada continua sem número nem perda explícita."},
+    {"problema": "Falas de benefícios (2,74 p/s) e ganho (3,04 p/s) acima de ~2,6 p/s; página 'preço de sócio' completa por ≈8 quadros", "situacao": "não resolvido", "prova": "take 2 mantido (o take 3 não chegou); tempos.json igual. Atenuante novo: o plano 7 mostra os dois preços e 'Preço de sócio liberado' juntos, de borda a borda, durante 'Acabou a lista de CPF' (t018.0)."},
+    {"problema": "'Custo' da virada nunca mostrado", "situacao": "em parte", "prova": "No vídeo, nada mudou (24,4–26,4 s). No post (entrega.md, linha 20), 'cobre as tarifas e o resto, em geral de 8 a 10%… vira caixa' explica o custo, mas no 3º parágrafo, não logo depois do gancho. A nota para comentários (linha 45) também cobre o tema."}
+  ],
+  "o_que_piorou": [
+    "Plano 8 (588–630): o painel inteiro tem quatro números de dinheiro competindo (R$ 9.410,00, R$ 2.87…, R$ 1.228,50, 87) durante 'E cada pagamento deixa' (≈1,4 s). O olho precisa achar o card do caixa antes do empurrão (t020.5). Antes, a janela isolava o card. Baixa: o empurrão até 'R$ 1.228,50' resolve antes do '8 A 10%'.",
+    "Plano 5 (289–375): a tela ficou mais carregada ('Você está em dia', próximo evento, 'Seu plano' com R$ 33,00 e quatro benefícios), e a legenda 'Sem ninguém' encosta na borda de cima do card 'SEU PLANO' (t011.0; a barra reconhece 10,75–11,1 s). Baixa."
+  ],
+  "notas": {"gancho": 8.5, "clareza": 8.0},
+  "justificativa": {
+    "gancho": {
+      "natureza": "hipotese",
+      "texto": "Entre 0 e 1,5 s, o gancho agora tem movimento desde o quadro 0 (a arquibancada se enche fileira por fileira) e o contraste que planta a pergunta: poucas placas azuis no meio do cinza (t001.0), antes de a voz dizer 'sócios'. Tela e voz dizem o mesmo, a 2ª pergunta dá o azul cheio (t003.0) e a arquibancada acesa em 24–27 s fecha o loop. A capa indicada no entrega.md resolve a miniatura.",
+      "por_que_nao_e_10": "A fala do gancho continua sem número nem perda explícita (copy aprovada, fora da correção): a 'dor' está só na imagem. O quadro 0 em si continua uma arquibancada cinza quase vazia, o que pesa no autoplay antes do primeiro movimento.",
+      "metrica_que_confirma": "taxa de pulo e retenção nos 3 s (meta ≥ 60%). Retenção nos 3 s abaixo de 50% derruba a nota (a pergunta sem número não segurou). Acima de 60%, a nota se confirma."
+    },
+    "clareza": {
+      "natureza": "execucao",
+      "texto": "A tela inteira nos planos 4–8 ajudou o caminho do produto no mudo. O plano 4 mostra 'Agora você é sócio!' e o parágrafo completo da cobrança automática (t009.5). A carteirinha inteira e a rolagem real até 'Você está em dia' aparecem no plano 5 (t011.0). No plano 7, a prova (R$ 120,00 × R$ 150,00 + 'Preço de sócio liberado') fica junta durante 'Acabou a lista de CPF' (t018.0). O fechamento escreve a garantia e 'LINK NA BIO' (t033.5): agora toda fala aparece escrita na tela. A placa azul nos cortes não esconde informação essencial (t009.5, t012.5, t019.5: a legenda segue legível sobre o azul).",
+      "por_que_nao_e_10": "Sobra o problema médio da fala rápida (benefícios 2,74 p/s, ≈3,2 p/s na 1ª frase; ganho 3,04 p/s; 'preço de sócio' completo por ≈8 quadros), que depende do take 3. Somam-se três baixos: o painel do plano 8 com quatro números competindo antes do empurrão, a tela carregada do plano 5 com a legenda encostando no card, e o 'custo' da virada nunca mostrado no vídeo."
+    }
+  },
+  "pontos_fortes": [
+    "Gancho: arquibancada se enchendo + poucas placas azuis já em t001.0; a pergunta fica plantada na imagem antes de ser dita.",
+    "Plano 7: os dois preços e 'Preço de sócio liberado' juntos e nítidos sob 'Acabou a lista de CPF' (t018.0), a prova mais forte da peça.",
+    "Plano 4: 'A mensalidade será cobrada automaticamente no cartão' inteira na tela durante 'A mensalidade se cobra sozinha' (t009.5).",
+    "Fechamento: 'VOCÊ SÓ PAGA / QUANDO ESTIVER NO AR.' e 'LINK NA BIO' escritos (t033.5). No mudo, a oferta e o lugar da ação ficam claros.",
+    "A placa azul nos cortes leva o gesto da marca para dentro do produto sem cobrir a legenda.",
+    "Entrega com capa no quadro ≈95 e notas para comentários (8 a 10% 'em geral', lista de CPF, verificação)."
+  ],
+  "problemas": [
+    {
+      "descricao": "As falas de benefícios (20 palavras em 7,3 s = 2,74 p/s; a 1ª frase tem ≈3,2 p/s) e de ganho (14 palavras faladas em 4,6 s = 3,04 p/s) continuam acima de ~2,6 p/s. A página 'preço de sócio' fica completa por ≈8 quadros.",
+      "gravidade": "média",
+      "criterio": "clareza",
+      "evidencia": "tempos.json (benefícios 12,30–19,60 s; ganho 19,60–24,20 s); folha r7 t013.5 só com 'preço'",
+      "correcao": "Take 3 (pendente com o dono): cortar 'direto no celular' e regenerar 'benefícios' e 'ganho' em Speed 1,0 (≈2,46 e ≈2,75 p/s; total ≈34,0 s). Depois, refazer a legenda pelo narrar.mjs."
+    },
+    {
+      "descricao": "Plano 8: o painel inteiro mostra quatro números de dinheiro durante 'E cada pagamento deixa'. Até o empurrão, o card do caixa não é o único herói.",
+      "gravidade": "baixa",
+      "criterio": "clareza",
+      "evidencia": "t020.5: Ingressos R$ 9.410,00, Sócios R$ 2.87…, Taxa de serviço (caixa) R$ 1.228,50 e Ingressos 87 com o mesmo peso; legenda 'deixa' encostando no card 'Receita dos últimos 6 meses'",
+      "correcao": "Quadros 588–600: começar o empurrão já no quadro 588 (k 0,92 → 1,25 até 600, depois → 1,6), centrado no card 'Taxa de serviço (caixa)'. Assim, em 'pagamento' (≈602) os outros cards já estão saindo do quadro."
+    },
+    {
+      "descricao": "Plano 5: tela carregada (em dia + próximo evento + plano com quatro benefícios) e legenda 'Sem ninguém' encostada na borda de cima do card 'SEU PLANO'.",
+      "gravidade": "baixa",
+      "criterio": "clareza",
+      "evidencia": "t011.0",
+      "correcao": "Quadros 326–375: enquadrar até o fim do card do próximo evento (k +0,1, centrado em 'Você está em dia'), deixando o card 'SEU PLANO' abaixo da linha da legenda (y > 1180 px em 1080p)."
+    },
+    {
+      "descricao": "A virada 'O que era custo, agora é receita' converte um custo que o vídeo não mostra. O post explica as tarifas, mas só no 3º parágrafo.",
+      "gravidade": "baixa",
+      "criterio": "clareza",
+      "evidencia": "24,4–26,4 s; entrega.md linha 20",
+      "correcao": "entrega.md: subir a frase 'A taxa de serviço… cobre as tarifas e o resto, em geral de 8 a 10%… vira caixa' para logo depois da 1ª linha do post."
+    }
+  ],
+  "riscos": [
+    "Over delivery continua faltando: a peça vende o produto, mas não entrega um aprendizado que sirva sem cadastrar (copy v2 aprovada; registro, não pontuo).",
+    "'LINK NA BIO' em cinza e pequeno (t033.5) pode passar despercebido. Fica com as cadeiras de cta e visual.",
+    "Se a capa no quadro ≈95 não for escolhida na publicação, a miniatura no grid será o quadro 0 (cinza, quase vazio).",
+    "O estúdio não ouve: não sei se 'de oito a dez por cento' soa embolado no take 2."
+  ],
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

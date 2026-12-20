@@ -1,0 +1,143 @@
+{
+  "avaliador": "motion-review",
+  "rodada": 3,
+  "render": "out/socios-r7.mp4",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "1) Plano 4 (q239–289): o parágrafo da tela de sucesso vai de x≈74 a 1004 e sai da zona essencial (x 120–960) em ≈46 px de cada lado; é pior que na r6 (≈14 px). Basta abrir a câmera para k ≈ 0,84 no assentamento (a tela continua inteira e nítida, como o dono pediu): as linhas cabem em x 120–960 e a caixa-alta fica em ≈29 px. 2) Plano 8 (q588–630): tirar do quadro o cabeçalho com 'Fatura: 7 dias' (item da lista do que não pode aparecer em portao-visual/LEIA.md) e não deixar rótulo cortado legível na borda durante o empurrão. Esta é a última rodada: se não for corrigido, fica como diagnóstico na entrega.",
+  "evidencias_usadas": [
+    "auditoria/rodada-3/pacote.md",
+    "auditoria/rodada-2/pareceres/motion-review.json (o meu, para conferir problema por problema)",
+    "revisao/rodada-7/barra.md",
+    "revisao/rodada-7/qc.json",
+    "revisao/rodada-7/cintila.txt",
+    "revisao/rodada-7/vazio.txt",
+    "revisao/rodada-7/evidencias/folha-zona.png",
+    "revisao/rodada-7/evidencias/frames/t000.0, t000.5, t001.0, t001.5, t008.5, t009.5, t010.0, t011.0, t012.0, t012.5, t013.5, t017.5, t019.5, t020.0, t020.5, t021.0, t026.0, t033.5",
+    "campanhas/2026-12-20-socios/portao-visual/LEIA.md (lista do que não pode aparecer na tela, já lida na rodada 1)"
+  ],
+  "notas": {"gancho": 8.0, "visual": 8.0, "fidelidade": 9.0, "tecnica": 8.0},
+  "justificativa": {
+    "gancho": {
+      "natureza": "hipotese",
+      "texto": "Melhorou. Os cartões sobem desde o quadro 0, e os sócios da frente aparecem em azul fraco já em t001.0 (q30, 4–5 cartões) e t001.5 (q45). A cor chega dentro do 1º segundo e prepara a resposta de q86–106. O quadro 0 continua o mais pobre da abertura (palco escuro, ~20 cartões cinza e 'Quantos'), e t000.5 (q15) ainda é todo cinza. Nos primeiros 1,5 s ainda não há dor nem promessa concreta, só a pergunta.",
+      "por_que_nao_e_10": "Os quadros 0 e 0,5 s, que decidem o polegar, seguem cinza e esparsos. A dor ('poucos são sócios') só fica clara em 2,9 s.",
+      "metrica_que_confirma": "Taxa de pulo e retenção nos 3 s. Com retenção ≥ 60% (meta do briefing) a nota se sustenta em 8 ou mais; abaixo de 45%, cai para ≤ 7 e o primeiro quadro é o suspeito."
+    },
+    "visual": {
+      "natureza": "execucao",
+      "texto": "Subiu. Sem janela e sem desfoque, os closes ficaram limpos e legíveis: tela de sucesso inteira (t008.5), carteirinha inteira com nome, Nº e ATIVO (t010.0), preços e aviso juntos e grandes (t017.5), painel inteiro (t020.0). As caixas sumiram, e as placas azuis nos cortes (t009.5, t012.5, t019.5) levam o gesto da marca para o miolo de produto. O fechamento agora escreve a garantia e o 'LINK NA BIO' (t033.5). Ficam dois problemas médios. O parágrafo do plano 4 saiu ainda mais da zona. O plano 8 mostra o cabeçalho com 'Fatura: 7 dias' e, no empurrão, deixa rótulos cortados na borda e uma faixa preta à esquerda. Há também baixos: legenda encostando no texto da carteirinha, placa azul plana (sem material), plano 5 denso com a barra verde competindo e texto pequeno no fechamento. O miolo continua sendo a interface do app, agora em tela cheia: bem acabado, mas é ali que a peça menos tem cara própria.",
+      "por_que_nao_e_10": "Dois problemas médios (zona no plano 4; cabeçalho e rótulos cortados no plano 8) e quatro baixos."
+    },
+    "fidelidade": {
+      "natureza": "execucao",
+      "texto": "Avaliei só a marca visual. Sem verde de marca: o verde aparece só dentro do app, na barra de validade e na pílula 'ATIVO' do status do sócio (t010.0, t011.0), o que a regra permite. Logo 2×2 certo e Archivo Black no fechamento. Amarelo só no ganho, 'receita' agora em branco (t026.0). O azul #2E6BFF volta ao miolo com as placas que atravessam os cortes.",
+      "por_que_nao_e_10": "O roxo da torcida fictícia ainda domina 4–21 s; a carteirinha roxa inteira (t010.0) o aumenta. A luz azul atrás do celular segue um filete. A barra verde de validade é o elemento mais saturado do plano 5: está dentro da regra, mas compete com o azul e o amarelo."
+    },
+    "tecnica": {
+      "natureza": "execucao",
+      "texto": "QC 10/10 (−14,1 LUFS, −1,5 dBTP, sem preto nem congelado). O texto do app subiu: plano 4 ≈31 px, 'R$ 120,00' ≈40 px no plano 7, 'R$ 1.228,50' ≈60 px depois do empurrão. Os vaivéns de 375 e 588 caem nos cortes, por baixo da placa, o que é aceitável; o do q113 continua. Ficam abaixo da régua: o parágrafo do plano 4 (15 palavras em 1,67 s), 'LINK NA BIO' (≈22 px de caixa-alta, em cinza) e a garantia (≈28 px). O estúdio segue sem ouvir o áudio.",
+      "por_que_nao_e_10": "Leitura curta e fora da zona no plano 4, texto pequeno no fechamento, q113 e áudio não julgado (batucada e SFX com o dono)."
+    }
+  },
+  "conferencia_rodada_2": [
+    {"n": 1, "problema": "Plano 4: parágrafo pequeno e fora da zona", "status": "em parte (zona piorou)", "evidencia": "Tamanho resolvido (≈31 px, barra B9). Mas as linhas agora vão de x≈74 a 1004 (t008.5 q255, t009.5 q285, folha-zona 8,0–9,5 s), ≈46 px fora de cada lado; na r6 eram ≈14 px. O tempo segue 1,67 s para a frase de 7 palavras que pede 2,6 s."},
+    {"n": 2, "problema": "Caixa retangular no plano 5", "status": "resolvido", "evidencia": "t011.0 (q330) e t012.0 (q360): tela inteira, sem janela nem desfoque."},
+    {"n": 3, "problema": "Abertura monocromática", "status": "em parte", "evidencia": "Azul fraco nos sócios da frente em t001.0 (q30) e t001.5 (q45). t000.0 (q0) e t000.5 (q15) seguem cinza, e q0 continua esparso."},
+    {"n": 4, "problema": "Roxo domina o miolo", "status": "em parte", "evidencia": "Placas azuis atravessam os cortes (t009.5 q285, t012.5 q375, t019.5 q585). A luz azul atrás do celular ainda é um filete (t013.5), e a carteirinha roxa agora ocupa a tela (t010.0)."},
+    {"n": 5, "problema": "Garantia fora do pouso", "status": "resolvido", "evidencia": "t033.5 (q1005): 'VOCÊ SÓ PAGA / QUANDO ESTIVER NO AR.' e 'LINK NA BIO' no pouso."},
+    {"n": 6, "problema": "Barra branca na carteirinha", "status": "resolvido (não era artefato)", "evidencia": "t010.0 (q300): com a carteirinha inteira, as duas faixas brancas da borda direita leem como parte do desenho do card."},
+    {"n": 7, "problema": "Legenda sobre a arquibancada amarela", "status": "resolvido", "evidencia": "t026.0 (q780): 'receita' em branco com halo, legível sobre as placas."},
+    {"n": 8, "problema": "Preços do plano 6 a ≈28 px", "status": "em parte", "evidencia": "Plano 6 igual (t013.5 q405), mas o plano 7 repete a tela de perto com 'R$ 120,00' ≈40 px e o aviso ≈34 px (t017.5 q525)."},
+    {"n": 9, "problema": "Vaivém no q113", "status": "não resolvido", "evidencia": "cintila.txt [113, 375, 588]. 375 e 588 são cortes sob a placa (aceitável); 113 segue no meio do giro."},
+    {"n": 10, "problema": "'Agora' sobre o botão durante o giro", "status": "não resolvido (cosmético)", "evidencia": "folha t004.0 (q120), sem mudança no plano 3."}
+  ],
+  "pontos_fortes": [
+    "Closes de produto limpos, nítidos e inteiros, sem as caixas de janela (t008.5, t010.0, t011.0, t017.5, t020.0).",
+    "Carteirinha reconhecível de cara (escudo, SÓCIO OFICIAL, nome, Nº, ATIVO) e rolagem real até 'Você está em dia' (t010.0 → t012.0).",
+    "Plano 7: preços e aviso juntos e grandes; a prova do benefício se lê no mudo (t017.5).",
+    "Gesto da marca dentro do produto: a placa azul da arquibancada atravessa os cortes (t009.5, t012.5, t019.5), costurando o miolo aos capítulos.",
+    "Fechamento completo: logo, CTA, garantia e 'LINK NA BIO' sobre o bandeirão desfocado (t033.5).",
+    "Abertura com cor no 1º segundo (t001.0) e movimento desde o quadro 0."
+  ],
+  "problemas": [
+    {
+      "descricao": "Plano 4: o parágrafo da tela de sucesso sai da zona essencial nos dois lados (≈46 px), pior que na r6, e a frase essencial fica 1,67 s para 2,6 s de leitura.",
+      "gravidade": "media",
+      "criterio": "visual",
+      "evidencia": "t008.5 (q255), t009.5 (q285); folha-zona 8,0–9,5 s",
+      "correcao": "Assentar a câmera em k ≈ 0,84 (hoje 0,92) em q249: as linhas cabem em x 120–960 e a tela continua inteira. Chegar ao assentamento em q245 para a frase ter 1,5 s parada."
+    },
+    {
+      "descricao": "NOVO. Plano 8: o painel entra com o cabeçalho e o chip 'Fatura: 7 dias' (item da lista do que não pode aparecer, em portao-visual/LEIA.md). Quatro cards e o gráfico competem com o card do caixa (H1) até o empurrão.",
+      "gravidade": "media",
+      "criterio": "visual",
+      "evidencia": "t020.0 (q600): cabeçalho com 'Guarda…', 'Fatura: 7 dias' e '?' no topo",
+      "correcao": "Começar o enquadre com o topo em 'Ingressos (mês)' (cabeçalho fora do quadro) e escurecer os 3 cards vizinhos e o gráfico a 40% a partir de q600, deixando o card 'Taxa de serviço (caixa)' como único herói antes do empurrão de q614."
+    },
+    {
+      "descricao": "NOVO. Empurrão do plano 8: rótulos cortados e legíveis na borda direita ('Sócios (', 'R$ 2.87', 'Ingresso', 'No mês · 8', 'Receita dos últimos 6 m', 'Valor dos ingressos e mensal') e faixa preta vertical à esquerda (borda do aparelho) no último quadro antes do '8 A 10%'.",
+      "gravidade": "media",
+      "criterio": "visual",
+      "evidencia": "t020.5 (q615), t021.0 (q630): faixa preta em x≈0–50",
+      "correcao": "Centralizar o empurrão no card do caixa com os vizinhos já escurecidos (≤ 20% de luma) até q614, antecipando o escurecimento do plano 9. Deslocar o centro da câmera ~25 px para a direita em k 1,6, para a borda do aparelho sair do quadro."
+    },
+    {
+      "descricao": "NOVO. A legenda encosta em texto da carteirinha: 'todo mês' sobre a borda da pílula 'ATIVO' e colada a 'Nº 002328'; 'Sem ninguém' na borda do card 'Seu plano' durante a rolagem.",
+      "gravidade": "baixa",
+      "criterio": "visual",
+      "evidencia": "t010.0 (q300), t011.0 (q330); barra B5 (10,75–11,1 s)",
+      "correcao": "q289–316: subir a carteirinha ~70 px (o 'ATIVO' acima de y 1060). q316–340: fazer a rolagem terminar com o vão entre os cards em y 1090–1180 antes da 1ª palavra de 'Sem ninguém'."
+    },
+    {
+      "descricao": "NOVO. A placa azul dos cortes é um retângulo chapado #2E6BFF, sem a luz e o material dos cartões da arquibancada, e no corte 5→6 cobre quase o quadro inteiro. Lê como uma forma 2D genérica.",
+      "gravidade": "baixa",
+      "criterio": "visual",
+      "evidencia": "t012.5 (q375), t009.5 (q285), t019.5 (q585)",
+      "correcao": "Dar à placa o mesmo material dos cartões (degradê de luz de cima, borda clara de 2 px, sombra), desfoque de movimento vertical, e limitar a ≤ 70% da área no quadro do corte."
+    },
+    {
+      "descricao": "NOVO. Plano 5 denso depois da rolagem: 'Você está em dia', a barra verde de validade, o próximo evento e o card 'Seu plano R$ 33,00' disputam o quadro (H1). A barra verde é o elemento mais saturado.",
+      "gravidade": "baixa",
+      "criterio": "visual",
+      "evidencia": "t011.0 (q330), t012.0 (q360)",
+      "correcao": "q326–375: câmera mais perto do card 'Você está em dia' (k ≈ 1,3), deixando o card 'Seu plano' fora do quadro."
+    },
+    {
+      "descricao": "Abertura: os quadros 0 e 0,5 s seguem cinza e esparsos (o azul fraco só aparece a partir de q30).",
+      "gravidade": "media",
+      "criterio": "gancho",
+      "evidencia": "t000.0 (q0), t000.5 (q15), t001.0 (q30)",
+      "correcao": "Abrir com a 1ª fileira já erguida no terço de baixo e um sócio azul fraco perto da câmera visível desde q0."
+    },
+    {
+      "descricao": "Texto pequeno no fechamento: 'LINK NA BIO' com caixa-alta ≈22 px em cinza; 'VOCÊ SÓ PAGA / QUANDO ESTIVER NO AR.' ≈28 px.",
+      "gravidade": "baixa",
+      "criterio": "tecnica",
+      "evidencia": "t033.5 (q1005)",
+      "correcao": "Garantia em Archivo Black com corpo ≥ 44 px; 'LINK NA BIO' em ≥ 40 px, branco ou azul #2E6BFF."
+    },
+    {
+      "descricao": "Vaivém no q113 (giro da 1ª assinatura) continua.",
+      "gravidade": "baixa",
+      "criterio": "tecnica",
+      "evidencia": "cintila.txt [113]",
+      "correcao": "Troca de face da placa em 2 quadros de mistura (q112–114)."
+    },
+    {
+      "descricao": "O roxo segue dominando o miolo; a luz azul atrás do celular ainda é um filete.",
+      "gravidade": "baixa",
+      "criterio": "fidelidade",
+      "evidencia": "t010.0 (q300), t013.5 (q405)",
+      "correcao": "Halo azul #2E6BFF de 40–60 px a ~25% atrás do aparelho nos planos 3, 6 e 8."
+    }
+  ],
+  "riscos": [
+    "A barra é medida por quem construiu. Confirmei pelos quadros: a legenda fora do texto nos planos 4, 7 e 8; as encostas nos planos 5 e 8 são as que listei.",
+    "'Fatura: 7 dias' no plano 8 é conteúdo do produto que o próprio estúdio tinha proibido; a cadeira de produto deve confirmar se pode aparecer.",
+    "O estúdio continua sem ouvir o áudio (batucada e SFX com o dono).",
+    "Com tela inteira em todos os closes, o miolo (4–21 s) fica mais perto de 'gravação de tela bem acabada'. O visual dificilmente passa de 8,5 sem um tratamento de luz e material da marca dentro desses planos."
+  ],
+  "argumento_contra_meu_veredito": "Daria para vetar. Na r2 eu disse que o parágrafo fora da zona era motivo de veto pela letra da cadeira e aceitei por ser 14 px; agora são ≈46 px de cada lado, e a regressão veio de uma correção. O plano 8 ainda reintroduziu 'Fatura: 7 dias', que o estúdio tinha tirado. Mantive APROVA COM CONDIÇÃO por três razões: a sobra está na faixa de cima (y≈660–810), que a interface do Reels não cobre; o título 'Agora você é sócio!' e a legenda estão dentro da zona e carregam a mensagem; e a correção (k 0,92 → 0,84) não muda a decisão do dono de mostrar a tela inteira. Se a mesa ler a regra ao pé da letra, a condição 1 é o que derruba o veto.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

@@ -264,3 +264,9 @@ embaixo, arquibancada de quadradinhos chamando atenção atrás, legenda): preci
   fechamento fica oculta.
 - **Take 3** (2 frases a Speed 1,0 para "benefícios" e "ganho", sem "direto no celular") pedido ao dono; não chegou a tempo
   da última rodada.
+- **Mesa r3 (última): 8,57, ABAIXO DA META** (execução 8,51, previsão 8,65; sem veto). Visual 8,0 e gancho 8,3 seguram
+  a nota: tela inteira em todos os closes deixa o miolo como "gravação de tela bem acabada" (falta luz e material da
+  marca dentro dos planos de produto) e a pergunta do gancho não tem número nem perda. A r8 aplica só as condições para
+  publicar (plano 4 dentro da zona, plano 8 sem o cabeçalho "Fatura: 7 dias", "LINK NA BIO" em branco). Lição: com a
+  tela inteira, enquadrar sempre abaixo do cabeçalho do painel (a fatura da plataforma mora lá) e conferir a zona
+  essencial a cada k novo.

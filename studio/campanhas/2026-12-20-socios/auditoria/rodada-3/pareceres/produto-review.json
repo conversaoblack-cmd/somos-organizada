@@ -1,0 +1,91 @@
+{
+  "avaliador": "produto-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Antes de publicar, o link da bio do @somosorganizada precisa apontar para https://somosorganizada.com.br/cadastro (entrega.md, 'Para publicar', item 3, ainda pendente; a rota existe em web/src/App.tsx:198). Agora a tela diz 'LINK NA BIO': sem esse link, o vídeo manda o diretor para um link que não leva ao cadastro, e a condição vira veto.",
+  "evidencias_usadas": [
+    "auditoria/rodada-3/pacote.md",
+    "auditoria/rodada-2/pareceres/produto-review.json (o meu próprio parecer)",
+    "revisao/rodada-7/evidencias/folha.png",
+    "revisao/rodada-7/evidencias/frames/t008.5.png",
+    "revisao/rodada-7/evidencias/frames/t009.5.png",
+    "revisao/rodada-7/evidencias/frames/t010.0.png",
+    "revisao/rodada-7/evidencias/frames/t011.5.png",
+    "revisao/rodada-7/evidencias/frames/t012.0.png",
+    "revisao/rodada-7/evidencias/frames/t018.0.png",
+    "revisao/rodada-7/evidencias/frames/t019.5.png",
+    "revisao/rodada-7/evidencias/frames/t020.0.png",
+    "revisao/rodada-7/evidencias/frames/t020.5.png",
+    "revisao/rodada-7/evidencias/frames/t021.0.png",
+    "revisao/rodada-7/evidencias/frames/t033.0.png",
+    "campanhas/2026-12-20-socios/entrega.md",
+    "public/socios/telas/visao-geral-caixa.png (para conferir se 'Fatura: 7 dias' é do print real)",
+    "produto (para conferir fatos): web/src/modulos/admin/PainelDiretoria.tsx:299-339 (ContadorFatura)"
+  ],
+  "acompanhamento_rodada_2": [
+    {"problema": "Adesão salta do toque direto para o sucesso, sem sinal dos passos", "status": "não resolvido", "prova": "t007.5 (bolinha em 'Quero este plano') → t008.0/t008.5 ('Agora você é sócio!'). Continua elisão com a ordem certa. Melhorou o que vem depois: o sucesso aparece inteiro com o botão real 'Ver minha carteirinha' (t008.5–t009.5), e o plano seguinte é a carteirinha (t010.0), que é exatamente para onde esse botão leva no produto."},
+    {"problema": "Contexto do 'Você está em dia' em cinza (saturação 0)", "status": "resolvido", "prova": "t011.5–t012.0: a página real da carteirinha, nítida e com a cor do produto: 'Ver QR', 'Tela cheia', 'Você está em dia · faltam 31 dias', 'SEU PRÓXIMO EVENTO Caravana para a Final', 'SEU PLANO Sócio Mensal R$ 33,00 (R$ 30,00 do plano + R$ 3,00 de taxa de serviço)'. Sem desfoque e sem janela."},
+    {"problema": "CTA sem destino ('link na bio' só no post); link da bio pendente", "status": "resolvido em parte", "prova": "t033.0: 'CADASTRE SUA TORCIDA / VOCÊ SÓ PAGA QUANDO ESTIVER NO AR. / LINK NA BIO' na tela (a partir do quadro 952). O link da bio segue pendente (entrega.md, item 3)."},
+    {"problema": "Risco: entrega.md apontava para o r3", "status": "resolvido", "prova": "entrega.md, linha 9: MP4 de entrega = studio/out/socios-r7.mp4."}
+  ],
+  "piorou": [
+    {"descricao": "O painel inteiro da diretoria passou a mostrar, no cabeçalho, o contador 'Fatura: 7 dias'. É o ContadorFatura (PainelDiretoria.tsx:299-339), a contagem da fatura da Somos Organizada em aberto. Na r5 e na r6 o recorte deixava esse cabeçalho de fora de propósito (telas.ts: 'região já sem o cabeçalho com Fatura'). O contador é real e não mostra preço, então não é veto. Mas coloca a cobrança da plataforma no mesmo quadro do 'caixa da torcida', numa peça cujo clímax é 'o que era custo, agora é receita', e convida a pergunta 'quanto é a fatura?', que o dono não quer responder no vídeo (preço do plano: Comunicável Não).", "evidencia": "t020.0 (quadros ~588–610; em t020.5 a câmera já entrou e o cabeçalho saiu)"}
+  ],
+  "notas": {"clareza": 9.2, "fidelidade": 9.0, "cta": 8.8},
+  "justificativa": {
+    "clareza": {
+      "natureza": "execucao",
+      "texto": "Com as telas inteiras, o caminho ganhou continuidade de produto. Planos e toque (t007.0–t007.5) levam a 'Agora você é sócio!' com o botão 'Ver minha carteirinha' (t008.5). Em seguida vem a carteirinha inteira, com nome, Nº, ATIVO, plano e validade (t010.0), e a página rola até 'Você está em dia' com o próximo evento e o plano (t011.5). Na compra, os dois preços aparecem lado a lado com o aviso (t018.0). O painel mostra Ingressos R$ 9.410,00 + Sócios R$ 2.875,00 e Taxa de serviço (caixa) R$ 1.228,50, exatamente 10% da soma (t020.0). O diretor leigo vê de onde sai o caixa sem ninguém explicar.",
+      "por_que_nao_e_10": "A adesão continua saltando do toque para o sucesso (t007.5 → t008.0). O contador 'Fatura: 7 dias' (t020.0) puxa o olho para a cobrança da plataforma no plano que fala do caixa. A legenda encosta na borda de cima do resumo da compra (t018.0, 'lista'), sem cobrir texto."
+    },
+    "fidelidade": {
+      "natureza": "execucao",
+      "texto": "Do plano 4 ao 8, a tela agora fica inteira, nítida e com a cor do produto: sem desfoque, sem janela e sem dessaturação. Melhorou em relação à r6. Os números conferem entre si: 10% de R$ 30 = R$ 3 (t011.5, 'R$ 30,00 do plano + R$ 3,00 de taxa de serviço'), 10% de R$ 120 = R$ 12 (t018.0) e 10% de R$ 12.285 = R$ 1.228,50 (t020.0). A ordem também é a do produto: o botão 'Ver minha carteirinha' leva à carteirinha. Não aparece nada de 'Comunicável: Não' (preço ou limite de plano, domínio, painel da equipe, portaria, offline), nem faixa de teste da Pagar.me, rótulo ou clube real. A placa azul que atravessa os cortes é gesto de marca sobre a montagem, não estado do produto.",
+      "por_que_nao_e_10": "O contador 'Fatura: 7 dias' (t020.0) mostra um pedaço da cobrança da plataforma que o estúdio vinha deixando fora do quadro, e é a única coisa nova que piorou. A elisão dos passos da adesão continua (t007.5 → t008.0). O card mostra a taxa bruta de 10% enquanto a tela seguinte diz '8 A 10%'. É coerente com C2, e o post agora diz 'em geral', mas o número da tela não é a mesma coisa que a frase. São três itens de gravidade baixa, por isso a nota fica em 9,0: a melhora das telas compensa o contador, mas não sobe a nota."
+    },
+    "cta": {
+      "natureza": "hipotese",
+      "texto": "Agora o fechamento escreve o passo inteiro: 'CADASTRE SUA TORCIDA / VOCÊ SÓ PAGA QUANDO ESTIVER NO AR. / LINK NA BIO' (t033.0). É um passo só, a oferta é verdadeira (só paga depois de publicar) e diz para onde ir. O destino /cadastro existe. Com o 'R$ 1.228,50 no caixa' logo antes, a oferta 'só paga quando estiver no ar' fecha a conta para o diretor.",
+      "por_que_nao_e_10": "'LINK NA BIO' é pequeno e cinza (cerca de 24 px de maiúscula, branco a cerca de 60%, t033.0), o menor texto do quadro, e só entra aos 31,7 s, então quem sai antes não vê. O gesto pedido (cadastrar a torcida) continua sem ser mostrado. O link da bio continua pendente.",
+      "metrica_que_confirma": "cliques no link da bio ≥ 1% das contas alcançadas e cadastros de torcida em 7 dias (pergunta 'como conheceu'). Se a retenção até 32 s for baixa e os cliques ficarem abaixo de 1%, a nota cai: o CTA escrito chega tarde demais. Se a retenção média passar de 50% e os cliques ficarem abaixo de 1%, a nota cai pelo CTA em si."
+    }
+  },
+  "pontos_fortes": [
+    "Telas inteiras, nítidas e com a cor do produto do plano 4 ao 8. É o produto como ele é (H7), sem a janela e o desfoque da r6.",
+    "A continuidade do produto agora se vê: 'Ver minha carteirinha' (t008.5) → carteirinha (t010.0) → rolagem real até 'Você está em dia' (t011.5).",
+    "A aritmética da taxa fecha na própria tela (R$ 3 em R$ 30; R$ 12 em R$ 120; R$ 1.228,50 = 10% de R$ 9.410 + R$ 2.875). A afirmação do caixa fica provada pelo produto.",
+    "O CTA agora diz o destino ('LINK NA BIO') e escreve a garantia verdadeira.",
+    "A entrega.md aponta para o r7 e traz notas de comentário que conferem com a verdade do produto (portaria lê ingresso, não carteirinha; vídeo de verificação)."
+  ],
+  "problemas": [
+    {
+      "descricao": "O contador 'Fatura: 7 dias' (fatura da Somos Organizada em aberto) aparece no cabeçalho do painel da diretoria, no plano do caixa. É real e não mostra preço, mas traz a cobrança da plataforma para o quadro que diz 'o que era custo agora é receita' e convida a pergunta de preço que o dono não quer no vídeo.",
+      "gravidade": "baixa",
+      "criterio": "fidelidade",
+      "evidencia": "t020.0 (quadros ~588–610)",
+      "correcao": "Opção limpa, sem mexer no produto: regravar visao-geral-caixa.png com a semente do estúdio (studio/scripts/semente-estudio.mjs) sem fatura SaaS aberta para a Guarda Violeta. O ContadorFatura não renderiza sem faturaAbertaId (PainelDiretoria.tsx:305-314). Opção rápida: no plano 8, quadros 588–614, enquadre o celular com o cabeçalho acima do topo do quadro (desloque a tela cerca de 120 px para cima, ou comece com k 1,0 em vez de 0,92), de modo que o primeiro texto visível seja 'Ingressos (mês)'."
+    },
+    {
+      "descricao": "A adesão salta do toque em 'Quero este plano' para 'Agora você é sócio!', sem sinal dos passos (conta, endereço, cartão). Não é caminho errado: a ordem está certa e o corte é elisão.",
+      "gravidade": "baixa",
+      "criterio": "clareza",
+      "evidencia": "t007.5 → t008.0 (toque no quadro 228, corte no 239)",
+      "correcao": "Entre os quadros 229 e 239, passe 3 a 4 quadros de 'adesao-conta.png' e 'adesao-pronto-para-assinar.png' (já gravados) como um flash, ou registre a elisão em decisoes.md como decisão do dono."
+    },
+    {
+      "descricao": "'LINK NA BIO' é o menor texto do fechamento, em cinza, e só entra aos 31,7 s.",
+      "gravidade": "baixa",
+      "criterio": "cta",
+      "evidencia": "t032.0–t033.5 (a partir do quadro 952)",
+      "correcao": "Quadro 952 até o fim: 'LINK NA BIO' em branco 100% (ou amarelo da marca, como 'TORCIDA') e com a altura de 'VOCÊ SÓ PAGA' (cerca de 32 px de maiúscula), e entrada no quadro 929 junto com a garantia."
+    }
+  ],
+  "riscos": [
+    "O link da bio ainda não foi trocado (entrega.md, item 3). Agora a tela promete 'LINK NA BIO', e publicar sem o link certo é mandar o diretor a lugar nenhum.",
+    "O plano 5 tem bastante verde (escudo e barra de validade de 'Você está em dia', bolinha de 'ATIVO', t010.0 e t011.5). É verde semântico do produto, não cor de marca. A cadeira de marca pode ler diferente.",
+    "Os benefícios da torcida fictícia ('Kit de boas-vindas', 'Voto nas assembleias', 'Prioridade nas caravanas') aparecem de novo e maiores (t011.5), e podem ser tomados por recurso da plataforma. As notas de comentário da entrega.md não cobrem isso: vale uma linha.",
+    "'GUARDA VIOLETA' e o nome 'GABRIEL FERREIRA SANTOS' agora aparecem nítidos (t010.0). São dados fictícios dentro da tela real. O aviso 'Telas reais do sistema com dados fictícios.' está no post (entrega.md, linha 24) e precisa ir junto."
+  ],
+  "argumento_contra_meu_veredito": "O 'Fatura: 7 dias' pode ser lido como parte do que é 'Comunicável: Não': ele é do plano da plataforma (preço e limites não se comunicam) e foi tirado do quadro de propósito nas rodadas anteriores. Por essa leitura, mostrar o painel inteiro reintroduziu um elemento proibido, o que pediria VETO até recortar. Mantenho APROVA COM CONDIÇÃO porque o contador não mostra valor, plano nem limite, aparece por cerca de 0,7 s no topo (perto da faixa da interface do Instagram) e é coerente com a frase falada 'você só paga quando estiver no ar' (a fatura só abre depois de publicar). É ruído de mensagem, não informação falsa nem recurso inexistente. Por isso registro como baixa, com correção concreta.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

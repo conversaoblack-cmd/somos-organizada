@@ -1,0 +1,71 @@
+{
+  "avaliador": "torcida-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Igual às rodadas 1 e 2, ainda aberta: antes de publicar, o dono ouve o trecho da batucada de Felix Blume (39,493 a 83,150 s; na peça, quadros 163 a 1272) e confirma que não há canto, grito de puxador nem chamada reconhecível de bateria de torcida real, registrando em audio/LICENCAS.md. Se houver, entra a trilha sintetizada do estúdio (audio/socios/trilha.wav) no lugar, sem mexer na voz.",
+  "evidencias_usadas": [
+    "auditoria/rodada-3/pacote.md",
+    "auditoria/rodada-2/pareceres/torcida-review.json (o meu)",
+    "revisao/rodada-7/evidencias/folha.png",
+    "revisao/rodada-7/evidencias/frames/t010.0.png",
+    "revisao/rodada-7/evidencias/frames/t011.5.png",
+    "revisao/rodada-7/evidencias/frames/t020.5.png",
+    "revisao/rodada-7/evidencias/frames/t033.0.png",
+    "campanhas/2026-12-20-socios/entrega.md",
+    "das rodadas 1 e 2, sem reabrir: marca.md, publico.md, rubrica.md, jurisprudencia-do-dono.md, decisoes.md, 01-briefing.md, 02-direcao-de-arte.md, 03-copy.md, audio/LICENCAS.md, audio/socios/SOM.md"
+  ],
+  "notas": {"fidelidade": 9.0, "objetivo": 8.8},
+  "justificativa": {
+    "fidelidade": {
+      "natureza": "execucao",
+      "texto": "Com as telas inteiras e nítidas, a peça mostra mais da cultura de organizada, e tudo de forma verossímil e fictícia. A carteirinha inteira (t010.0) traz escudo 'GV' com três estrelas e marca d'água com ano de fundação, 'GUARDA VIOLETA · SÓCIO OFICIAL', nome, número, 'ATIVO', 'Sócio desde' e 'Válida até'. A página do sócio (t011.5) mostra 'Caravana para a Final', 'Prioridade nas caravanas', 'Voto nas assembleias' e a taxa à mostra: 'R$ 30,00 do plano + R$ 3,00 de taxa de serviço'. Continua sem clube real, sem pessoa filmada (a foto são as iniciais 'GF'), sem pirotecnia, sem rival e sem rótulo de dado fictício na tela (H4). O verde aparece só dentro do app, como status ('ATIVO' em t010.0; escudo e barra de validade em t011.5), que é o uso que marca.md permite. A placa azul que atravessa os cortes e o fechamento (t033.0) usam só azul e amarelo da marca.",
+      "por_que_nao_e_10": "A batucada ainda não foi confirmada de ouvido (o pacote diz que o dono não confirmou), e esse é o item que dá veto nesta cadeira. Enquanto ninguém ouvir o trecho, a nota não sobe."
+    },
+    "objetivo": {
+      "natureza": "hipotese",
+      "texto": "Ganho em relação à r6. A carteirinha inteira dá ao torcedor e à diretoria o orgulho do 'SÓCIO OFICIAL'. A tela do sócio mostra a taxa somada ao plano antes de pagar (t011.5) e 'Preço de sócio liberado nos ingressos no seu nome', o que já responde na tela que o ingresso segue nominal. O painel inteiro (t020.5) mostra uma diretoria que presta contas (ingressos, sócios, caixa). O fechamento escreve a garantia e 'LINK NA BIO' (t033.0), e o post virou 'em geral de 8 a 10%', mais honesto para a tesouraria que vai conferir.",
+      "por_que_nao_e_10": "A torcida em si não aparece: os cartões sobem sem gente, e o gesto depende de quem já conhece mosaico. As notas de comentário explicam a conta da taxa, mas não respondem ao torcedor que diga 'a diretoria faz caixa em cima do sócio'. 33,9 s continua longo para quem vê no mudo.",
+      "metrica_que_confirma": "Confirma: retenção nos 3 s ≥ 60%, cliques no link da bio ≥ 1% do alcance e cadastros de torcida em 7 dias (perguntando 'como conheceu'). Derruba: retenção nos 3 s abaixo de 60% ou comentários de torcedor contra a taxa em proporção relevante aos de diretoria."
+    }
+  },
+  "revisao_dos_problemas_da_rodada_2": [
+    {"problema": "Batucada sem confirmação de ouvido de que não tem canto", "situacao": "não resolvido", "prova": "pacote da rodada 3 ('A batucada não mudou; o dono ainda não confirmou de ouvido'); trilha igual desde a r5"},
+    {"problema": "'Acabou a lista de CPF' lida por quem é de fora como fim da identificação", "situacao": "resolvido", "prova": "entrega.md, nota 'Acabou a lista de CPF: o preço de sócio sai pelo cadastro do sócio na compra'; e na própria tela, t011.5: 'Preço de sócio liberado nos ingressos no seu nome' (ingresso nominal). Ficou só o opcional do post ('sem lista de CPF'), que não pesa."},
+    {"problema": "Sem resposta pronta para o torcedor que reclamar da taxa", "situacao": "resolvido em parte", "prova": "entrega.md explica a conta ('os 10% da taxa menos as tarifas', 'a Somos não fica com nada dos 10%'); na tela, t011.5 mostra a taxa somada ao plano. Falta a frase para o torcedor: taxa igual para todos, visível antes de pagar, caixa da torcida com prestação de contas."},
+    {"problema": "Risco: bandeirão em faixas diagonais azul e amarelo lido como cor de clube", "situacao": "igual (risco baixo)", "prova": "t033.0, desfocado e escuro"},
+    {"problema": "Risco: cartões que sobem sem mão lidos como animação abstrata", "situacao": "igual", "prova": "folha r7, 0,0 a 2,5 s; agora com sócios em azul fraco desde ~q14, que ajuda a ler 'pessoas' e não 'peças'"}
+  ],
+  "o_que_piorou": "Nada no que esta cadeira olha. O mais perto de piora é o verde, que agora aparece nítido e maior dentro do app (barra de validade de borda a borda em t011.5). É uso permitido (status dentro do produto), mas é a maior área verde da peça.",
+  "pontos_fortes": [
+    "Carteirinha inteira e verossímil (t010.0): escudo fictício, 'SÓCIO OFICIAL', número, 'ATIVO', datas. É o orgulho do sócio, sem pessoa real nem clube real.",
+    "Vocabulário de organizada na tela, nítido: caravana, 'Caravana para a Final', assembleias, prioridade nas caravanas (t011.5).",
+    "Taxa mostrada somada ao plano antes de pagar (t011.5) e caixa no painel (t020.5): transparência que a arquibancada cobra.",
+    "Notas de comentário cobrem CPF, a conta da taxa e o vídeo de verificação contra fraude, e o post diz 'em geral de 8 a 10%'.",
+    "Continua: sem verde de marca, sem rival, sem pirotecnia, sem rótulo na tela; 'caixa da torcida' em vez de 'lucro'."
+  ],
+  "problemas": [
+    {
+      "descricao": "Batucada de terceiros ainda sem a confirmação de ouvido de que não tem canto, grito de puxador ou chamada reconhecível de torcida real (cântico real dá veto; o estúdio não ouve).",
+      "gravidade": "media",
+      "criterio": "fidelidade",
+      "evidencia": "pacote da rodada 3; audio/socios/SOM.md (pendência do dono); a bateria entra no quadro 163 (5,43 s)",
+      "correcao": "Dono ouve 39,493 a 83,150 s da gravação e registra 'sem canto' em audio/LICENCAS.md (coluna 'Lida por / em'). Se houver voz ou chamada, montar só com audio/socios/trilha.wav (sintetizada) do quadro 163 ao 1272."
+    },
+    {
+      "descricao": "As notas de comentário explicam a conta da taxa, mas não têm a resposta ao torcedor que leia '8 a 10% no caixa' como 'a diretoria faz caixa em cima do sócio'.",
+      "gravidade": "baixa",
+      "criterio": "objetivo",
+      "evidencia": "t021.5 a t024.0 ('8 A 10% NO CAIXA DA TORCIDA'); entrega.md, 'Notas para quem responde comentários'",
+      "correcao": "Acrescentar uma linha em entrega.md, usando só o que o produto faz: 'A taxa é igual para todos, aparece antes de pagar, e o que sobra fica no caixa da torcida, que a diretoria acompanha no painel.'"
+    }
+  ],
+  "riscos": [
+    "Bandeirão do fechamento em faixas diagonais azul e amarelo (t033.0): são as cores da marca, mas podem ser lidas como cor de clube. Risco baixo, porque está desfocado e escuro.",
+    "Verde nítido dentro do app (barra de validade e escudo em t011.5; 'ATIVO' em t010.0): uso permitido, mas é a maior área verde da peça. Torcedor de rival verde dificilmente estranha um status de app.",
+    "Nome fictício do sócio ('Gabriel Ferreira Santos', t010.0) é comum e pode coincidir com pessoa real. É risco baixo: não traz CPF nem foto.",
+    "Cartões que sobem sem mão (0 a 2,5 s): quem não conhece mosaico pode ler como animação abstrata. A retenção nos 3 s mede isso.",
+    "A licença comercial da ElevenLabs (voz) segue pendente com o dono. Não é critério desta cadeira, mas impede publicar.",
+    "Não confirmei de forma independente se existe uma torcida real chamada 'Guarda Violeta'. Confio na busca registrada em 02-direcao-de-arte.md."
+  ],
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}
