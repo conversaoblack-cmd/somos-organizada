@@ -35,7 +35,7 @@
  *
  * Determinismo: viewport 390×844 a 3× (isMobile, touch), fuso America/Bahia, pt-BR, Math.random com semente,
  * animações CSS reduzidas. O estúdio só LÊ o produto; dado diferente = semente própria em studio/scripts/.
- * Dado fictício sempre rotulado na peça ("Torcida Brasil · dados de demonstração").
+ * Dado fictício SEM rótulo na tela (decisão do dono, 16/10/2026, jurisprudência H4): o aviso vai no texto do post.
  */
 import {execSync} from 'node:child_process';
 import {existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
@@ -324,7 +324,7 @@ export async function gravar(roteiro, pasta, {video = true} = {}) {
     JSON.stringify(
       {
         fonte: 'produto real, ambiente local de demonstração (testes-e2e/dev-local.sh)',
-        rotulo: 'Torcida Brasil · dados de demonstração',
+        avisoNoPost: 'Telas reais do sistema com dados fictícios.',
         base,
         conta: roteiro.conta ?? null,
         commitDoProduto: commit,
