@@ -1,7 +1,7 @@
 import {interpolate, random} from 'remotion';
 import type {EstadoPlaca} from '../../biblioteca/Arquibancada3D';
 import {GEOMETRIA_TORCIDA, piso} from '../../biblioteca/ArquibancadaTorcida';
-import {FIRME} from '../../lib/movimento';
+import {ENTRADA, FIRME} from '../../lib/movimento';
 import {COR} from '../../marca/tokens';
 import {MOMENTO, PLANO} from './tempos';
 
@@ -48,6 +48,17 @@ export function linhaDoTempoSocios(c: number, l: number): EstadoPlaca[] {
   return estados;
 }
 
+/**
+ * Gancho (copy: "Quantos torcedores a sua torcida tem?"): a arquibancada começa vazia de cartões e a torcida ERGUE os
+ * cartões fileira por fileira, da frente para o fundo, durante a pergunta (a contagem vira imagem). A 1ª fileira sobe no
+ * quadro 0 (o 1º quadro já tem movimento); a última em ~"tem?" (45). Sem sincronia perfeita: ±4 quadros por cartão.
+ */
+export const ERGUE = {de: -4, ate: 44, folga: 4} as const;
+export function erguidaSocios(c: number, l: number): number {
+  const v = l / (L - 1);
+  return ERGUE.de + v * (ERGUE.ate - ERGUE.de) + (random(`socios-e-${c}-${l}`) * 2 - 1) * ERGUE.folga;
+}
+
 export type Camera = {posicao: [number, number, number]; alvo: [number, number, number]; fov: number};
 
 const mix = (a: number[], b: number[], t: number) => a.map((x, i) => x + (b[i] - x) * t) as [number, number, number];
@@ -59,7 +70,8 @@ export function cameraNoQuadro(f: number): Camera {
   const baixoA = {posicao: [0, 2.2, 8.0], alvo: [0, 2.6, -6]};
   const altoA = {posicao: [0, 6.0, 9.5], alvo: [0, 5.6, -11]};
   if (f < PLANO.p9) {
-    const t = FIRME(interpolate(f, [PLANO.p1, PLANO.p2 + 16], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}));
+    // o 1º quadro já anda (ENTRADA: rápido no começo, assenta em "sócios?"): nada de abertura parada (mesa r1)
+    const t = ENTRADA(interpolate(f, [PLANO.p1, PLANO.p2 + 30], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}));
     return {posicao: mix(baixoA.posicao, altoA.posicao, t), alvo: mix(baixoA.alvo, altoA.alvo, t), fov};
   }
   // plano 10: volta ao mundo subindo; plano 11: Z para trás (chegada da marca), a arquibancada inteira no quadro

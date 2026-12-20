@@ -22,25 +22,25 @@
       "id": "gancho",
       "frame": 0,
       "texto": "Quantos torcedores a sua torcida tem? ... E quantos são sócios?",
-      "legenda": "Quantos **torcedores** a sua torcida tem? E quantos são **sócios**?"
+      "legenda": "Quantos torcedores a sua torcida tem? E quantos são sócios?"
     },
     {
       "id": "virada",
       "frame": 114,
       "texto": "Agora, qualquer torcedor vira sócio pelo celular, de qualquer lugar.",
-      "legenda": "Agora, qualquer torcedor vira **sócio** pelo celular, de qualquer lugar."
+      "legenda": "Agora, qualquer torcedor vira sócio pelo celular, de qualquer lugar."
     },
     {
       "id": "adimplencia",
       "frame": 232,
       "texto": "A mensalidade se cobra sozinha, todo mês. Sem ninguém correr atrás.",
-      "legenda": "A mensalidade se cobra **sozinha**, todo mês. Sem ninguém correr atrás."
+      "legenda": "A mensalidade se cobra sozinha, todo mês. Sem ninguém correr atrás."
     },
     {
       "id": "beneficios",
       "frame": 369,
       "texto": "E o sócio paga preço de sócio em todo evento e caravana, direto no celular. Acabou a lista de CPF.",
-      "legenda": "E o sócio paga **preço de sócio** em todo evento e caravana, direto no celular. Acabou a lista de **CPF**."
+      "legenda": "E o sócio paga **preço de sócio** em todo evento e caravana, direto no celular. Acabou a lista de CPF."
     },
     {
       "id": "ganho",

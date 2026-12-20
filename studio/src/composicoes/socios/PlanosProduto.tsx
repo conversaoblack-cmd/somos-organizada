@@ -8,6 +8,7 @@ import {
   AVISO_LIBERADO,
   CAMADAS_PLANO4,
   CAMADAS_PLANO5,
+  CAMADAS_PLANO5A,
   CAMADAS_PLANO7,
   CAMADAS_PLANO8,
   TOQUE_PLANO,
@@ -31,12 +32,15 @@ import {PLANO, PRODUTO} from './tempos';
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 const QUADRO = {w: 1080, h: 1920};
 
-/** Fundo quieto das cenas de produto: o preto da marca com uma luz fria muito baixa atrás do herói (brilho ≤ ~20). */
+/**
+ * Fundo quieto das cenas de produto: o preto da marca com a luz AZUL da marca atrás do herói (mesa r1: o roxo da torcida
+ * dominava metade da peça e a marca sumia do quadro). Brilho ainda baixo (pico ≈ 30): recorte, não holofote.
+ */
 const FundoProduto: React.FC = () => (
   <AbsoluteFill
     style={{
       backgroundColor: COR.fundo,
-      backgroundImage: 'radial-gradient(ellipse 620px 900px at 50% 42%, rgba(46,107,255,0.10) 0%, rgba(46,107,255,0) 100%)',
+      backgroundImage: 'radial-gradient(ellipse 600px 880px at 50% 44%, rgba(46,107,255,0.22) 0%, rgba(46,107,255,0.08) 55%, rgba(46,107,255,0) 100%)',
     }}
   />
 );
@@ -49,9 +53,9 @@ const deriva = (f: number, de: number, ate: number, px = 26) => -px * interpolat
 
 /** Profundidade de campo dos macros: a tela inteira desfocada e escura em volta da janela nítida (quadro nunca vazio). */
 /** tela inteira desfocada em volta da janela nítida: brilho perto do da janela (sem "caixa") e a cor do app (mesmo tom roxo da janela) */
-const CONTEXTO = {desfoque: 16, brilho: 0.6, saturacao: 0.85};
+const CONTEXTO = {desfoque: 16, brilho: 0.7, saturacao: 0.85};
 /** plano 5: sem cor no desfoque (a barra verde da carteirinha atravessava o quadro; verde não é cor de marca) */
-const CONTEXTO5 = {...CONTEXTO, brilho: 0.4, saturacao: 0};
+const CONTEXTO5 = {...CONTEXTO, brilho: 0.5, saturacao: 0};
 
 /** Corte seco ↑: quanto o plano está deslocado (px) no quadro `f`, entre `de` e `ate` (entrada subindo, saída subindo). */
 function deslocamentoCorte(f: number, de: number, ate: number, {entra = true, sai = true} = {}) {
@@ -65,10 +69,11 @@ function deslocamentoCorte(f: number, de: number, ate: number, {entra = true, sa
  * O toque do dedo (como a bolinha de toque da gravação de tela do iPhone): branca e translúcida, aparece 3 quadros antes,
  * afunda no toque e some. Tamanho animado por largura/altura reais (nunca `scale`). Sem anel colorido, sem pulso.
  */
-const ToqueDedo: React.FC<{x: number; y: number; toque: number; raio?: number}> = ({x, y, toque, raio = 44}) => {
+const ToqueDedo: React.FC<{x: number; y: number; toque: number; raio?: number; chega?: number}> = ({x, y, toque, raio = 44, chega = 3}) => {
   const f = useCurrentFrame();
-  if (f < toque - 3 || f > toque + 16) return null;
-  const entra = interpolate(f, [toque - 3, toque], [0, 1], clamp);
+  if (f < toque - chega || f > toque + 16) return null;
+  // chega com antecedência (mesa r1: o gesto durava 0,63 s e não aparecia em quadro nenhum) e fica pousada até o toque
+  const entra = interpolate(f, [toque - chega, toque - chega + 5], [0, 1], clamp);
   const afunda = interpolate(f, [toque, toque + 3, toque + 7], [0, 1, 0.4], clamp);
   const some = interpolate(f, [toque + 8, toque + 16], [1, 0], clamp);
   const r = raio * (1 - 0.16 * afunda);
@@ -133,11 +138,15 @@ function cenaPlano3(f: number) {
   const z = SAIDA(interpolate(f, [PRODUTO.zoom3De, PLANO.p4], [0, 1], clamp));
   const alvoX = (TOQUE_PLANO.x / 1170 - 0.5) * CELULAR.telaL;
   const alvoY = posicao[1] + (0.5 - TOQUE_PLANO.y / 2532) * CELULAR.telaA;
-  const cx = alvoX * z;
-  const cy = alvoY * z;
-  // dolly lento para dentro durante o plano inteiro (deriva): o aparelho nunca fica congelado esperando o toque
-  const d = P3.d - 0.35 * interpolate(f, [PLANO.p3, PRODUTO.zoom3De], [0, 1], clamp);
-  const cam: CameraPalco = {posicao: [cx, cy, d + (P3.dZoom - d) * z], alvo: [cx, cy, 0]};
+  // empurrão até o botão (mesa r1: o celular ficava 2,5 s esperando o toque): 1,00× → 1,15× e 35% do caminho até o
+  // botão entre "pelo celular" e o toque; o Z continua dali sem degrau
+  const k = FIRME(interpolate(f, [PRODUTO.empurra3De, PRODUTO.toque3], [0, 1], clamp));
+  const perto = 0.35 * k * (1 - z) + z;
+  const cx = alvoX * perto;
+  const cy = alvoY * perto;
+  // dolly lento antes do empurrão (deriva): o aparelho nunca fica congelado
+  const d0 = P3.d - 0.2 * interpolate(f, [PLANO.p3, PRODUTO.empurra3De], [0, 1], clamp) - (P3.d - 0.2 - P3.d / 1.15) * k;
+  const cam: CameraPalco = {posicao: [cx, cy, d0 + (P3.dZoom - d0) * z], alvo: [cx, cy, 0]};
   return {posicao, cam};
 }
 
@@ -154,7 +163,7 @@ export const Plano3: React.FC<{recorte?: RecortePalco}> = ({recorte}) => {
         <TelaPorTrechos trechos={TRECHOS_PLANO3} ate={PLANO.p4} posicao={posicao} rotacao={[0, 0, 0]} vidro={0} />
       </PalcoMarca>
       <Recorte2D recorte={recorte}>
-          <ToqueDedo x={toque.x} y={toque.y} toque={PRODUTO.toque3} raio={0.09 * toque.S} />
+          <ToqueDedo x={toque.x} y={toque.y} toque={PRODUTO.toque3} raio={0.09 * toque.S} chega={PRODUTO.toque3 - PRODUTO.dedoChega} />
       </Recorte2D>
     </AbsoluteFill>
   );
@@ -166,20 +175,15 @@ const JANELA4_DE: Regiao = {x: 70, y: 380, w: 940, h: 420};
 /** chega do Z do plano 3 (o celular a d 6,4 mostra a captura a f ≈ 0,89) */
 const CAM4_DE: CameraMacro = {cx: 585, cy: 720, f: 0.89};
 /**
- * Fim: só "será cobrada automaticamente no / cartão." inteiro, nenhuma letra cortada (medido no PNG 6×: o vão entre
- * "mensalidade" e "será" vai de x 352 a 366 da captura; a linha acaba em 1087; a linha de cima termina em y 674,5 e a
- * de baixo em 810). f 1,04: a linha ocupa x 165–915 do quadro (750 px = 89% da zona essencial de 840 px, B3/B6) e a
- * maiúscula tem 36 × 1,04 ≈ 37 px (B4 pede ≥ 28). A borda esquerda da janela (x 152) cai no vão.
+ * Fim (mesa r1: a janela começava no meio da frase): o parágrafo INTEIRO, "Sua carteirinha digital já está disponível.
+ * A / mensalidade será cobrada automaticamente no / cartão." (captura x 81–1089 na 2ª linha, y 631–812). f 0,86: x
+ * 106–974 do quadro. "Agora você é sócio!" fica acima, no contexto desfocado.
  */
-const JANELA4_ATE: Regiao = {x: 152, y: 520, w: 808, h: 166};
-const CAM4_ATE: CameraMacro = {cx: 741.9, cy: 755.3, f: 1.04};
-const PLUMA4_DE = {topo: 60, base: 60, esq: 80, dir: 80};
-const PLUMA4_ATE = {topo: 18, base: 26, esq: 8, dir: 30};
+const JANELA4_ATE: Regiao = {x: 84, y: 510, w: 912, h: 196};
+const CAM4_ATE: CameraMacro = {cx: 585, cy: 722, f: 0.86};
 
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 const misturarJanela = (a: Regiao, b: Regiao, t: number): Regiao => ({x: mix(a.x, b.x, t), y: mix(a.y, b.y, t), w: mix(a.w, b.w, t), h: mix(a.h, b.h, t)});
-type Pluma = {topo: number; base: number; esq: number; dir: number};
-const misturarPluma = (a: Pluma, b: Pluma, t: number): Pluma => ({topo: mix(a.topo, b.topo, t), base: mix(a.base, b.base, t), esq: mix(a.esq, b.esq, t), dir: mix(a.dir, b.dir, t)});
 
 export const Plano4: React.FC = () => {
   const f = useCurrentFrame();
@@ -191,7 +195,8 @@ export const Plano4: React.FC = () => {
         camadas={CAMADAS_PLANO4}
         cam={misturarCamera(CAM4_DE, CAM4_ATE, t)}
         janela={misturarJanela(JANELA4_DE, JANELA4_ATE, t)}
-        pluma={misturarPluma(PLUMA4_DE, PLUMA4_ATE, t)}
+        pluma={mix(70, 48, t)}
+        raio={28}
         dy={deslocamentoCorte(f, PLANO.p4, PLANO.p5, {entra: false}) + deriva(f, PLANO.p4, PLANO.p5)}
         contexto={CONTEXTO}
       />
@@ -199,27 +204,43 @@ export const Plano4: React.FC = () => {
   );
 };
 
-// ======================================================================== PLANO 5: macro da carteirinha
+// ======================================================================== PLANO 5: a carteirinha, depois "Você está em dia"
+/**
+ * Mesa r1: só "Você está em dia" sobre um cinza não se lia como carteirinha. Agora o plano abre na FRENTE da carteirinha
+ * (escudo, "GUARDA VIOLETA · SÓCIO OFICIAL", chip e foto; captura x 48–1125, y 804–1560) em "todo mês", e na pausa
+ * 303–319 a página rola para cima até "Você está em dia" (o mesmo scroll do produto, 11,4–12,6 s da gravação), que
+ * fica para "Sem ninguém correr atrás". f 0,8: o cartão ocupa x 109–971 do quadro; a janela acaba acima da legenda.
+ */
+const JANELA5A: Regiao = {x: 112, y: 400, w: 856, h: 600};
+const CAM5A: CameraMacro = {cx: 586, cy: 1172, f: 0.8};
 const JANELA5: Regiao = {x: 150, y: 500, w: 780, h: 121.6};
 /**
  * Só "Você está em dia", grande e inteiro (medido no PNG 6×: x 257,5–688, y 911,5–951 da captura; a linha de baixo e o
- * escudo começam em y 962,5 e ficam fora pela borda de baixo, sem cortar letra). f 1,6: 689 px de largura (82% da zona
- * de 840 px), maiúscula ≈ 58 px. Antes a linha "Preço de sócio liberado nos…" saía cortada pelo degradê da direita.
+ * escudo começam em y 962,5). f 1,6: 689 px de largura (82% da zona de 840 px), maiúscula ≈ 58 px.
  */
 const CAM5: CameraMacro = {cx: 472.75, cy: 923, f: 1.6};
+/** a rolagem: as duas telas sobem juntas `ROLA5` px em `rolagem` quadros (FIRME) */
+const ROLA5 = 1500;
 
 export const Plano5: React.FC = () => {
   const f = useCurrentFrame();
+  const corte = deslocamentoCorte(f, PLANO.p5, PLANO.p6) + deriva(f, PLANO.p5, PLANO.p6);
+  const r = FIRME(interpolate(f, [PRODUTO.rola5De, PRODUTO.rola5De + PRODUTO.rola5], [0, 1], clamp));
   return (
     <AbsoluteFill>
       <FundoProduto />
-      <MacroTela camadas={CAMADAS_PLANO5} cam={CAM5} janela={JANELA5} pluma={{topo: 30, base: 10, esq: 40, dir: 40}} dy={deslocamentoCorte(f, PLANO.p5, PLANO.p6) + deriva(f, PLANO.p5, PLANO.p6)} contexto={CONTEXTO5} />
+      {r < 1 ? (
+        <MacroTela camadas={CAMADAS_PLANO5A} cam={CAM5A} janela={JANELA5A} pluma={48} raio={48} dy={corte - ROLA5 * r} contexto={CONTEXTO} />
+      ) : null}
+      {r > 0 ? (
+        <MacroTela camadas={CAMADAS_PLANO5} cam={CAM5} janela={JANELA5} pluma={44} raio={24} dy={corte + ROLA5 * (1 - r)} contexto={CONTEXTO5} />
+      ) : null}
     </AbsoluteFill>
   );
 };
 
 // ======================================================================== PLANO 6: celular girado, compra do ingresso
-const P6 = {y: 0.39, d: 8.5, dZoom: 6.6, yawDe: 12, yawAte: 9, pitch: 2};
+const P6 = {y: -0.293, d: 8.5, dZoom: 6.6, yawDe: 12, yawAte: 9, pitch: 2};
 const grau = (g: number) => (g * Math.PI) / 180;
 
 function cenaPlano6(f: number) {
@@ -253,14 +274,13 @@ const JANELA7_DE: Regiao = {x: 70, y: 420, w: 940, h: 380};
 /** chega do Z do plano 6 (d 6,6 → f ≈ 0,86) */
 const CAM7_DE: CameraMacro = {cx: 563.5, cy: 812, f: 0.9};
 /**
- * Fim: escudo + "Preço de sócio liberado" + "Seu ingresso sai por R$ 120,00." inteiros (x 171,5–852 da captura) e a
- * linha "Acompanhantes..." fora (começa em y 878; o escudo acaba em 865,5). f 1,1: o conteúdo ocupa x 166–914 do quadro
- * (748 px = 89% da zona de 840 px) e a maiúscula do título tem 30 × 1,1 = 33 px (B4 pede ≥ 28).
+ * Fim (mesa r1: a janela cortava o card na horizontal e na 3ª linha): o CARD INTEIRO, escudo + "Preço de sócio
+ * liberado" + "Seu ingresso sai por R$ 120,00." + "Acompanhantes pagam o valor público." (card x 111–1056, y 667–1009
+ * da captura; conteúdo x 171–1005). f 1,0: conteúdo em x 121–955 do quadro, maiúscula do título 30 px (B4 ≥ 28). As
+ * bordas do card caem na pluma da janela, que tem o raio do card.
  */
-const JANELA7_ATE: Regiao = {x: 110, y: 480, w: 860, h: 206.25}; // dentro do card: as duas bordas são degradê do roxo (sem a borda esquerda do card só de um lado)
-const CAM7_ATE: CameraMacro = {cx: 511.75, cy: 783.75, f: 1.1};
-const PLUMA7_DE = {topo: 50, base: 50, esq: 40, dir: 120};
-const PLUMA7_ATE = {topo: 22, base: 10, esq: 30, dir: 30};
+const JANELA7_ATE: Regiao = {x: 84, y: 424, w: 912, h: 352};
+const CAM7_ATE: CameraMacro = {cx: 590, cy: 838, f: 1.0};
 
 export const Plano7: React.FC = () => {
   const f = useCurrentFrame();
@@ -272,7 +292,8 @@ export const Plano7: React.FC = () => {
         camadas={CAMADAS_PLANO7}
         cam={misturarCamera(CAM7_DE, CAM7_ATE, t)}
         janela={misturarJanela(JANELA7_DE, JANELA7_ATE, t)}
-        pluma={misturarPluma(PLUMA7_DE, PLUMA7_ATE, t)}
+        pluma={mix(64, 44, t)}
+        raio={32}
         dy={deslocamentoCorte(f, PLANO.p7, PLANO.p8, {entra: false}) + deriva(f, PLANO.p7, PLANO.p8)}
         contexto={CONTEXTO}
       />
@@ -281,13 +302,16 @@ export const Plano7: React.FC = () => {
 };
 
 // ======================================================================== PLANO 8 (e a ligação com o 9): o card do caixa
-const JANELA8: Regiao = {x: 150, y: 310, w: 780, h: 460}; // 780 px: dentro da zona (x 120–960)
-/** o card inteiro (x 48–566, y 629–1049 da captura): f 1,45 → 751 px de largura (89% da zona de 840 px, B3) */
-const CAM8_CARD: CameraMacro = {cx: 307, cy: 750, f: 1.45};
-// a borda de baixo da janela fica acima de "Total arrecadado" (y 913,5 da captura, que repetia o valor): só rótulo e valor
-// nítidos (rótulo y 693–789,5, valor 837–885, medidos no PNG 6×); o resto do painel fica no contexto desfocado
-/** "a câmera vai até o valor": 1,25×, com o rótulo "Taxa de serviço (caixa)" ainda no quadro */
-const CAM8_VALOR: CameraMacro = {cx: 245, cy: 794, f: 2.1};
+/**
+ * Mesa r1: a janela fixa cortava o card e desenhava um retângulo claro em volta. Agora a janela acompanha: começa no card
+ * INTEIRO (x 48–566, y 629–1049 da captura; f 1,45 → 751 × 609 px, cantos do card) e, em "pagamento", fecha junto com
+ * a câmera só em "Taxa de serviço (caixa) / R$ 1.228,50" (rótulo y 693–789,5, valor 837–885).
+ */
+const JANELA8_CARD: Regiao = {x: 150, y: 296, w: 780, h: 628};
+const CAM8_CARD: CameraMacro = {cx: 307, cy: 839, f: 1.45};
+const JANELA8_VALOR: Regiao = {x: 120, y: 396, w: 840, h: 440};
+/** "a câmera vai até o valor": 2,1×, com o rótulo "Taxa de serviço (caixa)" ainda no quadro */
+const CAM8_VALOR: CameraMacro = {cx: 245, cy: 789, f: 2.1};
 
 export const Plano8: React.FC = () => {
   const f = useCurrentFrame();
@@ -302,8 +326,9 @@ export const Plano8: React.FC = () => {
       <MacroTela
         camadas={CAMADAS_PLANO8}
         cam={misturarCamera(CAM8_CARD, CAM8_VALOR, t)}
-        janela={JANELA8}
-        pluma={{topo: 14, base: 20, esq: 40, dir: 40}}
+        janela={misturarJanela(JANELA8_CARD, JANELA8_VALOR, t)}
+        pluma={44}
+        raio={mix(52, 40, t)}
         dy={deslocamentoCorte(f, PLANO.p8, PLANO.p9, {sai: false}) + sobe + deriva(f, PLANO.p8, PRODUTO.escurece9Ate, 30)}
         escuro={escuro}
         contexto={CONTEXTO}

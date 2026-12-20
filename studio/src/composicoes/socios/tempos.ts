@@ -78,12 +78,19 @@ export const MOMENTO = {
 export const PRODUTO = {
   /** plano 3: o celular sobe no verso das placas e assenta */
   celularSobeAte: PLANO.p3 + 24,
+  /** empurrão até o botão a partir de "pelo celular" (174) */
+  empurra3De: 172,
+  /** a bolinha do dedo pousa no botão em "lugar" (214) e espera o toque */
+  dedoChega: 204,
   /** o toque em "Quero este plano" cai na pausa depois de "lugar." (220–240); a gravação é posta para casar com ele */
   toque3: 228,
   /** Z para dentro da tela, acelerando até o corte (o dedo atravessa o corte) */
   zoom3De: 229,
-  /** plano 4: já dentro, desacelerando até "cobrada automaticamente / cartão." e segura (0,55 s para 1,65×) */
-  zoom4Ate: PLANO.p4 + 17,
+  /** plano 4: já dentro, desacelerando até o parágrafo inteiro e segura (0,33 s: mais tempo de leitura parado, mesa r1) */
+  zoom4Ate: PLANO.p4 + 10,
+  /** plano 5: a página rola da frente da carteirinha até "Você está em dia" na pausa 303–319 */
+  rola5De: 305,
+  rola5: 12,
   /** plano 6: o celular girado chega subindo; o giro anda 3° num sentido só e para antes da rolagem da página */
   giro6Ate: PLANO.p6 + 40,
   /** Z para dentro, acelerando até o corte, no aviso "Preço de sócio liberado" */

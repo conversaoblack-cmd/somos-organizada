@@ -172,10 +172,18 @@ export type ArquibancadaTorcidaProps = {
   emissao: number;
   /** brilho em volta do cartão aceso (0 = sem) */
   halo?: number;
+  /**
+   * Quadro em que o torcedor ERGUE o cartão (undefined = já erguido). Antes disso o cartão está baixo, na altura da
+   * cintura e deitado para a frente (some atrás do degrau da frente); sobe em `ERGUER` quadros, com uma sobra de 4%.
+   */
+  erguida?: (coluna: number, linha: number) => number | undefined;
   geometria?: GeometriaTorcida;
 };
 
-export const ArquibancadaTorcida: React.FC<ArquibancadaTorcidaProps> = ({placas, semente, apagada, emissao, halo = 0, geometria = GEOMETRIA_TORCIDA}) => {
+/** quadros que um torcedor leva para erguer o cartão */
+export const ERGUER = 9;
+
+export const ArquibancadaTorcida: React.FC<ArquibancadaTorcidaProps> = ({placas, semente, apagada, emissao, halo = 0, erguida, geometria = GEOMETRIA_TORCIDA}) => {
   const g = geometria;
   const frame = useCurrentFrame();
   const cartoesRef = useRef<THREE.InstancedMesh>(null);
@@ -197,7 +205,7 @@ export const ArquibancadaTorcida: React.FC<ArquibancadaTorcidaProps> = ({placas,
   const corApagada = useMemo(() => new THREE.Color(apagada), [apagada]);
 
   const dados = useMemo(() => {
-    const out: {pos: THREE.Vector3; rot: THREE.Euler; estados: EstadoPlaca[]}[] = [];
+    const out: {pos: THREE.Vector3; rot: THREE.Euler; estados: EstadoPlaca[]; ergue?: number}[] = [];
     for (let l = 0; l < g.linhas; l++)
       for (let c = 0; c < g.colunas; c++) {
         if (g.corredores.includes(c)) continue;
@@ -205,10 +213,10 @@ export const ArquibancadaTorcida: React.FC<ArquibancadaTorcidaProps> = ({placas,
         const pos = centroDoCartao(c, l, g).add(new THREE.Vector3(r('x') * 0.05, r('y') * 0.08, r('z') * 0.06));
         // gente segurando nunca alinha perfeito: ±4° em X (inclina para trás/frente) e ±4,5° em Z (torto)
         const rot = new THREE.Euler(-0.16 + r('rx') * 0.07, r('ry') * 0.06, r('rz') * 0.08);
-        out.push({pos, rot, estados: [...placas(c, l)].sort((a, b) => a.de - b.de)});
+        out.push({pos, rot, estados: [...placas(c, l)].sort((a, b) => a.de - b.de), ergue: erguida?.(c, l)});
       }
     return out;
-  }, [g, placas, semente]);
+  }, [g, placas, semente, erguida]);
   const n = dados.length;
 
   useLayoutEffect(() => {
@@ -236,9 +244,14 @@ export const ArquibancadaTorcida: React.FC<ArquibancadaTorcidaProps> = ({placas,
       if (deDentro && atual) cor.copy(anterior).lerp(new THREE.Color(atual.cor), e);
       else if (atual && frente) cor.set(atual.cor);
       else cor.copy(atual ? anterior : corApagada);
+      // erguer: baixo (−0,95 m, deitado 70° para a frente, 60% do tamanho) → erguido, passando 4% do ponto e voltando
+      const pe = d.ergue === undefined ? 1 : Math.min(1, Math.max(0, (frame - d.ergue) / ERGUER));
+      const sobe = pe >= 1 ? 1 : pe < 0.75 ? 1.04 * ENTRADA(pe / 0.75) : 1.04 - 0.04 * ((pe - 0.75) / 0.25);
       tmp.position.copy(d.pos);
-      tmp.rotation.set(d.rot.x + ang, d.rot.y, d.rot.z);
-      tmp.scale.setScalar(1);
+      tmp.position.y -= 0.95 * (1 - sobe);
+      tmp.position.z += 0.25 * (1 - sobe);
+      tmp.rotation.set(d.rot.x + ang - 1.22 * (1 - Math.min(1, sobe)), d.rot.y, d.rot.z);
+      tmp.scale.setScalar(pe <= 0 ? 0.0001 : 0.6 + 0.4 * Math.min(1, sobe));
       tmp.updateMatrix();
       m.setMatrixAt(i, tmp.matrix);
       m.setColorAt(i, cor);

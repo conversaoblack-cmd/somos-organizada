@@ -6,7 +6,7 @@ import * as THREE from 'three';
 import {Refletor} from '../../biblioteca/Arquibancada3D';
 import {ArquibancadaTorcida} from '../../biblioteca/ArquibancadaTorcida';
 import {COR} from '../../marca/tokens';
-import {cameraNoQuadro, linhaDoTempoSocios, PLACA_APAGADA, TOPO, type Camera} from './mundo';
+import {cameraNoQuadro, erguidaSocios, linhaDoTempoSocios, PLACA_APAGADA, TOPO, type Camera} from './mundo';
 import {MOMENTO, PLANO} from './tempos';
 
 export type Recorte = {x: number; y: number; w: number; h: number};
@@ -49,6 +49,8 @@ export const MundoPlacas: React.FC<{
   const deriva = interpolate(frame, [0, 150], [0, 14]);
   // na pergunta "E quantos são sócios?", a luz da casa cai e só os sócios de hoje brilham (um herói só); volta no plano 10
   const casa = frame < PLANO.p9 ? interpolate(frame, [MOMENTO.sociosAcendemDe - 12, MOMENTO.sociosAcendemDe + 18], [1, 0.5], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}) : 1;
+  // gancho (planos 1–2): o refletor mais forte no meio da arquibancada, para os cartões erguidos saltarem do fundo
+  const gancho = frame < PLANO.p3 ? 1 : 0;
   const alvoRefletor = useMemo(() => {
     const o = new THREE.Object3D();
     o.position.set(0, 5.5, -10);
@@ -67,13 +69,14 @@ export const MundoPlacas: React.FC<{
         <directionalLight position={[0, 30, 25]} intensity={0.9 * casa} color="#E8EEFF" />
         {/* o refletor do estádio desenha uma poça de luz no meio da arquibancada; as pontas caem no escuro */}
         <primitive object={alvoRefletor} />
-        <spotLight position={[0, 30, 10]} target={alvoRefletor} angle={0.42} penumbra={1} decay={0} intensity={2.0 * casa} color="#E8EEFF" />
+        <spotLight position={[0, 30, 10]} target={alvoRefletor} angle={0.42} penumbra={1} decay={0} intensity={(2.0 + 1.6 * gancho) * casa} color="#E8EEFF" />
         <ArquibancadaTorcida
           placas={linhaDoTempoSocios}
           semente="socios"
           apagada={PLACA_APAGADA}
           emissao={frame < PLANO.p9 ? 0.45 : 0.22}
           halo={frame < PLANO.p9 ? 0.16 : 0}
+          erguida={erguidaSocios}
         />
         {/* os refletores do estádio, acima e atrás da última fileira */}
         <Refletor posicao={[-7.5, TOPO.y + 4.2, TOPO.z - 3]} intensidade={0.9} escala={5} />
@@ -121,7 +124,7 @@ export const MundoPlacas: React.FC<{
             backgroundColor: 'rgba(0,0,0,0)',
             backgroundImage: [
               // o feixe do refletor atravessando a névoa, de cima para baixo
-              `radial-gradient(ellipse ${width * 0.55}px ${height * 0.62}px at ${width * 0.5 + deriva}px ${-height * 0.06}px, rgba(190,205,245,0.20), rgba(190,205,245,0.07) 55%, rgba(190,205,245,0) 100%)`,
+              `radial-gradient(ellipse ${width * 0.55}px ${height * 0.62}px at ${width * 0.5 + deriva}px ${-height * 0.06}px, rgba(190,205,245,0.30), rgba(190,205,245,0.10) 55%, rgba(190,205,245,0) 100%)`,
               // véu baixo e largo (a névoa assentada sobre as fileiras)
               `radial-gradient(ellipse ${width * 0.9}px ${height * 0.22}px at ${width * 0.5 - deriva}px ${height * 0.38}px, rgba(160,180,230,0.07), rgba(160,180,230,0) 100%)`,
             ].join(', '),

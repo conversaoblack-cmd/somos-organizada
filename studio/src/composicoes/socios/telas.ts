@@ -34,14 +34,15 @@ const quadroDe = (rec: number, recNoQuadro: number, ancora: number) => Math.roun
 /** toque em "Quero este plano" medido no marcas.json: 9,68 s, caixa x123 y1307 w924 h156 (tela já rolada) */
 export const TOQUE_PLANO = {rec: 9.68, x: 123 + 924 / 2, y: 1307 + 156 / 2};
 const recP3 = recEm(PLANO.p3, TOQUE_PLANO.rec, PRODUTO.toque3); // ≈ 4,41 s: a seção de planos já na tela (4,20 s)
-export const TRECHOS_PLANO3: TrechoCelular[] = [
-  // parada (seção "Faça parte de verdade" + Sócio Mensal): nítida, mesmo instante
-  {de: PLANO.p3, tipo: 'video', arquivo: T('socio-planos-nitida.webm'), rec: recP3},
-  // rolagem suave 6,37–7,60 s (fluida): entra 2 quadros antes, ainda parada
-  {de: quadroDe(6.3, recP3, PLANO.p3), tipo: 'video', arquivo: T('socio-planos.webm'), rec: 6.3},
-  // planos parados até o toque: o print `planos-mensal.png` (= nítida 7,67–9,90 s)
-  {de: quadroDe(7.75, recP3, PLANO.p3), tipo: 'imagem', arquivo: T('planos-mensal.png')},
-];
+/**
+ * Mesa r1: a página rolava durante "Agora, qualquer torcedor" e a legenda caía em cima de "Sócio Mensal" e do botão.
+ * Agora o plano inteiro é a página já rolada (o print `planos-mensal.png` = nítida 7,67–9,90 s, a mesma tela do toque):
+ * a legenda cai no vão entre o card do Sócio Mensal e o do Sócio Anual. O movimento fica com a câmera (empurrão até o
+ * botão). Os trechos antigos (nítida 4,41 s → rolagem 6,37–7,60 s) estão no histórico do Git.
+ */
+export const TRECHOS_PLANO3: TrechoCelular[] = [{de: PLANO.p3, tipo: 'imagem', arquivo: T('planos-mensal.png')}];
+void recP3;
+void quadroDe;
 
 // ---------------------------------------------------------------- plano 4: socio-adesao-cartao, tela de sucesso
 /** "Agora você é sócio!" + "A mensalidade será cobrada automaticamente no cartão.": parada de 22,77 a 27,20 s */
@@ -49,6 +50,13 @@ export const CAMADAS_PLANO4: Camada[] = [
   inteira('adesao-sucesso.png'),
   {src: T('adesao-sucesso-bloco-4x.png'), regiao: {x: 0, y: 3, w: 1170, h: 1200}, larguraReal: 1560, alturaReal: 1600},
   {src: T('adesao-sucesso-frase-6x.png'), regiao: {x: 6, y: 573, w: 1158, h: 300}, larguraReal: 2316, alturaReal: 600},
+];
+
+// ---------------------------------------------------------------- plano 5: socio-carteirinha, a frente (parada 2,80–12,70 s)
+/** a frente da carteirinha; "GUARDA VIOLETA · SÓCIO OFICIAL" do PNG 6× (2 px por px da captura: x 72, y 827,5) */
+export const CAMADAS_PLANO5A: Camada[] = [
+  inteira('carteirinha.png'),
+  {src: T('carteirinha-socio-oficial-6x.png'), regiao: {x: 72, y: 827.5, w: 681, h: 192}, larguraReal: 1362, alturaReal: 384},
 ];
 
 // ---------------------------------------------------------------- plano 5: socio-carteirinha, "Você está em dia"
@@ -64,11 +72,12 @@ export const CAMADAS_PLANO5: Camada[] = [
  * O plano acaba antes de 19,0 s ("Titulares" mostra o e-mail .test).
  */
 const recP6 = 12.85;
-export const TRECHOS_PLANO6: TrechoCelular[] = [
-  {de: PLANO.p6, tipo: 'video', arquivo: T('socio-ingresso-nitida.webm'), rec: recP6},
-  {de: quadroDe(14.3, recP6, PLANO.p6), tipo: 'video', arquivo: T('socio-ingresso.webm'), rec: 14.3},
-  {de: quadroDe(15.25, recP6, PLANO.p6), tipo: 'imagem', arquivo: T('ingresso-preco-de-socio.png')},
-];
+/**
+ * Mesa r1: a legenda cobria "SOU SÓCIO R$ 120,00" justo em "preço de sócio". Agora o plano inteiro é a página já rolada
+ * (`ingresso-preco-de-socio.png`, nítida 15,20–18,97 s) e o celular desce (P6), para a legenda cair em "Quantidade"
+ * (não essencial) e os preços e o aviso ficarem acima dela. Sem rolagem: o movimento é o giro e o dolly da câmera.
+ */
+export const TRECHOS_PLANO6: TrechoCelular[] = [{de: PLANO.p6, tipo: 'imagem', arquivo: T('ingresso-preco-de-socio.png')}];
 export const REC_FIM_PLANO6 = recEm(PLANO.p7, recP6, PLANO.p6); // tem que ficar < 19,0
 /** o aviso "Preço de sócio liberado" depois da rolagem (região do PNG 6×): alvo do Z */
 export const AVISO_LIBERADO = {x: 81 + 1008 / 2, y: 667 + 342 / 2};

@@ -3,6 +3,7 @@ import {AbsoluteFill, interpolate, useCurrentFrame} from 'remotion';
 import {ENTRADA, FIRME} from '../../lib/movimento';
 import {COR, FONTE, MARCA} from '../../marca/tokens';
 import {QUARTOS} from './AssinaturaA';
+import {MundoPlacas} from './MundoPlacas';
 
 /**
  * Planos 11–12: depois da 2ª assinatura, as costas das 4 placas (as cores do logo) formam a grade 2×2 em quadro
@@ -48,8 +49,15 @@ export const Fechamento: React.FC<{
   // deriva: a marca sobe devagar até o fim da voz e pousa parada no último 1,3 s (pouso 0,6–1,4 s, barra B2)
   const sobe = -22 * interpolate(frame, [inicio + 30, FIM_DA_VOZ], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   const [nome1, nome2] = MARCA.nome.toUpperCase().split(' ');
+  // mesa r1: o fechamento era um plano chapado com 75–87% do quadro vazio. A arquibancada acesa (o bandeirão) fica
+  // atrás, desfocada e escura (2º plano, brilho médio ≤ ~25), aparece enquanto a grade encolhe e chega devagar (1,00 → 1,04)
+  const fundo = interpolate(frame, [inicio + 6, inicio + 30], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const aproxima = 1 + 0.04 * interpolate(frame, [inicio, FIM_DA_VOZ], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   return (
     <AbsoluteFill style={{backgroundColor: COR.fundo}}>
+      <AbsoluteFill style={{opacity: fundo, filter: 'blur(22px) brightness(0.32) saturate(0.9)', transform: `scale(${aproxima})`}}>
+        <MundoPlacas />
+      </AbsoluteFill>
       <AbsoluteFill style={{transform: `translateY(${sobe}px)`}}>
       {QUARTOS.map((q, i) => {
         const de = {x: q.x + vao / 2, y: q.y + vao / 2, w: q.w - vao, h: q.h - vao, r: raio};
