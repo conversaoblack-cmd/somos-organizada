@@ -270,3 +270,29 @@ embaixo, arquibancada de quadradinhos chamando atenção atrás, legenda): preci
   publicar (plano 4 dentro da zona, plano 8 sem o cabeçalho "Fatura: 7 dias", "LINK NA BIO" em branco). Lição: com a
   tela inteira, enquadrar sempre abaixo do cabeçalho do painel (a fatura da plataforma mora lá) e conferir a zona
   essencial a cada k novo.
+
+## 20/12/2026 · Sócios: 4ª rodada EXTRA (dono) e a inteligência editorial da referência
+
+- **Rodada extra autorizada pelo dono.** Lendo a entrega da r3 (8,57, ABAIXO DA META), o dono disse que a nota estava
+  fiel e pediu *"a gente precisa bater pelo menos 9"*, mandando um reel de referência. Fica registrado: a 4ª rodada da mesa
+  passa do limite de 2 correções por decisão expressa do dono, e a meta desta peça passa a **9,0** (a mínima aceitável que
+  ele fixou). O limite de 2 continua valendo como regra; só o dono abre uma rodada além dele.
+- **Inteligência editorial do dono, regra do estúdio daqui em diante** (análise em
+  `campanhas/2026-12-20-socios/referencia-editorial.md`):
+  1. texto de cena por FRASE, com UMA palavra destacada por cor e tamanho (a que muda o sentido); nada de legenda pulando
+     palavra por palavra, nada de fonte cursiva (`LegendaFrase.tsx`, `frases.ts`);
+  2. anime o CAMINHO (do dinheiro, do torcedor), nunca a palavra solta: quanto entrou, pra onde foi, quanto sobrou
+     (`CaminhoDinheiro.tsx`);
+  3. continuidade: cada cena nasce dentro da anterior (o mesmo celular do plano 3 à compra, com toques reais);
+  4. claro/escuro alternando nas viradas (a única cena clara é o dinheiro);
+  5. SFX só nas mudanças importantes e uma pausa (trilha a −24 dB) antes do resultado;
+  6. texto e objeto não brigam: o texto fica em cima, a tela começa abaixo dele;
+  7. um herói por quadro.
+- **Rolagem sintética, com limites (revoga a regra da r7).** Para o trecho que importa caber abaixo do texto, a página
+  rola por baixo do cabeçalho fixo real do app (`CelularMarca.rolagem/fixo`, medido nas capturas), em vez de a câmera
+  subir com o cabeçalho passando atrás das letras. Só em print real, só abaixo do cabeçalho medido, num sentido só e curta;
+  rolagem longa continua sendo a gravação. A mesa r4 julga a fidelidade.
+- **Corte para a cena clara:** linhas redesenhadas por cima de uma tela 3D só DENTRO da luz que abre (clip), senão o
+  texto sai dobrado (giro do aparelho ≠ projeção plana).
+- **Fluxo de trabalho:** `npx remotion bundle` uma vez + `npx remotion still <bundle> …` em paralelo faz 20 quadros em
+  ~30 s (sem empacotar a cada quadro).
