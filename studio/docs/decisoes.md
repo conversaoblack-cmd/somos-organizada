@@ -245,3 +245,22 @@ embaixo, arquibancada de quadradinhos chamando atenção atrás, legenda): preci
 - **Crítico da rodada 4: VOLTA À DIREÇÃO DE ARTE** (mesa estimada 7,5–8). Abertos para a direção: carteirinha com QR,
   macros maiores (H3: o crítico lê "40 px" como maiúscula; a barra lia como corpo, pergunta ao dono), caixa subindo
   depois de um pagamento, placas azuis nas transições, "link na bio" no fechamento.
+
+## 20/12/2026 · Sócios: mesa r1 8,07 · r2 8,21 · última rodada com a tela inteira no celular (dono)
+
+- **Mesa r1 (8,07) → "foque só em visual e gancho" (dono).** Correção 1 (r6): a torcida ergue os cartões fileira por
+  fileira desde o quadro 0, empurrão até o botão, closes com janela de cantos arredondados e pluma. Mesa r2: 8,21.
+- **"Última rodada completa" (dono).** Ao ver a r6 no celular, o dono reprovou os closes: *"tá com blur, tá com uma caixa
+  para mostrar só um quadradinho, sendo que poderia mostrar o print inteiro"*. **Decisão:** em peça de produto, a tela
+  aparece INTEIRA e nítida dentro do celular 3D; a câmera se aproxima do trecho que importa (enquadre por âncora em
+  `PlanosProduto.tsx`: ponto da captura → ponto do quadro, k px por px). Janela nítida sobre contexto desfocado
+  (`MacroTela`) fica fora das peças até o dono pedir de volta. Rolagem do produto aparece como gravação real (pode ser
+  acelerada com `velocidade` no trecho do celular), nunca como deslocamento sintético da imagem.
+- **Legenda sobre tela inteira:** em cada plano o enquadre põe a faixa da legenda (y 1100–1155) num vão entre cards, e
+  as páginas da legenda ficam numa linha só (2 linhas cobriam o conteúdo).
+- **Gesto da marca nos cortes:** a placa azul da arquibancada atravessa o quadro nos cortes secos entre telas
+  (`PlacaCorte.tsx`).
+- **Fechamento:** garantia ("VOCÊ SÓ PAGA / QUANDO ESTIVER NO AR.") e "LINK NA BIO" escritos na tela; a legenda do
+  fechamento fica oculta.
+- **Take 3** (2 frases a Speed 1,0 para "benefícios" e "ganho", sem "direto no celular") pedido ao dono; não chegou a tempo
+  da última rodada.

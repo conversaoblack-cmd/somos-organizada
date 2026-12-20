@@ -14,6 +14,8 @@ import {MundoPlacas} from './MundoPlacas';
  */
 /** última palavra da voz ("ar") termina no quadro 1270 (`audio/socios/tempos.json`) */
 const FIM_DA_VOZ = 980;
+/** r7: com a garantia e o link escritos, o quadro parava em 32,6 s (1,4 s parado, QC); a deriva vai até 994 (pouso 0,8 s) */
+const POUSO = FIM_DA_VOZ + 14;
 export const LOGO = {x: 120, y: 560, tamanho: 160};
 const NOME_PX = 84;
 export const CTA = {y: 772, px: 62};
@@ -54,12 +56,12 @@ export const Fechamento: React.FC<{
   const t = FIRME(interpolate(frame, [inicio, inicio + 30], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}));
   const nomeDe = inicio + 22;
   // deriva: a marca sobe devagar até o fim da voz e pousa parada no último 1,3 s (pouso 0,6–1,4 s, barra B2)
-  const sobe = -22 * interpolate(frame, [inicio + 30, FIM_DA_VOZ], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const sobe = -22 * interpolate(frame, [inicio + 30, POUSO], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   const [nome1, nome2] = MARCA.nome.toUpperCase().split(' ');
   // mesa r1: o fechamento era um plano chapado com 75–87% do quadro vazio. A arquibancada acesa (o bandeirão) fica
   // atrás, desfocada e escura (2º plano, brilho médio ≤ ~25), aparece enquanto a grade encolhe e chega devagar (1,00 → 1,04)
   const fundo = interpolate(frame, [inicio + 6, inicio + 30], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
-  const aproxima = 1 + 0.04 * interpolate(frame, [inicio, FIM_DA_VOZ], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const aproxima = 1 + 0.04 * interpolate(frame, [inicio, POUSO], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   return (
     <AbsoluteFill style={{backgroundColor: COR.fundo}}>
       <AbsoluteFill style={{opacity: fundo, filter: 'blur(22px) brightness(0.32) saturate(0.9)', transform: `scale(${aproxima})`}}>

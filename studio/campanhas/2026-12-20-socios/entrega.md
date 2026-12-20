@@ -1,13 +1,13 @@
-# Entrega · Sócios (2026-12-20) · EM REVISÃO (crítico limpo → mesa, meta 9,5)
+# Entrega · Sócios (2026-12-20) · EM REVISÃO (rodada 3 da mesa, a última; meta 9,5)
 
-> Estado: render 3 (`studio/out/socios-r3.mp4`, fora do Git), QC 10/10, −14,0 LUFS, −1,5 dBTP, barra B1–B12 inteira
-> (`revisao/rodada-3/barra.md`). Prévia leve enviada ao dono no chat (`entrega/socios-previa.mp4`, fora do Git).
-> Nota da mesa: **pendente**. Esta entrega só vira "PRONTA" com nota ≥ 9,5 (Q1).
+> Estado: render 7 (`studio/out/socios-r7.mp4`, fora do Git), medido em `revisao/rodada-7/barra.md`.
+> Mesa: r1 8,07 · r2 8,21 · r3 **pendente**. Esta entrega só vira "PRONTA" com nota ≥ 9,5 (Q1); abaixo disso sai
+> "ABAIXO DA META" com diagnóstico.
 
 ## Arquivos
 
-- MP4 de entrega: `studio/out/socios-r3.mp4` → Google Drive, pasta **"Somos Organizada · Motion" → `2026-12-20-socios/`**.
-- Revisão: `revisao/rodada-3/` (barra, jurisprudência, crítico) · Livro-razão: `revisao/razao.md`.
+- MP4 de entrega: `studio/out/socios-r7.mp4` → Google Drive, pasta **"Somos Organizada · Motion" → `2026-12-20-socios/`**.
+- Revisão: `revisao/rodada-7/` (barra, evidências) · Mesa: `auditoria/rodada-1..3/` · Livro-razão: `revisao/razao.md`.
 - Copy aprovada: `03-copy.md` · Direção de arte: `02-direcao-de-arte.md`.
 
 ## Texto do post (legenda do Reels)
@@ -17,7 +17,7 @@ Quantos torcedores a sua torcida tem? E quantos são sócios?
 
 Com a Somos Organizada, a torcida ganha a estrutura completa de sócio-torcedor. O torcedor se associa pelo celular, a mensalidade se cobra sozinha (cartão todo mês, Pix com lembrete) e o sócio tem carteirinha digital e preço de sócio em todo evento e caravana, sem lista de CPF.
 
-A taxa de serviço de 10% é paga pelo torcedor, aparece antes de pagar e fica com a torcida: cobre as tarifas e o resto, de 8 a 10% de cada pagamento, vira caixa. O dinheiro cai direto na conta da torcida; a Somos não fica com porcentagem das vendas. Mensalidade fixa, e você só paga quando estiver no ar.
+A taxa de serviço de 10% é paga pelo torcedor, aparece antes de pagar e fica com a torcida: cobre as tarifas e o resto, em geral de 8 a 10% de cada pagamento, vira caixa. O dinheiro cai direto na conta da torcida; a Somos não fica com porcentagem das vendas. Mensalidade fixa, e você só paga quando estiver no ar.
 
 Cadastre sua torcida: link na bio.
 
@@ -37,8 +37,16 @@ Sua torcida já tem quantos sócios? Conta aqui 👇
 3. Link da bio do @somosorganizada → `https://somosorganizada.com.br/cadastro`.
 4. MP4 no Drive; publicar como Reels com o texto e o comentário fixado acima.
 
-Notas para quem responde comentários: sem preço do plano da plataforma (decisão do dono); a Somos não fica com nada
-dos 10%; a portaria não lê a carteirinha (só ingresso).
+Capa do Reels: um quadro do gancho com a arquibancada erguendo os cartões e a 1ª pergunta (sugestão da mesa: quadro
+≈ 95, "E quantos são sócios?", com as placas azuis acesas).
+
+Notas para quem responde comentários (mesa r2):
+- Sem preço do plano da plataforma (decisão do dono); a Somos não fica com nada dos 10%.
+- "8 a 10%" é em geral: os 10% da taxa menos as tarifas do meio de pagamento (Pix e cartão têm tarifas diferentes).
+- "Acabou a lista de CPF": o preço de sócio sai pelo cadastro do sócio na compra; a portaria lê o ingresso, não a
+  carteirinha.
+- Cadastro da torcida termina com um vídeo de verificação gravado na sede (documento, sede e 2 testemunhas): é o que
+  impede fraude, já que os dados da torcida são públicos.
 
 ## Medição (o site não registra `?src=`)
 
