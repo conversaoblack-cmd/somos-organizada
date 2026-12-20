@@ -49,10 +49,16 @@ const VinhetaLegenda: React.FC = () => (
   <AbsoluteFill
     style={{
       backgroundColor: 'rgba(0,0,0,0)',
-      backgroundImage: 'linear-gradient(180deg, rgba(7,10,18,0) 0px, rgba(7,10,18,0) 1040px, rgba(7,10,18,0.74) 1105px, rgba(7,10,18,0.78) 1260px, rgba(7,10,18,0.55) 1420px, rgba(7,10,18,0.55) 1920px)',
+      backgroundImage: 'linear-gradient(180deg, rgba(7,10,18,0) 0px, rgba(7,10,18,0) 1040px, rgba(7,10,18,0.88) 1100px, rgba(7,10,18,0.9) 1260px, rgba(7,10,18,0.55) 1420px, rgba(7,10,18,0.55) 1920px)',
     }}
   />
 );
+
+/**
+ * Deriva: o quadro nunca congela (barra B2: nada parado > 0,6 s). Velocidade constante do começo ao fim do plano,
+ * somada ao movimento de entrada e saída (sem degrau onde a entrada termina), sempre para cima (a corrente da peça).
+ */
+const deriva = (f: number, de: number, ate: number, px = 26) => -px * interpolate(f, [de, ate], [0, 1], clamp);
 
 /** Corte seco ↑: quanto o plano está deslocado (px) no quadro `f`, entre `de` e `ate` (entrada subindo, saída subindo). */
 function deslocamentoCorte(f: number, de: number, ate: number, {entra = true, sai = true} = {}) {
@@ -136,7 +142,9 @@ function cenaPlano3(f: number) {
   const alvoY = posicao[1] + (0.5 - TOQUE_PLANO.y / 2532) * CELULAR.telaA;
   const cx = alvoX * z;
   const cy = alvoY * z;
-  const cam: CameraPalco = {posicao: [cx, cy, P3.d + (P3.dZoom - P3.d) * z], alvo: [cx, cy, 0]};
+  // dolly lento para dentro durante o plano inteiro (deriva): o aparelho nunca fica congelado esperando o toque
+  const d = P3.d - 0.35 * interpolate(f, [PLANO.p3, PRODUTO.zoom3De], [0, 1], clamp);
+  const cam: CameraPalco = {posicao: [cx, cy, d + (P3.dZoom - d) * z], alvo: [cx, cy, 0]};
   return {posicao, cam};
 }
 
@@ -168,12 +176,13 @@ const CAM4_DE: CameraMacro = {cx: 585, cy: 720, f: 0.89};
 /**
  * Fim: só "será cobrada automaticamente no / cartão." inteiro, nenhuma letra cortada (medido no PNG 6×: o vão entre
  * "mensalidade" e "será" vai de x 352 a 366 da captura; a linha acaba em 1087; a linha de cima termina em y 674,5 e a
- * de baixo em 810). f 1,22: caixa-alta 36 × 1,22 ≈ 44 px. A borda esquerda da janela cai no vão (x 352 → −2 px).
+ * de baixo em 810). f 1,04: a linha ocupa x 165–915 do quadro (750 px = 89% da zona essencial de 840 px, B3/B6) e a
+ * maiúscula tem 36 × 1,04 ≈ 37 px (B4 pede ≥ 28). A borda esquerda da janela (x 152) cai no vão.
  */
-const JANELA4_ATE: Regiao = {x: 75, y: 500, w: 930, h: 200};
-const CAM4_ATE: CameraMacro = {cx: 734.8, cy: 757.5, f: 1.22};
+const JANELA4_ATE: Regiao = {x: 152, y: 520, w: 808, h: 166};
+const CAM4_ATE: CameraMacro = {cx: 741.9, cy: 755.3, f: 1.04};
 const PLUMA4_DE = {topo: 60, base: 60, esq: 80, dir: 80};
-const PLUMA4_ATE = {topo: 20, base: 30, esq: 10, dir: 30};
+const PLUMA4_ATE = {topo: 18, base: 26, esq: 8, dir: 30};
 
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 const misturarJanela = (a: Regiao, b: Regiao, t: number): Regiao => ({x: mix(a.x, b.x, t), y: mix(a.y, b.y, t), w: mix(a.w, b.w, t), h: mix(a.h, b.h, t)});
@@ -191,27 +200,27 @@ export const Plano4: React.FC = () => {
         cam={misturarCamera(CAM4_DE, CAM4_ATE, t)}
         janela={misturarJanela(JANELA4_DE, JANELA4_ATE, t)}
         pluma={misturarPluma(PLUMA4_DE, PLUMA4_ATE, t)}
-        dy={deslocamentoCorte(f, PLANO.p4, PLANO.p5, {entra: false})}
+        dy={deslocamentoCorte(f, PLANO.p4, PLANO.p5, {entra: false}) + deriva(f, PLANO.p4, PLANO.p5)}
       />
     </AbsoluteFill>
   );
 };
 
 // ======================================================================== PLANO 5: macro da carteirinha
-const JANELA5: Regiao = {x: 70, y: 400, w: 940, h: 380};
+const JANELA5: Regiao = {x: 150, y: 500, w: 780, h: 121.6};
 /**
- * O escudo verde (x 109–219, é do produto) e "Você está em dia" (x 258–688) grandes, f 1,3: caixa-alta 75/6×3×1,3 ≈
- * 49 px, de x ≈ 120 a 873. A linha de baixo ("Preço de sócio liberado nos ingressos no") não é a citada e sai pelo
- * degradê da direita (que começa em x 880, depois do "dia").
+ * Só "Você está em dia", grande e inteiro (medido no PNG 6×: x 257,5–688, y 911,5–951 da captura; a linha de baixo e o
+ * escudo começam em y 962,5 e ficam fora pela borda de baixo, sem cortar letra). f 1,6: 689 px de largura (82% da zona
+ * de 840 px), maiúscula ≈ 58 px. Antes a linha "Preço de sócio liberado nos…" saía cortada pelo degradê da direita.
  */
-const CAM5: CameraMacro = {cx: 432, cy: 985, f: 1.3};
+const CAM5: CameraMacro = {cx: 472.75, cy: 923, f: 1.6};
 
 export const Plano5: React.FC = () => {
   const f = useCurrentFrame();
   return (
     <AbsoluteFill>
       <FundoProduto />
-      <MacroTela camadas={CAMADAS_PLANO5} cam={CAM5} janela={JANELA5} pluma={{topo: 50, base: 50, esq: 40, dir: 130}} dy={deslocamentoCorte(f, PLANO.p5, PLANO.p6)} />
+      <MacroTela camadas={CAMADAS_PLANO5} cam={CAM5} janela={JANELA5} pluma={{topo: 30, base: 10, esq: 40, dir: 40}} dy={deslocamentoCorte(f, PLANO.p5, PLANO.p6) + deriva(f, PLANO.p5, PLANO.p6)} />
     </AbsoluteFill>
   );
 };
@@ -228,7 +237,8 @@ function cenaPlano6(f: number) {
   const z = SAIDA(interpolate(f, [PRODUTO.zoom6De, PLANO.p7], [0, 1], clamp));
   const ax = posicao[0] + (AVISO_LIBERADO.x / 1170 - 0.5) * CELULAR.telaL * Math.cos(grau(yaw));
   const ay = posicao[1] + (0.5 - AVISO_LIBERADO.y / 2532) * CELULAR.telaA;
-  const cam: CameraPalco = {posicao: [ax * z, ay * z, P6.d + (P6.dZoom - P6.d) * z], alvo: [ax * z, ay * z, 0]};
+  const d = P6.d - 0.35 * interpolate(f, [PLANO.p6, PRODUTO.zoom6De], [0, 1], clamp); // dolly lento (deriva)
+  const cam: CameraPalco = {posicao: [ax * z, ay * z, d + (P6.dZoom - d) * z], alvo: [ax * z, ay * z, 0]};
   return {posicao, rotacao, cam};
 }
 
@@ -252,12 +262,13 @@ const JANELA7_DE: Regiao = {x: 70, y: 420, w: 940, h: 380};
 const CAM7_DE: CameraMacro = {cx: 563.5, cy: 812, f: 0.9};
 /**
  * Fim: escudo + "Preço de sócio liberado" + "Seu ingresso sai por R$ 120,00." inteiros (x 171,5–852 da captura) e a
- * linha "Acompanhantes..." fora (começa em y 878; o escudo acaba em 865,5). f 1,38: caixa-alta do título 30 × 1,38 ≈ 41 px.
+ * linha "Acompanhantes..." fora (começa em y 878; o escudo acaba em 865,5). f 1,1: o conteúdo ocupa x 166–914 do quadro
+ * (748 px = 89% da zona de 840 px) e a maiúscula do título tem 30 × 1,1 = 33 px (B4 pede ≥ 28).
  */
-const JANELA7_ATE: Regiao = {x: 40, y: 470, w: 1000, h: 258};
-const CAM7_ATE: CameraMacro = {cx: 511.75, cy: 783.5, f: 1.38};
+const JANELA7_ATE: Regiao = {x: 110, y: 480, w: 860, h: 206.25}; // dentro do card: as duas bordas são degradê do roxo (sem a borda esquerda do card só de um lado)
+const CAM7_ATE: CameraMacro = {cx: 511.75, cy: 783.75, f: 1.1};
 const PLUMA7_DE = {topo: 50, base: 50, esq: 40, dir: 120};
-const PLUMA7_ATE = {topo: 24, base: 12, esq: 30, dir: 30};
+const PLUMA7_ATE = {topo: 22, base: 10, esq: 30, dir: 30};
 
 export const Plano7: React.FC = () => {
   const f = useCurrentFrame();
@@ -270,7 +281,7 @@ export const Plano7: React.FC = () => {
         cam={misturarCamera(CAM7_DE, CAM7_ATE, t)}
         janela={misturarJanela(JANELA7_DE, JANELA7_ATE, t)}
         pluma={misturarPluma(PLUMA7_DE, PLUMA7_ATE, t)}
-        dy={deslocamentoCorte(f, PLANO.p7, PLANO.p8, {entra: false})}
+        dy={deslocamentoCorte(f, PLANO.p7, PLANO.p8, {entra: false}) + deriva(f, PLANO.p7, PLANO.p8)}
       />
     </AbsoluteFill>
   );

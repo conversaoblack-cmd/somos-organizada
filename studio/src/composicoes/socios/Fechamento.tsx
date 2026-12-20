@@ -10,6 +10,8 @@ import {QUARTOS} from './AssinaturaA';
  * "CADASTRE SUA TORCIDA". A garantia fica na legenda (voz). Tudo alinhado no mesmo eixo da legenda (x = 120).
  * Medidas animadas pelo tamanho real (largura/altura), nunca por `scale`.
  */
+/** última palavra da voz ("ar") termina no quadro 1270 (`audio/socios/tempos.json`) */
+const FIM_DA_VOZ = 1270;
 export const LOGO = {x: 120, y: 560, tamanho: 160};
 const NOME_PX = 84;
 export const CTA = {y: 772, px: 62};
@@ -43,9 +45,12 @@ export const Fechamento: React.FC<{
   const frame = useCurrentFrame();
   const t = FIRME(interpolate(frame, [inicio, inicio + 30], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}));
   const nomeDe = inicio + 22;
+  // deriva: a marca sobe devagar até o fim da voz e pousa parada no último 1,3 s (pouso 0,6–1,4 s, barra B2)
+  const sobe = -22 * interpolate(frame, [inicio + 30, FIM_DA_VOZ], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   const [nome1, nome2] = MARCA.nome.toUpperCase().split(' ');
   return (
     <AbsoluteFill style={{backgroundColor: COR.fundo}}>
+      <AbsoluteFill style={{transform: `translateY(${sobe}px)`}}>
       {QUARTOS.map((q, i) => {
         const de = {x: q.x + vao / 2, y: q.y + vao / 2, w: q.w - vao, h: q.h - vao, r: raio};
         const ate = quadradoDoLogo(i);
@@ -85,6 +90,7 @@ export const Fechamento: React.FC<{
           style={{}}
         />
       </div>
+      </AbsoluteFill>
     </AbsoluteFill>
   );
 };

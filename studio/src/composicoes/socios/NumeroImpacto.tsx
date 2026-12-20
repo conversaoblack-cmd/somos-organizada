@@ -31,7 +31,8 @@ export const NumeroImpacto: React.FC<{fundo?: boolean}> = ({fundo = true}) => {
           color: COR.amarelo,
           textTransform: 'uppercase',
           fontVariantNumeric: 'lining-nums',
-          transform: `translateY(${-saida * 420}px)`,
+          // deriva: o número continua subindo devagar enquanto a voz fala (nunca congela; barra B2)
+          transform: `translateY(${-saida * 420 - 34 * interpolate(frame, [MOMENTO.numeroEntra, MOMENTO.numeroSai], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})}px)`,
         }}
       >
         {LINHAS.map((t, i) => {
