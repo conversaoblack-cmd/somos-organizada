@@ -42,19 +42,6 @@ const FundoProduto: React.FC = () => (
 );
 
 /**
- * Faixa da legenda sobre o celular: a parte de baixo da tela (que não é o assunto) escurece em degradê para a legenda
- * ler (mesma solução do plano 10). Nunca caixa; nunca sobre o que a voz cita (que fica acima de y 1040).
- */
-const VinhetaLegenda: React.FC = () => (
-  <AbsoluteFill
-    style={{
-      backgroundColor: 'rgba(0,0,0,0)',
-      backgroundImage: 'linear-gradient(180deg, rgba(7,10,18,0) 0px, rgba(7,10,18,0) 1040px, rgba(7,10,18,0.88) 1100px, rgba(7,10,18,0.9) 1260px, rgba(7,10,18,0.55) 1420px, rgba(7,10,18,0.55) 1920px)',
-    }}
-  />
-);
-
-/**
  * Deriva: o quadro nunca congela (barra B2: nada parado > 0,6 s). Velocidade constante do começo ao fim do plano,
  * somada ao movimento de entrada e saída (sem degrau onde a entrada termina), sempre para cima (a corrente da peça).
  */
@@ -164,8 +151,7 @@ export const Plano3: React.FC<{recorte?: RecortePalco}> = ({recorte}) => {
         <TelaPorTrechos trechos={TRECHOS_PLANO3} ate={PLANO.p4} posicao={posicao} rotacao={[0, 0, 0]} vidro={0} />
       </PalcoMarca>
       <Recorte2D recorte={recorte}>
-        <VinhetaLegenda />
-        <ToqueDedo x={toque.x} y={toque.y} toque={PRODUTO.toque3} raio={0.09 * toque.S} />
+          <ToqueDedo x={toque.x} y={toque.y} toque={PRODUTO.toque3} raio={0.09 * toque.S} />
       </Recorte2D>
     </AbsoluteFill>
   );
@@ -206,7 +192,6 @@ export const Plano4: React.FC = () => {
         dy={deslocamentoCorte(f, PLANO.p4, PLANO.p5, {entra: false}) + deriva(f, PLANO.p4, PLANO.p5)}
         contexto={CONTEXTO}
       />
-      <VinhetaLegenda />
     </AbsoluteFill>
   );
 };
@@ -226,7 +211,6 @@ export const Plano5: React.FC = () => {
     <AbsoluteFill>
       <FundoProduto />
       <MacroTela camadas={CAMADAS_PLANO5} cam={CAM5} janela={JANELA5} pluma={{topo: 30, base: 10, esq: 40, dir: 40}} dy={deslocamentoCorte(f, PLANO.p5, PLANO.p6) + deriva(f, PLANO.p5, PLANO.p6)} contexto={CONTEXTO} />
-      <VinhetaLegenda />
     </AbsoluteFill>
   );
 };
@@ -257,7 +241,6 @@ export const Plano6: React.FC = () => {
       <PalcoMarca cam={cam}>
         <TelaPorTrechos trechos={TRECHOS_PLANO6} ate={PLANO.p7} posicao={posicao} rotacao={rotacao} vidro={0.08} />
       </PalcoMarca>
-      <VinhetaLegenda />
     </AbsoluteFill>
   );
 };
@@ -290,7 +273,6 @@ export const Plano7: React.FC = () => {
         dy={deslocamentoCorte(f, PLANO.p7, PLANO.p8, {entra: false}) + deriva(f, PLANO.p7, PLANO.p8)}
         contexto={CONTEXTO}
       />
-      <VinhetaLegenda />
     </AbsoluteFill>
   );
 };
@@ -323,7 +305,6 @@ export const Plano8: React.FC = () => {
         escuro={escuro}
         contexto={CONTEXTO}
       />
-      {escuro < 0.5 ? <VinhetaLegenda /> : null}
     </AbsoluteFill>
   );
 };

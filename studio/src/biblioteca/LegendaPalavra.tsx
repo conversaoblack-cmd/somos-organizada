@@ -95,10 +95,15 @@ export function palavrasProvisorias(falas: {de: number; ate: number; legenda: st
   return out;
 }
 
-export const LegendaPalavra: React.FC<{palavras: PalavraTempo[]; /** quadros em que a legenda some (frase de impacto) */ oculta?: (frame: number) => boolean}> = ({
-  palavras,
-  oculta,
-}) => {
+const SOMBRA_PADRAO = '0 2px 4px rgba(7,10,18,0.85), 0 0 14px rgba(7,10,18,0.6)';
+
+export const LegendaPalavra: React.FC<{
+  palavras: PalavraTempo[];
+  /** quadros em que a legenda some (frase de impacto) */
+  oculta?: (frame: number) => boolean;
+  /** text-shadow da legenda: um halo só em volta das letras (nunca caixa nem degradê no quadro) */
+  sombra?: string;
+}> = ({palavras, oculta, sombra = SOMBRA_PADRAO}) => {
   const frame = useCurrentFrame();
   const {fps, width, height} = useVideoConfig();
   const paginas = useMemo(() => paginar(palavras, fps), [palavras, fps]);
@@ -122,7 +127,7 @@ export const LegendaPalavra: React.FC<{palavras: PalavraTempo[]; /** quadros em 
         lineHeight: ENTRELINHA,
         letterSpacing: '-0.01em',
         fontVariantNumeric: 'lining-nums',
-        textShadow: '0 2px 4px rgba(7,10,18,0.85), 0 0 14px rgba(7,10,18,0.6)',
+        textShadow: sombra,
       }}
     >
       {pg.palavras.map((w, j) => {

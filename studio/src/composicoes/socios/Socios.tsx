@@ -1,6 +1,6 @@
 import {Audio} from '@remotion/media';
 import React, {useMemo} from 'react';
-import {AbsoluteFill, interpolate, staticFile, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, staticFile, useCurrentFrame} from 'remotion';
 import {LegendaPalavra} from '../../biblioteca/LegendaPalavra';
 import {MARCA} from '../../marca/tokens';
 import {AssinaturaA, duracaoAssinatura} from './AssinaturaA';
@@ -28,10 +28,13 @@ const FIM_ASSINATURA_2 = MOMENTO.assinatura2 + duracaoAssinatura('assinatura-2')
  * receita" vai até a 2ª assinatura: a vinheta fica até a legenda sair e se desfaz durante a virada das placas (nas duas
  * faces da frente, para não "pular").
  */
-function baseNoQuadro(f: number) {
-  if (f < PLANO.p10) return 0;
-  return interpolate(f, [PLANO.p10, PLANO.p10 + 8, MOMENTO.assinatura2 - 2, MOMENTO.assinatura2 + 10], [0, 1, 1, 0], {extrapolateRight: 'clamp'});
-}
+/**
+ * Halo da legenda: escurece só em volta das letras (raio ~1 palavra), para ler sobre as placas acesas e sobre o app.
+ * Substitui o degradê que escurecia a metade de baixo do quadro (o dono viu como "sombra na metade da tela", 20/12).
+ */
+const HALO_LEGENDA =
+  '0 0 3px rgba(7,10,18,1), 0 0 3px rgba(7,10,18,1), 0 0 8px rgba(7,10,18,0.95), 0 0 16px rgba(7,10,18,0.95), 0 0 30px rgba(7,10,18,0.85), 0 0 30px rgba(7,10,18,0.85), 0 0 56px rgba(7,10,18,0.7)';
+
 
 /** Névoa só no gancho (planos 1–2): o único plano da peça com névoa visível. */
 function nevoaNoQuadro(f: number) {
@@ -77,7 +80,7 @@ export const Socios: React.FC = () => {
       </AbsoluteFill>
     );
   } else if (f < MOMENTO.assinatura2) {
-    cena = <MundoPlacas base={baseNoQuadro(f)} />;
+    cena = <MundoPlacas />;
   } else if (f < FIM_ASSINATURA_2) {
     cena = (
       <AssinaturaA
@@ -86,7 +89,7 @@ export const Socios: React.FC = () => {
         vao={VAO_GRADE}
         raio={RAIO_GRADE}
         vaoFinal
-        frente={(q) => <MundoPlacas recorte={q} base={baseNoQuadro(f)} />}
+        frente={(q) => <MundoPlacas recorte={q} />}
         verso={(_, i) => <AbsoluteFill style={{backgroundColor: MARCA.grade[i]}} />}
       />
     );
@@ -97,7 +100,7 @@ export const Socios: React.FC = () => {
   return (
     <AbsoluteFill style={{backgroundColor: '#070A12'}}>
       {cena}
-      <LegendaPalavra palavras={palavras} oculta={(q) => q >= PLANO.p9 && q < PLANO.p10} />
+      <LegendaPalavra palavras={palavras} oculta={(q) => q >= PLANO.p9 && q < PLANO.p10} sombra={HALO_LEGENDA} />
       <Audio src={staticFile('audio/socios/final.wav')} />
     </AbsoluteFill>
   );
