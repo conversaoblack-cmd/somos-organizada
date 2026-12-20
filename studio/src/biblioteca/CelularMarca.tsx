@@ -128,7 +128,7 @@ const TexturaImagem: React.FC<{src: string; children: (t: THREE.Texture) => Reac
   return tex ? <>{children(tex)}</> : null;
 };
 
-const TexturaVideo: React.FC<{src: string; trimBefore?: number; children: (t: THREE.Texture) => React.ReactNode}> = ({src, trimBefore, children}) => {
+const TexturaVideo: React.FC<{src: string; trimBefore?: number; velocidade?: number; children: (t: THREE.Texture) => React.ReactNode}> = ({src, trimBefore, velocidade, children}) => {
   const [c] = useState(() => {
     const canvas = new OffscreenCanvas(TELA_LARGURA_PX, TELA_ALTURA_PX);
     const context = canvas.getContext('2d')!;
@@ -150,14 +150,15 @@ const TexturaVideo: React.FC<{src: string; trimBefore?: number; children: (t: TH
   useEffect(() => () => c.texture.dispose(), [c]);
   return (
     <>
-      <Video src={src} trimBefore={trimBefore} onVideoFrame={aoQuadro} muted headless />
+      <Video src={src} trimBefore={trimBefore} playbackRate={velocidade ?? 1} onVideoFrame={aoQuadro} muted headless />
       {children(c.texture)}
     </>
   );
 };
 
 /** Fonte da tela: print (PNG 1170×2532) ou gravação (WebM VP9 1170×2532, a partir do quadro `trimBefore`). */
-export type FonteTela = {tipo: 'imagem'; src: string} | {tipo: 'video'; src: string; trimBefore: number};
+/** `velocidade`: playbackRate da gravação (ex.: uma rolagem real de 1,2 s mostrada em 0,33 s) */
+export type FonteTela = {tipo: 'imagem'; src: string} | {tipo: 'video'; src: string; trimBefore: number; velocidade?: number};
 
 export type CelularMarcaProps = {
   fonte?: FonteTela;
@@ -227,7 +228,7 @@ export const CelularMarca: React.FC<CelularMarcaProps> = ({fonte, posicao = [0, 
       {fonte?.tipo === 'imagem' ? (
         <TexturaImagem src={fonte.src}>{(t) => tela(t)}</TexturaImagem>
       ) : fonte?.tipo === 'video' ? (
-        <TexturaVideo src={fonte.src} trimBefore={fonte.trimBefore}>
+        <TexturaVideo src={fonte.src} trimBefore={fonte.trimBefore} velocidade={fonte.velocidade}>
           {(t) => tela(t)}
         </TexturaVideo>
       ) : (

@@ -1,20 +1,17 @@
 import React from 'react';
 import {AbsoluteFill, interpolate, Sequence, useCurrentFrame} from 'remotion';
-import {CELULAR, CelularMarca, PalcoMarca, projetarNaTela, type CameraPalco, type RecortePalco} from '../../biblioteca/CelularMarca';
+import {CELULAR, CelularMarca, PalcoMarca, projetarNaTela, pxPorUnidade, TELA_ALTURA_PX, TELA_LARGURA_PX, type CameraPalco, type RecortePalco} from '../../biblioteca/CelularMarca';
 import {ENTRADA, FIRME, SAIDA} from '../../lib/movimento';
 import {COR} from '../../marca/tokens';
-import {MacroTela, misturarCamera, type CameraMacro} from './MacroTela';
 import {
   AVISO_LIBERADO,
-  CAMADAS_PLANO4,
-  CAMADAS_PLANO5,
-  CAMADAS_PLANO5A,
-  CAMADAS_PLANO7,
-  CAMADAS_PLANO8,
   TOQUE_PLANO,
   TRECHOS_PLANO3,
+  TRECHOS_PLANO4,
+  TRECHOS_PLANO5,
   TRECHOS_PLANO6,
-  type Regiao,
+  TRECHOS_PLANO7,
+  TRECHOS_PLANO8,
   type TrechoCelular,
 } from './telas';
 import {PLANO, PRODUTO} from './tempos';
@@ -50,12 +47,6 @@ const FundoProduto: React.FC = () => (
  * somada ao movimento de entrada e saída (sem degrau onde a entrada termina), sempre para cima (a corrente da peça).
  */
 const deriva = (f: number, de: number, ate: number, px = 26) => -px * interpolate(f, [de, ate], [0, 1], clamp);
-
-/** Profundidade de campo dos macros: a tela inteira desfocada e escura em volta da janela nítida (quadro nunca vazio). */
-/** tela inteira desfocada em volta da janela nítida: brilho perto do da janela (sem "caixa") e a cor do app (mesmo tom roxo da janela) */
-const CONTEXTO = {desfoque: 16, brilho: 0.7, saturacao: 0.85};
-/** plano 5: sem cor no desfoque (a barra verde da carteirinha atravessava o quadro; verde não é cor de marca) */
-const CONTEXTO5 = {...CONTEXTO, brilho: 0.5, saturacao: 0};
 
 /** Corte seco ↑: quanto o plano está deslocado (px) no quadro `f`, entre `de` e `ate` (entrada subindo, saída subindo). */
 function deslocamentoCorte(f: number, de: number, ate: number, {entra = true, sai = true} = {}) {
@@ -108,7 +99,7 @@ const TelaPorTrechos: React.FC<{trechos: TrechoCelular[]; ate: number; posicao: 
       return (
         <Sequence key={`${t.arquivo}-${t.de}`} from={t.de} durationInFrames={fim - t.de} layout="none">
           <CelularMarca
-            fonte={t.tipo === 'video' ? {tipo: 'video', src: t.arquivo, trimBefore: Math.round(t.rec * 30)} : {tipo: 'imagem', src: t.arquivo}}
+            fonte={t.tipo === 'video' ? {tipo: 'video', src: t.arquivo, trimBefore: Math.round(t.rec * 30), velocidade: t.velocidade} : {tipo: 'imagem', src: t.arquivo}}
             posicao={posicao}
             rotacao={rotacao}
             vidro={vidro}
@@ -169,74 +160,96 @@ export const Plano3: React.FC<{recorte?: RecortePalco}> = ({recorte}) => {
   );
 };
 
-// ======================================================================== PLANO 4: Z para dentro da tela, sem moldura
-/** Janela de chegada (do Z do plano 3): larga, com a tela inteira em volta da frase. */
-const JANELA4_DE: Regiao = {x: 70, y: 380, w: 940, h: 420};
-/** chega do Z do plano 3 (o celular a d 6,4 mostra a captura a f ≈ 0,89) */
-const CAM4_DE: CameraMacro = {cx: 585, cy: 720, f: 0.89};
+// ======================================================================== ENQUADRE da tela inteira no celular (planos 4, 5, 7, 8)
 /**
- * Fim (mesa r1: a janela começava no meio da frase): o parágrafo INTEIRO, "Sua carteirinha digital já está disponível.
- * A / mensalidade será cobrada automaticamente no / cartão." (captura x 81–1089 na 2ª linha, y 631–812). f 0,86: x
- * 106–974 do quadro. "Agora você é sócio!" fica acima, no contexto desfocado.
+ * Dono (20/12, sobre a r6): "tá com blur, tá com uma caixa para mostrar só um quadradinho, sendo que poderia mostrar o
+ * print inteiro". Do plano 4 ao 8 o print fica INTEIRO no celular, nítido, sem desfoque e sem janela; a câmera chega
+ * perto do trecho que importa (como nos planos 3 e 6).
+ *
+ * Enquadre = o ponto `ancora` da captura (px 3×) cai no ponto `quadro` (px do quadro 1080×1920) com a captura a `k` px do
+ * quadro por px da captura (k 0,57 = o aparelho inteiro; 0,92 = a tela de borda a borda; 1,6 = um card). O aparelho fica
+ * quase de frente: o giro é de poucos graus e a projeção do enquadre continua valendo (erro de poucos px).
  */
-const JANELA4_ATE: Regiao = {x: 84, y: 510, w: 912, h: 196};
-const CAM4_ATE: CameraMacro = {cx: 585, cy: 722, f: 0.86};
+type Ponto = {x: number; y: number};
+type Enquadre = {ancora: Ponto; quadro: Ponto; k: number};
+const Z_TELA = CELULAR.corpoP / 2 + 0.004;
+const D_REF = 1 / pxPorUnidade(1); // d × S
+
+function cameraDoEnquadre(e: Enquadre, dy = 0): CameraPalco {
+  const S = (e.k * TELA_LARGURA_PX) / CELULAR.telaL;
+  const Xw = (e.ancora.x / TELA_LARGURA_PX - 0.5) * CELULAR.telaL;
+  const Yw = (0.5 - e.ancora.y / TELA_ALTURA_PX) * CELULAR.telaA;
+  const cx = Xw - (e.quadro.x - QUADRO.w / 2) / S;
+  const cy = Yw - (QUADRO.h / 2 - e.quadro.y - dy) / S;
+  return {posicao: [cx, cy, Z_TELA + 1 / (S * D_REF)], alvo: [cx, cy, 0]};
+}
 
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
-const misturarJanela = (a: Regiao, b: Regiao, t: number): Regiao => ({x: mix(a.x, b.x, t), y: mix(a.y, b.y, t), w: mix(a.w, b.w, t), h: mix(a.h, b.h, t)});
+const misturarEnquadre = (a: Enquadre, b: Enquadre, t: number): Enquadre => ({
+  ancora: {x: mix(a.ancora.x, b.ancora.x, t), y: mix(a.ancora.y, b.ancora.y, t)},
+  quadro: {x: mix(a.quadro.x, b.quadro.x, t), y: mix(a.quadro.y, b.quadro.y, t)},
+  k: mix(a.k, b.k, t),
+});
+
+/** O celular quase de frente: o giro anda poucos graus num sentido só (o reflexo corre pela borda, o texto não entorta). */
+const giroLeve = (f: number, de: number, ate: number, yawDe = 5, yawAte = 2): [number, number, number] => [
+  grau(1.2),
+  grau(-mix(yawDe, yawAte, FIRME(interpolate(f, [de, ate], [0, 1], clamp)))),
+  0,
+];
+
+const TelaInteira: React.FC<{trechos: TrechoCelular[]; ate: number; cam: CameraPalco; rotacao: [number, number, number]; escuro?: number}> = ({
+  trechos,
+  ate,
+  cam,
+  rotacao,
+  escuro = 0,
+}) => (
+  <AbsoluteFill>
+    <FundoProduto />
+    <PalcoMarca cam={cam}>
+      <TelaPorTrechos trechos={trechos} ate={ate} posicao={[0, 0, 0]} rotacao={rotacao} vidro={0.04} />
+    </PalcoMarca>
+    {escuro > 0 ? <AbsoluteFill style={{backgroundColor: COR.fundo, opacity: escuro}} /> : null}
+  </AbsoluteFill>
+);
+
+// ======================================================================== PLANO 4: "Agora você é sócio!"
+/**
+ * Chega do Z do plano 3 continuando para dentro, desacelerando: a tela de sucesso inteira, de borda a borda (k 0,80 →
+ * 0,92). Escudo y 150–375, título 450–555, parágrafo 615–825, botão 894–1056 da captura; no fim o botão acaba em y ≈ 1060
+ * do quadro e a legenda cai no escuro da tela, embaixo dele. Parágrafo com maiúscula ≈ 31 px.
+ */
+const P4_DE: Enquadre = {ancora: {x: 585, y: 600}, quadro: {x: 540, y: 660}, k: 0.8};
+const P4_ATE: Enquadre = {ancora: {x: 585, y: 600}, quadro: {x: 540, y: 640}, k: 0.92};
 
 export const Plano4: React.FC = () => {
   const f = useCurrentFrame();
-  const t = ENTRADA(interpolate(f, [PLANO.p4, PRODUTO.zoom4Ate], [0, 1], clamp));
-  return (
-    <AbsoluteFill>
-      <FundoProduto />
-      <MacroTela
-        camadas={CAMADAS_PLANO4}
-        cam={misturarCamera(CAM4_DE, CAM4_ATE, t)}
-        janela={misturarJanela(JANELA4_DE, JANELA4_ATE, t)}
-        pluma={mix(70, 48, t)}
-        raio={28}
-        dy={deslocamentoCorte(f, PLANO.p4, PLANO.p5, {entra: false}) + deriva(f, PLANO.p4, PLANO.p5)}
-        contexto={CONTEXTO}
-      />
-    </AbsoluteFill>
-  );
+  const t = ENTRADA(interpolate(f, [PLANO.p4, PRODUTO.zoom4Ate + 12], [0, 1], clamp));
+  const dy = deslocamentoCorte(f, PLANO.p4, PLANO.p5, {entra: false}) + deriva(f, PLANO.p4, PLANO.p5);
+  const cam = cameraDoEnquadre(misturarEnquadre(P4_DE, P4_ATE, t), dy);
+  return <TelaInteira trechos={TRECHOS_PLANO4} ate={PLANO.p5} cam={cam} rotacao={giroLeve(f, PLANO.p4, PLANO.p5)} />;
 };
 
-// ======================================================================== PLANO 5: a carteirinha, depois "Você está em dia"
+// ======================================================================== PLANO 5: a carteirinha, a rolagem real, "Você está em dia"
 /**
- * Mesa r1: só "Você está em dia" sobre um cinza não se lia como carteirinha. Agora o plano abre na FRENTE da carteirinha
- * (escudo, "GUARDA VIOLETA · SÓCIO OFICIAL", chip e foto; captura x 48–1125, y 804–1560) em "todo mês", e na pausa
- * 303–319 a página rola para cima até "Você está em dia" (o mesmo scroll do produto, 11,4–12,6 s da gravação), que
- * fica para "Sem ninguém correr atrás". f 0,8: o cartão ocupa x 109–971 do quadro; a janela acaba acima da legenda.
+ * A carteirinha GRANDE (escudo, "GUARDA VIOLETA · SÓCIO OFICIAL", foto e o nome; cartão x 48–1125, y 804–2514 da captura)
+ * em "todo mês"; na pausa a página rola de verdade (a gravação) até "Você está em dia" (cartão y 840–1390 depois da
+ * rolagem), para "Sem ninguém correr atrás". A câmera fica no mesmo eixo (quem rola é a página) e se aproxima devagar.
+ * Âncora y 1115 no quadro 515: o nome e o número acabam acima da legenda. Junto com a rolagem a âncora desce para o
+ * quadro 558: a legenda cai no vão entre o card do próximo evento e o do plano (y 1710–1760 da captura rolada).
  */
-const JANELA5A: Regiao = {x: 112, y: 400, w: 856, h: 600};
-const CAM5A: CameraMacro = {cx: 586, cy: 1172, f: 0.8};
-const JANELA5: Regiao = {x: 150, y: 500, w: 780, h: 121.6};
-/**
- * Só "Você está em dia", grande e inteiro (medido no PNG 6×: x 257,5–688, y 911,5–951 da captura; a linha de baixo e o
- * escudo começam em y 962,5). f 1,6: 689 px de largura (82% da zona de 840 px), maiúscula ≈ 58 px.
- */
-const CAM5: CameraMacro = {cx: 472.75, cy: 923, f: 1.6};
-/** a rolagem: as duas telas sobem juntas `ROLA5` px em `rolagem` quadros (FIRME) */
-const ROLA5 = 1500;
+const P5_DE: Enquadre = {ancora: {x: 585, y: 1115}, quadro: {x: 540, y: 515}, k: 0.86};
+const P5_ATE: Enquadre = {ancora: {x: 585, y: 1115}, quadro: {x: 540, y: 515}, k: 0.94};
+const P5_DESCE = 43;
 
 export const Plano5: React.FC = () => {
   const f = useCurrentFrame();
-  const corte = deslocamentoCorte(f, PLANO.p5, PLANO.p6) + deriva(f, PLANO.p5, PLANO.p6);
-  const r = FIRME(interpolate(f, [PRODUTO.rola5De, PRODUTO.rola5De + PRODUTO.rola5], [0, 1], clamp));
-  return (
-    <AbsoluteFill>
-      <FundoProduto />
-      {r < 1 ? (
-        <MacroTela camadas={CAMADAS_PLANO5A} cam={CAM5A} janela={JANELA5A} pluma={48} raio={48} dy={corte - ROLA5 * r} contexto={CONTEXTO} />
-      ) : null}
-      {r > 0 ? (
-        <MacroTela camadas={CAMADAS_PLANO5} cam={CAM5} janela={JANELA5} pluma={44} raio={24} dy={corte + ROLA5 * (1 - r)} contexto={CONTEXTO5} />
-      ) : null}
-    </AbsoluteFill>
-  );
+  const t = interpolate(f, [PLANO.p5, PLANO.p6], [0, 1], clamp);
+  const desce = P5_DESCE * FIRME(interpolate(f, [PRODUTO.rola5De, PRODUTO.rola5De + PRODUTO.rola5 + 6], [0, 1], clamp));
+  const dy = deslocamentoCorte(f, PLANO.p5, PLANO.p6) + deriva(f, PLANO.p5, PLANO.p6) + desce;
+  const cam = cameraDoEnquadre(misturarEnquadre(P5_DE, P5_ATE, t), dy);
+  return <TelaInteira trechos={TRECHOS_PLANO5} ate={PLANO.p6} cam={cam} rotacao={giroLeve(f, PLANO.p5, PLANO.p6)} />;
 };
 
 // ======================================================================== PLANO 6: celular girado, compra do ingresso
@@ -270,48 +283,30 @@ export const Plano6: React.FC = () => {
 };
 
 // ======================================================================== PLANO 7: Z para dentro, "Preço de sócio liberado"
-const JANELA7_DE: Regiao = {x: 70, y: 420, w: 940, h: 380};
-/** chega do Z do plano 6 (d 6,6 → f ≈ 0,86) */
-const CAM7_DE: CameraMacro = {cx: 563.5, cy: 812, f: 0.9};
 /**
- * Fim (mesa r1: a janela cortava o card na horizontal e na 3ª linha): o CARD INTEIRO, escudo + "Preço de sócio
- * liberado" + "Seu ingresso sai por R$ 120,00." + "Acompanhantes pagam o valor público." (card x 111–1056, y 667–1009
- * da captura; conteúdo x 171–1005). f 1,0: conteúdo em x 121–955 do quadro, maiúscula do título 30 px (B4 ≥ 28). As
- * bordas do card caem na pluma da janela, que tem o raio do card.
+ * A mesma tela do plano 6, de frente e perto: os dois preços (SOU SÓCIO R$ 120,00 / PÚBLICO R$ 150,00, y 411–633 da
+ * captura) e o aviso "Preço de sócio liberado" (y 699–975) juntos, de borda a borda. A legenda cai no vão entre
+ * "Quantidade" e o resumo (y 1260–1335 → âncora 1297 no quadro 1128). Chega do Z do plano 6 (k ≈ 0,87) desacelerando.
  */
-const JANELA7_ATE: Regiao = {x: 84, y: 424, w: 912, h: 352};
-const CAM7_ATE: CameraMacro = {cx: 590, cy: 838, f: 1.0};
+const P7_DE: Enquadre = {ancora: {x: 585, y: 1297}, quadro: {x: 540, y: 1128}, k: 0.87};
+const P7_ATE: Enquadre = {ancora: {x: 585, y: 1297}, quadro: {x: 540, y: 1128}, k: 0.98};
 
 export const Plano7: React.FC = () => {
   const f = useCurrentFrame();
-  const t = ENTRADA(interpolate(f, [PLANO.p7, PRODUTO.zoom7Ate], [0, 1], clamp));
-  return (
-    <AbsoluteFill>
-      <FundoProduto />
-      <MacroTela
-        camadas={CAMADAS_PLANO7}
-        cam={misturarCamera(CAM7_DE, CAM7_ATE, t)}
-        janela={misturarJanela(JANELA7_DE, JANELA7_ATE, t)}
-        pluma={mix(64, 44, t)}
-        raio={32}
-        dy={deslocamentoCorte(f, PLANO.p7, PLANO.p8, {entra: false}) + deriva(f, PLANO.p7, PLANO.p8)}
-        contexto={CONTEXTO}
-      />
-    </AbsoluteFill>
-  );
+  const t = ENTRADA(interpolate(f, [PLANO.p7, PRODUTO.zoom7Ate + 10], [0, 1], clamp));
+  const dy = deslocamentoCorte(f, PLANO.p7, PLANO.p8, {entra: false}) + deriva(f, PLANO.p7, PLANO.p8);
+  const cam = cameraDoEnquadre(misturarEnquadre(P7_DE, P7_ATE, t), dy);
+  return <TelaInteira trechos={TRECHOS_PLANO7} ate={PLANO.p8} cam={cam} rotacao={giroLeve(f, PLANO.p7, PLANO.p8, 4, 1.5)} />;
 };
 
-// ======================================================================== PLANO 8 (e a ligação com o 9): o card do caixa
+// ======================================================================== PLANO 8 (e a ligação com o 9): o caixa
 /**
- * Mesa r1: a janela fixa cortava o card e desenhava um retângulo claro em volta. Agora a janela acompanha: começa no card
- * INTEIRO (x 48–566, y 629–1049 da captura; f 1,45 → 751 × 609 px, cantos do card) e, em "pagamento", fecha junto com
- * a câmera só em "Taxa de serviço (caixa) / R$ 1.228,50" (rótulo y 693–789,5, valor 837–885).
+ * O painel da diretoria inteiro (Ingressos e Sócios do mês em cima, y 279–591; "Taxa de serviço (caixa) R$ 1.228,50"
+ * x 48–566, y 630–1050) e, em "pagamento", a câmera vai até o card do caixa (k 0,92 → 1,6: valor com maiúscula ≈ 60 px).
+ * A legenda cai no vão entre os cards e a "Receita dos últimos 6 meses" (y 1050–1101).
  */
-const JANELA8_CARD: Regiao = {x: 150, y: 296, w: 780, h: 628};
-const CAM8_CARD: CameraMacro = {cx: 307, cy: 839, f: 1.45};
-const JANELA8_VALOR: Regiao = {x: 120, y: 396, w: 840, h: 440};
-/** "a câmera vai até o valor": 2,1×, com o rótulo "Taxa de serviço (caixa)" ainda no quadro */
-const CAM8_VALOR: CameraMacro = {cx: 245, cy: 789, f: 2.1};
+const P8_PAINEL: Enquadre = {ancora: {x: 585, y: 1075}, quadro: {x: 540, y: 1128}, k: 0.92};
+const P8_VALOR: Enquadre = {ancora: {x: 307, y: 1075}, quadro: {x: 540, y: 1128}, k: 1.6};
 
 export const Plano8: React.FC = () => {
   const f = useCurrentFrame();
@@ -320,19 +315,7 @@ export const Plano8: React.FC = () => {
   const escuro = interpolate(f, [PLANO.p9, PRODUTO.escurece9Ate], [0, 1], {...clamp, easing: FIRME});
   const sobe = -90 * SAIDA(interpolate(f, [PLANO.p9, PRODUTO.escurece9Ate], [0, 1], clamp));
   if (escuro >= 1) return null;
-  return (
-    <AbsoluteFill>
-      <FundoProduto />
-      <MacroTela
-        camadas={CAMADAS_PLANO8}
-        cam={misturarCamera(CAM8_CARD, CAM8_VALOR, t)}
-        janela={misturarJanela(JANELA8_CARD, JANELA8_VALOR, t)}
-        pluma={44}
-        raio={mix(52, 40, t)}
-        dy={deslocamentoCorte(f, PLANO.p8, PLANO.p9, {sai: false}) + sobe + deriva(f, PLANO.p8, PRODUTO.escurece9Ate, 30)}
-        escuro={escuro}
-        contexto={CONTEXTO}
-      />
-    </AbsoluteFill>
-  );
+  const dy = deslocamentoCorte(f, PLANO.p8, PLANO.p9, {sai: false}) + sobe + deriva(f, PLANO.p8, PRODUTO.escurece9Ate, 30);
+  const cam = cameraDoEnquadre(misturarEnquadre(P8_PAINEL, P8_VALOR, t), dy);
+  return <TelaInteira trechos={TRECHOS_PLANO8} ate={PLANO.p9 + 30} cam={cam} rotacao={giroLeve(f, PLANO.p8, PRODUTO.escurece9Ate, 4, 1.5)} escuro={escuro} />;
 };

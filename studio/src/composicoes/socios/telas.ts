@@ -19,11 +19,8 @@ export type Regiao = {x: number; y: number; w: number; h: number};
 /** Camada de um macro: um PNG que cobre `regiao` da captura 3× (o PNG de região a 4× ou 6× por cima do print 3×). */
 export type Camada = {src: string; regiao: Regiao; larguraReal: number; alturaReal: number};
 
-const TELA_INTEIRA: Regiao = {x: 0, y: 0, w: 1170, h: 2532};
-const inteira = (arquivo: string): Camada => ({src: T(arquivo), regiao: TELA_INTEIRA, larguraReal: 1170, alturaReal: 2532});
-
 /** Um pedaço de tela no celular 3D: a partir do quadro global `de`, uma gravação (em `rec` s dela) ou um print. */
-export type TrechoCelular = {de: number; tipo: 'video'; arquivo: string; rec: number} | {de: number; tipo: 'imagem'; arquivo: string};
+export type TrechoCelular = {de: number; tipo: 'video'; arquivo: string; rec: number; velocidade?: number} | {de: number; tipo: 'imagem'; arquivo: string};
 
 /** segundo da gravação que está na tela no quadro global `quadro`, dado que `recNoQuadro` s cai no quadro `ancora` */
 const recEm = (quadro: number, recNoQuadro: number, ancora: number) => recNoQuadro + (quadro - ancora) / FPS_SOCIOS;
@@ -45,24 +42,24 @@ void recP3;
 void quadroDe;
 
 // ---------------------------------------------------------------- plano 4: socio-adesao-cartao, tela de sucesso
-/** "Agora você é sócio!" + "A mensalidade será cobrada automaticamente no cartão.": parada de 22,77 a 27,20 s */
-export const CAMADAS_PLANO4: Camada[] = [
-  inteira('adesao-sucesso.png'),
-  {src: T('adesao-sucesso-bloco-4x.png'), regiao: {x: 0, y: 3, w: 1170, h: 1200}, larguraReal: 1560, alturaReal: 1600},
-  {src: T('adesao-sucesso-frase-6x.png'), regiao: {x: 6, y: 573, w: 1158, h: 300}, larguraReal: 2316, alturaReal: 600},
-];
+/**
+ * Mesa r3 / dono (20/12): nada de janela nítida sobre a tela desfocada ("uma caixa para mostrar só um quadradinho"). Do
+ * plano 4 ao 8 a TELA INTEIRA fica no celular, nítida, e a câmera chega perto do trecho que importa.
+ * "Agora você é sócio!" + "A mensalidade será cobrada automaticamente no cartão." (`adesao-sucesso.png` = parada 22,77–27,20 s).
+ */
+export const TRECHOS_PLANO4: TrechoCelular[] = [{de: PLANO.p4, tipo: 'imagem', arquivo: T('adesao-sucesso.png')}];
 
-// ---------------------------------------------------------------- plano 5: socio-carteirinha, a frente (parada 2,80–12,70 s)
-/** a frente da carteirinha; "GUARDA VIOLETA · SÓCIO OFICIAL" do PNG 6× (2 px por px da captura: x 72, y 827,5) */
-export const CAMADAS_PLANO5A: Camada[] = [
-  inteira('carteirinha.png'),
-  {src: T('carteirinha-socio-oficial-6x.png'), regiao: {x: 72, y: 827.5, w: 681, h: 192}, larguraReal: 1362, alturaReal: 384},
-];
-
-// ---------------------------------------------------------------- plano 5: socio-carteirinha, "Você está em dia"
-export const CAMADAS_PLANO5: Camada[] = [
-  inteira('carteirinha-em-dia.png'),
-  {src: T('carteirinha-em-dia-6x.png'), regiao: {x: 69, y: 858, w: 1032, h: 272}, larguraReal: 2064, alturaReal: 543},
+// ---------------------------------------------------------------- plano 5: socio-carteirinha
+/**
+ * A frente da carteirinha (`carteirinha.png`, parada 2,73–11,37 s) → a ROLAGEM REAL da página (fluida 11,40–12,57 s,
+ * 3,5× mais rápida: 10 quadros) → "Você está em dia" (`carteirinha-em-dia.png`, parada 12,57–16,90 s). Os prints foram
+ * conferidos contra a gravação no mesmo estado: as trocas não pulam.
+ */
+export const VELOCIDADE_ROLAGEM5 = 3.5;
+export const TRECHOS_PLANO5: TrechoCelular[] = [
+  {de: PLANO.p5, tipo: 'imagem', arquivo: T('carteirinha.png')},
+  {de: PRODUTO.rola5De, tipo: 'video', arquivo: T('socio-carteirinha.webm'), rec: 11.4, velocidade: VELOCIDADE_ROLAGEM5},
+  {de: PRODUTO.rola5De + PRODUTO.rola5, tipo: 'imagem', arquivo: T('carteirinha-em-dia.png')},
 ];
 
 // ---------------------------------------------------------------- plano 6: socio-ingresso (logado como sócio)
@@ -82,15 +79,8 @@ export const REC_FIM_PLANO6 = recEm(PLANO.p7, recP6, PLANO.p6); // tem que ficar
 /** o aviso "Preço de sócio liberado" depois da rolagem (região do PNG 6×): alvo do Z */
 export const AVISO_LIBERADO = {x: 81 + 1008 / 2, y: 667 + 342 / 2};
 
-// ---------------------------------------------------------------- plano 7: o aviso, macro
-export const CAMADAS_PLANO7: Camada[] = [
-  inteira('ingresso-preco-de-socio.png'),
-  {src: T('ingresso-preco-de-socio-liberado-6x.png'), regiao: {x: 81, y: 667, w: 1008, h: 342}, larguraReal: 2016, alturaReal: 684},
-];
+// ---------------------------------------------------------------- plano 7: o aviso, a mesma tela do plano 6, de frente e perto
+export const TRECHOS_PLANO7: TrechoCelular[] = [{de: PLANO.p7, tipo: 'imagem', arquivo: T('ingresso-preco-de-socio.png')}];
 
-// ---------------------------------------------------------------- plano 8: diretoria-caixa, card do caixa
-/** só o card (região já sem o cabeçalho com "Fatura"): print 6× da região x18 y599 w579 h482 (estado 8,53–12,33 s) */
-export const CAMADAS_PLANO8: Camada[] = [
-  inteira('visao-geral-caixa.png'), // contexto desfocado (MacroTela.contexto); o card 6× por cima
-  {src: T('card-caixa-6x.png'), regiao: {x: 18, y: 599, w: 579, h: 482}, larguraReal: 1158, alturaReal: 963},
-];
+// ---------------------------------------------------------------- plano 8: diretoria-caixa, visão geral (estado 8,53–12,33 s)
+export const TRECHOS_PLANO8: TrechoCelular[] = [{de: PLANO.p8, tipo: 'imagem', arquivo: T('visao-geral-caixa.png')}];

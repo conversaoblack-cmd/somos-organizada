@@ -18,6 +18,8 @@ export const TOPO = piso(L - 1);
 /** Verso do cartão (apagado): concreto azulado, quase o fundo. */
 export const PLACA_APAGADA = COR.superficie3; // #20242D
 export const FRACAO_SOCIOS = 0.03;
+/** o azul da marca a ~35% sobre o verso apagado (#20242D → #2E6BFF) */
+const AZUL_FRACO = '#253D76';
 
 /**
  * Bandeirão do plano 11: faixas diagonais largas, azul e amarelo, como o mosaico que a torcida ensaia. Legível de
@@ -34,6 +36,9 @@ export function linhaDoTempoSocios(c: number, l: number): EstadoPlaca[] {
   const estados: EstadoPlaca[] = [];
   const socio = r < FRACAO_SOCIOS;
   if (socio) {
+    // mesa r2 (gancho todo cinza até o quadro 86): os sócios das 10 fileiras da frente já acendem a ~35% durante
+    // "Quantos torcedores" (a tensão começa no 1º segundo) e completam com os outros em "sócios?"
+    if (l <= 9) estados.push({cor: AZUL_FRACO, de: MOMENTO.sociosPrevia + (r / FRACAO_SOCIOS) * 12, virada: 10, acende: true});
     // uma a uma, na ordem da semente, espalhadas pela janela da pausa; acende de dentro, sem virar e sem clarão
     const t = r / FRACAO_SOCIOS;
     estados.push({cor: COR.azul, de: MOMENTO.sociosAcendemDe + t * (MOMENTO.sociosAcendemAte - MOMENTO.sociosAcendemDe), virada: 9, acende: true});

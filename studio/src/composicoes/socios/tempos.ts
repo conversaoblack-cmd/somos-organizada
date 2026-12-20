@@ -42,6 +42,8 @@ export const DURACAO_SOCIOS = PLANO.fim;
 export const MOMENTO = {
   /** ~3% das placas acendem em azul, uma a uma, de "são sócios?" até a pausa (as placas são a resposta) */
   sociosAcendemDe: 86,
+  /** os sócios da frente acendem a ~35% em "torcedores" (11) */
+  sociosPrevia: 14,
   sociosAcendemAte: 106,
   /** 1ª assinatura A */
   assinatura1: PLANO.p3,
@@ -69,6 +71,11 @@ export const MOMENTO = {
   assinatura2: PLANO.p11 + 20,
   /** "CADASTRE SUA TORCIDA" entra com "Cadastre" (874 no voz.wav) */
   ctaEntra: 872,
+  /** a garantia escrita, com a voz: "Você só paga" (929) e "quando estiver no ar" (947), 2 quadros antes */
+  garantiaEntra: 927,
+  garantia2Entra: 945,
+  /** "LINK NA BIO" depois da garantia: fica 2,2 s até o fim */
+  linkEntra: 952,
 } as const;
 
 /**
@@ -115,7 +122,7 @@ export const PRODUTO = {
 export const QUEBRAS_LEGENDA: Record<string, number[]> = {
   gancho: [1, 5], // Quantos torcedores / a sua torcida tem? / E quantos são / sócios?
   virada: [0, 2, 4, 6], // Agora, / qualquer torcedor / vira sócio / pelo celular, / de qualquer lugar.
-  adimplencia: [1, 7], // A mensalidade / se cobra sozinha, / todo mês. / Sem ninguém / correr atrás.
+  adimplencia: [1, 4, 6, 8], // A mensalidade / se cobra sozinha, / todo mês. / Sem ninguém / correr atrás. (r7: cada página numa linha só; com a tela inteira atrás, 2 linhas cobriam "Sócio Mensal")
   beneficios: [3, 6, 11, 14, 16], // E o sócio paga / preço de sócio / em todo evento / e caravana, / direto no celular. / Acabou a lista / de CPF.
   ganho: [], // E cada pagamento / deixa (o resto fica com o "8 A 10%": legenda some)
   'virada-do-custo': [1, 3], // O que / era custo, / agora é receita.
@@ -126,6 +133,9 @@ export const QUEBRAS_LEGENDA: Record<string, number[]> = {
 export const LEGENDA_OCULTA = {
   /** palavras do "ganho" a partir desta (o "8 A 10%" está na tela) */
   ganhoAPartirDe: 4,
-  /** palavras do "fechamento" antes desta ("Cadastre sua torcida" = a linha de ação do fechamento) */
-  fechamentoAte: 3,
+  /**
+   * palavras do "fechamento" antes desta: TODAS (mesa r2: a garantia só existia na voz e na legenda; agora "Cadastre sua
+   * torcida" e "Você só paga quando estiver no ar" estão escritos no fechamento, em tipo grande)
+   */
+  fechamentoAte: 99,
 } as const;

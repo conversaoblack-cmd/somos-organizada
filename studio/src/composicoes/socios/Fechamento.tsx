@@ -8,7 +8,8 @@ import {MundoPlacas} from './MundoPlacas';
 /**
  * Planos 11–12: depois da 2ª assinatura, as costas das 4 placas (as cores do logo) formam a grade 2×2 em quadro
  * inteiro, que encolhe (Z para trás: a chegada da marca) até o logo, ao lado de "Somos Organizada". Depois, uma linha:
- * "CADASTRE SUA TORCIDA". A garantia fica na legenda (voz). Tudo alinhado no mesmo eixo da legenda (x = 120).
+ * "CADASTRE SUA TORCIDA", a garantia escrita ("VOCÊ SÓ PAGA / QUANDO ESTIVER NO AR.", com a voz; mesa r2: só na voz ela
+ * não pousava) e "LINK NA BIO" (mesa r2: o post manda para a bio e o vídeo não dizia). Tudo no eixo da legenda (x = 120).
  * Medidas animadas pelo tamanho real (largura/altura), nunca por `scale`.
  */
 /** última palavra da voz ("ar") termina no quadro 1270 (`audio/socios/tempos.json`) */
@@ -16,6 +17,9 @@ const FIM_DA_VOZ = 980;
 export const LOGO = {x: 120, y: 560, tamanho: 160};
 const NOME_PX = 84;
 export const CTA = {y: 772, px: 62};
+/** garantia: 2 linhas no tipo do título, menores que a ação (maiúscula ≈ 32 px) */
+const GARANTIA = {y: 862, px: 44, entrelinha: 52};
+const LINK = {y: 1000, px: 34};
 
 /** Geometria de cada quadrado do logo (proporções do icone.svg: quadrado 18, vão 4, canto 4, numa grade de 40). */
 function quadradoDoLogo(i: number) {
@@ -42,7 +46,10 @@ export const Fechamento: React.FC<{
   vao: number;
   raio: number;
   ctaEntra: number;
-}> = ({inicio, vao, raio, ctaEntra}) => {
+  garantiaEntra: number;
+  garantia2Entra: number;
+  linkEntra: number;
+}> = ({inicio, vao, raio, ctaEntra, garantiaEntra, garantia2Entra, linkEntra}) => {
   const frame = useCurrentFrame();
   const t = FIRME(interpolate(frame, [inicio, inicio + 30], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}));
   const nomeDe = inicio + 22;
@@ -97,6 +104,24 @@ export const Fechamento: React.FC<{
           de={ctaEntra}
           style={{}}
         />
+      </div>
+      <div style={{position: 'absolute', left: LOGO.x, top: GARANTIA.y, fontFamily: FONTE.titulo, fontSize: GARANTIA.px, lineHeight: `${GARANTIA.entrelinha}px`, color: COR.texto}}>
+        <Linha texto="VOCÊ SÓ PAGA" de={garantiaEntra} style={{}} />
+        <Linha texto="QUANDO ESTIVER NO AR." de={garantia2Entra} style={{}} />
+      </div>
+      <div
+        style={{
+          position: 'absolute',
+          left: LOGO.x,
+          top: LINK.y,
+          fontFamily: FONTE.corpo,
+          fontWeight: 700,
+          fontSize: LINK.px,
+          letterSpacing: '0.14em',
+          color: COR.texto2,
+        }}
+      >
+        <Linha texto="LINK NA BIO" de={linkEntra} style={{}} />
       </div>
       </AbsoluteFill>
     </AbsoluteFill>

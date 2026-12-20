@@ -8,6 +8,7 @@ import {Fechamento} from './Fechamento';
 import {palavrasDaVoz} from './legenda';
 import {MundoPlacas} from './MundoPlacas';
 import {NumeroImpacto} from './NumeroImpacto';
+import {PlacaCorte} from './PlacaCorte';
 import {Plano3, Plano4, Plano5, Plano6, Plano7, Plano8} from './PlanosProduto';
 import {MOMENTO, PLANO, PRODUTO} from './tempos';
 
@@ -94,12 +95,14 @@ export const Socios: React.FC = () => {
       />
     );
   } else {
-    cena = <Fechamento inicio={FIM_ASSINATURA_2} vao={VAO_GRADE} raio={RAIO_GRADE} ctaEntra={MOMENTO.ctaEntra} />;
+    cena = <Fechamento inicio={FIM_ASSINATURA_2} vao={VAO_GRADE} raio={RAIO_GRADE} ctaEntra={MOMENTO.ctaEntra} garantiaEntra={MOMENTO.garantiaEntra} garantia2Entra={MOMENTO.garantia2Entra} linkEntra={MOMENTO.linkEntra} />;
   }
 
   return (
     <AbsoluteFill style={{backgroundColor: '#070A12'}}>
       {cena}
+      {/* o gesto da marca nos cortes secos entre telas (4→5, 5→6, 7→8) */}
+      <PlacaCorte cortes={[PLANO.p5, PLANO.p6, PLANO.p8]} />
       <LegendaPalavra palavras={palavras} oculta={(q) => q >= PLANO.p9 && q < PLANO.p10} sombra={HALO_LEGENDA} />
       <Audio src={staticFile('audio/socios/final.wav')} />
     </AbsoluteFill>
