@@ -200,3 +200,15 @@ embaixo, arquibancada de quadradinhos chamando atenção atrás, legenda): preci
   (decisão do dono; muda a regra do estúdio de rotular na tela). O aviso de dados de exemplo fica só no texto do post.
 - Direção de arte v3 (harmonia): um foco por vez; o produto grande e nítido; arquibancada calma nas cenas de produto;
   um só sistema de texto por cena. Detalhes em `02-direcao-de-arte.md` (seção v3) e portão visual antes de produzir.
+
+## 20/12/2026 · Motion em STAND-BY e nova direção (decisão do dono)
+
+- **Stand-by:** tudo o que foi feito de motion e vídeo (apresentação v1–v3, gravações, trilha, voz, mesa) fica parado
+  como está no Git. "Não ficou ruim, mas tinha muita coisa para resolver." Nada é apagado.
+- **Nova direção:** peças **mais curtas, uma por tópico**. A primeira foca **só na estrutura de sócios** que a Somos
+  Organizada oferece, e em que a torcida organizada **tem lucro com a operação, ganhando aproximadamente 8 a 10% de cada
+  transação** (fala do dono; isto muda a regra antiga de nunca dizer "lucro": conferir a frase final com o dono e com
+  `conhecimento/verdade-do-produto.md` antes do roteiro).
+- **Antes de produzir:** pesquisa de skills em repositórios do GitHub, não só de motion: design, animação, 3D, efeitos e
+  transições, com boas estrelas e também algo único para a Somos Organizada. Critério de adoção continua o de
+  `.claude/skills/PROCEDENCIA.md` (licença lida, commit fixado, script executável revisado, teste de ativação).
