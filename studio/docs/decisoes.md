@@ -337,3 +337,9 @@ embaixo, arquibancada de quadradinhos chamando atenção atrás, legenda): preci
 - **Mesa de copy r1: 8,82 · r2 (v2): 9,05, todos ≥ 9**, sem veto. Ajustes baixos só em tela e post (CTA com "antes da
   temporada" também na tela; virada sem riscado, que lembraria faixa de "fora diretoria"). Vai ao dono. Lição: palavra
   riscada sozinha no quadro é print fácil; riscar só objeto neutro (custo, lista), nunca pessoa ou cargo.
+- **Dono devolveu a v2 (blocos 4, 5, 6).** "O preço de sócio pausa" soa como o preço da mensalidade (→ "os benefícios
+  de sócio ficam pausados"); "a diretoria só acompanha pelo painel" parece trabalho (→ "Tudo sem a diretoria mandar uma
+  mensagem"); "Quem cobra agora? Não é a diretoria. É o benefício." não faz sentido para quem ouve: *"a galera não sabe
+  diferenciar que depois do ponto muda o sentido"* (→ "A cobrança fica com o sistema. A parceria fica com a torcida.").
+  **Regra nova de copy:** cada frase se entende sozinha, falada e no mudo; nada que dependa de pontuação para virar o
+  sentido. A mesa aprovou a v2 com 9 em clareza: a mesa também passa a aplicar essa regra (pacote r3).

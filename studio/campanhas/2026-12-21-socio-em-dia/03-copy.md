@@ -1,26 +1,27 @@
-# Copy · Sócio em dia (2026-12-21) · v2 · APROVADA pela mesa de copy (rodada 2: 9,05, todos os critérios ≥ 9) · aguardando o dono
+# Copy · Sócio em dia (2026-12-21) · v3 (para a mesa de copy, rodada 3)
 
 Objeção: **"Sócio para de pagar, e alguém da diretoria vai ter que cobrar."** Briefing em `01-briefing.md`.
-v1 (rodada 1: 8,82; abaixo de 9 em objetivo, argumento, clareza e CTA) em `auditoria-copy/rodada-1/copy-v1.md`.
+Histórico: v1 (r1: 8,82) em `auditoria-copy/rodada-1/copy-v1.md`; v2 (r2: 9,05, aprovada pela mesa) em
+`auditoria-copy/rodada-2/copy-v2.md`. **A v2 foi devolvida pelo dono** (21/12/2026) nos blocos 4, 5 e 6.
 
-## O que mudou da v1 para a v2 (pareceres da rodada 1)
+## O que mudou da v2 para a v3 (retorno do dono)
 
-| Onde | v1 | v2 | Quem pediu e por quê |
+| Bloco | v2 | v3 | Fala do dono e o porquê |
 |---|---|---|---|
-| Objeção | "Cobrar parceiro **no grupo**…" | "Cobrar parceiro é o pior trabalho da diretoria." | marketing: nem toda torcida cobra no grupo (mesmo corte que o dono fez na Sócios v1) |
-| Lembrete | "o lembrete chega sozinho, e a carteirinha **mostra** o atraso" | "o lembrete vai sozinho **pro sócio**, e a carteirinha **avisa** o atraso" | produto: dizer quem recebe; torcida: "mostra" soava como exposição do atrasado |
-| Benefício | "o preço de sócio **para**" · "volta em segundos" | "o preço de sócio **pausa**" · "volta na hora" | roteirista, marketing, produto: "para" se lê como preposição; "pausa" diz que volta; "em segundos" sem o "normalmente" do produto |
-| Controle | "a diretoria vê no painel quem está em dia" | "a diretoria **só acompanha** pelo painel" | roteirista, estratégia, torcida: a frase sugeria a diretoria conferindo a lista para cobrar, contra a virada; o painel não tem selo "Em dia" |
-| Virada | "Ninguém precisa ~~cobrar~~. Quem cobra é o benefício." | "Quem cobra agora? Não é a diretoria. É o benefício." | marketing, roteirista: riscar "cobrar" numa negativa virava "Ninguém precisa ___" no mudo; agora a virada responde ao "Quem vai cobrar?" do gancho |
-| CTA | "Cadastre sua torcida." | "Cadastre sua torcida **antes da temporada**." | estratégia: dá o motivo de agir agora, em dezembro, e compensa o benefício que pesa menos sem jogo |
-| Post e comentário | — | "normalmente em segundos", cartão "por até 15 dias", sem "sem planilha", endereço do cadastro; comentário sem convite a deboche | produto, torcida, estratégia |
+| 3 | "**Agora** o lembrete vai sozinho…" | "O lembrete vai sozinho…" | a mesa já pedia (uma ideia por frase); devolve a folga que a v3 usa no bloco 4 |
+| 4 | "Atrasou, o preço de sócio pausa. Pagou no Pix, volta na hora." | "Atrasou, os **benefícios de sócio** ficam pausados. Pagou no Pix, voltam na hora." | "não é tão claro… parece que o preço da mensalidade que pausou… melhor falar que pausa todo o benefício" |
+| 5 | "E a diretoria só acompanha pelo painel." | "Tudo sem a diretoria mandar uma mensagem." | "parece que a diretoria tem que ficar acompanhando alguma coisa": o ganho é a diretoria NÃO fazer nada, dito de forma concreta (nenhuma mensagem no grupo) |
+| 6 | "Quem cobra agora? Não é a diretoria. É o benefício." | "A cobrança fica com o sistema. A parceria fica com a torcida." | "não fez qualquer sentido… a galera não sabe diferenciar que depois do ponto muda o sentido": a virada agora são duas frases completas, cada uma faz sentido sozinha, sem depender de pontuação; responde ao "Quem vai cobrar?" e fecha o "Cobrar parceiro" do bloco 2 |
+
+**Lição do dono (vale para a mesa):** frase que só faz sentido com a pontuação (pergunta → "Não é X." → "É Y.") não
+funciona falada nem no mudo. Cada frase precisa se entender sozinha.
 
 ## A ideia em uma linha
 
-Ninguém da diretoria precisa cobrar sócio: o lembrete vai sozinho, o preço de sócio pausa quando atrasa e volta quando
-paga. Quem cobra é o benefício.
+Ninguém da diretoria precisa cobrar sócio: o lembrete vai sozinho, os benefícios pausam quando atrasa e voltam quando
+paga. A cobrança fica com o sistema; a parceria fica com a torcida.
 
-## Narração e frases de tela (70 palavras, `contagem.txt` · ≈ 28–30 s com as pausas)
+## Narração e frases de tela (72 palavras, `contagem.txt` · ≈ 29–30 s com as pausas)
 
 Frase de tela = a frase inteira com **UMA** palavra destacada (cor e tamanho). `·` separa frases em sequência;
 `~~x~~` = riscado.
@@ -29,29 +30,31 @@ Frase de tela = a frase inteira com **UMA** palavra destacada (cor e tamanho). `
 |---|---|---|---|---|---|---|
 | 1 | Gancho (número + tensão) | "isso não é comigo" | Trezentos sócios. Oitenta atrasados. Quem vai cobrar? | 7 | 300 sócios. **80** atrasados. (juntas, desde o 1º quadro) · Quem vai **cobrar?** | (pergunta; sem produto) |
 | 2 | Objeção nomeada | "alguém tem que cobrar" | Cobrar parceiro é o pior trabalho da diretoria. | 8 | Cobrar parceiro · é o **pior** trabalho da diretoria. | (o jeito de hoje) |
-| 3 | Prova 1: lembrete | "ninguém avisa" | Agora o lembrete vai sozinho pro sócio, e a carteirinha avisa o atraso. | 13 | O lembrete vai **sozinho** pro sócio. · A carteirinha **avisa** o atraso. | Pix: cobrança antes + lembrete no vencimento (`agendados.ts`); cartão tenta de novo; carteirinha "Mensalidade em atraso" (`Carteirinha.tsx:686`) |
-| 4 | Prova 2: benefício | "atrasado e pagante dão no mesmo" | Atrasou, o preço de sócio pausa. Pagou no Pix, volta na hora. | 12 | Atrasou, o preço de sócio **pausa**. · Pagou no Pix, ele **volta**. | Preço de sócio só com validade em dia (`ingressos.ts:160`); "volta a valer… normalmente em segundos" (`Carteirinha.tsx:697`) |
-| 5 | Controle sem cobrança | "vou ter que conferir lista" | E a diretoria só acompanha pelo painel. | 7 | A diretoria só **acompanha** pelo painel. | Painel Sócios: "Ativo", "Inadimplente", "Válido até" (`admin/Socios.tsx`) |
-| 6 | Virada (responde o gancho) | — | Quem cobra agora? Não é a diretoria. É o benefício. | 10 | Quem cobra? · Não é a diretoria. · É o **benefício**. | Mesma regra do preço de sócio |
+| 3 | Prova 1: lembrete | "ninguém avisa" | O lembrete vai sozinho pro sócio, e a carteirinha avisa o atraso. | 12 | O lembrete vai **sozinho** pro sócio. · A carteirinha **avisa** o atraso. | Pix: cobrança antes + lembrete no vencimento (`agendados.ts`); cartão tenta de novo; carteirinha "Mensalidade em atraso" (`Carteirinha.tsx:686`) |
+| 4 | Prova 2: benefício | "atrasado e pagante dão no mesmo" | Atrasou, os benefícios de sócio ficam pausados. Pagou no Pix, voltam na hora. | 13 | Atrasou, os benefícios de sócio ficam **pausados**. · Pagou no Pix, **voltam** na hora. | Carteirinha "Vencida" / "Mensalidade em atraso" com os benefícios do plano (`Carteirinha.tsx:46,686,760`); preço de sócio negado fora da validade (`ingressos.ts:160,318`); "volta a valer… normalmente em segundos" (`Carteirinha.tsx:697`) |
+| 5 | Zero trabalho da diretoria | "vou ter que mandar mensagem" | Tudo sem a diretoria mandar uma mensagem. | 7 | Tudo sem a diretoria mandar uma **mensagem**. | Lembrete, cobrança, aviso e volta são automáticos (`agendados.ts`, `avisos.ts`, `processamento.ts`) |
+| 6 | Virada (responde o gancho e o bloco 2) | — | A cobrança fica com o sistema. A parceria fica com a torcida. | 12 | A cobrança fica com o **sistema**. · A parceria fica com a **torcida**. | Mesmas provas dos blocos 3–5 |
 | 7 | CTA com garantia | "e se não der certo?" / "depois eu vejo" | Cadastre sua torcida antes da temporada. Você só paga quando estiver no ar. | 13 | Cadastre sua **torcida** antes da temporada. · Link na bio. · Você só paga quando estiver no ar. | `saas.ts` |
 
-Contagem: 7 + 8 + 13 + 12 + 7 + 10 + 13 = **70**. Se o take passar de 30 s com Speed ≤ 1,0, sai o "Agora" da batida 3
-(a voz nunca é acelerada, V1).
+Contagem: 7 + 8 + 12 + 13 + 7 + 12 + 13 = **72** (no teto). Se o take passar de 30 s com Speed ≤ 1,0, o corte é "de
+sócio" no bloco 4 ("Atrasou, os benefícios ficam pausados"); a voz nunca é acelerada (V1).
 
 ## Por que cada escolha
 
-- **Gancho com número e a pergunta da diretoria:** 300 e 80 dão a escala (quase um em quatro atrasado em dezembro, sem
-  jogo); "Quem vai cobrar?" põe o dedo na dor social, não na técnica.
-- **"Cobrar parceiro"**: na arquibancada o sócio é parceiro; cobrar constrange. A frase dá razão à diretoria e não chama
-  ninguém de caloteiro.
-- **Provas na ordem do tempo:** antes (lembrete pro sócio) → no atraso (a carteirinha avisa ele, não expõe) →
-  consequência justa (o preço de sócio pausa) → saída fácil (paga no Pix, volta) → a diretoria só acompanha.
-- **Virada que fecha o loop:** o gancho pergunta "Quem vai cobrar?", a virada responde "Não é a diretoria. É o
-  benefício." Sem palavra riscada: "~~A diretoria~~" sozinho no quadro lembraria faixa de "fora diretoria" e viraria print para oposição (torcida, r2).
+- **Gancho com número e a pergunta da diretoria:** 300 e 80 dão a escala; "Quem vai cobrar?" põe o dedo na dor social.
+- **"Cobrar parceiro"**: na arquibancada o sócio é parceiro; cobrar constrange. Não chama ninguém de caloteiro.
+- **Provas na ordem do tempo:** antes (lembrete pro sócio) → no atraso (a carteirinha avisa ele) → consequência justa
+  (os benefícios de sócio ficam pausados; "benefícios", não "preço de sócio", para não soar como o preço da mensalidade)
+  → saída fácil (paga no Pix, voltam) → tudo isso sem a diretoria mandar uma mensagem.
+- **Virada em duas frases que se entendem sozinhas:** "A cobrança fica com o sistema" responde ao "Quem vai cobrar?";
+  "A parceria fica com a torcida" fecha o "Cobrar parceiro" do bloco 2 (o que a diretoria protege ao não cobrar). Sem
+  riscado e sem depender de pontuação.
 - **Sem promessa de adimplência total:** a peça diz o que o sistema faz, não que todo mundo vai pagar.
 - **"Antes da temporada"** dá o porquê de agora; a garantia tira o risco. Marca só no fechamento (H4).
 
 ## Mesa de copy
+
+Rodada 3 (v3) pendente. Abaixo, o histórico.
 
 | Rodada | Nota | Abaixo de 9 | Arquivo |
 |---|---|---|---|
@@ -74,7 +77,8 @@ pelo painel" (torcida: "só acompanha" pode soar ao torcedor como "a diretoria n
   carência, quem venceu ainda aparece "Ativo".
 - Carteirinha em atraso e a volta dela com dado fictício real da semente (nada editado na tela).
 - No gancho, "300 sócios." e "80 atrasados." juntas desde o primeiro quadro.
-- Na virada, "o benefício" aparece ligado à prova real: o "Preço de sócio liberado" do checkout (`CheckoutIngresso.tsx:347`).
+- No bloco 4, "benefícios pausados" aparece com a prova real: carteirinha "Vencida" com a lista de benefícios do plano e o
+  checkout negando o preço de sócio ("Sua associação não está em dia"); a volta com "Preço de sócio liberado".
 - Comentário fixado moderado (pode atrair nome de torcida real).
 
 ## Ficou fora (vai para o post)
@@ -89,8 +93,9 @@ Cartão que tenta de novo por até 15 dias; carência de 5 dias; plano anual.
 > celular, na página da torcida, e daí em diante: no Pix, a cobrança é gerada antes do vencimento e o sócio recebe o
 > lembrete por e-mail; no cartão, a mensalidade é cobrada sozinha e, se o cartão recusar, o sócio é avisado e, quando a
 > recusa é temporária, o sistema tenta de novo por até 15 dias. Venceu, a carteirinha avisa o atraso e o preço de
-> sócio fica pausado até o pagamento. Pagou no Pix, a carteirinha volta a valer, normalmente em segundos. A diretoria só
-> acompanha pelo painel, sem correr atrás de ninguém.
+> sócio (e os benefícios da carteirinha) ficam pausados até o pagamento. Pagou no Pix, a carteirinha volta a valer,
+> normalmente em segundos. Tudo sem a diretoria mandar uma mensagem: a cobrança fica com o sistema, a parceria fica com
+> a torcida.
 >
 > Cadastre sua torcida antes da temporada: link na bio (somosorganizada.com.br/cadastro). Teste grátis em modo
 > demonstração; mensalidade fixa, e você só paga quando estiver no ar.
