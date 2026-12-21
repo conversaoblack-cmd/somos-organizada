@@ -334,3 +334,6 @@ embaixo, arquibancada de quadradinhos chamando atenção atrás, legenda): preci
   carência de 5 dias para "inadimplente", painel Sócios por status.
 - Copy v1: 68 palavras (contadas por script, `contagem.txt`), virada "Quem cobra é o benefício". Mesa de copy r1
   com cadeiras novas (peça nova, avaliação cega).
+- **Mesa de copy r1: 8,82 · r2 (v2): 9,05, todos ≥ 9**, sem veto. Ajustes baixos só em tela e post (CTA com "antes da
+  temporada" também na tela; virada sem riscado, que lembraria faixa de "fora diretoria"). Vai ao dono. Lição: palavra
+  riscada sozinha no quadro é print fácil; riscar só objeto neutro (custo, lista), nunca pessoa ou cargo.

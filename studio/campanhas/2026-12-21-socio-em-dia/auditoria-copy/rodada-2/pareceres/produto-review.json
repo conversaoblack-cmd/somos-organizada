@@ -1,0 +1,101 @@
+{
+  "avaliador": "produto-review",
+  "veredito": "APROVA",
+  "evidencias_usadas": [
+    "studio/campanhas/2026-12-21-socio-em-dia/auditoria-copy/rodada-2/pacote.md",
+    "studio/campanhas/2026-12-21-socio-em-dia/03-copy.md (v2)",
+    "studio/auditoria/rubrica-copy.md",
+    "studio/auditoria/rubrica.md",
+    "studio/campanhas/2026-12-21-socio-em-dia/01-briefing.md",
+    "studio/marca/marca.md",
+    "studio/conhecimento/publico.md",
+    "studio/conhecimento/verdade-do-produto.md",
+    "studio/conhecimento/produto-na-pratica.md",
+    "studio/docs/jurisprudencia-do-dono.md",
+    "studio/campanhas/2026-12-20-socios/referencia-editorial.md",
+    "studio/campanhas/2026-12-20-socios/03-copy.md",
+    "functions/src/api/agendados.ts:110-221 (Pix: cobrança 5 dias antes + e-mail; último lembrete no dia; cartão: tenta todo dia até 15 dias, para em recusa definitiva; inadimplente após 5 dias)",
+    "functions/src/email/avisos.ts:72-92 (lembrete e aviso de recusa vão por e-mail ao sócio)",
+    "functions/src/config.ts:42-44",
+    "functions/src/api/ingressos.ts:158-162, 316-320 (preço de sócio só com status ativo e validoAte > agora)",
+    "functions/src/dominio/processamento.ts:52-62, 155-204 (pagou: inadimplente -> ativo; validade a partir de hoje)",
+    "functions/src/api/socios.ts (onCall: aderirSocio, pagarMensalidade, alterarStatusSocio; não há importação de sócios)",
+    "web/src/modulos/conta/Carteirinha.tsx:457-470, 664-698 ('Sua mensalidade venceu' / 'Mensalidade em atraso', 'Pagar com Pix', 'normalmente em segundos')",
+    "web/src/modulos/conta/comum.tsx:48-62",
+    "web/src/modulos/publico/CheckoutIngresso.tsx:345-356 ('Sua associação não está em dia')",
+    "web/src/modulos/admin/Socios.tsx:28, 174-330 (pílulas Ativo/Inadimplente, colunas 'Válido até' e 'Situação')",
+    "web/src/lib/formatos.ts:132-139",
+    "web/src/landing/Landing.tsx:33, 225, 337 (o próprio produto diz Pix 'aprovado na hora' / 'liberado na hora')",
+    "web/src/componentes/suporte/faqBusca.ts:132 ('Normalmente poucos segundos')",
+    "functions/src/api/saas.ts:9-14, 271-279 (cobrança começa ao publicar; 1ª fatura em 7 dias)",
+    "web/src/App.tsx:198 (rota /cadastro)"
+  ],
+  "notas": {
+    "fidelidade": 9.5,
+    "promessa": 9.0,
+    "clareza": 9.0,
+    "cta": 9.0
+  },
+  "justificativa": {
+    "fidelidade": {
+      "natureza": "execucao",
+      "texto": "Todas as frases novas batem com o código. 'O lembrete vai sozinho pro sócio': a rotina diária manda e-mail ao sócio (Pix na geração da cobrança e no dia do vencimento; cartão na recusa). 'A carteirinha avisa o atraso': aviso 'Sua mensalidade venceu'/'Mensalidade em atraso' na tela do próprio sócio. 'O preço de sócio pausa': o servidor nega o preço a quem tem validade vencida (ingressos.ts:160,318) e libera de novo ao pagar, porque o pagamento devolve status ativo e validade a partir de hoje (processamento.ts:57-58,161). 'Volta na hora': o produto diz 'normalmente em segundos' e a própria landing usa 'aprovado na hora' para o Pix; coerente. 'A diretoria só acompanha pelo painel': painel Sócios com Ativo/Inadimplente e 'Válido até'. Post corrigido: 'normalmente em segundos', 'por até 15 dias', endereço do cadastro. Nada de preço de plano, 'lucro', clube real ou promessa de adimplência total.",
+      "por_que_nao_e_10": "Dois detalhes que não chegam a ser erro: (1) 'volta na hora' é um arredondamento do 'normalmente em segundos' (depende do aviso da Pagar.me); (2) no post, 'tenta de novo por até 15 dias' não diz que recusa definitiva (cartão vencido/bloqueado) para na hora e pede cartão novo (agendados.ts:179-183); o 'até' cobre, mas o detalhe existe."
+    },
+    "promessa": {
+      "natureza": "hipotese",
+      "texto": "'Quem cobra agora? Não é a diretoria. É o benefício.' é desejável, concreta e verdadeira: a cobrança e o lembrete saem da rotina do sistema e o preço de sócio trava e destrava sozinho. Responde o gancho e não promete que todo mundo paga. 'Antes da temporada' coloca a alavanca (preço de sócio em evento) no período em que ela pesa.",
+      "por_que_nao_e_10": "O gancho fala de uma base de 300 sócios que já existe; o produto não importa sócios (só há aderirSocio): a base antiga precisa se associar pela página da torcida para entrar na cobrança automática. A copy não promete importação, mas o diretor pode supor que liga os 300 de hoje e pronto.",
+      "metrica_que_confirma": "cadastros de torcida em 7 dias; comentários do tipo 'e os sócios que eu já tenho?' derrubam"
+    },
+    "clareza": {
+      "natureza": "execucao",
+      "texto": "O 'para' ambíguo virou 'pausa'; o lembrete tem destinatário; cada batida tem uma ideia, na ordem do tempo. Um diretor que não é de tecnologia segue a lógica (avisa, pausa, paga, volta, a diretoria só acompanha) e no mudo as frases de tela se sustentam.",
+      "por_que_nao_e_10": "No mudo, 'O **benefício**.' na virada é abstrato: o elo com 'preço de sócio' depende de o espectador lembrar da batida 4. E a frase de tela do CTA ('Cadastre sua torcida: link na bio.') não é a frase falada ('…antes da temporada'): quem vê sem som perde o motivo de agir agora."
+    },
+    "cta": {
+      "natureza": "hipotese",
+      "texto": "Um passo, garantia verdadeira ('só paga quando estiver no ar': cobrança começa ao publicar, 1ª fatura em 7 dias, saas.ts), caminho que existe (/cadastro, App.tsx:198), agora com o endereço escrito no post e um motivo de tempo ('antes da temporada') que não é promessa do produto.",
+      "por_que_nao_e_10": "'Antes da temporada' só está na voz; a tela do CTA não traz. E o prazo real até estar no ar (vídeo de verificação, aprovação em ~1 dia útil, conectar a Pagar.me, sócios aderirem) não aparece, o que deixa 'antes da temporada' sem a sensação de que dá tempo.",
+      "metrica_que_confirma": "cliques no link da bio (>= 1% do alcance) e cadastros de torcida em 7 dias, comparados com a Sócios"
+    }
+  },
+  "pontos_fortes": [
+    "Todas as correções de produto da rodada 1 entraram sem criar afirmação falsa nova (conferido no código, não no briefing).",
+    "'Pausa' é mais exato que 'para': diz que o preço de sócio volta, que é o que o código faz.",
+    "'A carteirinha avisa o atraso' é verdade e não expõe o sócio: o aviso aparece só na conta dele.",
+    "A virada responde o gancho e coloca o benefício no lugar da diretoria, sem dizer que acaba a inadimplência.",
+    "Post com 'normalmente em segundos', 'por até 15 dias' e o endereço /cadastro."
+  ],
+  "problemas": [
+    {
+      "descricao": "Frase de tela do CTA diferente da falada: no mudo some 'antes da temporada'.",
+      "gravidade": "baixa",
+      "criterio": "cta",
+      "evidencia": "03-copy.md v2, batida 7",
+      "correcao": "Tela: 'Cadastre sua **torcida** antes da temporada. · Link na bio. · Você só paga quando estiver no ar.'"
+    },
+    {
+      "descricao": "'O benefício' no mudo é abstrato.",
+      "gravidade": "baixa",
+      "criterio": "clareza",
+      "evidencia": "03-copy.md v2, batida 6 (tela)",
+      "correcao": "Manter a fala. Na tela, ligar à prova: 'Quem cobra? · ~~A diretoria.~~ · O **benefício**.' com o selo real 'Preço de sócio liberado' (CheckoutIngresso.tsx:347) ou o 'Você está em dia' da carteirinha como objeto da cena; sem trocar o texto."
+    },
+    {
+      "descricao": "A base de sócios que a torcida já tem não entra sozinha: o sócio precisa se associar pela página (não há importação). O post não diz isso.",
+      "gravidade": "baixa",
+      "criterio": "promessa",
+      "evidencia": "functions/src/api/socios.ts (só aderirSocio); gancho '300 sócios'",
+      "correcao": "Post, depois da 1ª frase do 2º parágrafo: 'Cada sócio se associa pelo celular, na página da torcida, e daí em diante:' seguido de 'no Pix, a cobrança é gerada antes do vencimento…'"
+    }
+  ],
+  "riscos": [
+    "Na gravação, usar os rótulos reais do painel (Ativo, Inadimplente, Válido até), sem selo 'Em dia', e lembrar que nos 5 dias de carência quem venceu ainda aparece 'Ativo'.",
+    "Carteirinha em atraso: ativo vencido mostra 'Sua mensalidade venceu'; inadimplente mostra 'Mensalidade em atraso'; com falha de cartão aparece outro aviso; com Pix em aberto o botão é 'Ver cobrança em aberto'. Escolher o estado que a cena diz.",
+    "Os números 300/80 são ilustrativos; se o painel aparecer, a contagem da semente fictícia não pode contradizer a fala.",
+    "Pergunta previsível nos comentários: 'e os sócios que eu já tenho?' (sem importação). Ter resposta pronta: se associam pela página."
+  ],
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

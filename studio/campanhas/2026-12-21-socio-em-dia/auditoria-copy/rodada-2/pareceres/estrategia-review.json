@@ -1,0 +1,88 @@
+{
+  "avaliador": "estrategia-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "(1) A frase de tela do CTA precisa levar o 'antes da temporada' que a voz diz; sem ele, quem assiste no mudo perde o motivo de agir agora. (2) No post, a retentativa do cartão não pode valer para toda recusa (a recusa definitiva pausa e pede cartão novo). Nenhuma razão de veto: não há verba paga, e o público é a diretoria.",
+  "evidencias_usadas": [
+    "studio/campanhas/2026-12-21-socio-em-dia/auditoria-copy/rodada-2/pacote.md",
+    "studio/campanhas/2026-12-21-socio-em-dia/03-copy.md (v2)",
+    "studio/campanhas/2026-12-21-socio-em-dia/contagem.txt (conferida à mão: 7+8+13+12+7+10+13 = 70)",
+    "studio/auditoria/rubrica-copy.md",
+    "studio/auditoria/rubrica.md",
+    "studio/campanhas/2026-12-21-socio-em-dia/01-briefing.md",
+    "studio/marca/marca.md",
+    "studio/conhecimento/publico.md",
+    "studio/conhecimento/verdade-do-produto.md",
+    "studio/conhecimento/produto-na-pratica.md",
+    "studio/docs/jurisprudencia-do-dono.md",
+    "studio/campanhas/2026-12-20-socios/referencia-editorial.md",
+    "studio/campanhas/2026-12-20-socios/03-copy.md",
+    "studio/desempenho/registro.md",
+    "functions/src/api/ingressos.ts (155-160, 318: preço de sócio só com status ativo e validoAte > agora)",
+    "functions/src/api/agendados.ts (115-214: Pix com lembrete e último aviso no vencimento; cartão com retentativa diária por até 15 dias, pausada em recusa definitiva com cobrancaCartaoPausada; carência de 5 dias)"
+  ],
+  "notas": {"objetivo": 9.0, "argumento": 9.0, "promessa": 9.0, "cta": 9.0},
+  "justificativa": {
+    "objetivo": {
+      "natureza": "hipotese",
+      "texto": "Tipo F+D bate com a ação do briefing (cadastro de torcida). A copy cobre os quatro pontos do objetivo: o lembrete vai sozinho pro sócio, o preço de sócio pausa no atraso, o sócio regulariza pelo Pix e a diretoria só acompanha pelo painel. Fala com quem decide e mira a dor social (a hipótese do briefing). Cortar o 'no grupo' alargou o público para torcidas que cobram na sede. O 'antes da temporada' amarra a peça ao momento de publicação. O novo comentário fixado qualifica o público (só diretoria responde 'como a mensalidade é cobrada') e devolve dados para a próxima pauta.",
+      "por_que_nao_e_10": "O gancho '300 sócios' ainda pressupõe uma base de sócios formada. Para uma marca começando, parte das torcidas ainda não tem programa de sócio e pode ler 'não é comigo'. A dor delas é prospectiva ('se eu abrir sócio, vão parar de pagar'), e a peça não fala com ela diretamente. Gravidade baixa: a série já tem a Sócios para essa torcida.",
+      "metrica_que_confirma": "Cadastros de torcida em 7 dias e toques na bio ≥ 1% do alcance, comparados com a Sócios no registro de desempenho. A proporção de respostas de diretoria ao comentário fixado confirma o público."
+    },
+    "argumento": {
+      "natureza": "hipotese",
+      "texto": "Ordem lógica e na ordem do tempo: dor → lembrete pro sócio → a carteirinha avisa (sem expor) → consequência justa (pausa) → saída fácil (Pix, volta) → a diretoria só acompanha → virada que responde a pergunta do gancho → CTA. Fechar o loop 'Quem vai cobrar?' → 'Não é a diretoria. É o benefício.' é a melhor mudança da v2. A tensão entre o painel e a virada sumiu. Nenhuma batida sobra.",
+      "por_que_nao_e_10": "'O preço de sócio pausa' continua sem dizer onde a pausa dói (na compra do próximo evento). Quem não viu a Sócios precisa deduzir. O 'antes da temporada' do CTA amarra em parte, então a gravidade é baixa.",
+      "metrica_que_confirma": "Retenção média ≥ 50% e curva sem queda entre 10 e 22 s. Comentários do tipo 'e quem não vai em evento?' derrubam."
+    },
+    "promessa": {
+      "natureza": "hipotese",
+      "texto": "Cabe numa frase ('quem cobra não é a diretoria, é o benefício'), é desejável, concreta e verdadeira no código: lembrete e cobrança automáticos, preço de sócio só com validade em dia, volta quando paga. Não promete adimplência total. 'Pausa' é mais honesto que 'para' (diz que volta).",
+      "por_que_nao_e_10": "'Volta na hora' é mais forte que o 'normalmente em segundos' do produto. É aceitável porque o próprio produto chama o Pix de 'Aprovação na hora', e o post traz o 'normalmente'. O post promete que o cartão 'tenta de novo por até 15 dias' em qualquer recusa, mas o código pausa a retentativa em recusa definitiva (agendados.ts:167, 183) e pede cartão novo.",
+      "metrica_que_confirma": "Salvamentos e compartilhamentos por alcance acima dos da Sócios; nenhum comentário contestando o mecanismo."
+    },
+    "cta": {
+      "natureza": "hipotese",
+      "texto": "Um passo (cadastrar a torcida), 'link na bio' na tela, oferta verdadeira e garantia ('só paga quando estiver no ar': saas.ts, 1ª mensalidade 7 dias após publicar). Agora com motivo para agir já ('antes da temporada'). O post leva o endereço do cadastro e o modo demonstração grátis.",
+      "por_que_nao_e_10": "O 'antes da temporada' está só na voz. A frase de tela ('Cadastre sua torcida: link na bio.') fica sem ele, e boa parte do público assiste no mudo (publico.md), justamente quem perde a urgência que motivou a mudança. É uma correção de três palavras.",
+      "metrica_que_confirma": "Toques na bio / alcance ≥ 1% e cadastros de torcida em 7 dias, acima dos da Sócios."
+    }
+  },
+  "pontos_fortes": [
+    "Virada que fecha o loop com o gancho ('Quem vai cobrar?' → 'Não é a diretoria. É o benefício.'): é o argumento inteiro numa troca, fácil de lembrar e de compartilhar.",
+    "'A diretoria só acompanha' casa com o objetivo do briefing ('a diretoria só olha o painel') e tira a tensão com a virada.",
+    "'A carteirinha avisa' fala com o sócio sem expô-lo: protege a relação diretoria–parceiro, que é a dor real.",
+    "'Antes da temporada' dá urgência sazonal sem promessa falsa e compensa o benefício fora de temporada.",
+    "70 palavras: dentro da extensão; sem verba paga, sem preço, sem 'lucro'; custo de produção baixo por reaproveitar o molde da Sócios."
+  ],
+  "problemas": [
+    {
+      "descricao": "O motivo para agir agora ('antes da temporada') só está na voz. A frase de tela do CTA não o traz, e quem assiste no mudo recebe o CTA antigo, sem urgência.",
+      "gravidade": "baixa",
+      "criterio": "cta",
+      "evidencia": "batida 7 de 03-copy.md v2 (narração × frase de tela)",
+      "correcao": "Frase de tela da batida 7: 'Cadastre sua **torcida** antes da temporada. · Link na bio. · Você só paga quando estiver no ar.'"
+    },
+    {
+      "descricao": "O post diz que, se o cartão recusar, o sistema tenta de novo por até 15 dias. Na recusa definitiva (cartão vencido, bloqueado), o código para de tentar e pede cartão novo.",
+      "gravidade": "baixa",
+      "criterio": "promessa",
+      "evidencia": "Texto do post em 03-copy.md v2; functions/src/api/agendados.ts:157-185 (cobrancaCartaoPausada quando a recusa é definitiva)",
+      "correcao": "Post: 'no cartão, a mensalidade é cobrada sozinha; se o cartão recusar, o sócio é avisado e, quando a recusa é temporária, o sistema tenta de novo por até 15 dias.'"
+    },
+    {
+      "descricao": "'O preço de sócio pausa' não diz onde a pausa pesa. Quem não viu a Sócios precisa deduzir que é na compra de ingresso.",
+      "gravidade": "baixa",
+      "criterio": "argumento",
+      "evidencia": "batida 4 de 03-copy.md v2; ingressos.ts:160",
+      "correcao": "Opcional, se a extensão permitir sem acelerar a voz: 'Atrasou, o preço de sócio pausa no próximo evento. Pagou no Pix, volta na hora.' (15 palavras; total 73, cortar o 'Agora' da batida 3 para ficar em 72). Sem espaço: manter a narração e deixar o preço de sócio aparecendo na tela de compra do evento na direção visual."
+    }
+  ],
+  "riscos": [
+    "O gancho com 300 sócios pode afastar a torcida que ainda não tem programa de sócio. Se a retenção nos 3 s vier boa e os cadastros abaixo dos da Sócios, a causa é essa.",
+    "'Antes da temporada' envelhece. Os estaduais começam em janeiro, então o post rende no máximo umas 3 semanas com esse argumento. Publicar logo; depois disso, não impulsionar nem republicar sem trocar o CTA.",
+    "Fora da peça, o funil passa por vídeo de verificação e aprovação (~1 dia útil) antes do modo demonstração. Quem chega com pressa pode desistir no vídeo; vale a equipe aprovar rápido nesse período.",
+    "O registro de desempenho está vazio. Publicar com pelo menos 5 a 7 dias de distância da Sócios e registrar as duas para testar a hipótese da dor social."
+  ],
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

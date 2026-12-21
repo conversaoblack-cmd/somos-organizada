@@ -1,0 +1,83 @@
+{
+  "avaliador": "torcida-review",
+  "veredito": "APROVA",
+  "evidencias_usadas": [
+    "studio/campanhas/2026-12-21-socio-em-dia/auditoria-copy/rodada-2/pacote.md",
+    "studio/campanhas/2026-12-21-socio-em-dia/03-copy.md (v2)",
+    "studio/campanhas/2026-12-21-socio-em-dia/contagem.txt (conferido: 7+8+13+12+7+10+13 = 70)",
+    "studio/auditoria/rubrica-copy.md",
+    "studio/auditoria/rubrica.md",
+    "studio/campanhas/2026-12-21-socio-em-dia/01-briefing.md",
+    "studio/marca/marca.md",
+    "studio/conhecimento/publico.md",
+    "studio/conhecimento/verdade-do-produto.md",
+    "studio/conhecimento/produto-na-pratica.md",
+    "studio/docs/jurisprudencia-do-dono.md",
+    "studio/campanhas/2026-12-20-socios/referencia-editorial.md",
+    "studio/campanhas/2026-12-20-socios/03-copy.md",
+    "functions/src/api/agendados.ts (grep: avisarRenovacaoPix, avisarCartaoRecusado, nova tentativa no cartão por até 15 dias, linhas 140-185)",
+    "web/src/modulos/conta/Carteirinha.tsx:670-699 (lido na rodada 1: 'Mensalidade em atraso', 'normalmente em segundos')",
+    "functions/src/api/ingressos.ts:155-166 (lido na rodada 1: preço de sócio só com status ativo e validoAte no futuro)",
+    "web/src/modulos/admin/Socios.tsx:28 (lido na rodada 1: status no painel)"
+  ],
+  "notas": {
+    "linguagem": 9.0,
+    "fidelidade": 9.2,
+    "objetivo": 9.2
+  },
+  "justificativa": {
+    "linguagem": {
+      "natureza": "execucao",
+      "texto": "Fala de sede, sem banco nem startup: 'cobrar parceiro', 'vai sozinho pro sócio', 'pagou no Pix, volta na hora', 'antes da temporada' (calendário que a arquibancada vive). O sócio atrasado é 'atrasado' e 'avisado', não exposto nem chamado de caloteiro. A virada em pergunta e resposta ('Quem cobra agora? Não é a diretoria. É o benefício.') tem cadência de conversa e fecha o gancho.",
+      "por_que_nao_e_10": "Três detalhes de baixa gravidade: (1) na tela, riscar '~~A diretoria.~~' sozinho num quadro lembra faixa de protesto ('fora diretoria'), e a diretoria é a nossa compradora e protagonista; dentro da sequência se entende, mas o quadro isolado vira print fácil para oposição ou rival; (2) 'a diretoria só acompanha' pode soar, para o torcedor que também vê o Reels, como a velha crítica 'a diretoria não faz nada'; (3) 'pausa' é palavra de aplicativo ou assinatura de streaming, menos de arquibancada que 'sai' ou 'trava', mas é clara e diz que volta."
+    },
+    "fidelidade": {
+      "natureza": "execucao",
+      "texto": "Marca limpa: sem lucro, sem preço, sem clube ou torcida real, sem violência; marca só no fechamento; aviso de dados fictícios no post (H4). Conferi no código: lembrete Pix por e-mail (avisarRenovacaoPix), cartão que tenta de novo por até 15 dias e avisa o sócio (agendados.ts:157-185, avisarCartaoRecusado), preço de sócio só com a associação em dia (ingressos.ts:160), carteirinha 'Mensalidade em atraso' com Pix e 'normalmente em segundos' (Carteirinha.tsx:686-697). O post agora repete o 'normalmente em segundos' e saiu o 'sem planilha'. Não promete adimplência total.",
+      "por_que_nao_e_10": "'Volta na hora' é absoluto e o produto diz 'normalmente em segundos'. Na voz é a forma coloquial do mesmo fato, e a tela do Pix usa 'Aprovação na hora', mas se a confirmação demorar, quem cobra a frase é o sócio. 'Antes da temporada' tem que caber no prazo real: o cadastro passa por vídeo de verificação e aprovação (cerca de 1 dia útil) e só depois vem montar e publicar. Dá tempo em dezembro, mas não é instantâneo."
+    },
+    "objetivo": {
+      "natureza": "hipotese",
+      "texto": "Os quatro pontos do objetivo estão em ordem e sem sobra: o sistema lembra e cobra, o sócio perde o preço enquanto não paga, regulariza pelo Pix e a diretoria só acompanha. A dor social, ser cobrador de parceiro, é nomeada e resolvida: a virada responde ao gancho e tira a diretoria do papel de cobradora. 'Antes da temporada' dá o motivo de agir em dezembro e compensa o benefício que pesa menos sem jogo. A torcida não é tratada como problema.",
+      "por_que_nao_e_10": "'É o benefício' ainda é abstrato para quem decide; a prova concreta (preço de sócio) veio duas batidas antes, e a diretoria cética pode pensar que o sócio atrasado não liga para ingresso, principalmente sem jogo. É hipótese que só o público decide.",
+      "metrica_que_confirma": "Cadastros de torcida em 7 dias e toques no link da bio contra a Sócios (desempenho/registro.md); retenção média >= 50% sem queda nas batidas 4-6 (se cair ali, a virada do benefício não convenceu); respostas ao comentário fixado mostrando que a mensalidade hoje é cobrada 'no grupo' ou 'na sede' confirmam a dor."
+    }
+  },
+  "pontos_fortes": [
+    "A virada responde ao gancho ('Quem vai cobrar?' -> 'Não é a diretoria. É o benefício.'): loop fechado, fala de diretoria.",
+    "'A carteirinha avisa o atraso' e 'vai sozinho pro sócio' tiram o tom de exposição do atrasado que existia na v1.",
+    "'Antes da temporada' é calendário de arquibancada e dá urgência sem prometer resultado.",
+    "Comentário fixado novo pergunta como a torcida cobra hoje, sem convidar a falar dos atrasados nem provocar rival.",
+    "Post fiel ao código (15 dias no cartão, 'normalmente em segundos', aviso de dados fictícios)."
+  ],
+  "problemas": [
+    {
+      "descricao": "Na tela, '~~A diretoria.~~' riscado sozinho no quadro lembra faixa de protesto contra a diretoria (a protagonista e compradora). O quadro isolado vira print fácil para oposição ou rival.",
+      "gravidade": "baixa",
+      "criterio": "linguagem",
+      "evidencia": "03-copy.md v2, batida 6, frase de tela 'Quem cobra? · ~~A diretoria.~~ · O **benefício**.'",
+      "correcao": "Opção A (mantém a voz): tela 'Quem cobra? · Não é a diretoria. · É o **benefício**.', sem risco, com o destaque só no 'benefício'. Opção B (mantém o riscado da série, 9 palavras faladas): narração 'Quem cobra agora? Não é você. É o benefício.' e tela 'Quem cobra? · ~~Você.~~ · O **benefício**.' ('você' é a diretoria que assiste, e riscar 'você' não tem carga política)."
+    },
+    {
+      "descricao": "'A diretoria só acompanha' pode ser ouvido pelo torcedor como 'a diretoria não faz nada', a crítica clássica de arquibancada. O 'só' deveria aliviar, não diminuir.",
+      "gravidade": "baixa",
+      "criterio": "linguagem",
+      "evidencia": "03-copy.md v2, batida 5",
+      "correcao": "Narração: 'E a diretoria acompanha tudo pelo painel.' (7 palavras, a contagem não muda). Tela: 'A diretoria acompanha **tudo**.' O alívio de não cobrar já vem na virada."
+    },
+    {
+      "descricao": "'Pausa' tem cara de assinatura de aplicativo; arquibancada diria que o preço 'sai' e 'volta'.",
+      "gravidade": "cosmética",
+      "criterio": "linguagem",
+      "evidencia": "03-copy.md v2, batida 4",
+      "correcao": "Opcional, se a mesa de roteiro aceitar: 'Atrasou, sai o preço de sócio. Pagou no Pix, volta na hora.' (12 palavras). Senão, manter 'pausa', que é claro e diz que volta."
+    }
+  ],
+  "riscos": [
+    "Se a direção visual pintar 'atrasados' ou '80' de vermelho de perigo, o sócio vira o problema; o problema da peça é o trabalho de cobrar. Use o vermelho no máximo no 'cobrar?'.",
+    "'Antes da temporada' faz a diretoria esperar estar no ar logo. Responder nos comentários com o prazo real (verificação na sede, aprovação, montagem em modo demonstração) evita frustração.",
+    "Publicação em dezembro, sem jogo: se o post citar uma festa de fim de ano ou a primeira caravana do ano como exemplo de 'preço de sócio', o benefício fica concreto (sem nome de clube real)."
+  ],
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

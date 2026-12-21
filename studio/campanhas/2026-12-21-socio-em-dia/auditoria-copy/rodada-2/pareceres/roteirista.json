@@ -1,0 +1,98 @@
+{
+  "avaliador": "roteirista",
+  "veredito": "APROVA",
+  "evidencias_usadas": [
+    "studio/campanhas/2026-12-21-socio-em-dia/auditoria-copy/rodada-2/pacote.md",
+    "studio/campanhas/2026-12-21-socio-em-dia/03-copy.md",
+    "studio/campanhas/2026-12-21-socio-em-dia/contagem.txt",
+    "studio/auditoria/rubrica-copy.md (lido na rodada 1, sem mudança indicada)",
+    "studio/auditoria/rubrica.md (lido na rodada 1)",
+    "studio/campanhas/2026-12-21-socio-em-dia/01-briefing.md (lido na rodada 1)",
+    "studio/marca/marca.md (lido na rodada 1)",
+    "studio/conhecimento/publico.md (lido na rodada 1)",
+    "studio/conhecimento/verdade-do-produto.md (lido na rodada 1)",
+    "studio/conhecimento/produto-na-pratica.md (lido na rodada 1)",
+    "studio/docs/jurisprudencia-do-dono.md (lido na rodada 1)",
+    "studio/campanhas/2026-12-20-socios/referencia-editorial.md (lido na rodada 1)",
+    "studio/campanhas/2026-12-20-socios/03-copy.md (lido na rodada 1)"
+  ],
+  "notas": {
+    "gancho": 9.0,
+    "clareza": 9.0,
+    "argumento": 9.0,
+    "linguagem": 9.0,
+    "extensao": 9.0
+  },
+  "justificativa": {
+    "gancho": {
+      "natureza": "hipotese",
+      "texto": "Número e perda falados em cerca de 1,7 a 2,0 s ('Trezentos sócios. Oitenta atrasados.'). No mudo, as duas frases aparecem juntas desde o 1º quadro, com destaque no 80, então a perda é lida no primeiro 1,5 s. 'Quem vai cobrar?' crava a dor social. Agora o payoff é literal: a virada repete a pergunta ('Quem cobra agora?') e responde. O loop aberto fecha.",
+      "por_que_nao_e_10": "Falta autorrelevância explícita (não há 'sua'), e '300/80' sem enquadramento pode ser lido como dado de cliente. Na voz, o primeiro 1,5 s ainda é o neutro 'Trezentos sócios'.",
+      "metrica_que_confirma": "Taxa de pulo e retenção nos 3 s (meta ≥ 60%), comparadas com a Sócios em desempenho/registro.md. Se a retenção nos 3 s não passar a da Sócios, o número no gancho não fez a diferença esperada."
+    },
+    "clareza": {
+      "natureza": "execucao",
+      "texto": "Resolvidos 'para' (agora 'pausa', sem ambiguidade) e a negação dupla da virada (agora 'Quem cobra? · ~~A diretoria.~~ · O benefício.', que é o padrão faturei → lucrei e lê bem no mudo). As frases de tela contam a peça sozinhas. Sem jargão.",
+      "por_que_nao_e_10": "Três detalhes baixos. (1) A narração da batida 3 continua juntando duas ideias numa frase de 13 palavras, acima do limite de ~12. (2) Na batida 7, a voz diz 'antes da temporada', mas a tela não escreve isso, o que fere a regra 'toda fala aparece escrita'. (3) A tela 'A diretoria só acompanha.' fica sem objeto e depende da imagem do painel."
+    },
+    "argumento": {
+      "natureza": "execucao",
+      "texto": "A sequência segue a ordem do tempo: lembrete, aviso na carteirinha, preço pausado, volta com o pagamento e a diretoria só acompanhando. Depois vem a virada que responde o gancho. A batida 5 deixou de contradizer a virada e passou a prepará-la. 'Antes da temporada' dá o porquê de agir agora sem falsa urgência (a temporada é fato do calendário). Nenhuma batida sobra.",
+      "por_que_nao_e_10": "A metade 'sócio entra empolgado e depois para de pagar' da objeção só aparece implícita no '80 atrasados'. A batida 2 nomeia só a metade 'cobrar'. Funciona, mas a objeção não é dita por inteiro."
+    },
+    "linguagem": {
+      "natureza": "execucao",
+      "texto": "'Cobrar parceiro', 'pior trabalho da diretoria', 'pro sócio', 'preço de sócio', 'antes da temporada': fala de arquibancada e de diretoria, sem tom de banco ou de startup. A virada em três frases curtas é falável e tem ritmo de bordão.",
+      "por_que_nao_e_10": "'Benefício' é a palavra mais institucional da peça, justamente no clímax. A batida 3 é longa para dizer de um fôlego com voz sem pressa."
+    },
+    "extensao": {
+      "natureza": "execucao",
+      "texto": "Conferi à mão: 7+8+13+12+7+10+13 = 70 palavras, o mesmo número do contagem.txt. A 2,3–2,5 palavras/s com pausas naturais dá cerca de 28–30 s, dentro do teto de ~72 e abaixo de 2,6 palavras/s.",
+      "por_que_nao_e_10": "A folga é de só 2 palavras, e a peça tem 13 frases (13 pausas). Com a pausa antes do resultado que a referência editorial pede, o take pode passar de 30 s. Duas batidas têm 13 palavras."
+    }
+  },
+  "pontos_fortes": [
+    "O gancho e a virada formam um loop fechado ('Quem vai cobrar?' → 'Quem cobra agora? Não é a diretoria. É o benefício.').",
+    "'Pausa' resolve a ambiguidade e já diz que o preço volta, o que é mais justo com o sócio.",
+    "A batida 5 ('só acompanha') agora prepara a virada em vez de contradizê-la.",
+    "O riscado da virada segue a regra editorial (uma coisa substitui a outra) e funciona no mudo.",
+    "'Antes da temporada' é um motivo verdadeiro para agir em dezembro, sem falsa escassez."
+  ],
+  "problemas": [
+    {
+      "descricao": "A batida 3 junta duas ideias numa frase de 13 palavras (acima de ~12). É também a frase mais longa para a voz.",
+      "gravidade": "baixa",
+      "criterio": "clareza",
+      "evidencia": "03-copy.md, batida 3; contagem.txt linha 3 (13)",
+      "correcao": "Narração: 'O lembrete vai sozinho pro sócio. A carteirinha avisa o atraso.' (11 palavras; total cai para 68). Fica igual à tela, que já está nesse formato."
+    },
+    {
+      "descricao": "A voz diz 'antes da temporada', mas a frase de tela do CTA não escreve isso. No mudo, o motivo de agir agora some.",
+      "gravidade": "baixa",
+      "criterio": "clareza",
+      "evidencia": "03-copy.md, batida 7 (narração x frase de tela)",
+      "correcao": "Tela: 'Cadastre sua **torcida** antes da temporada. · Você só paga quando estiver no ar.' O 'link na bio' fica no texto do post e no fechamento, sem empilhar no mesmo quadro (marca.md, assinatura)."
+    },
+    {
+      "descricao": "A tela 'A diretoria só acompanha.' fica sem objeto. Se a imagem do painel atrasar, a frase não se sustenta sozinha.",
+      "gravidade": "baixa",
+      "criterio": "clareza",
+      "evidencia": "03-copy.md, batida 5 (frase de tela)",
+      "correcao": "Tela: 'A diretoria só **acompanha** pelo painel.'"
+    },
+    {
+      "descricao": "Folga de 2 palavras com 13 pausas. O take pode passar de 30 s.",
+      "gravidade": "baixa",
+      "criterio": "extensao",
+      "evidencia": "contagem.txt (70); 03-copy.md, nota sob a contagem",
+      "correcao": "Aplicar desde já a troca da batida 3 acima (−2 palavras, total 68), em vez de esperar o take estourar."
+    }
+  ],
+  "riscos": [
+    "'300 sócios, 80 atrasados' pode ser lido como dado de cliente. A linha do post fala só de 'telas reais com dados fictícios'; vale incluir 'números de exemplo'.",
+    "A voz não diz 'Somos Organizada' (a Sócios dizia uma vez), então o recall de marca depende só do quadro final.",
+    "Medir palavras/s no tempos.json depois do take: com as pausas da virada, o ritmo real pode ficar abaixo de 2,3 e a duração acima de 30 s."
+  ],
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}
