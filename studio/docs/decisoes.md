@@ -325,3 +325,12 @@ embaixo, arquibancada de quadradinhos chamando atenção atrás, legenda): preci
   A copy aprovada fica em `campanhas/2026-12-21-caravana/` para quando as caravanas voltarem. Loja virtual não existe no
   produto (nenhum módulo em `web/` ou `functions/`): não pode virar pauta (futuro nunca vira promessa). Lição: a pauta
   passa pelo calendário da torcida e pelo momento da marca antes da copy.
+
+## 21/12/2026 · Sócio em dia: pauta "sócio puro" (dono)
+
+- Objeção: "sócio para de pagar, e alguém da diretoria vai ter que cobrar" (continuação da Sócios: o que acontece
+  quando o sócio não paga). Conferido no código: lembrete Pix antes e no vencimento, cartão tenta de novo por até 15
+  dias, carteirinha "Mensalidade em atraso" com "Pagar com Pix", preço de sócio só com validade em dia (servidor),
+  carência de 5 dias para "inadimplente", painel Sócios por status.
+- Copy v1: 68 palavras (contadas por script, `contagem.txt`), virada "Quem cobra é o benefício". Mesa de copy r1
+  com cadeiras novas (peça nova, avaliação cega).
