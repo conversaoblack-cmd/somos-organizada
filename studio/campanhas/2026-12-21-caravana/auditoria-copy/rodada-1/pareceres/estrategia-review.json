@@ -1,0 +1,92 @@
+{
+  "avaliador": "estrategia-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Tirar 'do tesoureiro' da frase 2 (não colocar sob suspeita quem decide o cadastro) e pôr o caminho do clique na frase de tela do CTA ('link na bio'), sem mudar a voz. As duas trocas cabem nas 72 palavras.",
+  "evidencias_usadas": [
+    "studio/campanhas/2026-12-21-caravana/auditoria-copy/rodada-1/pacote.md",
+    "studio/auditoria/rubrica-copy.md",
+    "studio/auditoria/rubrica.md",
+    "studio/campanhas/2026-12-21-caravana/01-briefing.md",
+    "studio/campanhas/2026-12-21-caravana/03-copy.md",
+    "studio/conhecimento/verdade-do-produto.md",
+    "studio/conhecimento/publico.md",
+    "studio/conhecimento/produto-na-pratica.md",
+    "studio/marca/marca.md",
+    "studio/docs/jurisprudencia-do-dono.md",
+    "studio/campanhas/2026-12-20-socios/referencia-editorial.md",
+    "studio/campanhas/2026-12-20-socios/03-copy.md",
+    "web/src/modulos/portaria/Portaria.tsx:635-651 (contadores Liberei agora / Entraram / Vendidos)",
+    "functions/src/api/ingressos.ts:170-219 (capacidade opcional; nunca vende acima)"
+  ],
+  "notas": {
+    "objetivo": 8.5,
+    "argumento": 9.0,
+    "promessa": 9.0,
+    "cta": 8.5
+  },
+  "justificativa": {
+    "objetivo": {
+      "natureza": "hipotese",
+      "texto": "Tipo F+D bate com o objetivo (cadastro de diretoria) e com o indicador. A copy ataca a objeção que mais segura o funil antes do /cadastro (status quo: 'o meu jeito funciona') com uma conta que todo diretor de caravana já viveu e fecha essa conta no fim (44 vendidos = 44 entraram). Fala só com quem decide; não puxa torcedor comum. Custo baixo: Reels orgânico, sem verba, ~72 palavras de crédito de voz, trilha CC0, telas já existentes na semente ('Caravana para a Final', portaria com CPF de teste). Não vejo outra peça que faça mais pelo mesmo custo agora: é a objeção que vale para torcida grande e pequena e antecede a temporada de caravanas dos estaduais.",
+      "por_que_nao_e_10": "A frase 2 põe o dinheiro 'no celular do tesoureiro' e a frase 5 responde 'o dinheiro cai na conta da torcida'. Lido em sequência, insinua desvio, e o tesoureiro é justamente uma das três cadeiras que decidem o cadastro (publico.md). Nos comentários, o torcedor marca o tesoureiro; a diretoria se sente acusada em público. Problema médio, com correção barata.",
+      "metrica_que_confirma": "cadastros de torcida em 7 dias com 'como conheceu' = Reels Caravana, comparados com a Sócios no desempenho/registro.md; toques no link da bio ≥ 1% do alcance. Sinal de risco: comentários marcando tesoureiro/diretoria em tom de cobrança."
+    },
+    "argumento": {
+      "natureza": "hipotese",
+      "texto": "A ordem é lógica e fecha em loop: conta que não fecha → objeção nomeada com respeito ('funciona… até a porta do ônibus') → venda pelo celular que trava na lotação (resolve 52 > 44) → nome e uso único (resolve fura-fila) → dinheiro na conta da torcida (resolve 'quem pagou?') → virada com os números da própria portaria. Cada batida responde a uma parte do gancho; nenhuma sobra. Fatos conferidos: capacidade e 'nunca vende acima' (ingressos.ts:213), contadores 'Entraram' e 'Vendidos' (Portaria.tsx:643-647).",
+      "por_que_nao_e_10": "O gancho levanta dois problemas (lista maior que o ônibus e 'quem pagou?'), e a resposta ao segundo chega só na virada, em número, não em nome. Funciona, mas a ligação 'Quem pagou?' → '44 vendidos' depende do visual mostrar o caminho (venda → ingresso nominal → leitura). Baixa gravidade.",
+      "metrica_que_confirma": "retenção média ≥ 50% e curva sem queda forte entre 3 s e 8 s (passagem do gancho para a objeção)."
+    },
+    "promessa": {
+      "natureza": "hipotese",
+      "texto": "A promessa real ('a conta fecha: quem pagou é quem entrou') é desejo de controle e respeito, não feature, e cabe numa frase. É verdadeira no produto: ninguém entra sem ingresso pago e cada QR entra uma vez.",
+      "por_que_nao_e_10": "Dois cuidados baixos: (1) 'a venda fecha sozinha' só vale se a diretoria preencher a capacidade do evento (é opcional em Eventos); a frase é verdade, mas o visual precisa mostrar o campo ou o 'Esgotado'. (2) '44 vendidos, 44 entraram' é o caso ideal (no dia, há quem compre e não vá); é ilustração aceitável porque o produto garante entraram ≤ vendidos, mas não deve virar 'todo mundo que paga vai'.",
+      "metrica_que_confirma": "retenção até a virada (≈ 22–25 s) e salvamentos/compartilhamentos; comentários do tipo 'e quem não aparece?' indicam leitura literal."
+    },
+    "cta": {
+      "natureza": "hipotese",
+      "texto": "Um passo, oferta verdadeira ('só paga quando estiver no ar', saas.ts), garantia que tira o risco de quem decide, e repete o CTA da Sócios para criar memória de série. Leva ao /cadastro pelo link da bio.",
+      "por_que_nao_e_10": "A peça não diz onde clicar: nem a voz nem a frase de tela trazem 'link na bio', e o público assiste muito no mudo e não abre a legenda do post. O indicador da peça é justamente toque no link da bio. Problema médio que se corrige sem mexer na voz.",
+      "metrica_que_confirma": "toques no link da bio / alcance (≥ 1%) e visitas a /cadastro no período; comparar com a Sócios, que tinha o mesmo CTA sem o caminho na tela."
+    }
+  },
+  "pontos_fortes": [
+    "Gancho com números que não batem: a perda é de controle, não de ordem (sem tumulto, sem briga), dentro da marca.",
+    "Loop fechado: o fim (44 vendidos, 44 entraram) responde ao começo com tela real da portaria; é a frase que o diretor lembra.",
+    "Objeção do status quo dita com respeito ('funciona… até a porta do ônibus'), sem chamar a diretoria de amadora.",
+    "Custo de oportunidade baixo: orgânico, telas e dados de demonstração já existem, 72 palavras de voz.",
+    "Nenhuma armadilha de verdade: não diz 'portaria sem internet', não diz 'print é barrado', sem preço, sem 'lucro'.",
+    "Momento certo: antecede as caravanas dos estaduais (janeiro), quando a diretoria organiza a primeira saída do ano."
+  ],
+  "problemas": [
+    {
+      "descricao": "'Pix no celular do tesoureiro' (frase 2) + 'o dinheiro cai na conta da torcida' (frase 5) insinua desvio e coloca sob suspeita um dos decisores do cadastro.",
+      "gravidade": "media",
+      "criterio": "objetivo",
+      "evidencia": "03-copy.md, batidas 2 e 5; publico.md ('tesoureiro' no público que decide; 'tratar a torcida como problema' afasta)",
+      "correcao": "Narração da frase 2: 'Caderno e Pix no celular funcionam… até a porta do ônibus.' (10 palavras; total 70). Frase de tela mantida: 'Funciona… até a porta do **ônibus**.'"
+    },
+    {
+      "descricao": "CTA sem o caminho do clique: no mudo, o diretor vê 'Cadastre sua torcida' e não sabe onde.",
+      "gravidade": "media",
+      "criterio": "cta",
+      "evidencia": "03-copy.md, batida 7 (frase de tela 'Cadastre sua **torcida**.'); briefing: indicador = toques no link da bio",
+      "correcao": "Frase de tela da batida 7: 'Cadastre sua **torcida**: link na bio.' · 'Você só paga quando estiver no ar.' Voz sem mudança (continua 'Cadastre sua torcida. Você só paga quando estiver no ar.')."
+    },
+    {
+      "descricao": "'Lotou, a venda fecha sozinha' depende de a diretoria preencher a capacidade do evento (campo opcional).",
+      "gravidade": "baixa",
+      "criterio": "promessa",
+      "evidencia": "functions/src/api/ingressos.ts:213 (if ev.capacidade ...)",
+      "correcao": "Manter a frase; na direção visual, mostrar a capacidade '44 lugares' no evento ou o 'Esgotado' da página (prova de que fecha). No post: 'defina quantos lugares tem o ônibus e, quando lota, a venda fecha sozinha.'"
+    }
+  ],
+  "riscos": [
+    "Publicação na semana do Natal derruba alcance; se a produção visual atrasar, publicar no início de janeiro, antes das primeiras caravanas dos estaduais, sem perda.",
+    "Comentário 'e os 8 que ficaram de fora?': o torcedor pode ler a trava como exclusão. O comentário fixado ('quantos lugares tem o ônibus?') ajuda a puxar para o lado da diretoria.",
+    "O funil trava fora da peça: o cadastro exige vídeo de verificação na sede e aprovação (~1 dia útil). Quem clicar espera algo rápido; a peça não promete rapidez, então não há quebra de promessa, mas a conversão para 'publicada' depende da equipe aprovar rápido nesta janela.",
+    "'44 vendidos, 44 entraram' como caso ideal pode ser cobrado por quem conhece no-show; o texto do post não deve afirmar que todos vão."
+  ],
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

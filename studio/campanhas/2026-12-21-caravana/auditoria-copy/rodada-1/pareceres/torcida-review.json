@@ -1,0 +1,91 @@
+{
+  "avaliador": "torcida-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Tirar o tesoureiro da frase 2 (voz e post): a objeção vira 'Caderno e comprovante no grupo funcionam… até a porta do ônibus.' Sem isso a linguagem fica em 8,5 e a peça insinua desvio de quem decide a compra.",
+  "evidencias_usadas": [
+    "studio/campanhas/2026-12-21-caravana/auditoria-copy/rodada-1/pacote.md",
+    "studio/auditoria/rubrica-copy.md",
+    "studio/auditoria/rubrica.md",
+    "studio/campanhas/2026-12-21-caravana/01-briefing.md",
+    "studio/campanhas/2026-12-21-caravana/03-copy.md",
+    "studio/marca/marca.md",
+    "studio/conhecimento/publico.md",
+    "studio/conhecimento/verdade-do-produto.md",
+    "studio/conhecimento/produto-na-pratica.md",
+    "studio/docs/jurisprudencia-do-dono.md",
+    "studio/campanhas/2026-12-20-socios/referencia-editorial.md",
+    "studio/campanhas/2026-12-20-socios/03-copy.md",
+    "web/src/modulos/portaria/Portaria.tsx (linhas 637-649: 'Liberei agora', 'Entraram', 'Vendidos')",
+    "web/src/modulos/publico/CheckoutIngresso.tsx (linha 412: nome e CPF 'conferidos na entrada, com documento com foto')",
+    "functions/src/api/ingressos.ts (linhas 178, 213, 327: capacidade opcional, nunca vende acima)"
+  ],
+  "notas": {
+    "objetivo": 9.0,
+    "linguagem": 8.5,
+    "fidelidade": 9.0
+  },
+  "justificativa": {
+    "objetivo": {
+      "natureza": "hipotese",
+      "texto": "As cinco provas do objetivo do briefing estão na voz e em ordem: vende pelo celular (3), fecha quando lota (3), nome + QR de uso único (4), dinheiro na conta da torcida (5), vendidos = entraram (6). A objeção do status quo é nomeada com respeito ('funciona… até a porta do ônibus'), sem chamar a diretoria de amadora, e a virada fecha o loop do gancho com o número da própria portaria. A diretoria é a protagonista que organiza; a torcida não aparece como bagunça. Serve a torcida grande e pequena (toda torcida faz caravana).",
+      "por_que_nao_e_10": "O gancho pergunta 'Quem pagou?' (quem = nome) e a virada responde com contagem (44 = 44); a resposta nominal fica implícita na frase 4. E a frase 2 aponta o tesoureiro, que é um dos decisores da compra: pode virar resistência interna em vez de cadastro.",
+      "metrica_que_confirma": "Cadastros de torcida em 7 dias com 'como conheceu' = Reels e toques no link da bio ≥ 1% do alcance; comparar com a Sócios no desempenho/registro.md. Derruba: retenção média boa com cadastros abaixo da Sócios (a dor foi reconhecida mas não virou ação) ou comentários do tipo 'tá chamando tesoureiro de ladrão'."
+    },
+    "linguagem": {
+      "natureza": "execucao",
+      "texto": "Fala de arquibancada sem caricatura: 'lotou', 'porta do ônibus', 'no nome de quem vai', 'caderno', 'a torcida', 'dia da saída' (post). Nada de startup, banco ou 'gateway'. Ritmo falável em frases curtas. Sem violência, sem rival, sem tumulto (a perda é de controle: '52 na lista', não '52 na porta').",
+      "por_que_nao_e_10": "'Pix no celular do tesoureiro' personaliza a falha num cargo da diretoria e, colado em 'o dinheiro cai na conta da torcida', soa como insinuação de desvio; o Reels chega também ao torcedor, que pode usar isso contra a própria diretoria nos comentários (problema médio). Detalhes: '44 lugares' sozinho não diz 'ônibus' até a frase 2; quem é de caravana fala 'ônibus de 44'."
+    },
+    "fidelidade": {
+      "natureza": "execucao",
+      "texto": "Marca limpa: sem 'lucro', sem preço, sem clube/torcida/cântico real, sem verde citado, aviso de dados fictícios só no post (H4), marca só no fechamento. Fatos de arquibancada conferidos: portaria mostra 'Vendidos' e 'Entraram' (Portaria.tsx:643-647); o servidor nunca vende acima da capacidade (ingressos.ts:213); 'Cada QR entra uma vez só' é frase do site; não diz 'print é barrado' nem 'portaria sem internet'.",
+      "por_que_nao_e_10": "'Lotou, a venda fecha sozinha' só vale se a diretoria preencher a capacidade do evento (campo opcional, ingressos.ts:213/327); o post diz 'conferido com documento' sem dizer onde: quem confere é o porteiro na entrada (CheckoutIngresso.tsx:412), não o sistema."
+    }
+  },
+  "pontos_fortes": [
+    "Gancho é uma conta que todo diretor de caravana já viveu (lista maior que o ônibus), sem violência e sem expor ninguém.",
+    "'Funciona… até a porta do ônibus' concorda com a diretoria antes de mostrar onde quebra: respeito, não sermão.",
+    "Virada '44 vendidos. 44 entraram.' é número de portaria real e devolve o controle à diretoria (protagonista).",
+    "Vocabulário da torcida ('lotou', 'caravana', 'a torcida', 'dia da saída') sem gíria forçada nem caricatura.",
+    "Série coerente com a Sócios (mesmo CTA com garantia), o que cria memória sem repetir tópico."
+  ],
+  "problemas": [
+    {
+      "descricao": "'Pix no celular do tesoureiro' aponta um cargo da diretoria como o ponto fraco e, seguido de 'o dinheiro cai na conta da torcida', insinua desvio. É linguagem que a diretoria acharia de 'gente de fora' e munição para torcedor nos comentários.",
+      "gravidade": "média",
+      "criterio": "linguagem",
+      "evidencia": "03-copy.md, batida 2 (narração) e 2º parágrafo do texto do post",
+      "correcao": "Narração: 'Caderno e comprovante no grupo funcionam… até a porta do ônibus.' (11 palavras; usa a dor do próprio site: 'caderno e grupo do WhatsApp'). Tela sem mudança: 'Funciona… até a porta do **ônibus**.' Post: 'Caderno e comprovante no grupo funcionam até o dia da saída.'"
+    },
+    {
+      "descricao": "A contagem declarada (72) está errada: a batida 2 tem 13 palavras faladas, não 11, e a batida 4 tem 13; total real = 74. A correção acima devolve a peça a 72.",
+      "gravidade": "baixa",
+      "criterio": "objetivo",
+      "evidencia": "03-copy.md, linha 'Contagem: 11 + 11 + 11 + 13 + 8 + 8 + 10'",
+      "correcao": "Com a frase 2 nova (11 palavras): 11 + 11 + 11 + 13 + 8 + 8 + 10 = 72. Atualizar a linha de contagem."
+    },
+    {
+      "descricao": "'Quarenta e quatro lugares' abre sem dizer de quê; no mudo e na fala, o diretor só entende que é ônibus na frase 2. Quem organiza caravana fala 'ônibus de 44'.",
+      "gravidade": "baixa",
+      "criterio": "linguagem",
+      "evidencia": "03-copy.md, batida 1",
+      "correcao": "Narração: 'Ônibus de quarenta e quatro. Cinquenta e dois na lista. Quem pagou?' (12 palavras). Tela: 'Ônibus de **44**. · 52 na lista. · Quem **pagou?**'. Para manter 72, a batida 5 perde o 'E': 'O dinheiro cai na conta da torcida.'"
+    },
+    {
+      "descricao": "'Fecha sozinha' depende de a diretoria informar a capacidade do evento (campo opcional); 'conferido com documento' no post não diz que quem confere é o porteiro.",
+      "gravidade": "baixa",
+      "criterio": "fidelidade",
+      "evidencia": "functions/src/api/ingressos.ts:213 (if ev.capacidade ...); CheckoutIngresso.tsx:412",
+      "correcao": "Voz fica igual. Post: '...e, quando lota (você define quantos lugares), a venda fecha sozinha. Cada ingresso sai no nome de quem vai, com nome e CPF conferidos na entrada, e cada QR entra uma vez só.'"
+    }
+  ],
+  "riscos": [
+    "Comentário fixado ('Quantos lugares tem o ônibus da próxima caravana da sua torcida?') convida torcedores a citar torcidas reais e provocar rival nos comentários: moderar e não responder com nome de torcida.",
+    "Na direção visual, o '52 na lista' não pode virar cena de gente barrada ou empurra-empurra na porta do ônibus; a perda tem de ser de papel (lista, comprovante), não de tumulto.",
+    "Cena de caravana com pessoas reais exige autorização de imagem; camisa, bandeira e ônibus sem cor ou escudo de clube real e sem verde.",
+    "Se a batida 2 mantiver 'tesoureiro', risco de leitura acusatória crescer nos comentários do torcedor contra a própria diretoria."
+  ],
+  "argumento_contra_meu_veredito": "Dá para dizer que 'Pix no celular do tesoureiro' é só o fato de hoje, sem acusação, que todo diretor se reconhece nele e que é justamente essa concretude que faz o gancho funcionar; trocar por 'comprovante no grupo' seria mais genérico e tiraria a dor do dinheiro, que é a mais forte. Se a mesa achar isso, a linguagem sobe para 9 sem mudança e minha condição vira excesso de zelo.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

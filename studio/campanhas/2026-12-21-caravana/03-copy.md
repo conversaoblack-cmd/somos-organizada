@@ -1,59 +1,86 @@
-# Copy · Caravana (2026-12-21) · v1 (para a mesa de copy, rodada 1)
+# Copy · Caravana (2026-12-21) · v2 (para a mesa de copy, rodada 2)
 
 Objeção: **"A gente já vende caravana no Pix e na lista, e funciona."** Briefing em `01-briefing.md`.
+v1 (rodada 1: 8,69, sete critérios abaixo de 9) em `auditoria-copy/rodada-1/copy-v1.md`.
+
+## O que mudou da v1 para a v2 (pareceres da rodada 1)
+
+| Onde | v1 | v2 | Quem pediu e por quê |
+|---|---|---|---|
+| Contagem | "72" | **71 palavras reais** | roteirista, marketing, torcida: a v1 tinha 74, não 72 (passava de 30 s) |
+| Gancho | "Quarenta e quatro lugares." | "**Ônibus de** quarenta e quatro." | 4 cadeiras: "44 lugares" não dizia de quê; quem organiza caravana fala "ônibus de 44" |
+| Objeção | "Caderno e Pix no celular **do tesoureiro**…" | "Lista no grupo, Pix no celular. Funciona…" | 5 cadeiras: apontava um cargo da diretoria e, com a frase 5, insinuava desvio; "lista no grupo" é o jeito de hoje que gera os 52 nomes |
+| Tela da objeção | "Funciona… até a porta do ônibus." | a frase falada inteira, com sujeito | produto, marketing, roteirista: no mudo, parecia o sistema que funcionava só até a porta |
+| Promessa | "a caravana vende pelo celular" | "o torcedor compra **sozinho**" | marketing: quem já vende no Pix acha que já vende pelo celular; o novo é ninguém conferir comprovante nem montar lista |
+| Tela da segurança | "No nome de quem vai." | "Cada ingresso no **nome** de quem vai." | roteirista: sem sujeito no mudo |
+| Virada | "44 vendidos. **44 entraram.**" | "44 pagaram. 44 **entraram**." | marketing: responde literalmente o "Quem pagou?" do gancho; roteirista: uma palavra de destaque |
+| CTA na tela | "Cadastre sua torcida." | "Cadastre sua **torcida**: link na bio." | estratégia, produto: no mudo, ninguém sabia onde clicar |
+| Post | — | capacidade definida pela diretoria, taxa de 10% às claras, teste grátis em modo demonstração, CPF conferido na entrada | produto, marketing, torcida, estratégia |
 
 ## A ideia em uma linha
 
-A conta da caravana não fecha na lista (lugares, nomes, quem pagou); com a Somos ela fecha sozinha: quem pagou é quem
-entrou.
+A conta da caravana não fecha na lista do grupo (lugares, nomes, quem pagou); com a Somos ela fecha sozinha: quem pagou
+é quem entrou.
 
-## Narração e frases de tela (72 palavras faladas · alvo ≤ 30 s)
+## Narração e frases de tela (71 palavras faladas · alvo ≤ 30 s sem acelerar a voz)
 
-Frase de tela = a frase inteira com **UMA** palavra destacada (cor e tamanho), a que muda o sentido (regra 1 da
-referência editorial). `~~x~~` = palavra riscada.
+Frase de tela = a frase inteira com **UMA** palavra destacada (cor e tamanho), a que muda o sentido. `·` separa frases
+que entram uma depois da outra.
 
-| # | Batida | O que derruba | Narração (texto exato da voz) | Frase de tela (**destaque**) | Prova no produto |
-|---|---|---|---|---|---|
-| 1 | Gancho (perda + número) | "isso não é comigo" | Quarenta e quatro lugares. Cinquenta e dois na lista. Quem pagou? | 44 lugares. · 52 na lista. · Quem **pagou?** | (conta que não fecha; sem produto) |
-| 2 | Objeção nomeada | "o meu jeito funciona" | Caderno e Pix no celular do tesoureiro funcionam… até a porta do ônibus. | Funciona… até a porta do **ônibus**. | (o jeito de hoje) |
-| 3 | Promessa | "dá trabalho vender e controlar" | Agora a caravana vende pelo celular. Lotou, a venda fecha sozinha. | A caravana vende **pelo celular**. · Lotou, a venda **fecha**. | Página do evento, compra Pix/cartão; capacidade → "Esgotado" |
-| 4 | Segurança | "e o print, o fura-fila?" | Cada ingresso no nome de quem vai. Cada QR entra uma vez só. | No **nome** de quem vai. · Cada QR entra **uma vez só**. | Ingresso nominal; portaria "JÁ UTILIZADO" |
-| 5 | Dinheiro | "e o dinheiro, fica com quem?" | E o dinheiro cai na conta da torcida. | O dinheiro cai na conta da **torcida**. | Pagar.me da torcida; a Somos não intermedia |
-| 6 | Virada (fecha o gancho) | — | Quarenta e quatro vendidos. Quarenta e quatro entraram. | 44 vendidos. · **44 entraram.** | Portaria: "Vendidos" e "Entraram" |
-| 7 | CTA com garantia | "e se não der certo?" | Cadastre sua torcida. Você só paga quando estiver no ar. | Cadastre sua **torcida**. · Você só paga quando estiver no ar. | `saas.ts`: só paga depois de publicar |
+| # | Batida | O que derruba | Narração (texto exato da voz) | Palavras | Frase de tela (**destaque**) | Prova no produto |
+|---|---|---|---|---|---|---|
+| 1 | Gancho (perda + número) | "isso não é comigo" | Ônibus de quarenta e quatro. Cinquenta e dois na lista. Quem pagou? | 12 | Ônibus de 44. · 52 na lista. · Quem **pagou?** | (conta que não fecha; sem produto) |
+| 2 | Objeção nomeada | "o meu jeito funciona" | Lista no grupo, Pix no celular. Funciona… até a porta do ônibus. | 12 | Lista no grupo, Pix no celular. · Funciona… até a porta do **ônibus**. | (o jeito de hoje) |
+| 3 | Promessa | "eu já vendo pelo celular" | Agora o torcedor compra sozinho. Lotou, a venda fecha. | 9 | O torcedor compra **sozinho**. · Lotou, a venda **fecha**. | Página do evento → compra (Pix ou cartão) sem ninguém conferir comprovante; capacidade 44 → "Esgotado" (`ingressos.ts:178-214`, `PaginaEvento.tsx:164`) |
+| 4 | Segurança | "e o print, o fura-fila?" | Cada ingresso no nome de quem vai. Cada QR entra uma vez só. | 13 | Cada ingresso no **nome** de quem vai. · Cada QR entra **uma vez só**. | Ingresso nominal (`CheckoutIngresso.tsx:412`); portaria "JÁ UTILIZADO" (`Portaria.tsx:341`) |
+| 5 | Dinheiro | "e o dinheiro, fica com quem?" | O dinheiro cai na conta da torcida. | 7 | O dinheiro cai na conta da **torcida**. | Pagar.me da torcida; a Somos não intermedia |
+| 6 | Virada (fecha o gancho) | — | Quarenta e quatro pagaram. Quarenta e quatro entraram. | 8 | 44 pagaram. · 44 **entraram**. | Portaria: "Vendidos" (= pagos) e "Entraram" (`Portaria.tsx:639-647`) |
+| 7 | CTA com garantia | "e se não der certo?" | Cadastre sua torcida. Você só paga quando estiver no ar. | 10 | Cadastre sua **torcida**: link na bio. · Você só paga quando estiver no ar. | `saas.ts`: só paga depois de publicar |
 
-Contagem: 11 + 11 + 11 + 13 + 8 + 8 + 10 = **72 palavras**.
+Contagem (cada palavra separada por espaço, números por extenso): 12 + 12 + 9 + 13 + 7 + 8 + 10 = **71**. A 2,4–2,5
+palavras/s, a fala dá 28–30 s mais as duas pausas (reticências da batida 2 e antes da virada). Se o take passar
+de 30 s com Speed ≤ 1,0, sai o "Agora" da batida 3; a voz nunca é acelerada (V1).
 
 ## Por que cada escolha
 
-- **Gancho com número e perda** (lição da Sócios: o gancho falado sem número segurou a nota em 8,8). Duas cifras que
-  não batem e uma pergunta que todo tesoureiro já ouviu na saída. Sem tumulto nem briga: a perda é de controle, não de
-  ordem ("52 **na lista**", não "52 na porta").
-- **A objeção é dita com respeito:** "funcionam… até a porta do ônibus". Não chama a diretoria de amadora nem insinua
-  desvio; "Pix no celular do tesoureiro" é o fato de hoje, e a frase 5 responde sem acusar ninguém.
-- **"Lotou, a venda fecha sozinha":** é o que resolve os 52 nomes para 44 lugares (o sistema nunca vende acima da
-  capacidade). Língua de arquibancada ("lotou").
-- **"No nome de quem vai" + "uma vez só":** as duas travas reais (nominal com documento + uso único). Não dizemos
-  "print é barrado".
-- **Virada que fecha o loop do gancho:** "44 vendidos, 44 entraram" responde "quem pagou?" com o número da própria
-  portaria. É a frase que se lembra e que o visual pode animar como caminho (quem pagou → quem entrou).
-- **CTA igual ao da Sócios** (garantia "só paga quando estiver no ar"), para a série criar memória.
-- **Marca só no fechamento, na tela** (H4); a voz não diz "Somos Organizada" para caber em 30 s.
+- **Gancho com o objeto e o número:** "Ônibus de quarenta e quatro" é como quem organiza caravana fala; o ônibus chega
+  no primeiro segundo. "Cinquenta e dois na lista" é a perda (de controle, não de ordem: nada de tumulto), e "Quem
+  pagou?" é a pergunta que todo tesoureiro já ouviu na saída.
+- **A objeção sem culpado:** "Lista no grupo, Pix no celular" é o jeito de hoje, sem apontar cargo. "Funciona… até a
+  porta do ônibus" dá razão à diretoria antes de mostrar onde quebra.
+- **"Compra sozinho"** é o que o Pix não faz: ninguém recebe comprovante, confere e copia nome para a lista. "Lotou, a
+  venda fecha" é o que impede os 52 nomes para 44 lugares (o sistema nunca vende acima da capacidade).
+- **As duas travas reais:** nominal (nome e CPF conferidos na entrada) e uso único. Não dizemos "print é barrado".
+- **"O dinheiro cai na conta da torcida"** agora é só a resposta ao "e o dinheiro?", sem par acusatório.
+- **Virada que fecha o loop:** o gancho pergunta "quem pagou?", a virada responde "44 pagaram, 44 entraram", com os
+  números da própria portaria.
+- **CTA da série** (igual à Sócios) com o gesto escrito na tela: "link na bio".
+- **Marca só no fechamento, na tela** (H4).
+
+## Condições para a gravação (vêm da mesa, valem na direção visual)
+
+- O evento da gravação tem **Capacidade = 44** e mostra "Esgotado" / "Últimos N lugares" de verdade.
+- Os contadores 44/44 vêm de **44 vendas pagas e 44 leituras reais** na portaria (semente), nunca de número editado.
 
 ## Ficou fora (vai para o post)
 
-Pix ou cartão, preço de sócio na caravana, planilha de pedidos, QR que aparece sem internet no celular do torcedor.
+Pix ou cartão, preço de sócio na caravana, painel de pedidos com planilha, QR que aparece sem internet no celular do
+torcedor, taxa de 10%.
 
 ## Texto do post (rascunho)
 
-> 44 lugares no ônibus, 52 nomes na lista. Quem pagou?
+> Ônibus de 44 lugares, 52 nomes na lista. Quem pagou?
 >
-> Caderno e Pix no celular do tesoureiro funcionam até o dia da saída. Com a Somos Organizada, a caravana vende pelo
-> celular (Pix ou cartão) e, quando lota, a venda fecha sozinha. Cada ingresso sai no nome de quem vai, conferido com
-> documento, e cada QR entra uma vez só. O dinheiro cai direto na conta da torcida; a Somos não fica com porcentagem das
-> vendas. Na porta do ônibus, a portaria mostra quantos foram vendidos e quantos já entraram.
+> Lista no grupo e Pix no celular funcionam até o dia da saída. Com a Somos Organizada, o torcedor compra a caravana
+> sozinho pelo celular (Pix ou cartão), sem ninguém conferir comprovante. Você define quantos lugares tem o ônibus e,
+> quando lota, a venda fecha sozinha. Cada ingresso sai no nome de quem vai, com nome e CPF conferidos na entrada, e
+> cada QR entra uma vez só. Na porta do ônibus, a portaria mostra quantos pagaram e quantos já entraram.
 >
-> Cadastre sua torcida: link na bio. Mensalidade fixa, e você só paga quando estiver no ar.
+> O dinheiro cai direto na conta da torcida; a Somos não fica com porcentagem das vendas. A taxa de serviço de 10% é
+> paga pelo torcedor, aparece antes de pagar e fica com a torcida.
+>
+> Cadastre sua torcida: link na bio. Teste grátis em modo demonstração; mensalidade fixa, e você só paga quando
+> estiver no ar.
 >
 > Telas reais do sistema com dados fictícios.
 

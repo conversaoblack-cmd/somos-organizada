@@ -1,0 +1,137 @@
+{
+  "avaliador": "marketing-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Voltar à mesa com: (1) batida 3 que diferencie do Pix que a diretoria já usa (o torcedor compra sozinho), (2) 'ônibus' já no gancho e na frase de tela da batida 2 com sujeito, (3) contagem real ≤ 72 palavras (hoje são 74, não 72) sem 'do tesoureiro'.",
+  "evidencias_usadas": [
+    "studio/campanhas/2026-12-21-caravana/auditoria-copy/rodada-1/pacote.md",
+    "studio/auditoria/rubrica-copy.md",
+    "studio/auditoria/rubrica.md",
+    "studio/campanhas/2026-12-21-caravana/01-briefing.md",
+    "studio/campanhas/2026-12-21-caravana/03-copy.md",
+    "studio/marca/marca.md",
+    "studio/conhecimento/publico.md",
+    "studio/conhecimento/verdade-do-produto.md",
+    "studio/conhecimento/produto-na-pratica.md",
+    "studio/docs/jurisprudencia-do-dono.md",
+    "studio/campanhas/2026-12-20-socios/referencia-editorial.md",
+    "studio/campanhas/2026-12-20-socios/03-copy.md"
+  ],
+  "notas": {
+    "objetivo": 8.5,
+    "gancho": 8.5,
+    "argumento": 8.0,
+    "promessa": 9.0,
+    "clareza": 8.5,
+    "extensao": 8.0,
+    "cta": 9.0
+  },
+  "justificativa": {
+    "objetivo": {
+      "natureza": "hipotese",
+      "texto": "Cobre tudo o que o objetivo pede (venda pelo celular, fecha quando lota, nominal + QR de uso único, dinheiro na conta da torcida, vendidos = entraram) e nomeia a objeção do status quo com respeito. A ação é uma só (cadastrar).",
+      "por_que_nao_e_10": "A objeção é 'a gente já vende no Pix', ou seja, já vende pelo celular. A batida 3 ('a caravana vende pelo celular') oferece como novidade o que o diretor acha que já tem, e isso enfraquece justamente a derrubada da objeção escolhida. O ganho real (o torcedor compra sozinho, ninguém confere print nem anota nome) não é dito.",
+      "metrica_que_confirma": "cadastros de torcida em 7 dias ('como conheceu') e toques no link da bio ≥ 1% do alcance, comparados com a Sócios no desempenho/registro.md; se a retenção média for boa e os toques ficarem abaixo de 1%, a promessa não convenceu quem já vende no Pix"
+    },
+    "gancho": {
+      "natureza": "hipotese",
+      "texto": "Aplica a lição da Sócios: número e perda nos 2 primeiros segundos, duas cifras que não batem e uma pergunta que todo tesoureiro já ouviu. Tensão concreta, sem violência.",
+      "por_que_nao_e_10": "'44 lugares' não diz de quê: a palavra 'ônibus' (o que faz a diretoria se reconhecer na hora) só chega na batida 2, perto dos 5 s. No mudo, '44 lugares' pode ser salão, festa, estádio. E 'Quem pagou?' muda o eixo (de lotação para pagamento) sem transição; funciona, mas pede que a imagem segure a leitura.",
+      "metrica_que_confirma": "taxa de pulo e retenção nos 3 s (meta ≥ 60%); abaixo da Sócios derruba a nota"
+    },
+    "argumento": {
+      "natureza": "hipotese",
+      "texto": "Ordem lógica boa: problema (lista > ônibus) → objeção → venda que fecha → trava (nome, QR) → dinheiro → virada que fecha o loop → CTA com garantia. Cada batida responde a uma pergunta da diretoria.",
+      "por_que_nao_e_10": "Dois furos: (1) batida 3 não se diferencia do Pix (ver objetivo); (2) o gancho pergunta 'Quem pagou?' e a virada responde com 'vendidos', palavra de sistema; a resposta literal ('44 pagaram') fecharia o loop sem esforço do espectador. Além disso, 'Pix no celular do tesoureiro' coloca o problema numa pessoa que é justamente quem decide a compra; lido junto com 'o dinheiro cai na conta da torcida', pode soar como insinuação nos comentários.",
+      "metrica_que_confirma": "retenção média ≥ 50% (se cair entre 5 s e 15 s, a ponte objeção → produto não segurou)"
+    },
+    "promessa": {
+      "natureza": "hipotese",
+      "texto": "A promessa é o desejo (controle: quem pagou é quem entrou), concreta, verdadeira e cabe numa frase ('44 vendidos, 44 entraram'). Sem preço, sem 'lucro', sem jargão.",
+      "por_que_nao_e_10": "'Lotou, a venda fecha sozinha' depende de a diretoria informar a capacidade do evento (é opcional no produto); a frase é verdade, mas a ressalva cabe no texto do post.",
+      "metrica_que_confirma": "cadastros de torcida em 7 dias"
+    },
+    "clareza": {
+      "natureza": "execucao",
+      "texto": "Uma ideia por frase, frases de tela curtas com uma palavra destacada, sem jargão.",
+      "por_que_nao_e_10": "No mudo, duas frases de tela perdem o sujeito: '44 lugares.' (de quê?) e 'Funciona… até a porta do ônibus.' (o que funciona? lista e Pix só estão na voz)."
+    },
+    "extensao": {
+      "natureza": "execucao",
+      "texto": "Próximo do limite e muito mais curta que a Sócios (84).",
+      "por_que_nao_e_10": "A contagem da copy está errada: a batida 2 tem 13 palavras, não 11, e o total é 74, não 72. Com as pausas que a própria peça pede ('funcionam… até', pausa antes do resultado), passa de 30 s a 2,3–2,5 palavras/s (≈ 31–33 s), que é o mesmo problema que segurou a Sócios (fala acelerada)."
+    },
+    "cta": {
+      "natureza": "hipotese",
+      "texto": "Um passo ('Cadastre sua torcida'), garantia verdadeira ('só paga quando estiver no ar', saas.ts), mesmo fechamento da Sócios (memória de série), leva ao /cadastro pelo link da bio (no post). Sem preço; 'mensalidade fixa' e 'sem porcentagem' só no post, como manda a regra.",
+      "por_que_nao_e_10": "O post não usa a outra metade da oferta verdadeira, 'teste grátis em modo demonstração', que baixa o risco de quem 'já tem um jeito que funciona'.",
+      "metrica_que_confirma": "toques no link da bio ≥ 1% do alcance e cadastros de torcida em 7 dias"
+    }
+  },
+  "pontos_fortes": [
+    "Gancho com número e perda (lição da Sócios aplicada) e loop fechado na virada 44/44: é a frase que se lembra.",
+    "Objeção do status quo nomeada com respeito ('funcionam… até a porta do ônibus'), sem chamar a diretoria de amadora.",
+    "Nenhuma promessa maior que o produto: 'cada QR entra uma vez só' em vez de 'print é barrado'; nada de portaria sem internet; sem preço; sem 'lucro'.",
+    "CTA idêntico ao da Sócios: cria memória de série e tira o risco da decisão.",
+    "Texto do post coerente com a peça e com a verdade do produto (Pix ou cartão, nominal com documento, sem porcentagem, aviso de dados fictícios)."
+  ],
+  "problemas": [
+    {
+      "descricao": "A batida 3 vende como novidade 'pelo celular', que a diretoria que já vende no Pix acha que já tem; não derruba a objeção escolhida.",
+      "gravidade": "media",
+      "criterio": "argumento",
+      "evidencia": "03-copy.md, batida 3: 'Agora a caravana vende pelo celular. Lotou, a venda fecha sozinha.'",
+      "correcao": "Narração: 'Agora o torcedor compra sozinho, pelo celular. Lotou, a venda fecha.' (11 palavras) · Tela: 'O torcedor compra **sozinho**. · Lotou, a venda **fecha**.'"
+    },
+    {
+      "descricao": "Contagem errada: total real de 74 palavras (a batida 2 tem 13, não 11). Com as pausas, passa de 30 s.",
+      "gravidade": "media",
+      "criterio": "extensao",
+      "evidencia": "03-copy.md, 'Contagem: 11 + 11 + 11 + 13 + 8 + 8 + 10 = 72'; batida 2 = Caderno/e/Pix/no/celular/do/tesoureiro/funcionam/até/a/porta/do/ônibus = 13",
+      "correcao": "Batida 2: 'Lista e Pix no celular funcionam… até a porta do ônibus.' (11) e batida 5: 'O dinheiro cai na conta da torcida.' (7). Com o gancho abaixo (+2), o total fica em 71."
+    },
+    {
+      "descricao": "Gancho sem o objeto: '44 lugares' só vira ônibus na batida 2; no mudo, a diretoria não se reconhece nos 2 s.",
+      "gravidade": "media",
+      "criterio": "gancho",
+      "evidencia": "03-copy.md, batida 1 (tela '44 lugares. · 52 na lista. · Quem pagou?')",
+      "correcao": "Narração: 'Ônibus de quarenta e quatro lugares. Cinquenta e dois na lista. Quem pagou?' (13) · Tela: 'Ônibus de 44 lugares. · 52 na **lista**. · Quem **pagou?**'"
+    },
+    {
+      "descricao": "Frase de tela da batida 2 sem sujeito: no mudo, 'Funciona…' não diz o que funciona.",
+      "gravidade": "baixa",
+      "criterio": "clareza",
+      "evidencia": "03-copy.md, batida 2, tela 'Funciona… até a porta do **ônibus**.'",
+      "correcao": "Tela: 'A lista funciona… até a **porta** do ônibus.'"
+    },
+    {
+      "descricao": "'Pix no celular do tesoureiro' pesa sobre quem decide a compra e, junto com 'o dinheiro cai na conta da torcida', convida comentário de desconfiança ('o tesoureiro some com o dinheiro?').",
+      "gravidade": "baixa",
+      "criterio": "argumento",
+      "evidencia": "03-copy.md, batidas 2 e 5; publico.md ('o que afasta': tratar a torcida como problema)",
+      "correcao": "Tirar 'do tesoureiro' da voz e do post: 'Lista e Pix no celular funcionam… até a porta do ônibus.'; no post: 'Lista no caderno e Pix no celular funcionam até o dia da saída.'"
+    },
+    {
+      "descricao": "O gancho pergunta 'Quem pagou?' e a virada responde 'vendidos'; a resposta literal fecha o loop melhor.",
+      "gravidade": "baixa",
+      "criterio": "argumento",
+      "evidencia": "03-copy.md, batidas 1 e 6",
+      "correcao": "Narração: 'Quarenta e quatro pagaram. Quarenta e quatro entraram.' · Tela: '44 pagaram. · **44 entraram.**' (o contador 'Vendidos' da portaria continua na imagem; produto confirma que vendido = pago)."
+    },
+    {
+      "descricao": "Post: falta a ressalva da capacidade e a oferta de teste em modo demonstração.",
+      "gravidade": "baixa",
+      "criterio": "cta",
+      "evidencia": "03-copy.md, texto do post",
+      "correcao": "Post: '…e, quando lota (você define quantos lugares), a venda fecha sozinha.' e no fim: 'Cadastre sua torcida: link na bio. Teste grátis em modo demonstração; mensalidade fixa, e você só paga quando estiver no ar.'"
+    }
+  ],
+  "riscos": [
+    "Diretoria que já vende pelo link do Pix pode ler a peça como 'mais um app de ingresso' (o que afasta, publico.md) se a batida 3 não mostrar o ganho de trabalho e controle.",
+    "'52 na lista' pode ser lido como superlotação e tumulto se a imagem mostrar gente na porta; manter a perda de controle (lista, nomes), nunca a cena de confusão.",
+    "Comentários de torcedor ('a diretoria some com o dinheiro do Pix') se o tesoureiro for nomeado.",
+    "Voz com 74 palavras + pausas obriga a acelerar (V1/V2), o mesmo problema que segurou a Sócios."
+  ],
+  "argumento_contra_meu_veredito": "Dá para dizer que eu deveria aprovar sem condição: 'pelo celular' é a primeira imagem que o visual vai mostrar (a página do evento, a compra), e a diferença para o Pix fica evidente na tela; 'tesoureiro' é concreto e de arquibancada; 74 palavras ditas com calma dão ~30 s. Mas a mesa de copy julga o texto sem o vídeo, e a objeção escolhida é exatamente 'já vendemos no Pix'. Se a frase não separa o produto do Pix, a peça depende do visual para fazer o trabalho do argumento.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

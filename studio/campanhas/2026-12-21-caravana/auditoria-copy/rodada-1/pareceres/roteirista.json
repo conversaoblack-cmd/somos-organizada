@@ -1,0 +1,105 @@
+{
+  "avaliador": "roteirista",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Aplicar as correções de gancho (ônibus na 1ª frase), batida 2 (lista no grupo, 12 palavras, sujeito na tela), batida 4 (sujeito na tela) e corrigir a contagem real (74 palavras, não 72), fechando em ≤ 72 palavras.",
+  "evidencias_usadas": [
+    "studio/campanhas/2026-12-21-caravana/auditoria-copy/rodada-1/pacote.md",
+    "studio/auditoria/rubrica-copy.md",
+    "studio/auditoria/rubrica.md",
+    "studio/campanhas/2026-12-21-caravana/01-briefing.md",
+    "studio/campanhas/2026-12-21-caravana/03-copy.md",
+    "studio/marca/marca.md",
+    "studio/conhecimento/publico.md",
+    "studio/conhecimento/verdade-do-produto.md",
+    "studio/conhecimento/produto-na-pratica.md",
+    "studio/docs/jurisprudencia-do-dono.md",
+    "studio/campanhas/2026-12-20-socios/referencia-editorial.md",
+    "studio/campanhas/2026-12-20-socios/03-copy.md"
+  ],
+  "notas": {
+    "gancho": 8.8,
+    "clareza": 8.5,
+    "argumento": 9.0,
+    "linguagem": 8.8,
+    "extensao": 7.5
+  },
+  "justificativa": {
+    "gancho": {
+      "natureza": "hipotese",
+      "texto": "Resolve o que segurou a Sócios: número concreto e conta que não fecha (44 lugares × 52 na lista) mais uma pergunta que todo diretor de caravana já ouviu. O loop abre na 1ª frase e fecha na batida 6 (44 vendidos = 44 entraram): payoff entregue, sem promessa vazia.",
+      "por_que_nao_e_10": "Falado, 'Quarenta e quatro lugares' ocupa ~1,3 s sem dizer de quê (lugar no estádio? no ônibus?). O contexto 'ônibus' só chega na batida 2 (~4 s) e a tensão (52) só em ~2 s. Dizer 'Ônibus de quarenta e quatro' põe autorrelevância (diretor de caravana) dentro de 1,5 s e ainda tira uma palavra.",
+      "metrica_que_confirma": "taxa de pulo e retenção nos 3 s (meta do briefing ≥ 60%), comparada com a Sócios em desempenho/registro.md"
+    },
+    "clareza": {
+      "natureza": "execucao",
+      "texto": "Uma ideia por frase na maioria das batidas; sem jargão; a cadeia 'lotou → fecha', 'nome', 'uma vez só', 'conta da torcida', '44 = 44' é seguível.",
+      "por_que_nao_e_10": "No mudo, duas frases de tela ficam sem sujeito: 'Funciona… até a porta do ônibus.' (o quê funciona?) e 'No nome de quem vai.' (o quê?). A voz da batida 2 ('Caderno e Pix no celular do tesoureiro') não aparece escrita. Batidas 2 e 4 têm 13 palavras (acima de ~12)."
+    },
+    "argumento": {
+      "natureza": "execucao",
+      "texto": "Objeção nomeada com respeito ('funcionam… até a porta do ônibus') e derrubada em ordem lógica: excesso de lista → venda fecha ao lotar; porta → nome + uso único; dinheiro no celular → conta da torcida; prova final com os contadores reais da portaria (Vendidos/Entraram). Nenhuma batida sobra.",
+      "por_que_nao_e_10": "A ligação 'quem pagou?' ↔ 'ingresso no nome' fica implícita; e a dor do 'Pix no celular' só é respondida 3 batidas depois. Detalhe de baixa gravidade."
+    },
+    "linguagem": {
+      "natureza": "execucao",
+      "texto": "Fala de arquibancada ('lotou', 'porta do ônibus', 'entra uma vez só'), sem startup nem banco, ritmo de anáfora bom ('Cada… Cada…', '44… 44…').",
+      "por_que_nao_e_10": "'Pix no celular do tesoureiro' somado a 'o dinheiro cai na conta da torcida' pode soar como suspeita sobre o tesoureiro, que é público da peça. 'Caderno' é menos atual que a lista no grupo do WhatsApp, que é exatamente como uma caravana chega a 52 nomes. 'Você só paga quando estiver no ar' tem sujeito ambíguo (aceito na Sócios por memória de série)."
+    },
+    "extensao": {
+      "natureza": "execucao",
+      "texto": "Contagem declarada 72; a real é 74 (batida 2 tem 13 palavras, não 11: Caderno·e·Pix·no·celular·do·tesoureiro·funcionam·até·a·porta·do·ônibus). A 2,3–2,5 palavras/s dá 29,6–32,2 s só de fala, mais as pausas que a própria copy pede (três tempos no gancho, reticências na batida 2, pausa antes do resultado na 6): estimativa de 32–34 s, acima do teto de 30 s do briefing.",
+      "por_que_nao_e_10": "Passa do limite de ~72 palavras e de 30 s sem acelerar a voz, que foi exatamente o que segurou a Sócios (Speed 1,11)."
+    }
+  },
+  "pontos_fortes": [
+    "Gancho com número e conta que não fecha, corrigindo a lição da Sócios (8,8 por gancho sem número).",
+    "Loop aberto no gancho e fechado com o número real da portaria (44 vendidos, 44 entraram): recompensa de memória e ótimo para animar como caminho.",
+    "Objeção do status quo dita com respeito ('funciona… até'), sem rir da torcida nem chamar de amadora.",
+    "Travas ditas com fidelidade: 'no nome de quem vai' + 'uma vez só', sem 'print é barrado'.",
+    "CTA idêntico ao da Sócios, cria memória de série."
+  ],
+  "problemas": [
+    {
+      "descricao": "Contagem errada e peça acima de 30 s: 74 palavras reais (não 72) mais as pausas pedidas pela própria copy.",
+      "gravidade": "media",
+      "criterio": "extensao",
+      "evidencia": "03-copy.md, batida 2 (13 palavras, declarada como 11) e linha 'Contagem'",
+      "correcao": "Aplicar as frases reescritas abaixo: 10 + 12 + 11 + 13 + 8 + 8 + 10 = 72 palavras (ou 71 com o CTA 'Cadastre sua torcida. Só paga quando estiver no ar.'). Medir no tempos.json; se passar de 30 s com Speed ≤ 1,0, cortar 'Agora' da batida 3 antes de acelerar a voz."
+    },
+    {
+      "descricao": "Gancho falado não diz 'ônibus': '44 lugares' fica sem contexto nos primeiros 1,5 s.",
+      "gravidade": "media",
+      "criterio": "gancho",
+      "evidencia": "03-copy.md, batida 1 (0–2 s)",
+      "correcao": "Voz: 'Ônibus de quarenta e quatro. Cinquenta e dois na lista. Quem pagou?' (10 palavras). Tela: 'Ônibus de 44. · 52 na lista. · Quem **pagou?**' (52 em cor de perigo)."
+    },
+    {
+      "descricao": "Batida 2 com 13 palavras, voz não escrita na tela, frase de tela sem sujeito no mudo e risco de soar como suspeita sobre o tesoureiro; 'caderno' menos fiel ao jeito atual (lista no grupo), que é o que gera os 52 nomes.",
+      "gravidade": "media",
+      "criterio": "clareza",
+      "evidencia": "03-copy.md, batida 2",
+      "correcao": "Voz: 'Lista no grupo, Pix no celular. Funciona… até a porta do ônibus.' (12 palavras). Tela: 'Lista no grupo, Pix no celular. · Funciona… até a porta do **ônibus**.'"
+    },
+    {
+      "descricao": "Frase de tela da batida 4 sem sujeito ('No nome de quem vai.'): no mudo não se sabe o que está no nome.",
+      "gravidade": "baixa",
+      "criterio": "clareza",
+      "evidencia": "03-copy.md, batida 4",
+      "correcao": "Tela: 'Cada ingresso no **nome** de quem vai. · Cada QR entra **uma vez só**.' (voz mantida)."
+    },
+    {
+      "descricao": "Destaque de duas palavras na virada ('**44 entraram.**'), contra a regra 1 da referência editorial (uma palavra que muda o sentido).",
+      "gravidade": "baixa",
+      "criterio": "clareza",
+      "evidencia": "03-copy.md, batida 6",
+      "correcao": "Tela: '44 vendidos. · 44 **entraram**.' (o número igual nos dois; o destaque é a palavra que muda)."
+    }
+  ],
+  "riscos": [
+    "Se a voz levar 3 tempos com pausa no gancho, a tensão (52) cai depois de 2 s e a retenção nos 3 s sofre: a tela precisa mostrar 44 e 52 juntos até 1,5 s.",
+    "Sem as correções, a peça repete o problema da Sócios (fala rápida para caber em 30 s).",
+    "Comentários de torcedor lendo 'Pix no celular do tesoureiro' como acusação, caso a frase original fique."
+  ],
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

@@ -1,0 +1,110 @@
+{
+  "avaliador": "produto-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Na produção visual: (1) o evento 'caravana' da gravação tem a Capacidade preenchida (44), porque o campo é opcional ('Capacidade (opcional)', Eventos.tsx:634) e sem ele a venda não fecha; (2) o 44 vendidos / 44 entraram da virada vem de 44 ingressos pagos e 44 leituras reais no ambiente de demonstração (contadores de Portaria.tsx:636-648), nunca número editado na tela; (3) frase de tela da batida 2 com sujeito ('A lista funciona…').",
+  "evidencias_usadas": [
+    "studio/campanhas/2026-12-21-caravana/auditoria-copy/rodada-1/pacote.md",
+    "studio/auditoria/rubrica-copy.md",
+    "studio/auditoria/rubrica.md",
+    "studio/campanhas/2026-12-21-caravana/01-briefing.md",
+    "studio/campanhas/2026-12-21-caravana/03-copy.md",
+    "studio/conhecimento/verdade-do-produto.md",
+    "studio/conhecimento/produto-na-pratica.md",
+    "studio/conhecimento/publico.md",
+    "studio/marca/marca.md",
+    "studio/docs/jurisprudencia-do-dono.md",
+    "studio/campanhas/2026-12-20-socios/referencia-editorial.md",
+    "studio/campanhas/2026-12-20-socios/03-copy.md",
+    "functions/src/api/ingressos.ts:140-250 (capacidade, reserva em transação, CPF diferente por ingresso)",
+    "functions/src/api/ingressos.ts:438-510 (validarEntrada: uso único, entradas += 1)",
+    "functions/src/dominio/processamento.ts:132,304 (vendidos += no pagamento, -= no cancelamento)",
+    "functions/src/api/saas.ts (cobrança começa ao publicar; 1ª fatura em 7 dias)",
+    "web/src/modulos/portaria/Portaria.tsx:594-648 (contadores Liberei agora / Entraram / Vendidos); :370, :776 (confira documento com foto)",
+    "web/src/modulos/admin/Eventos.tsx:80-91, 632-640, 1051 (capacidade opcional, 'Sem limite de lugares')",
+    "web/src/modulos/publico/PaginaEvento.tsx:164 (Esgotado / Últimos N lugares)",
+    "web/src/modulos/publico/CheckoutIngresso.tsx:412 (nominal e intransferível, documento com foto)",
+    "web/src/landing/Landing.tsx (conta da torcida, sem porcentagem, só paga depois de publicar)",
+    "web/src/App.tsx:198 (rota /cadastro)"
+  ],
+  "notas": {
+    "fidelidade": 9.0,
+    "promessa": 9.0,
+    "clareza": 9.0,
+    "cta": 9.0
+  },
+  "justificativa": {
+    "fidelidade": {
+      "natureza": "execucao",
+      "texto": "Conferi as 7 batidas no código. 'Vende pelo celular' (PaginaEvento/CheckoutIngresso, Pix e cartão); 'Lotou, a venda fecha sozinha' (ingressos.ts:213: vendidos + reservados + pedido > capacidade = 'Ingressos esgotados', em transação; PaginaEvento.tsx:164 'Esgotado'); 'no nome de quem vai' (titular com nome e CPF, CPF diferente por ingresso, ingressos.ts:148; 'conferidos na entrada, com documento com foto', CheckoutIngresso.tsx:412); 'cada QR entra uma vez só' (ingressos.ts:496-506, status usado + 'JÁ UTILIZADO'); 'cai na conta da torcida' (Pagar.me da torcida, Landing FAQ); '44 vendidos / 44 entraram' (contadores reais Portaria.tsx:642-647, alimentados por processamento.ts:132 e ingressos.ts:506); 'só paga quando estiver no ar' (saas.ts:12, 1ª fatura 7 dias após publicar). Nenhum 'Comunicável: Não', sem preço, sem 'lucro', sem 'portaria sem internet', sem 'print é barrado'.",
+      "por_que_nao_e_10": "'Lotou, a venda fecha sozinha' só é verdade com a Capacidade preenchida, e o campo é opcional (padrão: 'Sem limite de lugares'). A frase é honesta para quem configura, mas a peça não diz que o diretor põe o número de lugares. Detalhe de baixa gravidade."
+    },
+    "promessa": {
+      "natureza": "hipotese",
+      "texto": "Promessa concreta e verdadeira que cabe numa frase: a conta da caravana fecha (não vende acima do ônibus, cada lugar tem nome, quem pagou é quem entrou). É desejo da diretoria (controle e respeito, publico.md), não feature solta.",
+      "por_que_nao_e_10": "A virada '44 vendidos, 44 entraram' pode soar como garantia de que todo mundo que pagou embarca. O produto mostra os dois contadores, mas não garante que batam (quem falta fica de fora da conta). Como exemplo ilustrado ele é honesto, mas fica perto de virar promessa.",
+      "metrica_que_confirma": "cadastros de torcida em 7 dias ('como conheceu') e cliques no link da bio comparados com a Sócios"
+    },
+    "clareza": {
+      "natureza": "execucao",
+      "texto": "Uma ideia por frase. Dá para seguir no mudo e não tem jargão. O gancho (44 lugares, 52 na lista) e a virada (44 vendidos, 44 entraram) fecham o loop com números que o diretor entende sem explicação.",
+      "por_que_nao_e_10": "No mudo, 'Funciona… até a porta do ônibus' fica sem sujeito: dá para ler como se fosse o sistema que funciona até a porta. E '44 lugares' só ganha o 'ônibus' na batida seguinte."
+    },
+    "cta": {
+      "natureza": "hipotese",
+      "texto": "Um passo só ('Cadastre sua torcida'), com garantia verdadeira (saas.ts: cobrança só ao publicar) e caminho que existe (App.tsx:198 /cadastro; Landing também leva para /cadastro). Repetir o CTA da Sócios cria memória de série.",
+      "por_que_nao_e_10": "Nem a voz nem a tela dizem onde cadastrar: 'link na bio' fica só no post. Quem assiste no mudo e não abre a legenda não sabe o próximo gesto.",
+      "metrica_que_confirma": "cliques no link da bio (≥ 1% do alcance) e cadastros de torcida no período"
+    }
+  },
+  "pontos_fortes": [
+    "Todas as frases faladas têm prova no código, e a peça evita as três armadilhas conhecidas ('portaria sem internet', 'print é barrado', preço de plano).",
+    "A virada usa os rótulos exatos da portaria ('Vendidos', 'Entraram'), o que permite gravar a tela real sem inventar estado.",
+    "'Lotou, a venda fecha' tem a trava mais forte do produto por trás: reserva em transação, que não vende acima nem com compras simultâneas.",
+    "'No nome de quem vai' + 'uma vez só' são as duas travas reais, sem exagero."
+  ],
+  "problemas": [
+    {
+      "descricao": "No mudo, a frase de tela da batida 2 fica sem sujeito: 'Funciona… até a porta do ônibus.' pode ser lida como se o sistema funcionasse só até a porta.",
+      "gravidade": "baixa",
+      "criterio": "clareza",
+      "evidencia": "03-copy.md, batida 2, coluna 'Frase de tela'",
+      "correcao": "Frase de tela: 'A lista funciona… até a porta do **ônibus**.' (a narração continua igual)"
+    },
+    {
+      "descricao": "'Lotou, a venda fecha sozinha' depende da Capacidade, que é opcional no cadastro do evento ('Deixe vazio para vendas sem limite.', Eventos.tsx:639). A frase está certa, mas o post não diz que é o diretor quem define o número de lugares.",
+      "gravidade": "baixa",
+      "criterio": "fidelidade",
+      "evidencia": "web/src/modulos/admin/Eventos.tsx:634-639; functions/src/api/ingressos.ts:213",
+      "correcao": "Post: 'Você põe quantos lugares tem o ônibus e, quando lota, a venda fecha sozinha.' (a narração fica como está). Na gravação, o evento precisa estar com Capacidade = 44."
+    },
+    {
+      "descricao": "Os números da virada (44/44) precisam ser estado real do produto. Contador editado ou sobreposto à tela seria 'número que o produto não mostraria'.",
+      "gravidade": "media",
+      "criterio": "fidelidade",
+      "evidencia": "Portaria.tsx:594-596 e 642-647 (entradas e vendidos vêm do documento do evento)",
+      "correcao": "Na semente de gravação: evento 'Caravana' com capacidade 44, 44 ingressos pagos e 44 leituras pela portaria (validarEntrada), e só então gravar a tela da Portaria."
+    },
+    {
+      "descricao": "O CTA não diz onde cadastrar no vídeo. Quem assiste no mudo vê 'Cadastre sua torcida' sem o próximo gesto.",
+      "gravidade": "baixa",
+      "criterio": "cta",
+      "evidencia": "03-copy.md, batida 7",
+      "correcao": "Frase de tela: 'Cadastre sua **torcida**: link na bio.' (a voz fica igual; +3 palavras só na tela)"
+    },
+    {
+      "descricao": "Logo depois de 'a Somos não fica com porcentagem das vendas', o post não fala da taxa de serviço de 10% paga pelo torcedor. 'Taxa escondida' é o que afasta o público, e quem conhece o produto pode questionar nos comentários.",
+      "gravidade": "baixa",
+      "criterio": "fidelidade",
+      "evidencia": "03-copy.md, texto do post; verdade-do-produto.md (linha da taxa de 10%)",
+      "correcao": "Post: 'O dinheiro cai direto na conta da torcida; a Somos não fica com porcentagem das vendas. A taxa de serviço de 10% é paga pelo torcedor, aparece antes de pagar e fica com a torcida.'"
+    }
+  ],
+  "riscos": [
+    "Na direção visual, ninguém pode sugerir que a leitura na porta do ônibus funciona sem sinal: a portaria precisa de internet (Portaria.tsx, SEM CONEXÃO). Se for falar de offline, só com a frase exata: 'o QR aparece no celular do torcedor mesmo sem internet'.",
+    "Comentário de torcedor: '44 entraram' com gente que não apareceu. O contador mostra a verdade; a peça não deve prometer que os números sempre batem.",
+    "Com evento de subsede, o valor do ingresso vai para a conta da subsede (e a taxa para a torcida). 'Cai na conta da torcida' continua verdade no sentido amplo, mas a tela gravada deve ser de evento da sede principal para não gerar dúvida."
+  ],
+  "argumento_contra_meu_veredito": "Dá para defender um 8,5 em fidelidade: a frase 'Lotou, a venda fecha sozinha' é falada sem condição e o padrão do produto é 'sem limite'. Uma diretoria que cria a caravana sem preencher Capacidade vende 52 para 44 lugares, que é exatamente a dor do gancho. Não rebaixei porque o produto pede a capacidade na tela de criação, o tour destaca o campo (data-tour='evento-capacidade') e a correção no post fecha a lacuna.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}
