@@ -1,7 +1,7 @@
 1  10  Sócio atrasou a mensalidade. Quem da sua diretoria vai cobrar?
 2   8  Cobrar parceiro é o pior trabalho da diretoria.
 3   6  O lembrete vai sozinho pro sócio.
-4  19  Atrasou, a carteirinha vence e o desconto no ingresso pausa. Pagou no Pix, carteirinha e desconto voltam na hora.
+4  21  Atrasou, a carteirinha vence e o desconto no ingresso pausa. Pagou no Pix, a carteirinha e o desconto voltam na hora.
 5  11  Quem cobra é o sistema. A diretoria continua parceira do sócio.
 6  13  Cadastre sua torcida antes da temporada. Você só paga quando estiver no ar.
-total 67
+total 69
