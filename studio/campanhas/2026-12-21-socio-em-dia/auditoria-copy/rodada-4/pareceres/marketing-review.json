@@ -1,0 +1,98 @@
+{
+  "avaliador": "marketing-review",
+  "veredito": "APROVA",
+  "evidencias_usadas": [
+    "studio/campanhas/2026-12-21-socio-em-dia/auditoria-copy/rodada-4/pacote.md",
+    "studio/campanhas/2026-12-21-socio-em-dia/03-copy.md (v4, tabelas 'v2 -> v3' e 'v3 -> v4' no topo)",
+    "studio/campanhas/2026-12-21-socio-em-dia/contagem.txt",
+    "studio/auditoria/rubrica-copy.md, studio/auditoria/rubrica.md, 01-briefing.md, marca.md, publico.md, verdade-do-produto.md, produto-na-pratica.md, jurisprudencia-do-dono.md, referencia-editorial.md, 2026-12-20-socios/03-copy.md (lidos na rodada 1, sem mudança)",
+    "web/src/modulos/conta/Carteirinha.tsx:600-619, 686-698, 755-772 e functions/src/api/ingressos.ts:158-160 (conferidos na rodada 3: carteirinha 'Vencida', QR sai do aparelho, preço de sócio negado; lista de benefícios continua com check)",
+    "functions/src/api/agendados.ts:1,140-185 (conferido na rodada 2: lembrete Pix e aviso de cartão recusado automáticos, sem ação da diretoria)"
+  ],
+  "notas": {
+    "objetivo": 9.0,
+    "gancho": 9.0,
+    "argumento": 9.0,
+    "promessa": 9.0,
+    "clareza": 9.0,
+    "extensao": 9.0,
+    "cta": 9.0
+  },
+  "justificativa": {
+    "objetivo": {
+      "natureza": "hipotese",
+      "texto": "Derruba a objeção do briefing de ponta a ponta e termina no desejo do público (respeito e tempo): a diretoria não cobra e continua parceira do sócio. 'Antes da temporada' dá o porquê de agora em dezembro. O post acrescenta o painel como opção ('quando quiser conferir'), sem virar tarefa.",
+      "por_que_nao_e_10": "A hipótese da dor social ainda não tem dado, e o benefício do preço de sócio pesa menos até o primeiro jogo do ano (só o CTA compensa).",
+      "metrica_que_confirma": "cadastros de torcida em 7 dias e toques na bio por alcance, comparados com a Sócios (desempenho/registro.md)"
+    },
+    "gancho": {
+      "natureza": "hipotese",
+      "texto": "Sem mudança e forte: número, perda e pergunta de diretoria em 7 palavras; '300 sócios. 80 atrasados.' juntas no 1º quadro entregam a tensão no mudo em 0 s. Cada frase se entende sozinha. A virada agora responde com as mesmas palavras ('Quem vai cobrar?' -> 'Quem cobra é o sistema').",
+      "por_que_nao_e_10": "Na voz a pergunta chega perto dos 3 s; '300' pode soar grande para torcida pequena.",
+      "metrica_que_confirma": "taxa de pulo e retenção nos 3 s (meta >= 60%); abaixo de 50% derruba"
+    },
+    "argumento": {
+      "natureza": "execucao",
+      "texto": "Ordem do tempo: lembrete pro sócio -> carteirinha avisa -> benefícios pausam -> Pix devolve tudo -> ninguém da diretoria manda mensagem -> quem cobra é o sistema, a diretoria continua parceira. Fecha os dois laços (gancho e 'Cobrar parceiro' do bloco 2) com frases concretas.",
+      "por_que_nao_e_10": "Os blocos 5 e 6 dizem quase a mesma coisa duas vezes ('ninguém da diretoria precisa mandar mensagem cobrando' e 'quem cobra é o sistema'); a repetição reforça a virada, mas gasta 7 palavras numa peça no teto."
+    },
+    "promessa": {
+      "natureza": "execucao",
+      "texto": "Desejável, concreta e numa frase: quem cobra é o sistema e a diretoria continua parceira do sócio. 'Precisa' (bloco 5) é exato: no fluxo de renovação nada exige ação da diretoria. Não promete adimplência total.",
+      "por_que_nao_e_10": "'Tudo volta na hora' é um pouco mais largo que o produto (o que volta é a validade da carteirinha e o preço de sócio, 'normalmente em segundos'); o post corrige com o 'normalmente'. No post, 'dá tempo de os sócios aderirem antes do primeiro jogo' depende da aprovação do cadastro e da conta Pagar.me."
+    },
+    "clareza": {
+      "natureza": "execucao",
+      "texto": "Pelo teste do dono, todas as frases se entendem sozinhas, faladas e no mudo: 'Atrasou, os benefícios de sócio pausam', 'Pagou no Pix, tudo volta na hora', 'Ninguém da diretoria precisa mandar mensagem cobrando', 'Quem cobra é o sistema', 'A diretoria continua parceira do sócio'. Nenhuma depende de pontuação para virar o sentido; uma palavra destacada por frase.",
+      "por_que_nao_e_10": "'Sistema' na arquibancada também é gíria para polícia/Estado; o contexto resolve, mas a palavra é a mais fria da peça e é o destaque da virada."
+    },
+    "extensao": {
+      "natureza": "execucao",
+      "texto": "Contei à mão: 7+8+12+13+7+11+13 = 71, dentro de <= ~72. Corte de reserva definido ('de sócio' no bloco 4), sem acelerar a voz.",
+      "por_que_nao_e_10": "Folga de 1 palavra: com as pausas das 7 batidas o take tende a 30-31 s; medir em tempos.json."
+    },
+    "cta": {
+      "natureza": "hipotese",
+      "texto": "Um passo, garantia verdadeira ('só paga quando estiver no ar'), sem preço, link na bio -> /cadastro (endereço no post); 'antes da temporada' na voz e na tela.",
+      "por_que_nao_e_10": "Três linhas de tela no fecho (CTA, 'Link na bio', garantia) disputam com a assinatura; a direção visual precisa dar um foco por vez (H1).",
+      "metrica_que_confirma": "toques no link da bio >= 1% do alcance e cadastros novos em 7 dias"
+    }
+  },
+  "pontos_fortes": [
+    "Virada concreta e sem truque de pontuação: 'Quem cobra é o sistema. A diretoria continua parceira do sócio.' responde ao gancho e ao bloco 2.",
+    "Bloco 5 diz o ganho como ausência de trabalho, em palavra de diretoria ('mandar mensagem cobrando').",
+    "'Benefícios de sócio pausam' e 'tudo volta' resolvem a confusão com o preço da mensalidade apontada pelo dono.",
+    "Sem preço, sem 'lucro', sem promessa de adimplência total; post coerente, com 'normalmente em segundos', números de exemplo e endereço do cadastro."
+  ],
+  "problemas": [
+    {
+      "descricao": "Blocos 5 e 6 repetem a ideia 'a diretoria não cobra'; com a peça em 71 palavras, a repetição custa folga para as pausas.",
+      "gravidade": "baixa",
+      "criterio": "argumento",
+      "evidencia": "03-copy.md v4, blocos 5 e 6; contagem.txt (71)",
+      "correcao": "Só se o take passar de 30 s, em vez de cortar 'de sócio': bloco 5 'Ninguém da diretoria manda mensagem cobrando.' (6 palavras; total 70). Tela: '**Ninguém** da diretoria manda mensagem cobrando.'"
+    },
+    {
+      "descricao": "'Tudo volta na hora' é absoluto diante do 'normalmente em segundos' do produto.",
+      "gravidade": "baixa",
+      "criterio": "promessa",
+      "evidencia": "03-copy.md v4, bloco 4; Carteirinha.tsx:696",
+      "correcao": "Manter a voz (frase aprovada e verdadeira para o Pix, que o produto chama de 'Aprovação na hora'); na gravação, mostrar a volta real ('Preço de sócio liberado') sem cortar o tempo de confirmação para parecer instantâneo."
+    },
+    {
+      "descricao": "No post, 'dá tempo de os sócios aderirem antes do primeiro jogo' soa como prazo garantido, mas depende da análise do cadastro (vídeo de verificação) e da conta de pagamentos.",
+      "gravidade": "baixa",
+      "criterio": "promessa",
+      "evidencia": "03-copy.md v4, texto do post, parágrafo do CTA",
+      "correcao": "Post: 'Cadastre sua torcida antes da temporada: do cadastro à primeira venda são 4 passos, para os sócios aderirem antes do primeiro jogo. Link na bio (somosorganizada.com.br/cadastro).'"
+    }
+  ],
+  "riscos": [
+    "'Sistema' como gíria de polícia/Estado: o contexto resolve; na imagem, nada de máquina fria cobrando (condição já anotada no 03-copy.md).",
+    "Take acima de 30 s com 71 palavras: medir em tempos.json antes de cortar.",
+    "Lista de benefícios com check na carteirinha vencida desmentiria 'pausam'; manter fora do quadro (condição já anotada).",
+    "'300 sócios' pode afastar torcida pequena; a retenção nos 3 s confirma ou derruba."
+  ],
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

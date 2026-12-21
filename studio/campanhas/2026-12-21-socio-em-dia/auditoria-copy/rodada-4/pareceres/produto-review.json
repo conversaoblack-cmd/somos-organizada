@@ -1,0 +1,99 @@
+{
+  "avaliador": "produto-review",
+  "veredito": "APROVA",
+  "evidencias_usadas": [
+    "studio/campanhas/2026-12-21-socio-em-dia/auditoria-copy/rodada-4/pacote.md",
+    "studio/campanhas/2026-12-21-socio-em-dia/03-copy.md (v4)",
+    "studio/auditoria/rubrica-copy.md",
+    "studio/auditoria/rubrica.md",
+    "studio/campanhas/2026-12-21-socio-em-dia/01-briefing.md",
+    "studio/marca/marca.md",
+    "studio/conhecimento/publico.md",
+    "studio/conhecimento/verdade-do-produto.md",
+    "studio/conhecimento/produto-na-pratica.md",
+    "studio/docs/jurisprudencia-do-dono.md",
+    "studio/campanhas/2026-12-20-socios/referencia-editorial.md",
+    "studio/campanhas/2026-12-20-socios/03-copy.md",
+    "functions/src/api/agendados.ts:110-221 (Pix gerado e lembrete por e-mail; cartão cobrado no vencimento, retentativa até 15 dias, para na recusa definitiva; inadimplente após 5 dias)",
+    "functions/src/email/avisos.ts:72-92",
+    "functions/src/api/socios.ts:308-330 (pagarMensalidade: o próprio sócio gera o Pix; só suspenso/cancelado pela diretoria precisa falar com ela), 358-367",
+    "functions/src/dominio/processamento.ts:52-62 (inadimplente -> ativo ao pagar, sem aprovação), 155-204 (validade a partir de hoje)",
+    "functions/src/api/ingressos.ts:158-162, 316-320 (preço de sócio só com ativo + validade em dia)",
+    "web/src/modulos/conta/Carteirinha.tsx:35-52, 165-324 (carimbo 'Vencida'/'Mensalidade atrasada', cinza, QR trancado 'O QR fica disponível com a mensalidade em dia'), 457-470, 686-698 ('normalmente em segundos'), 746-772 (lista de benefícios sempre com check)",
+    "web/src/modulos/conta/comum.tsx:48-62",
+    "web/src/modulos/admin/Planos.tsx:42-58 (benefícios em texto livre)",
+    "web/src/modulos/admin/Socios.tsx:28, 174-330 e web/src/lib/formatos.ts:132-139 (pílulas 'Ativo'/'Inadimplente', 'Válido até')",
+    "web/src/landing/Landing.tsx:33, 337, 522, 528 ('Do cadastro à primeira venda em 4 passos'; aprovação 'normalmente em até 1 dia útil'; Pix 'aprovado na hora')",
+    "web/src/modulos/admin/recebedor.tsx:8 (Pagar.me analisa a conta: 'algumas horas a 2 dias úteis')",
+    "web/src/modulos/inicio/Cadastro.tsx:1159 (vídeo conferido em até 1 dia útil)",
+    "functions/src/api/saas.ts:9-14, 271-279",
+    "web/src/App.tsx:198 (rota /cadastro)"
+  ],
+  "notas": {
+    "fidelidade": 9.0,
+    "promessa": 9.0,
+    "clareza": 9.0,
+    "cta": 9.0
+  },
+  "justificativa": {
+    "fidelidade": {
+      "natureza": "execucao",
+      "texto": "As três frases novas são verdade no código. 'Pagou no Pix, tudo volta na hora': o pagamento devolve status ativo e validade a partir de hoje (processamento.ts:57-58,161), o que libera de novo o preço de sócio no servidor e a carteirinha (cor, QR, tela cheia); 'na hora' é o mesmo arredondamento que o produto usa ('aprovado na hora' na landing, 'normalmente em segundos' na carteirinha). 'Ninguém da diretoria precisa mandar mensagem cobrando': lembrete, cobrança no cartão, retentativa, aviso de recusa, inadimplência, o Pix gerado pelo próprio sócio e a volta não têm passo da diretoria (só suspenso/cancelado PELA diretoria exige falar com ela, fora deste fluxo). 'Quem cobra é o sistema': o sistema gera a cobrança Pix, cobra o cartão salvo e manda os e-mails. Post: o painel mostra de fato 'Ativo' e 'Inadimplente'; '4 passos' é a frase da landing (Landing.tsx:528).",
+      "por_que_nao_e_10": "Restam detalhes de baixa gravidade: (1) 'os benefícios de sócio pausam' generaliza: o sistema pausa o preço de sócio e a carteirinha; os benefícios em texto livre do plano (prioridade em caravana, voto, kit) só pausam se alguém conferir a carteirinha, e a lista do plano continua com check na carteirinha vencida (já anotado como dívida; a gravação deixa a lista fora do quadro); (2) no post, 'dá tempo de os sócios aderirem antes do primeiro jogo' é uma garantia de prazo que o produto não controla (aprovação ~1 dia útil, análise da Pagar.me de horas a 2 dias úteis, recesso de fim de ano); (3) no post, 'quem está ativo' inclui quem venceu e está nos 5 dias de carência."
+    },
+    "promessa": {
+      "natureza": "hipotese",
+      "texto": "'Quem cobra é o sistema. A diretoria continua parceira do sócio.' é a promessa da peça numa linha: desejável (a diretoria sai do papel de cobradora sem perder a relação), concreta e verdadeira. 'Ninguém da diretoria precisa mandar mensagem cobrando' é o ganho que a diretoria sente. Não promete que todo mundo paga.",
+      "por_que_nao_e_10": "A alavanca 'benefícios pausam' pesa na medida em que a torcida usa preço de sócio em evento e confere a carteirinha; e a base antiga precisa se associar pela página (o post já diz). Detalhes, não falhas.",
+      "metrica_que_confirma": "cadastros de torcida em 7 dias; comentários 'e os sócios que já tenho?' ou 'o sistema bloqueia o kit?' derrubam"
+    },
+    "clareza": {
+      "natureza": "execucao",
+      "texto": "Pelo critério do dono, cada frase se entende sozinha, falada e no mudo: 'Atrasou, os benefícios de sócio pausam.' / 'Pagou no Pix, tudo volta na hora.' / 'Ninguém da diretoria precisa mandar mensagem cobrando.' / 'Quem cobra é o sistema.' / 'A diretoria continua parceira do sócio.' Nenhuma depende de pontuação ou da frase anterior para fazer sentido; a virada repete as palavras do gancho ('Quem vai cobrar?' -> 'Quem cobra é o sistema'). Um diretor que não é de tecnologia segue sem esforço.",
+      "por_que_nao_e_10": "'Tudo volta' ainda é um pouco vago no mudo (tudo o quê?), embora a frase anterior e a cena com 'Preço de sócio liberado' resolvam; e o bloco 3 junta duas ideias numa fala (lembrete + carteirinha), separadas na tela."
+    },
+    "cta": {
+      "natureza": "hipotese",
+      "texto": "Um passo, voz e tela iguais ('Cadastre sua torcida antes da temporada' + 'Link na bio'), endereço /cadastro no post, garantia verdadeira ('só paga quando estiver no ar': cobrança começa ao publicar, 1ª fatura em 7 dias), e o post agora dá o caminho curto ('4 passos', frase da própria landing) e o teste grátis em modo demonstração.",
+      "por_que_nao_e_10": "'Dá tempo de os sócios aderirem antes do primeiro jogo' afirma um prazo que depende da aprovação da equipe, da análise da Pagar.me e da própria diretoria; melhor dizer o caminho que existe (montar tudo em modo demonstração enquanto isso) do que garantir o prazo.",
+      "metrica_que_confirma": "cliques no link da bio (>= 1% do alcance) e cadastros de torcida em 7 dias, comparados com a Sócios"
+    }
+  },
+  "pontos_fortes": [
+    "As frases novas foram conferidas no código e nenhuma cria afirmação falsa; 'Ninguém da diretoria precisa mandar mensagem cobrando' é verdade literal em todo o fluxo de atraso e volta.",
+    "A virada responde o gancho com as mesmas palavras e se entende sozinha, sem riscado e sem pontuação mudando o sentido.",
+    "'Pagou no Pix, tudo volta na hora' tem prova na tela real: carteirinha sai do cinza, QR destrava e o checkout mostra 'Preço de sócio liberado'.",
+    "Post usa os rótulos reais do painel ('ativo', 'inadimplente') e uma frase que a landing já usa ('4 passos')."
+  ],
+  "problemas": [
+    {
+      "descricao": "No post, 'dá tempo de os sócios aderirem antes do primeiro jogo' garante um prazo que o produto não controla.",
+      "gravidade": "baixa",
+      "criterio": "cta",
+      "evidencia": "03-copy.md v4, post, 3º parágrafo; Landing.tsx:522 (aprovação 'normalmente em até 1 dia útil'); recebedor.tsx:8 (Pagar.me 'algumas horas a 2 dias úteis')",
+      "correcao": "Post: 'Cadastre sua torcida antes da temporada: do cadastro à primeira venda são 4 passos, e enquanto a conta é aprovada você já monta tudo em modo demonstração. Link na bio (somosorganizada.com.br/cadastro). Mensalidade fixa, e você só paga quando estiver no ar.'"
+    },
+    {
+      "descricao": "No post, 'o painel mostra quem está ativo e quem está inadimplente': nos 5 dias de carência quem venceu ainda aparece 'Ativo'.",
+      "gravidade": "baixa",
+      "criterio": "fidelidade",
+      "evidencia": "agendados.ts:193-213 (inadimplente só após a carência); Socios.tsx:259-295 (coluna 'Válido até')",
+      "correcao": "Post: 'Quando quiser conferir, o painel mostra a situação e a validade de cada sócio.'"
+    },
+    {
+      "descricao": "'Tudo volta' é um pouco vago no mudo.",
+      "gravidade": "baixa",
+      "criterio": "clareza",
+      "evidencia": "03-copy.md v4, bloco 4 (tela)",
+      "correcao": "Manter a voz. Condição de gravação: a frase 'Pagou no Pix, tudo **volta** na hora.' entra sobre a carteirinha saindo do cinza (carimbo some, QR destrava) seguida do 'Preço de sócio liberado' real (CheckoutIngresso.tsx:347), para o 'tudo' ter objeto na tela."
+    }
+  ],
+  "riscos": [
+    "Gravação: a lista 'Seu plano' da carteirinha vencida (com check) fica fora do quadro, senão desmente 'benefícios pausam'.",
+    "Rótulos reais: carteirinha 'Vencida' (ativo vencido) x 'Mensalidade atrasada' (inadimplente); painel 'Ativo'/'Inadimplente'/'Válido até'; com Pix em aberto o botão é 'Ver cobrança em aberto'.",
+    "'Sistema' tem leitura de gíria (polícia/Estado) na arquibancada; o contexto resolve, a imagem não pode ser fria.",
+    "Pergunta previsível: 'o sistema bloqueia o kit/voto?'. Resposta honesta: bloqueia o preço de sócio e a carteirinha, que é a prova de sócio."
+  ],
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

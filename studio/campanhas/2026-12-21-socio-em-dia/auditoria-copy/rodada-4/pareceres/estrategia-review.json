@@ -1,0 +1,81 @@
+{
+  "avaliador": "estrategia-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "No post, trocar o 'dá tempo de os sócios aderirem antes do primeiro jogo' por uma frase que não garanta prazo. Entre o cadastro e a publicação há vídeo de verificação, aprovação (~1 dia útil) e a conta Pagar.me, e o ritmo depende da torcida. Nenhuma razão de veto: não há verba paga, e o público é a diretoria.",
+  "evidencias_usadas": [
+    "studio/campanhas/2026-12-21-socio-em-dia/auditoria-copy/rodada-4/pacote.md",
+    "studio/campanhas/2026-12-21-socio-em-dia/03-copy.md (v4)",
+    "studio/auditoria/rubrica-copy.md e studio/auditoria/rubrica.md (lidas na rodada 1; mesma versão)",
+    "studio/campanhas/2026-12-21-socio-em-dia/01-briefing.md (lido na rodada 1)",
+    "studio/marca/marca.md, studio/conhecimento/publico.md, studio/conhecimento/verdade-do-produto.md, studio/conhecimento/produto-na-pratica.md, studio/docs/jurisprudencia-do-dono.md, studio/campanhas/2026-12-20-socios/referencia-editorial.md, studio/campanhas/2026-12-20-socios/03-copy.md (lidos na rodada 1)",
+    "web/src/modulos/conta/Carteirinha.tsx (600-772, lido na rodada 3: vencida = aviso + Pix, QR sai do aparelho, lista de benefícios segue com check)",
+    "functions/src/api/ingressos.ts (160, 318) e functions/src/api/agendados.ts (115-214), lidos na rodada 1",
+    "Contagem conferida à mão: 7+8+12+13+7+11+13 = 71"
+  ],
+  "notas": {"objetivo": 9.0, "argumento": 9.0, "promessa": 9.0, "cta": 9.0},
+  "justificativa": {
+    "objetivo": {
+      "natureza": "hipotese",
+      "texto": "Tipo F+D bate com a ação (cadastro de torcida). Os quatro pontos do objetivo estão cobertos: lembrete automático, benefícios pausados no atraso, volta ao pagar no Pix, e a diretoria sem cobrar. O painel agora está no post ('Quando quiser conferir, o painel mostra quem está ativo e quem está inadimplente'). A dor social do briefing é dita de forma concreta ('Ninguém da diretoria precisa mandar mensagem cobrando') e o ganho emocional fecha a peça ('A diretoria continua parceira do sócio'). Fala com quem decide.",
+      "por_que_nao_e_10": "O gancho '300 sócios' ainda pressupõe uma base de sócios formada (baixa). 'Sistema' é genérico e, na arquibancada, também é gíria para polícia/Estado; a direção visual precisa dar dono à palavra (marca logo depois).",
+      "metrica_que_confirma": "Cadastros de torcida em 7 dias e toques na bio ≥ 1% do alcance, comparados com a Sócios. A proporção de respostas de diretoria ao comentário fixado confirma o público."
+    },
+    "argumento": {
+      "natureza": "hipotese",
+      "texto": "Ordem na linha do tempo e sem salto: lembrete → carteirinha avisa → benefícios pausam → paga e tudo volta → ninguém da diretoria cobra → quem cobra é o sistema, e a diretoria continua parceira → CTA. 'Quem cobra é o sistema' responde ao 'Quem vai cobrar?' com as mesmas palavras. 'A diretoria continua parceira do sócio' fecha o 'Cobrar parceiro' do bloco 2 dizendo o que a diretoria protege, e se entende sozinha, que era o critério do dono.",
+      "por_que_nao_e_10": "O bloco 5 ('Ninguém da diretoria precisa mandar mensagem cobrando') e a 1ª frase da virada ('Quem cobra é o sistema') dizem quase a mesma coisa em sequência: a virada perde um pouco do efeito de revelação. Baixa gravidade: a repetição também ajuda quem chega no meio.",
+      "metrica_que_confirma": "Retenção média ≥ 50% e curva sem queda entre 18 e 25 s (blocos 5–6)."
+    },
+    "promessa": {
+      "natureza": "hipotese",
+      "texto": "Promessa numa frase, desejável e verdadeira no fluxo de atraso: ninguém da diretoria precisa cobrar, porque lembrete, cobrança, aviso e volta são automáticos (agendados.ts, Carteirinha.tsx). 'Benefícios de sócio' resolve a leitura de 'preço da mensalidade'. A condição de gravação já tira do quadro a lista de benefícios com check, que desmentiria a fala. Não promete adimplência total.",
+      "por_que_nao_e_10": "O post agora promete prazo: 'dá tempo de os sócios aderirem antes do primeiro jogo'. Isso depende do vídeo de verificação, da aprovação (~1 dia útil), da conta Pagar.me e da própria diretoria. 'Os benefícios pausam' continua mais amplo do que o sistema trava (preço de sócio e carteirinha), mas a condição visual cobre isso.",
+      "metrica_que_confirma": "Ausência de comentários contestando ('o desconto no parceiro continua', 'não deu tempo'); salvamentos por alcance acima dos da Sócios."
+    },
+    "cta": {
+      "natureza": "hipotese",
+      "texto": "Um passo, oferta verdadeira e garantia ('só paga quando estiver no ar': saas.ts). Motivo para agir já ('antes da temporada') na voz e na tela, 'link na bio' na tela, e no post o endereço do cadastro, os 4 passos do site e o modo demonstração grátis.",
+      "por_que_nao_e_10": "A urgência tem prazo de validade (até a estreia dos estaduais). O 'dá tempo' do post transforma a urgência em garantia de prazo (ver promessa).",
+      "metrica_que_confirma": "Toques na bio / alcance ≥ 1% e cadastros de torcida em 7 dias, acima dos da Sócios."
+    }
+  },
+  "pontos_fortes": [
+    "'A diretoria continua parceira do sócio' é o melhor fechamento emocional das quatro versões: diz o ganho social, que é a hipótese do briefing, sem slogan.",
+    "Cada frase se entende sozinha, falada e no mudo (critério do dono), sem depender de pontuação.",
+    "O painel voltou pelo post, sem a voz sugerir que a diretoria tem de 'ficar acompanhando'.",
+    "71 palavras, com corte previsto ('de sócio') se o take passar de 30 s, sem acelerar a voz.",
+    "Sem verba paga, sem preço, sem 'lucro', sem chamar sócio de caloteiro; custo de produção baixo (molde da Sócios)."
+  ],
+  "problemas": [
+    {
+      "descricao": "O post garante prazo ('dá tempo de os sócios aderirem antes do primeiro jogo'), e isso depende do vídeo de verificação, da aprovação, da conta Pagar.me e da diretoria.",
+      "gravidade": "baixa",
+      "criterio": "promessa",
+      "evidencia": "Texto do post em 03-copy.md v4 (parágrafo do CTA); produto-na-pratica.md (cadastro com vídeo obrigatório, aprovação em ~1 dia útil, 'Conecte a conta da torcida (Pagar.me)' antes de publicar)",
+      "correcao": "Post: 'Cadastre sua torcida antes da temporada: do cadastro à primeira venda são 4 passos, e começando agora seus sócios podem aderir antes do primeiro jogo.'"
+    },
+    {
+      "descricao": "O bloco 5 e a 1ª frase da virada dizem quase o mesmo em sequência ('ninguém da diretoria cobra' / 'quem cobra é o sistema'), o que tira força de revelação da virada.",
+      "gravidade": "baixa",
+      "criterio": "argumento",
+      "evidencia": "blocos 5 e 6 de 03-copy.md v4",
+      "correcao": "Opcional, sem mudar a voz: na tela do bloco 6, a frase 'Quem cobra é o **sistema**.' entra no lugar da frase do bloco 5 (mesma posição, troca de palavra destacada 'Ninguém' → 'sistema'), para a virada ser lida como resposta e não como repetição."
+    },
+    {
+      "descricao": "A seção 'A ideia em uma linha' ainda traz a virada da v3 ('a parceria fica com a torcida'), que a mesa e o dono já trocaram. Quem ler o documento na direção visual pode puxar a frase errada.",
+      "gravidade": "cosmética",
+      "criterio": "argumento",
+      "evidencia": "03-copy.md v4, 'A ideia em uma linha'",
+      "correcao": "'Ninguém da diretoria precisa cobrar sócio: o lembrete vai sozinho, os benefícios pausam quando atrasa e voltam quando paga. Quem cobra é o sistema; a diretoria continua parceira do sócio.'"
+    }
+  ],
+  "riscos": [
+    "'Sistema' como gíria de arquibancada (polícia/Estado) e como palavra genérica de 'app': a marca precisa entrar logo depois da virada e a imagem não pode ser de máquina fria cobrando (condição já anotada).",
+    "'Antes da temporada' envelhece em ~3 semanas: publicar logo e não impulsionar nem republicar depois da estreia dos estaduais sem trocar o CTA.",
+    "O gancho com 300 sócios pode afastar a torcida que ainda não tem programa de sócio. Se a retenção nos 3 s vier boa e os cadastros abaixo dos da Sócios, a causa provável é essa.",
+    "Fora da peça, o funil passa por vídeo de verificação e aprovação: quem chega com a urgência da temporada tem pressa, e vale a equipe aprovar rápido nesse período.",
+    "O registro de desempenho está vazio: registrar a Sócios e esta peça, com pelo menos 5 a 7 dias entre elas, para testar a hipótese da dor social."
+  ],
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

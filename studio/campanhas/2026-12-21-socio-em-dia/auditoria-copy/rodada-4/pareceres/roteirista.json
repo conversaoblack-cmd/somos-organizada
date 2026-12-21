@@ -1,0 +1,91 @@
+{
+  "avaliador": "roteirista",
+  "veredito": "APROVA",
+  "evidencias_usadas": [
+    "studio/campanhas/2026-12-21-socio-em-dia/auditoria-copy/rodada-4/pacote.md",
+    "studio/campanhas/2026-12-21-socio-em-dia/03-copy.md (v4)",
+    "studio/campanhas/2026-12-21-socio-em-dia/contagem.txt",
+    "studio/auditoria/rubrica-copy.md (lido na rodada 1)",
+    "studio/auditoria/rubrica.md (lido na rodada 1)",
+    "studio/campanhas/2026-12-21-socio-em-dia/01-briefing.md (lido na rodada 1)",
+    "studio/marca/marca.md (lido na rodada 1)",
+    "studio/conhecimento/publico.md (lido na rodada 1)",
+    "studio/conhecimento/verdade-do-produto.md (lido na rodada 1)",
+    "studio/conhecimento/produto-na-pratica.md (lido na rodada 1)",
+    "studio/docs/jurisprudencia-do-dono.md (lido na rodada 1)",
+    "studio/campanhas/2026-12-20-socios/referencia-editorial.md (lido na rodada 1)",
+    "studio/campanhas/2026-12-20-socios/03-copy.md (lido na rodada 1)"
+  ],
+  "notas": {
+    "gancho": 9.0,
+    "clareza": 9.0,
+    "argumento": 9.0,
+    "linguagem": 9.0,
+    "extensao": 9.0
+  },
+  "justificativa": {
+    "gancho": {
+      "natureza": "hipotese",
+      "texto": "Na voz, o número e a perda chegam em cerca de 2 s; na tela, '300 sócios. **80** atrasados.' aparece junto desde o 1º quadro. Cada frase se entende sozinha. O payoff agora é literal e com as mesmas palavras: 'Quem vai cobrar?' → 'Quem cobra é o sistema.' O loop aberto fecha de forma explícita.",
+      "por_que_nao_e_10": "Falta autorrelevância ('sua'). Na voz, o primeiro 1,5 s é o neutro 'Trezentos sócios'.",
+      "metrica_que_confirma": "Taxa de pulo e retenção nos 3 s (meta ≥ 60%) contra a Sócios em desempenho/registro.md; retenção média até a virada (~22 s), para medir se o loop segura."
+    },
+    "clareza": {
+      "natureza": "execucao",
+      "texto": "Pelo critério do dono, cada frase se entende sozinha, falada e no mudo. 'Atrasou, os benefícios de sócio pausam.' deixa claro que é o benefício, não a mensalidade. 'Pagou no Pix, tudo volta na hora.' tem sujeito. 'Ninguém da diretoria precisa mandar mensagem cobrando.' é frase completa. 'Quem cobra é o sistema.' e 'A diretoria continua parceira do sócio.' são sujeito + verbo + complemento, sem depender de pontuação nem de lembrar um bloco anterior.",
+      "por_que_nao_e_10": "Dois detalhes baixos: a narração do bloco 3 ainda junta duas ideias com vírgula numa frase de 12 palavras, e 'benefícios… pausam' (intransitivo) pede meio segundo de processamento a mais que 'ficam pausados'."
+    },
+    "argumento": {
+      "natureza": "execucao",
+      "texto": "Ordem lógica: dor (80 atrasados) → objeção (cobrar parceiro) → lembrete → aviso → benefícios pausam → tudo volta → ninguém precisa mandar mensagem → quem cobra é o sistema → a diretoria continua parceira → CTA com motivo de agora. A virada fecha os dois loops: o do gancho ('Quem vai cobrar?') e o do bloco 2 ('Cobrar parceiro'). Nenhuma batida sobra, e não há promessa de adimplência total.",
+      "por_que_nao_e_10": "Os blocos 5 e 6 se encostam no sentido ('ninguém da diretoria precisa cobrar' e 'quem cobra é o sistema'). A redundância é pequena e funciona como reforço antes da virada, mas é a batida mais próxima de sobrar."
+    },
+    "linguagem": {
+      "natureza": "execucao",
+      "texto": "'Cobrar parceiro', 'pro sócio', 'Atrasou… Pagou no Pix…', 'mandar mensagem cobrando', 'continua parceira do sócio' e 'antes da temporada' são fala de diretoria. A frase de slogan da v3 saiu.",
+      "por_que_nao_e_10": "'Os benefícios pausam' tem sabor de app. 'Sistema' é genérico e, na arquibancada, também é gíria para polícia/Estado; o contexto resolve, e a condição de gravação já trata disso."
+    },
+    "extensao": {
+      "natureza": "execucao",
+      "texto": "Conferi à mão: 7+8+12+13+7+11+13 = 71 palavras, igual ao contagem.txt. Abaixo do teto de ~72; a 2,4 palavras/s dá cerca de 29,6 s, e o ritmo não passa de 2,6 palavras/s.",
+      "por_que_nao_e_10": "A folga é de 1 palavra com 13 pausas, e os blocos 4 e 7 têm 13 palavras. O corte de emergência ('de sócio') já está previsto."
+    }
+  },
+  "pontos_fortes": [
+    "A virada responde ao gancho com as mesmas palavras ('Quem vai cobrar?' → 'Quem cobra é o sistema') e se entende sozinha.",
+    "'A diretoria continua parceira do sócio' diz o ganho social (o que a diretoria protege) de forma concreta e fecha o 'Cobrar parceiro'.",
+    "O bloco 5 virou frase completa, e o destaque em 'Ninguém' funciona no mudo.",
+    "'Tudo volta na hora' dá sujeito à 2ª metade do bloco 4.",
+    "As três devoluções do dono foram resolvidas sem criar problema novo de clareza."
+  ],
+  "problemas": [
+    {
+      "descricao": "O documento ainda traz a virada reprovada em 'A ideia em uma linha' ('A cobrança fica com o sistema; a parceria fica com a torcida.'), e 'Por que cada escolha' fala em 'ficam pausados', diferente da voz da v4. Se o dono ler, vai encontrar a frase que ele mesmo devolveu.",
+      "gravidade": "baixa",
+      "criterio": "clareza",
+      "evidencia": "03-copy.md, linhas 30-31 e 56",
+      "correcao": "Linha 30-31: 'Ninguém da diretoria precisa cobrar sócio: o lembrete vai sozinho, os benefícios pausam quando atrasa e tudo volta quando paga. Quem cobra é o sistema; a diretoria continua parceira do sócio.' Linha 56: '(os benefícios de sócio pausam; …)'."
+    },
+    {
+      "descricao": "A narração do bloco 3 junta duas ideias com vírgula; a tela já separa.",
+      "gravidade": "baixa",
+      "criterio": "clareza",
+      "evidencia": "03-copy.md, bloco 3",
+      "correcao": "Narração: 'O lembrete vai sozinho pro sócio. A carteirinha avisa o atraso.' (11 palavras; total 70, folga de 2)."
+    },
+    {
+      "descricao": "'Os benefícios de sócio pausam' (intransitivo) soa a app; 'ficam pausados' é mais falado, mas custa 1 palavra.",
+      "gravidade": "baixa",
+      "criterio": "linguagem",
+      "evidencia": "03-copy.md, bloco 4",
+      "correcao": "Opcional, só se a voz soar travada no take: 'Atrasou, os benefícios de sócio ficam pausados. Pagou no Pix, tudo volta na hora.' (14). Compense com a troca do bloco 3 acima (total 71). Sem take, manter 'pausam'."
+    }
+  ],
+  "riscos": [
+    "'Sistema' como gíria de arquibancada (polícia/Estado): evitar imagem fria de máquina cobrando no bloco 6, como já diz a condição de gravação.",
+    "'Tudo volta na hora' é mais forte que o 'normalmente em segundos' do produto; quem decide é a cadeira de produto.",
+    "Com 71 palavras e 13 frases, a duração real pode passar de 30 s; medir no tempos.json."
+  ],
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

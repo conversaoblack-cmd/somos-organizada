@@ -1,0 +1,73 @@
+{
+  "avaliador": "torcida-review",
+  "veredito": "APROVA",
+  "evidencias_usadas": [
+    "studio/campanhas/2026-12-21-socio-em-dia/auditoria-copy/rodada-4/pacote.md",
+    "studio/campanhas/2026-12-21-socio-em-dia/03-copy.md (v4)",
+    "studio/campanhas/2026-12-21-socio-em-dia/contagem.txt (conferido à mão: 7+8+12+13+7+11+13 = 71)",
+    "web/src/modulos/conta/Carteirinha.tsx:37-46, 600-619, 686-699, 750-771 (lido na rodada 3: 'Vencida', QR sai do aparelho fora do dia, 'normalmente em segundos', lista de benefícios com check)",
+    "functions/src/api/agendados.ts (lido na rodada 2: lembrete Pix, aviso de cartão recusado, nova tentativa por até 15 dias)",
+    "functions/src/api/ingressos.ts:155-166 (lido na rodada 1: preço de sócio só com associação em dia)",
+    "studio/auditoria/rubrica-copy.md, studio/auditoria/rubrica.md, studio/campanhas/2026-12-21-socio-em-dia/01-briefing.md, studio/marca/marca.md, studio/conhecimento/publico.md, studio/conhecimento/verdade-do-produto.md, studio/conhecimento/produto-na-pratica.md, studio/docs/jurisprudencia-do-dono.md, studio/campanhas/2026-12-20-socios/referencia-editorial.md, studio/campanhas/2026-12-20-socios/03-copy.md (lidos na rodada 1; o pacote não indica mudança)"
+  ],
+  "notas": {
+    "linguagem": 9.2,
+    "fidelidade": 9.1,
+    "objetivo": 9.2
+  },
+  "justificativa": {
+    "linguagem": {
+      "natureza": "execucao",
+      "texto": "Pelo critério do dono, todas as frases se entendem sozinhas, faladas e no mudo. 'Quem cobra é o sistema.' responde ao 'Quem vai cobrar?' com as mesmas palavras, sem negação nem dependência de pontuação. 'A diretoria continua parceira do sócio.' é frase de sede: 'parceira' é como a arquibancada fala da relação entre diretoria e sócio, a diretoria segue protagonista (quem mantém o vínculo) e ninguém vira caloteiro. 'Ninguém da diretoria precisa mandar mensagem cobrando' é concreto e falável. 'Pagou no Pix, tudo volta na hora' soa como o 'tudo volta ao normal' de conversa. Sem startup, sem banco, sem estereótipo.",
+      "por_que_nao_e_10": "(1) 'Quem cobra é o sistema' carrega um eco de gíria: na arquibancada e no rap, 'o sistema' também é polícia e Estado ('o sistema cobra'). Na peça, com o celular em cena, lê-se como software; risco baixo, já previsto nas condições da gravação. (2) O post usa 'inadimplente', palavra de banco que destoa do 'parceiro' da peça (é o rótulo real do painel, mas o post pode parafrasear). (3) 'Pausam' ainda tem um leve sabor de aplicativo; é a palavra que o dono pediu e é clara."
+    },
+    "fidelidade": {
+      "natureza": "execucao",
+      "texto": "Marca limpa: sem lucro, sem preço, sem clube ou torcida real, sem violência, marca só no fechamento (H4), números e dados de exemplo avisados no post. As frases batem com o código conferido nas rodadas 1-3. A carteirinha fica 'Vencida' e o QR sai assim que a validade passa, e o preço de sócio é negado no servidor ('os benefícios de sócio pausam'). A volta vem com a confirmação do pagamento, 'normalmente em segundos' ('tudo volta na hora', forma coloquial). Lembrete, nova tentativa e aviso são automáticos ('ninguém da diretoria precisa mandar mensagem'). As condições da gravação já tiram do quadro a lista de benefícios com check.",
+      "por_que_nao_e_10": "Post: 'dá tempo de os sócios aderirem antes do primeiro jogo' é promessa de prazo que depende da torcida (vídeo de verificação, aprovação em cerca de 1 dia útil, conta Pagar.me, montagem) e da data do jogo, sem clube definido. Melhor como convite do que como garantia. 'Tudo volta na hora' é absoluto onde o produto diz 'normalmente em segundos'; na voz é aceitável e o post traz o 'normalmente'."
+    },
+    "objetivo": {
+      "natureza": "hipotese",
+      "texto": "O objetivo do briefing está inteiro e em ordem: o sistema lembra e cobra, o sócio perde os benefícios enquanto não paga, regulariza pelo Pix e a diretoria não precisa mandar mensagem. A virada agora diz o que a diretoria ganha em termos dela: deixa de ser cobradora e continua parceira do sócio. É a dor social da hipótese, dita sem abstração, e fecha o 'Cobrar parceiro' do bloco 2. 'Antes da temporada' mantém o porquê de agir em dezembro. A torcida não é tratada como problema.",
+      "por_que_nao_e_10": "Os blocos 5 e 6 dizem quase a mesma coisa ('ninguém da diretoria precisa cobrar' / 'quem cobra é o sistema'); a repetição reforça, mas gasta uma batida que poderia ir para um benefício concreto. Em dezembro, sem jogo, o benefício pesa menos. Quem decide é o público.",
+      "metrica_que_confirma": "Retenção média >= 50% sem queda nos blocos 5-6 (se cair ali, a repetição cansou); toques no link da bio e cadastros de torcida em 7 dias contra a Sócios (desempenho/registro.md); respostas 'no grupo' ou 'na sede' ao comentário fixado confirmam a dor."
+    }
+  },
+  "pontos_fortes": [
+    "Virada respeitosa e na língua certa: a diretoria 'continua parceira do sócio', protagonista do vínculo, e o papel antipático vai para o sistema.",
+    "Loop limpo: 'Quem vai cobrar?' (gancho) -> 'Quem cobra é o sistema.' (virada), com as mesmas palavras e sem negação.",
+    "Nenhuma frase depende de pontuação para fazer sentido (critério do dono).",
+    "Sócio atrasado tratado como parceiro que é avisado e volta, nunca exposto nem chamado de caloteiro.",
+    "Post fiel ao código, com 'normalmente em segundos' e o aviso de números de exemplo."
+  ],
+  "problemas": [
+    {
+      "descricao": "Post: 'dá tempo de os sócios aderirem antes do primeiro jogo' soa como garantia de prazo que depende da torcida (verificação, aprovação, Pagar.me) e do calendário.",
+      "gravidade": "baixa",
+      "criterio": "fidelidade",
+      "evidencia": "03-copy.md v4, texto do post, 2º parágrafo",
+      "correcao": "Post: 'Cadastre sua torcida antes da temporada: do cadastro à primeira venda são 4 passos, e começando agora os sócios podem aderir antes da estreia. Link na bio (somosorganizada.com.br/cadastro).'"
+    },
+    {
+      "descricao": "Post usa 'inadimplente', palavra de banco que destoa do 'parceiro' da peça.",
+      "gravidade": "baixa",
+      "criterio": "linguagem",
+      "evidencia": "03-copy.md v4, texto do post: 'quem está ativo e quem está inadimplente'",
+      "correcao": "Post: 'Quando quiser conferir, o painel mostra quem está ativo e quem está com a mensalidade atrasada.'"
+    },
+    {
+      "descricao": "'A ideia em uma linha' ainda traz a virada da v3 ('a parceria fica com a torcida'); documento interno, mas a direção visual pode herdar a frase reprovada.",
+      "gravidade": "cosmética",
+      "criterio": "linguagem",
+      "evidencia": "03-copy.md v4, seção 'A ideia em uma linha'",
+      "correcao": "Trocar por: 'Ninguém da diretoria precisa cobrar sócio: o lembrete vai sozinho, os benefícios pausam quando atrasa e voltam quando paga. Quem cobra é o sistema; a diretoria continua parceira do sócio.'"
+    }
+  ],
+  "riscos": [
+    "'Quem cobra é o sistema' com imagem fria (cadeado, alarme, vermelho de perigo) ativa a leitura de gíria ('o sistema' = repressão). Na direção visual, o sistema é o lembrete gentil no celular do sócio, e a diretoria aparece na 2ª frase como gente, não como painel.",
+    "Na tela, o destaque em '**parceira**' deve usar a cor de 'o que é da torcida' (amarelo), nunca a de perigo.",
+    "Comentário fixado moderado (pode atrair nome de torcida real ou provocação entre rivais)."
+  ],
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

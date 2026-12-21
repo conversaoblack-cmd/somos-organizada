@@ -1,4 +1,4 @@
-# Copy · Sócio em dia (2026-12-21) · v4 (para a mesa de copy, rodada 4)
+# Copy · Sócio em dia (2026-12-21) · v4 · APROVADA pela mesa de copy (rodada 4: todos os critérios ≥ 9) · aguardando o dono
 
 Objeção: **"Sócio para de pagar, e alguém da diretoria vai ter que cobrar."** Briefing em `01-briefing.md`.
 Histórico: v1 (r1: 8,82) em `auditoria-copy/rodada-1/copy-v1.md`; v2 (r2: 9,05, aprovada pela mesa) em
@@ -27,8 +27,8 @@ funciona falada nem no mudo. Cada frase precisa se entender sozinha.
 
 ## A ideia em uma linha
 
-Ninguém da diretoria precisa cobrar sócio: o lembrete vai sozinho, os benefícios pausam quando atrasa e voltam quando
-paga. A cobrança fica com o sistema; a parceria fica com a torcida.
+Ninguém da diretoria precisa cobrar sócio: o lembrete vai sozinho, os benefícios pausam quando atrasa e tudo volta
+quando paga. Quem cobra é o sistema; a diretoria continua parceira do sócio.
 
 ## Narração e frases de tela (71 palavras, `contagem.txt` · ≈ 28–30 s com as pausas)
 
@@ -53,7 +53,7 @@ bloco 4; a voz nunca é acelerada (V1).
 - **Gancho com número e a pergunta da diretoria:** 300 e 80 dão a escala; "Quem vai cobrar?" põe o dedo na dor social.
 - **"Cobrar parceiro"**: na arquibancada o sócio é parceiro; cobrar constrange. Não chama ninguém de caloteiro.
 - **Provas na ordem do tempo:** antes (lembrete pro sócio) → no atraso (a carteirinha avisa ele) → consequência justa
-  (os benefícios de sócio ficam pausados; "benefícios", não "preço de sócio", para não soar como o preço da mensalidade)
+  (os benefícios de sócio pausam; "benefícios", não "preço de sócio", para não soar como o preço da mensalidade)
   → saída fácil (paga no Pix, tudo volta) → ninguém da diretoria precisa mandar mensagem cobrando.
 - **Virada em duas frases que se entendem sozinhas:** "Quem cobra é o sistema" responde ao "Quem vai cobrar?" do gancho
   com as mesmas palavras; "A diretoria continua parceira do sócio" diz o que a diretoria ganha ao não cobrar e fecha o
@@ -63,7 +63,11 @@ bloco 4; a voz nunca é acelerada (V1).
 
 ## Mesa de copy
 
-Rodada 4 (v4) pendente. Histórico: r1 8,82 · r2 9,05 (devolvida pelo dono) · r3 8,93 (clareza 8,5, linguagem 8,8).
+**Rodada 4 (v4): 9,03, todos ≥ 9** (objetivo 9,07 · gancho 9,0 · argumento 9,0 · promessa 9,0 · clareza 9,0 · linguagem 9,1 ·
+extensão 9,0 · fidelidade 9,05 · CTA 9,0), sem veto. Histórico: r1 8,82 · r2 9,05 (devolvida pelo dono) · r3 8,93.
+Ajustes baixos da r4 aplicados só no post (prazo sem garantia, "situação e validade" no painel) e nas condições de
+gravação; voz da v4 sem mudança. Opção de voz (dono decide): bloco 3 em duas frases ("O lembrete vai sozinho pro sócio.
+A carteirinha avisa o atraso."), 70 palavras.
 
 | Rodada | Nota | Abaixo de 9 | Arquivo |
 |---|---|---|---|
@@ -86,6 +90,8 @@ pelo painel" (torcida: "só acompanha" pode soar ao torcedor como "a diretoria n
   carência, quem venceu ainda aparece "Ativo".
 - Carteirinha em atraso e a volta dela com dado fictício real da semente (nada editado na tela).
 - No gancho, "300 sócios." e "80 atrasados." juntas desde o primeiro quadro.
+- No bloco 4, "tudo volta" entra sobre a carteirinha saindo do cinza, com o QR destravando e o "Preço de sócio liberado"
+  real (o "tudo" precisa de objeto no mudo).
 - No bloco 4, "benefícios pausam" se prova com o carimbo "Vencida" da carteirinha (cinza, QR trancado) e o checkout negando
   o preço de sócio ("Sua associação não está em dia"); a volta com "Preço de sócio liberado". **A lista de benefícios do
   plano fica fora do quadro:** na carteirinha vencida ela continua com check (`Carteirinha.tsx:760-770`) e desmentiria a
@@ -107,11 +113,11 @@ Cartão que tenta de novo por até 15 dias; carência de 5 dias; plano anual.
 > recusa é temporária, o sistema tenta de novo por até 15 dias. Venceu, a carteirinha avisa o atraso e o preço de
 > sócio (e os benefícios da carteirinha) ficam pausados até o pagamento. Pagou no Pix, a carteirinha volta a valer,
 > normalmente em segundos. Ninguém da diretoria precisa mandar mensagem cobrando: quem cobra é o sistema, e a diretoria
-> continua parceira do sócio. Quando quiser conferir, o painel mostra quem está ativo e quem está inadimplente.
+> continua parceira do sócio. Quando quiser conferir, o painel mostra a situação e a validade de cada sócio.
 >
-> Cadastre sua torcida antes da temporada: do cadastro à primeira venda são 4 passos, e dá tempo de os sócios aderirem
-> antes do primeiro jogo. Link na bio (somosorganizada.com.br/cadastro). Teste grátis em modo
-> demonstração; mensalidade fixa, e você só paga quando estiver no ar.
+> Cadastre sua torcida antes da temporada: do cadastro à primeira venda são 4 passos, e enquanto a conta é aprovada você
+> já monta tudo em modo demonstração, de graça. Link na bio (somosorganizada.com.br/cadastro). Mensalidade fixa, e você
+> só paga quando estiver no ar.
 >
 > Telas reais do sistema com dados fictícios; 300 e 80 são números de exemplo.
 

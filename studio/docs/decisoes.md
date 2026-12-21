@@ -343,3 +343,5 @@ embaixo, arquibancada de quadradinhos chamando atenção atrás, legenda): preci
   diferenciar que depois do ponto muda o sentido"* (→ "A cobrança fica com o sistema. A parceria fica com a torcida.").
   **Regra nova de copy:** cada frase se entende sozinha, falada e no mudo; nada que dependa de pontuação para virar o
   sentido. A mesa aprovou a v2 com 9 em clareza: a mesa também passa a aplicar essa regra (pacote r3).
+- **Mesa r3 (v3): 8,93** (a 2ª frase da virada, "A parceria fica com a torcida", não se entendia sozinha). **r4 (v4):
+  9,03, todos ≥ 9**, sem veto: "Quem cobra é o sistema. A diretoria continua parceira do sócio." Vai ao dono.
