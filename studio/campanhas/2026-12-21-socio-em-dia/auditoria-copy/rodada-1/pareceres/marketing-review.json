@@ -1,0 +1,123 @@
+{
+  "avaliador": "marketing-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Aplicar as correções de argumento e clareza (batidas 2, 4 e 6; a da batida 3 é recomendada). Sem elas, argumento e clareza ficam em 8,5 e não batem o mínimo de 9 de todos os critérios.",
+  "evidencias_usadas": [
+    "studio/campanhas/2026-12-21-socio-em-dia/auditoria-copy/rodada-1/pacote.md",
+    "studio/auditoria/rubrica-copy.md",
+    "studio/auditoria/rubrica.md",
+    "studio/campanhas/2026-12-21-socio-em-dia/01-briefing.md",
+    "studio/campanhas/2026-12-21-socio-em-dia/03-copy.md",
+    "studio/campanhas/2026-12-21-socio-em-dia/contagem.txt",
+    "studio/marca/marca.md",
+    "studio/conhecimento/publico.md",
+    "studio/conhecimento/verdade-do-produto.md",
+    "studio/conhecimento/produto-na-pratica.md",
+    "studio/docs/jurisprudencia-do-dono.md",
+    "studio/campanhas/2026-12-20-socios/referencia-editorial.md",
+    "studio/campanhas/2026-12-20-socios/03-copy.md",
+    "web/src/modulos/conta/Carteirinha.tsx:675-709 (para conferir 'volta em segundos': o código diz 'normalmente em segundos')",
+    "functions/src/api/ingressos.ts:158-160 e 316-318 (para conferir 'Atrasou, o preço de sócio para': o preço de sócio exige status ativo E validoAte > agora, ou seja, para já no vencimento, antes da carência de 5 dias; a frase é verdadeira)"
+  ],
+  "notas": {
+    "objetivo": 9.0,
+    "gancho": 9.0,
+    "argumento": 8.5,
+    "promessa": 9.0,
+    "clareza": 8.5,
+    "extensao": 9.0,
+    "cta": 9.0
+  },
+  "justificativa": {
+    "objetivo": {
+      "natureza": "hipotese",
+      "texto": "A copy ataca exatamente a objeção do briefing (a diretoria não quer virar cobradora de parceiro) e entrega os quatro pontos do objetivo: lembrete automático, preço de sócio que pausa, regularização pelo Pix e painel de controle. É a continuação natural da Sócios ('se cobra sozinha' -> 'e quando não paga?'). A promessa é o desejo do público (respeito e tempo: parar de cobrar um por um), não a feature.",
+      "por_que_nao_e_10": "Em dezembro, sem jogo (o próprio briefing diz que é quando mais atrasa), o preço de sócio é uma alavanca fraca no curto prazo: o tesoureiro pode pensar 'sem evento, ninguém liga para o preço de sócio'. A peça não fecha essa brecha (caberia no post: 'antes da próxima caravana/jogo, ele regulariza sozinho').",
+      "metrica_que_confirma": "cadastros de torcida em 7 dias e toques na bio por alcance, comparados com a Sócios em desempenho/registro.md; se os toques ficarem abaixo de 1% do alcance com retenção boa, a dor social não converteu"
+    },
+    "gancho": {
+      "natureza": "hipotese",
+      "texto": "Número + perda + pergunta de diretoria em 7 palavras: 'Trezentos sócios. Oitenta atrasados. Quem vai cobrar?'. Corrige o que segurou a Sócios (gancho falado sem número). Funciona no mudo (300 / 80 / cobrar?) e a pergunta é respondida na virada, o que dá laço narrativo.",
+      "por_que_nao_e_10": "Os 2 primeiros segundos carregam só os números; a tensão ('Quem vai cobrar?') chega perto dos 3 s. E '300 sócios' pode soar 'não é minha torcida' para quem tem 40 sócios (o risco que fez o dono trocar o gancho da Sócios por um universal). Ainda assim é forte e concreto.",
+      "metrica_que_confirma": "taxa de pulo e retenção nos 3 s (meta do briefing: >= 60%); abaixo de 50% derruba a nota"
+    },
+    "argumento": {
+      "natureza": "execucao",
+      "texto": "Ordem lógica no tempo (lembrete -> atraso visível -> consequência justa -> saída fácil -> controle -> virada). Nenhuma batida sobra.",
+      "por_que_nao_e_10": "(1) A objeção nomeada volta a dizer 'cobrar parceiro NO GRUPO', recorte que o dono já tirou da Sócios v1 porque há torcida que cobra na sede ou não cobra em lugar nenhum; isso estreita a objeção sem ganho. (2) A batida 3 junta duas provas numa frase e não diz quem recebe o lembrete (a diretoria pode entender que o lembrete chega para ela)."
+    },
+    "promessa": {
+      "natureza": "execucao",
+      "texto": "Promessa em uma frase, desejável e verdadeira: ninguém da diretoria precisa cobrar sócio; quem cobra é o benefício. Não promete adimplência total nem que todo mundo paga, conforme o 'Nunca' do briefing. Conferi no código que o preço de sócio para no vencimento (ingressos.ts:160).",
+      "por_que_nao_e_10": "'Volta em segundos' tira o 'normalmente' do código (Carteirinha.tsx:696); risco baixo, mas é absoluto. E 'o preço de sócio PARA' soa como punição para o sócio que vê o Reels; 'pausa' (palavra do próprio post) é mais justa e não trata ninguém como caloteiro."
+    },
+    "clareza": {
+      "natureza": "execucao",
+      "texto": "Uma ideia por frase de tela, quase sempre; sem jargão; quase tudo se entende no mudo.",
+      "por_que_nao_e_10": "Três tropeços no mudo: (a) 'o preço de sócio **para**.' com 'para' destacado sozinho pode ser lido como preposição; (b) 'Ninguém precisa ~~cobrar~~' risca o verbo de uma frase negativa e, no mudo, sobra 'Ninguém precisa ___' (dupla negação; o 'faturei -> lucrei' funciona quando a palavra riscada é TROCADA, como custo -> receita); (c) 'O lembrete chega sozinho' sem destinatário."
+    },
+    "extensao": {
+      "natureza": "execucao",
+      "texto": "Conferi a contagem à mão: 7+10+11+12+10+8+10 = 68 palavras, dentro de <= ~72. A 2,3-2,5 palavras/s dá 27-30 s.",
+      "por_que_nao_e_10": "Margem curta: 7 batidas com pausas (inclusive a pausa antes da virada, pedida pela referência editorial) empurram para 30-32 s. Tirar 'no grupo' (batida 2) devolve 2 palavras de folga."
+    },
+    "cta": {
+      "natureza": "hipotese",
+      "texto": "Um passo ('Cadastre sua torcida', com 'link na bio' na tela), garantia verdadeira ('você só paga quando estiver no ar', saas.ts / Landing), leva a /cadastro pela bio. Sem preço. Post repete com 'Teste grátis em modo demonstração; mensalidade fixa'. Consistente com a série.",
+      "por_que_nao_e_10": "O CTA é o genérico da série e não amarra a promessa desta peça (ex.: 'Cadastre sua torcida e pare de cobrar sócio'). Ganha reconhecimento de série, mas perde o gatilho específico.",
+      "metrica_que_confirma": "toques no link da bio >= 1% do alcance e cadastros novos em 7 dias; comparar com a Sócios"
+    }
+  },
+  "pontos_fortes": [
+    "Gancho com número e tensão social ('Quem vai cobrar?'), corrigindo exatamente o que segurou a Sócios.",
+    "Ideia nova e memorável: 'Quem cobra é o benefício' (incentivo no lugar do constrangimento).",
+    "Dá razão à diretoria sem chamar o sócio de caloteiro ('cobrar parceiro é o pior trabalho').",
+    "Nenhuma promessa maior que o produto; não promete fim da inadimplência; sem preço, sem 'lucro', sem jargão.",
+    "Post coerente com a peça, com o detalhe que ficou fora (cartão que tenta de novo, Pix gerado antes) e a linha de dados fictícios."
+  ],
+  "problemas": [
+    {
+      "descricao": "A objeção nomeada recorta 'no grupo', o mesmo recorte que o dono tirou da Sócios v1 (há torcida que cobra na sede ou não cobra). Estreita o público e gasta 2 palavras.",
+      "gravidade": "media",
+      "criterio": "argumento",
+      "evidencia": "03-copy.md, batida 2; 2026-12-20-socios/03-copy.md ('Gancho que serve para qualquer torcida')",
+      "correcao": "Narração: 'Cobrar parceiro é o pior trabalho da diretoria.' (8 palavras). Tela: 'Cobrar parceiro · é o **pior** trabalho da diretoria.'"
+    },
+    {
+      "descricao": "Palavra riscada numa frase negativa: no mudo, 'Ninguém precisa ~~cobrar~~' lê como 'ninguém precisa ___'. A virada também não responde de frente à pergunta do gancho.",
+      "gravidade": "media",
+      "criterio": "clareza",
+      "evidencia": "03-copy.md, batida 6 (frase de tela)",
+      "correcao": "Narração: 'Quem cobra agora? Não é a diretoria. É o benefício.' (9 palavras). Tela: 'Quem cobra? · ~~A diretoria~~ · O **benefício**.' (troca riscado -> destaque, como custo -> receita; fecha o laço com o 'Quem vai cobrar?' do gancho)."
+    },
+    {
+      "descricao": "'Para' destacado sozinho é ambíguo no mudo (verbo ou preposição) e soa punitivo para o sócio que também vê o Reels; 'volta em segundos' tira o 'normalmente' do código.",
+      "gravidade": "baixa",
+      "criterio": "clareza",
+      "evidencia": "03-copy.md, batida 4; Carteirinha.tsx:696",
+      "correcao": "Narração: 'Atrasou, o preço de sócio pausa. Pagou no Pix, volta na hora.' (12 palavras). Tela: 'Atrasou, o preço de sócio **pausa**. · Pagou no Pix, **volta**.' (Se preferir manter 'em segundos', o post já diz 'normalmente em segundos'.)"
+    },
+    {
+      "descricao": "'O lembrete chega sozinho' não diz para quem; a diretoria pode entender que o lembrete chega para ela cobrar. Duas provas na mesma frase falada.",
+      "gravidade": "baixa",
+      "criterio": "argumento",
+      "evidencia": "03-copy.md, batida 3",
+      "correcao": "Narração: 'Agora o lembrete vai sozinho pro sócio, e a carteirinha mostra o atraso.' (13 palavras). Tela: 'O lembrete vai **sozinho** pro sócio. · A carteirinha mostra o **atraso**.'"
+    },
+    {
+      "descricao": "CTA genérico da série, sem amarrar a promessa desta peça.",
+      "gravidade": "baixa",
+      "criterio": "cta",
+      "evidencia": "03-copy.md, batida 7",
+      "correcao": "Opcional (só se couber no tempo): tela 'Cadastre sua **torcida**: link na bio.' mantida; no post, primeira linha do CTA: 'Pare de cobrar sócio: cadastre sua torcida pelo link na bio.'"
+    }
+  ],
+  "riscos": [
+    "Com as correções o total fica em ~70 palavras (68 - 2 + 1 + 2 + 0): ainda dentro, mas a voz real precisa ser medida em tempos.json; acima de 30 s, cortar 'Agora' (batida 3) e 'E' (batida 5).",
+    "'300 sócios' pode afastar torcida pequena; se a retenção nos 3 s ficar abaixo da Sócios, testar a próxima peça com proporção ('1 em cada 4 sócios atrasado') em vez de número absoluto.",
+    "Dezembro sem jogo enfraquece o argumento do preço de sócio no curto prazo; o post pode completar com 'antes da próxima caravana'.",
+    "O Reels também chega ao sócio: tom de punição ('para', 'atraso' em vermelho) pode gerar comentário negativo; preferir 'pausa' e não usar cor de perigo no sócio, só no número do gancho."
+  ],
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

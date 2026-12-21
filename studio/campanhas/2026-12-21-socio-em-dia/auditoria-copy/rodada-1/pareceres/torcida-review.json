@@ -1,0 +1,88 @@
+{
+  "avaliador": "torcida-review",
+  "veredito": "APROVA",
+  "evidencias_usadas": [
+    "studio/campanhas/2026-12-21-socio-em-dia/auditoria-copy/rodada-1/pacote.md",
+    "studio/auditoria/rubrica-copy.md",
+    "studio/auditoria/rubrica.md",
+    "studio/campanhas/2026-12-21-socio-em-dia/01-briefing.md",
+    "studio/campanhas/2026-12-21-socio-em-dia/03-copy.md",
+    "studio/campanhas/2026-12-21-socio-em-dia/contagem.txt",
+    "studio/marca/marca.md",
+    "studio/conhecimento/publico.md",
+    "studio/conhecimento/verdade-do-produto.md",
+    "studio/conhecimento/produto-na-pratica.md",
+    "studio/docs/jurisprudencia-do-dono.md",
+    "studio/campanhas/2026-12-20-socios/referencia-editorial.md",
+    "studio/campanhas/2026-12-20-socios/03-copy.md",
+    "web/src/modulos/conta/Carteirinha.tsx:670-699 (conferir 'Mensalidade em atraso' e 'normalmente em segundos')",
+    "functions/src/api/ingressos.ts:155-166 (preço de sócio só com status ativo e validoAte no futuro)",
+    "web/src/modulos/admin/Socios.tsx:28 (status no painel)"
+  ],
+  "notas": {
+    "linguagem": 9.0,
+    "fidelidade": 9.0,
+    "objetivo": 9.0
+  },
+  "justificativa": {
+    "linguagem": {
+      "natureza": "execucao",
+      "texto": "Fala de diretoria e de arquibancada sem caricatura: 'cobrar parceiro no grupo' é a dor com a palavra certa (parceiro, não cliente nem caloteiro) e bate com a dor do site ('Mensalidade cobrada no grupo'). 'Atrasou, o preço de sócio para. Pagou no Pix, volta' tem ritmo de conversa de sede. Nada de startup, banco, 'inadimplência' ou 'gestão'. O sócio atrasado é 'atrasado', nunca culpado.",
+      "por_que_nao_e_10": "Dois detalhes de baixa gravidade: 'benefício' (virada) soa um pouco a programa de sócio de clube e é mais abstrato que 'preço de sócio', a palavra que a arquibancada usa; e 'A carteirinha mostra o atraso' pode ser lido pelo torcedor (o Reels chega nele) como exposição pública do atraso, quando na verdade é aviso no celular do próprio sócio."
+    },
+    "fidelidade": {
+      "natureza": "execucao",
+      "texto": "Marca limpa: sem 'lucro', sem preço de plano, sem clube ou torcida real, sem violência, nome da marca só no fechamento (H4) e aviso de dados fictícios no texto do post. Conferi no código: preço de sócio cai assim que a validade passa (ingressos.ts:160, 'Atrasou, o preço de sócio para' é verdade imediata), a carteirinha mostra 'Sua mensalidade venceu'/'Mensalidade em atraso' com 'Pagar com Pix' (Carteirinha.tsx:686-698) e o painel lista status de sócio (Socios.tsx:28). Não promete que todo mundo paga.",
+      "por_que_nao_e_10": "'Volta em segundos' tira o 'normalmente' do produto (Carteirinha.tsx:696); na voz é aceitável, mas no post, que é texto de referência, deveria manter 'normalmente em segundos'. 'Sem planilha' no post conflita com a mensagem da marca de prestar contas com a planilha do painel."
+    },
+    "objetivo": {
+      "natureza": "hipotese",
+      "texto": "Cobre os quatro pontos do objetivo do briefing em ordem (lembrado e cobrado pelo sistema; perde o preço enquanto não paga; regulariza pelo Pix; diretoria vê no painel) e ataca a dor social pedida pela hipótese ('cobrar parceiro no grupo'), não a técnica. Continua a Sócios sem repetir 'se cobra sozinha'. A diretoria é tirada do papel de cobradora sem a torcida virar problema.",
+      "por_que_nao_e_10": "Em dezembro, sem jogo, há poucos eventos: o 'quem cobra é o benefício' é mais fraco justamente no mês de publicação, e a diretoria cética pode pensar 'meu sócio atrasado não liga para preço de ingresso'. A diretoria fica passiva ('vê no painel'); o protagonismo de quem organiza pode ser um verbo mais ativo.",
+      "metrica_que_confirma": "Cadastros de torcida em 7 dias e toques no link da bio comparados com a Sócios (desempenho/registro.md); retenção média >= 50% (se cair na batida 4-6, a virada do benefício não convenceu). Comentários respondendo 'eu cobro no grupo' confirmam a dor; comentários de deboche sobre atrasados derrubam o enquadramento."
+    }
+  },
+  "pontos_fortes": [
+    "'Cobrar parceiro no grupo' é a frase mais arquibancada da série até agora: dá razão à diretoria sem atacar o sócio.",
+    "Nenhuma promessa de adimplência total; a copy descreve o que o sistema faz e deixa a decisão com o sócio.",
+    "Consequência justa e reversível ('para' / 'volta'): o sócio atrasado não é punido nem exposto, só perde o preço enquanto não paga.",
+    "Marca no fechamento, sem preço, sem lucro, sem clube real, aviso de dados fictícios no post (H4)."
+  ],
+  "problemas": [
+    {
+      "descricao": "'A carteirinha mostra o atraso' pode soar ao torcedor como exposição do sócio atrasado (a carteirinha é a identificação dele na torcida).",
+      "gravidade": "baixa",
+      "criterio": "linguagem",
+      "evidencia": "03-copy.md, batida 3 (narração e frase de tela 'A carteirinha mostra o **atraso**')",
+      "correcao": "Narração: 'Agora o lembrete chega sozinho, e a carteirinha avisa o sócio.' Tela: 'O lembrete chega **sozinho**. · A carteirinha **avisa** o sócio.' (mesma contagem de palavras: 11)"
+    },
+    {
+      "descricao": "'Benefício' é mais abstrato e menos arquibancada que 'preço de sócio' na frase-virada.",
+      "gravidade": "baixa",
+      "criterio": "linguagem",
+      "evidencia": "03-copy.md, batida 6",
+      "correcao": "Manter a frase se a mesa preferir o ritmo; alternativa: 'Ninguém precisa cobrar. Quem cobra é o preço de sócio.' (tela: 'Quem cobra é o **preço de sócio**.')"
+    },
+    {
+      "descricao": "Post diz 'volta a valer em segundos' sem o 'normalmente' que o produto diz; e 'sem planilha' contradiz a planilha do painel usada para prestar contas.",
+      "gravidade": "baixa",
+      "criterio": "fidelidade",
+      "evidencia": "03-copy.md, texto do post; Carteirinha.tsx:696",
+      "correcao": "Post: 'Pagou no Pix, a carteirinha volta a valer assim que o pagamento é confirmado, normalmente em segundos. A diretoria acompanha no painel quem está em dia, sem correr atrás de ninguém.'"
+    },
+    {
+      "descricao": "Diretoria fica passiva na batida 5 ('vê'); a protagonista que organiza merece verbo de quem conduz.",
+      "gravidade": "baixa",
+      "criterio": "objetivo",
+      "evidencia": "03-copy.md, batida 5",
+      "correcao": "Narração: 'E a diretoria acompanha no painel quem está em dia.' Tela: 'A diretoria acompanha quem está **em dia**.' (+0 palavras na contagem: 'vê' -> 'acompanha')"
+    }
+  ],
+  "riscos": [
+    "Comentário fixado 'Na sua torcida, quem cobra o sócio atrasado?' convida resposta pública sobre atrasados, com risco de deboche entre torcidas rivais ou piada de cobrança 'na marra'. Alternativa: 'Na sua torcida, a mensalidade hoje é cobrada como: no grupo, na sede ou no automático? 👇' e moderar comentários de provocação.",
+    "Publicação em dezembro (sem jogo): o incentivo do preço de sócio depende de haver evento; se a torcida tiver festa de fim de ano ou caravana de janeiro, vale citar no post.",
+    "Na direção visual, 'atraso' e 'atrasados' não devem vir em vermelho de perigo sobre a figura do sócio (a semântica de perigo é 'calote, fraude'); o problema é o trabalho de cobrar, não a pessoa."
+  ],
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

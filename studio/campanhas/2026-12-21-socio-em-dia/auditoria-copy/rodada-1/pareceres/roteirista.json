@@ -1,0 +1,107 @@
+{
+  "avaliador": "roteirista",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Trocar 'o preço de sócio para' (ambíguo: verbo 'parar' x preposição 'para', sobretudo no mudo) por 'o preço de sócio pausa' e tirar o risco de 'cobrar' na virada (negação dupla no mudo). Com isso, clareza sobe para 9.",
+  "evidencias_usadas": [
+    "studio/campanhas/2026-12-21-socio-em-dia/auditoria-copy/rodada-1/pacote.md",
+    "studio/auditoria/rubrica-copy.md",
+    "studio/auditoria/rubrica.md",
+    "studio/campanhas/2026-12-21-socio-em-dia/01-briefing.md",
+    "studio/campanhas/2026-12-21-socio-em-dia/03-copy.md",
+    "studio/campanhas/2026-12-21-socio-em-dia/contagem.txt",
+    "studio/marca/marca.md",
+    "studio/conhecimento/publico.md",
+    "studio/conhecimento/verdade-do-produto.md",
+    "studio/conhecimento/produto-na-pratica.md",
+    "studio/docs/jurisprudencia-do-dono.md",
+    "studio/campanhas/2026-12-20-socios/referencia-editorial.md",
+    "studio/campanhas/2026-12-20-socios/03-copy.md"
+  ],
+  "notas": {
+    "gancho": 9.0,
+    "clareza": 8.0,
+    "argumento": 8.5,
+    "linguagem": 9.0,
+    "extensao": 9.0
+  },
+  "justificativa": {
+    "gancho": {
+      "natureza": "hipotese",
+      "texto": "Corrige o que segurou a Sócios: agora há número falado e perda concreta ('Trezentos sócios. Oitenta atrasados.') dentro de ~1,7–2,0 s a 2,4 palavras/s, e a pergunta 'Quem vai cobrar?' crava a dor social (não técnica) que o briefing escolheu. O gancho é pago na virada ('Ninguém precisa cobrar. Quem cobra é o benefício.'), então não promete o que a peça não entrega.",
+      "por_que_nao_e_10": "Na tela as três frases entram em sequência e o destaque único está em 'cobrar?', não no número: no mudo, o primeiro 1,5 s mostra só '300 sócios.' (neutro, sem perda). Falta autorrelevância explícita ('sua'), e um número sem enquadramento pode ser lido como dado de cliente.",
+      "metrica_que_confirma": "taxa de pulo e retenção nos 3 s (meta do briefing ≥ 60%), comparada com a Sócios em desempenho/registro.md; se a retenção nos 3 s não superar a da Sócios, o número no gancho não fez a diferença esperada."
+    },
+    "clareza": {
+      "natureza": "execucao",
+      "texto": "Uma ideia por frase na maior parte; as frases de tela contam a história sozinhas (atraso → lembrete → carteirinha → preço → volta → painel → benefício). Sem jargão.",
+      "por_que_nao_e_10": "Um problema médio: 'Atrasou, o preço de sócio para.' é ambíguo em português ('para' lido como preposição, frase parece cortada), justamente na batida que sustenta a virada; com destaque em '**para**' no mudo piora. Dois baixos: a narração da batida 3 junta duas ideias numa frase (lembrete + carteirinha) e o risco em 'cobrar' dentro de 'Ninguém precisa ~~cobrar~~' cria negação dupla no mudo (lê-se 'ninguém precisa [nada]')."
+    },
+    "argumento": {
+      "natureza": "execucao",
+      "texto": "Ordem lógica no tempo (antes do vencimento → no atraso → consequência justa → saída fácil → controle → conclusão), objeção nomeada na batida 2 dando razão à diretoria, sem chamar sócio de caloteiro, e sem prometer adimplência total.",
+      "por_que_nao_e_10": "A batida 5 ('E a diretoria vê no painel quem está em dia') responde a outra objeção ('não sei quem está em dia') e, logo antes de 'Ninguém precisa cobrar', sugere que a diretoria olha a lista para ir atrás de alguém. O briefing já tem a frase que fecha o argumento: 'a diretoria só olha o painel'."
+    },
+    "linguagem": {
+      "natureza": "execucao",
+      "texto": "'Cobrar parceiro no grupo', 'pior trabalho da diretoria', 'preço de sócio', 'Pix' são fala de arquibancada e de diretoria; nada de banco ou startup; frases curtas e faláveis.",
+      "por_que_nao_e_10": "'o preço de sócio para.' termina a frase num monossílabo átono que a voz sintética tende a engolir ou entoar como preposição; 'pausa' fala melhor e é a palavra do próprio briefing ('pausa o benefício')."
+    },
+    "extensao": {
+      "natureza": "execucao",
+      "texto": "68 palavras (conferi à mão: 7+10+11+12+10+8+10). A 2,3–2,5 palavras/s dá 27–30 s; dentro do teto de ~72 e abaixo de 2,6 palavras/s. Nenhuma frase passa de 12 palavras.",
+      "por_que_nao_e_10": "Folga de só 4 palavras para as pausas que a referência editorial pede (depois do gancho e antes do resultado): com elas a peça encosta em 30–31 s, acima da faixa C1 (15–25 s). Cortar a batida 5 para 7 palavras devolve ~1,5 s."
+    }
+  },
+  "pontos_fortes": [
+    "Gancho com número e perda falados nos primeiros ~2 s, corrigindo exatamente o que segurou a Sócios.",
+    "'Quem cobra é o benefício' é ideia nova e lembrável, e paga a pergunta do gancho (loop aberto fechado).",
+    "Dor social (cobrar parceiro, constrangimento) em vez de dor técnica, como pede a hipótese do briefing.",
+    "Não trata o sócio atrasado como caloteiro e não promete que todo mundo vai pagar.",
+    "Continuidade de série: mesmo CTA com garantia da Sócios ('Você só paga quando estiver no ar')."
+  ],
+  "problemas": [
+    {
+      "descricao": "'Atrasou, o preço de sócio para.' é ambíguo (verbo x preposição), principalmente no mudo com destaque em 'para'; é a batida que sustenta a virada.",
+      "gravidade": "media",
+      "criterio": "clareza",
+      "evidencia": "03-copy.md, batida 4 (narração e frase de tela)",
+      "correcao": "Narração: 'Atrasou, o preço de sócio pausa. Pagou no Pix, volta em segundos.' (12 palavras). Tela: 'Atrasou, o preço de sócio **pausa**. · Pagou no Pix, **volta**.'"
+    },
+    {
+      "descricao": "Batida 5 responde a outra objeção e, logo antes da virada, sugere que a diretoria confere a lista para cobrar.",
+      "gravidade": "baixa",
+      "criterio": "argumento",
+      "evidencia": "03-copy.md, batida 5",
+      "correcao": "Narração: 'E a diretoria só acompanha no painel.' (7 palavras; total cai para 65). Tela: 'A diretoria só **acompanha**.'"
+    },
+    {
+      "descricao": "Risco em 'cobrar' dentro de 'Ninguém precisa cobrar' vira negação dupla no mudo; o recurso faturei→lucrei funciona quando uma palavra substitui a outra.",
+      "gravidade": "baixa",
+      "criterio": "clareza",
+      "evidencia": "03-copy.md, batida 6 (frase de tela)",
+      "correcao": "Manter a narração. Tela: 'Ninguém precisa cobrar. · Quem cobra é a ~~diretoria~~ o **benefício**.' (risca 'diretoria', entra 'benefício'); ou sem risco, destaque único em '**benefício**'."
+    },
+    {
+      "descricao": "No mudo, o primeiro 1,5 s mostra só '300 sócios.' sem perda; o número que dói ('80') não tem destaque.",
+      "gravidade": "baixa",
+      "criterio": "gancho",
+      "evidencia": "03-copy.md, batida 1 (frase de tela em sequência, destaque só em 'cobrar?')",
+      "correcao": "Tela: frame 0 já com '300 sócios. **80** atrasados.' (as duas juntas, destaque no 80 em #EF4444 se a direção de arte permitir perigo na legenda; senão amarelo); depois 'Quem vai **cobrar?**'. Alternativa de voz, se a mesa quiser mais urgência: 'Dezembro. Oitenta sócios atrasados. Quem vai cobrar?' (7 palavras)."
+    },
+    {
+      "descricao": "Narração da batida 3 junta duas ideias numa frase.",
+      "gravidade": "baixa",
+      "criterio": "clareza",
+      "evidencia": "03-copy.md, batida 3",
+      "correcao": "Narração: 'Agora o lembrete chega sozinho. A carteirinha avisa o atraso.' (10 palavras). Tela inalterada, com 'avisa' no lugar de 'mostra' (deixa claro que é aviso ao próprio sócio, não exposição)."
+    }
+  ],
+  "riscos": [
+    "'300 sócios, 80 atrasados' pode ser lido como dado de cliente; o texto do post deve deixar claro que é exemplo (já há a linha 'dados fictícios', mas ela fala das telas).",
+    "'A carteirinha mostra o atraso' pode soar como expor o sócio; 'avisa' reduz o risco nos comentários.",
+    "A narração não diz 'Somos Organizada' (a Sócios dizia uma vez no fechamento); recall de marca fica só na tela final.",
+    "Com pausas generosas a peça passa de 30 s; medir no tempos.json depois da voz."
+  ],
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

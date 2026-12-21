@@ -1,0 +1,113 @@
+{
+  "avaliador": "produto-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Frase 4: trocar 'o preço de sócio para' (homógrafo da preposição, ambíguo no mudo e na voz) por 'perde o preço de sócio'; frase 3: dizer para quem o lembrete chega. Com as duas trocas a clareza vai a 9.",
+  "evidencias_usadas": [
+    "studio/campanhas/2026-12-21-socio-em-dia/auditoria-copy/rodada-1/pacote.md",
+    "studio/auditoria/rubrica-copy.md",
+    "studio/auditoria/rubrica.md",
+    "studio/campanhas/2026-12-21-socio-em-dia/01-briefing.md",
+    "studio/campanhas/2026-12-21-socio-em-dia/03-copy.md",
+    "studio/campanhas/2026-12-21-socio-em-dia/contagem.txt",
+    "studio/marca/marca.md",
+    "studio/conhecimento/publico.md",
+    "studio/conhecimento/verdade-do-produto.md",
+    "studio/conhecimento/produto-na-pratica.md",
+    "studio/docs/jurisprudencia-do-dono.md",
+    "studio/campanhas/2026-12-20-socios/referencia-editorial.md",
+    "studio/campanhas/2026-12-20-socios/03-copy.md",
+    "functions/src/api/agendados.ts:110-221 (rotinaSocios: Pix 5 dias antes + último lembrete no dia; cartão tenta todo dia até 15 dias, para em recusa definitiva; inadimplente após carência)",
+    "functions/src/email/avisos.ts:72-92 (avisarRenovacaoPix, avisarCartaoRecusado: só e-mail, uma vez por ciclo)",
+    "functions/src/config.ts:42-44 (pixRenovacaoExpiraDias 7, diasAntecedenciaRenovacao 5, carenciaInadimplenciaDias 5)",
+    "functions/src/api/ingressos.ts:158-162 e 316-320 (preço de sócio só com status ativo e validoAte > agora)",
+    "functions/src/dominio/processamento.ts:52-62 e 155-204 (pagou: inadimplente -> ativo; validade conta a partir de agora se já venceu)",
+    "web/src/modulos/conta/Carteirinha.tsx:457-470 e 664-698 ('Sua mensalidade venceu' / 'Mensalidade em atraso', 'Pagar com Pix', 'normalmente em segundos'; Tela cheia desligada fora do em dia)",
+    "web/src/modulos/conta/comum.tsx:48-62 (situacaoDoSocio: ativo com validade vencida = 'vencida')",
+    "web/src/modulos/publico/CheckoutIngresso.tsx:345-356 ('Sua associação não está em dia')",
+    "web/src/modulos/admin/Socios.tsx:28, 174-330 (pílulas de status, colunas 'Válido até' e 'Situação')",
+    "web/src/lib/formatos.ts:132-139 (rótulos: 'Ativo', 'Inadimplente'...; não existe rótulo 'Em dia' no painel)",
+    "functions/src/api/saas.ts:9-14, 271-279 (cobrança começa ao publicar; 1ª fatura em 7 dias)",
+    "web/src/App.tsx:198 (rota /cadastro existe)"
+  ],
+  "notas": {
+    "fidelidade": 9.0,
+    "promessa": 9.0,
+    "clareza": 8.5,
+    "cta": 9.0
+  },
+  "justificativa": {
+    "fidelidade": {
+      "natureza": "execucao",
+      "texto": "Todas as frases da narração e da tela batem com o código: lembrete por e-mail gerado sozinho (Pix 5 dias antes e no dia do vencimento; cartão avisa na recusa), carteirinha mostra 'Sua mensalidade venceu'/'Mensalidade em atraso' com 'Pagar com Pix', preço de sócio exige status ativo E validade em dia no servidor (ingressos.ts:160,318), pagar volta o status para ativo com validade a partir de hoje (processamento.ts:57-58,161), painel Sócios filtra Ativo/Inadimplente e mostra 'Válido até', e 'só paga quando estiver no ar' é saas.ts (cobrança começa ao publicar). Nada de preço de plano, 'lucro', clube real ou promessa de adimplência total.",
+      "por_que_nao_e_10": "Três arredondamentos de baixa gravidade: (1) 'volta em segundos' tira o 'normalmente' que o próprio produto diz (Carteirinha.tsx:696); na voz é aceitável, no post não precisa cortar; (2) o post diz 'se recusar, o sistema tenta de novo' sem a ressalva de que recusa definitiva (cartão vencido/bloqueado) para e pede cartão novo (agendados.ts:179-183); (3) 'a diretoria vê quem está em dia': nos 5 dias de carência o painel ainda mostra 'Ativo' para quem já venceu; o painel separa por 'Válido até' + 'Inadimplente', não por um selo 'Em dia'."
+    },
+    "promessa": {
+      "natureza": "hipotese",
+      "texto": "'Ninguém precisa cobrar. Quem cobra é o benefício.' é desejável (tira a diretoria do papel de cobradora), concreta, cabe numa frase e é verdadeira no código: a cobrança e o lembrete saem da rotina diária e o preço de sócio trava sozinho no servidor. Não promete que todo mundo paga.",
+      "por_que_nao_e_10": "O 'benefício que cobra' só pesa quando a torcida tem evento à venda com preço de sócio; o próprio briefing situa a peça em dezembro, sem jogo. A copy não promete demais, mas a alavanca é mais fraca justamente no cenário do gancho (risco de comentário 'e se não tiver evento?').",
+      "metrica_que_confirma": "cadastros de torcida em 7 dias e comentários no fixado ('quem cobra o sócio atrasado?'); comentário do tipo 'e sem jogo?' derruba"
+    },
+    "clareza": {
+      "natureza": "execucao",
+      "texto": "Uma ideia por batida, em ordem de tempo (antes, no atraso, consequência, saída, controle), sem jargão. Diretor que não é de tecnologia segue.",
+      "por_que_nao_e_10": "Frase 4 'Atrasou, o preço de sócio para.' usa 'para' (verbo) que, sem acento desde a reforma, é idêntico à preposição: no mudo, com 'para' em destaque, a frase parece cortada; na voz, termina num 'para' que pede continuação. Frase 3 não diz quem recebe o lembrete (a diretoria pode entender que o lembrete chega para ela) e junta duas ideias numa fala."
+    },
+    "cta": {
+      "natureza": "hipotese",
+      "texto": "Um passo ('Cadastre sua torcida', 'link na bio' na tela), garantia verdadeira ('só paga quando estiver no ar', saas.ts: cobrança começa ao publicar, 1ª fatura em 7 dias), caminho real (/cadastro existe, App.tsx:198). 'Teste grátis em modo demonstração' no post é verdade (demo.ts).",
+      "por_que_nao_e_10": "O post não escreve o endereço somosorganizada.com.br/cadastro (marca.md: o endereço fica no texto do post e no link da bio) e a garantia é a da série, sem ponte com a objeção (o diretor não ouve 'teste a cobrança em modo demonstração antes de publicar').",
+      "metrica_que_confirma": "cliques no link da bio (>= 1% do alcance) e cadastros de torcida em 7 dias, comparados com a Sócios no desempenho/registro.md"
+    }
+  },
+  "pontos_fortes": [
+    "Nenhuma frase falsa: cada afirmação tem caminho no código e eu conferi além do briefing (preço de sócio trava já no vencimento, antes da carência; pagar tira de inadimplente na hora).",
+    "Não promete adimplência total nem chama o sócio de caloteiro; diz o que o sistema faz.",
+    "'Pagou no Pix, volta' tem prova visual pronta na tela real (aviso com 'Pagar com Pix' e 'volta a valer... normalmente em segundos').",
+    "CTA e garantia idênticos à peça aprovada da série, com caminho que existe."
+  ],
+  "problemas": [
+    {
+      "descricao": "'o preço de sócio para': 'para' verbo se confunde com a preposição; no mudo a frase destacada parece incompleta.",
+      "gravidade": "media",
+      "criterio": "clareza",
+      "evidencia": "03-copy.md, batida 4 (narração e frase de tela, destaque em 'para')",
+      "correcao": "Narração: 'Atrasou, perde o preço de sócio. Pagou no Pix, volta em segundos.' (11 palavras). Tela: 'Atrasou, **perde** o preço de sócio. · Pagou no Pix, **volta**.' Verdade em ingressos.ts:160,318 e CheckoutIngresso.tsx:354."
+    },
+    {
+      "descricao": "'o lembrete chega sozinho' não diz para quem; a diretoria pode entender que o lembrete é para ela.",
+      "gravidade": "baixa",
+      "criterio": "clareza",
+      "evidencia": "03-copy.md, batida 3",
+      "correcao": "Narração: 'Agora o lembrete chega sozinho pro sócio, e a carteirinha mostra o atraso.' (13 palavras; total com a correção anterior = 69). Tela: 'O lembrete chega **sozinho** pro sócio. · A carteirinha mostra o **atraso**.'"
+    },
+    {
+      "descricao": "Post corta o 'normalmente' e a ressalva da recusa definitiva no cartão.",
+      "gravidade": "baixa",
+      "criterio": "fidelidade",
+      "evidencia": "03-copy.md, texto do post, 2º parágrafo; Carteirinha.tsx:696; agendados.ts:157,179-183",
+      "correcao": "Post: 'no cartão, a mensalidade é cobrada sozinha e, se recusar, o sistema tenta de novo por até 15 dias e avisa o sócio por e-mail. [...] Pagou no Pix, a carteirinha volta a valer, normalmente em segundos.'"
+    },
+    {
+      "descricao": "Painel não tem selo 'Em dia': mostra 'Ativo'/'Inadimplente' e 'Válido até'; nos 5 dias de carência quem venceu ainda aparece 'Ativo'. A frase pode ficar, mas a cena não pode inventar o rótulo.",
+      "gravidade": "baixa",
+      "criterio": "fidelidade",
+      "evidencia": "03-copy.md, batida 5; formatos.ts:132-139; Socios.tsx:259-295; agendados.ts:193-213",
+      "correcao": "Manter 'E a diretoria vê no painel quem está em dia.' e anotar no 02-direcao-de-arte: gravar /brasil/admin/socios com a pílula 'Inadimplente' e a coluna 'Válido até' (desktop) em sócios fictícios já passados da carência; nunca um selo 'Em dia' desenhado."
+    },
+    {
+      "descricao": "Post sem o endereço do cadastro.",
+      "gravidade": "baixa",
+      "criterio": "cta",
+      "evidencia": "03-copy.md, texto do post, 3º parágrafo",
+      "correcao": "Post: 'Cadastre sua torcida: link na bio (somosorganizada.com.br/cadastro). Teste grátis em modo demonstração; mensalidade fixa, e você só paga quando estiver no ar.'"
+    }
+  ],
+  "riscos": [
+    "300/80 no gancho são números ilustrativos: na fase visual, se aparecer o painel, a semente fictícia tem de mostrar contagens que não contradigam a fala (ou não mostrar contagem).",
+    "Cena da carteirinha em atraso: gravar o estado real (ficha ativa vencida = 'Sua mensalidade venceu'; inadimplente = 'Mensalidade em atraso'); com falha de cartão a tela mostra outro aviso (AvisoFalhaCartao), não misturar.",
+    "Alavanca do preço de sócio depende de evento à venda; em dezembro sem jogo pode gerar objeção nos comentários.",
+    "Pix com cobrança em aberto mostra 'Ver cobrança em aberto', não 'Pagar com Pix': escolher o estado certo na gravação."
+  ],
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

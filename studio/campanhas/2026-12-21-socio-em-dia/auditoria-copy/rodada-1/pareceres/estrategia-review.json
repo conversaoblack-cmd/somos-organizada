@@ -1,0 +1,95 @@
+{
+  "avaliador": "estrategia-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Aplicar as correções 1 a 3 (aposta do benefício ancorada no próximo evento, painel como 'só acompanha', CTA com motivo para agir agora). Nenhuma razão de veto: não há verba paga, e o público é a diretoria.",
+  "evidencias_usadas": [
+    "studio/campanhas/2026-12-21-socio-em-dia/auditoria-copy/rodada-1/pacote.md",
+    "studio/auditoria/rubrica-copy.md",
+    "studio/auditoria/rubrica.md",
+    "studio/campanhas/2026-12-21-socio-em-dia/01-briefing.md",
+    "studio/campanhas/2026-12-21-socio-em-dia/03-copy.md",
+    "studio/campanhas/2026-12-21-socio-em-dia/contagem.txt",
+    "studio/marca/marca.md",
+    "studio/conhecimento/publico.md",
+    "studio/conhecimento/verdade-do-produto.md",
+    "studio/conhecimento/produto-na-pratica.md",
+    "studio/docs/jurisprudencia-do-dono.md",
+    "studio/campanhas/2026-12-20-socios/referencia-editorial.md",
+    "studio/campanhas/2026-12-20-socios/03-copy.md",
+    "studio/desempenho/registro.md",
+    "functions/src/api/ingressos.ts (linhas 155-160 e 318: preço de sócio só com status ativo e validoAte > agora)",
+    "functions/src/api/agendados.ts (linhas 115-214: renovação Pix com lembrete, cartão com retentativa e aviso de recusa, carência de 5 dias)"
+  ],
+  "notas": {"objetivo": 8.5, "argumento": 8.5, "promessa": 9.0, "cta": 8.5},
+  "justificativa": {
+    "objetivo": {
+      "natureza": "hipotese",
+      "texto": "Tipo F+D bate com o objetivo e com a ação do briefing (cadastro de torcida). A copy cobre os quatro pontos do objetivo: o lembrete chega sozinho, o preço de sócio para no atraso, o sócio regulariza pelo Pix e a diretoria acompanha no painel. Fala com quem decide (diretoria) e mira a dor social ('cobrar parceiro'), que é exatamente a hipótese do briefing. Empurra o funil no último degrau (link na bio, garantia de só pagar no ar). Custo baixo, porque é a mesma sequência, o mesmo molde de voz e o mesmo CTA da Sócios.",
+      "por_que_nao_e_10": "(1) A alavanca central ('quem cobra é o benefício') depende de a torcida ter evento com preço de sócio. O próprio briefing diz que dezembro, sem jogo, é quando mais atrasa, e é justamente quando o benefício pesa menos. (2) O gancho '300 sócios, 80 atrasados' pressupõe uma base de sócios já formada. Uma marca começando pega muita torcida que ainda não tem programa de sócio, e essa torcida pode ler 'não é comigo'.",
+      "metrica_que_confirma": "Cadastros de torcida em 7 dias e toques na bio ≥ 1% do alcance, comparados com a Sócios no registro de desempenho. Respostas ao comentário fixado vindas de diretoria (não de torcedor) confirmam o público."
+    },
+    "argumento": {
+      "natureza": "hipotese",
+      "texto": "Ordem lógica boa e em sequência de tempo: dor → lembrete → consequência justa → saída fácil → controle → virada → CTA. Cada prova confere com o código (ingressos.ts:160 exige validoAte > agora; agendados.ts gera Pix com lembrete e tenta de novo no cartão). A copy não chama o sócio de caloteiro nem promete adimplência total.",
+      "por_que_nao_e_10": "A batida 4 diz 'o preço de sócio para', mas não diz onde a perda dói (no próximo evento), o que deixa o 'quem cobra é o benefício' abstrato. A batida 5 ('a diretoria vê quem está em dia') sugere que a diretoria vai olhar a lista para cobrar e briga com a virada 'ninguém precisa cobrar', que vem logo depois.",
+      "metrica_que_confirma": "Retenção média ≥ 50% e curva sem queda entre 10 e 20 s (provas). Comentários do tipo 'e quem não vai em evento?' derrubam a nota."
+    },
+    "promessa": {
+      "natureza": "hipotese",
+      "texto": "Cabe numa frase ('ninguém da diretoria precisa cobrar sócio: quem cobra é o benefício'), é desejável (tira da diretoria o papel social de cobradora) e é verdadeira: o sistema lembra, cobra, pausa o preço e devolve quando o sócio paga. Respeita o 'nunca' do briefing: não promete que todo mundo paga.",
+      "por_que_nao_e_10": "'Volta em segundos' tira o 'normalmente' do produto (Carteirinha.tsx: 'normalmente em segundos'); no vídeo é aceitável, mas o post deve manter o 'normalmente'. 'Quem cobra é o benefício' só vale com evento à venda (ver argumento).",
+      "metrica_que_confirma": "Salvamentos e compartilhamentos por alcance acima dos da Sócios; ausência de comentários contestando ('meu sócio não liga pra desconto')."
+    },
+    "cta": {
+      "natureza": "hipotese",
+      "texto": "Um passo (cadastrar a torcida), 'link na bio' na tela, oferta verdadeira e garantia ('só paga quando estiver no ar': saas.ts, 1ª mensalidade 7 dias após publicar). Coerente com a série.",
+      "por_que_nao_e_10": "É idêntico ao da Sócios e não dá motivo para agir agora. Em dezembro, o motivo natural é chegar na temporada com tudo pronto, e isso também resolve a fraqueza do benefício fora de temporada.",
+      "metrica_que_confirma": "Toques na bio / alcance ≥ 1% e cadastros de torcida em 7 dias, comparados com a Sócios."
+    }
+  },
+  "pontos_fortes": [
+    "Ataca a objeção que vem logo depois da Sócios: a série avança no funil de convencimento em vez de repetir a promessa.",
+    "A dor é social e de diretoria ('cobrar parceiro no grupo'), não técnica, e fala com quem decide.",
+    "'Quem cobra é o benefício' é uma ideia nova, curta e memorável, e verdadeira no código.",
+    "68 palavras: sobra espaço para as correções sem passar de 72.",
+    "Sem verba paga, sem preço, sem 'lucro'; custo de produção baixo por reaproveitar o molde da Sócios."
+  ],
+  "problemas": [
+    {
+      "descricao": "A alavanca 'quem cobra é o benefício' só pesa quando há evento com preço de sócio. A peça sai em dezembro, sem jogo, o período que o próprio briefing aponta como o de mais atraso. O 'para' da batida 4 fica abstrato.",
+      "gravidade": "média",
+      "criterio": "argumento",
+      "evidencia": "batida 4 e batida 6 de 03-copy.md; 01-briefing.md linha 15; ingressos.ts:160 (preço de sócio aplicado na compra de ingresso)",
+      "correcao": "Batida 4, narração: 'Atrasou, perde o preço de sócio no próximo evento. Pagou no Pix, volta em segundos.' (14 palavras). Tela: 'Atrasou, perde o preço de sócio no próximo **evento**. · Pagou no Pix, **volta**.'"
+    },
+    {
+      "descricao": "A batida 5 mostra a diretoria vendo quem está em dia logo antes de 'ninguém precisa cobrar'. Dá a entender que ela confere a lista para cobrar, o que enfraquece a virada.",
+      "gravidade": "baixa",
+      "criterio": "argumento",
+      "evidencia": "batidas 5 e 6 de 03-copy.md",
+      "correcao": "Batida 5, narração: 'E a diretoria só acompanha pelo painel.' (7 palavras). Tela: 'A diretoria só **acompanha**.'"
+    },
+    {
+      "descricao": "O CTA repete o da Sócios sem motivo para agir agora. O timing de dezembro (montar antes da temporada) é o gancho de urgência natural e ainda neutraliza a fraqueza do benefício fora de temporada.",
+      "gravidade": "média",
+      "criterio": "cta",
+      "evidencia": "batida 7 de 03-copy.md; 01-briefing.md linha 15 (dezembro sem jogo)",
+      "correcao": "Batida 7, narração: 'Cadastre sua torcida antes da temporada. Você só paga quando estiver no ar.' (13 palavras). Tela: 'Cadastre sua **torcida** antes da temporada: link na bio. · Você só paga quando estiver no ar.' Total com as correções 1 e 2: 68 + 2 − 3 + 3 = 70 palavras."
+    },
+    {
+      "descricao": "O texto do post diz que a carteirinha 'volta a valer em segundos', sem o 'normalmente' que o produto usa.",
+      "gravidade": "baixa",
+      "criterio": "promessa",
+      "evidencia": "Texto do post em 03-copy.md; Carteirinha.tsx:697 citado no briefing",
+      "correcao": "Post: 'Pagou no Pix, a carteirinha volta a valer, normalmente em segundos.' E acrescentar: 'Na volta dos jogos, quem está em dia paga preço de sócio; quem atrasou, não.'"
+    }
+  ],
+  "riscos": [
+    "O gancho com 300 sócios pode afastar a torcida que ainda não tem programa de sócio, provavelmente boa parte do público de uma marca começando. Se os cadastros vierem abaixo dos da Sócios e a retenção nos 3 s for boa, a causa é essa, e não o gancho.",
+    "Fora da peça, o funil trava no vídeo de verificação e na aprovação (~1 dia útil) antes do modo demonstração. Quem chega pelo 'antes da temporada' espera rapidez. Vale o post dizer 'aprovação em cerca de 1 dia útil' se o dono confirmar.",
+    "O registro de desempenho está vazio. Para testar a hipótese (dor social converte mais que 'se cobra sozinha'), publicar com pelo menos 5 a 7 dias de distância da Sócios e registrar as duas.",
+    "Custo de oportunidade: dentro de 'sócio puro', uma peça de adesão (o torcedor vira sócio em 1 minuto) talvez traga mais cadastros para uma marca começando do que uma peça de inadimplência. A pauta foi escolha do dono, então fica registrado como risco, não como problema."
+  ],
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}
