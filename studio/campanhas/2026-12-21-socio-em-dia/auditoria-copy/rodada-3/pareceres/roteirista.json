@@ -1,0 +1,99 @@
+{
+  "avaliador": "roteirista",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Trocar a 2ª frase da virada (bloco 6): 'A parceria fica com a torcida' é abstrata, não se entende sozinha (parceria de quem? com patrocinador?) e repete o risco que o dono reprovou na v2. Proposta: 'Quem cobra é o sistema. A diretoria continua parceira do sócio.' Com isso, clareza e linguagem chegam a 9.",
+  "evidencias_usadas": [
+    "studio/campanhas/2026-12-21-socio-em-dia/auditoria-copy/rodada-3/pacote.md",
+    "studio/campanhas/2026-12-21-socio-em-dia/03-copy.md (v3)",
+    "studio/campanhas/2026-12-21-socio-em-dia/contagem.txt",
+    "studio/auditoria/rubrica-copy.md (lido na rodada 1)",
+    "studio/auditoria/rubrica.md (lido na rodada 1)",
+    "studio/campanhas/2026-12-21-socio-em-dia/01-briefing.md (lido na rodada 1)",
+    "studio/marca/marca.md (lido na rodada 1)",
+    "studio/conhecimento/publico.md (lido na rodada 1)",
+    "studio/conhecimento/verdade-do-produto.md (lido na rodada 1)",
+    "studio/conhecimento/produto-na-pratica.md (lido na rodada 1)",
+    "studio/docs/jurisprudencia-do-dono.md (lido na rodada 1)",
+    "studio/campanhas/2026-12-20-socios/referencia-editorial.md (lido na rodada 1)",
+    "studio/campanhas/2026-12-20-socios/03-copy.md (lido na rodada 1)"
+  ],
+  "notas": {
+    "gancho": 9.0,
+    "clareza": 8.5,
+    "argumento": 9.0,
+    "linguagem": 8.5,
+    "extensao": 9.0
+  },
+  "justificativa": {
+    "gancho": {
+      "natureza": "hipotese",
+      "texto": "Gancho igual ao da v2. O número e a perda são falados em cerca de 2 s, e na tela '300 sócios. 80 atrasados.' aparecem juntas desde o 1º quadro, com destaque no 80. Cada frase se entende sozinha. 'Quem vai cobrar?' crava a dor social e é respondida pela virada.",
+      "por_que_nao_e_10": "Falta autorrelevância ('sua'). Na voz, o primeiro 1,5 s é o neutro 'Trezentos sócios'. Com a virada atual, o payoff do 'Quem vai cobrar?' é menos direto que uma resposta literal ('Quem cobra é o sistema').",
+      "metrica_que_confirma": "Taxa de pulo e retenção nos 3 s (meta ≥ 60%) contra a Sócios em desempenho/registro.md; retenção média até a virada (~22 s), para ver se o loop segura."
+    },
+    "clareza": {
+      "natureza": "execucao",
+      "texto": "O bloco 4 com 'benefícios de sócio' resolve a leitura 'preço da mensalidade' que o dono apontou. 'A cobrança fica com o sistema' se entende sozinha e responde ao gancho. Os blocos 1 a 3 e o 7 passam no critério do dono (cada frase sozinha, falada e no mudo).",
+      "por_que_nao_e_10": "Há um problema médio: a virada, a frase mais importante da peça, tem a 2ª metade ('A parceria fica com a torcida') abstrata. Sozinha, ela não diz quem é parceiro de quem ('parceria' também se lê como parceria comercial, com patrocinador ou com a plataforma) e só fecha o sentido se o espectador lembrar do 'Cobrar parceiro' dito 15 s antes, que é a mesma dependência reprovada na v2. Há dois problemas baixos. O primeiro é 'Pagou no Pix, voltam na hora': o verbo fica sem sujeito e, no mudo, a 2ª tela ('**voltam** na hora') depende da anterior. O segundo é 'Tudo sem a diretoria mandar uma mensagem': é um fragmento que depende do 'Tudo' para retomar o que veio antes."
+    },
+    "argumento": {
+      "natureza": "execucao",
+      "texto": "A ordem lógica se mantém: lembrete, aviso na carteirinha, benefícios pausados, volta com o pagamento, zero mensagem da diretoria e a virada. O bloco 5 agora diz o ganho em ação concreta (não mandar mensagem), em vez de 'acompanhar', e fecha a objeção 'vou ter que cobrar'. Nenhuma batida sobra.",
+      "por_que_nao_e_10": "A metade 'sócio entra empolgado e para de pagar' da objeção continua só implícita no '80 atrasados'. Do jeito que está escrita, a virada fecha o gancho de forma indireta."
+    },
+    "linguagem": {
+      "natureza": "execucao",
+      "texto": "'Cobrar parceiro', 'pro sócio', 'Atrasou… Pagou no Pix…' e 'antes da temporada' são fala de diretoria. 'Benefícios de sócio' é o termo que a torcida usa.",
+      "por_que_nao_e_10": "Um problema médio: 'A parceria fica com a torcida' é antítese de slogan de agência, não fala de arquibancada. Um presidente de torcida não diz isso, e é a frase que o dono vai ler primeiro, porque é o bloco que ele devolveu. Um problema baixo: 'ficam pausados' tem sabor de app; aceitável, porque foi a palavra do dono ('pausa todo o benefício')."
+    },
+    "extensao": {
+      "natureza": "execucao",
+      "texto": "Conferi à mão: 7+8+12+13+7+12+13 = 72 palavras, igual ao contagem.txt. Fica exatamente no teto de ~72; a 2,4 palavras/s dá cerca de 30 s e não passa de 2,6 palavras/s.",
+      "por_que_nao_e_10": "A folga é zero, com 13 frases (13 pausas) e dois blocos de 13 palavras (4 e 7), acima de ~12. O corte previsto ('de sócio' no bloco 4) existe, mas a proposta abaixo já devolve 2 palavras sem corte de emergência."
+    }
+  },
+  "pontos_fortes": [
+    "'Benefícios de sócio ficam pausados' resolve exatamente a leitura errada que o dono apontou no bloco 4.",
+    "O bloco 5 troca 'acompanhar' (soava como tarefa) pelo ganho concreto: nenhuma mensagem da diretoria.",
+    "A virada agora é feita de frases completas, sem pergunta → 'Não é X.' → 'É Y.', e sem riscado.",
+    "'A cobrança fica com o sistema' responde ao 'Quem vai cobrar?' e se entende sozinha.",
+    "Contagem conferida e dentro do teto."
+  ],
+  "problemas": [
+    {
+      "descricao": "A 2ª frase da virada ('A parceria fica com a torcida') é abstrata e com cara de slogan. Sozinha, não diz quem continua parceiro de quem, e 'parceria' pode ser lida como parceria comercial. Ela depende do bloco 2, dito ~15 s antes, que é a mesma dependência que o dono reprovou na v2.",
+      "gravidade": "media",
+      "criterio": "clareza",
+      "evidencia": "03-copy.md, bloco 6 (narração e tela)",
+      "correcao": "Narração: 'Quem cobra é o sistema. A diretoria continua parceira do sócio.' (11 palavras). Tela: 'Quem cobra é o **sistema**. · A diretoria continua **parceira** do sócio.' A 1ª frase responde ao gancho palavra por palavra ('Quem vai cobrar?' → 'Quem cobra é o sistema'). A 2ª é sujeito + verbo + objeto, sem antítese, e fecha o 'Cobrar parceiro' do bloco 2."
+    },
+    {
+      "descricao": "'Pagou no Pix, voltam na hora': o verbo fica sem sujeito, e no mudo a 2ª tela ('**voltam** na hora') não se entende sozinha.",
+      "gravidade": "baixa",
+      "criterio": "clareza",
+      "evidencia": "03-copy.md, bloco 4 (2ª frase)",
+      "correcao": "Narração: 'Atrasou, os benefícios de sócio ficam pausados. Pagou no Pix, tudo volta na hora.' (14 palavras; compensada pelos blocos 5 e 6). Se precisar de folga: 'Atrasou, os benefícios ficam pausados. Pagou no Pix, tudo volta na hora.' (12). Tela: 'Pagou no Pix, tudo **volta** na hora.'"
+    },
+    {
+      "descricao": "'Tudo sem a diretoria mandar uma mensagem' é um fragmento: não tem verbo principal e depende do 'Tudo' para retomar o que veio antes.",
+      "gravidade": "baixa",
+      "criterio": "clareza",
+      "evidencia": "03-copy.md, bloco 5",
+      "correcao": "Narração: 'Ninguém da diretoria precisa mandar mensagem cobrando.' (7 palavras, mesma contagem). Tela: 'Ninguém da diretoria precisa mandar **mensagem**.' O 'precisa' mantém a verdade: o sistema dispensa a mensagem, não proíbe."
+    },
+    {
+      "descricao": "Contagem no teto (72), sem folga para as pausas; os blocos 4 e 7 têm 13 palavras.",
+      "gravidade": "baixa",
+      "criterio": "extensao",
+      "evidencia": "contagem.txt (72)",
+      "correcao": "Com as três correções acima: 7+8+12+14+7+11+13 = 72. Com a variante curta do bloco 4 (12 palavras): 70. Recomendo a variante curta: 'Atrasou, os benefícios ficam pausados. Pagou no Pix, tudo volta na hora.' O 'de sócio' já vem do bloco 3 ('pro sócio')."
+    }
+  ],
+  "riscos": [
+    "'O sistema' na voz é genérico; se a direção visual mostrar a tela real do lembrete e da carteirinha no mesmo instante, ele vira concreto.",
+    "'Voltam na hora' / 'tudo volta na hora' é mais forte que o 'normalmente em segundos' do produto (a cadeira de produto decide).",
+    "No take, com 13 frases curtas, a duração real pode passar de 30 s; medir no tempos.json."
+  ],
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

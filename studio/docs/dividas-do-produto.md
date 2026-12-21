@@ -28,3 +28,8 @@ Avisado ao dono em 15/10/2026. A sessão do produto decide se muda o texto ou o 
 - 15/10/2026: o tour do painel ("Bem-vindo ao painel da torcida") aparece só no 1º acesso de cada conta (gravado no
   servidor). Roteiros de captura usam o passo `opcional` para pulá-lo.
 - 15/10/2026: nenhuma mensagem de erro no console do produto nas capturas de teste (`origem.json` → `errosNoConsole: []`).
+- 21/12/2026 (mesa de copy da "Sócio em dia"): com a carteirinha **vencida**, a lista de benefícios do plano continua
+  aparecendo com o ícone de check (`web/src/modulos/conta/Carteirinha.tsx:760-770`), embora o carimbo diga "Vencida" e o
+  preço de sócio seja negado no servidor. Para o sócio atrasado, parece que os benefícios seguem valendo. Sugestão ao
+  produto: lista em cinza ou com "pausado até o pagamento" quando a situação for vencida/inadimplente. Na peça, a lista
+  fica fora do quadro.

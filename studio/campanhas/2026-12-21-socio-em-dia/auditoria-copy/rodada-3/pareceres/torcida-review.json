@@ -1,0 +1,80 @@
+{
+  "avaliador": "torcida-review",
+  "veredito": "APROVA",
+  "evidencias_usadas": [
+    "studio/campanhas/2026-12-21-socio-em-dia/auditoria-copy/rodada-3/pacote.md",
+    "studio/campanhas/2026-12-21-socio-em-dia/03-copy.md (v3)",
+    "studio/campanhas/2026-12-21-socio-em-dia/contagem.txt (conferido: 7+8+12+13+7+12+13 = 72)",
+    "web/src/modulos/conta/Carteirinha.tsx:37-46, 600-619, 686-699, 750-771 (status 'Vencida', QR sai do aparelho e tela cheia desligada fora do dia, aviso de atraso, lista de benefícios do plano com ícone de check)",
+    "functions/src/api/agendados.ts (lido na rodada 2: avisarRenovacaoPix, avisarCartaoRecusado, nova tentativa no cartão por até 15 dias)",
+    "functions/src/api/ingressos.ts:155-166 (lido na rodada 1: preço de sócio só com status ativo e validoAte no futuro)",
+    "studio/auditoria/rubrica-copy.md e studio/auditoria/rubrica.md (lidos nas rodadas 1 e 2; mesmas regras)",
+    "studio/campanhas/2026-12-21-socio-em-dia/01-briefing.md, studio/marca/marca.md, studio/conhecimento/publico.md, studio/conhecimento/verdade-do-produto.md, studio/conhecimento/produto-na-pratica.md, studio/docs/jurisprudencia-do-dono.md, studio/campanhas/2026-12-20-socios/referencia-editorial.md, studio/campanhas/2026-12-20-socios/03-copy.md (lidos na rodada 1; o pacote não indica mudança)"
+  ],
+  "notas": {
+    "linguagem": 9.1,
+    "fidelidade": 9.0,
+    "objetivo": 9.2
+  },
+  "justificativa": {
+    "linguagem": {
+      "natureza": "execucao",
+      "texto": "A virada nova fala a língua da arquibancada. 'Parceria' na gíria da torcida é camaradagem ('é parceria', 'tamo junto') e fecha o 'Cobrar parceiro' do bloco 2. As duas frases são completas, paralelas e se entendem faladas sem depender de pontuação (o critério do dono). 'A cobrança fica com o sistema' tira da diretoria o papel antipático sem tratar sócio como caloteiro, e a torcida aparece como o lugar do vínculo, não como problema. 'Mandar uma mensagem' é concreto (é o que a diretoria faz hoje no grupo). 'Benefícios de sócio' resolve a leitura errada de 'preço de sócio pausa' (soava como a mensalidade) e é a palavra que o próprio dono usou.",
+      "por_que_nao_e_10": "Detalhes de baixa gravidade. (1) 'Tudo sem a diretoria mandar uma mensagem' começa com 'Tudo', que só se entende pelo que veio antes; sozinha, no mudo, a frase é a mais fraca pela regra do dono. (2) 'Pagou no Pix, voltam na hora' tem o sujeito ('os benefícios') na frase anterior; é continuação direta e não inverte o sentido, então funciona, mas na tela '**voltam** na hora' isolado diz pouco. (3) 'Sistema' é palavra fria e, na arquibancada, também é gíria para polícia e Estado ('o sistema é bruto'); aqui o contexto deixa claro que é o software, então é só nota."
+    },
+    "fidelidade": {
+      "natureza": "execucao",
+      "texto": "Marca limpa: sem lucro, sem preço de plano, sem clube ou torcida real, sem violência nem provocação, marca só no fechamento (H4), aviso de dados e números de exemplo no post. 'Os benefícios de sócio ficam pausados' se sustenta no produto: fora do dia, a carteirinha vira 'Vencida' ou 'Mensalidade em atraso', o QR sai do aparelho e a tela cheia desliga (Carteirinha.tsx:609-618, 686), e o preço de sócio é negado no servidor (ingressos.ts:160). 'Sem a diretoria mandar uma mensagem' bate com o fluxo automático de lembrete, nova tentativa no cartão e aviso (agendados.ts). O post diz 'preço de sócio (e os benefícios da carteirinha)', que é o recorte honesto. Não promete adimplência.",
+      "por_que_nao_e_10": "Só o preço de sócio é travado pelo sistema. Os outros benefícios que a diretoria escreve no plano (camisa, prioridade, desconto em parceiro) param porque a carteirinha deixa de valer, não por uma trava automática. É verdade na prática, mas depende de quem confere a carteirinha. E a carteirinha vencida continua listando os benefícios do plano com ícone de check (Carteirinha.tsx:760-770). Se a direção visual usar essa lista como prova de 'pausados', a tela contradiz a voz."
+    },
+    "objetivo": {
+      "natureza": "hipotese",
+      "texto": "Cobre o objetivo inteiro e em ordem: o sistema lembra e cobra, o sócio perde os benefícios enquanto não paga, regulariza pelo Pix, e a diretoria não manda mensagem. A virada traduz a hipótese do briefing (dor social, não técnica) numa troca que a diretoria quer: o sistema fica com o papel antipático e a diretoria preserva a relação com o parceiro. É o argumento mais forte da série para quem já cobrou no grupo. 'Antes da temporada' mantém o porquê de agir em dezembro.",
+      "por_que_nao_e_10": "'Benefícios de sócio' é mais amplo e menos palpável que um exemplo concreto, e em dezembro, sem jogo, o incentivo pesa menos. A diretoria cética ainda pode pensar que o sócio atrasado não liga para benefício. Quem decide é o público.",
+      "metrica_que_confirma": "Retenção média >= 50% sem queda nos blocos 4-6 (a virada nova segura ou não); toques no link da bio e cadastros de torcida em 7 dias contra a Sócios (desempenho/registro.md); respostas ao comentário fixado dizendo 'no grupo' ou 'na sede' confirmam a dor que a virada resolve."
+    }
+  },
+  "pontos_fortes": [
+    "Virada na gíria certa: 'parceria' é camaradagem de arquibancada e fecha o 'Cobrar parceiro' do bloco 2; frases paralelas e completas, sem riscado e sem depender de pontuação.",
+    "A diretoria sai protegida (não cobra, não manda mensagem) e a torcida aparece como o lugar do vínculo, nunca como problema.",
+    "'Benefícios de sócio ficam pausados' é consequência justa e reversível; o sócio atrasado não é exposto nem chamado de caloteiro.",
+    "Post fiel ao código e honesto no recorte ('preço de sócio e os benefícios da carteirinha'; '300 e 80 são números de exemplo')."
+  ],
+  "problemas": [
+    {
+      "descricao": "'Tudo sem a diretoria mandar uma mensagem' depende do 'Tudo' (o que veio antes); é a frase que menos se entende sozinha pela regra do dono, falada e no mudo.",
+      "gravidade": "baixa",
+      "criterio": "linguagem",
+      "evidencia": "03-copy.md v3, bloco 5 (narração e tela)",
+      "correcao": "Narração (7 palavras, a contagem não muda): 'Ninguém da diretoria precisa mandar mensagem cobrando.' Tela: 'Ninguém da diretoria precisa mandar **mensagem** cobrando.'"
+    },
+    {
+      "descricao": "A prova visual de 'benefícios pausados' pode contradizer a voz: a carteirinha vencida continua listando os benefícios do plano com ícone de check.",
+      "gravidade": "baixa",
+      "criterio": "fidelidade",
+      "evidencia": "Carteirinha.tsx:760-770 (lista de benefícios sem condição de status); 03-copy.md v3, 'Condições para a gravação', bloco 4",
+      "correcao": "Condição para a direção visual, bloco 4: provar a pausa com o selo 'Vencida' / 'Mensalidade em atraso' e o checkout com 'Sua associação não está em dia'; a lista de benefícios com check fica fora do enquadramento ou desfocada. A volta é provada com 'Você está em dia — Preço de sócio liberado'."
+    },
+    {
+      "descricao": "Na tela, 'Pagou no Pix, **voltam** na hora.' isolado não diz o que volta.",
+      "gravidade": "baixa",
+      "criterio": "linguagem",
+      "evidencia": "03-copy.md v3, bloco 4, segunda frase de tela",
+      "correcao": "Só na tela (a voz fica igual): 'Pagou no Pix, os benefícios **voltam** na hora.' Se a voz também mudar, compense tirando o 'de sócio': 'Atrasou, os benefícios ficam pausados. Pagou no Pix, eles voltam na hora.' (12 palavras)."
+    },
+    {
+      "descricao": "Opcional: 'fica com a torcida' é bom; 'continua na arquibancada' diria que a parceria foi preservada e no lugar dela.",
+      "gravidade": "cosmética",
+      "criterio": "linguagem",
+      "evidencia": "03-copy.md v3, bloco 6",
+      "correcao": "Alternativa (11 palavras no bloco): 'A cobrança fica com o sistema. A parceria continua na arquibancada.' Tela: 'A parceria continua na **arquibancada**.' Manter a v3 também é aprovado."
+    }
+  ],
+  "riscos": [
+    "'Sistema' também é gíria de arquibancada para polícia e Estado. O contexto resolve, mas evite na tela qualquer imagem fria de 'máquina cobrando' (cadeado, alarme, vermelho de perigo); o sistema aparece como lembrete gentil no celular do sócio.",
+    "Comentário fixado continua moderado (pode atrair nome de torcida real ou provocação entre rivais).",
+    "'Benefícios' no plural pode gerar pergunta nos comentários ('quais benefícios?'): responda com 'os que a diretoria define no plano, como o preço de sócio nos eventos', sem prometer loja ou benefício que o produto não tem."
+  ],
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

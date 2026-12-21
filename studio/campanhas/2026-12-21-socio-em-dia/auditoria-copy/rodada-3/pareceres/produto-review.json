@@ -1,0 +1,99 @@
+{
+  "avaliador": "produto-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Bloco 6: 'A parceria fica com a torcida.' não se entende sozinha (critério do dono): que parceria, e 'torcida' aqui é a diretoria ou os torcedores? Trocar por 'Quem cobra é o sistema. A diretoria segue parceira do sócio.' (10 palavras; total 70). Com isso a clareza vai a 9.",
+  "evidencias_usadas": [
+    "studio/campanhas/2026-12-21-socio-em-dia/auditoria-copy/rodada-3/pacote.md",
+    "studio/campanhas/2026-12-21-socio-em-dia/03-copy.md (v3)",
+    "studio/auditoria/rubrica-copy.md",
+    "studio/auditoria/rubrica.md",
+    "studio/campanhas/2026-12-21-socio-em-dia/01-briefing.md",
+    "studio/marca/marca.md",
+    "studio/conhecimento/publico.md",
+    "studio/conhecimento/verdade-do-produto.md",
+    "studio/conhecimento/produto-na-pratica.md",
+    "studio/docs/jurisprudencia-do-dono.md",
+    "studio/campanhas/2026-12-20-socios/referencia-editorial.md",
+    "studio/campanhas/2026-12-20-socios/03-copy.md",
+    "web/src/modulos/conta/Carteirinha.tsx:35-52 (carimbo 'Vencida' / 'Mensalidade atrasada'), 165-268 (frente em cinza e sem brilho fora do em dia), 283-307 (QR bloqueado: 'O QR fica disponível com a mensalidade em dia'), 457-470 ('Tela cheia' desligada), 686-698 (aviso + 'Pagar com Pix'), 746-772 (lista de benefícios do plano sempre com check, sem condição de em dia)",
+    "web/src/modulos/conta/comum.tsx:48-62 (situacaoDoSocio)",
+    "web/src/modulos/admin/Planos.tsx:19-58, 317-342 (benefícios são texto livre escrito pela diretoria: 'Prioridade nas caravanas', 'Voto nas assembleias', 'Kit de boas-vindas'...)",
+    "web/src/lib/tipos.ts:93 (beneficios?: string[])",
+    "functions/src/api/ingressos.ts:158-162, 316-320 (preço de sócio só com status ativo e validoAte > agora)",
+    "functions/src/api/ingressos.ts:462 (a portaria não lê carteirinha)",
+    "functions/src/api/socios.ts:308-330 (pagarMensalidade: o próprio sócio gera o Pix; só suspenso/cancelado pela diretoria precisa falar com ela), 358-367 (minhaCarteirinha)",
+    "functions/src/dominio/processamento.ts:52-62 (inadimplente -> ativo ao pagar, sem aprovação manual), 155-204 (validade a partir de hoje)",
+    "functions/src/api/agendados.ts:110-221 (lembrete, cobrança no cartão, retentativa, inadimplência: tudo na rotina diária)",
+    "functions/src/email/avisos.ts:72-92 (e-mails ao sócio)",
+    "functions/src/config.ts:42-44",
+    "functions/src/api/saas.ts:9-14, 271-279",
+    "web/src/App.tsx:198 (rota /cadastro)"
+  ],
+  "notas": {
+    "fidelidade": 9.0,
+    "promessa": 9.0,
+    "clareza": 8.5,
+    "cta": 9.0
+  },
+  "justificativa": {
+    "fidelidade": {
+      "natureza": "execucao",
+      "texto": "'Tudo sem a diretoria mandar uma mensagem' é verdade: lembrete, cobrança no cartão, retentativa, aviso de recusa, marcação de inadimplente (agendados.ts), o Pix pedido pelo próprio sócio na carteirinha (pagarMensalidade) e a volta ao pagar (statusAposPagamento: inadimplente -> ativo, sem aprovação manual) não têm nenhum passo da diretoria. Só o sócio suspenso ou cancelado PELA diretoria precisa falar com ela, e isso está fora do fluxo de atraso. 'Os benefícios de sócio ficam pausados' é verdade para o que o sistema controla: preço de sócio negado no servidor (ingressos.ts:160,318), carteirinha com carimbo 'Vencida'/'Mensalidade atrasada', em cinza, QR de conferência trancado e sem tela cheia. 'Voltam na hora' é coerente com o produto (Pix 'aprovado na hora' na landing; 'normalmente em segundos' na carteirinha). Post preciso: 'o preço de sócio (e os benefícios da carteirinha)', recusa temporária x definitiva no cartão, números de exemplo.",
+      "por_que_nao_e_10": "'Os benefícios de sócio' generaliza. Os benefícios do plano são texto livre da diretoria ('Prioridade nas caravanas', 'Voto nas assembleias', 'Kit de boas-vindas', Planos.tsx:42-58): o sistema não os bloqueia; eles só pausam se quem os concede conferir a carteirinha (que mostra 'Vencida' e trava o QR). E a carteirinha vencida continua listando esses benefícios com check (Carteirinha.tsx:760, sem condição de em dia). Não é mentira na fala, mas não dá para mostrar na tela uma lista 'pausada' que o produto não mostra."
+    },
+    "promessa": {
+      "natureza": "hipotese",
+      "texto": "'A cobrança fica com o sistema' é a promessa central, verdadeira e concreta, e responde o 'Quem vai cobrar?' do gancho. 'Tudo sem a diretoria mandar uma mensagem' traduz a promessa no ganho que a diretoria sente (nenhuma mensagem no grupo). Não promete que todo mundo paga.",
+      "por_que_nao_e_10": "A base de sócios que já existe não entra sozinha (não há importação; cada sócio se associa pela página); o post agora diz isso, a voz não precisa. E o 'benefícios pausados' pesa na medida em que a torcida tem benefícios controláveis (preço de sócio em evento, carteirinha conferida).",
+      "metrica_que_confirma": "cadastros de torcida em 7 dias; comentários 'e os sócios que já tenho?' ou 'e o kit/voto, o sistema bloqueia?' derrubam"
+    },
+    "clareza": {
+      "natureza": "execucao",
+      "texto": "Blocos 3, 4 e 5 se entendem sozinhos, falados e no mudo: 'benefícios de sócio ficam pausados' não soa mais como o preço da mensalidade, e 'Tudo sem a diretoria mandar uma mensagem' é concreto. 'A cobrança fica com o sistema' também se sustenta sozinha.",
+      "por_que_nao_e_10": "Pelo critério do dono (cada frase tem de se entender sozinha, sem depender de pontuação), 'A parceria fica com a torcida.' falha: só faz sentido lembrando do 'Cobrar parceiro' do bloco 2, e 'torcida' fica ambígua (a diretoria? os torcedores?). É a frase de fechamento da virada, a mais lembrada; problema médio identificável."
+    },
+    "cta": {
+      "natureza": "hipotese",
+      "texto": "Um passo, voz e tela agora iguais ('Cadastre sua torcida antes da temporada'), 'Link na bio' na tela, endereço /cadastro no post, garantia verdadeira ('só paga quando estiver no ar': cobrança começa ao publicar, 1ª fatura em 7 dias, saas.ts).",
+      "por_que_nao_e_10": "'Antes da temporada' não vem com o prazo real até estar no ar (vídeo de verificação, aprovação em ~1 dia útil, conectar a Pagar.me, sócios aderirem); fica como urgência, sem a segurança de que dá tempo.",
+      "metrica_que_confirma": "cliques no link da bio (>= 1% do alcance) e cadastros de torcida em 7 dias, comparados com a Sócios"
+    }
+  },
+  "pontos_fortes": [
+    "Conferi o fluxo inteiro de atraso e volta no código: nenhum passo exige a diretoria; 'Tudo sem a diretoria mandar uma mensagem' é verdade literal.",
+    "'Benefícios de sócio ficam pausados' resolve a confusão com o preço da mensalidade e tem prova forte na tela real (carimbo 'Vencida', carteirinha em cinza, QR trancado com 'O QR fica disponível com a mensalidade em dia').",
+    "'A cobrança fica com o sistema' responde o gancho numa frase que se entende sozinha.",
+    "Post preciso nos detalhes de produto (recusa temporária x definitiva, benefícios da carteirinha, números de exemplo, associação pela página)."
+  ],
+  "problemas": [
+    {
+      "descricao": "'A parceria fica com a torcida.' não se entende sozinha: depende do bloco 2 e 'torcida' é ambígua.",
+      "gravidade": "media",
+      "criterio": "clareza",
+      "evidencia": "03-copy.md v3, bloco 6 (narração e tela)",
+      "correcao": "Narração: 'Quem cobra é o sistema. A diretoria segue parceira do sócio.' (10 palavras; total 70). Tela: 'Quem cobra é o **sistema**. · A diretoria segue **parceira** do sócio.' Alternativa que mantém a estrutura: 'A cobrança fica com o sistema. A amizade com o sócio fica com a diretoria.'"
+    },
+    {
+      "descricao": "A carteirinha vencida continua listando os benefícios do plano com check; o sistema só bloqueia preço de sócio e QR/carteirinha. A cena do bloco 4 não pode mostrar benefícios 'pausados' que a tela não mostra.",
+      "gravidade": "baixa",
+      "criterio": "fidelidade",
+      "evidencia": "Carteirinha.tsx:760-771 (lista sem condição de em dia); Planos.tsx:42-58 (benefícios em texto livre)",
+      "correcao": "Manter a fala. Condição da gravação: a prova de 'pausados' é o carimbo 'Vencida' + QR trancado ('O QR fica disponível com a mensalidade em dia') + checkout 'Sua associação não está em dia'; não enquadrar a lista 'Seu plano' na cena do atraso. Pedir ao diretor que anote em studio/docs/dividas-do-produto.md: 'carteirinha vencida mostra os benefícios do plano com check, sem indicar que estão pausados (Carteirinha.tsx:760)'."
+    },
+    {
+      "descricao": "CTA sem a sensação de prazo viável para 'antes da temporada'.",
+      "gravidade": "baixa",
+      "criterio": "cta",
+      "evidencia": "03-copy.md v3, bloco 7 e post",
+      "correcao": "Post, depois do link: 'Do cadastro à primeira venda em 4 passos: dá tempo de os sócios aderirem antes do primeiro jogo.' (frase de apoio já usada na landing)"
+    }
+  ],
+  "riscos": [
+    "Se a torcida não usa preço de sócio nos eventos e não confere a carteirinha, 'benefícios pausados' pesa pouco; comentário 'o sistema bloqueia o kit/voto?' tem resposta honesta: bloqueia o preço de sócio e a carteirinha, e a carteirinha é a prova de sócio.",
+    "Rótulos reais na gravação: painel 'Ativo'/'Inadimplente'/'Válido até' (nos 5 dias de carência quem venceu ainda aparece 'Ativo'); carteirinha 'Vencida' (ativo vencido) x 'Mensalidade atrasada' (inadimplente); com Pix em aberto o botão é 'Ver cobrança em aberto'.",
+    "72 palavras no teto: com a troca do bloco 6 cai para 70 e devolve folga para as pausas (V1).",
+    "Números 300/80 ilustrativos: se o painel aparecer, a contagem da semente não pode contradizer a fala."
+  ],
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

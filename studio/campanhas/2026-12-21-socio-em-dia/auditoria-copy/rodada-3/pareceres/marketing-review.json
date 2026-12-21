@@ -1,0 +1,107 @@
+{
+  "avaliador": "marketing-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Trocar a 2ª frase da virada (bloco 6): 'A parceria fica com a torcida' não passa no teste do dono (a pessoa tem que pensar no que quer dizer). Correção: 'A cobrança fica com o sistema. O parceiro continua parceiro.' Recomendado também: 'Pagou no Pix, tudo volta na hora.' no bloco 4.",
+  "evidencias_usadas": [
+    "studio/campanhas/2026-12-21-socio-em-dia/auditoria-copy/rodada-3/pacote.md",
+    "studio/campanhas/2026-12-21-socio-em-dia/03-copy.md (v3, com a fala do dono no topo)",
+    "studio/campanhas/2026-12-21-socio-em-dia/contagem.txt",
+    "studio/auditoria/rubrica-copy.md, studio/auditoria/rubrica.md, 01-briefing.md, marca.md, publico.md, verdade-do-produto.md, produto-na-pratica.md, jurisprudencia-do-dono.md, referencia-editorial.md, 2026-12-20-socios/03-copy.md (lidos na rodada 1, sem mudança)",
+    "web/src/modulos/conta/Carteirinha.tsx:37-46, 600-619, 686-698, 755-772 (para conferir 'os benefícios de sócio ficam pausados': carteirinha vira 'Vencida', o QR salvo sai do aparelho, tela cheia só com mensalidade em dia; mas a lista de benefícios do plano continua aparecendo com o check, sem marca de pausa)",
+    "functions/src/api/ingressos.ts:158-160 e 316-318 (conferidos na rodada 1: preço de sócio negado fora da validade)",
+    "functions/src/api/agendados.ts:1,140-185 (conferidos na rodada 2: lembrete Pix e aviso de cartão recusado automáticos)"
+  ],
+  "notas": {
+    "objetivo": 9.0,
+    "gancho": 9.0,
+    "argumento": 9.0,
+    "promessa": 9.0,
+    "clareza": 8.5,
+    "extensao": 9.0,
+    "cta": 9.0
+  },
+  "justificativa": {
+    "objetivo": {
+      "natureza": "hipotese",
+      "texto": "Derruba a objeção do briefing por inteiro e agora diz o ganho de forma concreta: 'Tudo sem a diretoria mandar uma mensagem' é o desejo do público (tempo e respeito) dito em palavra de diretoria. 'Antes da temporada' cobre a brecha de dezembro sem jogo.",
+      "por_que_nao_e_10": "A hipótese da dor social ainda não tem dado; e a virada, que deveria ser a frase mais lembrada, tem metade abstrata (ver clareza).",
+      "metrica_que_confirma": "cadastros de torcida em 7 dias e toques na bio por alcance, comparados com a Sócios (desempenho/registro.md)"
+    },
+    "gancho": {
+      "natureza": "hipotese",
+      "texto": "Sem mudança e continua forte: 'Trezentos sócios. Oitenta atrasados. Quem vai cobrar?' (número, perda, pergunta de diretoria); '300 sócios. 80 atrasados.' juntas no 1º quadro entregam a tensão no mudo em 0 s. Cada frase se entende sozinha.",
+      "por_que_nao_e_10": "A pergunta que dói chega perto dos 3 s na voz; '300' pode soar grande para torcida pequena.",
+      "metrica_que_confirma": "taxa de pulo e retenção nos 3 s (meta >= 60%); abaixo de 50% derruba"
+    },
+    "argumento": {
+      "natureza": "execucao",
+      "texto": "Ordem do tempo limpa: lembrete pro sócio -> carteirinha avisa -> benefícios pausam -> Pix devolve -> zero mensagem da diretoria -> a cobrança fica com o sistema. O bloco 5 deixou de sugerir trabalho ('acompanhar') e virou o resultado concreto. 'A cobrança fica com o sistema' responde de frente ao 'Quem vai cobrar?'.",
+      "por_que_nao_e_10": "A 2ª metade da virada ('A parceria fica com a torcida') não prova nem conclui nada novo para a diretoria; o fecho com o 'Cobrar parceiro' do bloco 2 só funciona para quem guardou a palavra 'parceiro' de 20 s antes."
+    },
+    "promessa": {
+      "natureza": "execucao",
+      "texto": "Uma frase, desejável e concreta: a cobrança fica com o sistema, sem a diretoria mandar uma mensagem. 'Benefícios de sócio ficam pausados' resolve a confusão que o dono apontou (não é o preço da mensalidade). No fluxo de renovação, nada exige ação da diretoria (lembrete, cobrança, aviso, volta: agendados.ts).",
+      "por_que_nao_e_10": "'Os benefícios' é mais largo que o que o sistema controla: o sistema pausa o preço de sócio e a validade da carteirinha; os benefícios escritos pela diretoria no plano dependem de quem confere a carteirinha, e a lista continua com check na tela (Carteirinha.tsx:760-770). Baixo, porque a carteirinha vencida é a prova que a diretoria usaria; 'voltam na hora' ainda é absoluto diante do 'normalmente em segundos' (o post corrige)."
+    },
+    "clareza": {
+      "natureza": "execucao",
+      "texto": "Aplicando o teste do dono (cada frase se entende sozinha, falada e no mudo): blocos 1, 2, 3, 5 e 7 passam; 'Atrasou, os benefícios de sócio ficam pausados' passa; 'A cobrança fica com o sistema' passa.",
+      "por_que_nao_e_10": "Dois pontos não passam por inteiro: (1) 'A parceria fica com a torcida' obriga a pensar (que parceria? fica com quem, se o sócio também é a torcida?); é justamente o bloco que o dono marcou como 'precisa melhorar muito'. (2) 'Pagou no Pix, voltam na hora' tem sujeito oculto: sozinha, a frase não diz o que volta (na tela, '**voltam**' destacado sem sujeito)."
+    },
+    "extensao": {
+      "natureza": "execucao",
+      "texto": "Contei à mão: 7+8+12+13+7+12+13 = 72, exatamente no teto de ~72. Corte de reserva definido ('de sócio' no bloco 4), sem acelerar a voz.",
+      "por_que_nao_e_10": "Margem zero: a 2,4 palavras/s são 30 s só de fala; com as pausas das 7 batidas o take tende a 31-32 s. As correções propostas abaixo levam a 69 palavras sem cortar nada que importa."
+    },
+    "cta": {
+      "natureza": "hipotese",
+      "texto": "Um passo, garantia verdadeira ('só paga quando estiver no ar'), sem preço, link na bio -> /cadastro (endereço no post); 'antes da temporada' agora também na tela, então o porquê de agir chega no mudo.",
+      "por_que_nao_e_10": "Três linhas de tela no fecho (CTA, 'Link na bio', garantia) disputam com a assinatura da marca; a direção visual precisa dar um foco por vez (H1).",
+      "metrica_que_confirma": "toques no link da bio >= 1% do alcance e cadastros novos em 7 dias"
+    }
+  },
+  "pontos_fortes": [
+    "O retorno do dono foi atendido nos blocos 4 e 5: 'benefícios de sócio ficam pausados' não se confunde com a mensalidade; 'Tudo sem a diretoria mandar uma mensagem' é concreto e é o desejo do público.",
+    "'A cobrança fica com o sistema' é frase completa, se entende sozinha e responde ao gancho.",
+    "Sem riscado e sem pergunta -> 'Não é X.' -> 'É Y.': nenhuma frase depende de pontuação para virar o sentido.",
+    "Sem preço, sem 'lucro', sem promessa de adimplência total; post e comentário coerentes com a peça e com o CTA."
+  ],
+  "problemas": [
+    {
+      "descricao": "A 2ª frase da virada é abstrata: 'A parceria fica com a torcida' exige pensar (que parceria? o sócio também é a torcida). Falha no teste do dono justamente no bloco que ele marcou como o que mais precisava melhorar.",
+      "gravidade": "media",
+      "criterio": "clareza",
+      "evidencia": "03-copy.md v3, bloco 6; fala do dono no topo ('a pessoa tem que pensar no que está querendo dizer')",
+      "correcao": "Narração: 'A cobrança fica com o sistema. O parceiro continua parceiro.' (10 palavras). Tela: 'A cobrança fica com o **sistema**. · O parceiro continua **parceiro**.' (cada frase sozinha diz algo inteiro; a 2ª fecha o 'Cobrar parceiro' do bloco 2 de forma concreta: a amizade não se perde). Alternativa, se o diretor preferir nomear a diretoria: 'A cobrança fica com o sistema. A diretoria fica de boa com o sócio.' (13 palavras)."
+    },
+    {
+      "descricao": "'Pagou no Pix, voltam na hora' tem sujeito oculto; sozinha (e na tela, com '**voltam**' destacado), não diz o que volta.",
+      "gravidade": "baixa",
+      "criterio": "clareza",
+      "evidencia": "03-copy.md v3, bloco 4 (voz e tela)",
+      "correcao": "Narração: 'Atrasou, os benefícios de sócio pausam. Pagou no Pix, tudo volta na hora.' (12 palavras). Tela: 'Atrasou, os benefícios de sócio **pausam**. · Pagou no Pix, tudo **volta** na hora.'"
+    },
+    {
+      "descricao": "72 palavras no teto, sem folga para as pausas das 7 batidas.",
+      "gravidade": "baixa",
+      "criterio": "extensao",
+      "evidencia": "contagem.txt (72); 03-copy.md v3",
+      "correcao": "Aplicar as duas correções acima: 7 + 8 + 12 + 12 + 7 + 10 + 13 = 69 palavras, sem cortar 'de sócio'."
+    },
+    {
+      "descricao": "'Os benefícios' é mais largo do que o sistema pausa sozinho; a lista do plano continua com check na carteirinha vencida.",
+      "gravidade": "baixa",
+      "criterio": "promessa",
+      "evidencia": "Carteirinha.tsx:760-770 (lista de benefícios sem marca de pausa); ingressos.ts:160 (o que pausa de fato é o preço de sócio e a validade)",
+      "correcao": "Manter a voz (pedido do dono). Na gravação, provar com o que pausa de verdade: carteirinha 'Vencida' / 'Mensalidade em atraso' e checkout 'Sua associação não está em dia'; não usar a lista de benefícios com check como prova de pausa. No post já está certo ('o preço de sócio (e os benefícios da carteirinha) ficam pausados')."
+    }
+  ],
+  "riscos": [
+    "Se a lista de benefícios aparecer com check na carteirinha vencida, a imagem contradiz 'pausados' (condição da gravação no 03-copy.md, bloco 4).",
+    "'Sistema' é palavra neutra (não é jargão de startup), mas fria; a 2ª frase da virada é que precisa trazer o calor da arquibancada.",
+    "Take acima de 30 s se a voz ficar em 72 palavras; medir em tempos.json antes de cortar.",
+    "'300 sócios' pode afastar torcida pequena; a retenção nos 3 s confirma ou derruba."
+  ],
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}
