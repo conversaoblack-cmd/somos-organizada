@@ -1,0 +1,92 @@
+{
+  "avaliador": "estrategia-review",
+  "veredito": "APROVA",
+  "evidencias_usadas": [
+    "studio/campanhas/2026-12-21-caravana/auditoria-copy/rodada-2/pacote.md",
+    "studio/auditoria/rubrica-copy.md",
+    "studio/auditoria/rubrica.md",
+    "studio/campanhas/2026-12-21-caravana/01-briefing.md",
+    "studio/campanhas/2026-12-21-caravana/03-copy.md (v2)",
+    "studio/conhecimento/verdade-do-produto.md",
+    "studio/conhecimento/publico.md",
+    "studio/conhecimento/produto-na-pratica.md",
+    "studio/marca/marca.md",
+    "studio/docs/jurisprudencia-do-dono.md",
+    "studio/campanhas/2026-12-20-socios/referencia-editorial.md",
+    "studio/campanhas/2026-12-20-socios/03-copy.md",
+    "web/src/modulos/portaria/Portaria.tsx:233, 595-596, 635-651 (Entraram / Vendidos)",
+    "functions/src/api/ingressos.ts:170-219, 327 (capacidade; nunca vende acima)",
+    "functions/src/dominio/processamento.ts:110-139 ('vendidos' só sobe com pagamento confirmado: '44 pagaram' é verdade)"
+  ],
+  "notas": {
+    "objetivo": 9.0,
+    "argumento": 9.0,
+    "promessa": 9.0,
+    "cta": 9.0
+  },
+  "justificativa": {
+    "objetivo": {
+      "natureza": "hipotese",
+      "texto": "A peça é do tipo F+D, o que bate com o objetivo (cadastro da diretoria) e com o indicador. Ela ataca a objeção que mais segura o funil antes do /cadastro ('o meu jeito funciona') com uma conta que todo diretor de caravana já viveu ('Ônibus de 44. 52 na lista.'). Depois fecha essa conta com os números da portaria. Fala só com quem decide. A v2 tirou o cargo apontado: 'Lista no grupo, Pix no celular' descreve o jeito de hoje sem culpado, e a frase 5 deixou de soar como acusação. Custo baixo: Reels orgânico, sem verba, 71 palavras de voz, trilha CC0 e telas que já existem na semente. Não vejo outra peça que traga mais cadastros pelo mesmo custo.",
+      "por_que_nao_e_10": "É hipótese não testada. O loop prova que a conta fecha, mas não mostra o ganho de tempo da diretoria (ninguém mais monta lista nem confere comprovante): isso fica implícito em 'compra sozinho'. A conversão para site publicado ainda depende de partes fora da peça (vídeo de verificação e aprovação).",
+      "metrica_que_confirma": "Cadastros de torcida em 7 dias com 'como conheceu' = Reels Caravana, comparados com a Sócios no desempenho/registro.md, e toques no link da bio ≥ 1% do alcance. Derruba: alcance bom e cadastro perto de zero, ou comentários de torcedor e não de diretoria."
+    },
+    "argumento": {
+      "natureza": "hipotese",
+      "texto": "A ordem é lógica e cada batida responde a uma parte do gancho. A objeção vem com razão concedida ('Funciona… até a porta do ônibus'). 'Compra sozinho' derruba o 'eu já vendo pelo celular', e 'Lotou, a venda fecha' resolve o 52 > 44 (ingressos.ts:213). Nome e uso único resolvem o fura-fila, o dinheiro na conta da torcida resolve o 'e o dinheiro?', e '44 pagaram, 44 entraram' responde literalmente ao 'Quem pagou?'. Nenhuma batida sobra.",
+      "por_que_nao_e_10": "'Compra sozinho' carrega dois sentidos ao mesmo tempo (sem ninguém conferir e sem a diretoria por perto). O certo depende do visual mostrar o Pix confirmado sem ninguém tocar. Baixa gravidade.",
+      "metrica_que_confirma": "Retenção média ≥ 50% e curva sem queda forte entre 4 s e 9 s (da objeção para a promessa)."
+    },
+    "promessa": {
+      "natureza": "hipotese",
+      "texto": "A promessa é 'a conta fecha: quem pagou é quem entrou'. É desejo de controle e respeito, não feature, cabe numa frase e é verdadeira. O contador 'Vendidos' só sobe quando o pagamento é confirmado (processamento.ts:131-134), e cada QR entra uma vez. O post deixa claro que a diretoria define a capacidade.",
+      "por_que_nao_e_10": "'44 pagaram, 44 entraram' é o caso ideal: no dia, há quem compre e não vá. O produto garante 'entraram ≤ pagaram', não a igualdade. Como ilustração, é aceitável; não pode virar 'todo mundo que paga vai' no post nem nos comentários.",
+      "metrica_que_confirma": "Retenção até a virada (≈ 22–26 s) e salvamentos. Comentários do tipo 'e quem não aparece?' indicam leitura literal."
+    },
+    "cta": {
+      "natureza": "hipotese",
+      "texto": "O CTA tem um passo e uma oferta verdadeira ('só paga quando estiver no ar', saas.ts). A garantia tira o risco de quem decide. Repete o CTA da Sócios, o que cria memória de série. Agora a tela mostra o caminho ('link na bio'), o que cobre quem assiste no mudo. O post acrescenta o teste grátis em modo demonstração, que é verdade e reduz o atrito do primeiro clique.",
+      "por_que_nao_e_10": "A voz não diz onde clicar; só a tela diz. Quem ouve sem olhar perde o caminho. Colocar o caminho na voz estouraria a contagem (71 → 75), então é uma troca consciente. Baixa gravidade.",
+      "metrica_que_confirma": "Toques no link da bio / alcance (≥ 1%) e visitas a /cadastro no período, comparados com a Sócios (mesmo CTA, sem 'link na bio' na tela)."
+    }
+  },
+  "pontos_fortes": [
+    "O gancho traz o objeto e o número no primeiro segundo ('Ônibus de 44') e mostra uma perda de controle, sem tumulto.",
+    "O loop fecha literalmente: 'Quem pagou?' → '44 pagaram. 44 entraram.', e o número da virada é verdade no código.",
+    "A objeção vem sem culpado e com razão concedida, o que protege o tesoureiro, que também decide o cadastro.",
+    "A tela do CTA mostra o caminho ('link na bio'), e o post soma teste grátis, capacidade definida pela diretoria e taxa às claras.",
+    "Contagem conferida: 12+12+9+13+7+8+10 = 71 palavras.",
+    "Custo de oportunidade baixo (orgânico, sem verba) e momento bom: antes das primeiras caravanas dos estaduais."
+  ],
+  "problemas": [
+    {
+      "descricao": "'O torcedor compra sozinho' pode ser lido como 'sem a diretoria' em vez de 'sem ninguém conferir comprovante'.",
+      "gravidade": "baixa",
+      "criterio": "argumento",
+      "evidencia": "03-copy.md v2, batida 3",
+      "correcao": "Manter a frase e, na direção visual, mostrar o Pix confirmado ('Pagamento confirmado!') sem nenhuma mão da diretoria. Alternativa sem mudar a contagem: 'Agora o torcedor compra e paga sozinho.' (+2 palavras, total 73: só se o take couber em 30 s; se não couber, fica a atual)."
+    },
+    {
+      "descricao": "A igualdade 44 = 44 é o caso ideal; o produto garante 'entraram ≤ pagaram'.",
+      "gravidade": "baixa",
+      "criterio": "promessa",
+      "evidencia": "03-copy.md v2, batida 6; Portaria.tsx:595-596",
+      "correcao": "Na voz e na tela, nada muda. No post, manter 'a portaria mostra quantos pagaram e quantos já entraram' (como está), sem 'todos entram'. Na resposta a comentário: 'Quem não foi aparece na hora: pagou e não entrou.'"
+    },
+    {
+      "descricao": "O CTA falado não diz onde clicar (só a tela diz).",
+      "gravidade": "baixa",
+      "criterio": "cta",
+      "evidencia": "03-copy.md v2, batida 7",
+      "correcao": "Manter (cabe em 30 s). Se o take sobrar ≥ 1 s, trocar a voz para 'Cadastre sua torcida no link da bio. Você só paga quando estiver no ar.' (14 palavras, total 75)."
+    }
+  ],
+  "riscos": [
+    "Publicar na semana do Natal derruba o alcance. Se a produção visual passar de 26/12, publicar no início de janeiro, antes das caravanas dos estaduais.",
+    "O funil trava fora da peça: o vídeo de verificação na sede e a aprovação (~1 dia útil) decidem quantos cadastros viram sites publicados nesta janela.",
+    "Caso raro: um Pix confirmado depois que a reserva venceu soma em 'vendidos' mesmo acima da capacidade (processamento.ts:135). Na semente, usar cartão ou Pix dentro da reserva para os 44/44 serem limpos.",
+    "Comentário 'e os 8 que ficaram de fora?' pode levar a leitura para exclusão. O comentário fixado ('quantos lugares tem o ônibus?') puxa a conversa para a diretoria."
+  ],
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

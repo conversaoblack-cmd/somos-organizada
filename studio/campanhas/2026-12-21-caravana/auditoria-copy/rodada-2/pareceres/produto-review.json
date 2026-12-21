@@ -1,0 +1,97 @@
+{
+  "avaliador": "produto-review",
+  "veredito": "APROVA",
+  "evidencias_usadas": [
+    "studio/campanhas/2026-12-21-caravana/auditoria-copy/rodada-2/pacote.md",
+    "studio/campanhas/2026-12-21-caravana/03-copy.md (v2)",
+    "studio/auditoria/rubrica-copy.md",
+    "studio/auditoria/rubrica.md",
+    "studio/campanhas/2026-12-21-caravana/01-briefing.md",
+    "studio/conhecimento/verdade-do-produto.md",
+    "studio/conhecimento/produto-na-pratica.md",
+    "studio/conhecimento/publico.md",
+    "studio/marca/marca.md",
+    "studio/docs/jurisprudencia-do-dono.md",
+    "studio/campanhas/2026-12-20-socios/referencia-editorial.md",
+    "studio/campanhas/2026-12-20-socios/03-copy.md",
+    "functions/src/api/ingressos.ts:140-302 (CPF diferente por ingresso; capacidade em transação; ingresso de sócio R$ 0 emitido direto; pedido na Pagar.me sem conferência manual)",
+    "functions/src/api/ingressos.ts:438-510 (validarEntrada: uso único, entradas += 1)",
+    "functions/src/dominio/processamento.ts:90-150 e 304 (vendidos += itens só quando o pedido é confirmado pago; -= no cancelamento/estorno)",
+    "functions/src/api/saas.ts:10-14, 271-312 (cobrança começa ao publicar)",
+    "functions/src/api/plataforma.ts:98-101 e web/src/modulos/plataforma/DetalheTorcida.tsx:137 (taxa ajustável pela equipe; padrão 10%, config.ts:40)",
+    "web/src/modulos/portaria/Portaria.tsx:594-648 (contadores Liberei agora / Entraram / Vendidos), :370, :776 (confira documento com foto)",
+    "web/src/modulos/admin/Eventos.tsx:632-640, 1051 (Capacidade opcional)",
+    "web/src/modulos/publico/PaginaEvento.tsx:164 (Esgotado / Últimos N lugares)",
+    "web/src/modulos/publico/CheckoutIngresso.tsx:412 (nominal e intransferível, nome e CPF conferidos na entrada com documento com foto)",
+    "web/src/landing/Landing.tsx (conta da torcida, sem porcentagem, só paga depois de publicar, modo demonstração)",
+    "web/src/App.tsx:198 (rota /cadastro)"
+  ],
+  "notas": {
+    "fidelidade": 9.0,
+    "promessa": 9.0,
+    "clareza": 9.0,
+    "cta": 9.5
+  },
+  "justificativa": {
+    "fidelidade": {
+      "natureza": "execucao",
+      "texto": "Contei 71 palavras faladas (12+12+9+13+7+8+10), confere. Frases novas no código: 'o torcedor compra sozinho' é verdade, porque o pedido vai direto para a Pagar.me da torcida (ingressos.ts:258-280) e a confirmação do pagamento emite os ingressos sem ninguém da diretoria conferir comprovante (processamento.ts:93-150, webhook + 'Já paguei' + rotina de 15 min). '44 pagaram' corresponde ao contador 'Vendidos' da portaria, que só sobe quando o pedido é confirmado pago (processamento.ts:132) e desce no cancelamento/estorno (processamento.ts:304). 'Lotou, a venda fecha' é a trava em transação (ingressos.ts:213), e o post agora diz que a diretoria define os lugares. Post: 'nome e CPF conferidos na entrada' (CheckoutIngresso.tsx:412), 'taxa de 10% paga pelo torcedor, aparece antes de pagar e fica com a torcida' e 'teste grátis em modo demonstração' são verdade e Comunicável: Sim. Sem preço, sem 'lucro', sem portaria offline, sem 'print é barrado'.",
+      "por_que_nao_e_10": "'Vendidos' conta ingressos, não pagantes: um torcedor que compra 3 ingressos é 1 pagante e 3 'Vendidos', e o ingresso de sócio de R$ 0 também entra na conta (ingressos.ts:250). Na voz, '44 pagaram' passa como síntese. No post, 'quantos pagaram' descreve o contador de um jeito que a tela ('Vendidos') não usa. A taxa aparece no post sem dizer que primeiro cobre as tarifas."
+    },
+    "promessa": {
+      "natureza": "hipotese",
+      "texto": "Promessa concreta, desejável e verdadeira: o torcedor compra sozinho, a venda para no limite do ônibus e quem pagou é quem entrou. Ela ataca o trabalho que a objeção esconde (conferir comprovante, montar lista), não só a forma de pagar.",
+      "por_que_nao_e_10": "'44 pagaram, 44 entraram' ainda pode ser lido como garantia de que as contas sempre batem. O produto mostra os dois números, mas não faz o torcedor que pagou aparecer na porta do ônibus.",
+      "metrica_que_confirma": "cadastros de torcida em 7 dias ('como conheceu') e cliques no link da bio, comparados com a Sócios"
+    },
+    "clareza": {
+      "natureza": "execucao",
+      "texto": "Todas as frases de tela agora têm sujeito ('Lista no grupo, Pix no celular. Funciona…', 'Cada ingresso no nome de quem vai'). 'Ônibus de 44' põe o objeto no primeiro segundo, e a virada responde literalmente o 'Quem pagou?' do gancho. Uma ideia por frase, sem jargão.",
+      "por_que_nao_e_10": "No mudo, 'O torcedor compra **sozinho**.' perdeu o 'pelo celular' e fica ambíguo: sozinho como, sem quem? O contraste com 'Pix no celular' depende da imagem do checkout para fechar."
+    },
+    "cta": {
+      "natureza": "hipotese",
+      "texto": "Um passo só, com o gesto escrito na tela ('link na bio') e garantia verdadeira (saas.ts: a 1ª fatura só nasce ao publicar). O caminho existe (/cadastro, App.tsx:198), e o post soma o teste grátis em modo demonstração, que também é verdade. Repete o CTA da série.",
+      "por_que_nao_e_10": "Sobram só detalhes: 'quando estiver no ar' não diz o que fica no ar (escolha consciente da série, herdada da Sócios).",
+      "metrica_que_confirma": "cliques no link da bio (≥ 1% do alcance) e cadastros de torcida no período"
+    }
+  },
+  "pontos_fortes": [
+    "Todas as frases faladas têm prova no código, e as frases novas ('compra sozinho', '44 pagaram') batem com o comportamento real (confirmação automática; Vendidos = pedidos pagos).",
+    "A objeção ficou sem culpado ('Lista no grupo, Pix no celular') e a frase do dinheiro deixou de insinuar desvio.",
+    "O post resolveu as lacunas da v1: capacidade definida pela diretoria, taxa de 10% às claras, CPF conferido na entrada, modo demonstração.",
+    "As condições de gravação (Capacidade = 44; 44 vendas pagas e 44 leituras reais) já estão escritas na própria copy."
+  ],
+  "problemas": [
+    {
+      "descricao": "No post, 'a portaria mostra quantos pagaram' usa uma palavra que a tela não usa: o contador se chama 'Vendidos' e conta ingressos, não pagantes.",
+      "gravidade": "baixa",
+      "criterio": "fidelidade",
+      "evidencia": "03-copy.md, texto do post, 1º parágrafo; Portaria.tsx:647; processamento.ts:132",
+      "correcao": "Post: 'Na porta do ônibus, a portaria mostra quantos ingressos foram vendidos e quantos já entraram.' (voz e tela da virada continuam '44 pagaram. 44 entraram.')"
+    },
+    {
+      "descricao": "No post, a taxa de 10% aparece sem a parte das tarifas. A frase aprovada pelo dono diz que ela cobre primeiro as tarifas do Pix e do cartão; sem isso, a diretoria pode contar com os 10% inteiros.",
+      "gravidade": "baixa",
+      "criterio": "fidelidade",
+      "evidencia": "03-copy.md, texto do post, 2º parágrafo; verdade-do-produto.md, 'Taxa de 10%: como falar'",
+      "correcao": "Post: 'A taxa de serviço de 10% é paga pelo torcedor, aparece antes de pagar e fica com a torcida: cobre as tarifas do Pix e do cartão, e o resto vira caixa.'"
+    },
+    {
+      "descricao": "No mudo, a frase de tela 'O torcedor compra sozinho.' não diz o meio e fica ambígua sem a imagem do checkout.",
+      "gravidade": "baixa",
+      "criterio": "clareza",
+      "evidencia": "03-copy.md, batida 3",
+      "correcao": "Frase de tela: 'O torcedor compra **sozinho**, pelo celular.' (a voz continua 'Agora o torcedor compra sozinho.'; +2 palavras só na tela)"
+    }
+  ],
+  "riscos": [
+    "Na direção visual, a tela da virada vai mostrar 'VENDIDOS 44' enquanto a frase diz '44 pagaram'. Funciona se a frase vier em cima do contador, sem esconder o rótulo real.",
+    "A semente de gravação precisa de 44 ingressos pagos (não de sócio a R$ 0) e 44 leituras reais pela portaria; senão 'pagaram' deixa de ser verdade na própria tela.",
+    "A taxa padrão é 10%, mas a equipe pode ajustar por torcida (plataforma.ts:98). Se o dono mudar isso em alguma torcida, o post continua certo como regra geral, mas um comentário pode questionar.",
+    "A leitura na porta do ônibus precisa de internet. Nenhuma cena pode sugerir o contrário; a única frase permitida sobre offline continua sendo 'o QR aparece no celular do torcedor mesmo sem internet'."
+  ],
+  "argumento_contra_meu_veredito": "Dá para pedir um 8,5 em fidelidade: '44 pagaram' é uma palavra que o produto não mostra ('Vendidos'), e o contador soma ingressos, não pessoas, então em compra de grupo 44 ingressos podem vir de 15 pagantes. Não rebaixei porque cada ingresso pago é um lugar pago no nome de alguém, o que é exatamente a resposta ao 'Quem pagou?' do gancho, e o contador só sobe com pagamento confirmado.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

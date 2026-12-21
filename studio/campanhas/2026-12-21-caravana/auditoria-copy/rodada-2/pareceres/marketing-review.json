@@ -1,0 +1,114 @@
+{
+  "avaliador": "marketing-review",
+  "veredito": "APROVA",
+  "evidencias_usadas": [
+    "studio/campanhas/2026-12-21-caravana/auditoria-copy/rodada-2/pacote.md",
+    "studio/campanhas/2026-12-21-caravana/03-copy.md (v2)",
+    "studio/auditoria/rubrica-copy.md (lida na rodada 1, mesma versão citada no pacote)",
+    "studio/auditoria/rubrica.md (idem)",
+    "studio/campanhas/2026-12-21-caravana/01-briefing.md (idem)",
+    "studio/marca/marca.md (idem)",
+    "studio/conhecimento/publico.md (idem)",
+    "studio/conhecimento/verdade-do-produto.md (idem)",
+    "studio/conhecimento/produto-na-pratica.md (idem)",
+    "studio/docs/jurisprudencia-do-dono.md (idem)",
+    "studio/campanhas/2026-12-20-socios/referencia-editorial.md (idem)",
+    "studio/campanhas/2026-12-20-socios/03-copy.md (idem)"
+  ],
+  "notas": {
+    "objetivo": 9.0,
+    "gancho": 9.0,
+    "argumento": 9.0,
+    "promessa": 9.0,
+    "clareza": 9.0,
+    "extensao": 9.0,
+    "cta": 9.0
+  },
+  "justificativa": {
+    "objetivo": {
+      "natureza": "hipotese",
+      "texto": "Derruba a objeção escolhida pelo ponto certo. O jeito de hoje ('Lista no grupo, Pix no celular') ganha razão antes de quebrar na porta do ônibus, e o novo é o que o Pix não faz: o torcedor compra sozinho, a venda fecha na lotação, o ingresso é nominal com QR de uso único e o dinheiro vai para a conta da torcida. A virada fecha a conta do gancho. Uma ação só (cadastrar).",
+      "por_que_nao_e_10": "No mudo, a passagem do problema para a solução depende da imagem: a frase de tela da batida 3 perdeu o 'Agora' e não marca a virada. O post apresenta a taxa de 10% paga pelo torcedor sem o motivo, o que pode criar uma objeção nova ('no Pix o torcedor não paga nada a mais').",
+      "metrica_que_confirma": "cadastros de torcida em 7 dias ('como conheceu') e toques no link da bio ≥ 1% do alcance, comparados com a Sócios em desempenho/registro.md"
+    },
+    "gancho": {
+      "natureza": "hipotese",
+      "texto": "Objeto, número e perda no primeiro segundo ('Ônibus de 44'), na língua de quem organiza caravana. O conflito vem logo em seguida ('52 na lista') e a pergunta é a que todo tesoureiro já ouviu. Sem tumulto e sem acusação.",
+      "por_que_nao_e_10": "A tensão só se forma na segunda frase: falado, '52 na lista' chega por volta de 1,5–2,5 s e 'Quem pagou?' por volta de 3 s. Só 'Ônibus de 44' ainda não para o polegar.",
+      "metrica_que_confirma": "taxa de pulo e retenção nos 3 s (meta ≥ 60%; se ficar abaixo da Sócios, a nota cai)"
+    },
+    "argumento": {
+      "natureza": "hipotese",
+      "texto": "A ordem é lógica e não sobra batida. Cada uma responde a uma pergunta da diretoria: onde quebra → o que muda (compra sozinho, fecha na lotação) → fura-fila (nome, QR uma vez só) → dinheiro → prova (44 pagaram, 44 entraram). O loop 'Quem pagou?' → '44 pagaram' fecha literalmente. Sem culpado: nenhum cargo é apontado.",
+      "por_que_nao_e_10": "A batida 3 não deixa explícito o trabalho que acaba (conferir comprovante, montar lista); isso está no post, não na peça. Quem já vende pelo link do Pix pode precisar da imagem para entender 'sozinho'.",
+      "metrica_que_confirma": "retenção média ≥ 50% (queda entre 5 e 12 s indica que a ponte objeção → produto não segurou)"
+    },
+    "promessa": {
+      "natureza": "hipotese",
+      "texto": "A promessa é o desejo de controle (quem pagou é quem entrou), concreta, verdadeira e cabe numa frase. A ressalva da capacidade foi para o post ('você define quantos lugares'). Sem preço, sem 'lucro', sem jargão.",
+      "por_que_nao_e_10": "No post, a taxa de 10% sai sem a frase confirmada pelo dono ('cobre as tarifas e o resto vira caixa'). Sem a parte das tarifas, 'fica com a torcida' promete um pouco mais do que a regra autoriza e não explica por que o torcedor paga a mais."
+    },
+    "clareza": {
+      "natureza": "execucao",
+      "texto": "Uma ideia por frase. As frases de tela agora têm sujeito ('Lista no grupo, Pix no celular. Funciona…', 'Cada ingresso no nome…') e a peça se entende no mudo do gancho ao CTA ('link na bio').",
+      "por_que_nao_e_10": "A tela da batida 3 ('O torcedor compra sozinho.') não marca a troca do jeito velho pelo novo. Na batida 2, o destaque em 'ônibus' repete o gancho em vez de cair na palavra que muda o sentido ('porta')."
+    },
+    "extensao": {
+      "natureza": "execucao",
+      "texto": "Contagem conferida palavra por palavra: 12 + 12 + 9 + 13 + 7 + 8 + 10 = 71, igual à declarada. Fica dentro do limite de ~72, e o corte de reserva ('Agora') já está previsto sem acelerar a voz.",
+      "por_que_nao_e_10": "A 2,3 palavras/s, mais as duas pausas pedidas, o take pode passar um pouco de 30 s; a reserva existe, mas só o take vai dizer."
+    },
+    "cta": {
+      "natureza": "hipotese",
+      "texto": "Um passo, com o gesto escrito na tela ('Cadastre sua torcida: link na bio'), garantia verdadeira ('só paga quando estiver no ar') e memória de série com a Sócios. No post entram o teste grátis em modo demonstração e a mensalidade fixa, sem preço.",
+      "por_que_nao_e_10": "A voz não diz onde clicar (só a tela diz). É aceitável para caber em 30 s, mas quem ouve sem olhar perde o gesto.",
+      "metrica_que_confirma": "toques no link da bio ≥ 1% do alcance e cadastros de torcida em 7 dias"
+    }
+  },
+  "pontos_fortes": [
+    "Gancho com objeto e número no 1º segundo, na língua da caravana ('Ônibus de 44').",
+    "A objeção ganha razão antes de ser derrubada, sem apontar cargo nem insinuar desvio.",
+    "'Compra sozinho' separa o produto do Pix, que era o ponto fraco da v1.",
+    "O loop fecha literalmente ('Quem pagou?' → '44 pagaram. 44 entraram.'), com a condição de contadores reais na gravação.",
+    "Contagem certa (71) e CTA de série com o gesto na tela; o post cobre capacidade, demonstração e mensalidade fixa sem preço."
+  ],
+  "problemas": [
+    {
+      "descricao": "No post, a taxa de 10% aparece sem a frase confirmada pelo dono: falta 'cobre as tarifas e o resto vira caixa'. Numa peça cuja objeção é 'o Pix já funciona', custo a mais para o torcedor sem motivo pode virar objeção nova nos comentários.",
+      "gravidade": "baixa",
+      "criterio": "promessa",
+      "evidencia": "03-copy.md v2, texto do post, 2º parágrafo; verdade-do-produto.md, 'Taxa de 10%: como falar'",
+      "correcao": "Post: 'A taxa de serviço de 10% é paga pelo torcedor, aparece antes de pagar e fica com a torcida: cobre as tarifas e o resto vira caixa.'"
+    },
+    {
+      "descricao": "A tela da batida 3 não marca a virada do jeito velho para o novo; no mudo, a solução depende da imagem.",
+      "gravidade": "baixa",
+      "criterio": "clareza",
+      "evidencia": "03-copy.md v2, batida 3, frase de tela",
+      "correcao": "Tela: 'Agora o torcedor compra **sozinho**. · Lotou, a venda **fecha**.' (a voz continua igual; se o 'Agora' sair da voz por tempo, fica na tela)"
+    },
+    {
+      "descricao": "O destaque da batida 2 repete 'ônibus' (já está no gancho) em vez de cair no ponto onde o jeito de hoje quebra.",
+      "gravidade": "cosmetica",
+      "criterio": "clareza",
+      "evidencia": "03-copy.md v2, batida 2, 'Funciona… até a porta do **ônibus**.'",
+      "correcao": "Tela: 'Funciona… até a **porta** do ônibus.'"
+    },
+    {
+      "descricao": "A tensão do gancho só se forma na 2ª frase; no mudo, o conflito pode chegar depois de 1,5 s.",
+      "gravidade": "baixa",
+      "criterio": "gancho",
+      "evidencia": "03-copy.md v2, batida 1",
+      "correcao": "Manter o texto. Na direção visual, 'Ônibus de 44.' e '52 na lista.' aparecem juntas até 1,5 s (a 2ª entra com a voz, sem esperar a 1ª sair), para que os dois números se contradigam na mesma tela."
+    }
+  ],
+  "riscos": [
+    "Se o take passar de 30 s, a solução é o corte previsto ('Agora' da voz), nunca Speed > 1,0 (V1).",
+    "'Compra sozinho' só convence quem já vende no Pix se a imagem mostrar a compra fechando sem comprovante; a direção visual precisa provar isso na tela.",
+    "Os contadores 44/44 precisam ser leituras reais (condição já escrita); número editado derruba a fidelidade da virada.",
+    "A taxa de 10% no post pode puxar comentário de torcedor sobre pagar a mais; responder com a frase confirmada."
+  ],
+  "argumento_contra_meu_veredito": "Dá para dizer que 9,0 em tudo é generoso para uma peça cujo diferencial ('o torcedor compra sozinho') ainda depende da imagem para quem já vende pelo link do Pix, e cujo conflito só aparece na 2ª frase do gancho. Mantenho o 9 porque, pelas âncoras, o que sobra são detalhes de baixa gravidade com correção pronta, nenhum médio. Se a mesa visual não mostrar a compra sem comprovante, o argumento cai para 8.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

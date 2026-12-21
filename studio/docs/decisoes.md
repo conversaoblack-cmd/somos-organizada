@@ -317,3 +317,6 @@ embaixo, arquibancada de quadradinhos chamando atenção atrás, legenda): preci
   promessa, clareza, linguagem, extensão, fidelidade, CTA); `pontuar.mjs --criterios` e `minimo_por_criterio`.
 - **Copy v1:** 72 palavras (≤ 30 s sem acelerar a voz, lição da Sócios), gancho com número ("44 lugares, 52 na lista,
   quem pagou?") e virada que fecha o loop ("44 vendidos, 44 entraram").
+- **Mesa de copy r1: 8,69** (7 critérios < 9; contagem declarada errada, 74 em vez de 72: lição, conte com script).
+  **r2 (v2): 9,04, todos ≥ 9**, sem veto. Ajustes de baixa gravidade só em tela e post. A copy vai ao dono; a voz e a
+  direção visual só começam com o aceite dele.

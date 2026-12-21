@@ -1,0 +1,90 @@
+{
+  "avaliador": "roteirista",
+  "veredito": "APROVA",
+  "evidencias_usadas": [
+    "studio/campanhas/2026-12-21-caravana/auditoria-copy/rodada-2/pacote.md",
+    "studio/campanhas/2026-12-21-caravana/03-copy.md (v2)",
+    "studio/auditoria/rubrica-copy.md (lido nesta sessão, rodada 1)",
+    "studio/auditoria/rubrica.md (lido nesta sessão, rodada 1)",
+    "studio/campanhas/2026-12-21-caravana/01-briefing.md (lido nesta sessão, rodada 1)",
+    "studio/marca/marca.md (lido nesta sessão, rodada 1)",
+    "studio/conhecimento/publico.md (lido nesta sessão, rodada 1)",
+    "studio/conhecimento/verdade-do-produto.md (lido nesta sessão, rodada 1)",
+    "studio/conhecimento/produto-na-pratica.md (lido nesta sessão, rodada 1)",
+    "studio/docs/jurisprudencia-do-dono.md (lido nesta sessão, rodada 1)",
+    "studio/campanhas/2026-12-20-socios/referencia-editorial.md (lido nesta sessão, rodada 1)",
+    "studio/campanhas/2026-12-20-socios/03-copy.md (lido nesta sessão, rodada 1)"
+  ],
+  "notas": {
+    "gancho": 9.2,
+    "clareza": 9.0,
+    "argumento": 9.1,
+    "linguagem": 9.1,
+    "extensao": 9.0
+  },
+  "justificativa": {
+    "gancho": {
+      "natureza": "hipotese",
+      "texto": "'Ônibus de quarenta e quatro' põe objeto e número no 1º segundo com a fala de quem organiza caravana; '52 na lista' traz a perda (de controle) até ~2,5 s e 'Quem pagou?' abre o loop. A virada responde literalmente ('44 pagaram. 44 entraram.'): payoff entregue, nada prometido que a peça não cumpra.",
+      "por_que_nao_e_10": "A tensão (o 52) só chega depois de 1,5 s na voz; no mudo depende de a tela mostrar '52' em cor de perigo cedo. 'Ônibus de 44', isolado, pode soar por meio segundo como linha de ônibus, até o '52 na lista' desfazer.",
+      "metrica_que_confirma": "taxa de pulo e retenção nos 3 s (meta ≥ 60%), comparada com a Sócios em desempenho/registro.md; retenção média confirma se o loop segura até a virada"
+    },
+    "clareza": {
+      "natureza": "execucao",
+      "texto": "Lidas só as frases de tela, a história se entende do começo ao fim: conta que não fecha → jeito de hoje → compra e venda que fecha → nome e uso único → dinheiro na conta → 44 = 44 → cadastro com o gesto ('link na bio'). Uma ideia por frase; toda frase com sujeito.",
+      "por_que_nao_e_10": "'O torcedor compra sozinho.' não diz o quê (no mudo, a caravana é inferida pelo contexto). A frase de tela diz 'pagaram' e a tela da portaria diz 'Vendidos': a direção visual precisa casar os dois (detalhe baixo)."
+    },
+    "argumento": {
+      "natureza": "execucao",
+      "texto": "Objeção dita sem culpado e com razão concedida ('Funciona… até a porta do ônibus'); cada batida derruba uma parte da conta do gancho (lista estoura → venda fecha ao lotar; porta → nome + uso único; Pix no celular → conta da torcida) e a prova final é o número da própria portaria. Nenhuma batida sobra.",
+      "por_que_nao_e_10": "'Compra sozinho' carrega sozinho a diferença para o Pix de hoje (ninguém confere comprovante nem copia nome); a inferência é rápida para quem vende caravana, mas fica implícita."
+    },
+    "linguagem": {
+      "natureza": "execucao",
+      "texto": "'Ônibus de 44', 'lista no grupo', 'lotou', 'porta do ônibus', 'entra uma vez só': fala de arquibancada e de diretoria, sem banco nem startup, sem apontar cargo. Ritmo falável, com anáfora (Cada… Cada…; 44… 44…).",
+      "por_que_nao_e_10": "'Você só paga quando estiver no ar' tem sujeito ambíguo (mantido por memória de série, aceito na Sócios)."
+    },
+    "extensao": {
+      "natureza": "execucao",
+      "texto": "Conferi palavra por palavra: 12 + 12 + 9 + 13 + 7 + 8 + 10 = 71 (bate com a copy). Dentro do teto de ~72; a 2,4–2,5 palavras/s dá 28,4–29,6 s, com plano de corte definido ('Agora') sem acelerar a voz.",
+      "por_que_nao_e_10": "Margem curta: frases curtas com números por extenso (quarenta e quatro, cinquenta e dois) e duas pausas pedidas podem levar o take a ~30–31 s; só o tempos.json confirma."
+    }
+  },
+  "pontos_fortes": [
+    "Gancho com objeto, número e pergunta no padrão da fala de caravana, corrigindo o que segurou a Sócios.",
+    "Loop fechado literalmente: 'Quem pagou?' → '44 pagaram. 44 entraram.'",
+    "Objeção sem culpado ('Lista no grupo, Pix no celular') e com razão concedida antes da virada.",
+    "Toda frase de tela com sujeito e uma palavra de destaque; CTA com o gesto escrito ('link na bio').",
+    "Contagem real de 71 palavras e plano de corte que respeita a V1 (voz nunca acelerada)."
+  ],
+  "problemas": [
+    {
+      "descricao": "'O torcedor compra sozinho.' não diz o quê: no mudo, a caravana fica implícita.",
+      "gravidade": "baixa",
+      "criterio": "clareza",
+      "evidencia": "03-copy.md v2, batida 3",
+      "correcao": "Voz: 'Agora o torcedor compra a vaga sozinho. Lotou, fechou.' (9 palavras, total continua 71). Tela: 'O torcedor compra a vaga **sozinho**. · Lotou, **fechou**.' Se preferir manter 'a venda', aceitar 73 palavras só se o tempos.json der ≤ 30 s."
+    },
+    {
+      "descricao": "Frase de tela 'pagaram' e contador real da portaria 'Vendidos' podem aparecer lado a lado com palavras diferentes.",
+      "gravidade": "baixa",
+      "criterio": "clareza",
+      "evidencia": "03-copy.md v2, batida 6 ('Vendidos' em Portaria.tsx:639-647, citado na própria copy)",
+      "correcao": "Manter a frase '44 pagaram. · 44 **entraram**.' e, na direção visual, entrar com a câmera no contador 'Entraram' (o destaque), deixando 'Vendidos' fora do recorte ou com a frase acima dele, não por cima."
+    },
+    {
+      "descricao": "Margem de duração curta: números por extenso e pausas podem passar de 30 s.",
+      "gravidade": "baixa",
+      "criterio": "extensao",
+      "evidencia": "03-copy.md v2, linha 'Contagem' (71 palavras; duas pausas pedidas)",
+      "correcao": "Gerar o take com Speed ≤ 1,0; se tempos.json der > 30 s, voz da batida 3: 'O torcedor compra a vaga sozinho. Lotou, fechou.' (8 palavras, total 70)."
+    }
+  ],
+  "riscos": [
+    "Se a tela não mostrar o '52' em cor de perigo até ~1,5 s, quem rola no mudo vê só 'Ônibus de 44' e a retenção nos 3 s cai.",
+    "Se a gravação mostrar números diferentes de 44/44 (ou 'Vendidos' ≠ 'pagaram' sem cuidado), a virada perde a prova.",
+    "Take acima de 30 s se a voz alongar os números por extenso."
+  ],
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

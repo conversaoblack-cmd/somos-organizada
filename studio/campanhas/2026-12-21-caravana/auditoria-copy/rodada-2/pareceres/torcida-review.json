@@ -1,0 +1,70 @@
+{
+  "avaliador": "torcida-review",
+  "veredito": "APROVA",
+  "evidencias_usadas": [
+    "studio/campanhas/2026-12-21-caravana/auditoria-copy/rodada-2/pacote.md",
+    "studio/campanhas/2026-12-21-caravana/03-copy.md (v2)",
+    "studio/auditoria/rubrica-copy.md (lida na rodada 1, mesma versão)",
+    "studio/auditoria/rubrica.md (lida na rodada 1)",
+    "studio/campanhas/2026-12-21-caravana/01-briefing.md (lido na rodada 1)",
+    "studio/marca/marca.md, studio/conhecimento/publico.md, studio/conhecimento/verdade-do-produto.md, studio/conhecimento/produto-na-pratica.md, studio/docs/jurisprudencia-do-dono.md, studio/campanhas/2026-12-20-socios/referencia-editorial.md, studio/campanhas/2026-12-20-socios/03-copy.md (lidos na rodada 1)",
+    "web/src/modulos/portaria/Portaria.tsx (linhas 233, 595-596, 637-649: 'Vendidos', 'Entraram', 'X de Y entraram')",
+    "functions/src/dominio/processamento.ts (linhas 110-135: 'vendidos' só sobe com pagamento confirmado)",
+    "functions/src/api/ingressos.ts (linhas 213, 327: capacidade)",
+    "web/src/modulos/publico/CheckoutIngresso.tsx (linha 412, lida na rodada 1)"
+  ],
+  "notas": {
+    "objetivo": 9.0,
+    "linguagem": 9.0,
+    "fidelidade": 9.0
+  },
+  "justificativa": {
+    "objetivo": {
+      "natureza": "hipotese",
+      "texto": "A v2 nomeia o jeito de hoje sem culpado ('Lista no grupo, Pix no celular') e dá razão à diretoria antes de mostrar onde quebra. As provas do objetivo vêm em ordem: compra sem ninguém conferir comprovante, venda que fecha quando lota, nome + QR de uso único, dinheiro na conta da torcida, e '44 pagaram. 44 entraram.', que responde ao pé da letra o 'Quem pagou?' do gancho. A diretoria continua protagonista e a torcida não é tratada como problema. Conferi a contagem: 12+12+9+13+7+8+10 = 71.",
+      "por_que_nao_e_10": "A palavra 'caravana', a da dor e a do briefing, não aparece nenhuma vez na voz (só 'ônibus'). Sem ela, o 'compra sozinho' da batida 3 fica sem objeto: compra o quê? Quem ouve sem olhar a tela entende por contexto, mas perde a palavra que a diretoria usa para a coisa que ela vende.",
+      "metrica_que_confirma": "Cadastros de torcida em 7 dias ('como conheceu' = Reels) e toques no link da bio ≥ 1% do alcance, comparados com a Sócios em desempenho/registro.md. Derruba: retenção nos 3 s ≥ 60% com toques no link abaixo da Sócios (o gancho prendeu, mas a promessa não virou ação)."
+    },
+    "linguagem": {
+      "natureza": "execucao",
+      "texto": "Agora é fala de arquibancada do começo ao fim: 'ônibus de 44', 'lista no grupo', 'lotou', 'porta do ônibus', 'no nome de quem vai', 'dia da saída'. Saiu o cargo apontado e, com ele, o par acusatório com 'o dinheiro cai na conta da torcida'. Nada de startup ou banco, nem violência, rival ou tumulto. O ritmo é falável, em frases curtas.",
+      "por_que_nao_e_10": "'Caravana' some da narração. 'O torcedor compra sozinho' sem objeto soa um pouco de manual. Na arquibancada se diz 'comprei a caravana'."
+    },
+    "fidelidade": {
+      "natureza": "execucao",
+      "texto": "Marca limpa: sem 'lucro', sem preço de plano, sem clube, torcida ou cântico real, sem verde. O aviso de dados fictícios vai no post e a marca só no fechamento (H4). 'Pagaram' é verdade: o contador 'Vendidos' da portaria só sobe quando o pagamento é confirmado (processamento.ts:131-134). O post diz que a capacidade é definida pela diretoria e que nome e CPF são conferidos na entrada (CheckoutIngresso.tsx:412), e não diz 'print é barrado' nem 'portaria sem internet'.",
+      "por_que_nao_e_10": "No post, 'a taxa de serviço de 10% é paga pelo torcedor… e fica com a torcida' omite que ela cobre antes as tarifas do Pix e do cartão. É o cuidado de verdade-do-produto.md, e a variante longa aprovada inclui essa parte. É também a frase que protege a diretoria quando o torcedor ler o post ('a diretoria cobra 10% a mais?')."
+    }
+  },
+  "pontos_fortes": [
+    "A objeção ficou sem culpado: 'Lista no grupo, Pix no celular' descreve o jeito de hoje e não aponta ninguém da diretoria.",
+    "'Ônibus de 44' é exatamente como quem organiza caravana fala e situa a cena no primeiro segundo.",
+    "O loop 'Quem pagou?' → '44 pagaram. 44 entraram.' é verdadeiro no código e devolve o controle à diretoria.",
+    "O post assume a taxa às claras e diz que a capacidade é decisão da diretoria (respeito a quem organiza)."
+  ],
+  "problemas": [
+    {
+      "descricao": "A narração não diz 'caravana' nenhuma vez. A batida 3 ('o torcedor compra sozinho') fica sem objeto e perde a palavra da arquibancada que nomeia a dor.",
+      "gravidade": "baixa",
+      "criterio": "linguagem",
+      "evidencia": "03-copy.md v2, batida 3",
+      "correcao": "Narração: 'O torcedor compra a caravana sozinho. Lotou, a venda fecha.' (10 palavras; sai o 'Agora' e entram 'a caravana'; total 72). Tela: 'O torcedor compra a caravana **sozinho**. · Lotou, a venda **fecha**.'"
+    },
+    {
+      "descricao": "A taxa de 10% aparece no post sem dizer que cobre antes as tarifas. Lido pelo torcedor, pode soar como '10% a mais para a diretoria'.",
+      "gravidade": "baixa",
+      "criterio": "fidelidade",
+      "evidencia": "03-copy.md v2, texto do post, 2º parágrafo; verdade-do-produto.md, 'Taxa de 10%: como falar'",
+      "correcao": "Post: 'A taxa de serviço de 10% é paga pelo torcedor, aparece antes de pagar e fica com a torcida: cobre as tarifas do Pix e do cartão, e o resto vira caixa.'"
+    }
+  ],
+  "riscos": [
+    "O comentário fixado ('Quantos lugares tem o ônibus da próxima caravana da sua torcida?') vai atrair nome de torcida real e provocação a rival: moderar e nunca responder citando torcida.",
+    "Na direção visual, os '52 na lista' não podem virar gente barrada ou empurra-empurra na porta do ônibus. A perda é de papel (lista, comprovante), não tumulto.",
+    "Ônibus, camisa e bandeira sem cor nem escudo de clube real e sem verde. Pessoa filmada só com autorização de imagem.",
+    "Caso de borda para a cadeira de produto: pagamento confirmado depois que a reserva expirou ainda soma em 'vendidos' (processamento.ts:135), o que em tese passa da capacidade. Não afeta a frase falada, mas a semente da gravação deve ter exatamente 44 pagos."
+  ],
+  "argumento_contra_meu_veredito": "'O torcedor compra sozinho' pode ser lido pela diretoria como perda de controle sobre quem vai na caravana (o diretor gosta de saber quem está indo), justo o contrário do que a peça promete. Somado à falta de 'caravana' na voz, alguém pode defender linguagem e objetivo em 8,5. Sigo em 9 porque o par seguinte ('Lotou, a venda fecha' + 'no nome de quem vai') devolve o controle em menos de 3 s e a virada fecha com a diretoria vendo tudo na portaria.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}
