@@ -345,3 +345,8 @@ embaixo, arquibancada de quadradinhos chamando atenção atrás, legenda): preci
   sentido. A mesa aprovou a v2 com 9 em clareza: a mesa também passa a aplicar essa regra (pacote r3).
 - **Mesa r3 (v3): 8,93** (a 2ª frase da virada, "A parceria fica com a torcida", não se entendia sozinha). **r4 (v4):
   9,03, todos ≥ 9**, sem veto: "Quem cobra é o sistema. A diretoria continua parceira do sócio." Vai ao dono.
+- Dono notou que a v4 passou "no limite" (gancho, promessa e argumento travados em 9,0 desde a r2, pelos mesmos
+  motivos) e pediu para subir os três, mantendo o CTA. **Lição:** passar de 9 não basta; ler o "por que não é 10"
+  acumulado das rodadas e atacar o que se repete. **v5 r5 9,18** (gancho com "sua" e a dor no 1º segundo; "a carteirinha
+  vence e o desconto no ingresso pausa", do tamanho do produto; sem a batida repetida antes da virada). **v6 r6 9,35**
+  (sujeito no "voltam", "a mensalidade" no gancho; post sem prometer modo demonstração antes da aprovação). Vai ao dono.

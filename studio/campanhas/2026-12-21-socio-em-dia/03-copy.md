@@ -1,4 +1,4 @@
-# Copy · Sócio em dia (2026-12-21) · v6 (para a mesa de copy, rodada 6)
+# Copy · Sócio em dia (2026-12-21) · v6 · APROVADA pela mesa de copy (rodada 6: 9,35, todos ≥ 9) · aguardando o dono
 
 Objeção: **"Sócio para de pagar, e alguém da diretoria vai ter que cobrar."** Briefing em `01-briefing.md`.
 Histórico: v1 r1 8,82 · v2 r2 9,05 (devolvida pelo dono: blocos 4, 5, 6) · v3 r3 8,93 · v4 r4 9,03 (todos 9,0, mas o
@@ -41,7 +41,7 @@ Frase de tela = a frase inteira com **UMA** palavra destacada (cor e tamanho). `
 
 | # | Batida | O que derruba | Narração (texto exato da voz) | Pal. | Frase de tela (**destaque**) | Prova no produto |
 |---|---|---|---|---|---|---|
-| 1 | Gancho (dor + "sua") | "isso não é comigo" | Sócio atrasou a mensalidade. Quem da sua diretoria vai cobrar? | 10 | Sócio atrasou a **mensalidade**. · Quem da sua diretoria vai **cobrar?** | (pergunta; sem produto) |
+| 1 | Gancho (dor + "sua") | "isso não é comigo" | Sócio atrasou a mensalidade. Quem da sua diretoria vai cobrar? | 10 | Sócio **atrasou** a mensalidade. · Quem da sua diretoria vai **cobrar?** | (pergunta; sem produto) |
 | 2 | Objeção nomeada | "alguém tem que cobrar" | Cobrar parceiro é o pior trabalho da diretoria. | 8 | Cobrar parceiro · é o **pior** trabalho da diretoria. | (o jeito de hoje) |
 | 3 | Prova 1: lembrete | "ninguém avisa" | O lembrete vai sozinho pro sócio. | 6 | O lembrete vai **sozinho** pro sócio. | Pix: cobrança antes + lembrete no vencimento (`agendados.ts`, `avisos.ts`); cartão tenta de novo; carteirinha "Mensalidade em atraso" (`Carteirinha.tsx:686`) |
 | 4 | Prova 2: consequência justa e saída fácil | "atrasado e pagante dão no mesmo" | Atrasou, a carteirinha vence e o desconto no ingresso pausa. Pagou no Pix, carteirinha e desconto voltam na hora. | 19 | Atrasou, a carteirinha **vence**. · O desconto no ingresso **pausa**. · Pagou no Pix, carteirinha e desconto **voltam** na hora. | Carimbo "Vencida", QR trancado (`Carteirinha.tsx:46`); preço de sócio negado fora da validade (`ingressos.ts:160,318`, "Sua associação não está em dia"); pagou → ativo com validade nova (`processamento.ts:57,161`), "normalmente em segundos" |
@@ -56,9 +56,8 @@ Contagem: 10 + 8 + 6 + 19 + 11 + 13 = **67**.
   torcida de qualquer tamanho e para quem ainda vai abrir o programa de sócio. Troca o número por autorrelevância: é o
   risco desta versão (a Sócios perdeu nota por gancho sem número), e a mesa decide.
 - **"Cobrar parceiro…"** nomeia a objeção: na arquibancada o sócio é parceiro; cobrar constrange.
-- **Provas na ordem do tempo, uma ideia por frase:** antes (lembrete) → no atraso (a carteirinha avisa) → a
-  consequência concreta e verdadeira (a carteirinha vence, o desconto no ingresso pausa) → a saída (pagou no Pix,
-  volta na hora).
+- **Provas na ordem do tempo, uma ideia por frase:** antes (o lembrete vai sozinho) → no atraso (a carteirinha vence e
+  o desconto no ingresso pausa) → a saída (pagou no Pix, carteirinha e desconto voltam na hora).
 - **Virada sem repetição antes dela:** "Quem cobra é o sistema" é a primeira resposta ao "Quem vai cobrar?" e usa as
   mesmas palavras; "A diretoria continua parceira do sócio" diz o que ela ganha e fecha o "cobrar parceiro".
 - **Sem promessa de adimplência total;** promessa do tamanho do produto (só o que o sistema trava).
@@ -66,14 +65,25 @@ Contagem: 10 + 8 + 6 + 19 + 11 + 13 = **67**.
 
 ## Mesa de copy
 
-Rodada 6 (v6) pendente. r5 (v5): 9,18, todos ≥ 9 (clareza e CTA 9,0; fidelidade 9,05 pelo post).
+**Rodada 6 (v6): 9,35, todos ≥ 9, sem veto nem condição.** Objetivo 9,4 · gancho 9,35 · argumento 9,43 · promessa 9,33 ·
+clareza 9,37 · linguagem 9,2 · extensão 9,4 · fidelidade 9,45 · CTA 9,18. Histórico: r1 8,82 · r2 9,05 (devolvida) ·
+r3 8,93 · r4 9,03 · r5 9,18 · r6 9,35.
+
+Aplicado depois da r6 sem mudar a voz: destaque da tela do gancho em **atrasou** (a dor), pedido de roteirista e
+marketing. Em aberto para o dono:
+- Bloco 4 com artigos ("Pagou no Pix, a carteirinha e o desconto voltam na hora.", 69 palavras): roteirista e torcida
+  dizem que leva linguagem a 9,5 (sem artigos soa telegráfico); marketing prefere encurtar.
+- CTA só passa de 9,2 mexendo na voz que o dono quis manter (ex.: "Cadastre sua torcida antes da temporada e deixe a
+  cobrança com o sistema."). Mantido.
+- Na direção visual: bloco 4 em duas cenas (atraso / volta), com respiro antes de "Pagou no Pix" (~8 s, trecho mais
+  longo); vigiar retenção entre 8 e 17 s.
 
 ## Condições para a gravação (vêm da mesa, valem na direção visual)
 
 - O painel não tem selo "Em dia": usar os rótulos reais ("Ativo", "Inadimplente", "Válido até"). Nos 5 dias de
   carência, quem venceu ainda aparece "Ativo".
 - Carteirinha em atraso e a volta dela com dado fictício real da semente (nada editado na tela).
-- No bloco 4, "volta na hora" entra sobre a carteirinha saindo do cinza, com o QR destravando e o "Preço de sócio
+- No bloco 4, "carteirinha e desconto voltam na hora" entra sobre a carteirinha saindo do cinza, com o QR destravando e o "Preço de sócio
   liberado" real.
 - No bloco 4, "a carteirinha vence e o desconto no ingresso pausa" se prova com o carimbo "Vencida" da carteirinha (cinza, QR trancado) e o checkout negando
   o preço de sócio ("Sua associação não está em dia"); a volta com "Preço de sócio liberado". **A lista de benefícios do

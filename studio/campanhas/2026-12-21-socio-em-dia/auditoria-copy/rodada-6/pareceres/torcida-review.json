@@ -1,0 +1,82 @@
+{
+  "avaliador": "torcida-review",
+  "veredito": "APROVA",
+  "evidencias_usadas": [
+    "studio/campanhas/2026-12-21-socio-em-dia/auditoria-copy/rodada-6/pacote.md",
+    "studio/campanhas/2026-12-21-socio-em-dia/03-copy.md (v6)",
+    "studio/campanhas/2026-12-21-socio-em-dia/contagem.txt (conferido à mão: 10+8+6+19+11+13 = 67)",
+    "web/src (grep 'dia útil': Landing.tsx:522 e inicio/Cadastro.tsx:1159, 'normalmente em até 1 dia útil')",
+    "web/src/landing/Landing.tsx:40-47 (lido na rodada 5: modo demonstração depois da aprovação)",
+    "web/src/modulos/conta/Carteirinha.tsx:37-46, 600-619, 686-699, 750-771 (lido na rodada 3)",
+    "functions/src/api/ingressos.ts:155-166 (lido na rodada 1)",
+    "functions/src/api/agendados.ts (lido na rodada 2)",
+    "studio/auditoria/rubrica-copy.md, studio/auditoria/rubrica.md, studio/campanhas/2026-12-21-socio-em-dia/01-briefing.md, studio/marca/marca.md, studio/conhecimento/publico.md, studio/conhecimento/verdade-do-produto.md, studio/conhecimento/produto-na-pratica.md, studio/docs/jurisprudencia-do-dono.md, studio/campanhas/2026-12-20-socios/referencia-editorial.md, studio/campanhas/2026-12-20-socios/03-copy.md (lidos na rodada 1; o pacote não indica mudança)"
+  ],
+  "notas": {
+    "linguagem": 9.4,
+    "fidelidade": 9.4,
+    "objetivo": 9.4
+  },
+  "comparacao_v5": {
+    "linguagem": "MELHOROU (9,3 -> 9,4). 'Sócio atrasou a mensalidade' tira a leitura de 'chegou atrasado' e continua fala de diretoria. O bloco 2 sem 'E' fica de pé sozinho. O bloco 4 agora diz o que volta (o ponto que eu pedia). Custo pequeno: 'carteirinha e desconto voltam', sem artigos, soa um pouco telegráfico na voz.",
+    "fidelidade": "MELHOROU (8,8 -> 9,4). O post foi corrigido e confere com o site: modo demonstração depois da aprovação (Landing.tsx:45), 'normalmente em até 1 dia útil' (Landing.tsx:522, Cadastro.tsx:1159), 'Venceu a mensalidade, a carteirinha fica vencida'. A voz continua do tamanho do produto.",
+    "objetivo": "MELHOROU (9,3 -> 9,4). 'Carteirinha e desconto voltam' deixa concreta a regularização sem a diretoria (ponto 3 do objetivo). 'A mensalidade' no gancho cola a dor ao assunto da peça desde o 1º segundo. Saiu 'a carteirinha avisa o atraso', mas o lembrete e a carteirinha vencida cobrem o 'sócio é avisado'."
+  },
+  "justificativa": {
+    "linguagem": {
+      "natureza": "execucao",
+      "texto": "Todas as frases são de sede e se entendem sozinhas, faladas e no mudo (regra do dono): 'Sócio atrasou a mensalidade.', 'Quem da sua diretoria vai cobrar?', 'Cobrar parceiro é o pior trabalho da diretoria.', 'O lembrete vai sozinho pro sócio.', 'Quem cobra é o sistema.', 'A diretoria continua parceira do sócio.' O sócio atrasado é parceiro, nunca caloteiro; a diretoria é 'sua' e continua parceira; nada de banco, startup ou estereótipo.",
+      "por_que_nao_e_10": "'Pagou no Pix, carteirinha e desconto voltam na hora' corta os artigos e soa a lista de sistema; na boca de quem é da diretoria sairia 'a carteirinha e o desconto'. O bloco 4 tem 19 palavras e repete 'carteirinha' e 'desconto'; é o trecho menos solto da peça. 'Sistema' segue com o eco de gíria (polícia e Estado), resolvido pelo contexto.",
+      "frase_para_9_5": "Narração do bloco 4 (21 palavras, total 69): 'Atrasou, a carteirinha vence e o desconto no ingresso pausa. Pagou no Pix, a carteirinha e o desconto voltam na hora.' Tela: 'Pagou no Pix, a carteirinha e o desconto **voltam** na hora.'"
+    },
+    "fidelidade": {
+      "natureza": "execucao",
+      "texto": "Voz fiel ao código: carteirinha 'Vencida' com QR fora do aparelho, preço de sócio negado no servidor fora da validade, volta com a confirmação do pagamento. Lembrete automático pro sócio. Post conferido com o site (aprovação 'normalmente em até 1 dia útil', modo demonstração depois da aprovação, 15 dias no cartão, 'normalmente em segundos'). Marca limpa: sem lucro, sem preço, sem clube ou torcida real, sem número inventado, marca só no fechamento (H4), aviso de dados fictícios no post.",
+      "por_que_nao_e_10": "Na voz, 'voltam na hora' é absoluto onde o produto diz 'normalmente em segundos' (aceitável e coloquial; o post traz o 'normalmente'). 'Desconto no ingresso' pode ser ouvido pela arquibancada como ingresso do jogo; o que a torcida vende pela Somos são os ingressos dos eventos dela (festa, caravana, evento). Não é falso, mas o post pode dizer qual ingresso.",
+      "frase_para_9_5": "Post: 'Venceu a mensalidade, a carteirinha fica vencida e o desconto de sócio nos ingressos da torcida (festa, caravana, evento) fica pausado até o pagamento.'"
+    },
+    "objetivo": {
+      "natureza": "hipotese",
+      "texto": "O objetivo está todo na voz, em ordem: o sócio é lembrado sem ninguém cobrar, perde carteirinha e desconto enquanto não paga, regulariza pelo Pix e recupera os dois na hora, e a virada tira a diretoria do papel de cobradora e a devolve ao de parceira (a dor social da hipótese). O gancho com 'sua diretoria' serve a torcida grande, pequena e a quem está começando o programa de sócio. A torcida nunca é tratada como problema.",
+      "por_que_nao_e_10": "Em dezembro, sem jogo, 'desconto no ingresso' é promessa de evento futuro, e a diretoria cética pode achar que o atrasado não liga para isso agora. Gancho sem número é aposta de retenção. 'A diretoria só confere no painel' ficou só no post (escolha do dono).",
+      "frase_para_9_5": "No post, a mesma frase da fidelidade ('…desconto de sócio nos ingressos da torcida (festa, caravana, evento)…'): mostra à diretoria que o desconto vale já na festa de fim de ano e na primeira caravana da temporada, sem mexer na voz aprovada.",
+      "metrica_que_confirma": "Retenção nos 3 s >= 60% e taxa de pulo abaixo da Sócios (decide o gancho sem número); retenção média >= 50% sem queda no bloco 4, que é o mais longo; toques no link da bio e cadastros de torcida em 7 dias contra a Sócios (desempenho/registro.md); respostas 'no grupo' ou 'na sede' ao comentário fixado confirmam a dor."
+    }
+  },
+  "pontos_fortes": [
+    "Gancho na fala da diretoria e sem ambiguidade: 'Sócio atrasou a mensalidade. Quem da sua diretoria vai cobrar?'",
+    "Todas as frases se entendem sozinhas (regra do dono), inclusive a volta: 'carteirinha e desconto voltam'.",
+    "Virada respeitosa: o sistema fica com o papel antipático e a diretoria continua parceira do sócio.",
+    "Post corrigido e conferido com o site (aprovação, modo demonstração, prazos com 'normalmente')."
+  ],
+  "problemas": [
+    {
+      "descricao": "'Carteirinha e desconto voltam', sem artigos, soa telegráfico na voz; quem é da diretoria diria 'a carteirinha e o desconto'.",
+      "gravidade": "baixa",
+      "criterio": "linguagem",
+      "evidencia": "03-copy.md v6, bloco 4, 2ª frase (voz e tela)",
+      "correcao": "Narração: 'Atrasou, a carteirinha vence e o desconto no ingresso pausa. Pagou no Pix, a carteirinha e o desconto voltam na hora.' (21 palavras; total 69). Tela: 'Pagou no Pix, a carteirinha e o desconto **voltam** na hora.'"
+    },
+    {
+      "descricao": "'Desconto no ingresso' pode ser lido como ingresso do jogo; o produto vende os ingressos dos eventos da torcida.",
+      "gravidade": "baixa",
+      "criterio": "fidelidade",
+      "evidencia": "03-copy.md v6, texto do post, 2º parágrafo",
+      "correcao": "Post: 'Venceu a mensalidade, a carteirinha fica vencida e o desconto de sócio nos ingressos da torcida (festa, caravana, evento) fica pausado até o pagamento.'"
+    },
+    {
+      "descricao": "'Por que cada escolha' ainda fala de 'a carteirinha avisa' e 'volta na hora' (texto da v5); documento interno que a direção visual vai ler.",
+      "gravidade": "cosmética",
+      "criterio": "linguagem",
+      "evidencia": "03-copy.md v6, 'Por que cada escolha', 3º item",
+      "correcao": "'Provas na ordem do tempo, uma ideia por frase: antes (o lembrete vai sozinho pro sócio) → no atraso (a carteirinha vence, o desconto no ingresso pausa) → a saída (pagou no Pix, a carteirinha e o desconto voltam na hora).'"
+    }
+  ],
+  "riscos": [
+    "Gancho sem número: melhor para a arquibancada, mas a retenção nos 3 s decide; compare com a Sócios.",
+    "'Quem cobra é o sistema': na direção visual, nada de imagem fria (cadeado, alarme, vermelho de perigo); 'parceira' em amarelo, o sistema como lembrete no celular do sócio.",
+    "Comentário fixado moderado (pode atrair nome de torcida real ou provocação entre rivais)."
+  ],
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

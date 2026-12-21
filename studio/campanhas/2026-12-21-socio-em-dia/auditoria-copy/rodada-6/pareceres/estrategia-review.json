@@ -1,0 +1,81 @@
+{
+  "avaliador": "estrategia-review",
+  "veredito": "APROVA",
+  "comparacao_com_v5": {
+    "objetivo": "IGUAL (9,5). 'Sócio atrasou a mensalidade' tira a leitura 'chegou atrasado' sem perder a dor no 1º segundo nem o 'sua diretoria'; o alcance (torcida de qualquer tamanho) continua o mesmo.",
+    "argumento": "MELHOROU (9,25 → 9,5). A carteirinha deixou de aparecer duas vezes seguidas, e 'carteirinha e desconto voltam' fecha a prova com sujeito. A sequência ficou pergunta → dor → lembrete → consequência → saída → resposta → ganho social → CTA, e nenhuma frase sobra.",
+    "promessa": "IGUAL (9,5), com um ganho de clareza: agora se ouve o que o sócio recupera.",
+    "cta": "MELHOROU (9,0 → 9,25). Voz e tela iguais (decisão do dono). O post deixou de ser falso: o modo demonstração vem depois da aprovação, com o prazo e o passo seguinte, o que tira a ansiedade de quem chega com pressa da temporada."
+  },
+  "evidencias_usadas": [
+    "studio/campanhas/2026-12-21-socio-em-dia/auditoria-copy/rodada-6/pacote.md",
+    "studio/campanhas/2026-12-21-socio-em-dia/03-copy.md (v6)",
+    "studio/auditoria/rubrica-copy.md e studio/auditoria/rubrica.md (lidas na rodada 1; mesma versão)",
+    "studio/campanhas/2026-12-21-socio-em-dia/01-briefing.md (lido na rodada 1)",
+    "studio/marca/marca.md, studio/conhecimento/publico.md, studio/conhecimento/verdade-do-produto.md, studio/conhecimento/produto-na-pratica.md (aprovação em ~1 dia útil), studio/docs/jurisprudencia-do-dono.md, studio/campanhas/2026-12-20-socios/referencia-editorial.md, studio/campanhas/2026-12-20-socios/03-copy.md (lidos na rodada 1)",
+    "web/src/modulos/conta/Carteirinha.tsx (600-772, lido na rodada 3)",
+    "functions/src/api/ingressos.ts (160, 318) e functions/src/api/agendados.ts (115-214), lidos na rodada 1",
+    "functions/src/api/cadastro.ts (95-150) e functions/src/api/demo.ts, lidos na rodada 5: a torcida e o modo demonstração só existem depois da aprovação, o que o post v6 agora diz",
+    "Contagem conferida à mão: 10+8+6+19+11+13 = 67"
+  ],
+  "notas": {"objetivo": 9.5, "argumento": 9.5, "promessa": 9.5, "cta": 9.25},
+  "justificativa": {
+    "objetivo": {
+      "natureza": "hipotese",
+      "texto": "Tipo F+D bate com a ação (cadastro de torcida). A objeção chega no 1º segundo com o decisor dentro da pergunta e é derrubada com provas verdadeiras, até o ganho social ('A diretoria continua parceira do sócio'). Vale para torcida de qualquer tamanho, inclusive quem ainda vai abrir o programa de sócio, que é o grosso do público de uma marca começando. Os quatro pontos do objetivo estão cobertos (o painel, no post).",
+      "por_que_nao_e_10": "'Sistema' é genérico e, na arquibancada, gíria de polícia/Estado: a marca precisa entrar logo depois da virada (condição visual já anotada). Sem métrica da Sócios no registro, a hipótese ainda não tem base de comparação.",
+      "metrica_que_confirma": "Cadastros de torcida em 7 dias e toques na bio ≥ 1% do alcance, comparados com a Sócios. Respostas de diretoria ao comentário fixado (grupo / sede / automático) confirmam o público."
+    },
+    "argumento": {
+      "natureza": "hipotese",
+      "texto": "Cada frase prova uma coisa e se entende sozinha: o lembrete vai sozinho (antes), a carteirinha vence e o desconto no ingresso pausa (no atraso), carteirinha e desconto voltam (saída), e quem cobra é o sistema (resposta à pergunta do gancho com as mesmas palavras). Nenhuma frase sobra.",
+      "por_que_nao_e_10": "O bloco 4 tem 19 palavras (~8 s) e concentra duas provas; falado, é o trecho de maior risco de queda de atenção. Ele se sustenta porque as duas metades se espelham (pausa/volta), mas depende do ritmo da voz e do corte visual.",
+      "metrica_que_confirma": "Retenção média ≥ 50% e curva sem queda entre 8 e 17 s (bloco 4)."
+    },
+    "promessa": {
+      "natureza": "hipotese",
+      "texto": "Promessa do tamanho do produto, concreta e desejável: o sócio que atrasou perde a carteirinha e o desconto no ingresso até pagar, e ninguém da diretoria precisa cobrar. Cada parte confere no código (Carteirinha.tsx:46; ingressos.ts:160,318; agendados.ts). Não promete adimplência total.",
+      "por_que_nao_e_10": "'Na hora' arredonda o 'normalmente em segundos' do produto (aceitável: o produto chama o Pix de 'Aprovação na hora', e o post traz o 'normalmente').",
+      "metrica_que_confirma": "Ausência de comentários contestando o mecanismo; salvamentos por alcance acima dos da Sócios."
+    },
+    "cta": {
+      "natureza": "hipotese",
+      "texto": "Um passo, oferta verdadeira, garantia ('só paga quando estiver no ar': saas.ts), motivo para agir já ('antes da temporada') na voz e na tela, 'link na bio' na tela. O post agora descreve o caminho real depois do clique (cadastro → aprovação em ~1 dia útil → modo demonstração grátis → conta de recebimento → no ar).",
+      "por_que_nao_e_10": "A voz do CTA é a da série: não retoma a promessa desta peça (a cobrança sai da diretoria), e o 'antes da temporada' vence em ~3 semanas. O '1 dia útil' do post é compromisso da equipe, não do código.",
+      "frase_para_9_5": "Opcional (o dono pediu para manter o CTA; muda a voz e fica no teto de 72): 'Cadastre sua torcida e comece a temporada com cobrança no automático. Você só paga quando estiver no ar.' (18 palavras; total 72). Tela: 'Comece a temporada com cobrança no **automático**. · Link na bio. · Você só paga quando estiver no ar.' Sem mexer na voz, o teto que vejo é 9,25.",
+      "metrica_que_confirma": "Toques na bio / alcance ≥ 1% e cadastros de torcida em 7 dias, acima dos da Sócios."
+    }
+  },
+  "pontos_fortes": [
+    "Gancho com a dor sem ambiguidade e o decisor dentro ('Sócio atrasou a mensalidade. Quem da sua diretoria vai cobrar?').",
+    "Bloco 4 em espelho (vence/pausa → voltam), concreto e do tamanho do produto.",
+    "A virada é a primeira resposta ao 'quem cobra', com as mesmas palavras da pergunta, e fecha com o ganho social.",
+    "O post agora reduz a fricção do funil (aprovação, demonstração grátis, conta de recebimento) sem prometer prazo que o produto não garante.",
+    "67 palavras: folga para pausas e voz sem pressa; sem verba paga, preço ou 'lucro'; custo baixo (molde da Sócios)."
+  ],
+  "problemas": [
+    {
+      "descricao": "A seção 'Por que cada escolha' ainda descreve a v5 ('no atraso (a carteirinha avisa)', 'volta na hora'), e a condição de gravação fala em 'volta na hora'. Quem fizer a direção visual pode puxar a frase antiga.",
+      "gravidade": "cosmética",
+      "criterio": "argumento",
+      "evidencia": "03-copy.md v6, 'Por que cada escolha' e 'Condições para a gravação'",
+      "correcao": "'Provas na ordem do tempo, uma ideia por frase: antes (o lembrete vai sozinho) → no atraso (a carteirinha vence e o desconto no ingresso pausa) → a saída (pagou no Pix, carteirinha e desconto voltam na hora).' Na condição: 'No bloco 4, \"carteirinha e desconto voltam na hora\" entra sobre a carteirinha saindo do cinza…'"
+    },
+    {
+      "descricao": "A voz do CTA não retoma a promessa da peça e a urgência expira com a estreia dos estaduais.",
+      "gravidade": "baixa",
+      "criterio": "cta",
+      "evidencia": "bloco 6 de 03-copy.md v6",
+      "correcao": "Opcional, decisão do dono: 'Cadastre sua torcida e comece a temporada com cobrança no automático. Você só paga quando estiver no ar.' (total 72)."
+    }
+  ],
+  "riscos": [
+    "Gancho sem número (a Sócios perdeu nota assim): se a retenção nos 3 s ficar abaixo de 60%, a próxima peça testa número no 1º segundo; se ficar acima, a autorrelevância ('sua diretoria') vira padrão da série.",
+    "'Sistema' como gíria de arquibancada e como palavra genérica de 'app': nada de máquina fria cobrando, e a marca entra logo depois da virada.",
+    "'Antes da temporada' envelhece em ~3 semanas: publicar logo e não impulsionar nem republicar depois da estreia dos estaduais sem trocar o CTA.",
+    "O post compromete a equipe com 'normalmente em até 1 dia útil' de aprovação: nas semanas da peça, a fila de Solicitações precisa andar nesse prazo.",
+    "O registro de desempenho está vazio: registrar a Sócios e esta peça, com pelo menos 5 a 7 dias entre elas, para testar a hipótese da dor social."
+  ],
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}
