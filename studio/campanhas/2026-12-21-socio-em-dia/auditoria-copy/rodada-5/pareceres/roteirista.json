@@ -1,0 +1,101 @@
+{
+  "avaliador": "roteirista",
+  "veredito": "APROVA",
+  "evidencias_usadas": [
+    "studio/campanhas/2026-12-21-socio-em-dia/auditoria-copy/rodada-5/pacote.md",
+    "studio/campanhas/2026-12-21-socio-em-dia/03-copy.md (v5)",
+    "studio/campanhas/2026-12-21-socio-em-dia/contagem.txt",
+    "studio/auditoria/rubrica-copy.md (lido na rodada 1)",
+    "studio/auditoria/rubrica.md (lido na rodada 1)",
+    "studio/campanhas/2026-12-21-socio-em-dia/01-briefing.md (lido na rodada 1)",
+    "studio/marca/marca.md (lido na rodada 1)",
+    "studio/conhecimento/publico.md (lido na rodada 1)",
+    "studio/conhecimento/verdade-do-produto.md (lido na rodada 1)",
+    "studio/conhecimento/produto-na-pratica.md (lido na rodada 1)",
+    "studio/docs/jurisprudencia-do-dono.md (lido na rodada 1)",
+    "studio/campanhas/2026-12-20-socios/referencia-editorial.md (lido na rodada 1)",
+    "studio/campanhas/2026-12-20-socios/03-copy.md (lido na rodada 1)"
+  ],
+  "notas": {
+    "gancho": 9.0,
+    "clareza": 9.0,
+    "argumento": 9.5,
+    "linguagem": 9.0,
+    "extensao": 9.5
+  },
+  "comparacao_v4": {
+    "gancho": "igual (9,0 → 9,0), com outro perfil. Melhorou: a dor e o 'sua' chegam no 1º segundo, e o gancho vale para torcida de qualquer tamanho. Piorou: perdeu a escala ('80 atrasados' doía mais que um sócio só) e 'Sócio atrasou.' sozinho é ambíguo ('chegou atrasado?').",
+    "clareza": "igual (9,0 → 9,0). Melhorou: o bloco 3 virou duas frases e saiu o bloco 5, que era redundante. Piorou: voltou o verbo sem sujeito ('Pagou no Pix, volta na hora': volta o quê, a carteirinha ou o desconto?), e o gancho ficou ambíguo.",
+    "argumento": "melhorou (9,0 → 9,5). Sem o bloco 5, a virada vira revelação. A consequência ficou concreta e do tamanho do produto (carteirinha vence, desconto no ingresso pausa), e o gancho agora nomeia a 1ª metade da objeção ('Sócio atrasou').",
+    "linguagem": "igual (9,0 → 9,0). Melhorou: 'desconto no ingresso' é fala de torcida, melhor que 'benefícios pausam', e 'Quem da sua diretoria vai cobrar?' soa natural. Continua: 'o desconto… pausa' (intransitivo) tem sabor de app, e o 'E' + 'diretoria' repetida arrastam o começo.",
+    "extensao": "melhorou (9,0 → 9,5). São 68 palavras, folga de 4 para as pausas, e nenhuma frase passa de 10 palavras."
+  },
+  "justificativa": {
+    "gancho": {
+      "natureza": "hipotese",
+      "texto": "Dor no 1º segundo e autorrelevância ('sua diretoria'); a pergunta coloca o espectador no lugar de quem cobra. A virada responde com as mesmas palavras ('Quem cobra é o sistema'). Não depende do tamanho da torcida.",
+      "por_que_nao_e_10": "'Sócio atrasou.' sozinho (falado e na tela com destaque em '**atrasou**') pode ser lido como 'chegou atrasado' e só se resolve no 'cobrar'. Isso quebra a regra do dono de que cada frase se entende sozinha. Perdeu a especificidade numérica, e o atraso de um sócio é dor menor que a de 80.",
+      "frase_para_9_5": "Narração: 'Sócio atrasou a mensalidade. Quem da sua diretoria vai cobrar?' (10 palavras). Tela: 'Sócio atrasou a **mensalidade**. · Quem da sua diretoria vai **cobrar?**'. 'Mensalidade' é a palavra do próprio público ('Mensalidade cobrada no grupo') e fecha a ambiguidade no 1º segundo.",
+      "metrica_que_confirma": "Taxa de pulo e retenção nos 3 s contra a Sócios (meta ≥ 60%). Se ficar abaixo da Sócios, a troca do número por 'sua' não pagou; se ficar acima, confirma."
+    },
+    "clareza": {
+      "natureza": "execucao",
+      "texto": "As frases de tela contam a peça sozinhas, com uma ideia por frase na tela, inclusive no bloco 4, que tem 3 telas. Sem redundância antes da virada, e a virada se entende sozinha.",
+      "por_que_nao_e_10": "Dois problemas baixos, ambos do tipo que o dono reprova. (1) 'Pagou no Pix, volta na hora': há duas coisas pausadas (carteirinha e desconto) e um verbo no singular sem sujeito; no mudo, a tela '**volta** na hora' não diz o que volta. (2) A ambiguidade de 'Sócio atrasou.' no gancho.",
+      "frase_para_9_5": "Bloco 4: 'Atrasou, a carteirinha vence e o desconto no ingresso pausa. Pagou no Pix, carteirinha e desconto voltam na hora.' (19 palavras). Tela: 'Pagou no Pix, carteirinha e desconto **voltam** na hora.' Some o sujeito oculto, e o 'tudo' absoluto não volta. Mais o gancho acima."
+    },
+    "argumento": {
+      "natureza": "execucao",
+      "texto": "Dor (sócio atrasou) → objeção (cobrar parceiro é o pior trabalho) → antes (lembrete) → no atraso (a carteirinha avisa) → consequência justa e verdadeira (carteirinha vence, desconto no ingresso pausa) → saída fácil (Pix, volta) → revelação (quem cobra é o sistema; a diretoria continua parceira). Cada batida derruba uma coisa e nenhuma sobra.",
+      "por_que_nao_e_10": "A saída ('volta na hora') não diz o que volta, e isso enfraquece a prova de que a consequência é reversível. O controle da diretoria (painel) saiu da voz; é uma escolha certa, mas quem pensa 'e como eu sei quem pagou?' só acha a resposta no post."
+    },
+    "linguagem": {
+      "natureza": "execucao",
+      "texto": "'Sócio atrasou', 'Quem da sua diretoria vai cobrar?', 'cobrar parceiro', 'desconto no ingresso', 'Pagou no Pix' e 'antes da temporada' são fala de diretoria, sem banco nem startup.",
+      "por_que_nao_e_10": "'O desconto no ingresso pausa' usa 'pausar' intransitivo, com cara de app; quem fala de arquibancada diz 'o desconto fica pausado'. O 'E' que abre o bloco 2, mais 'diretoria' repetida em duas frases seguidas, arrastam o começo no ouvido.",
+      "frase_para_9_5": "Bloco 2 sem o 'E': 'Cobrar parceiro é o pior trabalho da diretoria.' (8). Junto com o gancho e o bloco 4 acima, isso leva linguagem a 9,5. Se no take a voz travar em 'pausa', usar '…e o desconto no ingresso fica pausado.' (+1)."
+    },
+    "extensao": {
+      "natureza": "execucao",
+      "texto": "Conferi à mão: 8+9+11+16+11+13 = 68 palavras, igual ao contagem.txt. Dá cerca de 27–29 s a 2,4 palavras/s. Nenhuma frase passa de 10 palavras, e o bloco 4, o mais longo, está dividido em 3 telas.",
+      "por_que_nao_e_10": "12 frases, logo 12 pausas, e o bloco 4 dura ~6,5 s, a cena mais longa. Com as três correções o total vai a 72 (10+8+11+19+11+13), no teto e sem acelerar a voz. Se precisar de folga, '…Pagou no Pix, os dois voltam na hora.' leva o total a 71."
+    }
+  },
+  "pontos_fortes": [
+    "Sem o bloco 5, a virada 'Quem cobra é o sistema' passa a ser a primeira vez que alguém responde ao gancho: virou revelação.",
+    "'A carteirinha vence e o desconto no ingresso pausa' é concreto, verdadeiro e responde à dúvida do dono ('qual preço pausa?').",
+    "'Sua diretoria' e a dor no 1º segundo fazem o gancho valer para torcida de qualquer tamanho.",
+    "O bloco 3 em duas frases segue a regra de uma ideia por frase.",
+    "Folga de 4 palavras para as pausas."
+  ],
+  "problemas": [
+    {
+      "descricao": "'Pagou no Pix, volta na hora': o verbo está no singular, sem sujeito, depois de duas coisas pausadas. Falado e no mudo, não se sabe o que volta, e é exatamente o tipo de frase que o dono reprova.",
+      "gravidade": "baixa",
+      "criterio": "clareza",
+      "evidencia": "03-copy.md, bloco 4 (narração e 3ª tela)",
+      "correcao": "Narração: 'Pagou no Pix, carteirinha e desconto voltam na hora.' (9). Tela: 'Pagou no Pix, carteirinha e desconto **voltam** na hora.'"
+    },
+    {
+      "descricao": "'Sócio atrasou.' sozinho admite a leitura 'chegou atrasado'. O destaque em 'atrasou' na tela não resolve.",
+      "gravidade": "baixa",
+      "criterio": "gancho",
+      "evidencia": "03-copy.md, bloco 1",
+      "correcao": "Narração: 'Sócio atrasou a mensalidade. Quem da sua diretoria vai cobrar?' (10). Tela: 'Sócio atrasou a **mensalidade**. · Quem da sua diretoria vai **cobrar?**'"
+    },
+    {
+      "descricao": "O 'E' que abre o bloco 2 e a repetição de 'diretoria' em duas frases seguidas deixam o começo arrastado no ouvido.",
+      "gravidade": "baixa",
+      "criterio": "linguagem",
+      "evidencia": "03-copy.md, blocos 1-2",
+      "correcao": "Narração: 'Cobrar parceiro é o pior trabalho da diretoria.' (8, sem o 'E'). Total com as três correções: 10+8+11+19+11+13 = 72."
+    }
+  ],
+  "riscos": [
+    "Sem número no gancho, a peça aposta em autorrelevância. A Sócios perdeu nota por gancho sem número, e só a retenção nos 3 s decide.",
+    "'Na hora' é mais forte que o 'normalmente em segundos' do produto (a cadeira de produto decide).",
+    "'Sistema' como gíria de arquibancada (polícia/Estado): a condição de gravação já trata disso."
+  ],
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

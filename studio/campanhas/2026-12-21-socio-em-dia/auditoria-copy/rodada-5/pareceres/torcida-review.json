@@ -1,0 +1,85 @@
+{
+  "avaliador": "torcida-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Corrigir no post a frase 'enquanto a conta é aprovada você já monta tudo em modo demonstração', que contradiz o próprio site (Landing.tsx:45: 'Depois da aprovação, a torcida monta tudo em modo demonstração'). Narração e telas aprovadas como estão.",
+  "evidencias_usadas": [
+    "studio/campanhas/2026-12-21-socio-em-dia/auditoria-copy/rodada-5/pacote.md",
+    "studio/campanhas/2026-12-21-socio-em-dia/03-copy.md (v5)",
+    "studio/campanhas/2026-12-21-socio-em-dia/contagem.txt (conferido à mão: 8+9+11+16+11+13 = 68)",
+    "web/src/landing/Landing.tsx:40-47 (FAQ 'Dá para testar antes de pagar?': modo demonstração DEPOIS da aprovação) e grep 'demonstração' em web/src (Landing.tsx:184,523,645; admin/Pagamentos.tsx)",
+    "functions/src/api/demo.ts (grep: aprovação)",
+    "web/src/modulos/admin (grep: análise/aprovação)",
+    "web/src/modulos/conta/Carteirinha.tsx:37-46, 600-619, 686-699, 750-771 (lido na rodada 3: 'Vencida', QR sai do aparelho, 'normalmente em segundos', lista de benefícios com check)",
+    "functions/src/api/ingressos.ts:155-166 (lido na rodada 1: preço de sócio só com associação em dia)",
+    "functions/src/api/agendados.ts (lido na rodada 2: lembrete Pix, aviso de cartão recusado, 15 dias)",
+    "studio/auditoria/rubrica-copy.md, studio/auditoria/rubrica.md, studio/campanhas/2026-12-21-socio-em-dia/01-briefing.md, studio/marca/marca.md, studio/conhecimento/publico.md, studio/conhecimento/verdade-do-produto.md, studio/conhecimento/produto-na-pratica.md, studio/docs/jurisprudencia-do-dono.md, studio/campanhas/2026-12-20-socios/referencia-editorial.md, studio/campanhas/2026-12-20-socios/03-copy.md (lidos na rodada 1; o pacote não indica mudança)"
+  ],
+  "notas": {
+    "linguagem": 9.3,
+    "fidelidade": 8.8,
+    "objetivo": 9.3
+  },
+  "comparacao_v4": {
+    "linguagem": "MELHOROU (9,2 -> 9,3). O gancho 'Sócio atrasou. Quem da sua diretoria vai cobrar?' é fala de sede, com dor e autorrelevância no 1º segundo, e tira o '300' inventado, que soava grande e de vitrine para torcida pequena ou que está começando. 'Desconto no ingresso' é mais concreto e mais arquibancada que 'benefícios'. O bloco 3 em duas frases ficou mais falável. Regrediu num ponto: 'Pagou no Pix, volta na hora' perdeu o sujeito de novo (o problema que a v4 tinha resolvido).",
+    "fidelidade": "PIOROU (9,1 -> 8,8), só por causa do post. A narração melhorou: 'a carteirinha vence e o desconto no ingresso pausa' é exatamente o que o sistema trava, sem o 'benefícios' que prometia mais que o código. Mas o post novo diz que dá para montar em modo demonstração 'enquanto a conta é aprovada', e o site diz 'depois da aprovação'.",
+    "objetivo": "MELHOROU (9,2 -> 9,3). O gancho com 'sua diretoria' vale para qualquer tamanho de torcida, inclusive a que ainda vai montar o programa de sócio (o momento da marca). Sem o bloco 5 repetido, a virada vira revelação e responde ao gancho. A consequência é concreta e justa. A cobrança do sistema sozinho está na voz; o 'diretoria só olha o painel' do briefing ficou só no post, por decisão do dono."
+  },
+  "justificativa": {
+    "linguagem": {
+      "natureza": "execucao",
+      "texto": "Todas as frases da voz são de arquibancada e de diretoria, sem banco nem startup: 'Sócio atrasou.', 'Quem da sua diretoria vai cobrar?', 'cobrar parceiro', 'o lembrete vai sozinho pro sócio', 'o desconto no ingresso pausa', 'a diretoria continua parceira do sócio'. O sócio atrasado é parceiro, não caloteiro, e a diretoria é tratada como 'sua', dona da torcida. Pelo critério do dono, quase todas se entendem sozinhas.",
+      "por_que_nao_e_10": "(1) 'Pagou no Pix, volta na hora.' não diz o que volta. Na tela, '**volta**' destacado sozinho é a frase mais fraca pelo critério do dono, e a fala tem dois sujeitos antes (carteirinha e desconto). (2) No post, 'Venceu, a carteirinha vence' é redundante e soa como erro de revisão. (3) 'Sistema' continua com o eco de gíria (polícia e Estado); o contexto resolve.",
+      "frase_para_9_5": "Narração do bloco 4 (18 palavras, total 70): 'Atrasou, a carteirinha vence e o desconto no ingresso pausa. Pagou no Pix, a carteirinha volta na hora.' Tela: 'Pagou no Pix, a carteirinha **volta** na hora.' E no post: 'Venceu a mensalidade, a carteirinha fica vencida e o desconto de sócio no ingresso fica pausado até o pagamento.'"
+    },
+    "fidelidade": {
+      "natureza": "execucao",
+      "texto": "Voz e telas fiéis e do tamanho do produto. Fora da validade a carteirinha fica 'Vencida', com o QR fora do aparelho (Carteirinha.tsx:46,609-618), e o preço de sócio é negado no servidor (ingressos.ts:160); a volta é 'normalmente em segundos' (Carteirinha.tsx:696-697). Marca limpa: sem lucro, sem preço, sem clube ou torcida real, sem número inventado no gancho, marca só no fechamento (H4), aviso de dados fictícios no post.",
+      "por_que_nao_e_10": "O post diz 'enquanto a conta é aprovada você já monta tudo em modo demonstração, de graça'. O FAQ do próprio site diz 'Depois da aprovação, a torcida monta tudo em modo demonstração' (Landing.tsx:45). A frase também pode ser lida como 'a conta da Pagar.me', mas, logo depois de 'Cadastre sua torcida', o leitor entende a aprovação do cadastro. Promete um passo antes do que o produto entrega: gravidade média, correção de uma linha. Detalhe menor: 'volta na hora' é absoluto onde o produto diz 'normalmente em segundos' (aceitável na voz; o post mantém o 'normalmente').",
+      "frase_para_9_5": "Post: 'Cadastre sua torcida antes da temporada: do cadastro à primeira venda são 4 passos, e depois da aprovação você monta tudo em modo demonstração, de graça, enquanto conecta a conta da torcida. Link na bio (somosorganizada.com.br/cadastro). Mensalidade fixa, e você só paga quando estiver no ar.'"
+    },
+    "objetivo": {
+      "natureza": "hipotese",
+      "texto": "Derruba a objeção pela dor social: o gancho põe a diretoria do espectador na posição de cobradora, o bloco 2 dá razão a ela, as provas mostram o sistema lembrando e a consequência justa, e a virada devolve a diretoria ao papel de parceira. Serve a torcidas grandes e pequenas e a quem está começando o programa de sócio. Nada trata a torcida como problema.",
+      "por_que_nao_e_10": "A saída do sócio ('volta na hora') não diz o que ele recupera, e é justamente o ponto do objetivo 'regulariza sozinho pelo celular'. Em dezembro, sem jogo, o desconto no ingresso pesa menos. 'A diretoria só olha o painel' saiu da voz (escolha do dono, aceitável).",
+      "frase_para_9_5": "A mesma do bloco 4: 'Pagou no Pix, a carteirinha volta na hora.' Ela deixa concreta a regularização sem a diretoria, e a carteirinha que volta é a prova que a direção visual já prevê (QR destravando, 'Preço de sócio liberado').",
+      "metrica_que_confirma": "Retenção nos 3 s >= 60% e taxa de pulo menor que a da Sócios (se o gancho sem número for pior, aparece aqui); retenção média >= 50%; toques no link da bio e cadastros de torcida em 7 dias contra a Sócios (desempenho/registro.md); respostas ao comentário fixado dizendo 'no grupo' ou 'na sede' confirmam a dor."
+    }
+  },
+  "pontos_fortes": [
+    "Gancho na fala da diretoria e com 'sua': 'Sócio atrasou. Quem da sua diretoria vai cobrar?' Dor no 1º segundo e sem número inventado que soe de vitrine para torcida pequena.",
+    "'O desconto no ingresso pausa' responde à dúvida do dono (não é a mensalidade) e promete só o que o sistema trava.",
+    "Sem o bloco 5 repetido, a virada é a primeira resposta ao 'Quem vai cobrar?' e fecha o 'cobrar parceiro'.",
+    "Sócio atrasado tratado como parceiro e diretoria como protagonista que continua parceira; nada de caloteiro, bagunça ou exposição."
+  ],
+  "problemas": [
+    {
+      "descricao": "O post diz que dá para montar em modo demonstração enquanto a conta é aprovada; o site diz que é depois da aprovação.",
+      "gravidade": "média",
+      "criterio": "fidelidade",
+      "evidencia": "03-copy.md v5, texto do post, 3º parágrafo; web/src/landing/Landing.tsx:45",
+      "correcao": "Post: 'Cadastre sua torcida antes da temporada: do cadastro à primeira venda são 4 passos, e depois da aprovação você monta tudo em modo demonstração, de graça, enquanto conecta a conta da torcida. Link na bio (somosorganizada.com.br/cadastro). Mensalidade fixa, e você só paga quando estiver no ar.'"
+    },
+    {
+      "descricao": "'Pagou no Pix, volta na hora' não diz o que volta (regressão em relação ao 'tudo volta' da v4); na tela, '**volta**' destacado sozinho fere a regra do dono.",
+      "gravidade": "baixa",
+      "criterio": "linguagem",
+      "evidencia": "03-copy.md v5, bloco 4, 2ª frase (voz e tela)",
+      "correcao": "Narração: 'Atrasou, a carteirinha vence e o desconto no ingresso pausa. Pagou no Pix, a carteirinha volta na hora.' (18 palavras; total 70, dentro de 72). Tela: 'Pagou no Pix, a carteirinha **volta** na hora.'"
+    },
+    {
+      "descricao": "No post, 'Venceu, a carteirinha vence' é redundante.",
+      "gravidade": "baixa",
+      "criterio": "linguagem",
+      "evidencia": "03-copy.md v5, texto do post, 2º parágrafo",
+      "correcao": "Post: 'Venceu a mensalidade, a carteirinha fica vencida e o desconto de sócio no ingresso fica pausado até o pagamento.'"
+    }
+  ],
+  "riscos": [
+    "Gancho sem número: para a arquibancada é melhor (sem número inventado, vale para qualquer torcida), mas a retenção nos 3 s é que decide. Compare com a Sócios, que perdeu nota por gancho sem número.",
+    "'Quem cobra é o sistema': na direção visual, nada de imagem fria (cadeado, alarme, vermelho de perigo); 'parceira' em amarelo.",
+    "'Desconto no ingresso' em dezembro, sem jogo: se o post citar uma festa ou a primeira caravana do ano como exemplo (sem clube real), o desconto fica palpável.",
+    "Comentário fixado moderado (pode atrair nome de torcida real ou provocação entre rivais)."
+  ],
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

@@ -1,8 +1,8 @@
-# Copy · Sócio em dia (2026-12-21) · v5 (para a mesa de copy, rodada 5)
+# Copy · Sócio em dia (2026-12-21) · v6 (para a mesa de copy, rodada 6)
 
 Objeção: **"Sócio para de pagar, e alguém da diretoria vai ter que cobrar."** Briefing em `01-briefing.md`.
 Histórico: v1 r1 8,82 · v2 r2 9,05 (devolvida pelo dono: blocos 4, 5, 6) · v3 r3 8,93 · v4 r4 9,03 (todos 9,0, mas o
-dono pediu mais em gancho, promessa e argumento). Versões em `auditoria-copy/rodada-N/copy-vN.md`.
+dono pediu mais em gancho, promessa e argumento) · v5 r5 9,18 (todos ≥ 9). Versões em `auditoria-copy/rodada-N/copy-vN.md`.
 
 ## Por que existe a v5 (dono, 21/12/2026)
 
@@ -19,34 +19,43 @@ as correções de clareza não atacaram. O dono pediu para subir esses três; o 
 | 6 Virada | "Quem cobra é o sistema. A diretoria continua parceira do sócio." | (igual) | agora é a primeira vez que alguém diz quem cobra |
 | 7 CTA | (igual) | (igual) | dono: manter |
 
+### Da v5 para a v6 (mesa r5: o que as cadeiras pediram em comum)
+
+| Bloco | v5 | v6 | Quem pediu |
+|---|---|---|---|
+| 1 | "Sócio atrasou. Quem da sua diretoria vai cobrar?" | "Sócio atrasou **a mensalidade**. Quem da sua diretoria vai cobrar?" | roteirista: "Sócio atrasou." sozinho pode ser "chegou atrasado" (regra do dono) |
+| 2 | "E cobrar parceiro…" | "Cobrar parceiro é o pior trabalho da diretoria." | roteirista: frase que começa com "E" depende da anterior |
+| 3 | "O lembrete vai sozinho pro sócio. A carteirinha avisa o atraso." | "O lembrete vai sozinho pro sócio." | estratégia: a carteirinha aparecia duas vezes seguidas (bloco 4 já a mostra vencida) |
+| 4 | "…Pagou no Pix, volta na hora." | "…Pagou no Pix, **carteirinha e desconto voltam** na hora." | as 5 cadeiras: "volta" sem sujeito (regra do dono) |
+
 **Regra do dono que continua valendo:** cada frase se entende sozinha, falada e no mudo, sem depender de pontuação.
 
 ## A ideia em uma linha
 
-Sócio atrasou e ninguém da diretoria precisa cobrar: o lembrete vai sozinho, a carteirinha vence e o desconto no
+Sócio atrasou a mensalidade e ninguém da diretoria precisa cobrar: o lembrete vai sozinho, a carteirinha vence e o desconto no
 ingresso pausa até ele pagar. Quem cobra é o sistema; a diretoria continua parceira do sócio.
 
-## Narração e frases de tela (68 palavras, `contagem.txt` · ≈ 27–29 s com as pausas)
+## Narração e frases de tela (67 palavras, `contagem.txt` · ≈ 27–29 s com as pausas)
 
 Frase de tela = a frase inteira com **UMA** palavra destacada (cor e tamanho). `·` separa frases em sequência.
 
 | # | Batida | O que derruba | Narração (texto exato da voz) | Pal. | Frase de tela (**destaque**) | Prova no produto |
 |---|---|---|---|---|---|---|
-| 1 | Gancho (dor + "sua") | "isso não é comigo" | Sócio atrasou. Quem da sua diretoria vai cobrar? | 8 | Sócio **atrasou**. · Quem da sua diretoria vai **cobrar?** | (pergunta; sem produto) |
-| 2 | Objeção nomeada | "alguém tem que cobrar" | E cobrar parceiro é o pior trabalho da diretoria. | 9 | Cobrar parceiro · é o **pior** trabalho da diretoria. | (o jeito de hoje) |
-| 3 | Prova 1: lembrete | "ninguém avisa" | O lembrete vai sozinho pro sócio. A carteirinha avisa o atraso. | 11 | O lembrete vai **sozinho** pro sócio. · A carteirinha **avisa** o atraso. | Pix: cobrança antes + lembrete no vencimento (`agendados.ts`, `avisos.ts`); cartão tenta de novo; carteirinha "Mensalidade em atraso" (`Carteirinha.tsx:686`) |
-| 4 | Prova 2: consequência justa e saída fácil | "atrasado e pagante dão no mesmo" | Atrasou, a carteirinha vence e o desconto no ingresso pausa. Pagou no Pix, volta na hora. | 16 | Atrasou, a carteirinha **vence**. · O desconto no ingresso **pausa**. · Pagou no Pix, **volta** na hora. | Carimbo "Vencida", QR trancado (`Carteirinha.tsx:46`); preço de sócio negado fora da validade (`ingressos.ts:160,318`, "Sua associação não está em dia"); pagou → ativo com validade nova (`processamento.ts:57,161`), "normalmente em segundos" |
+| 1 | Gancho (dor + "sua") | "isso não é comigo" | Sócio atrasou a mensalidade. Quem da sua diretoria vai cobrar? | 10 | Sócio atrasou a **mensalidade**. · Quem da sua diretoria vai **cobrar?** | (pergunta; sem produto) |
+| 2 | Objeção nomeada | "alguém tem que cobrar" | Cobrar parceiro é o pior trabalho da diretoria. | 8 | Cobrar parceiro · é o **pior** trabalho da diretoria. | (o jeito de hoje) |
+| 3 | Prova 1: lembrete | "ninguém avisa" | O lembrete vai sozinho pro sócio. | 6 | O lembrete vai **sozinho** pro sócio. | Pix: cobrança antes + lembrete no vencimento (`agendados.ts`, `avisos.ts`); cartão tenta de novo; carteirinha "Mensalidade em atraso" (`Carteirinha.tsx:686`) |
+| 4 | Prova 2: consequência justa e saída fácil | "atrasado e pagante dão no mesmo" | Atrasou, a carteirinha vence e o desconto no ingresso pausa. Pagou no Pix, carteirinha e desconto voltam na hora. | 19 | Atrasou, a carteirinha **vence**. · O desconto no ingresso **pausa**. · Pagou no Pix, carteirinha e desconto **voltam** na hora. | Carimbo "Vencida", QR trancado (`Carteirinha.tsx:46`); preço de sócio negado fora da validade (`ingressos.ts:160,318`, "Sua associação não está em dia"); pagou → ativo com validade nova (`processamento.ts:57,161`), "normalmente em segundos" |
 | 5 | Virada (responde ao gancho) | — | Quem cobra é o sistema. A diretoria continua parceira do sócio. | 11 | Quem cobra é o **sistema**. · A diretoria continua **parceira** do sócio. | Blocos 3–4: nada no fluxo de atraso e volta exige a diretoria |
 | 6 | CTA com garantia | "e se não der certo?" / "depois eu vejo" | Cadastre sua torcida antes da temporada. Você só paga quando estiver no ar. | 13 | Cadastre sua **torcida** antes da temporada. · Link na bio. · Você só paga quando estiver no ar. | `saas.ts` |
 
-Contagem: 8 + 9 + 11 + 16 + 11 + 13 = **68**.
+Contagem: 10 + 8 + 6 + 19 + 11 + 13 = **67**.
 
 ## Por que cada escolha
 
 - **Gancho:** a dor ("Sócio atrasou") e a torcida do diretor ("sua diretoria") chegam no primeiro segundo. Vale para
   torcida de qualquer tamanho e para quem ainda vai abrir o programa de sócio. Troca o número por autorrelevância: é o
   risco desta versão (a Sócios perdeu nota por gancho sem número), e a mesa decide.
-- **"E cobrar parceiro…"** continua a pergunta: na arquibancada o sócio é parceiro; cobrar constrange.
+- **"Cobrar parceiro…"** nomeia a objeção: na arquibancada o sócio é parceiro; cobrar constrange.
 - **Provas na ordem do tempo, uma ideia por frase:** antes (lembrete) → no atraso (a carteirinha avisa) → a
   consequência concreta e verdadeira (a carteirinha vence, o desconto no ingresso pausa) → a saída (pagou no Pix,
   volta na hora).
@@ -57,7 +66,7 @@ Contagem: 8 + 9 + 11 + 16 + 11 + 13 = **68**.
 
 ## Mesa de copy
 
-Rodada 5 (v5) pendente.
+Rodada 6 (v6) pendente. r5 (v5): 9,18, todos ≥ 9 (clareza e CTA 9,0; fidelidade 9,05 pelo post).
 
 ## Condições para a gravação (vêm da mesa, valem na direção visual)
 
@@ -79,17 +88,17 @@ Cartão que tenta de novo por até 15 dias; carência de 5 dias; plano anual; pa
 
 ## Texto do post (rascunho)
 
-> Sócio atrasou. Quem da sua diretoria vai cobrar?
+> Sócio atrasou a mensalidade. Quem da sua diretoria vai cobrar?
 >
 > Cobrar parceiro é o pior trabalho da diretoria. Com a Somos Organizada, ninguém precisa. Cada sócio se associa pelo
 > celular, na página da torcida, e daí em diante: no Pix, a cobrança é gerada antes do vencimento e o sócio recebe o
 > lembrete por e-mail; no cartão, a mensalidade é cobrada sozinha e, se o cartão recusar, o sócio é avisado e, quando a
-> recusa é temporária, o sistema tenta de novo por até 15 dias. Venceu, a carteirinha vence e o desconto de
-> sócio no ingresso fica pausado até o pagamento. Pagou no Pix, a carteirinha volta a valer, normalmente em segundos. Quem cobra é o sistema, e a diretoria continua parceira do sócio: ninguém
+> recusa é temporária, o sistema tenta de novo por até 15 dias. Venceu a mensalidade, a carteirinha fica vencida
+> e o desconto de sócio no ingresso fica pausado até o pagamento. Pagou no Pix, a carteirinha volta a valer, normalmente em segundos. Quem cobra é o sistema, e a diretoria continua parceira do sócio: ninguém
 > precisa mandar mensagem cobrando. Quando quiser conferir, o painel mostra a situação e a validade de cada sócio.
 >
-> Cadastre sua torcida antes da temporada: do cadastro à primeira venda são 4 passos, e enquanto a conta é aprovada você
-> já monta tudo em modo demonstração, de graça. Link na bio (somosorganizada.com.br/cadastro). Mensalidade fixa, e você
+> Cadastre sua torcida antes da temporada: do cadastro à primeira venda são 4 passos. Aprovado o cadastro
+> (normalmente em até 1 dia útil), você monta tudo em modo demonstração, de graça, antes de ligar a conta de recebimento. Link na bio (somosorganizada.com.br/cadastro). Mensalidade fixa, e você
 > só paga quando estiver no ar.
 >
 > Telas reais do sistema com dados fictícios.

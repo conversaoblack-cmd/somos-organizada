@@ -1,0 +1,92 @@
+{
+  "avaliador": "estrategia-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "No post, 'enquanto a conta é aprovada você já monta tudo em modo demonstração' se lê como 'enquanto o cadastro é aprovado', e isso é falso: a torcida, o painel e o modo demonstração só são criados quando a equipe aprova o cadastro (functions/src/api/cadastro.ts:117-147, criarTorcidaInterno só depois do vídeo conferido). Reescrever (frase em 'problemas'). Nenhuma razão de veto: não há verba paga, e o público é a diretoria.",
+  "comparacao_com_v4": {
+    "objetivo": "MELHOROU (9,0 → 9,5): o gancho deixa de supor base de sócios formada e fala com torcida de qualquer tamanho, inclusive quem ainda vai abrir o programa, que é o grosso do público de uma marca começando. 'Sua diretoria' põe o decisor dentro da pergunta. O painel continua no post.",
+    "argumento": "MELHOROU, mas não o bastante para subir a nota inteira (9,0 → 9,25): saiu a repetição bloco 5 × virada, e a virada agora revela. Surgiu uma sobra menor: 'A carteirinha avisa o atraso.' seguido de 'Atrasou, a carteirinha vence…' fala da carteirinha duas vezes em ~3 s, com o mesmo sentido para quem ouve.",
+    "promessa": "MELHOROU (9,0 → 9,5): 'a carteirinha vence e o desconto no ingresso pausa' é do tamanho exato do que o sistema trava (Carteirinha.tsx:46; ingressos.ts:160,318), responde à dúvida do dono ('qual preço de sócio?') e tira o absoluto de 'os benefícios'/'tudo volta'.",
+    "cta": "IGUAL na voz e na tela (9,0, decisão do dono). O post piorou com a frase do modo demonstração (ver condição).",
+    "gancho_sem_numero": "Para o objetivo (minha competência), é melhor: '300 sócios, 80 atrasados' era um cenário inventado que excluía a torcida sem base formada. 'Sócio atrasou' é um evento que toda diretoria reconhece e põe a dor no 1º segundo. O risco é o da Sócios (gancho sem número segurou nota); quem decide isso é a retenção nos 3 s, não a mesa. A nota do gancho é do roteirista e do marketing."
+  },
+  "evidencias_usadas": [
+    "studio/campanhas/2026-12-21-socio-em-dia/auditoria-copy/rodada-5/pacote.md",
+    "studio/campanhas/2026-12-21-socio-em-dia/03-copy.md (v5)",
+    "studio/auditoria/rubrica-copy.md e studio/auditoria/rubrica.md (lidas na rodada 1; mesma versão)",
+    "studio/campanhas/2026-12-21-socio-em-dia/01-briefing.md (lido na rodada 1)",
+    "studio/marca/marca.md, studio/conhecimento/publico.md, studio/conhecimento/verdade-do-produto.md, studio/conhecimento/produto-na-pratica.md, studio/docs/jurisprudencia-do-dono.md, studio/campanhas/2026-12-20-socios/referencia-editorial.md, studio/campanhas/2026-12-20-socios/03-copy.md (lidos na rodada 1)",
+    "web/src/modulos/conta/Carteirinha.tsx (600-772, lido na rodada 3)",
+    "functions/src/api/ingressos.ts (160, 318) e functions/src/api/agendados.ts (115-214), lidos na rodada 1",
+    "functions/src/api/demo.ts (exige torcida já criada com pagamentos.ambiente 'demo')",
+    "functions/src/api/cadastro.ts (95-150: a torcida só é criada em avaliarSolicitacao, depois do vídeo conferido)",
+    "Contagem conferida à mão: 8+9+11+16+11+13 = 68"
+  ],
+  "notas": {"objetivo": 9.5, "argumento": 9.25, "promessa": 9.5, "cta": 9.0},
+  "justificativa": {
+    "objetivo": {
+      "natureza": "hipotese",
+      "texto": "Tipo F+D bate com a ação (cadastro de torcida). A objeção é dita no 1º segundo com o decisor dentro ('Quem da sua diretoria vai cobrar?') e derrubada com provas verdadeiras, até o ganho social ('A diretoria continua parceira do sócio'). Vale para torcida de qualquer tamanho, que é o que uma marca começando precisa. Os quatro pontos do objetivo estão cobertos (o painel, no post).",
+      "por_que_nao_e_10": "'Sistema' é genérico e, na arquibancada, gíria de polícia/Estado: a marca precisa entrar logo depois da virada para dar dono à palavra (condição visual já anotada). Sem métrica da Sócios no registro, a hipótese ainda não tem base de comparação.",
+      "metrica_que_confirma": "Cadastros de torcida em 7 dias e toques na bio ≥ 1% do alcance, comparados com a Sócios. Respostas de diretoria ao comentário fixado (grupo / sede / automático) confirmam o público."
+    },
+    "argumento": {
+      "natureza": "hipotese",
+      "texto": "Pergunta → dor → lembrete → consequência concreta → saída → resposta à pergunta com as mesmas palavras → ganho social → CTA. A virada agora é a primeira vez que alguém responde 'quem cobra', então revela de fato.",
+      "por_que_nao_e_10": "'A carteirinha avisa o atraso.' e 'Atrasou, a carteirinha vence…' em sequência: falada, a carteirinha aparece duas vezes com o mesmo efeito para quem ouve, e uma frase sobra. 'Pagou no Pix, volta na hora.' fica sem sujeito; pela regra do dono (cada frase se entende sozinha), 'volta' o quê?",
+      "frase_para_9_5": "Bloco 3: 'O lembrete vai sozinho pro sócio.' (6) · Bloco 4: 'Atrasou, a carteirinha vence e o desconto no ingresso pausa. Pagou no Pix, carteirinha e desconto voltam na hora.' (19). Total 8+9+6+19+11+13 = 66.",
+      "metrica_que_confirma": "Retenção média ≥ 50% e curva sem queda entre 6 e 18 s (blocos 3–4)."
+    },
+    "promessa": {
+      "natureza": "hipotese",
+      "texto": "Promessa numa frase, desejável, concreta e do tamanho do produto: sócio atrasou, quem cobra é o sistema; a carteirinha vence e o desconto no ingresso pausa até ele pagar, e a diretoria continua parceira. Cada parte confere no código. Não promete adimplência total.",
+      "por_que_nao_e_10": "'Na hora' arredonda o 'normalmente em segundos' do produto (aceitável: o produto chama o Pix de 'Aprovação na hora', e o post traz o 'normalmente'). 'Volta' sem sujeito deixa vago o que o sócio recupera.",
+      "metrica_que_confirma": "Ausência de comentários contestando o mecanismo; salvamentos por alcance acima dos da Sócios."
+    },
+    "cta": {
+      "natureza": "hipotese",
+      "texto": "Voz e tela iguais à v4 (decisão do dono): um passo, oferta verdadeira, garantia ('só paga quando estiver no ar': saas.ts), motivo para agir já ('antes da temporada') e 'link na bio' na tela.",
+      "por_que_nao_e_10": "O post diz 'enquanto a conta é aprovada você já monta tudo em modo demonstração', e a leitura natural ('conta' = cadastro) é falsa: o modo demonstração só existe depois da aprovação do cadastro. A urgência 'antes da temporada' vale por ~3 semanas.",
+      "frase_para_9_5": "Post: 'Cadastre sua torcida antes da temporada: do cadastro à primeira venda são 4 passos. Aprovado o cadastro, você monta tudo em modo demonstração, de graça, enquanto conecta a conta que recebe os pagamentos.'",
+      "metrica_que_confirma": "Toques na bio / alcance ≥ 1% e cadastros de torcida em 7 dias, acima dos da Sócios."
+    }
+  },
+  "pontos_fortes": [
+    "Gancho com a dor e o decisor no 1º segundo ('Sócio atrasou. Quem da sua diretoria vai cobrar?'): vale para torcida de qualquer tamanho.",
+    "'O desconto no ingresso pausa' é verdadeiro, concreto e encerra a dúvida do dono sobre qual preço pausa.",
+    "A virada agora revela: é a primeira resposta ao 'quem cobra', com as mesmas palavras da pergunta.",
+    "68 palavras: folga para pausas e para a voz sem pressa (o que segurou a Sócios).",
+    "Sem verba paga, sem preço, sem 'lucro', sem chamar sócio de caloteiro; custo de produção baixo (molde da Sócios)."
+  ],
+  "problemas": [
+    {
+      "descricao": "O post diz que, 'enquanto a conta é aprovada', a diretoria já monta tudo em modo demonstração. Lido como 'cadastro', é falso: a torcida, o painel e o modo demonstração só são criados quando a equipe aprova o cadastro (depois do vídeo).",
+      "gravidade": "média",
+      "criterio": "cta",
+      "evidencia": "Texto do post em 03-copy.md v5 (parágrafo do CTA); functions/src/api/cadastro.ts:117-147; functions/src/api/demo.ts:23",
+      "correcao": "Post: 'Cadastre sua torcida antes da temporada: do cadastro à primeira venda são 4 passos. Aprovado o cadastro, você monta tudo em modo demonstração, de graça, enquanto conecta a conta que recebe os pagamentos.'"
+    },
+    {
+      "descricao": "A carteirinha aparece duas vezes seguidas com o mesmo efeito para quem ouve ('avisa o atraso' / 'vence'): uma frase sobra.",
+      "gravidade": "baixa",
+      "criterio": "argumento",
+      "evidencia": "blocos 3 e 4 de 03-copy.md v5",
+      "correcao": "Bloco 3, narração e tela: 'O lembrete vai **sozinho** pro sócio.' (sai 'A carteirinha avisa o atraso.'; o aviso aparece na imagem da carteirinha no bloco 4)."
+    },
+    {
+      "descricao": "'Pagou no Pix, volta na hora.' não diz o que volta; pela regra do dono, a frase não se entende sozinha.",
+      "gravidade": "baixa",
+      "criterio": "promessa",
+      "evidencia": "bloco 4 de 03-copy.md v5",
+      "correcao": "Bloco 4, narração: 'Pagou no Pix, carteirinha e desconto voltam na hora.' Tela: 'Pagou no Pix, carteirinha e desconto **voltam** na hora.'"
+    }
+  ],
+  "riscos": [
+    "Gancho sem número: a Sócios perdeu nota assim. Se a retenção nos 3 s ficar abaixo de 60%, testar a próxima peça com número no 1º segundo; se ficar acima, a autorrelevância ('sua diretoria') venceu e vira padrão da série.",
+    "'Sistema' como gíria de arquibancada e como palavra genérica de 'app': a imagem não pode ser de máquina fria cobrando, e a marca entra logo depois.",
+    "'Antes da temporada' envelhece em ~3 semanas: publicar logo e não impulsionar nem republicar depois da estreia dos estaduais sem trocar o CTA.",
+    "Fora da peça, o funil passa por vídeo de verificação e aprovação: quem chega com a urgência da temporada tem pressa, e vale a equipe aprovar rápido nesse período.",
+    "O registro de desempenho está vazio: registrar a Sócios e esta peça, com pelo menos 5 a 7 dias entre elas, para testar a hipótese da dor social."
+  ],
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

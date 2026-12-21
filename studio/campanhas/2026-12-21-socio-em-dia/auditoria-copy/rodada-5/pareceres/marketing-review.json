@@ -1,0 +1,116 @@
+{
+  "avaliador": "marketing-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Bloco 4: devolver o sujeito ao 'volta' ('Pagou no Pix, tudo volta na hora.'). Na v5 o 'volta' ficou sem sujeito e no singular depois de duas coisas (carteirinha e desconto), o mesmo tropeço que a regra do dono derrubou na v3. Com isso, clareza e promessa sobem; sem isso, a v5 regride nesse ponto em relação à v4.",
+  "evidencias_usadas": [
+    "studio/campanhas/2026-12-21-socio-em-dia/auditoria-copy/rodada-5/pacote.md",
+    "studio/campanhas/2026-12-21-socio-em-dia/03-copy.md (v5, tabela v4 -> v5)",
+    "studio/campanhas/2026-12-21-socio-em-dia/contagem.txt",
+    "studio/auditoria/rubrica-copy.md, studio/auditoria/rubrica.md, 01-briefing.md, marca.md, publico.md, verdade-do-produto.md, produto-na-pratica.md, jurisprudencia-do-dono.md, referencia-editorial.md, 2026-12-20-socios/03-copy.md (lidos na rodada 1, sem mudança)",
+    "web/src/modulos/conta/Carteirinha.tsx:37-46, 600-619, 686-698, 755-772 e functions/src/api/ingressos.ts:158-160, 316-318 (conferidos nas rodadas 1 e 3: 'Vencida', QR trancado, preço de sócio negado fora da validade; base de 'a carteirinha vence e o desconto no ingresso pausa')",
+    "functions/src/api/agendados.ts:1,140-185 (conferido na rodada 2: lembrete e aviso automáticos)"
+  ],
+  "notas": {
+    "objetivo": 9.2,
+    "gancho": 9.2,
+    "argumento": 9.3,
+    "promessa": 9.2,
+    "clareza": 9.0,
+    "extensao": 9.3,
+    "cta": 9.0
+  },
+  "comparacao_v4": {
+    "objetivo": "MELHOROU (9,0 -> 9,2): o gancho sem número vale para torcida de qualquer tamanho e para quem ainda vai abrir o programa de sócio; a promessa ficou do tamanho do produto.",
+    "gancho": "MELHOROU, pouco (9,0 -> 9,2): ganhou a dor no 1º segundo e o 'sua', perdeu a concretude do número. Para mim a troca compensa, porque '300' excluía torcida pequena e a dor chegava só aos 3 s; mas 'Sócio atrasou' sozinho é corriqueiro e a tensão fica toda na pergunta.",
+    "argumento": "MELHOROU (9,0 -> 9,3): saiu a repetição do bloco 5, a virada virou revelação, o bloco 3 ficou com uma prova por frase e o bloco 4 ficou concreto.",
+    "promessa": "MELHOROU (9,0 -> 9,2): 'a carteirinha vence e o desconto no ingresso pausa' é exatamente o que o sistema trava e responde à dúvida do dono ('qual preço pausa?'). Perdeu a 'mensagem cobrando', que era o desejo dito de forma concreta.",
+    "clareza": "IGUAL (9,0): o bloco 3 dividido melhorou, mas o bloco 4 regrediu: 'Pagou no Pix, volta na hora' tem sujeito oculto e verbo no singular depois de dois sujeitos.",
+    "extensao": "MELHOROU (9,0 -> 9,3): 68 palavras (conferi à mão: 8+9+11+16+11+13), 4 de folga; o bloco 4 com 16 palavras é o único trecho longo.",
+    "cta": "IGUAL (9,0): voz e tela iguais (decisão do dono). O post melhorou: 'enquanto a conta é aprovada você já monta tudo em modo demonstração, de graça' tira a promessa de prazo que eu apontei na rodada 4."
+  },
+  "justificativa": {
+    "objetivo": {
+      "natureza": "hipotese",
+      "texto": "Derruba a objeção do briefing do começo ao fim com uma promessa do tamanho do produto. Fala com qualquer diretoria, com ou sem base de sócios formada.",
+      "por_que_nao_e_10": "A hipótese da dor social ainda não tem dado; o benefício do ingresso pesa pouco em dezembro, sem jogo (só o 'antes da temporada' compensa).",
+      "frase_para_9_5": "Vem junto com o gancho e o bloco 4 abaixo: com 'Sócio atrasou de novo' e 'tudo volta na hora', a peça fica sem pontos fracos no caminho até o CTA.",
+      "metrica_que_confirma": "cadastros de torcida em 7 dias e toques na bio por alcance, comparados com a Sócios (desempenho/registro.md)"
+    },
+    "gancho": {
+      "natureza": "hipotese",
+      "texto": "'Sócio atrasou. Quem da sua diretoria vai cobrar?': dor em 0,7 s, autorrelevância ('sua diretoria'), pergunta que só a virada responde. No mudo, 'Sócio **atrasou**.' é lido em menos de 1 s.",
+      "por_que_nao_e_10": "'Sócio atrasou' é um fato do dia a dia e não dá a escala nem a repetição que tornam a cobrança 'o pior trabalho'. Sem número, a tensão depende toda da pergunta.",
+      "frase_para_9_5": "Narração: 'Sócio atrasou de novo. Quem da sua diretoria vai cobrar?' (10 palavras). Tela: 'Sócio atrasou **de novo**. · Quem da sua diretoria vai **cobrar?**'. O 'de novo' devolve a tensão que o número dava (é sempre o mesmo problema, todo mês), sem excluir torcida pequena e sem tirar a dor do 1º segundo.",
+      "metrica_que_confirma": "taxa de pulo e retenção nos 3 s (meta >= 60%), comparadas com a Sócios; abaixo de 50% derruba e indica que o número fazia falta"
+    },
+    "argumento": {
+      "natureza": "execucao",
+      "texto": "Ordem do tempo, uma prova por frase: lembrete -> carteirinha avisa -> carteirinha vence e desconto pausa -> Pix devolve -> quem cobra é o sistema. Nenhuma batida sobra.",
+      "por_que_nao_e_10": "O bloco 4 junta três fatos numa fala de 16 palavras (vence, pausa, volta), e a saída ('volta') fica sem sujeito, logo no ponto em que a objeção é derrubada.",
+      "frase_para_9_5": "Narração do bloco 4: 'Atrasou, a carteirinha vence e o desconto no ingresso pausa. Pagou no Pix, tudo volta na hora.' (17 palavras; total 69). Tela: 'Atrasou, a carteirinha **vence**. · O desconto no ingresso **pausa**. · Pagou no Pix, tudo **volta** na hora.'"
+    },
+    "promessa": {
+      "natureza": "execucao",
+      "texto": "Desejável e verdadeira: quem cobra é o sistema, a diretoria continua parceira do sócio. A consequência ficou exata (carteirinha e desconto no ingresso, o que o código trava) e o 'tudo' que eu apontava na v4 deixou de ser exagero: agora ele se refere só às duas coisas citadas.",
+      "por_que_nao_e_10": "Sem o bloco 5, o desejo concreto ('nenhuma mensagem cobrando') saiu da voz; e o 'volta' sem sujeito enfraquece a metade 'saída fácil' da promessa.",
+      "frase_para_9_5": "'Pagou no Pix, tudo volta na hora.' (bloco 4). Se o dono quiser o desejo concreto de volta sem repetir a virada, só no post: 'Ninguém da diretoria precisa mandar mensagem cobrando' (já está lá)."
+    },
+    "clareza": {
+      "natureza": "execucao",
+      "texto": "Pelo teste do dono passam: 'Sócio atrasou', 'Quem da sua diretoria vai cobrar?', 'O lembrete vai sozinho pro sócio', 'A carteirinha avisa o atraso', 'Atrasou, a carteirinha vence…', 'Quem cobra é o sistema', 'A diretoria continua parceira do sócio'.",
+      "por_que_nao_e_10": "'Pagou no Pix, volta na hora' não se entende sozinha: volta o quê? Pior que o 'voltam' da v3, porque agora o verbo está no singular depois de dois sujeitos (carteirinha e desconto). Na tela, '**volta**' destacado sem sujeito.",
+      "frase_para_9_5": "'Pagou no Pix, tudo volta na hora.' (voz e tela, com '**volta**' destacado)."
+    },
+    "extensao": {
+      "natureza": "execucao",
+      "texto": "68 palavras conferidas à mão, 4 abaixo do teto; ~28 s com as pausas.",
+      "por_que_nao_e_10": "O bloco 4 (16 palavras, 17 com a correção) é uma fala longa; a voz precisa de pausa antes de 'Pagou no Pix' para não correr.",
+      "frase_para_9_5": "Sem cortar texto: na direção de voz, pausa de ~0,4 s entre 'pausa.' e 'Pagou no Pix'; total com a correção = 69 palavras."
+    },
+    "cta": {
+      "natureza": "hipotese",
+      "texto": "Um passo, garantia verdadeira, sem preço, link na bio -> /cadastro, 'antes da temporada' na voz e na tela. Post melhor (modo demonstração enquanto a conta é aprovada, de graça).",
+      "por_que_nao_e_10": "É o CTA genérico da série: não fecha a promessa desta peça; e são três linhas de tela no fecho.",
+      "frase_para_9_5": "Se o dono abrir mão de manter (não é condição): 'Cadastre sua torcida antes da temporada e deixe a cobrança com o sistema. Você só paga quando estiver no ar.' (19 palavras; total 74, acima do teto, então só cabe tirando 'no ingresso' do bloco 4). Mantido como está, fica 9,0.",
+      "metrica_que_confirma": "toques no link da bio >= 1% do alcance e cadastros novos em 7 dias"
+    }
+  },
+  "pontos_fortes": [
+    "Dor e 'sua diretoria' no 1º segundo; gancho universal, sem supor base de sócios formada.",
+    "Consequência concreta e exata ('a carteirinha vence e o desconto no ingresso pausa'): responde à dúvida do dono sem prometer mais do que o sistema trava.",
+    "A virada chega sem repetição antes dela e responde ao gancho com as mesmas palavras ('Quem vai cobrar?' -> 'Quem cobra é o sistema').",
+    "Uma prova por frase no bloco 3; 68 palavras com folga.",
+    "Post sem promessa de prazo e com o modo demonstração gratuito como saída para agir já."
+  ],
+  "problemas": [
+    {
+      "descricao": "'Pagou no Pix, volta na hora': sujeito oculto e verbo no singular depois de dois sujeitos (carteirinha e desconto). A frase não se entende sozinha (regra do dono) e enfraquece a saída fácil.",
+      "gravidade": "media",
+      "criterio": "clareza",
+      "evidencia": "03-copy.md v5, bloco 4 (voz e tela); mesmo problema apontado na v3 ('voltam') e corrigido na v4 ('tudo volta')",
+      "correcao": "Narração: 'Atrasou, a carteirinha vence e o desconto no ingresso pausa. Pagou no Pix, tudo volta na hora.' Tela: 'Pagou no Pix, tudo **volta** na hora.'"
+    },
+    {
+      "descricao": "Gancho sem número: ganhou dor e 'sua', mas 'Sócio atrasou' é corriqueiro e perde a escala ou a repetição que fazem a cobrança doer.",
+      "gravidade": "baixa",
+      "criterio": "gancho",
+      "evidencia": "03-copy.md v5, bloco 1",
+      "correcao": "Narração: 'Sócio atrasou de novo. Quem da sua diretoria vai cobrar?' Tela: 'Sócio atrasou **de novo**. · Quem da sua diretoria vai **cobrar?**' (total 70 com a correção do bloco 4)."
+    },
+    {
+      "descricao": "O bloco 4 contraria a letra do pedido do dono ('melhor falar que pausa todo o benefício') ao voltar para o específico. É a escolha certa (verdade do produto e mais concreto), mas o dono precisa ver o porquê para não devolver de novo.",
+      "gravidade": "baixa",
+      "criterio": "promessa",
+      "evidencia": "03-copy.md v5, tabela v4 -> v5, bloco 4; fala do dono (rodada 3)",
+      "correcao": "Na apresentação ao dono, uma linha: 'Desconto no ingresso, não a mensalidade; e é só isso que o sistema pausa de verdade (a lista de benefícios do plano continua com check na carteirinha vencida).'"
+    }
+  ],
+  "riscos": [
+    "Sem número no gancho, a série perde a âncora que a mesa da Sócios pediu: se a retenção nos 3 s ficar abaixo da Sócios, a próxima peça volta ao número (proporção, não absoluto).",
+    "'Sistema' como gíria de polícia/Estado: o contexto resolve; nada de imagem fria de máquina cobrando (condição já anotada).",
+    "Bloco 4 longo: se a voz correr, a pausa entre 'pausa.' e 'Pagou' é o primeiro ajuste, nunca acelerar (V1).",
+    "Lista de benefícios com check na carteirinha vencida fora do quadro (condição já anotada)."
+  ],
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

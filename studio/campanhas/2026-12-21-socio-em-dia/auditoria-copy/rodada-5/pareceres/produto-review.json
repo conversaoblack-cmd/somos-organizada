@@ -1,0 +1,107 @@
+{
+  "avaliador": "produto-review",
+  "veredito": "APROVA",
+  "evidencias_usadas": [
+    "studio/campanhas/2026-12-21-socio-em-dia/auditoria-copy/rodada-5/pacote.md",
+    "studio/campanhas/2026-12-21-socio-em-dia/03-copy.md (v5)",
+    "studio/auditoria/rubrica-copy.md",
+    "studio/auditoria/rubrica.md",
+    "studio/campanhas/2026-12-21-socio-em-dia/01-briefing.md",
+    "studio/marca/marca.md",
+    "studio/conhecimento/publico.md",
+    "studio/conhecimento/verdade-do-produto.md",
+    "studio/conhecimento/produto-na-pratica.md",
+    "studio/docs/jurisprudencia-do-dono.md",
+    "studio/campanhas/2026-12-20-socios/referencia-editorial.md",
+    "studio/campanhas/2026-12-20-socios/03-copy.md",
+    "web/src/modulos/conta/Carteirinha.tsx:35-52 (carimbo 'Vencida'), 165-324 (cinza, QR trancado 'O QR fica disponível com a mensalidade em dia'), 457-470, 499-543, 686-698 ('volta a valer… normalmente em segundos'), 760-771 (lista do plano com check)",
+    "web/src/modulos/conta/comum.tsx:48-62 (ativo com validade vencida = 'vencida')",
+    "web/src/modulos/publico/PaginaTorcida.tsx:341 (o produto chama o preço de sócio de 'Desconto em todos os eventos e caravanas, direto no checkout')",
+    "web/src/modulos/publico/CheckoutIngresso.tsx:345-356 ('Preço de sócio liberado' / 'Sua associação não está em dia')",
+    "functions/src/api/ingressos.ts:158-162, 316-320 (preço de sócio só com ativo + validade em dia)",
+    "functions/src/dominio/processamento.ts:52-62, 155-204 (pagou: ativo, validade a partir de hoje)",
+    "functions/src/api/agendados.ts:110-221; functions/src/email/avisos.ts:72-92 (lembrete e cobrança automáticos)",
+    "functions/src/api/socios.ts:308-330 (o próprio sócio gera o Pix)",
+    "web/src/landing/Landing.tsx:520-528 (4 passos: 1 cadastro e aprovação em até 1 dia útil; 2 modo demonstração; 3 Pagar.me; 4 publicar)",
+    "web/src/modulos/inicio/Entrar.tsx:80 ('O cadastro desta torcida ainda está em análise pela equipe.': o painel não abre antes da aprovação)",
+    "web/src/modulos/admin/Pagamentos.tsx:548-605 ('Ainda não tem conta na Pagar.me? Teste tudo em modo demonstração')",
+    "functions/src/api/saas.ts:9-14, 271-279; web/src/App.tsx:198"
+  ],
+  "notas": {
+    "fidelidade": 9.3,
+    "promessa": 9.2,
+    "clareza": 9.0,
+    "cta": 9.0
+  },
+  "comparacao_com_v4": {
+    "fidelidade": "MELHOROU (9,0 -> 9,3). A voz agora diz exatamente o que o sistema trava: carteirinha vencida (carimbo, cinza, QR trancado) e preço de sócio negado no servidor; 'desconto' é a palavra que o próprio produto usa (PaginaTorcida.tsx:341). Sai a generalização 'os benefícios' e o absoluto 'tudo volta'; sai o '300 sócios', que supunha base já formada (o sistema não importa sócios). O que segura abaixo de 9,5 é o post.",
+    "promessa": "MELHOROU POUCO (9,0 -> 9,2). Promessa do tamanho do produto e válida para torcida de qualquer tamanho (o gancho sem '300' não supõe base pronta). Em troca, 'desconto no ingresso' soa menor que 'benefícios', e saiu o ganho concreto 'ninguém manda mensagem cobrando' da voz (ficou no post).",
+    "clareza": "IGUAL (9,0). Ganhou: bloco 3 em duas frases, bloco 4 concreto ('desconto no ingresso' responde 'qual preço pausa?'), sem a frase repetida antes da virada. Perdeu: 'Pagou no Pix, volta na hora.' ficou sem sujeito; na tela é uma linha sozinha e, pela regra do dono, no mudo não diz o que volta (a v4 tinha 'tudo').",
+    "cta": "IGUAL (9,0). Voz e tela iguais à v4; o post novo criou uma leitura errada ('enquanto a conta é aprovada')."
+  },
+  "justificativa": {
+    "fidelidade": {
+      "natureza": "execucao",
+      "texto": "'Atrasou, a carteirinha vence': assim que a validade passa, a carteirinha mostra o carimbo 'Vencida', fica em cinza e tranca o QR ('O QR fica disponível com a mensalidade em dia'). 'O desconto no ingresso pausa': o servidor só aplica o preço de sócio com status ativo e validade em dia (ingressos.ts:160,318) e o checkout mostra 'Sua associação não está em dia'. 'Pagou no Pix, volta na hora': o pagamento devolve status ativo e validade a partir de hoje (processamento.ts:57,161); o produto diz 'normalmente em segundos' e a landing usa 'aprovado na hora'. Virada e CTA já conferidos (nada no fluxo exige a diretoria; cobrança da plataforma só depois de publicar).",
+      "por_que_nao_e_10": "No post, 'enquanto a conta é aprovada você já monta tudo em modo demonstração' é lido como 'enquanto o cadastro é aprovado', e isso é falso: o painel não abre com o cadastro em análise (Entrar.tsx:80). Só é verdade se 'conta' for a da Pagar.me. E 'Venceu, a carteirinha vence' é redundante.",
+      "frase_para_9_5": "Post: 'Cadastre sua torcida antes da temporada: do cadastro à primeira venda são 4 passos. Aprovado o cadastro (normalmente em até 1 dia útil), você monta tudo em modo demonstração, de graça, antes de ligar a conta de recebimento. Link na bio (somosorganizada.com.br/cadastro).' e 'Venceu a mensalidade, a carteirinha fica vencida e o desconto de sócio no ingresso fica pausado até o pagamento.'"
+    },
+    "promessa": {
+      "natureza": "hipotese",
+      "texto": "'Quem cobra é o sistema. A diretoria continua parceira do sócio.' segue desejável e verdadeira, e agora vem depois de uma consequência que o sistema cumpre por inteiro (carteirinha vence, desconto pausa, paga e volta). Não promete adimplência.",
+      "por_que_nao_e_10": "A alavanca descrita é só o desconto no ingresso e a carteirinha: pesa para quem tem evento com preço de sócio. O texto não pode prometer mais que isso sem mentir; o ganho possível é deixar claro que o desconto é o do sócio, não uma promoção qualquer.",
+      "frase_para_9_5": "Bloco 4: 'Atrasou, a carteirinha vence e o desconto de sócio pausa. Pagou no Pix, a carteirinha volta na hora.' (16 palavras; total 68). Tela: 'Atrasou, a carteirinha **vence**. · O desconto de sócio **pausa**. · Pagou no Pix, a carteirinha **volta** na hora.'",
+      "metrica_que_confirma": "cadastros de torcida em 7 dias; comentário 'e se minha torcida não tem evento?' derruba"
+    },
+    "clareza": {
+      "natureza": "execucao",
+      "texto": "Gancho, objeção, lembrete, consequência e virada se entendem sozinhos, falados e no mudo; 'desconto no ingresso' tira a dúvida do dono (não é a mensalidade).",
+      "por_que_nao_e_10": "'Pagou no Pix, volta na hora.' não diz o que volta. Na voz, o ouvinte puxa da frase anterior; na tela é uma linha sozinha, contra a regra do dono.",
+      "frase_para_9_5": "Bloco 4: 'Pagou no Pix, a carteirinha volta na hora.' (total 70; a carteirinha em dia é o que libera o desconto, e a cena mostra o 'Preço de sócio liberado' logo depois). Alternativa sem trocar o foco: 'Pagou no Pix, o desconto volta na hora.'"
+    },
+    "cta": {
+      "natureza": "hipotese",
+      "texto": "Um passo, voz e tela iguais, 'Link na bio', /cadastro no post, garantia verdadeira ('só paga quando estiver no ar').",
+      "por_que_nao_e_10": "O post diz 'enquanto a conta é aprovada você já monta tudo em modo demonstração', que se lê como 'antes da aprovação do cadastro', e isso não existe.",
+      "frase_para_9_5": "Post: 'Do cadastro à primeira venda são 4 passos. Aprovado o cadastro (normalmente em até 1 dia útil), você monta tudo em modo demonstração, de graça, antes de ligar a conta de recebimento.'",
+      "metrica_que_confirma": "cliques no link da bio (>= 1% do alcance) e cadastros de torcida em 7 dias, comparados com a Sócios"
+    }
+  },
+  "pontos_fortes": [
+    "Bloco 4 é a melhor versão até aqui para o produto: diz só o que o sistema trava, com a palavra que o produto usa ('desconto'), e responde a dúvida do dono.",
+    "Gancho sem '300' não supõe base de sócios pronta (o sistema não importa sócios) e vale para torcida de qualquer tamanho.",
+    "A virada é a primeira resposta ao 'Quem vai cobrar?', e tudo antes dela é verdade conferida no código.",
+    "68 palavras (conferi: 8+9+11+16+11+13): folga para as pausas."
+  ],
+  "problemas": [
+    {
+      "descricao": "'Pagou no Pix, volta na hora.' sem sujeito; na tela, linha solta que não diz o que volta.",
+      "gravidade": "baixa",
+      "criterio": "clareza",
+      "evidencia": "03-copy.md v5, bloco 4 (3ª linha de tela)",
+      "correcao": "Narração: 'Pagou no Pix, a carteirinha volta na hora.' Tela: 'Pagou no Pix, a carteirinha **volta** na hora.' (total 70)"
+    },
+    {
+      "descricao": "Post: 'enquanto a conta é aprovada você já monta tudo em modo demonstração' se lê como 'durante a análise do cadastro', e o painel não abre nesse período (Entrar.tsx:80). Veio da minha correção da rodada 4, mal resolvida.",
+      "gravidade": "baixa",
+      "criterio": "cta",
+      "evidencia": "03-copy.md v5, post, 3º parágrafo; Landing.tsx:522-523; Entrar.tsx:80",
+      "correcao": "Post: 'Cadastre sua torcida antes da temporada: do cadastro à primeira venda são 4 passos. Aprovado o cadastro (normalmente em até 1 dia útil), você monta tudo em modo demonstração, de graça, antes de ligar a conta de recebimento. Link na bio (somosorganizada.com.br/cadastro). Mensalidade fixa, e você só paga quando estiver no ar.'"
+    },
+    {
+      "descricao": "Post: 'Venceu, a carteirinha vence' é redundante.",
+      "gravidade": "cosmetica",
+      "criterio": "fidelidade",
+      "evidencia": "03-copy.md v5, post, 2º parágrafo",
+      "correcao": "Post: 'Venceu a mensalidade, a carteirinha fica vencida e o desconto de sócio no ingresso fica pausado até o pagamento.'"
+    }
+  ],
+  "riscos": [
+    "'Desconto no ingresso' só tem prova se a torcida tem evento com preço de sócio; na gravação, usar o evento da semente com preço de sócio e o checkout real ('Sua associação não está em dia' -> 'Preço de sócio liberado').",
+    "A lista 'Seu plano' da carteirinha vencida (com check) fica fora do quadro.",
+    "Carimbo certo: 'Vencida' é o ativo vencido (até 5 dias); depois vira 'Mensalidade atrasada'. A fala 'a carteirinha vence' casa com 'Vencida'.",
+    "'Sistema' tem leitura de gíria na arquibancada; o contexto resolve."
+  ],
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}
