@@ -320,3 +320,8 @@ embaixo, arquibancada de quadradinhos chamando atenção atrás, legenda): preci
 - **Mesa de copy r1: 8,69** (7 critérios < 9; contagem declarada errada, 74 em vez de 72: lição, conte com script).
   **r2 (v2): 9,04, todos ≥ 9**, sem veto. Ajustes de baixa gravidade só em tela e post. A copy vai ao dono; a voz e a
   direção visual só começam com o aceite dele.
+- **Dono (21/12/2026): Caravana guardada.** Gostou da linguagem e achou as notas justas, mas a pauta não serve agora
+  (fora de temporada, a marca está começando): "Agora é mais sobre sócio… e no máximo festas/eventos ou loja virtual".
+  A copy aprovada fica em `campanhas/2026-12-21-caravana/` para quando as caravanas voltarem. Loja virtual não existe no
+  produto (nenhum módulo em `web/` ou `functions/`): não pode virar pauta (futuro nunca vira promessa). Lição: a pauta
+  passa pelo calendário da torcida e pelo momento da marca antes da copy.

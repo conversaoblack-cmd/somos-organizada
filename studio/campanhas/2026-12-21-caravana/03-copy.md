@@ -1,4 +1,4 @@
-# Copy · Caravana (2026-12-21) · v2 · APROVADA pela mesa de copy (rodada 2: 9,04, todos os critérios ≥ 9) · aguardando o dono
+# Copy · Caravana (2026-12-21) · v2 · APROVADA pela mesa de copy (rodada 2: 9,04, todos os critérios ≥ 9) · GUARDADA pelo dono (fora de temporada; volta quando as caravanas começarem)
 
 Objeção: **"A gente já vende caravana no Pix e na lista, e funciona."** Briefing em `01-briefing.md`.
 v1 (rodada 1: 8,69, sete critérios abaixo de 9) em `auditoria-copy/rodada-1/copy-v1.md`.
