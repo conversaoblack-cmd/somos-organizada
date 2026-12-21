@@ -305,3 +305,15 @@ embaixo, arquibancada de quadradinhos chamando atenção atrás, legenda): preci
   gancho falado sem número (copy) e a fala rápida do take 2.
 - **Conta na tela tem que fechar:** a cena do dinheiro partia do total (R$ 132) e "10%" não batia (12/132 = 9,1%).
   Número na tela é conferido como o tesoureiro confere.
+
+## 21/12/2026 · Caravana: nova peça, copy pela mesa antes do dono (Q3)
+
+- **Sócios publicada pelo dono** (r11). Próxima peça: objeção do status quo, "a gente já vende caravana no Pix e na
+  lista, e funciona" (`campanhas/2026-12-21-caravana/`). Escolhida pelo diretor: é dor que o site já usa, vale para
+  toda torcida e o produto prova com tela real (capacidade → "Esgotado", ingresso nominal, QR de uso único, portaria
+  "Vendidos"/"Entraram", dinheiro na conta da torcida).
+- **Ordem nova (dono):** copy → mesa de copy até todos os critérios ≥ 9 → dono → direção visual → mesa visual (9 em
+  tudo). Rubrica da copy em `auditoria/criterios-copy.json` / `rubrica-copy.md` (objetivo, gancho, argumento,
+  promessa, clareza, linguagem, extensão, fidelidade, CTA); `pontuar.mjs --criterios` e `minimo_por_criterio`.
+- **Copy v1:** 72 palavras (≤ 30 s sem acelerar a voz, lição da Sócios), gancho com número ("44 lugares, 52 na lista,
+  quem pagou?") e virada que fecha o loop ("44 vendidos, 44 entraram").

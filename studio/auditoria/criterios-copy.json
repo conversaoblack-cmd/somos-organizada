@@ -1,0 +1,18 @@
+{
+  "_comentario": "Rubrica da MESA DE COPY (portão 1, antes da voz e do visual). Decisão do dono (21/12/2026): a copy só vai para ele com TODOS os critérios ≥ 9, e só depois parte para a direção visual. Uso: node auditoria/pontuar.mjs <rodada> --criterios auditoria/criterios-copy.json. Texto da rubrica em auditoria/rubrica-copy.md.",
+  "pesos": {"objetivo": 0.15, "gancho": 0.15, "argumento": 0.12, "promessa": 0.10, "clareza": 0.12, "linguagem": 0.10, "extensao": 0.06, "fidelidade": 0.10, "cta": 0.10},
+  "natureza": {"objetivo": "hipotese", "gancho": "hipotese", "argumento": "execucao", "promessa": "hipotese", "clareza": "execucao", "linguagem": "execucao", "extensao": "execucao", "fidelidade": "execucao", "cta": "hipotese"},
+  "grupos": {"execucao": ["argumento", "clareza", "linguagem", "extensao", "fidelidade"], "previsao_de_conteudo": ["objetivo", "gancho", "promessa", "cta"]},
+  "competencias": {
+    "roteirista": ["gancho", "clareza", "argumento", "linguagem", "extensao"],
+    "marketing-review": ["objetivo", "gancho", "argumento", "promessa", "clareza", "extensao", "cta"],
+    "produto-review": ["fidelidade", "promessa", "clareza", "cta"],
+    "torcida-review": ["linguagem", "fidelidade", "objetivo"],
+    "estrategia-review": ["objetivo", "argumento", "promessa", "cta"]
+  },
+  "meta": 9.0,
+  "minimo_por_criterio": 9.0,
+  "cobertura_minima": 0.8,
+  "vereditos": ["APROVA", "APROVA COM CONDIÇÃO", "VETA"],
+  "gravidades": ["critica", "alta", "media", "baixa", "cosmetica"]
+}

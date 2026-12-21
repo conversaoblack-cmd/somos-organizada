@@ -1,7 +1,10 @@
 #!/usr/bin/env node
 /**
  * Consolida os pareceres de uma rodada da mesa → resultado.json (seção 7.2).
- * Uso: node auditoria/pontuar.mjs <pasta-da-rodada> [--qc caminho/qc.json]
+ * Uso: node auditoria/pontuar.mjs <pasta-da-rodada> [--qc caminho/qc.json] [--criterios auditoria/criterios-copy.json]
+ *
+ * --criterios troca a rubrica (padrão: criterios.json, a do vídeo). A da copy (criterios-copy.json) tem
+ * "minimo_por_criterio": a rodada só atinge a meta se TODO critério tiver média ≥ esse mínimo.
  *
  * Lê <pasta>/pareceres/*.json (um por cadeira, formato da seção 7.2) e, se existir, <pasta>/qc.json.
  * Regras:
@@ -16,7 +19,11 @@
 import {existsSync, readdirSync, readFileSync, writeFileSync} from 'node:fs';
 import {basename, join} from 'node:path';
 
-const CRIT = JSON.parse(readFileSync(new URL('./criterios.json', import.meta.url), 'utf8'));
+let CRIT = JSON.parse(readFileSync(new URL('./criterios.json', import.meta.url), 'utf8'));
+{
+  const i = process.argv.indexOf('--criterios');
+  if (i > 0) CRIT = JSON.parse(readFileSync(process.argv[i + 1], 'utf8'));
+}
 
 const arred = (x) => (x === null ? null : Math.round(x * 100) / 100);
 /** "média" e "media", "crítica" e "critica": a rubrica em texto usa acento, o JSON aceita os dois. */
@@ -87,10 +94,16 @@ export function pontuar(pareceres, qc = null) {
   const geral = ponderada(Object.keys(CRIT.pesos));
   const execucao = ponderada(CRIT.grupos.execucao);
   const previsao = ponderada(CRIT.grupos.previsao_de_conteudo);
+  const minimo = CRIT.minimo_por_criterio ?? null;
+  const abaixoDoMinimo = minimo === null ? [] : Object.keys(CRIT.pesos).filter((c) => {
+    const m = media(porCriterio[c]);
+    return m === null || m < minimo - 1e-9;
+  });
   const inconclusiva = geral.cobertura < CRIT.cobertura_minima - 1e-9;
   let situacao;
   if (inconclusiva) situacao = 'INCONCLUSIVA';
   else if (bloqueios.length) situacao = 'BLOQUEADA';
+  else if (abaixoDoMinimo.length) situacao = 'ABAIXO DA META';
   else if (geral.nota >= CRIT.meta - 1e-9) situacao = 'ATINGE A META'; // tolerância só de ponto flutuante (9,4999… de média de 9,5)
   else situacao = 'ABAIXO DA META';
 
@@ -102,6 +115,8 @@ export function pontuar(pareceres, qc = null) {
     nota_execucao: {nota: arred(execucao.nota), cobertura: arred(execucao.cobertura), criterios: CRIT.grupos.execucao},
     previsao_de_conteudo: {nota: arred(previsao.nota), cobertura: arred(previsao.cobertura), criterios: CRIT.grupos.previsao_de_conteudo},
     criterios,
+    minimo_por_criterio: minimo,
+    abaixo_do_minimo: abaixoDoMinimo,
     bloqueios,
     descartadas,
     cadeiras: pareceres.map((p) => ({avaliador: p.avaliador, veredito: p.veredito})),
@@ -139,6 +154,8 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const r = {...pontuar(pareceres, qc), arquivos, qc: qc ? caminhoQc : null, erros};
   writeFileSync(join(pasta, 'resultado.json'), JSON.stringify(r, null, 2) + '\n');
   console.log(`${r.situacao} · nota ${r.nota ?? '–'} (cobertura ${Math.round((r.cobertura ?? 0) * 100)}%) · execução ${r.nota_execucao.nota ?? '–'} · previsão ${r.previsao_de_conteudo.nota ?? '–'}`);
+  for (const [c, x] of Object.entries(r.criterios)) console.log(`  ${c.padEnd(11)} ${x.media ?? '–'}  (${x.notas.map((n) => `${n.avaliador.replace('-review', '')} ${n.nota}`).join(', ')})`);
+  if (r.abaixo_do_minimo.length) console.log(`  ABAIXO DO MÍNIMO ${r.minimo_por_criterio}: ${r.abaixo_do_minimo.join(', ')}`);
   for (const b of r.bloqueios) console.log(`  BLOQUEIO ${b.tipo} (${b.avaliador})${b.descricao ? ': ' + b.descricao : ''}`);
   for (const d of r.descartadas) console.log(`  descartada: ${d.avaliador} deu ${d.nota} em ${d.criterio} (${d.motivo})`);
   process.exit(erros.length ? 1 : 0);
