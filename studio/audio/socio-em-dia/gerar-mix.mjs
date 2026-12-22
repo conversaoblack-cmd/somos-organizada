@@ -8,7 +8,7 @@ import {random} from 'remotion';
 import {gravarJson, lerJson, RAIZ} from '../lib/comum.mjs';
 import {DURACAO, FPS, MOMENTO as M, PLANO as P} from '../../src/composicoes/socio-em-dia/tempos.ts';
 
-const FIM_GOLPE = 860;
+const FIM_GOLPE = 868;
 const sfx = [];
 const som = (nome, frame, ganhoDb, quando, pan) => sfx.push({arquivo: `audio/sfx/${nome}.wav`, frame, ganhoDb, ...(pan ? {pan} : {}), ...(quando ? {_quando: quando} : {})});
 
@@ -54,7 +54,7 @@ som('golpe', FIM_GOLPE, -7, 'acento final, depois de "no ar."');
 
 const auto = [
   [0, -6], [110, -3], [204, -2], [211, 1], [222, 1], [230, -7], [M.carimboBate - 4, -6], [M.carimboBate - 1, -8], [M.carimboBate, -60],
-  [P.volta + 18, -60], [M.varreDe - 6, -40], [M.varreAte - 2, -5.5], [M.compraVoltaDe + 6, -6], [P.sistema, -8], [596, -7], [M.reacende, -1], [P.parceira + 20, -2], [627, -6.5], [P.assinatura - 6, -5], [P.assinatura, 0], [716, 0], [722, -6.5], [FIM_GOLPE, -6],
+  [P.volta + 18, -60], [M.varreDe - 6, -40], [M.varreAte - 2, -5.5], [M.compraVoltaDe + 6, -6], [P.sistema, -8], [596, -7], [M.reacende, -1], [P.parceira + 20, -2], [627, -6.5], [P.assinatura - 6, -5], [P.assinatura + 4, 0], [724, 0], [730, -6.5], [FIM_GOLPE, -6],
 ];
 gravarJson(join(RAIZ, 'audio/socio-em-dia/mix.json'), {
   _comentario: 'Gerado por audio/socio-em-dia/gerar-mix.mjs: não edite à mão.',

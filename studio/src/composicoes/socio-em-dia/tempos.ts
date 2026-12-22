@@ -27,8 +27,8 @@ export const PLANO = {
   /** o celular VIRA e o verso é a placa: de perfil neste quadro, no silêncio depois de "sistema." (594–624) */
   parceira: 601,
   /** assinatura A, na pausa antes de "Cadastre" (721) */
-  assinatura: 692,
-  fim: 886,
+  assinatura: 698,
+  fim: 894,
 } as const;
 
 export const DURACAO = PLANO.fim;
@@ -57,11 +57,11 @@ export const MOMENTO = {
   compraVenceAte: 375,
   avisoVenceDe: 374,
   /** toque em "Pagar no Pix": o dedo chega em "Pagou" (426), pressiona em "no" (436) */
-  dedoChega: 422,
-  toquePix: 435,
+  dedoChega: 418,
+  toquePix: 431,
   /** o Pix sobe em "Pix" (442) e o QR fica parado 0,5 s */
-  pixDe: 439,
-  pixAte: 451,
+  pixDe: 435,
+  pixAte: 447,
   /** o QR vira LUZ e abre, na forma da placa, a carteirinha ainda VENCIDA, em "a carteirinha" (475–480) */
   claraoDe: 465,
   revelaDe: 469,
@@ -86,5 +86,5 @@ export const MOMENTO = {
   ondaDe: 650,
   abreDe: 626,
   /** fechamento: em "no ar." a arquibancada acende de novo, em onda, atrás do texto */
-  noArDe: 836,
+  noArDe: 844,
 } as const;

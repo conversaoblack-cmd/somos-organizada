@@ -1,6 +1,6 @@
 {
   "fps": 30,
-  "duracaoFrames": 886,
+  "duracaoFrames": 894,
   "falas": [
     {
       "id": "gancho",
@@ -58,12 +58,12 @@
     },
     {
       "id": "cta",
-      "frame": 721,
-      "inicioMs": 24020,
-      "fimMs": 28740,
+      "frame": 729,
+      "inicioMs": 24287,
+      "fimMs": 29007,
       "duracaoMs": 4720,
       "palavrasFaladas": 13,
-      "fimFrame": 862
+      "fimFrame": 870
     }
   ]
 }

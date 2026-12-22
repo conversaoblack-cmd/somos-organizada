@@ -1,0 +1,142 @@
+{
+  "avaliador": "motion-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Corrigir as mãos soltas do braço na onda (q655-670), a virada e a chegada da marca (q693-722), o tamanho da prova ATIVO (q498-528) e o respiro do QR (q451-465) antes do render final.",
+  "evidencias_usadas": [
+    "auditoria-visual/rodada-7/pacote.md",
+    "auditoria-visual/rodada-7/sincronia.md",
+    "auditoria-visual/rodada-7/som.json",
+    "auditoria-visual/rodada-7/qc-previa.json",
+    "evidencias/sf-20.jpg", "evidencias/sf-118.jpg", "evidencias/sf-172.jpg", "evidencias/sf-262.jpg", "evidencias/sf-348.jpg",
+    "evidencias/sf-380.jpg", "evidencias/sf-438.jpg", "evidencias/sf-472.jpg", "evidencias/sf-512.jpg", "evidencias/sf-548.jpg",
+    "evidencias/sf-588.jpg", "evidencias/sf-612.jpg", "evidencias/sf-662.jpg", "evidencias/sf-770.jpg", "evidencias/sf-848.jpg",
+    "evidencias/folha-peca.jpg", "evidencias/folha-gancho.jpg", "evidencias/folha-virada-celular.jpg",
+    "evidencias/folha-email-carimbo-compra.jpg", "evidencias/folha-pix-ativo.jpg", "evidencias/folha-volta-onda.jpg",
+    "evidencias/folha-fechamento.jpg", "evidencias/onda.png",
+    "studio/auditoria/rubrica-visual.md", "studio/auditoria/rubrica.md", "studio/auditoria/criterios-visual.json",
+    "02-direcao-de-arte.md", "03-copy.md", "studio/docs/jurisprudencia-do-dono.md", "campanhas/2026-12-20-socios/referencia-editorial.md",
+    "studio/marca/marca.md", "somos-direcao-reels/SKILL.md", "somos-luz-e-acabamento/SKILL.md", "public/socio-em-dia/telas/LEIA.md",
+    "src/composicoes/socio-em-dia/{SocioEmDia,Fechamento,Produto,MundoEmDia,LegendaFrase}.tsx, mundo.ts, tempos.ts e src/biblioteca/ArquibancadaViva.tsx (só para achar a causa dos defeitos vistos e dar valores nas correções)"
+  ],
+  "notas": {
+    "direcao_de_arte": 9.0,
+    "composicao": 8.8,
+    "motion": 8.7,
+    "tres_d": 8.3,
+    "animacao": 9.0,
+    "efeitos": 8.9,
+    "tipografia": 9.0,
+    "mockups": 8.7,
+    "ritmo": 8.6,
+    "fidelidade_visual": 9.2,
+    "tecnica": 9.0
+  },
+  "justificativa": {
+    "direcao_de_arte": {"natureza": "execucao", "texto": "Imagem-conceito própria e legível sem som: uma placa apaga no meio da torcida, vira celular, vira placa de novo e reacende. Coberto o logo, não serve a outro app.", "por_que_nao_e_10": "Entre q250 e q575 o mundo some e sobra interface sobre preto; a ligação com a placa fica só na luz azul, quase invisível em q380 e q548."},
+    "composicao": {"natureza": "execucao", "texto": "Um herói por quadro, frase sempre em cima e dentro da zona essencial, avisos centrados e acesos (q380, q548).", "por_que_nao_e_10": "O céu opaco termina em faixa reta de cerca de 60 px a y 612-672 e guilhotina a tela clara (q262) e o cartão (q348, q472, q512): lê como duas metades coladas."},
+    "motion": {"natureza": "execucao", "texto": "As duas viradas placa-celular (q202-217 e q592-608) casam eixo, tamanho e lugar; carimbo com queda, batida e assentamento; câmera do gancho num movimento só.", "por_que_nao_e_10": "O gesto que traz a marca é o menos fino: virada das 4 placas sem borrão (q693-706) e chegada ao logo com as peças fora da grade (q715-721)."},
+    "tres_d": {"natureza": "execucao", "texto": "Mãos, moletom, cartão com quina e profundidade de campo convincentes no close (q118, q172); placa reacesa ilumina em volta (q612).", "por_que_nao_e_10": "Na onda, mãos descoladas do punho e boca de manga vazia num quadro nítido (q662); embaixo, corpos em forma de ovo sem ombro nem braço."},
+    "animacao": {"natureza": "execucao", "texto": "O caminho é animado, não a palavra: rascunho que digita e apaga, toque, QR, carimbo que bate e descola, faixa de luz que troca VENCIDA por ATIVO.", "por_que_nao_e_10": "O dedo e o anel do toque continuam no quadro com a página já subindo (q442)."},
+    "efeitos": {"natureza": "execucao", "texto": "Luz com função (apaga no carimbo, volta no pagamento), sem clarão branco e sem enfeite.", "por_que_nao_e_10": "Franja roxa nas mãos desfocadas (q20, q118, q662), degraus visíveis no rastro (q213, q600) e degrau reto no halo atrás do cartão (q438) e do celular (q588)."},
+    "tipografia": {"natureza": "execucao", "texto": "Frase inteira com uma palavra destacada, Archivo e Archivo Black, 64 e até 136 px, dentro da zona; acende com a voz.", "por_que_nao_e_10": "'voltam' apagado e enorme fica 2,9 s na tela antes de ser dito (q426-513) e puxa o olho antes da hora; 'é o' sai mais aberto que o resto da linha (q172, q588)."},
+    "mockups": {"natureza": "execucao", "texto": "Telas reais, nítidas e grandes; avisos da compra a cerca de 42 px; aparelho crível em q215 e q588.", "por_que_nao_e_10": "A prova da volta (selo ATIVO) tem cerca de 28 px, abaixo dos 40 px de H3, e a data nova fica em y 1765, fora da zona essencial (q512)."},
+    "ritmo": {"natureza": "hipotese", "texto": "Gestos caem na palavra: apaga em 'atrasou', carimbo em 'vence', ATIVO em 'carteirinha'. Pausas antes de 'Pagou' e depois de 'sistema.' funcionam.", "por_que_nao_e_10": "De q363 a q540 passam 5 telas em 5,9 s; o QR fica parado 14 quadros (0,47 s) e a tela de pagar, 23 quadros (0,77 s).", "metrica_que_confirma": "retenção média no trecho de 12 a 18 s; queda ali derruba a nota"},
+    "fidelidade_visual": {"natureza": "execucao", "texto": "Paleta certa, verde só no ponto do selo dentro da tela, amarelo só no fechamento, logo 2x2 correto, telas reais com origem.", "por_que_nao_e_10": "No quadro de recuo (q588) aparece o nome da torcida fictícia no cabeçalho; é tela real, mas chama mais que a prova."},
+    "tecnica": {"natureza": "execucao", "texto": "Som em -14,1 LUFS e pico -1,5 dBTP, 30 fps, sem preto nem congelado, sem deriva. A única falha do QC é a meia resolução da prévia, prevista no pacote. Styleframes nítidos a 1080x1920.", "por_que_nao_e_10": "Ponto preto solto na borda de baixo da placa (q118, x 718, y 1603) e serrilhado nas dobras da manga no close. O arquivo final a 1080x1920 ainda não existe para conferir."}
+  },
+  "pontos_fortes": [
+    "As duas viradas placa-celular são a melhor costura da peça: mesmo eixo, mesmo tamanho e mesmo lugar (q202-217 e q592-608).",
+    "O rascunho na placa mostra o constrangimento de cobrar sem explicar nada (q125-196).",
+    "Carimbo com peso real: cai, bate em 'vence', a cor escorre da batida (q338-346).",
+    "VENCIDA e ATIVO nunca aparecem juntos na volta (q485-502).",
+    "Gancho claro no mudo: uma placa cinza no meio do azul aos 0,9 s (q28)."
+  ],
+  "problemas": [
+    {
+      "descricao": "Na onda, as mãos sobem mais que o corpo e se soltam do punho; aparecem mangas vazias e cortadas ao lado da placa herói, num quadro nítido e no clímax da peça.",
+      "gravidade": "media",
+      "criterio": "tres_d",
+      "evidencia": "sf-662: mão em (750, 1020) com a manga em (685, 1080); bocas de manga vazias em (160-190, 1180). Folha da volta, q655-670.",
+      "correcao": "ArquibancadaViva.tsx: a placa sobe 0,24*pp e gira -0,26*pp, o corpo sobe 0,15*pc sem girar; sobra até 9 cm no punho. Subir o corpo os mesmos 0,24 usando pp (sem o atraso de 1 quadro) e reduzir o giro da placa para -0,10*pp. Se quiser manter o giro, separar a manga do tronco e aplicar nela a matriz da mão. Conferir stills em q655, 658, 662, 666 e 670: nenhum vão entre mão e manga."
+    },
+    {
+      "descricao": "A chegada da marca desorganiza a grade: as peças encolhem em tempos muito diferentes, o amarelo de cima fica gigante ao lado das outras e o amarelo de baixo passa por cima do azul. O logo só se lê no pouso.",
+      "gravidade": "media",
+      "criterio": "motion",
+      "evidencia": "folha-fechamento, q715-722",
+      "correcao": "Fechamento.tsx: ATRASO de [2, 4, 0, 1] para [1, 1.5, 0, 0.5], mantendo os 13 quadros de cada placa. Em q718 as quatro devem ter tamanhos com diferença de até 25% e nenhuma sobreposição."
+    },
+    {
+      "descricao": "A virada das 4 placas corta o mundo em retângulos retos e sai sem borrão de movimento, enquanto as outras duas viradas têm. O gesto-assinatura parece camada 2D depois de um mundo 3D.",
+      "gravidade": "media",
+      "criterio": "motion",
+      "evidencia": "folha-fechamento, q693-706, contra folha-virada-celular, q208-214",
+      "correcao": "SocioEmDia.tsx: a AssinaturaA está fora do Borrao. Borrar as costas coloridas (são CSS) com 15 amostras em q693-706 e a frente 3D com 3 amostras (4 telas x 3 = 12, abaixo do limite de 16 do Chrome). Dar à placa uma borda visível de 10-12 px quando passa de perfil (q695, q698, q701), no tom da própria cor a 60%."
+    },
+    {
+      "descricao": "A prova de que a carteirinha voltou é pequena: o selo ATIVO tem cerca de 28 px e a data nova está fora da zona essencial. No celular, vê-se o carimbo sair, mas não o que entrou.",
+      "gravidade": "media",
+      "criterio": "mockups",
+      "evidencia": "sf-512: ATIVO em y 1320; 'VÁLIDA ATÉ 21/01/2027' em y 1765; folha-pix-ativo, q498-528",
+      "correcao": "Produto.tsx, CHAVES: depois do ATIVO (q498), aproximar até q514 com ease ASSENTA para k 1,3, com o selo em x 540, y 960 (nome em y ~712, avatar já atrás do céu), e segurar até compraVoltaDe (q528). O selo passa a ~42 px. Não levar a data para o quadro: o selo basta como prova."
+    },
+    {
+      "descricao": "Trecho apertado: 5 telas em 5,9 s, e o QR, que é a prova do Pix, fica parado só 0,47 s.",
+      "gravidade": "media",
+      "criterio": "ritmo",
+      "evidencia": "folha-pix-ativo, q430-466; folha-peca, q372-540",
+      "correcao": "tempos.ts, sem mexer na voz: dedoChega 422 para 418, toquePix 435 para 431, pixDe 439 para 435, pixAte 451 para 447. O QR passa a 18 quadros parados (0,6 s). Mover junto os sons do toque (435 para 431) e da página (439 para 435)."
+    },
+    {
+      "descricao": "O céu opaco termina em faixa reta e corta a tela clara e o cartão, como duas metades coladas.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-262, sf-348, sf-472 e sf-512, y 612-672",
+      "correcao": "Produto.tsx, degradê do céu: opaco até 560 px, 85% em 600, 45% em 650 e zero em 730, em curva suave. No e-mail, descer o enquadre 40 px (NO_EMAIL de y 650 para 690) para 'VENCE HOJE' ficar fora do degradê."
+    },
+    {
+      "descricao": "O dedo e o anel do toque ficam no quadro enquanto a página já sobe.",
+      "gravidade": "baixa",
+      "criterio": "animacao",
+      "evidencia": "folha-pix-ativo, q442: círculo escuro à direita, abaixo de 'Pagar com cartão'",
+      "correcao": "ToqueDedo: sumir em toque+2 a toque+4 e anel de 13 para 5 quadros, para acabar em pixDe (toque+4) ou um quadro depois."
+    },
+    {
+      "descricao": "Franja roxa em volta das mãos desfocadas e degraus no rastro das viradas.",
+      "gravidade": "baixa",
+      "criterio": "efeitos",
+      "evidencia": "sf-20 (890, 1310), sf-118 (160, 730) e sf-662 (270, 1720); rastro em q213 e q600",
+      "correcao": "Baixar o bokeh do gancho de 9-11 para 6-7 e o da onda de 8 para 6. Subir para 15 amostras as faixas de q215-218 e q594-600, que usam o padrão de 7."
+    },
+    {
+      "descricao": "O halo azul atrás do cartão e do celular tem degrau reto visível.",
+      "gravidade": "baixa",
+      "criterio": "efeitos",
+      "evidencia": "sf-438, laterais em y ~620 e ~1068; sf-588, laterais em y ~630",
+      "correcao": "Em q588 o degrau é o céu ainda saindo: terminar a saída dele em q587 (recuoDe+17) em vez de q593. Em q438, conferir a emenda entre a borda da tela e o fundo e apagar a tela em degradê de 80 px nas laterais."
+    },
+    {
+      "descricao": "'voltam' apagado, no maior corpo do quadro, compete com 'Pagou no Pix' por 2,9 s antes de ser dito.",
+      "gravidade": "baixa",
+      "criterio": "tipografia",
+      "evidencia": "sf-438 e sf-472",
+      "correcao": "LegendaFrase.tsx: fantasma das palavras destacadas de 0,16 para 0,08 (menos na abertura) e subir para 0,16 só 10 quadros antes de acender."
+    },
+    {
+      "descricao": "Ponto preto solto na borda de baixo da placa e serrilhado nas dobras da manga no close.",
+      "gravidade": "cosmetica",
+      "criterio": "tecnica",
+      "evidencia": "sf-118: (718, 1603) e (210, 1640)",
+      "correcao": "Conferir q112-124 em sequência a 1080x1920; se o ponto persistir, é o chanfro da placa contra o corpo: afastar o corpo mais 1 cm em z. Malha da manga do herói de 0,0062 para 0,004."
+    }
+  ],
+  "riscos": [
+    "Movimento entre quadros foi inferido das folhas; a suavidade só se confirma no vídeo.",
+    "Trilha muito baixa: 28 a 33 dB abaixo da voz até q207 (som.json). A direção pede batucada cheia no gancho. Som não pontua nesta mesa, mas vai pontuar no final: subir a música do gancho 10 a 14 dB ainda deixa margem acima de 8 dB.",
+    "A aproximação no ATIVO põe um movimento a mais num trecho já cheio; se pesar, segurar em k 1,15 e aceitar o selo com ~37 px."
+  ],
+  "alcancavel_com_o_codigo_atual": "Sim para todos os critérios. O mais difícil é tres_d: as mãos resolvem com a matriz do corpo; corpos menos ovais pedem refazer tronco e ombro na malha SDF, ou escurecer o terço de baixo do quadro na onda (q640-692).",
+  "contra_o_meu_veredito": "O defeito das mãos dura cerca de 15 quadros, com o olho na frase e na placa herói; no celular quase ninguém verá. Por esse lado, a peça já está no padrão e a condição seria perfeccionismo. Pelo outro lado, a marca chega no gesto mais fraco da peça, e isso poderia justificar segurar a entrega.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

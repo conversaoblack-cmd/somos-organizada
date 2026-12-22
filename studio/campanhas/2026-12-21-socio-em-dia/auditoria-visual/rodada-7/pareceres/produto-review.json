@@ -1,0 +1,109 @@
+{
+  "avaliador": "produto-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Trazer o selo ATIVO para dentro da zona segura e a pelo menos 40 px (quadros 508 a 528). É a prova de 'a carteirinha volta' e hoje é a menor leitura da peça.",
+  "evidencias_usadas": [
+    "evidencias/sf-20.jpg", "evidencias/sf-118.jpg", "evidencias/sf-172.jpg", "evidencias/sf-262.jpg", "evidencias/sf-348.jpg",
+    "evidencias/sf-380.jpg", "evidencias/sf-438.jpg", "evidencias/sf-472.jpg", "evidencias/sf-512.jpg", "evidencias/sf-548.jpg",
+    "evidencias/sf-588.jpg", "evidencias/sf-612.jpg", "evidencias/sf-662.jpg", "evidencias/sf-770.jpg", "evidencias/sf-848.jpg",
+    "evidencias/folha-peca.jpg", "evidencias/folha-gancho.jpg", "evidencias/folha-virada-celular.jpg",
+    "evidencias/folha-email-carimbo-compra.jpg", "evidencias/folha-pix-ativo.jpg", "evidencias/folha-volta-onda.jpg",
+    "evidencias/folha-fechamento.jpg", "evidencias/onda.png", "som.json", "qc-previa.json", "sincronia.md", "pacote.md",
+    "studio/auditoria/rubrica.md", "studio/auditoria/rubrica-visual.md", "studio/auditoria/criterios-visual.json",
+    "02-direcao-de-arte.md", "03-copy.md", "studio/docs/jurisprudencia-do-dono.md",
+    "studio/campanhas/2026-12-20-socios/referencia-editorial.md", "studio/marca/marca.md", "studio/conhecimento/verdade-do-produto.md",
+    "studio/.claude/skills/somos-direcao-reels/SKILL.md", "studio/.claude/skills/somos-luz-e-acabamento/SKILL.md",
+    "public/socio-em-dia/telas/LEIA.md", "public/socio-em-dia/telas/mensalidade-vencida.png", "public/socio-em-dia/telas/pix-mensalidade.png",
+    "public/socio-em-dia/telas/ingresso-preco-liberado.png", "public/socio-em-dia/telas/ingresso-nao-esta-em-dia.png",
+    "public/socio-em-dia/telas/carteirinha-vencida.png", "public/socio-em-dia/telas/carteirinha-voltou.png",
+    "public/socio-em-dia/telas/email-renovacao-hoje.png", "public/socio-em-dia/telas/socio-mensalidade-vencida-origem.json",
+    "public/socio-em-dia/telas/email-renovacao-origem.json", "src/composicoes/socio-em-dia/Produto.tsx",
+    "src/composicoes/socio-em-dia/telas.ts", "src/composicoes/socio-em-dia/tempos.ts",
+    "src/biblioteca/CelularMarca.tsx (só busca por texto)", "web/src/modulos/conta/Assinatura.tsx (só busca pelos textos do botão)"
+  ],
+  "notas": {"mockups": 8.7, "animacao": 9.1, "fidelidade_visual": 9.3},
+  "justificativa": {
+    "mockups": {
+      "natureza": "execucao",
+      "texto": "Telas reais, com origem registrada, grandes e nítidas: título do e-mail, 'Sua associação não está em dia', 'Pagar no Pix · R$ 33,00' e 'Preço de sócio liberado' se leem sem esforço. O aparelho que aparece em 588 tem volume e botões, e a moldura some quando a câmera entra na tela.",
+      "por_que_nao_e_10": "Um problema médio: o selo ATIVO, prova da volta, tem letra de cerca de 29 px e fica em y 1320, abaixo do limite conservador de 1250. Há também detalhes baixos: o céu borra o branco do e-mail numa faixa cinza e o cabeçalho do app encosta na curva do vidro em 588."
+    },
+    "animacao": {
+      "natureza": "execucao",
+      "texto": "Os gestos contam a história do produto: o dedo toca o botão certo sem cobrir o texto (435), a página do Pix sobe, o carimbo bate em 'vence' (343, voz em 342), depois descola antes de o selo virar ATIVO (498). VENCIDA (carimbo) e ATIVO não aparecem juntos. Os avisos acendem com a palavra que provam.",
+      "por_que_nao_e_10": "A abertura da carteirinha a partir do QR é uma janela que corta o conteúdo ('ENCIDA' em 466, 'LANO / ensal' em 472), e o carimbo some por transparência em cima do avatar 'BA' (494 a 496)."
+    },
+    "fidelidade_visual": {
+      "natureza": "execucao",
+      "texto": "Conferi os textos e valores do quadro contra os prints e batem: R$ 33,00, 19/12/2026, 21/01/2027, R$ 120,00 e R$ 150,00, total R$ 132,00. Os textos do cartão de pagamento existem em Assinatura.tsx. Sem lista de benefícios, sem faixa de teste, sem preço de plano, sem clube real, sem portaria offline. Verde só no ponto do selo real. A marca aparece só no fechamento.",
+      "por_que_nao_e_10": "Por 4 quadros (494 a 497) a validade já é 21/01/2027 com o selo ainda VENCIDA, combinação que o produto não mostra. E as placas vizinhas em 612 puxam para o violeta, fora da paleta."
+    }
+  },
+  "pontos_fortes": [
+    "O caminho mostrado existe e está na ordem certa: lembrete, vencida, compra sem desconto, Pagar no Pix, QR, ativa, preço liberado.",
+    "O par 'Sua associação não está em dia' (380) e 'Preço de sócio liberado' (548), no mesmo lugar do quadro, explica a regra sem conhecimento técnico.",
+    "O toque fica à direita do texto do botão, que continua legível durante a ação (438).",
+    "A mesma placa vira o celular e volta a ser placa: o produto nasce do mundo da marca."
+  ],
+  "problemas": [
+    {
+      "descricao": "O selo ATIVO, prova de que a carteirinha voltou, é pequeno (letra de cerca de 29 px, selo de 187 px de largura) e fica em y 1320, abaixo do limite conservador de 1250. A validade nova fica em y 1765, coberta pela interface do Reels. No celular se vê o carimbo sair, mas não se lê o que ficou no lugar.",
+      "gravidade": "media",
+      "criterio": "mockups",
+      "evidencia": "sf-512.jpg; folha-pix-ativo.jpg, 498 a 528",
+      "correcao": "Produto.tsx, CHAVES: depois de claraoAte, inserir {f: 502, e: CARTEIRINHA(0.87), ease: t => t}, {f: 514, e: e({x: 585, y: 1212}, 1035, 1.3), ease: FIRME} e trocar a chave de compraVoltaDe (528) por e({x: 585, y: 1212}, 1035, 1.33). Pela conta, o selo vai a y 1035 com letra de cerca de 43 px, o nome fica em y 788 com cerca de 775 px de largura e o avatar sai inteiro para trás do céu. Conferir com still em 516 e 526."
+    },
+    {
+      "descricao": "A carteirinha abre do QR por uma janela que recorta o conteúdo: aparece 'ENCIDA' em 466 e 'LANO / ensal' em 472, com o contorno passando por cima do texto. Lê-se como máscara, não como o cartão nascendo.",
+      "gravidade": "baixa",
+      "criterio": "animacao",
+      "evidencia": "sf-472.jpg; folha-pix-ativo.jpg, 466 a 472",
+      "correcao": "Entre 466 e 475, escalar a carteirinha inteira junto com o retângulo de luz (a textura B amostrada em relação ao centro do QR e dividida por raio/raioFinal), em vez de só abrir a máscara. Se for caro no shader, manter o interior em azul liso (dentro = 1) até o retângulo passar de 90% da largura do cartão, por volta de 474, e só então revelar o conteúdo em 3 quadros."
+    },
+    {
+      "descricao": "O carimbo perde opacidade em cima do avatar: 'VENCIDA' transparente se mistura com 'BA' por 3 quadros, em vez de sair como o adesivo que descolou.",
+      "gravidade": "baixa",
+      "criterio": "animacao",
+      "evidencia": "folha-pix-ativo.jpg, 494 a 496",
+      "correcao": "carimboDescola: levar desloc.y de -290 para -620, para o carimbo sair por trás do céu, e a opacidade de [0.5, 0.95] para [0.85, 1]. Manter a duração de 12 quadros."
+    },
+    {
+      "descricao": "O céu termina em degradê sobre a página branca do e-mail e forma uma faixa cinza suja que encosta em 'VENCE HOJE'. Parece recorte, não luz.",
+      "gravidade": "baixa",
+      "criterio": "mockups",
+      "evidencia": "sf-262.jpg, y 612 a 672; folha-peca.jpg, 264 e 276",
+      "correcao": "Só no e-mail (f < 287), trocar o degradê por borda definida: céu opaco até 624 e transparente em 626, com fio de 2 px rgba(46,107,255,0.6) na divisa. Descer NO_EMAIL de y 650 para 676."
+    },
+    {
+      "descricao": "No recuo, o cabeçalho do app encosta na curva do vidro: o botão 'Carteirinha' quase toca o canto direito e o topo da tela está escurecido. É o único plano do aparelho escuro visto de frente e o topo parece apertado.",
+      "gravidade": "baixa",
+      "criterio": "mockups",
+      "evidencia": "sf-588.jpg, y 570 a 680",
+      "correcao": "Em compraLiberada, só entre 570 e 601, descer a página 96 px da captura e preencher a faixa de cima com a cor do cabeçalho (#070A12), sem relógio nem ícones inventados. Antecipar o fim do céu de recuoDe + 23 para recuoDe + 16, para o topo do aparelho estar limpo em 586."
+    },
+    {
+      "descricao": "A faixa de luz troca a validade antes do selo: por 4 quadros aparecem 'VÁLIDA ATÉ 21/01/2027' e o selo 'VENCIDA', estado que o produto não mostra.",
+      "gravidade": "baixa",
+      "criterio": "fidelidade_visual",
+      "evidencia": "folha-pix-ativo.jpg, 494 a 497",
+      "correcao": "Acelerar a faixa no trecho entre a validade e o selo: a passagem de y 1725 a y 1212 da tela em no máximo 2 quadros (hoje são cerca de 4), mantendo o selo em 498 para o som do encaixe continuar no lugar."
+    },
+    {
+      "descricao": "As placas vizinhas da placa reacesa puxam para o violeta, fora do azul da marca.",
+      "gravidade": "cosmetica",
+      "criterio": "fidelidade_visual",
+      "evidencia": "sf-612.jpg, placa da esquerda, y 790 a 1000",
+      "correcao": "Entre 603 e 640, escurecer as vizinhas multiplicando a cor #2E6BFF e baixar a luz branca que bate nelas, para o matiz ficar igual ao da placa acesa."
+    }
+  ],
+  "riscos": [
+    "Entre o QR e a carteirinha o vídeo não mostra a confirmação do pagamento ('Pagamento confirmado!' existe no produto). A voz cobre com 'Pagou no Pix', mas no mudo alguém pode achar que basta abrir o QR.",
+    "Em 380 'Sou sócio R$ 120,00' aparece selecionado enquanto a frase diz que o desconto pausa. O aviso explica, mas o total real de R$ 165,00, que provaria a pausa, fica fora do quadro.",
+    "O post precisa trazer o aviso 'Telas reais do sistema com dados fictícios' e o link da bio precisa levar a somosorganizada.com.br/cadastro.",
+    "O movimento foi inferido de quadros parados; a prévia em meia resolução não permite julgar a nitidez final das folhas."
+  ],
+  "contra_o_meu_veredito": "O selo ATIVO pode não precisar ser lido: o carimbo grande sai, a luz sobe, a cor volta e a frase diz 'voltam'. Se o espectador entende por esse conjunto, o tamanho do selo é detalhe baixo e mockups já estaria em 9. Do outro lado, a falta da confirmação do pagamento poderia pesar mais do que pesei.",
+  "limite_tecnico": "Nada do que pedi exige recurso fora de Remotion + R3F. O item mais caro é escalar a carteirinha junto com a luz no shader, e há alternativa simples.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

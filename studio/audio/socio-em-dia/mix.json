@@ -80,23 +80,23 @@
         "db": -6.5
       },
       {
-        "frame": 686,
+        "frame": 692,
         "db": -5
       },
       {
-        "frame": 692,
+        "frame": 702,
         "db": 0
       },
       {
-        "frame": 716,
+        "frame": 724,
         "db": 0
       },
       {
-        "frame": 722,
+        "frame": 730,
         "db": -6.5
       },
       {
-        "frame": 860,
+        "frame": 868,
         "db": -6
       }
     ]
@@ -278,13 +278,13 @@
     },
     {
       "arquivo": "audio/sfx/toque.wav",
-      "frame": 435,
+      "frame": 431,
       "ganhoDb": -7,
       "_quando": "o toque no Pagar no Pix"
     },
     {
       "arquivo": "audio/sfx/pagina3.wav",
-      "frame": 439,
+      "frame": 435,
       "ganhoDb": -12,
       "_quando": "o Pix sobe"
     },
@@ -446,94 +446,94 @@
     },
     {
       "arquivo": "audio/sfx/virada.wav",
-      "frame": 693,
+      "frame": 699,
       "ganhoDb": -8,
       "_quando": "as 4 placas viram a marca"
     },
     {
       "arquivo": "audio/sfx/virada.wav",
-      "frame": 695,
+      "frame": 701,
       "ganhoDb": -7.5
     },
     {
       "arquivo": "audio/sfx/virada.wav",
-      "frame": 698,
+      "frame": 704,
       "ganhoDb": -7
     },
     {
       "arquivo": "audio/sfx/virada.wav",
-      "frame": 701,
+      "frame": 707,
       "ganhoDb": -6.5
     },
     {
       "arquivo": "audio/sfx/impacto.wav",
-      "frame": 719,
+      "frame": 725,
       "ganhoDb": -13,
       "_quando": "a marca pousa"
     },
     {
       "arquivo": "audio/sfx/virada.wav",
-      "frame": 840.4,
+      "frame": 848.4,
       "ganhoDb": -21.24694970762357,
       "_quando": "\"no ar.\": a arquibancada acende de novo, atrás do texto"
     },
     {
       "arquivo": "audio/sfx/virada.wav",
-      "frame": 845.9,
+      "frame": 853.9,
       "ganhoDb": -21.646376511573585,
       "pan": 0.08333333333333333
     },
     {
       "arquivo": "audio/sfx/virada.wav",
-      "frame": 852.2,
+      "frame": 860.2,
       "ganhoDb": -23.413239149894153,
       "pan": -0.16666666666666666
     },
     {
       "arquivo": "audio/sfx/virada.wav",
-      "frame": 855.7,
+      "frame": 863.7,
       "ganhoDb": -22.722797859304894,
       "pan": 0.25
     },
     {
       "arquivo": "audio/sfx/virada.wav",
-      "frame": 859.4,
+      "frame": 867.4,
       "ganhoDb": -23.321524987333557,
       "pan": -0.3333333333333333
     },
     {
       "arquivo": "audio/sfx/golpe.wav",
-      "frame": 860,
+      "frame": 868,
       "ganhoDb": -7,
       "_quando": "acento final, depois de \"no ar.\""
     },
     {
       "arquivo": "audio/sfx/virada.wav",
-      "frame": 863.1,
+      "frame": 871.1,
       "ganhoDb": -23.987466882577994,
       "pan": 0.4166666666666667
     },
     {
       "arquivo": "audio/sfx/virada.wav",
-      "frame": 868.4,
+      "frame": 876.4,
       "ganhoDb": -26.752824352976553,
       "pan": -0.5
     },
     {
       "arquivo": "audio/sfx/virada.wav",
-      "frame": 871.6,
+      "frame": 879.6,
       "ganhoDb": -26.11240820930753,
       "pan": 0.5833333333333334
     },
     {
       "arquivo": "audio/sfx/virada.wav",
-      "frame": 874.3,
+      "frame": 882.3,
       "ganhoDb": -27.631041052725372,
       "pan": -0.6666666666666666
     },
     {
       "arquivo": "audio/sfx/virada.wav",
-      "frame": 877.1,
+      "frame": 885.1,
       "ganhoDb": -28.24151690932922,
       "pan": 0.75
     }

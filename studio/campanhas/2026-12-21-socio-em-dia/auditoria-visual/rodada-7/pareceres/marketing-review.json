@@ -1,0 +1,129 @@
+{
+  "avaliador": "marketing-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Prender as mãos às mangas na onda (quadros 650-680) e dar mais tempo de leitura aos dois avisos da compra (não está em dia / preço liberado).",
+  "evidencias_usadas": [
+    "pacote.md", "sincronia.md", "som.json", "qc-previa.json",
+    "evidencias/folha-peca.jpg", "evidencias/folha-gancho.jpg", "evidencias/folha-virada-celular.jpg",
+    "evidencias/folha-email-carimbo-compra.jpg", "evidencias/folha-pix-ativo.jpg", "evidencias/folha-volta-onda.jpg",
+    "evidencias/folha-fechamento.jpg", "evidencias/onda.png",
+    "evidencias/sf-20.jpg", "evidencias/sf-118.jpg", "evidencias/sf-172.jpg", "evidencias/sf-262.jpg", "evidencias/sf-348.jpg",
+    "evidencias/sf-380.jpg", "evidencias/sf-438.jpg", "evidencias/sf-472.jpg", "evidencias/sf-512.jpg", "evidencias/sf-548.jpg",
+    "evidencias/sf-588.jpg", "evidencias/sf-612.jpg", "evidencias/sf-662.jpg", "evidencias/sf-770.jpg", "evidencias/sf-848.jpg",
+    "auditoria/rubrica.md", "auditoria/rubrica-visual.md", "auditoria/criterios-visual.json",
+    "02-direcao-de-arte.md (as seções finais citam notas das rodadas 1 e 2; não foram usadas)", "03-copy.md",
+    "docs/jurisprudencia-do-dono.md", "2026-12-20-socios/referencia-editorial.md", "marca/marca.md",
+    "somos-direcao-reels/SKILL.md", "somos-luz-e-acabamento/SKILL.md", "public/socio-em-dia/telas/LEIA.md",
+    "conhecimento/verdade-do-produto.md", "conhecimento/publico.md",
+    "src/biblioteca/ArquibancadaViva.tsx", "src/composicoes/socio-em-dia/tempos.ts", "src/composicoes/socio-em-dia/Fechamento.tsx",
+    "src/composicoes/socio-em-dia/frases.ts", "src/composicoes/socio-em-dia/Produto.tsx", "src/composicoes/socio-em-dia/LegendaFrase.tsx"
+  ],
+  "notas": {"direcao_de_arte": 8.8, "composicao": 9.0, "tipografia": 9.1, "ritmo": 8.8, "mockups": 9.0},
+  "justificativa": {
+    "direcao_de_arte": {
+      "natureza": "execucao",
+      "texto": "Conceito próprio e contado só com imagem: a placa azul que apaga, vira o lugar do rascunho, vira o celular, volta a ser placa e reacende a torcida. Coberto o logo, continua sendo a Somos (não serviria a outro app de ingresso).",
+      "por_que_nao_e_10": "No clímax emocional ('parceira') há mãos soltas das mangas em pleno quadro (sf-662), e na chegada da marca o que vira são recortes chapados da tela, não placas: a ideia da assinatura perde a matéria que o resto da peça construiu."
+    },
+    "composicao": {
+      "natureza": "execucao",
+      "texto": "Um herói por quadro, frase sempre em cima e prova embaixo, sem texto sobre conteúdo lido; a prova da compra (y 935-1220) e o fechamento (y 270-830) estão na zona segura.",
+      "por_que_nao_e_10": "Na volta à arquibancada a placa da frente (610 px de largura) é maior que a heroína (385 px) e fecha a base do quadro; a data nova da carteirinha fica sob a interface do Reels; o fechamento junta marca, frase e botão com 50-60 px entre eles."
+    },
+    "tipografia": {
+      "natureza": "execucao",
+      "texto": "Frase inteira, uma palavra destacada, Archivo, posição constante, contraste alto, cor com sentido (branco na dor, azul no sistema, amarelo na torcida). Lê-se no mudo.",
+      "por_que_nao_e_10": "O cartão 'Pagou no Pix...' tem 10 palavras e 'voltam' fica 3 s como fantasma grande a 16% antes de acender; a frase completa só fica toda acesa por ~0,6 s."
+    },
+    "ritmo": {
+      "natureza": "hipotese",
+      "texto": "Gancho no quadro 0, placa apaga em 'atrasou', carimbo bate em 'vence', pausas reais antes de 'Pagou' e depois de 'sistema'. Cortes casados com a fala.",
+      "por_que_nao_e_10": "O miolo corre: aviso 'não está em dia' parado ~1,3 s, QR ~0,5 s, 'Preço de sócio liberado' ~1 s, cinco estados de tela em ~4,8 s (426-570), abaixo do plano de 2 s da rubrica e com frase nova em cima ao mesmo tempo.",
+      "metrica_que_confirma": "Retenção entre 12 e 19 s e retenção média: queda acentuada nesse trecho derruba a nota; curva estável e replays confirmam. Taxa de pulo nos 3 s para o gancho."
+    },
+    "mockups": {
+      "natureza": "execucao",
+      "texto": "Telas reais com origem registrada, grandes e nítidas; aviso isolado por luz sem retocar o print; o aparelho aparece inteiro quando a fala é 'o sistema' e some quando a câmera entra.",
+      "por_que_nao_e_10": "Na carteirinha sobram tiras pretas puras nas laterais (nem moldura nem fundo), e no recuo o cabeçalho fixo corta os passos 1-2-3 no meio."
+    }
+  },
+  "pontos_fortes": [
+    "O rascunho 'Fala, parceiro... e a mensalidade?' digitado e apagado na própria placa: é a dor exata da diretoria, reconhecível no mudo e sem imitar aplicativo de terceiros.",
+    "O carimbo VENCIDA que bate em 'vence' e descola quando o Pix entra: causa e consequência sem precisar do texto.",
+    "Virada placa/celular na ida (202-217) e na volta (589-606): costura própria da marca.",
+    "Fechamento sem preço de plano, com botão azul no lugar visível e a garantia 'só paga quando estiver no ar' verdadeira."
+  ],
+  "problemas": [
+    {
+      "descricao": "Mãos separadas das mangas quando a onda ergue as placas: a mão flutua ao lado da boca cortada da manga, na placa vizinha à direita da heroína e nas duas da esquerda.",
+      "gravidade": "media",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-662.jpg (x 690-775, y 990-1190; x 120-250, y 1100-1200); folha-volta-onda 655-670",
+      "correcao": "ArquibancadaViva.tsx: hoje a mão usa a matriz do cartão (sobe 0,24*pp, inclina rot.x - 0,26*pp) e a manga vai na malha da camisa (sobe 0,15*pc, sem inclinar). Separar as mangas da camisa em uma instancedMesh própria e aplicar a elas a MESMA matriz das mãos; o ombro continua escondido no tronco. No tronco, trocar 0.15 * pc por 0.21 * pp para o ombro acompanhar. Conferir stills 655, 660, 662, 668."
+    },
+    {
+      "descricao": "As duas provas do desconto passam rápido demais para quem lê no mudo: 'Sua associação não está em dia' (6 palavras) para em ~375 e corta em 416; 'Preço de sócio liberado' para em 540 e a câmera já recua em 570, com a frase nova entrando em 553.",
+      "gravidade": "media",
+      "criterio": "ritmo",
+      "evidencia": "folha-email-carimbo-compra 370-376; folha-pix-ativo 535-550; folha-volta-onda 566-578; sincronia.md",
+      "correcao": "Sem tocar na fala, só nos silêncios da montagem da voz: +10 quadros depois de 'pausa.' (PLANO.volta 416 -> 426) e +10 depois de 'hora.' (o bloco 'sistema' e recuoDe 570 -> 590, já somando os 10 anteriores). O aviso fica ~1,7 s e o preço liberado ~1,3 s; peça vai a ~30,2 s. Refazer legenda.json, tempos.ts e mix a partir do novo áudio."
+    },
+    {
+      "descricao": "Na assinatura, o que vira são quatro recortes da imagem da arquibancada, com buracos pretos: lê como transição de tela fatiada, não como as placas da torcida formando a marca.",
+      "gravidade": "baixa",
+      "criterio": "direcao_de_arte",
+      "evidencia": "folha-fechamento 693-702",
+      "correcao": "Nos quadros 688-692, levar a face da frente de cada quarto do recorte para o azul #2E6BFF com a LuzDaPlaca (opacidade 0 -> 1 em 4 quadros), com cantos arredondados e o vão já aberto; de 692 em diante viram quatro PLACAS azuis e o verso é a cor do logo."
+    },
+    {
+      "descricao": "Ao encolher para o logo, a placa amarela de cima fica várias vezes maior que as outras três e o conjunto parece desmontado.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "folha-fechamento 716-722",
+      "correcao": "Fechamento.tsx: ATRASO de [2, 4, 0, 1] para [1, 2, 0, 1]; a grade 2x2 continua legível durante todo o encolhimento."
+    },
+    {
+      "descricao": "Na volta à arquibancada, a placa da frente é maior que a que reacende e tampa a base do quadro por quase 1 s.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-612.jpg (placa da frente x 165-800, y 1350-1920; heroína x 348-733); folha-volta-onda 604-630",
+      "correcao": "mundo.ts, `afasta`: descer o torcedor da frente (coluna 20, fileira HEROI.l - 1) cerca de 0,18 m em y até o quadro 626 e trazê-lo de volta com a abertura da câmera (exige passar o quadro para `afasta`); ou baixar a luz dessa placa a 50% no mesmo trecho."
+    },
+    {
+      "descricao": "Tiras pretas puras nas laterais da carteirinha, com degrau onde termina o céu da frase: não é moldura de celular nem fundo da marca.",
+      "gravidade": "baixa",
+      "criterio": "mockups",
+      "evidencia": "sf-348.jpg, sf-472.jpg, sf-512.jpg (x 0-22 e 1055-1080, abaixo de y 620)",
+      "correcao": "Produto.tsx: subir CARTEIRINHA de 0,84-0,90 para 0,93-0,97 (o corpo sai do quadro) recalculando a altura pelo mesmo 652 + 620*k, ou clarear a borda do aparelho com o fio de luz azul para ela ler como celular."
+    },
+    {
+      "descricao": "A troca de validade 19/12/2026 -> 21/01/2027, a prova de que o pagamento valeu, acontece em y ~1770, coberta pela interface do Reels.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-348.jpg e sf-512.jpg (VÁLIDA ATÉ em y 1720-1780)",
+      "correcao": "Aceitar como apoio (o selo ATIVO em y 1320 carrega a prova) e não depender dela; se houver folga, prolongar a luz do selo ATIVO por 8 quadros (498-506) para o olho ir a ele."
+    },
+    {
+      "descricao": "No cartão de 10 palavras do Pix, 'voltam' aparece como fantasma grande por 3 s e compete com o que está aceso.",
+      "gravidade": "baixa",
+      "criterio": "tipografia",
+      "evidencia": "sf-438.jpg, sf-472.jpg, sf-512.jpg; folha-pix-ativo 430-512",
+      "correcao": "LegendaFrase: fantasma da palavra destacada a 0,09 (as normais seguem em 0,16) e, na frase do Pix, `ate` de 549 para 559 junto com o silêncio novo, para a frase completa ficar ~1 s acesa."
+    },
+    {
+      "descricao": "No recuo do celular, o cabeçalho fixo corta os círculos dos passos 1-2-3.",
+      "gravidade": "cosmetica",
+      "criterio": "mockups",
+      "evidencia": "sf-588.jpg (y 675-720)",
+      "correcao": "telas.ts, compraLiberada: reduzir a rolagem do estado do recuo em ~40 px da captura, para os passos aparecerem inteiros abaixo do cabeçalho."
+    }
+  ],
+  "riscos": [
+    "29,5 s já passa da referência de 15-25 s do dono (C1); os +20 quadros pedidos trocam retenção final por leitura da prova. Se a retenção média for a prioridade, manter a duração e aceitar o ritmo atual.",
+    "'Link na bio' só existe escrito (a voz não diz): depende do botão, visível ~2,3 s. Conferir cliques no link da bio.",
+    "R$ 33, R$ 120 e R$ 150 são da torcida fictícia, não o preço da plataforma; o aviso de dados fictícios precisa ir no texto do post."
+  ],
+  "contra_o_proprio_veredito": "As mãos soltas duram menos de 1 s, em fundo escuro e com desfoque: quase ninguém verá no celular, e o ritmo rápido do miolo é o padrão do Reels e segue a voz aprovada. Por esse lado, os dois critérios abaixo de 9 seriam 9 e a peça passaria sem condição.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

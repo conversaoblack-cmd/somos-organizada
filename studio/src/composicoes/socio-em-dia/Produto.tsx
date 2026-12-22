@@ -97,22 +97,23 @@ export function telaNoQuadro(f: number): Estado {
   return {a: inteira, clarao: 0.96 * p01(f, M.viraPlacaDe + 1, M.viraPlacaDe + 10, suave), cor: AZUL};
 }
 
-/** o carimbo descola como adesivo: levanta, gira e SAI por cima (a sombra abre); inteiro até passar do nome, some já no alto */
+/** o carimbo descola como adesivo: levanta, gira e SAI por cima (a sombra abre); sai inteiro, por trás do céu da frase */
 function carimboDescola(t: number): Camada {
   const m = DESCOLA(t);
   return {
     escala: 1 + 0.16 * m,
-    opacidade: 1 - interpolate(t, [0.5, 0.95], [0, 1], clamp),
+    opacidade: 1 - interpolate(t, [0.85, 1], [0, 1], clamp),
     giro: 14 * m,
-    desloc: {x: 46 * m, y: -290 * m},
-    sombra: {x: 46 * m, y: 5 - 290 * m + 74 * m, borra: 3 + 2.4 * m, forca: 0.34 * (1 - interpolate(t, [0.2, 0.7], [0, 1], clamp))},
+    desloc: {x: 46 * m, y: -640 * m},
+    sombra: {x: 46 * m, y: 5 - 640 * m + 74 * m, borra: 3 + 2.4 * m, forca: 0.34 * (1 - interpolate(t, [0.2, 0.7], [0, 1], clamp))},
   };
 }
 const DESCOLA = Easing.bezier(0.45, 0.05, 0.5, 1);
 
 /** a faixa sobe do pé ao alto da carteirinha (px da tela) */
 function alturaVarre(f: number) {
-  return 2080 - 2080 * p01(f, MOMENTO.varreDe, MOMENTO.varreAte, (t) => 0.35 * t + 0.65 * suave(t)) - 60 * Math.max(0, f - MOMENTO.varreAte);
+  // devagar até a validade, rápida dela ao selo (nunca "válida até 2027" com o selo VENCIDA) e assenta no alto
+  return interpolate(f, [MOMENTO.varreDe, MOMENTO.ativoDe - 2, MOMENTO.ativoDe, MOMENTO.varreAte], [2080, 1770, 1190, 0], clamp) - 60 * Math.max(0, f - MOMENTO.varreAte);
 }
 
 /** a meia altura da luz em forma de placa (larguras de tela): cobre o QR em `revelaDe`, depois abre até a tela inteira */
@@ -188,11 +189,13 @@ const K_PLACA = kDoCorpo(PLACA_PARCEIRA.largura);
  * card da mensalidade, "Copiar código Pix" e os preços da compra nunca aparecem cortados pela frase.
  */
 const CARTEIRINHA = (k: number) => e(PONTO.carimbo, 652 + 620 * k, k);
+/** a prova da volta: o nome e o selo ATIVO, grandes, acima da faixa coberta pelos botões do Reels */
+const NO_ATIVO = (k: number) => e({x: 585, y: 1212}, 1035, k);
 const NO_PIX = (k: number) => e(PONTO.qr, 650 + 492 * k, k);
 const NO_AVISO = (k: number) => e(PONTO.botaoPix, 648 + 398 * k, k);
 const NA_COMPRA = (ponto: {x: number; y: number}, k: number) => e({x: 585, y: ponto.y}, 646 + 430 * k, k);
 /** o rótulo "VENCE HOJE" do e-mail (y 460 da tela) logo abaixo do céu; título, data e valor à vista */
-const NO_EMAIL = (k: number) => e({x: 570, y: 460}, 650, k);
+const NO_EMAIL = (k: number) => e({x: 570, y: 460}, 700, k);
 
 /** Chaves da câmera (quadro global). Entre as chaves: FIRME, salvo quando indicado. */
 const ASSENTA = Easing.bezier(0.22, 0.9, 0.3, 1);
@@ -204,10 +207,10 @@ const CHAVES: Chave[] = [
   {f: MOMENTO.emailAte - 14, e: NO_EMAIL(1.0)},
   {f: MOMENTO.emailAte + 5, e: NO_EMAIL(1.05), ease: (t) => t},
   // a página sobe e a câmera abre junto (uma ação só), já no tamanho final quando a página chega
-  {f: MOMENTO.venceAte, e: CARTEIRINHA(0.84), ease: SOBE},
-  {f: MOMENTO.carimboDe, e: CARTEIRINHA(0.86), ease: (t) => t},
-  {f: MOMENTO.carimboBate, e: CARTEIRINHA(0.875), ease: SAIDA},
-  {f: MOMENTO.compraVenceDe, e: CARTEIRINHA(0.885), ease: ASSENTA},
+  {f: MOMENTO.venceAte, e: CARTEIRINHA(0.93), ease: SOBE},
+  {f: MOMENTO.carimboDe, e: CARTEIRINHA(0.94), ease: (t) => t},
+  {f: MOMENTO.carimboBate, e: CARTEIRINHA(0.955), ease: SAIDA},
+  {f: MOMENTO.compraVenceDe, e: CARTEIRINHA(0.965), ease: ASSENTA},
   {f: MOMENTO.compraVenceAte, e: NA_COMPRA(PONTO.avisoCompra, 0.97), ease: SOBE},
   {f: PLANO.volta - 1, e: NA_COMPRA(PONTO.avisoCompra, 1.03), ease: ASSENTA},
   // volta (corte seco)
@@ -215,8 +218,10 @@ const CHAVES: Chave[] = [
   {f: MOMENTO.pixDe, e: NO_AVISO(0.92), ease: (t) => t},
   {f: MOMENTO.pixAte, e: NO_PIX(0.88), ease: SOBE},
   {f: MOMENTO.claraoDe, e: NO_PIX(0.92), ease: (t) => t},
-  {f: MOMENTO.claraoAte, e: CARTEIRINHA(0.84), ease: suave},
-  {f: MOMENTO.compraVoltaDe, e: CARTEIRINHA(0.9), ease: (t) => t},
+  {f: MOMENTO.claraoAte, e: CARTEIRINHA(0.93), ease: suave},
+  {f: MOMENTO.ativoDe, e: CARTEIRINHA(0.95), ease: (t) => t},
+  {f: MOMENTO.ativoDe + 16, e: NO_ATIVO(1.3), ease: FIRME},
+  {f: MOMENTO.compraVoltaDe, e: NO_ATIVO(1.33), ease: (t) => t},
   {f: MOMENTO.compraVoltaAte, e: NA_COMPRA(PONTO.avisoLiberado, 0.97), ease: SOBE},
   {f: MOMENTO.recuoDe, e: NA_COMPRA(PONTO.avisoLiberado, 1.02), ease: ASSENTA},
   // sistema: recua para BAIXO da frase (o aparelho nunca passa atrás de "sistema."), inteiro e legível, e só então vira;
@@ -242,12 +247,12 @@ const FundoProduto: React.FC<{abre: number; opacidade: number; azul: number; apo
 /** O toque: o dedo chega ~14 quadros antes (aparece crescendo), afunda no botão e solta com um anel que abre. */
 const ToqueDedo: React.FC<{x: number; y: number; chega: number; toque: number; raio: number}> = ({x, y, chega, toque, raio}) => {
   const f = useCurrentFrame();
-  if (f < chega || f > toque + 13) return null;
+  if (f < chega || f > toque + 6) return null;
   const entra = p01(f, chega, chega + 6, ENTRADA);
   const afunda = p01(f, toque - 3, toque) * (1 - 0.7 * p01(f, toque + 2, toque + 5));
-  const some = 1 - p01(f, toque + 3, toque + 8);
+  const some = 1 - p01(f, toque + 2, toque + 4);
   const r = raio * (0.6 + 0.4 * entra) * (1 - 0.2 * afunda);
-  const anel = p01(f, toque, toque + 13, ENTRADA);
+  const anel = p01(f, toque, toque + 6, ENTRADA);
   const R = raio * (0.8 + 1.5 * anel);
   const chegaY = 46 * (1 - entra);
   return (
@@ -330,7 +335,7 @@ export const CelularEmDia: React.FC = () => {
   // "Quem cobra é o sistema": a luz atrás do aparelho cresce, para ele ser o herói da frase
   const apoio = p01(f, M.recuoDe + 4, M.recuoDe + 20, suave);
   // o céu opaco onde mora a frase: só abre quando o aparelho, recuando, já desceu para baixo dela (o cabeçalho nunca passa atrás)
-  const ceu = p01(f, M.emailDe, M.emailDe + 14) * (1 - p01(f, M.recuoDe + 15, M.recuoDe + 23));
+  const ceu = p01(f, M.emailDe, M.emailDe + 14) * (1 - p01(f, M.recuoDe + 9, M.recuoDe + 17));
   const qr = p01(f, M.pixAte + 3, M.claraoDe, FIRME) * (f < M.claraoDe ? 1 : 0); // dali em diante quem apaga a página é o próprio vidro (`baixa`)
   const botao = p01(f, M.toquePix - 2, M.toquePix) * (1 - p01(f, M.toquePix + 2, M.toquePix + 5));
   const saiAviso = 1 - p01(f, M.recuoDe - 6, M.recuoDe + 6);
@@ -353,7 +358,7 @@ export const CelularEmDia: React.FC = () => {
           corClarao={s.cor ?? LUZ}
           revela={
             s.revela !== undefined
-              ? {centro: PONTO.qr, raio: s.revela, baixa: {fora: mix(0.68, 0.9, p01(f, M.claraoDe, M.revelaDe)), dentro: 0.9 * p01(f, M.claraoDe + 1, M.revelaDe + 2), caixa: CAIXA_QR}}
+              ? {centro: PONTO.qr, raio: s.revela, cheio: 1 - p01(f, 472, 476, suave), baixa: {fora: mix(0.68, 0.9, p01(f, M.claraoDe, M.revelaDe)), dentro: 0.9 * p01(f, M.claraoDe + 1, M.revelaDe + 2), caixa: CAIXA_QR}}
               : undefined
           }
           mancha={s.mancha !== undefined ? {centro: PONTO.carimbo, raio: s.mancha} : undefined}
@@ -379,7 +384,10 @@ export const CelularEmDia: React.FC = () => {
           style={{
             pointerEvents: 'none',
             backgroundColor: 'rgba(0,0,0,0)',
-            backgroundImage: `linear-gradient(180deg, rgba(7,10,18,${ceu}) 0px, rgba(7,10,18,${ceu}) 612px, rgba(7,10,18,${0.5 * ceu}) 640px, rgba(7,10,18,0) 672px)`,
+            // no e-mail (tela branca) o céu se desfaz devagar: a faixa dura lia como cortina
+            backgroundImage: f < PLANO.vence
+              ? `linear-gradient(180deg, rgba(7,10,18,${ceu}) 0px, rgba(7,10,18,${ceu}) 612px, rgba(7,10,18,${0.6 * ceu}) 636px, rgba(7,10,18,${0.22 * ceu}) 662px, rgba(7,10,18,0) 692px)`
+              : `linear-gradient(180deg, rgba(7,10,18,${ceu}) 0px, rgba(7,10,18,${ceu}) 612px, rgba(7,10,18,${0.5 * ceu}) 640px, rgba(7,10,18,0) 672px)`,
           }}
         />
       ) : null}

@@ -1,0 +1,126 @@
+{
+  "avaliador": "estrategia-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Corrigir as mãos que se soltam dos braços na crista da onda (quadros ~655–670) antes do render final.",
+  "evidencias_usadas": [
+    "rodada-7/pacote.md",
+    "rodada-7/evidencias/sf-20.jpg",
+    "rodada-7/evidencias/sf-118.jpg",
+    "rodada-7/evidencias/sf-172.jpg",
+    "rodada-7/evidencias/sf-262.jpg",
+    "rodada-7/evidencias/sf-348.jpg",
+    "rodada-7/evidencias/sf-380.jpg",
+    "rodada-7/evidencias/sf-438.jpg",
+    "rodada-7/evidencias/sf-472.jpg",
+    "rodada-7/evidencias/sf-512.jpg",
+    "rodada-7/evidencias/sf-548.jpg",
+    "rodada-7/evidencias/sf-588.jpg",
+    "rodada-7/evidencias/sf-612.jpg",
+    "rodada-7/evidencias/sf-662.jpg",
+    "rodada-7/evidencias/sf-770.jpg",
+    "rodada-7/evidencias/sf-848.jpg",
+    "rodada-7/evidencias/folha-peca.jpg",
+    "rodada-7/evidencias/folha-gancho.jpg",
+    "rodada-7/evidencias/folha-virada-celular.jpg",
+    "rodada-7/evidencias/folha-email-carimbo-compra.jpg",
+    "rodada-7/evidencias/folha-pix-ativo.jpg",
+    "rodada-7/evidencias/folha-volta-onda.jpg",
+    "rodada-7/evidencias/folha-fechamento.jpg",
+    "rodada-7/evidencias/onda.png",
+    "rodada-7/som.json",
+    "rodada-7/qc-previa.json",
+    "rodada-7/sincronia.md",
+    "auditoria/rubrica-visual.md",
+    "auditoria/rubrica.md",
+    "auditoria/criterios-visual.json",
+    "01-briefing.md",
+    "02-direcao-de-arte.md",
+    "03-copy.md",
+    "docs/jurisprudencia-do-dono.md",
+    "campanhas/2026-12-20-socios/referencia-editorial.md",
+    "marca/marca.md",
+    "conhecimento/publico.md",
+    "conhecimento/verdade-do-produto.md",
+    "public/socio-em-dia/telas/LEIA.md",
+    ".claude/skills/somos-direcao-reels/SKILL.md",
+    ".claude/skills/somos-luz-e-acabamento/SKILL.md",
+    "src/composicoes/socio-em-dia/MundoEmDia.tsx",
+    "src/composicoes/socio-em-dia/mundo.ts",
+    "src/composicoes/socio-em-dia/Produto.tsx",
+    "src/composicoes/socio-em-dia/Fechamento.tsx",
+    "src/composicoes/socio-em-dia/SocioEmDia.tsx",
+    "src/composicoes/socio-em-dia/tempos.ts",
+    "src/composicoes/socio-em-dia/telas.ts",
+    "src/biblioteca/ArquibancadaViva.tsx"
+  ],
+  "observacao_de_independencia": "Não abri pareceres, resultado.json nem docs/decisoes.md. O 02-direcao-de-arte.md, leitura obrigatória do pacote, cita as médias das rodadas 1 e 2 e o que mudou depois delas; vi esses números e não os usei.",
+  "notas": {
+    "direcao_de_arte": 8.8,
+    "composicao": 9.0
+  },
+  "justificativa": {
+    "direcao_de_arte": {
+      "natureza": "execucao",
+      "texto": "A peça tem imagem-conceito própria e completa: a placa do sócio apaga entre as azuis, vira o lugar do rascunho da cobrança, vira o celular, volta a ser placa, reacende e puxa a onda. Cobrindo o logo, a arquibancada de placas e a carteirinha com carimbo continuam sendo só da Somos. O objeto conta o argumento que a diretoria precisa comprar: ninguém dela foi cobrar.",
+      "por_que_nao_e_10": "Na imagem que paga a promessa ('continua parceira'), mãos da fileira em foco se soltam dos braços, com a boca da manga aberta à vista. É um problema médio, no quadro mais emocional. Somam-se detalhes baixos: placas vizinhas puxando para o violeta no close da reacesa e a grade da marca chegando desencontrada."
+    },
+    "composicao": {
+      "natureza": "execucao",
+      "texto": "Há um herói claro em cada plano: a placa cinza, o e-mail, o carimbo, o aviso aceso com o resto baixado, o QR, a placa reacesa. A frase fica sempre na mesma faixa, sem cobrir o que se lê. No fechamento, logo, frase e botão cabem em y 276–830 e x 129–951, dentro da zona segura.",
+      "por_que_nao_e_10": "Restam detalhes baixos: dedos da fileira de trás saem pelos dois lados da placa cinza por ~3 s, o selo ATIVO cai abaixo de y 1250 e a placa da frente ocupa muita área no quadro 612."
+    }
+  },
+  "pontos_fortes": [
+    "O problema aparece no primeiro segundo: a placa falha em 16–24 e já está cinza em 28, junto com 'atrasou'.",
+    "O rascunho 'Fala, parceiro… e a mensalidade?' na própria placa (172) mostra a dor social da diretoria, que é a hipótese do briefing.",
+    "Os avisos 'Sua associação não está em dia' (380) e 'Preço de sócio liberado' (548) usam o mesmo enquadre e a mesma luz: a consequência e a volta se comparam sem explicação.",
+    "Nenhuma marca antes do fechamento; no fim, a oferta sem risco e o caminho (link na bio) ficam juntos no quadro."
+  ],
+  "problemas": [
+    {
+      "descricao": "Na crista da onda, mãos se separam dos braços: no vizinho da direita da placa herói há um vão entre a mão e a manga, e à esquerda a boca da manga aparece aberta, sem mão. A fileira está em foco e colada ao herói.",
+      "gravidade": "media",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-662 (mão em ~x 750, y 1030 e manga em ~x 690, y 1070; mangas abertas em ~x 130–205, y 1170); folha-volta-onda 660–665",
+      "correcao": "ArquibancadaViva.tsx: placa e mãos sobem 0.24*pp e giram -0.26*pp, mas o corpo sobe só 0.15*pc. Corpo: trocar 0.15*pc por 0.22*pp. Placa e mãos: giro do pulo de 0.26 para 0.10. Em maoDireita, prolongar a cápsula `base` ~5 cm do PUNHO em direção ao COTOVELO, para a mão continuar dentro da manga (cobre também o desvio fixo de `d.altura`, que só o corpo recebe). Conferir stills 655, 660, 662, 665 e 670, e a segunda onda em 845–860."
+    },
+    {
+      "descricao": "Dedos dos vizinhos da fileira de trás saem simétricos pelos dois lados da placa cinza, na mesma altura: a placa parece segurada por quatro mãos.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-118 (x 150–208 e 870–975, y 655–805); sf-172 (y 635–775); folha-gancho 100–204",
+      "correcao": "mundo.ts, `afasta`: para l === HEROI.l + 1, aproximar do centro os dois vizinhos cujas mãos aparecem (partida: c = HEROI.c - 1 com +0.09 em x e c = HEROI.c + 1 com -0.09, z -0.04), para as mãos ficarem atrás da placa herói. Conferir quais colunas são e os stills 20, 118 e 172."
+    },
+    {
+      "descricao": "O selo ATIVO, prova de que a carteirinha voltou, fica abaixo do limite conservador de y 1250. O nome aceso e a saída do carimbo já contam a volta, por isso a gravidade é baixa.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-512 (selo em y 1287–1355)",
+      "correcao": "Produto.tsx: depois que o carimbo sai (497), subir o enquadre da CARTEIRINHA em 70 px até 524 (de 652 + 620*k para 582 + 620*k, com ASSENTA). O centro do selo vai a ~y 1250; só o topo do avatar entra no céu e 'BA' continua inteiro."
+    },
+    {
+      "descricao": "No close da placa reacesa, as vizinhas puxam para o violeta e a placa da frente vira um bloco grande logo abaixo do herói, tirando parte da força da luz que volta.",
+      "gravidade": "baixa",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-612 (placa esquerda, x 0–250, y 790–1340; placa da frente, x 165–795, y 1350–1920)",
+      "correcao": "Entre 601 e 640, baixar o reflexo das placas que não são o herói (clearcoat 0.5 para ~0.25, ou envMapIntensity 1 para ~0.5) e o brilho da placa de l = HEROI.l - 1 à frente do herói em ~40%. Conferir a cor no still 612: matiz do #2E6BFF, sem lilás."
+    },
+    {
+      "descricao": "Na formação da marca, a placa amarela de cima chega muito depois das outras: por ~5 quadros é um bloco bem maior, encostado nas pequenas, e a grade 2×2 se desfaz antes de virar logo.",
+      "gravidade": "baixa",
+      "criterio": "direcao_de_arte",
+      "evidencia": "folha-fechamento 716–721",
+      "correcao": "Fechamento.tsx: ATRASO de [2, 4, 0, 1] para [1, 2, 0, 1], para as quatro encolherem quase juntas e a grade ser reconhecida o tempo todo. Conferir 713–722."
+    }
+  ],
+  "riscos": [
+    "A ação depende de sair do vídeo para o perfil e a bio. Depois do toque, o funil ainda passa por /cadastro, vídeo de verificação e aprovação: a peça pode ir bem e as torcidas publicadas demorarem a aparecer.",
+    "O trecho de telas (287–590, ~10 s) é o mais longo sem o mundo da torcida; é onde a retenção pode cair.",
+    "O movimento entre quadros foi inferido das folhas; não assisti ao vídeo. As folhas estão em meia resolução.",
+    "A peça segue para Reels orgânico. Verba paga só com o aval de todas as cadeiras e aprovação explícita do dono."
+  ],
+  "metricas_que_confirmam": "Taxa de pulo e retenção nos 3 s (meta 60%) testam a placa que apaga; retenção entre 10 e 20 s testa a composição das telas; toques no link da bio (meta 1% do alcance) e cadastros de torcida em 7 dias testam se a peça serve ao funil. Torcidas publicadas no período é o número final.",
+  "argumento_contra_o_proprio_veredito": "A mão solta dura cerca de meio segundo, numa tela de celular, com o olho na placa acesa e na frase. Quase nenhum diretor de torcida vai notar, e cada nova rodada adia a publicação antes da temporada, que é a janela da própria chamada. Por esse raciocínio, a peça deveria ser aprovada sem condição.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

@@ -314,68 +314,68 @@
   "palavras": [
    {
     "text": "Cadastre",
-    "startMs": 24020,
-    "endMs": 24600
+    "startMs": 24287,
+    "endMs": 24867
    },
    {
     "text": "sua",
-    "startMs": 24600,
-    "endMs": 24830
+    "startMs": 24867,
+    "endMs": 25097
    },
    {
     "text": "torcida",
-    "startMs": 24830,
-    "endMs": 25420
+    "startMs": 25097,
+    "endMs": 25687
    },
    {
     "text": "antes",
-    "startMs": 25420,
-    "endMs": 25600
+    "startMs": 25687,
+    "endMs": 25867
    },
    {
     "text": "da",
-    "startMs": 25600,
-    "endMs": 25920
+    "startMs": 25867,
+    "endMs": 26187
    },
    {
     "text": "temporada.",
-    "startMs": 25920,
-    "endMs": 26760
+    "startMs": 26187,
+    "endMs": 27027
    },
    {
     "text": "Você",
-    "startMs": 26760,
-    "endMs": 27000
+    "startMs": 27027,
+    "endMs": 27267
    },
    {
     "text": "só",
-    "startMs": 27000,
-    "endMs": 27200
+    "startMs": 27267,
+    "endMs": 27467
    },
    {
     "text": "paga",
-    "startMs": 27200,
-    "endMs": 27580
+    "startMs": 27467,
+    "endMs": 27847
    },
    {
     "text": "quando",
-    "startMs": 27580,
-    "endMs": 27880
+    "startMs": 27847,
+    "endMs": 28147
    },
    {
     "text": "estiver",
-    "startMs": 27880,
-    "endMs": 28150
+    "startMs": 28147,
+    "endMs": 28417
    },
    {
     "text": "no",
-    "startMs": 28150,
-    "endMs": 28340
+    "startMs": 28417,
+    "endMs": 28607
    },
    {
     "text": "ar.",
-    "startMs": 28340,
-    "endMs": 28740
+    "startMs": 28607,
+    "endMs": 29007
    }
   ]
  }

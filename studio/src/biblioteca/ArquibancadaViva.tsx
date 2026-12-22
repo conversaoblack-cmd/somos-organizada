@@ -172,7 +172,7 @@ float rn(vec2 p){ vec2 i = floor(p); vec2 f = fract(p); vec2 u = f*f*(3.0-2.0*f)
 type Casa = {value: number};
 
 function materialPlaca(uEmissao: {value: number}, uCasa: Casa) {
-  const m = new THREE.MeshPhysicalMaterial({color: '#FFFFFF', roughness: 0.52, metalness: 0, clearcoat: 0.5, clearcoatRoughness: 0.36, envMapIntensity: 1});
+  const m = new THREE.MeshPhysicalMaterial({color: '#FFFFFF', roughness: 0.52, metalness: 0, clearcoat: 0.32, clearcoatRoughness: 0.42, envMapIntensity: 0.55});
   m.onBeforeCompile = (sh) => {
     sh.uniforms.uEmissao = uEmissao;
     sh.uniforms.uCasa = uCasa;
@@ -205,7 +205,7 @@ function materialPlaca(uEmissao: {value: number}, uCasa: Casa) {
         float nucleo = exp(-dot(vLocal.xy, vLocal.xy) / 0.05);
         vec3 luzPropria = vec3(0.036, 0.172, 1.0) * mix(0.92, 1.22, alto) * (0.94 + 0.16 * nucleo) + vec3(0.24, 0.32, 0.5) * bordaLuz * (0.55 + 0.45 * alto);`,
       )
-      .replace('#include <opaque_fragment>', '// só o herói brilha acima de 1: o reflexo das outras placas não vira estrela no bloom\noutgoingLight = mix(min(outgoingLight, vec3(0.55, 0.72, 1.0)), outgoingLight, vHeroi);\noutgoingLight *= mix(uCasa, 1.0, vHeroi);\noutgoingLight = mix(outgoingLight, luzPropria * (0.9 + 0.12 * max(0.0, vLuz - 1.0)) + 0.03 * min(outgoingLight, vec3(1.0)), 0.94 * clamp(vLuz, 0.0, 1.0));\n#include <opaque_fragment>');
+      .replace('#include <opaque_fragment>', '// só o herói brilha acima de 1: o reflexo das outras placas não vira estrela no bloom\noutgoingLight = mix(min(outgoingLight, vec3(0.55, 0.72, 1.0)), outgoingLight, vHeroi);\n// o reflexo frio somava vermelho no azul escuro e a placa puxava para o lilás\noutgoingLight.r = mix(min(outgoingLight.r, 0.3 * outgoingLight.g), outgoingLight.r, vHeroi);\noutgoingLight *= mix(uCasa, 1.0, vHeroi);\noutgoingLight = mix(outgoingLight, luzPropria * (0.9 + 0.12 * max(0.0, vLuz - 1.0)) + 0.03 * min(outgoingLight, vec3(1.0)), 0.94 * clamp(vLuz, 0.0, 1.0));\n#include <opaque_fragment>');
   };
   return m;
 }
@@ -397,13 +397,12 @@ export const ArquibancadaViva: React.FC<ArquibancadaVivaProps> = ({placas, semen
         if (p <= 0 || p >= 1) return 0;
         return p < 0.15 ? -0.14 * Math.sin((Math.PI * p) / 0.15) : Math.sin((Math.PI * (p - 0.15)) / 0.85);
       };
-      const pc = pulo(frame);
       const pp = pulo(frame - 1);
       const some = d.heroi && !heroi.visivel ? 0.0001 : 1;
       const giro = d.heroi ? heroi.giro : 0;
 
       o.position.set(d.pos.x + balX, d.pos.y + balY + 0.24 * pp, d.pos.z + 0.05 * pp);
-      o.rotation.set(d.rot.x * vivo + giro - 0.26 * Math.max(0, pp), d.rot.y * vivo, (d.rot.z + balR) * (d.heroi ? vivo : 1));
+      o.rotation.set(d.rot.x * vivo + giro - 0.1 * Math.max(0, pp), d.rot.y * vivo, (d.rot.z + balR) * (d.heroi ? vivo : 1));
       o.scale.setScalar(some);
       o.updateMatrix();
       mp.setMatrixAt(i, o.matrix);
@@ -418,17 +417,17 @@ export const ArquibancadaViva: React.FC<ArquibancadaVivaProps> = ({placas, semen
       luz.setX(i, d.heroi ? heroi.luz : 0);
 
       // o corpo acompanha a placa (e fica de pé quando ela gira no herói)
-      o.position.set(d.pos.x + balX * 0.7, d.pos.y + d.altura * vivo + balY + 0.15 * pc, d.pos.z - 0.012 - (giro !== 0 ? 0.42 * Math.sin(Math.min(Math.PI / 2, Math.abs(giro))) : 0)); // quem vira a placa recua: a borda não corta a cabeça
+      o.position.set(d.pos.x + balX * 0.7, d.pos.y + d.altura * vivo + balY + 0.24 * pp, d.pos.z + 0.05 * pp - 0.012 - (giro !== 0 ? 0.42 * Math.sin(Math.min(Math.PI / 2, Math.abs(giro))) : 0)); // quem vira a placa recua: a borda não corta a cabeça
       o.rotation.set(0, d.rot.y * 0.8 * vivo, balR * 0.8);
       o.scale.setScalar(1);
       o.updateMatrix();
       rCamisa[q].current!.setMatrixAt(j, o.matrix);
       rPele[q].current!.setMatrixAt(j, o.matrix);
 
-      const f = (halo * Math.max(0, brilho - 0.35) + (d.heroi ? 0.85 * heroi.luz : 0)) * (d.heroi ? 1 : casa);
-      o.position.set(d.pos.x + balX, d.pos.y + 0.24 * pp, d.pos.z - 0.06);
+      const f = (halo * Math.max(0, brilho - 0.35) + (d.heroi ? 0.6 * heroi.luz : 0)) * (d.heroi ? 1 : casa);
+      o.position.set(d.pos.x + balX, d.pos.y + 0.24 * pp, d.pos.z - (d.heroi ? 0.5 : 0.06)); // o do herói fica ATRÁS do corpo: na frente dele, cortava os braços no cotovelo
       o.rotation.set(0, 0, 0);
-      const tam = f > 0.002 && some === 1 ? (d.heroi ? 1.1 + 0.8 * heroi.luz : 1.05) : 0.0001;
+      const tam = f > 0.002 && some === 1 ? (d.heroi ? 1.05 + 0.5 * heroi.luz : 1.05) : 0.0001;
       o.scale.set(tam * 0.92, tam * 1.12, 1);
       o.updateMatrix();
       mh.setMatrixAt(i, o.matrix);

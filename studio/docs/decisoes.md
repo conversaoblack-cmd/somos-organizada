@@ -436,3 +436,12 @@ embaixo, arquibancada de quadradinhos chamando atenção atrás, legenda): preci
   sem emenda de peça. Malha fina só a até 2 lugares do herói; leve no resto. Malhas em cache por aba (o rastro monta a cena 15×).
 - **Taxa de 10%:** aparece pequena no recuo do celular ("Taxa de serviço (10%) R$ 12,00"), porque é a tela real inteira. O dono
   já autorizou a taxa na comunicação; se ele preferir fora, voltar `fim` para 1300 em `Produto.tsx`.
+- **Mesa r7 (prévia 2): 8,82, sem veto; ainda ABAIXO DA META.** Comparação justa (sem o zero automático da meia resolução): r5
+  8,79 → r6 8,63 → r7 8,82. Direção de arte 8,85, composição 8,88, motion 8,7, 3D 8,3, animação 8,93, efeitos 8,8, tipografia
+  9,03, mockups 8,8, ritmo 8,7, fidelidade 9,23, técnica 9,0. Abaixo da r5: direção de arte e mockups. O `qc.json` de prévia em
+  meia resolução não entra mais na conta (fica como `qc-previa.json`).
+- **Correções da r7 (prévia 3; ainda sem nota):** o corpo sobe junto com a placa na onda (a mão saía da manga); o brilho da placa
+  herói foi para trás do corpo (o plano aditivo cortava os braços); vizinhas sem lilás; a câmera entra no selo ATIVO (~43 px,
+  y 1035); a luz do QR abre lisa e só depois mostra o cartão; o carimbo sai por trás do céu; o quadro vira quatro placas azuis e
+  só então gira, com rastro; +8 quadros depois de "sócio." (29,8 s).
+- **Lição:** halo aditivo é um plano: na frente do corpo, ele apaga o que está atrás e "corta" o que está na frente.

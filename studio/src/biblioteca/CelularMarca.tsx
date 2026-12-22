@@ -123,6 +123,7 @@ function materialTela() {
       revelaR: {value: -1},
       revelaC: {value: new THREE.Vector2(0.5, 0.5)},
       maciez: {value: 0},
+      cheio: {value: 0},
       baixa: {value: new THREE.Vector2(0, 0)},
       baixaCaixa: {value: new THREE.Vector4(-1, -1, 0, 0)},
     },
@@ -133,7 +134,7 @@ function materialTela() {
       ' uniform float mistura; uniform float deslize; uniform float clarao; uniform vec3 corClarao; varying vec2 vUv;' +
       ' uniform sampler2D mapaC; uniform float temMapaC; uniform float rolagemC; uniform float fixoC;' +
       ' uniform vec2 centroC; uniform float escalaC; uniform float opacidadeC; uniform float revelaR; uniform vec2 revelaC;' +
-      ' uniform float giroC; uniform vec2 deslocC; uniform vec4 sombraC; uniform float paralaxe; uniform float varreY; uniform float manchaR; uniform vec2 manchaC; uniform float rastro; uniform float maciez; uniform vec2 baixa; uniform vec4 baixaCaixa;' +
+      ' uniform float giroC; uniform vec2 deslocC; uniform vec4 sombraC; uniform float paralaxe; uniform float varreY; uniform float manchaR; uniform vec2 manchaC; uniform float rastro; uniform float maciez; uniform float cheio; uniform vec2 baixa; uniform vec4 baixaCaixa;' +
       // rolagem da página por baixo do cabeçalho fixo (fração da altura, a partir do topo); além do fim da captura: o fundo
       ' vec3 amostra(sampler2D m, float y, float rol, float fx, float fi){ if (y > fx) y += rol; float alem = y - fi; y = min(y, fi);' +
       '  vec2 uv = y > 1.0 ? vec2(0.01, 0.0005) : vec2(vUv.x, 1.0 - y); vec3 a = texture2D(m, uv).rgb;' +
@@ -168,7 +169,7 @@ function materialTela() {
       '   vec2 b = vec2(revelaR * 0.6786, revelaR); float rr = 0.07 * revelaR;' +
       '   vec2 q = abs(p) - b + rr; float dist = length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - rr;' +
       '   dentro = step(dist, 0.0) * step(0.001, revelaR);' +
-      '   if (temMapaB > 0.5 && dentro > 0.5) c = amostra(mapaB, y, rolagemB, fixoB, fimB);' +
+      '   if (temMapaB > 0.5 && dentro > 0.5) c = mix(amostra(mapaB, y, rolagemB, fixoB, fimB), corClarao * 0.8, cheio);' +
       // a página de baixo fica apagada enquanto a placa de luz abre (nunca duas telas legíveis no mesmo lugar); a caixa apaga depois
       '   else { vec2 qb = abs(vec2(vUv.x, y) - baixaCaixa.xy) - baixaCaixa.zw; float naCaixa = step(max(qb.x, qb.y), 0.0);' +
       '    c = mix(c, vec3(0.027, 0.039, 0.071), mix(baixa.x, baixa.y, naCaixa)); }' +
@@ -189,10 +190,10 @@ function materialTela() {
       '    float ys = qs.y > fixoC ? qs.y + rolagemC : qs.y;' +
       '    if (qs.x > 0.0 && qs.x < 1.0 && ys > 0.0 && ys < 1.0) { vec2 us = vec2(qs.x, 1.0 - ys); float sa = 0.0;' +
       '     for (int i = 0; i < 4; i++) { float a = 0.785 + 1.571 * float(i); sa += 0.25 * texture2D(mapaC, us + vec2(cos(a), sin(a) / 2.1641) * 0.0016 * pow(2.0, sombraC.z - 2.0), sombraC.z).a; }' +
-      '     c *= 1.0 - sombraC.w * sa; } }' +
+      '     c *= 1.0 - sombraC.w * sa * (1.0 - cheio); } }' +
       '   float yc = q2.y > fixoC ? q2.y + rolagemC : q2.y;' +
       '   if (q2.x >= 0.0 && q2.x <= 1.0 && yc >= 0.0 && yc <= 1.0) { vec4 s = texture2D(mapaC, vec2(q2.x, 1.0 - yc));' +
-      '    c = mix(c, s.rgb, s.a * opacidadeC); } }' +
+      '    c = mix(c, s.rgb, s.a * opacidadeC * (1.0 - cheio)); } }' +
       '  c += corClarao * luzB * (1.0 - c * 0.5); c = mix(c, corClarao, k); gl_FragColor = vec4(c * brilho, 1.0); }',
     toneMapped: false,
   });
@@ -313,7 +314,7 @@ export type CelularMarcaProps = {
    */
   /** a página se desfaz ANTES do `fim` (fração da tela): para `fim` que anda por cima do conteúdo */
   maciezFim?: number;
-  revela?: {centro: {x: number; y: number}; raio: number; /** quanto a página A apaga (0..1) fora e dentro da `caixa` (px da tela) */ baixa?: {fora: number; dentro: number; caixa: {x0: number; y0: number; x1: number; y1: number}}};
+  revela?: {centro: {x: number; y: number}; raio: number; /** quanto o lado de dentro ainda é placa de luz lisa (1) em vez da tela B (0): o texto nunca aparece cortado pela borda */ cheio?: number; /** quanto a página A apaga (0..1) fora e dentro da `caixa` (px da tela) */ baixa?: {fora: number; dentro: number; caixa: {x0: number; y0: number; x1: number; y1: number}}};
 };
 
 /** O aparelho (objeto da cena). Use dentro de <PalcoMarca>. */
@@ -369,6 +370,7 @@ export const CelularMarca: React.FC<CelularMarcaProps> = ({fonte, posicao = [0, 
   if (revela) mat.uniforms.revelaC.value.set(revela.centro.x / TELA_LARGURA_PX, revela.centro.y / TELA_ALTURA_PX);
 
   mat.uniforms.maciez.value = maciezFim;
+  mat.uniforms.cheio.value = revela?.cheio ?? 0;
   const bx = revela?.baixa;
   mat.uniforms.baixa.value.set(bx?.fora ?? 0, bx?.dentro ?? 0);
   if (bx) mat.uniforms.baixaCaixa.value.set((bx.caixa.x0 + bx.caixa.x1) / 2 / TELA_LARGURA_PX, (bx.caixa.y0 + bx.caixa.y1) / 2 / TELA_ALTURA_PX, (bx.caixa.x1 - bx.caixa.x0) / 2 / TELA_LARGURA_PX, (bx.caixa.y1 - bx.caixa.y0) / 2 / TELA_ALTURA_PX);

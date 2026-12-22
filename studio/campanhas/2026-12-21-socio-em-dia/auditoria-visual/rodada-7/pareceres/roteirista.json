@@ -1,0 +1,162 @@
+{
+  "avaliador": "roteirista",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Antes do render final: (1) mãos presas aos antebraços na onda (quadros ~655-672); (2) ATIVO dentro da zona essencial e com ~40 px (quadros 498-528); (3) 'do sócio.' com pelo menos 15 quadros cheia antes de a virada da marca começar.",
+  "evidencias_usadas": [
+    "pacote.md",
+    "sincronia.md",
+    "som.json",
+    "qc-previa.json",
+    "evidencias/onda.png",
+    "evidencias/folha-peca.jpg",
+    "evidencias/folha-gancho.jpg",
+    "evidencias/folha-virada-celular.jpg",
+    "evidencias/folha-email-carimbo-compra.jpg",
+    "evidencias/folha-pix-ativo.jpg",
+    "evidencias/folha-volta-onda.jpg",
+    "evidencias/folha-fechamento.jpg",
+    "evidencias/sf-20.jpg",
+    "evidencias/sf-118.jpg",
+    "evidencias/sf-172.jpg",
+    "evidencias/sf-262.jpg",
+    "evidencias/sf-348.jpg",
+    "evidencias/sf-380.jpg",
+    "evidencias/sf-438.jpg",
+    "evidencias/sf-472.jpg",
+    "evidencias/sf-512.jpg",
+    "evidencias/sf-548.jpg",
+    "evidencias/sf-588.jpg",
+    "evidencias/sf-612.jpg",
+    "evidencias/sf-662.jpg",
+    "evidencias/sf-770.jpg",
+    "evidencias/sf-848.jpg",
+    "auditoria/rubrica-visual.md",
+    "auditoria/rubrica.md",
+    "auditoria/criterios-visual.json",
+    "02-direcao-de-arte.md",
+    "03-copy.md",
+    "docs/jurisprudencia-do-dono.md",
+    "campanhas/2026-12-20-socios/referencia-editorial.md",
+    "marca/marca.md",
+    ".claude/skills/somos-direcao-reels/SKILL.md",
+    ".claude/skills/somos-luz-e-acabamento/SKILL.md",
+    "public/socio-em-dia/telas/LEIA.md",
+    "src/biblioteca/ArquibancadaViva.tsx (linhas 330-479, para achar a causa das mãos soltas)",
+    "src/composicoes/socio-em-dia/LegendaFrase.tsx",
+    "src/composicoes/socio-em-dia/frases.ts",
+    "src/composicoes/socio-em-dia/tempos.ts",
+    "src/composicoes/socio-em-dia/Produto.tsx"
+  ],
+  "observacao_de_independencia": "Não abri pareceres, resultados nem docs/decisoes.md. O 02-direcao-de-arte.md, de leitura obrigatória, cita médias das rodadas 1 e 2, e os comentários do código citam pedidos de mesas anteriores (inclusive desta cadeira). Não usei nada disso para calibrar as notas.",
+  "notas": {
+    "composicao": 8.7,
+    "tipografia": 9.0,
+    "ritmo": 8.7,
+    "animacao": 8.7
+  },
+  "justificativa": {
+    "composicao": {
+      "natureza": "execucao",
+      "texto": "Um herói por quadro quase sempre: a placa cinza no meio do azul (sf-118), o rascunho (sf-172), o aviso aceso com o resto baixo (sf-380, sf-548). A frase mora sempre em cima e não cobre o que se lê na tela.",
+      "por_que_nao_e_10": "Problema médio: o selo ATIVO, que prova a volta, fica em y ~1285-1355 (abaixo do limite de 1250 da casa) com letra de ~28 px (sf-512). Menores: faixas pretas nas laterais da carteirinha e fechamento apertado."
+    },
+    "tipografia": {
+      "natureza": "execucao",
+      "texto": "Sistema firme: frase inteira em Archivo 700 a 64 px e uma palavra em Archivo Black, com cor de sentido (branco na dor, azul na solução, amarelo no fechamento). Acende com a voz, com 2 quadros de antecedência. Lê-se bem em todos os styleframes.",
+      "por_que_nao_e_10": "As palavras ainda não ditas ficam a 16% de opacidade, quase invisíveis no celular ao sol. Em sf-172 a 3ª linha fica a ~50 px da placa, e o fechamento empilha marca, frase e botão com respiro curto."
+    },
+    "ritmo": {
+      "natureza": "hipotese",
+      "texto": "Planos casados com a fala: a placa apaga em 'atrasou', o carimbo bate em 'vence', 'voltam' chega com ATIVO já limpo por ~1 s. Há respiro antes de 'Pagou' e o corte seco cai nele. A peça inteira fica em ~2,4 palavras/s (69 palavras até o quadro 862).",
+      "por_que_nao_e_10": "Problema médio: a frase da virada termina de acender por volta do quadro 684 e começa a sair em 691, com as placas já virando em 692-693. Também há leitura dupla no rascunho (128-196) e VENCIDA assentada só ~0,67 s.",
+      "metrica_que_confirma": "Curva de retenção do post: queda acima da média entre 4,3 e 6,5 s (rascunho) ou entre 21 e 24 s (virada para a marca) derruba a nota; retenção média e taxa de replay confirmam."
+    },
+    "animacao": {
+      "natureza": "execucao",
+      "texto": "Anima o caminho, não a palavra: rascunho que digita e apaga, carimbo que cai com peso e cor que escorre dele (337-345), faixa de luz que devolve ATIVO e a data nova (489-502), toque com resposta no botão. Cada gesto tem função.",
+      "por_que_nao_e_10": "Problema médio: na onda, as mãos se soltam dos antebraços e as mangas ficam vazias, no momento emocional da peça e ao lado do herói (sf-662)."
+    }
+  },
+  "pontos_fortes": [
+    "O gancho se entende no mudo: 'Sócio atrasou' já está legível no quadro 0 e uma placa apaga no meio do azul em 'atrasou' (folha-gancho 14-28).",
+    "O rascunho 'Fala, parceiro... e a mensalidade?' que se apaga sozinho é a objeção virando ação; só faz sentido nesta marca (folha-gancho 128-200).",
+    "O espelho VENCIDA / ATIVO na mesma carteirinha: só muda o que muda o sentido (folha-pix-ativo 485-512).",
+    "A placa vira celular e o celular vira placa: abertura e fechamento do bloco de produto pelo mesmo gesto (folha-virada-celular 207-215, folha-volta-onda 597-606).",
+    "Pergunta e resposta com as mesmas palavras e o mesmo desenho: 'vai cobrar?' em branco, 'é o sistema.' em azul (sf-118, sf-588)."
+  ],
+  "problemas": [
+    {
+      "descricao": "Na onda, as mãos sobem com a placa e se separam dos antebraços: sobra um vão visível e a manga aparece cortada e oca, à direita e à esquerda do herói.",
+      "gravidade": "media",
+      "criterio": "animacao",
+      "evidencia": "sf-662 (mão em x~745 y~1030 e manga em x~690 y~1075; mangas ocas em x~135-205 y~1170); folha-volta-onda 655-665",
+      "correcao": "ArquibancadaViva.tsx: hoje placa e mãos sobem 0,24*pp e giram -0,26*pp, e o corpo sobe só 0,15*pc, um quadro antes. Igualar: corpo com 0,24*pp (mesmo quadro da placa) e giro da placa e das mãos reduzido de -0,26 para -0,08; se quiser manter a inclinação, girar em torno do punho e não do centro da placa. Conferir quadro a quadro de 650 a 675 que não há vão entre mão e manga."
+    },
+    {
+      "descricao": "O selo ATIVO, prova de que a carteirinha voltou, está pequeno (~28 px) e abaixo da zona essencial; a data nova (y ~1765) fica sob a interface do Reels.",
+      "gravidade": "media",
+      "criterio": "composicao",
+      "evidencia": "sf-512 (selo em y ~1285-1355); folha-pix-ativo 498-526",
+      "correcao": "Produto.tsx, CHAVES: depois de ativoDe (498), aproximar a câmera no nome + selo: chave em 512 com k 1,25, âncora no centro do selo ATIVO e quadro.y 1080 (ease ENTRADA), deriva até k 1,28 em 528. O selo passa a ~40 px e fica acima de 1250. Manter CARTEIRINHA(0.84) até 498 para o espelho com a vencida."
+    },
+    {
+      "descricao": "A frase que fecha a história não tem tempo cheia: 'do sócio.' termina de acender em ~684, a saída começa em 691 e as placas da marca já viram em 692-693. A frase fica ~2,2 s no quadro para um orçamento de leitura de 2,6 s (7 palavras).",
+      "gravidade": "media",
+      "criterio": "ritmo",
+      "evidencia": "folha-volta-onda 680-690; folha-fechamento 692-696; frases.ts (ate: 691); tempos.ts (assinatura: 692)",
+      "correcao": "Acrescentar 8 quadros de silêncio depois de 'sócio.' em montar-voz-em-dia.py (mesmo recurso já usado depois de 'sistema.'), passar 'ate' de 691 para 699 e PLANO.assinatura de 692 para 700, e deslocar +8 o que vem depois (fim 894). Nenhuma fala é esticada (V1)."
+    },
+    {
+      "descricao": "Leitura dupla: enquanto a frase de 8 palavras acende em cima, o rascunho de 5 palavras digita embaixo; ele só fica inteiro de ~163 a 178 (~0,5 s), exatamente quando 'pior' acende e puxa o olho.",
+      "gravidade": "baixa",
+      "criterio": "ritmo",
+      "evidencia": "folha-gancho 160-184; sf-172",
+      "correcao": "Acelerar a digitação para o rascunho ficar completo em ~152 (início mantido em 125), segurar até 178 e apagar como hoje: ~0,85 s inteiro antes de 'pior'."
+    },
+    {
+      "descricao": "As palavras ainda não ditas ficam a 16% de opacidade sobre fundo quase preto: no celular, com brilho médio, a frase inteira na prática não aparece antes da voz.",
+      "gravidade": "baixa",
+      "criterio": "tipografia",
+      "evidencia": "sf-172 ('trabalho da diretoria.'), sf-438, sf-380 ('pausa.')",
+      "correcao": "LegendaFrase.tsx: FANTASMA de 0,16 para 0,28 (a abertura já usa 0,35 e funciona em sf-20)."
+    },
+    {
+      "descricao": "O carimbo VENCIDA fica assentado só 20 quadros antes de a página subir, e parte desse tempo a cor ainda está caindo.",
+      "gravidade": "baixa",
+      "criterio": "ritmo",
+      "evidencia": "folha-email-carimbo-compra 343-364",
+      "correcao": "tempos.ts: compraVenceDe 363 -> 367 e compraVenceAte 375 -> 378; avisoVenceDe 374 -> 377 e o som da página junto (363 -> 367)."
+    },
+    {
+      "descricao": "O botão 'CADASTRE PELO LINK NA BIO' aparece enquanto 'Você só paga quando' acende: dois textos novos ao mesmo tempo, e o botão é o mais claro.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "folha-fechamento 808-820; folha-peca 804-816",
+      "correcao": "Fechamento.tsx: entrada do botão no vão entre as frases, de 796 a 803 (assentado antes de 'Você'), e 20 px a mais de respiro entre a marca e a frase (hoje ~58 px em sf-848)."
+    },
+    {
+      "descricao": "Nas laterais da carteirinha sobra uma tira preta do corpo do aparelho, mais escura que o céu da frase, com degrau visível em y ~620-640.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-348 e sf-512 (x < 25 e x > 1055)",
+      "correcao": "Produto.tsx: subir CARTEIRINHA de k 0,84-0,885 para 0,93-0,95, para o corpo do aparelho sair do quadro, ou pintar a lateral do corpo com #070A12 nesse trecho."
+    },
+    {
+      "descricao": "Em 'é o', o espaço entre as letras soltas parece maior que o espaço normal entre palavras; no rascunho, 'e a' está apertado.",
+      "gravidade": "cosmetica",
+      "criterio": "tipografia",
+      "evidencia": "sf-172, sf-588",
+      "correcao": "LegendaFrase.tsx: margem 0,09em (em vez de 0,13em) entre duas palavras seguidas de até 2 letras; Rascunho.tsx: wordSpacing 0,06em."
+    }
+  ],
+  "riscos": [
+    "Trechos de fala acima de 2,6 palavras/s: 'Cobrar parceiro...' ~3,3 (8 palavras em 73 quadros) e o bloco 'Atrasou...' ~2,9. Não vetei porque a média da peça é ~2,4, cada frase aparece escrita e V1 proíbe esticar a voz; o remédio é silêncio entre frases.",
+    "Julguei o movimento por quadros parados: o peso do carimbo e o balanço da onda são inferidos.",
+    "Em folha-fechamento 727 parece haver uma mancha clara pequena sobre a placa herói; não há styleframe desse quadro. Conferir em 1080x1920.",
+    "Quadros 300-337: a carteirinha fica 1,2 s quase parada antes do carimbo. Funciona como expectativa, mas é um ponto de possível queda na retenção."
+  ],
+  "argumento_contra_o_meu_veredito": "Os três problemas médios duram menos de 1 s cada, e quem rola o feed talvez não note a mão solta nem o selo em y 1320, já que o carimbo que descola e a cor que volta contam a mesma coisa em tamanho grande. Por esse lado, a peça já estaria em 9 nos quatro critérios. Mantenho as notas porque os três caem nos momentos que pagam a história (a volta, a onda e a frase final) e a âncora de 9 só admite problemas de baixa gravidade.",
+  "alcancavel_com_o_codigo_atual": "Sim, todos os critérios desta cadeira. As correções são de tempo, câmera e matriz de instância; nenhuma pede recurso novo.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

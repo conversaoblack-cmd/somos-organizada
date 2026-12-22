@@ -1,0 +1,142 @@
+{
+  "avaliador": "torcida-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Religar mãos e mangas dos torcedores durante a onda (quadros ~652-690): no clímax 'parceira' os braços aparecem cortados no punho.",
+  "evidencias_usadas": [
+    "pacote.md",
+    "sincronia.md",
+    "som.json",
+    "qc-previa.json",
+    "evidencias/folha-peca.jpg",
+    "evidencias/folha-gancho.jpg",
+    "evidencias/folha-virada-celular.jpg",
+    "evidencias/folha-email-carimbo-compra.jpg",
+    "evidencias/folha-pix-ativo.jpg",
+    "evidencias/folha-volta-onda.jpg",
+    "evidencias/folha-fechamento.jpg",
+    "evidencias/onda.png",
+    "evidencias/sf-20.jpg",
+    "evidencias/sf-118.jpg",
+    "evidencias/sf-172.jpg",
+    "evidencias/sf-262.jpg",
+    "evidencias/sf-348.jpg",
+    "evidencias/sf-380.jpg",
+    "evidencias/sf-438.jpg",
+    "evidencias/sf-472.jpg",
+    "evidencias/sf-512.jpg",
+    "evidencias/sf-548.jpg",
+    "evidencias/sf-588.jpg",
+    "evidencias/sf-612.jpg",
+    "evidencias/sf-662.jpg",
+    "evidencias/sf-770.jpg",
+    "evidencias/sf-848.jpg",
+    "auditoria/rubrica.md",
+    "auditoria/rubrica-visual.md",
+    "auditoria/criterios-visual.json",
+    "02-direcao-de-arte.md (traz no fim o resumo do que mudou nas rodadas 1 a 3, com as médias da 1 e da 2; não usei como referência de nota)",
+    "03-copy.md",
+    "docs/jurisprudencia-do-dono.md",
+    "campanhas/2026-12-20-socios/referencia-editorial.md",
+    "marca/marca.md",
+    "conhecimento/publico.md",
+    "conhecimento/verdade-do-produto.md (busca)",
+    ".claude/skills/somos-direcao-reels/SKILL.md",
+    ".claude/skills/somos-luz-e-acabamento/SKILL.md",
+    "public/socio-em-dia/telas/LEIA.md",
+    "src/biblioteca/ArquibancadaViva.tsx",
+    "src/composicoes/socio-em-dia/mundo.ts",
+    "src/composicoes/socio-em-dia/MundoEmDia.tsx",
+    "src/composicoes/socio-em-dia/Fechamento.tsx",
+    "src/composicoes/socio-em-dia/tempos.ts",
+    "src/composicoes/socio-em-dia/Produto.tsx (busca)",
+    "web/src e functions/src (busca dos rótulos do botão de Pix)"
+  ],
+  "notas": {
+    "direcao_de_arte": 8.8,
+    "fidelidade_visual": 9.2,
+    "efeitos": 8.7
+  },
+  "justificativa": {
+    "direcao_de_arte": {
+      "natureza": "execucao",
+      "texto": "A imagem é da torcida e só dela: gente segurando placa na arquibancada, uma apaga, o sistema resolve, ela reacende e a onda corre. O rascunho 'Fala, parceiro… e a mensalidade?' escrito e apagado na própria placa é a cena mais verdadeira da peça. Trocando o logo, não serve a outra marca.",
+      "por_que_nao_e_10": "No quadro que paga a história ('A diretoria continua parceira'), os torcedores ao lado do herói têm a mão separada do braço (sf-662). É um problema médio, no clímax, e por isso fica abaixo de 9. Além disso, no fechamento a arquibancada fica quase apagada justamente em 'Cadastre sua torcida'."
+    },
+    "fidelidade_visual": {
+      "natureza": "execucao",
+      "texto": "Azul e amarelo da marca, sem verde fora do ponto ATIVO dentro da tela real; torcida fictícia, sem clube, sem sinalizador, sem rival. Datas e valores coerentes (19/12/2026 para 21/01/2027, R$ 33, R$ 120 e R$ 150). VENCIDA e ATIVO não aparecem juntos. O sócio atrasado é tratado com respeito e a marca só entra no fechamento.",
+      "por_que_nao_e_10": "As placas vizinhas puxam para o lilás em 606-625 (sf-612), fora da paleta; e 'Quem cobra é o sistema' cai sobre a tela de compra de ingresso, não sobre uma cobrança de mensalidade (sf-588)."
+    },
+    "efeitos": {
+      "natureza": "execucao",
+      "texto": "A luz conta a história: a placa falha antes de apagar, o QR abre a carteirinha na forma da placa, a faixa de luz troca VENCIDA por ATIVO, a onda nasce da placa reacesa. Nada de enfeite, fumaça ou pirotecnia.",
+      "por_que_nao_e_10": "No reacender, o halo lava o quadro: some a gente atrás e a placa vira um retângulo liso (sf-612). Na cena clara do e-mail, o véu do céu corta a tela numa faixa cinza dura (sf-262). O rastro da virada mostra cópias separadas (quadros 213-214 e 600)."
+    }
+  },
+  "pontos_fortes": [
+    "Mosaico de placas erguidas por gente, com peles variadas e sem caricatura: é arquibancada, não plateia genérica (sf-20).",
+    "O rascunho digitado e apagado na placa mostra o constrangimento da diretoria sem chamar ninguém de caloteiro (sf-172).",
+    "A placa do sócio volta a acender no meio das outras: ele volta para a torcida, não é exposto (sf-612, sf-662).",
+    "Carimbo VENCIDA sai antes de o selo virar ATIVO; a volta se entende no mudo (quadros 485-504).",
+    "Nenhum clube, escudo real, verde de marca, sinalizador ou provocação em quadro algum."
+  ],
+  "problemas": [
+    {
+      "descricao": "Braços cortados na onda: a mão sobe com a placa e a manga fica para trás, com um vão visível entre punho e antebraço nos vizinhos do herói. É a torcida mal desenhada na frase mais importante para ela.",
+      "gravidade": "media",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-662: vizinho da direita, mão em x~750 y~1030 e manga em x~685 y~1070; vizinho da esquerda, mão em x~230 y~1130 e manga em x~180 y~1170. Também nos quadros 660 e 665 da folha-volta-onda.jpg",
+      "correcao": "ArquibancadaViva.tsx, bloco 'o corpo acompanha a placa' (linha 421): o corpo sobe 0.15*pc e a mão sobe 0.24*pp, avança 0.05*pp e ainda gira -0.26*pp. Usar no corpo y = d.pos.y + d.altura*vivo + balY + 0.24*pp e somar +0.12*Math.max(0, pp) ao z. Pela conta do giro no punho, o vão cai de ~9 cm na altura e ~12 cm na profundidade para menos de 1 cm. Conferir stills em 656, 660, 662, 665 e 670, e a segunda onda em 844-868."
+    },
+    {
+      "descricao": "O halo do reacender lava o quadro: o fundo vira azul chapado, a gente em volta some e a placa herói perde a matéria de cartão.",
+      "gravidade": "media",
+      "criterio": "efeitos",
+      "evidencia": "sf-612 e quadros 606-625 da folha-volta-onda.jpg",
+      "correcao": "mundo.ts linha 104: baixar o excesso de luz de 0.5 para 0.2 (pico 1,2 em vez de 1,5). ArquibancadaViva.tsx linha 428: halo do herói de 0.85 para 0.5; linha 431: tamanho de 1.1 + 0.8*luz para 1.0 + 0.4*luz. O herói segue como o ponto mais claro, com ombros e cabeças visíveis atrás. Conferir também os quadros 0-20, que usam o mesmo halo."
+    },
+    {
+      "descricao": "O véu do céu corta o e-mail branco numa faixa cinza dura, que parece cortina e não luz.",
+      "gravidade": "baixa",
+      "criterio": "efeitos",
+      "evidencia": "sf-262, y 612-672; folha-peca.jpg 252-276",
+      "correcao": "Produto.tsx linha 382: só no trecho do e-mail (236-287), alongar o degradê, com opaco até 560, 50% em 610 e 0 em 670, em curva suave de 5 paradas. O rótulo 'VENCE HOJE' começa em y~650: descer a tela 24 px para ele ficar limpo."
+    },
+    {
+      "descricao": "O rastro das viradas mostra cópias separadas (nome da torcida duplicado, degraus na borda da placa) em vez de borrão contínuo.",
+      "gravidade": "baixa",
+      "criterio": "efeitos",
+      "evidencia": "folha-virada-celular.jpg 213-214; folha-volta-onda.jpg 600 (visto em meia resolução)",
+      "correcao": "Dobrar as amostras do rastro só em 209-215 e 597-603, ou reduzir o obturador nesses quadros em ~40%. Conferir em 1080x1920 antes de gastar render: a prévia em meia resolução pode exagerar o defeito."
+    },
+    {
+      "descricao": "As placas vizinhas ficam lilás quando a luz da casa volta, fora do azul da marca.",
+      "gravidade": "baixa",
+      "criterio": "fidelidade_visual",
+      "evidencia": "sf-612: placa da esquerda, x 0-240, y 790-1100",
+      "correcao": "É o reflexo branco-frio somado ao azul escurecido (brilho 0,42). Em 601-650, baixar o envMapIntensity do material da placa de 1 para 0,5, ou subir ANTES_DA_ONDA de 0,42 para 0,5 em mundo.ts. Medir no still: o matiz deve ficar a ±6 graus do #2E6BFF."
+    },
+    {
+      "descricao": "Em 'Cadastre sua torcida' a arquibancada está quase apagada: a torcida é citada e não aparece.",
+      "gravidade": "baixa",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-770; folha-fechamento.jpg 736-832",
+      "correcao": "Fechamento.tsx linha 102: subir o brilho base de 0,46 para 0,62 entre os quadros 745 e 763 (na palavra 'torcida') e baixar o ganho de 0,56 para 0,40, para a onda de 'no ar.' chegar ao mesmo pico. O véu atrás do texto continua igual."
+    },
+    {
+      "descricao": "'Quem cobra é o sistema' aparece sobre a compra de ingresso (Total R$ 132, 'Continuar'): no mudo, pode parecer que o sistema cobra o ingresso.",
+      "gravidade": "baixa",
+      "criterio": "fidelidade_visual",
+      "evidencia": "sf-588; folha-volta-onda.jpg 575-592",
+      "correcao": "Manter a tela, que é real e dá continuidade, e deixar aceso só o aviso 'Preço de sócio liberado' durante o recuo (572-592), com quantidade, resumo e botão a 45% de luz, como já é feito em 547."
+    }
+  ],
+  "riscos": [
+    "O único sócio atrasado visto de perto tem a pele das mais escuras do sorteio, e a luz escurece ainda mais as mãos (sf-172, sf-612). A peça o trata com respeito e o traz de volta aceso, mas alguém pode ler como estereótipo de devedor. Clarear a luz nas mãos do herói ou variar os tons dos vizinhos no close reduz o risco.",
+    "Arquibancada toda azul pode lembrar torcida de clube azul para quem é rival. É a cor da marca e não há símbolo de clube; basta moderar os comentários.",
+    "Os torcedores são manequins sem rosto. Funciona como silhueta; se a cena clarear mais, os corpos ovais ficam evidentes (sf-662, embaixo)."
+  ],
+  "contra_o_meu_veredito": "O vão no braço dura cerca de meio segundo, em gente que pula ao lado do ponto mais claro do quadro, enquanto o olho lê 'parceira'. No celular, quase ninguém vai notar, e a ideia da peça está acima do comum para o segmento: um avaliador poderia dar 9 em tudo e tratar a mão como retoque. Mantenho a condição porque é a frase que fala da relação da diretoria com a torcida, o quadro pode virar capa ou print, e a correção é de uma linha.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

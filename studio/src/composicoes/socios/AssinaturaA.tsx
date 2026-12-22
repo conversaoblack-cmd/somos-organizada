@@ -73,9 +73,11 @@ export type AssinaturaAProps = {
   vaoFinal?: boolean;
   /** o mínimo de luz da face de trás (0..1): evita o branco da marca virar cinza no giro */
   luzMinimaVerso?: number;
+  /** quadros antes de `inicio` em que o vão e o canto já se abrem (o quadro vira placas antes de girar) */
+  soltaAntes?: number;
 };
 
-export const AssinaturaA: React.FC<AssinaturaAProps> = ({inicio, frente, verso, semente, virada = VIRADA_QUADROS, vao = 30, raio = 44, vaoFinal = false, luzMinimaVerso = 0}) => {
+export const AssinaturaA: React.FC<AssinaturaAProps> = ({inicio, frente, verso, semente, virada = VIRADA_QUADROS, vao = 30, raio = 44, vaoFinal = false, luzMinimaVerso = 0, soltaAntes = 0}) => {
   const frame = useCurrentFrame();
   const atrasos = atrasosAssinatura(semente);
   return (
@@ -85,7 +87,8 @@ export const AssinaturaA: React.FC<AssinaturaAProps> = ({inicio, frente, verso, 
         const e = GIRO(p);
         const theta = Math.PI * e;
         // o vão e o canto da placa aparecem com o giro (o quadro "se solta" em placas) e somem no fim, salvo vaoFinal
-        const forma = vaoFinal ? Math.min(1, e * 1.6) : Math.sin(Math.PI * Math.min(1, e * 1.15));
+        const solta = soltaAntes > 0 ? interpolate(frame, [inicio - soltaAntes, inicio], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}) : 0;
+        const forma = vaoFinal ? Math.max(solta, Math.min(1, e * 1.6)) : Math.sin(Math.PI * Math.min(1, e * 1.15));
         const g = vao * forma;
         const rr = raio * forma;
         const conteudo = (no: React.ReactNode) => (

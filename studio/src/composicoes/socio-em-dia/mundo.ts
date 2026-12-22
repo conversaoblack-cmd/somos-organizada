@@ -25,7 +25,7 @@ const TONS = [COR.azul, '#2A63EE', '#3573FF'];
 const CRISTA_BRILHO = 1.7;
 /** a placa reacesa fica no azul da marca; o "mais luz" vem da luz própria (fio na borda, núcleo, halo), nunca de clarear a cor */
 const REACESA_BRILHO = 1.12;
-const ANTES_DA_ONDA = 0.42;
+const ANTES_DA_ONDA = 0.48;
 const DEPOIS_DA_ONDA = 0.68;
 /** as fileiras da FRENTE do herói ficam mais escuras (a luz vem de cima e de trás) */
 export const luzDaFileira = (l: number) => (l >= HEROI.l ? 1 : 0.2 + 0.55 * Math.pow(l / HEROI.l, 4));
@@ -68,7 +68,15 @@ export const cristaDe = cristaDesde(MOMENTO.ondaDe);
 export const cristaFinal = cristaDesde(MOMENTO.noArDe);
 
 /** no close, o vizinho da direita se afasta: o braço dele não cruza a mão de quem segura a placa */
-export const afasta = (c: number, l: number): [number, number, number] => (c === HEROI.c + 1 && l === HEROI.l ? [0.09, 0, -0.04] : [0, 0, 0]);
+export const afasta = (c: number, l: number): [number, number, number] => {
+  if (c === HEROI.c + 1 && l === HEROI.l) return [0.09, 0, -0.04];
+  // as mãos de quem está atrás ficam escondidas pela placa herói (pareciam quatro mãos na mesma placa)
+  if (l === HEROI.l + 1 && c === HEROI.c - 1) return [0.09, 0, -0.04];
+  if (l === HEROI.l + 1 && c === HEROI.c + 1) return [-0.09, 0, -0.04];
+  // quem está logo à frente segura mais baixo: não tampa a placa reacesa
+  if (l === HEROI.l - 1 && Math.abs(c - HEROI.c) <= 1) return [0, -0.14, 0];
+  return [0, 0, 0];
+};
 
 /** o que a câmera pode ver (o resto não é desenhado): o cone do quadro 9:16 com folga para o arco da câmera */
 export function visivel(c: number, l: number) {
@@ -101,7 +109,7 @@ export function heroiNoQuadro(f: number) {
     };
   }
   // a virada de volta: de perfil em `parceira`, abre de frente e a luz vem junto; depois respira
-  const luz = p01(f, MOMENTO.reacende, MOMENTO.reacende + 7) * (1 + 0.5 * (1 - p01(f, MOMENTO.reacende + 7, MOMENTO.reacende + 24)));
+  const luz = p01(f, MOMENTO.reacende, MOMENTO.reacende + 7) * (1 + 0.25 * (1 - p01(f, MOMENTO.reacende + 7, MOMENTO.reacende + 24)));
   return {
     ...base,
     giro: (Math.PI / 2) * (1 - GIRO_CHEGA(interpolate(f, [PLANO.parceira, MOMENTO.viraPlacaAte], [0, 1], clamp))),

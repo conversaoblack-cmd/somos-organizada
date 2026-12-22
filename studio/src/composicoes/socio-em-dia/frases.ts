@@ -17,8 +17,8 @@ export const FRASES: Frase[] = [
   {bloco: 'volta', linhas: ['Pagou no Pix,', 'a carteirinha e o desconto', '{voltam|azul} na hora.'], y: 403, ate: 549},
   // acesa de 563 a 620: "sistema." fica 1,2 s e a frase 2 s no quadro (roteirista r5)
   {bloco: 'sistema', linhas: ['Quem cobra', 'é o {sistema.|azul}'], y: Y, ate: 616},
-  {bloco: 'sistema', linhas: ['A diretoria continua', '{parceira|azul} do sócio.'], y: 355, ate: 691},
+  {bloco: 'sistema', linhas: ['A diretoria continua', '{parceira|azul} do sócio.'], y: 355, ate: 695},
   // o fechamento: a ação e a garantia, embaixo da marca
-  {bloco: 'cta', linhas: ['Cadastre sua', '{torcida|amarelo}', 'antes da temporada.'], y: 622, ate: 796, de: 723},
+  {bloco: 'cta', linhas: ['Cadastre sua', '{torcida|amarelo}', 'antes da temporada.'], y: 622, ate: 804, de: 731},
   {bloco: 'cta', linhas: ['Você só paga quando', 'estiver {no ar.|amarelo}'], y: 590, ate: 1100},
 ];

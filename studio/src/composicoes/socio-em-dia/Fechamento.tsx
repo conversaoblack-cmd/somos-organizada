@@ -16,7 +16,7 @@ import {MOMENTO} from './tempos';
 const LOGO = {x: 132, y: 276, tamanho: 156};
 const c = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 /** a ordem em que as placas chegam: de baixo para cima, como a virada */
-const ATRASO = [2, 4, 0, 1];
+const ATRASO = [1, 1.5, 0, 0.5];
 
 function quadradoDoLogo(i: number) {
   const vao = LOGO.tamanho * (4 / 40);
@@ -95,11 +95,13 @@ export const Fechamento: React.FC<{inicio: number; vao: number; raio: number; li
   const b = interpolate(f, [linkEntra, linkEntra + 12], [0, 1], {...c, easing: ENTRADA});
   // "no ar.": a casa acende atrás do texto (a onda do `mundo.ts`) e fica
   const acesa = interpolate(f, [MOMENTO.noArDe, MOMENTO.noArDe + 16, MOMENTO.noArDe + 40], [0, 1, 0.7], c);
+  // em "torcida" a arquibancada aparece; em "no ar." ela acende inteira
+  const torcida = interpolate(f, [752, 772], [0, 0.18], c);
   // o botão clareia uma vez, na palavra "ar": o convite, não um pisca
   const acende = interpolate(f, [pouso - 24, pouso - 14, pouso], [0, 1, 0.4], c);
   return (
     <AbsoluteFill style={{backgroundColor: COR.fundo}}>
-      <AbsoluteFill style={{opacity: fundo, filter: `blur(9px) brightness(${0.46 + 0.56 * acesa})`}}>
+      <AbsoluteFill style={{opacity: fundo, filter: `blur(9px) brightness(${0.46 + torcida + 0.4 * acesa})`}}>
         <MundoEmDia />
       </AbsoluteFill>
       {/* o véu atrás do texto: a arquibancada acende embaixo, nunca atrás do que se lê (H2) */}
