@@ -18,8 +18,10 @@ const L1 = 'Fala, parceiro…';
 const L2 = 'e a mensalidade?';
 const TEXTO = `${L1}\n${L2}`;
 const P = PLACA_RASCUNHO;
-const PX = 50;
-const MARGEM = 46;
+/** mesa r2: o texto maior e no meio da placa (a placa inteira é o lugar onde se escreve, não um campo no topo) */
+const PX = 66;
+const MARGEM = 56;
+const ALTURA_TEXTO = 2 * PX * 1.28;
 
 /** quantos caracteres estão escritos no quadro `f` (digitação humana: ritmo irregular e uma hesitação depois de "…") */
 function escritos(f: number) {
@@ -41,8 +43,9 @@ function escritos(f: number) {
 
 export const Rascunho: React.FC = () => {
   const f = useCurrentFrame();
-  // o escuro em volta: a arquibancada (por baixo, em `SocioEmDia`) some em 12 quadros
-  const escuro = interpolate(f, [PLANO.dor, PLANO.dor + 12], [0, 1], clamp);
+  // o escuro em volta: a arquibancada (por baixo, em `SocioEmDia`) baixa a ~18% em 12 quadros (a placa continua NA
+  // arquibancada: as vizinhas em silhueta) e some de vez quando a placa vira o vidro
+  const escuro = interpolate(f, [PLANO.dor, PLANO.dor + 12, MOMENTO.morphDe, MOMENTO.morphAte], [0, 0.82, 0.82, 1], clamp);
   // a placa vazia vira o vidro do celular (e clareia: o e-mail é a cena clara)
   const m = FIRME(interpolate(f, [MOMENTO.morphDe, MOMENTO.morphAte], [0, 1], clamp));
   const vidro = vidroNoQuadro(PLANO.lembrete);
@@ -78,7 +81,7 @@ export const Rascunho: React.FC = () => {
         style={{
           position: 'absolute',
           left: P.x + MARGEM,
-          top: P.y + 64,
+          top: P.y + (P.h - ALTURA_TEXTO) / 2 - 10,
           width: P.w - 2 * MARGEM,
           fontFamily: FONTE.corpo,
           fontWeight: 700,

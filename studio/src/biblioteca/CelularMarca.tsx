@@ -112,6 +112,8 @@ function materialTela() {
       centroC: {value: new THREE.Vector2(0.5, 0.5)},
       escalaC: {value: 1},
       opacidadeC: {value: 0},
+      revelaR: {value: -1},
+      revelaC: {value: new THREE.Vector2(0.5, 0.5)},
     },
     vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
     fragmentShader:
@@ -119,7 +121,7 @@ function materialTela() {
       ' uniform sampler2D mapaB; uniform float temMapaB; uniform float rolagemB; uniform float fixoB; uniform float fim; uniform float fimB;' +
       ' uniform float mistura; uniform float deslize; uniform float clarao; uniform vec3 corClarao; varying vec2 vUv;' +
       ' uniform sampler2D mapaC; uniform float temMapaC; uniform float rolagemC; uniform float fixoC;' +
-      ' uniform vec2 centroC; uniform float escalaC; uniform float opacidadeC;' +
+      ' uniform vec2 centroC; uniform float escalaC; uniform float opacidadeC; uniform float revelaR; uniform vec2 revelaC;' +
       // rolagem da página por baixo do cabeçalho fixo (fração da altura, a partir do topo); além do fim da captura: o fundo
       ' vec3 amostra(sampler2D m, float y, float rol, float fx, float fi){ if (y > fx) y += rol; y = min(y, fi);' +
       '  vec2 uv = y > 1.0 ? vec2(0.01, 0.0005) : vec2(vUv.x, 1.0 - y); return texture2D(m, uv).rgb; }' +
@@ -133,7 +135,15 @@ function materialTela() {
       '   float yc = q.y > fixoC ? q.y + rolagemC : q.y;' +
       '   if (q.x >= 0.0 && q.x <= 1.0 && yc >= 0.0 && yc <= 1.0) { vec4 s = texture2D(mapaC, vec2(q.x, 1.0 - yc));' +
       '    c = mix(c, s.rgb, s.a * opacidadeC); } }' +
-      '  c = mix(c, corClarao, clarao); gl_FragColor = vec4(c * brilho, 1.0); }',
+      // a revelação em círculo (a luz nasce de um ponto da tela e abre a tela B por dentro de um anel de luz): `clarao`
+      // vira a força do núcleo (antes de abrir) e do anel, nunca a tela inteira
+      '  float k = clarao;' +
+      '  if (revelaR > -0.5) { vec2 d = vec2(vUv.x - revelaC.x, (y - revelaC.y) * 2.1641); float r = length(d);' +
+      '   if (temMapaB > 0.5 && r < revelaR) c = amostra(mapaB, y, rolagemB, fixoB, fimB);' +
+      '   float aro = exp(-pow((r - revelaR) / 0.05, 2.0)) * step(0.001, revelaR);' +
+      '   float nucleo = exp(-pow(r / 0.24, 2.0)) * (1.0 - step(0.001, revelaR));' +
+      '   k = clarao * clamp(aro + nucleo, 0.0, 1.0); }' +
+      '  c = mix(c, corClarao, k); gl_FragColor = vec4(c * brilho, 1.0); }',
     toneMapped: false,
   });
 }
@@ -237,10 +247,15 @@ export type CelularMarcaProps = {
    * TELA (já rolada), `escala` em torno dele e `opacidade`. Ex.: o carimbo VENCIDA que chega e sai.
    */
   camada?: {src: string; rolagem?: number; fixo?: number; centro: {x: number; y: number}; escala?: number; opacidade?: number};
+  /**
+   * Revelação em círculo: a tela B (`fonteB`) aparece dentro de um círculo de `raio` (fração da LARGURA da tela) em torno
+   * de `centro` (px da tela), com um anel de luz `clarao` na borda (com raio 0: um brilho no ponto). Sem branquear a tela.
+   */
+  revela?: {centro: {x: number; y: number}; raio: number};
 };
 
 /** O aparelho (objeto da cena). Use dentro de <PalcoMarca>. */
-export const CelularMarca: React.FC<CelularMarcaProps> = ({fonte, posicao = [0, 0, 0], rotacao = [0, 0, 0], brilhoTela = 1, vidro = 0.07, rolagem = 0, fixo = 0, fim, fonteB, mistura = 0, deslize = 0, clarao = 0, corClarao = [1, 1, 1], camada}) => {
+export const CelularMarca: React.FC<CelularMarcaProps> = ({fonte, posicao = [0, 0, 0], rotacao = [0, 0, 0], brilhoTela = 1, vidro = 0.07, rolagem = 0, fixo = 0, fim, fonteB, mistura = 0, deslize = 0, clarao = 0, corClarao = [1, 1, 1], camada, revela}) => {
   const {corpoL, corpoA, corpoP, telaL, telaA} = CELULAR;
   const geo = useMemo(() => {
     const bisel = 0.045;
@@ -279,6 +294,8 @@ export const CelularMarca: React.FC<CelularMarcaProps> = ({fonte, posicao = [0, 
   if (camada) mat.uniforms.centroC.value.set(camada.centro.x / TELA_LARGURA_PX, camada.centro.y / TELA_ALTURA_PX);
   mat.uniforms.escalaC.value = camada?.escala ?? 1;
   mat.uniforms.opacidadeC.value = camada?.opacidade ?? 0;
+  mat.uniforms.revelaR.value = revela ? revela.raio : -1;
+  if (revela) mat.uniforms.revelaC.value.set(revela.centro.x / TELA_LARGURA_PX, revela.centro.y / TELA_ALTURA_PX);
 
   const zFrente = corpoP / 2 + 0.001;
   const telaCom = (t: THREE.Texture | null, tB: THREE.Texture | null, tC: THREE.Texture | null) => {

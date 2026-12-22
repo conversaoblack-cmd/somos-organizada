@@ -1,0 +1,115 @@
+{
+  "avaliador": "produto-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Nenhum veto: todas as telas são reais (prints e gravações com origem e commit), o caminho atraso → aba Mensalidade → Pix → carteirinha → compra liberada existe e está na ordem certa, e nada 'Comunicável: Não' aparece. Para chegar a 9 faltam: (1) o toque real em 'Sou sócio' nas duas compras (hoje os avisos já chegam prontos); (2) nenhum quadro com o carimbo VENCIDA sobre o selo ATIVO e a validade 21/01/2027; (3) o e-mail com o cabeçalho da torcida (escudo + GUARDA VIOLETA); (4) a aba Mensalidade termina no card 'Mensalidade vencida', antes do Histórico ('Adesão 19/11/2026' desmente 'Sócio desde dez/2026').",
+  "evidencias_usadas": [
+    "auditoria-visual/rodada-2/pacote.md",
+    "auditoria-visual/rodada-2/qc.json",
+    "auditoria-visual/rodada-2/evidencias/folha-previa-4b-a-cada-3-quadros.png",
+    "auditoria-visual/rodada-2/evidencias/folha-peca-0-684.png",
+    "auditoria-visual/rodada-2/evidencias/folha-gancho-rascunho-lembrete.png",
+    "auditoria-visual/rodada-2/evidencias/folha-email-carimbo-compra.png",
+    "auditoria-visual/rodada-2/evidencias/folha-sistema-placa-onda.png",
+    "auditoria-visual/rodada-2/evidencias/sf-a-gancho.png",
+    "auditoria-visual/rodada-2/evidencias/sf-b-rascunho.png",
+    "auditoria-visual/rodada-2/evidencias/sf-c-vencida.png",
+    "auditoria-visual/rodada-2/evidencias/sf-c-vencida-zona.png",
+    "auditoria-visual/rodada-2/evidencias/sf-d-onda.png",
+    "studio/auditoria/rubrica-visual.md",
+    "studio/auditoria/rubrica.md",
+    "studio/auditoria/criterios-visual.json",
+    "02-direcao-de-arte.md",
+    "03-copy.md",
+    "studio/public/socio-em-dia/telas/LEIA.md",
+    "studio/public/socio-em-dia/telas/socio-em-dia-vespera-origem.json",
+    "studio/public/socio-em-dia/telas/carteirinha-vencida.png",
+    "studio/public/socio-em-dia/telas/carteirinha-voltou.png",
+    "studio/public/socio-em-dia/telas/carteirinha-em-dia-vespera.png",
+    "studio/public/socio-em-dia/telas/mensalidade-vencida.png",
+    "studio/public/socio-em-dia/telas/email-renovacao-hoje.png",
+    "studio/src/composicoes/socio-em-dia/Produto.tsx",
+    "studio/src/composicoes/socio-em-dia/telas.ts",
+    "web/src/modulos/conta/Carteirinha.tsx (CARIMBO l.45-52, frente l.200-269: carimbo só existe com situação vencida; conteúdo em grayscale .85 / opacity .7 quando não está em dia)",
+    "web/src/modulos/conta/Assinatura.tsx (l.233-242: 'Mensalidade vencida', 'Pagar no Pix · R$ ...')",
+    "web/src/modulos/publico/PaginaPedido.tsx (l.30-71 e 393-410: a tela do Pix vira 'Pagamento confirmado!' sozinha, por listener; depois 'Ver minha carteirinha')",
+    "web/src/hooks/dados.ts (useDocumento = onSnapshot)",
+    "functions/src/email/modelos.ts (l.233-243: texto do lembrete 'vence hoje')"
+  ],
+  "notas": {"mockups": 8.5, "animacao": 8.0, "fidelidade_visual": 9.0},
+  "justificativa": {
+    "mockups": {
+      "natureza": "execucao",
+      "texto": "Todas as telas são do produto real: prints a 3× da Guarda Violeta com origem e commit (socio-em-dia-vespera-origem.json: commit 9e2b932, faixa 'Ambiente de teste' e botão de ajuda ocultos, console sem erros). Conferi no código: carteirinha vencida = mesmo cartão roxo com o conteúdo dessaturado e o carimbo 'Vencida' (Carteirinha.tsx l.219 e 262-268), igual ao sf-c; 'Mensalidade vencida / Pagar no Pix · R$ 33,00' (Assinatura.tsx l.233-242); o texto do e-mail bate com emailRenovacaoPix (modelos.ts l.233-243). O celular 3D com giro de poucos graus e a macro sem moldura são críveis; as provas principais chegam a ≥ 40 px (pelo Produto.tsx: aviso da compra com k 1,10–1,15 ≈ 46 px; 'Mensalidade vencida' com k 0,86 ≈ 46 px; título do e-mail com k 0,6 ≈ 48 px). O rodapé 'Somos Organizada' não entra (fim de página), e a faixa de teste não aparece.",
+      "por_que_nao_e_10": "(a) O e-mail entra cortado em rolagem 380 (telas.ts l.18): some o cabeçalho com o escudo e 'GUARDA VIOLETA', e sem remetente nem app de e-mail a cena clara não se lê como e-mail que a torcida mandou; (b) a aba Mensalidade vai até fim 2050 e mostra o Histórico 'Adesão · Pix 19/11/2026' (com o 'Pago' verde e 'Cancelar renovação'), que contradiz 'Sócio desde dez/2026' da carteirinha (artefato da semente, não bug do produto); (c) a câmera desce até 'Vencimento 19/12/2026' do e-mail, mas com k 0,74 esse texto fica em ~30 px, abaixo dos 40 px."
+    },
+    "animacao": {
+      "natureza": "execucao",
+      "texto": "O caminho é animado com estados reais: o rascunho digita e apaga; o carimbo é a camada recortada do próprio print (bate grande e assenta; na volta descola e some); o toque de dedo cai em 'Pagar no Pix' e some antes de a página andar (q430–q442; o escorregão da r1 para 'Pagar com cartão' foi corrigido); o Pix sobe da aba Mensalidade, que é exatamente para onde o aviso da compra manda ('Regularize a mensalidade na sua conta'). O espelho 4a/4b no mesmo enquadre mostra só o que o produto muda. Nenhuma transição inventa toast, modal ou número.",
+      "por_que_nao_e_10": "Nas duas compras (q384–q427 'pausa' e q505–q553 'voltam') o aviso já chega pronto com a página que sobe: falta a ação que o provoca, o toque em 'Sou sócio', que está gravado (socio-vencida.webm 25,9 s; socio-paga-pix.webm perto de 38 s). É o momento de 'animar o caminho' (o sócio tenta o preço de sócio, é negado; paga, tenta de novo e passa), e hoje é um cartaz. Além disso: por ~0,3 s (q478–q487) aparece o carimbo VENCIDA sobre o selo ATIVO e 'válida até 21/01/2027', estado que o produto nunca mostra (o carimbo só existe com situação vencida, Carteirinha.tsx l.262), e o mesmo acontece em sentido inverso em q352–q356. A confirmação ('Pagamento confirmado!', que o produto mostra sozinho) fica de fora: o clarão do QR sugere que pagar é a própria tela virar luz."
+    },
+    "fidelidade_visual": {
+      "natureza": "execucao",
+      "texto": "Nada na tela desmente a fala nem o produto: 'vence' = carimbo e selo reais com validade 19/12/2026; 'pausa' = checkout real negando o preço de sócio (SOU SÓCIO R$ 120,00 marcado e total R$ 165,00 no preço público); 'voltam na hora' = ATIVO até 21/01/2027 + 'Preço de sócio liberado' (total R$ 132,00). Datas coerentes entre e-mail (vence hoje 19/12), carteirinha da véspera (ATIVO até 19/12) e a vencida. Marca: azul #2E6BFF no mundo, cinza #20242D = atrasou, sem verde fora da tela (o verde do ATIVO e do 'Pago' fica dentro do print), Archivo na frase. A coerência é boa: o 'cinza' da placa apagada é o mesmo sentido do conteúdo dessaturado que o produto dá à carteirinha vencida. Nada de Fúria Jovem, nada de tela fora do produto, nenhum recurso 'Comunicável: Não'.",
+      "por_que_nao_e_10": "Detalhes de baixa gravidade: o estado híbrido VENCIDA + ATIVO (q478–q487); 'Adesão 19/11/2026' × 'Sócio desde dez/2026' na mesma peça; e a semântica de cor em 'Quem cobra é o sistema' (q588–q606): a tela do celular apaga para o cinza de 'atrasou' justo sob a palavra 'sistema', antes de a placa reacender, e por ~0,6 s pode ser lido como 'o sistema apaga o sócio', que é a leitura fria de 'sistema' que a copy pede para evitar."
+    }
+  },
+  "pontos_fortes": [
+    "As telas são todas reais e conferem com o código: carimbo 'Vencida' e conteúdo dessaturado (Carteirinha.tsx l.219, 262), 'Mensalidade vencida / Pagar no Pix · R$ 33,00' (Assinatura.tsx l.233-242), e-mail 'vence hoje' (modelos.ts l.233-243), 'Sua associação não está em dia' e 'Preço de sócio liberado' gravados do checkout.",
+    "O caminho da volta é o que o produto permite e na ordem certa: o aviso da compra manda regularizar na conta → a aba Mensalidade → o Pix → a carteirinha ATIVO → a compra liberada.",
+    "O espelho 4a/4b no mesmo enquadre, com o carimbo como camada recortada do print real: o espectador vê só o que muda no produto.",
+    "A r1 foi corrigida: o toque não escorrega mais para 'Pagar com cartão', a lista de benefícios com ✓ saiu, o rodapé com a marca não entra e as provas chegam a ~46 px.",
+    "Sem faixa de teste, sem cabeçalho com e-mail, sem 'Bem-vindo!' da renovação: as dívidas do produto ficaram fora do quadro."
+  ],
+  "problemas": [
+    {
+      "descricao": "As duas compras chegam com o aviso já pronto ('Sua associação não está em dia' / 'Preço de sócio liberado'). Falta a ação real que provoca o aviso, o toque em 'Sou sócio', que está gravado; a prova vira cartaz em vez de caminho.",
+      "gravidade": "media",
+      "criterio": "animacao",
+      "evidencia": "folha-email-carimbo-compra q388–q396; folha-previa q424–q427 e q505–q520; LEIA.md (toque 'Sou sócio' em 25,9 s de socio-vencida.webm; 'Preço de sócio liberado' perto de 38–40 s de socio-paga-pix.webm)",
+      "correcao": "Em telas.ts, acrescente as páginas compraAntes e compraLiberadaAntes: o quadro da -nitida.webm logo ANTES do toque em 'Sou sócio' (socio-vencida-nitida 25,6 s; socio-paga-pix-nitida, o instante do toque em socio-paga-pix-marcas.json menos 0,3 s). Em Produto.tsx: a página sobe com compraAntes; ToqueDedo em 'Sou sócio' (PONTO.souSocio, medido na captura) 10 quadros depois; no toque, mistura compraAntes → compraPausada em 4 quadros (o aviso surge); a câmera só entra no aviso depois disso (k 1,10). Repita igual em 4b com compraLiberada. Custo ≈ 0,35 s por cena, dentro do que cada frase já dura (1,6 s em 'pausa', 1,2 s em 'voltam na hora')."
+    },
+    {
+      "descricao": "Estado que o produto não mostra: o carimbo VENCIDA sobre o selo ATIVO e 'válida até 21/01/2027' (na saída) e sobre o ATIVO de 19/12 (na chegada). No produto, o carimbo só existe com a situação vencida.",
+      "gravidade": "baixa",
+      "criterio": "fidelidade_visual",
+      "evidencia": "folha-previa q478, q481, q484 (VENCIDA + ATIVO + 21/01/2027); folha-email-carimbo-compra q352–q356; Carteirinha.tsx l.262-268",
+      "correcao": "Produto.tsx, saída do carimbo (l.60-67): o carimbo descola PRIMEIRO, com descola = p01(f, carimboSaiDe, carimboSaiDe + 6) e opacidade 1 − descola², e a mistura vencida → voltou só começa quando a opacidade passa de 0,15, de carimboSaiDe + 5 a carimboSaiDe + 9. Na chegada (l.42-49), a mistura vespera → vencida vai de carimboDe + 1 a carimboDe + 5, junto com o 'bate', e não mais de +5 a carimboAte + 2. Assim nenhum quadro mostra carimbo e ATIVO juntos."
+    },
+    {
+      "descricao": "O e-mail entra sem o cabeçalho da torcida (rolagem 380 corta o escudo e 'GUARDA VIOLETA'). Sem remetente e sem app de e-mail, a cena clara não se lê como e-mail que a torcida manda sozinha; no mudo pode ser lida como uma tela do app.",
+      "gravidade": "baixa",
+      "criterio": "mockups",
+      "evidencia": "folha-gancho-rascunho-lembrete q220–q232; folha-email-carimbo-compra q236–q300 (topo do vidro = 'VENCE HOJE' com uma linha roxa); telas.ts l.18",
+      "correcao": "telas.ts: PAGINA.email.rolagem 380 → 60 (a faixa roxa com o escudo entra inteira logo abaixo da frase, topo do vidro em y 510) e PONTO.dataEmail.y = 1164 − 60. Em Produto.tsx, mantenha topo(TOPO, 0,6) até MOMENTO.emailDe: o primeiro meio segundo mostra quem mandou, depois a câmera desce para o título e a data."
+    },
+    {
+      "descricao": "A aba Mensalidade mostra o Histórico 'Adesão · Pix 19/11/2026, 21:08' com 'Pago' verde e 'Cancelar renovação'. A data contradiz 'Sócio desde dez/2026' da carteirinha na mesma peça (semente com criadoEm de dezembro e pagamento retroativo; não é bug do produto). 'Cancelar renovação' é um convite que não precisa estar no quadro.",
+      "gravidade": "baixa",
+      "criterio": "mockups",
+      "evidencia": "folha-previa q430–q445; folha-peca q432, q444; mensalidade-vencida.png y 1300–1920",
+      "correcao": "telas.ts: PAGINA.aviso.fim 2050 → 1265 (a página acaba no fim do card 'Mensalidade vencida', y 1239 na captura, e repete o vazio). Alternativa: na semente, criadoEm do Bruno = 19/11/2026 e regravar as 4 carteirinhas, para 'Sócio desde nov/2026'."
+    },
+    {
+      "descricao": "Em 'Quem cobra é o sistema.', a tela do celular apaga para o cinza de 'atrasou' e fica cinza por ~0,6 s sob a palavra 'sistema', antes de a placa reacender. A semântica da peça (cinza = sócio apagado) junta 'sistema' com 'apagar': é a leitura fria de 'sistema' que a copy manda evitar.",
+      "gravidade": "baixa",
+      "criterio": "fidelidade_visual",
+      "evidencia": "folha-sistema-placa-onda q588–q606; 03-copy.md ('Sistema' = gíria para polícia/Estado; nada de imagem fria)",
+      "correcao": "Produto.tsx/tempos.ts: comece MOMENTO.telaApagaDe depois que a frase 'Quem cobra é o sistema.' sai (≈ q604) e reacenda a placa em ≤ 6 quadros (telaApagaAte = telaApagaDe + 4, reacende em +6). Ou troque o corClarao do fim de CINZA_PLACA para o azul #2E6BFF a 60%, para o celular virar a placa já acesa e a onda nascer dela."
+    },
+    {
+      "descricao": "A confirmação do pagamento some da montagem: depois do QR vem um clarão e a carteirinha. O produto mostra 'Pagamento confirmado!' sozinho (listener na página do pedido), e essa é a prova visual de 'na hora'.",
+      "gravidade": "baixa",
+      "criterio": "animacao",
+      "evidencia": "folha-previa q457–q469; PaginaPedido.tsx l.71 e 393-410; pix-pagamento-confirmado.png existe",
+      "correcao": "Opcional: no branco do clarão (MOMENTO.claraoSegura), passe 8 quadros por pix-pagamento-confirmado.png só com o título 'Pagamento confirmado!' (o 'Bem-vindo!' da renovação fica fora: fim logo abaixo do título) e daí para a carteirinha. Se o tempo de 'voltam' não comportar, mantenha como está."
+    }
+  ],
+  "riscos": [
+    "'Aguardando pagamento · expira em 167h 59min' (q448–q457) é real, mas estranho para um Pix de mensalidade; em ~30 px quase não se lê, e não vale a pena aumentar.",
+    "A 'página que sobe' liga telas que no produto são páginas diferentes (e-mail → carteirinha; carteirinha → compra). É convenção de montagem e não mente, mas não use o mesmo recurso para sugerir que o botão do e-mail abre a carteirinha.",
+    "Se a voz alongar 'voltam na hora', a câmera entra no 'Preço de sócio liberado' com k 1,15 e segura: confira de novo no render final que o 'Continuar' roxo não entra como CTA falso do vídeo.",
+    "Nenhum bug do produto apareceu (as divergências vêm da semente e da montagem); nada a anotar em dividas-do-produto.md por causa desta rodada."
+  ],
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

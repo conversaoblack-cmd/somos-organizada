@@ -1,0 +1,147 @@
+{
+  "avaliador": "roteirista",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Sem veto: o gancho não promete o que a peça não entrega, e nenhum texto de cena some antes do orçamento de leitura (palavras × 0,3 + 0,5 s), com os tempos provisórios. Condição para chegar ao 9: (1) o clarão do QR fica dentro do vidro e vira o quadrado da carteirinha, sem quadro inteiro branco; (2) em 'sistema.' a tela não passa pelo cinza do 'atrasou'; (3) a onda lê como anel, com a placa reacesa como herói até 'parceira'; (4) no 4b, a carteirinha ATIVA fica limpa pelo menos o tempo da VENCIDA, menos 0,2 s.",
+  "evidencias_usadas": [
+    "rodada-2/pacote.md",
+    "rodada-2/evidencias/sf-a-gancho.png",
+    "rodada-2/evidencias/sf-a-gancho-zona.png",
+    "rodada-2/evidencias/sf-b-rascunho.png",
+    "rodada-2/evidencias/sf-b-rascunho-zona.png",
+    "rodada-2/evidencias/sf-c-vencida.png",
+    "rodada-2/evidencias/sf-c-vencida-zona.png",
+    "rodada-2/evidencias/sf-d-onda.png",
+    "rodada-2/evidencias/sf-d-onda-zona.png",
+    "rodada-2/evidencias/folha-peca-0-684.png",
+    "rodada-2/evidencias/folha-gancho-rascunho-lembrete.png",
+    "rodada-2/evidencias/folha-email-carimbo-compra.png",
+    "rodada-2/evidencias/folha-previa-4b-a-cada-3-quadros.png",
+    "rodada-2/evidencias/folha-sistema-placa-onda.png",
+    "rodada-2/qc.json",
+    "studio/auditoria/rubrica-visual.md",
+    "studio/auditoria/rubrica.md",
+    "studio/auditoria/criterios-visual.json",
+    "campanhas/2026-12-21-socio-em-dia/02-direcao-de-arte.md",
+    "campanhas/2026-12-21-socio-em-dia/03-copy.md",
+    "studio/docs/jurisprudencia-do-dono.md",
+    "campanhas/2026-12-20-socios/referencia-editorial.md",
+    "studio/marca/marca.md",
+    "studio/.claude/skills/somos-direcao-reels/SKILL.md",
+    "src/composicoes/socio-em-dia/LegendaFrase.tsx (para confirmar que a entrada palavra por palavra é a do componente aprovado da Sócios, e o SAI de 6 quadros)",
+    "src/composicoes/socio-em-dia/frases.ts (para confirmar estilo e janela de cada frase)",
+    "src/composicoes/socio-em-dia/tempos.ts (para medir as seguras em quadros: digitação, VENCIDA, QR, clarão, ATIVA, tela apaga, onda)",
+    "src/composicoes/socio-em-dia/Produto.tsx e telas.ts (só busca de texto, para tentar achar a origem dos filetes brancos; não achei)"
+  ],
+  "notas": {"composicao": 8.0, "tipografia": 9.0, "ritmo": 8.0, "animacao": 7.5},
+  "justificativa": {
+    "composicao": {
+      "natureza": "execucao",
+      "texto": "A gramática está certa e é constante: frase em cima (y 385/405, dentro de x 120–960), herói embaixo, nada essencial abaixo de y 1250, fundo #070A12 quieto nas cenas de produto. Em quase toda a folha dá para apontar o herói em 1 s: a placa cinza (sf-a), o rascunho (sf-b), o carimbo (sf-c), o aviso, o QR, o 'Preço de sócio liberado'. Melhorou muito em relação à rodada 1 (provas legíveis, nada de chips sobrepostos, rodapé fora). O que trava: o fim do bloco 5 (21,1–22,3 s, sf-d) fica sem herói: a placa reacesa some no recuo e o campo inteiro tem o mesmo azul claro. É justamente o quadro que fecha a imagem-conceito.",
+      "por_que_nao_e_10": "Um problema médio (21,1–22,3 s sem herói, H1) e quatro baixos: o rascunho fica no canto de cima de uma placa 3/4 vazia; os filetes brancos na borda direita da carteirinha são o ponto mais claro do sf-c; a placa azul da frente no sf-a é o maior e mais claro objeto do quadro; e o cabeçalho fantasma do cartão aparece por baixo de 'vence.'."
+    },
+    "tipografia": {
+      "natureza": "execucao",
+      "texto": "É a LegendaFrase aprovada: frase inteira, cada palavra chega com a voz (foco que chega, sem pulo) e sai junta. Archivo 700 a 64 px + UMA palavra em Archivo Black (até 136 px), halo escuro sem caixa e posição constante. Os destaques seguem a copy: brancos na dor ('atrasou', 'cobrar?', 'pior', 'vence.', 'pausa.') e azuis na solução ('sozinho', 'voltam', 'sistema.', 'parceira'). A semântica é coerente e tem precedente no estilo 'branco' do componente aprovado. O rascunho (Archivo 700, ~60 px, cinza claro) fica menor que a palavra destacada, como pede a direção.",
+      "por_que_nao_e_10": "Só detalhes baixos: em q312 (10,40 s) 'Atrasou,' branco fica ~4 quadros sobre o bloco cinza-claro do fim do e-mail; a frase de 3 linhas e 11 palavras do 4b empurra o herói para baixo (a copy é aprovada, mas o quadro paga); 'voltam' em #2E6BFF encosta no roxo da tela e se distingue menos do app que o branco; os destaques de dor só por tamanho, sem cor (a referência diz 'cor e tamanho')."
+    },
+    "ritmo": {
+      "natureza": "hipotese",
+      "texto": "O ritmo de luz funciona: escuro → claro (e-mail) → escuro (carteirinha) → claro (QR) → escuro (arquibancada). O respiro antes de 'Pagou' existe (aviso parado). As frases cumprem o orçamento de leitura nos tempos provisórios (o gancho: 59→130 = 2,37 s para 6 palavras). O problema é a distribuição do bloco 4b, onde está o resultado: são 5 telas em ~3 s (toque → QR → clarão → carteirinha → compra). O QR fica parado ~0,2 s (452–458) e a carteirinha ATIVA, limpa, só ~0,47 s (490–504), enquanto a VENCIDA teve ~1,0 s (354–382). O problema ganha o dobro da segura do resultado. Junto com uma frase de 11 palavras sendo montada, o mudo pede demais exatamente no payoff.",
+      "por_que_nao_e_10": "Um problema médio (assimetria e densidade do 4b) e dois baixos: a pergunta do gancho fica inteira só ~0,6 s antes de sair (108→124+6), e 'O desconto' entra (366) 0,5 s antes de a compra subir (382), com o texto falando de desconto sobre a carteirinha.",
+      "metrica_que_confirma": "Curva de retenção do post: queda entre 14 e 19 s (bloco 4b) acima da queda média por segundo do vídeo derruba a nota; retenção média ≥ a da Sócios e replays concentrados em 14–18 s confirmam. Taxa de pulo e retenção nos 3 s medem o gancho, não esta nota."
+    },
+    "animacao": {
+      "natureza": "execucao",
+      "texto": "Aqui está o melhor da peça: ela anima o caminho, não a palavra. A placa apaga de dentro em 'atrasou'. O rascunho é digitado e apagado letra por letra em 'pior'. O carimbo VENCIDA bate em 'vence' (346–354) e a cor cai por baixo, e na volta a cor volta e ele descola. O toque real em 'Pagar no Pix' tem a bolinha sumindo antes de a página andar, e a página sobe como costura. Tudo isso é ação real com função. Três decisões ainda contradizem o sentido ou a lei do estúdio: o clarão vira um quadro inteiro branco; em 'sistema.' a tela se apaga para o cinza do 'atrasou'; e a onda, que é o payoff da imagem-conceito, não se lê em anel com a câmera recuando ao mesmo tempo.",
+      "por_que_nao_e_10": "Três problemas médios (flash branco de quadro inteiro, cinza na palavra da virada, onda ilegível e competindo com o recuo) e um baixo (a digitação a ~38 caracteres/s, sem a hesitação do 'devagar' da direção)."
+    }
+  },
+  "pontos_fortes": [
+    "Carimbo VENCIDA como camada do próprio print: bate em 'vence' e, na volta, descola. A mudança de estado é mostrada pelo que muda (regra editorial 1) e é o momento mais 'só da Somos' da peça.",
+    "O rascunho na placa ('Fala, parceiro… e a mensalidade?', digitado e apagado em 'pior') transforma a objeção em objeto sem cair no WhatsApp.",
+    "A frase fica sempre em cima e o herói embaixo. As provas agora aparecem grandes ('Sua associação não está em dia', 'Preço de sócio liberado').",
+    "Continuidade real: a placa vira o vidro do celular (q212–q232), a página sobe como costura, o celular recua até virar a placa e o único corte seco cai no respiro.",
+    "A placa reacesa entre 20,27 e 20,93 s é um herói nítido: mais clara que as vizinhas, no centro."
+  ],
+  "problemas": [
+    {
+      "descricao": "Clarão do QR vira quadro inteiro branco por ~0,3 s (o 'flash branco' que a somos-direcao-reels §1 e §6.10 manda não usar). Durante ele não há herói, e o QR, que prova o Pix, some no branco.",
+      "gravidade": "media",
+      "criterio": "animacao",
+      "evidencia": "folha-previa-4b q460–q469 (15,33–15,63 s); tempos.ts claraoDe 458, claraoPico 463, claraoAte 471",
+      "correcao": "Manter a luz dentro do vidro. De 458 a 471, o QR escala de 1 para 1,5, a área branca fica limitada à tela do aparelho e o halo fora dele tem raio ≤ 120 px e opacidade ≤ 0,5 (luminância média do quadro no pico ≤ ~150 de 255). O quadrado do QR vira o quadrado 'BA' da carteirinha (match de forma: o centro do QR desliza até telas.carteirinha {x 585, y 640} entre 463 e 471) e a carteirinha nasce desse quadrado, não de uma tela branca."
+    },
+    {
+      "descricao": "Na palavra da virada ('Quem cobra é o sistema.') a tela do celular apaga para o cinza #20242D, que nesta peça é a cor do 'atrasou'. No mudo, o que se lê é 'o sistema desligou' bem quando a frase diz que ele é quem cobra.",
+      "gravidade": "media",
+      "criterio": "animacao",
+      "evidencia": "folha-sistema-placa-onda q588–q604 (19,6–20,13 s); tempos.ts telaApagaDe 586, telaApagaAte 596 com 'sistema.'@588",
+      "correcao": "De 586 a 600, a tela vai direto ao azul aceso: a imagem da tela cruza para #2E6BFF com brilho 1,6 (a luz da tela vira a luz da placa) e em 606 sobe ao pico (2× as vizinhas), sem passar pelo cinza. Se a mesa preferir manter o 'reacender' a partir do cinza, apague só depois de a frase sair: telaApagaDe 602, telaApagaAte 606, reacende 609 (em 'A')."
+    },
+    {
+      "descricao": "A onda não se lê como anel e a placa reacesa se perde: a câmera recua forte entre ~20,9 e 21,6 s enquanto a onda corre, base e crista são o mesmo azul claro, e de 21,1 a 22,3 s o quadro é um campo uniforme de placas sem herói (H1). O payoff da imagem-conceito ('a onda passa por cima dela') não aparece no still nem na folha a cada 4 quadros.",
+      "gravidade": "media",
+      "criterio": "composicao",
+      "evidencia": "sf-d-onda.png (q640, nenhuma placa se destaca); folha-sistema-placa-onda q632–q668; tempos.ts ondaDe 626, ondaEspalha 40, 'parceira'@646",
+      "correcao": "(a) Segurar o enquadre até 'parceira' (646) com a placa reacesa ≥ 12% da largura do quadro (≈ 130 px) no centro e recuar só de 646 a 680. (b) De 610 a 626, baixar as vizinhas para ~55% do brilho, para a crista (brilho 2,1) ter para onde subir, com largura de 1 a 2 placas, em anel saindo da placa. (c) Fazer da onda uma 'ola': cada placa sobe 12% da altura e inclina ~10° em rotateX quando o anel passa, um gesto físico da arquibancada que se lê no mudo. (d) A placa reacesa fica marcada até o fim (erguida e com brilho 1,4)."
+    },
+    {
+      "descricao": "No 4b o resultado ganha menos tempo que o problema: a VENCIDA fica limpa ~1,0 s, a ATIVA ~0,47 s, e o QR fica parado ~0,2 s. São 5 telas em ~3 s, com uma frase de 11 palavras sendo montada por cima.",
+      "gravidade": "media",
+      "criterio": "ritmo",
+      "evidencia": "folha-previa-4b q448–q457 (QR), q490–q502 (ATIVA limpa); tempos.ts pixAte 452, claraoDe 458, carimboSaiAte 490, compraVoltaDe 504; VENCIDA carimboAte 354 → compraVenceDe 382",
+      "correcao": "Redistribuir 430–552 sem mudar a voz: toque em 433 (a bolinha já entra no corte de 430), Pix sobe 440–448, QR parado 448–462 (0,47 s), clarão 462–474, vencida limpa 474–478, carimbo sai 478–488, ATIVA limpa 488–512 (0,8 s), página sobe 512–522 (chega em 'voltam'@517) e 'Preço de sócio liberado' fica parado de 522 a 552 (1,0 s)."
+    },
+    {
+      "descricao": "O rascunho fica no canto de cima da placa (texto em y ≈ 710–820, numa placa de y 640 a 1520): 3/4 da placa ficam vazios e o herói fica pequeno dentro do próprio objeto. A direção pede o texto no meio, em y ≈ 900.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-b-rascunho.png (q172)",
+      "correcao": "Centrar o bloco do rascunho em y ≈ 900 (padding-top da placa ≈ 230 px, alinhado à esquerda dentro de um bloco centrado) ou encurtar a placa no enquadre para y 640–1240, com o texto no terço de cima e o cursor visível dentro de y ≤ 1240."
+    },
+    {
+      "descricao": "A digitação vai a ~38 caracteres/s (33 caracteres em 26 quadros) e sem pausa. A direção pede 'devagar'. O que conta a história é a hesitação de quem não quer cobrar.",
+      "gravidade": "baixa",
+      "criterio": "animacao",
+      "evidencia": "folha-gancho-rascunho-lembrete q132–q160; tempos.ts digitaDe 130, digitaAte 156",
+      "correcao": "Mesma janela, com hesitação: 'Fala, parceiro…' de 128 a 142, cursor piscando parado de 142 a 150, 'e a mensalidade?' de 150 a 164, segura inteiro de 164 a 174 e apaga de 174 a 200 (em 'pior'@170)."
+    },
+    {
+      "descricao": "Dois filetes brancos verticais na borda direita do cartão (x ≈ 950–990, y 300–1760) são o elemento mais claro do quadro e disputam com o carimbo.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-c-vencida.png (q364); presentes em toda a carteirinha na folha-email-carimbo-compra e na folha-previa-4b",
+      "correcao": "Conferir a origem (não achei no Produto.tsx). Se for reflexo ou borda do aparelho, opacidade ≤ 0,3. Se for do print, deslocar o centro da câmera +40 px em x com k 1,15, para os filetes saírem do quadro sem cortar o carimbo."
+    },
+    {
+      "descricao": "'Atrasou,' em branco entra sobre o bloco cinza-claro do fim do e-mail e fica ilegível por ~4 quadros.",
+      "gravidade": "baixa",
+      "criterio": "tipografia",
+      "evidencia": "folha-peca q312 (10,40 s); folha-email-carimbo-compra q312",
+      "correcao": "Manter o céu escuro do topo ativo durante a subida da página (304–316, opacidade ≥ 0,85 até y 560), ou fazer a página da carteirinha cobrir o topo antes de 'Atrasou,'@310 − 2 (vence: 300–308)."
+    },
+    {
+      "descricao": "A placa azul da frente no gancho (x 240–720, y 1340–1920) é o maior e mais claro objeto do quadro e fica logo abaixo da placa cinza, puxando o olho para fora da zona.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-a-gancho.png (q118)",
+      "correcao": "Na fileira da frente: brilho 0,7 e desfoque de profundidade de ~8 px, para a maior diferença de contraste ficar entre a placa cinza e as duas vizinhas imediatas."
+    },
+    {
+      "descricao": "'O desconto' entra sobre a carteirinha vencida 0,5 s antes de a compra subir, com o texto e a imagem falando de coisas diferentes.",
+      "gravidade": "baixa",
+      "criterio": "ritmo",
+      "evidencia": "folha-email-carimbo-compra q372–q384; frases.ts de 366; tempos.ts compraVenceDe 382",
+      "correcao": "Começar a subida da página em 'desconto'@370 (compraVenceDe 370, compraVenceAte 382). A VENCIDA continua com ~0,5 s limpa depois de assentar (354–370); se a mesa preferir a segura longa, aceitar o descasamento como está."
+    }
+  ],
+  "riscos": [
+    "Com a voz real, o bloco 'volta' pode ficar mais curto que os 4,0 s provisórios: aí o 4b, já denso, perde mais segura no resultado. Refazer a redistribuição a partir do take, nunca acelerando.",
+    "O clarão branco de quadro inteiro entre dois quadros roxo-escuros é um pico de luz isolado. Não chega a ser risco fotossensível (um só), mas no feed escuro pesa como 'flash'.",
+    "Se a onda continuar ilegível, o fechamento perde a prova visual de 'continua parceira' e a frase fica sozinha sobre um campo de placas, que lê como textura.",
+    "Destaques de dor só em branco grande: se o dono cobrar 'cor e tamanho' literalmente, vira retrabalho de tipografia em 5 frases."
+  ],
+  "argumento_contra": "Estou sendo duro demais na animação. A própria referência do dono abre com 'a tela branca vira o fundo da cena seguinte', e a regra editorial 4 pede a cena clara na virada: o clarão é ritmo de luz, não enfeite. O cinza em 'sistema.' foi a resposta direta à rodada 1 ('a placa nunca era vista reacendendo'), e sem ele o reacender pode voltar a não aparecer. A onda pode estar lá e só não aparecer numa folha a cada 4 quadros. Se for assim, a animação estaria perto de 8,5 e a composição perto de 8,5.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

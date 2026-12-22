@@ -1,0 +1,155 @@
+{
+  "avaliador": "marketing-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Não vai ao dono antes de corrigir: (1) a frase de cena por cima de conteúdo fantasma do app nas cenas de produto (q312–384, q448–456, q511–556); (2) o desfecho (a placa reacesa se perde em 0,8 s e a onda não se lê num quadro parado; q606–672); (3) o tamanho das provas no quadro (e-mail q236–304, toque no Pix q430–445, 'Preço de sócio liberado' q520–560), até ficarem com ≥ 40 px. Nenhum problema crítico; sem veto.",
+  "evidencias_usadas": [
+    "auditoria-visual/rodada-2/pacote.md",
+    "studio/auditoria/rubrica-visual.md",
+    "studio/auditoria/rubrica.md",
+    "studio/auditoria/criterios-visual.json",
+    "02-direcao-de-arte.md",
+    "03-copy.md",
+    "studio/docs/jurisprudencia-do-dono.md",
+    "campanhas/2026-12-20-socios/referencia-editorial.md",
+    "evidencias/sf-a-gancho.png",
+    "evidencias/sf-a-gancho-zona.png",
+    "evidencias/sf-b-rascunho.png",
+    "evidencias/sf-b-rascunho-zona.png",
+    "evidencias/sf-c-vencida.png",
+    "evidencias/sf-c-vencida-zona.png",
+    "evidencias/sf-d-onda.png",
+    "evidencias/sf-d-onda-zona.png",
+    "evidencias/folha-peca-0-684.png",
+    "evidencias/folha-gancho-rascunho-lembrete.png",
+    "evidencias/folha-email-carimbo-compra.png",
+    "evidencias/folha-previa-4b-a-cada-3-quadros.png",
+    "evidencias/folha-sistema-placa-onda.png",
+    "studio/public/socio-em-dia/telas/LEIA.md",
+    "studio/public/socio-em-dia/telas/carteirinha-vencida.png (só para conferir se as faixas brancas na borda direita da carteirinha são do produto: são)"
+  ],
+  "notas": {
+    "direcao_de_arte": 8.0,
+    "composicao": 7.5,
+    "tipografia": 8.5,
+    "ritmo": 8.0,
+    "mockups": 7.5
+  },
+  "justificativa": {
+    "direcao_de_arte": {
+      "natureza": "execucao",
+      "texto": "A ideia é própria e da série: uma placa cinza no meio da arquibancada azul da Sócios, o carimbo VENCIDA que bate e depois descola da carteirinha real, o ritmo de luz escuro → e-mail branco → escuro → clarão do QR → escuro, todos executados (q228, q360, q460–466). Na pergunta Q2 o miolo passa: carteirinha real, carimbo e a placa que vira o vidro do celular (q212–232) não são de outra marca. Faltam duas coisas. A imagem-conceito não se fecha na tela: a 'placa que reacende' só é identificável de q608 a ~q632 (0,8 s), e o plano aberto (sf-d, q648–672) vira uma parede de ~200 retângulos azuis iguais, sem a placa reacesa e sem onda visível num quadro parado. E o rascunho (sf-b) parece um campo de texto escuro de app, não uma placa: perde a inclinação, a fileira e a luz do refletor.",
+      "por_que_nao_e_10": "O desfecho do conceito (placa reacesa + onda) não chega a ser uma imagem; o plano final, sozinho, poderia ser de qualquer marca (um mosaico de cartões azuis). O rascunho continua lendo como caixa de texto genérica, o mesmo ponto da rodada 1, só atenuado."
+    },
+    "composicao": {
+      "natureza": "execucao",
+      "texto": "O gancho tem herói claro e centrado (sf-a: a placa cinza no centro da zona), o carimbo VENCIDA cai dentro da zona essencial (sf-c) e a frase fica sempre no mesmo lugar, em cima. Mas a regra 6 / H1 (texto nunca por cima do conteúdo que se lê) falha de forma repetida nas cenas de produto: 'vence.' em cima do cabeçalho fantasma 'GUARDA VIOLETA / SÓCIO OFICIAL' e do escudo (sf-c, q348–384), o cabeçalho do app 'GUARDA VIOLETA ← Ver site' fantasma acima da frase (sf-c, y≈175), 'Pagou no Pix,' por cima do 'R$ 33,00' esmaecido (q451–454), 'voltam' sobre 'Passo 1 de 3: Ingressos' (q517–529) e o cabeçalho 'GUARDA VIOLETA · Carteirinha' fantasma atrás de 'Pagou no Pix,' (q535–553). O 'céu escuro' baixa o contraste do fundo, mas não esconde: o olho lê duas camadas. Em q312 'Atrasou,' branco fica sobre a página cinza-clara do e-mail (contraste baixo por ~3 quadros). No plano aberto final (q648–672) não há herói. No rascunho (sf-b), o texto fica colado no topo da placa (y≈730–800) e ~65% da placa fica vazia abaixo, fora do y≈900 pedido na direção.",
+      "por_que_nao_e_10": "Vários problemas médios: texto sobre conteúdo fantasma em três cenas de produto, plano final sem herói, e o rascunho com o peso no topo da placa."
+    },
+    "tipografia": {
+      "natureza": "execucao",
+      "texto": "O sistema está certo e é coerente: Archivo 700 + uma palavra em Archivo Black, sempre no mesmo lugar (y≈300–480), sem caixa. Há uma semântica legível: a dor em branco grande (atrasou, cobrar?, pior, vence., pausa.) e a solução em azul (sozinho, voltam, sistema., parceira). O cartão de 3 linhas 'Pagou no Pix, / a carteirinha e o desconto / voltam na hora.' resolveu a leitura da rodada 1. O rascunho a ~60 px cinza fica abaixo da frase na hierarquia, como pedido.",
+      "por_que_nao_e_10": "A frase por cima de conteúdo fantasma (ver composição) atinge a legibilidade da própria frase em q312, q348–384, q451–454 e q517–529. A entrada palavra a palavra deixa fragmentos sem sentido no quadro: 'A' sozinho (q612), 'a' sozinho durante o clarão (q463), 'Quem da' (q72). A regra 1 pede a frase entrando com a voz, não pedaços de uma palavra. Os tempos são provisórios, mas o fragmento de 1 palavra é do método de revelação, não do tempo."
+    },
+    "ritmo": {
+      "natureza": "hipotese",
+      "texto": "Melhorou bem na rodada 2: VENCIDA segura ~1,1 s (q352–384), o rascunho cheio fica ~0,5 s antes de apagar, existe respiro antes do 'Pagou' (q424–430) e o clarão segura 3 quadros. Ainda há três pontos de risco para a retenção. (a) O e-mail fica ~2,9 s parado (q236–304), branco, com letra pequena, sem a descida até a data que a direção prometia, justo no trecho de 8 a 17 s que a mesa de copy mandou vigiar. (b) O 4b põe 5 estados em ~4 s (toque 0,5 s, QR 0,4 s, clarão 0,3 s, carteirinha 1,2 s, compra 1,5 s): dá para seguir, mas a prova final ('Preço de sócio liberado') tem menos tempo de leitura que o problema ('pausa'). (c) O desfecho é corrido: a placa reacende em q606 e em q640 a câmera já abriu para ~200 placas. Sem respiro no resultado da história.",
+      "por_que_nao_e_10": "O e-mail parado e o desfecho corrido são os dois trechos onde a curva de retenção tende a cair. O fechamento não está montado e não foi julgado.",
+      "metrica_que_confirma": "Curva de retenção do Reels publicado: queda acentuada entre 8 e 11 s (e-mail parado) ou entre 20 e 23 s (antes do CTA) derruba a nota; retenção média ≥ 40% e queda suave no trecho 8–17 s confirmam. Retenção nos 3 s mede o gancho (placa pequena no 1º segundo). Cliques no link da bio / cadastros no período dependem de quem chega ao fechamento."
+    },
+    "mockups": {
+      "natureza": "execucao",
+      "texto": "Todas as telas são reais e têm origem registrada (LEIA.md, *-origem.json). A carteirinha é o melhor mockup da peça: grande (~85% da largura), nítida, carimbo recortado do próprio print (sf-c). O QR e o aviso 'Sua associação não está em dia' (q408–420) ficaram legíveis depois da entrada da câmera. Pelas folhas (estimativa por escala), as outras provas ainda ficam abaixo dos 40 px da H3. E-mail: título ~47 px, corpo ~27 px, 'Vencimento 19/12/2026' ~20 px (q240–300). Tela 'Mensalidade vencida': título ~32 px e o botão 'Pagar no Pix · R$ 33,00', que é o gesto da peça, ~25 px (q430–442). 'Preço de sócio liberado': ~35–40 px no título e ~28–34 px no corpo (q520–556); visualmente perde para os chips 'R$ 120,00 / R$ 150,00' acima dele. Na carteirinha (sf-c), a moldura do aparelho aparece cortada nas bordas (x≈0–40 e 1040–1080) e o cabeçalho do app fantasma em cima: não é celular inteiro nem 'sem moldura' (H6).",
+      "por_que_nao_e_10": "Três provas com texto < 40 px no quadro (e-mail, toque no Pix, preço liberado) e a moldura meio dentro, meio fora, na carteirinha."
+    }
+  },
+  "pontos_fortes": [
+    "Conceito próprio e da série: a placa cinza entre as azuis (sf-a) entende-se sem som e continua o mundo da Sócios.",
+    "O morph placa → vidro do celular (q212–232) é a melhor costura da peça: a objeção vira o produto.",
+    "O carimbo VENCIDA recortado do print real, que bate, segura ~1,1 s e depois descola com o ATIVO por baixo (q352–384, q472–490): mostra só o que mudou (regra editorial 1).",
+    "O ritmo de luz da direção acontece de fato: e-mail branco, clarão do QR, volta ao escuro.",
+    "Sistema tipográfico coerente: dor em branco grande, solução em azul, posição fixa no alto.",
+    "Telas reais, dado fictício verossímil, sem marca Somos no miolo (H4) e sem a lista de benefícios com ✓."
+  ],
+  "problemas": [
+    {
+      "descricao": "Frase de cena sobre conteúdo fantasma do app (cabeçalho do app, cabeçalho da carteirinha, 'R$ 33,00', 'Passo 1 de 3'): duas camadas de texto no mesmo lugar.",
+      "gravidade": "media",
+      "criterio": "composicao",
+      "evidencia": "sf-c (y≈175 e y≈340–460), q348–384, q451–454, q517–529, q535–553",
+      "correcao": "Nas cenas de produto, o céu escuro vira opaco: #070A12 a 100% de y=0 a y=500 e degradê até 0% em y=600 (hoje é parcial). Além disso, desloque a tela para baixo para a primeira linha de conteúdo começar em y ≥ 560: na carteirinha, +140 px, cortando o cabeçalho 'GUARDA VIOLETA / SÓCIO OFICIAL'; no QR, comece o recorte abaixo do 'R$ 33,00'; na compra, comece nos chips 'Sou sócio / Público'."
+    },
+    {
+      "descricao": "'Atrasou,' branco entra sobre a página cinza-clara do e-mail que ainda está saindo.",
+      "gravidade": "baixa",
+      "criterio": "tipografia",
+      "evidencia": "q312 (10,40 s)",
+      "correcao": "Atrase a entrada de 'Atrasou,' em 6 quadros (para q318, quando a carteirinha escura já cobre o topo) ou ponha o céu opaco descrito acima a partir de q306."
+    },
+    {
+      "descricao": "O desfecho do conceito não vira imagem: a placa reacesa só é identificável ~0,8 s e a câmera abre para ~200 placas de ~40 px. A onda não se lê num quadro parado e o plano final não tem herói (parece um mosaico genérico de cartões).",
+      "gravidade": "media",
+      "criterio": "direcao_de_arte",
+      "evidencia": "q606–640; sf-d (q640); q648–672",
+      "correcao": "Segure a câmera na placa reacesa a ~30% da largura de q606 até q636 (+0,5 s) e abra só depois. Pare a abertura num enquadramento com no máximo ~6 fileiras, onde a placa reacesa tenha ≥ 90 px de largura (≈ 8%) e fique no centro da zona essencial. Mantenha a placa reacesa com brilho 2,5× (hoje ~2×) + halo até o fim do plano. A crista da onda precisa de +35% de luminância sobre a base e largura de ~2 fileiras, para o anel ser visível em qualquer quadro entre q640 e q672."
+    },
+    {
+      "descricao": "O rascunho parece um campo de texto escuro, não a placa: sem inclinação, sem fileira, texto colado no topo e ~65% da placa vazia.",
+      "gravidade": "media",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-b (texto em y≈730–800, placa de y≈640 a 1520); q144–208",
+      "correcao": "Centralize o texto do rascunho na placa (bloco centrado em y≈900, como na direção) e reduza a altura visível da placa para ~600 × 880. Mantenha a inclinação da placa (≈ −2° a −3°), a linha de luz do refletor na borda de cima e as 2 placas vizinhas a 15–20% de brilho, para ela continuar sendo uma placa da arquibancada."
+    },
+    {
+      "descricao": "E-mail do lembrete pequeno e parado ~2,9 s: corpo ~27 px, data ~20 px; a descida até 'Vencimento' prometida na direção não aparece.",
+      "gravidade": "media",
+      "criterio": "mockups",
+      "evidencia": "q236–304 (folha-email-carimbo-compra)",
+      "correcao": "Aproxime k≈1,35 no título + bloco 'Vencimento / Valor' (título ≥ 64 px, '19/12/2026' ≥ 44 px), sem moldura acima de 2×. Faça o deslize de q270 a q300 até 'Vencimento 19/12/2026', com a página da carteirinha subindo dali (costura 10,3 s)."
+    },
+    {
+      "descricao": "Toque em 'Pagar no Pix · R$ 33,00' em escala pequena: o gesto da peça tem texto de ~25 px.",
+      "gravidade": "media",
+      "criterio": "mockups",
+      "evidencia": "q430–442 (folha-previa-4b)",
+      "correcao": "Na entrada do corte seco (q430), enquadre k≈1,3 centrado no cartão 'Mensalidade vencida' + botão, com o texto do botão ≥ 40 px, e segure o toque 0,6 s (q430–448). O 'Histórico de pagamentos' sai do quadro (ele também tira o chip verde 'Pago' do quadro)."
+    },
+    {
+      "descricao": "'Preço de sócio liberado', a prova da volta, fica no limite ou abaixo de 40 px e perde para os chips de preço acima dele.",
+      "gravidade": "media",
+      "criterio": "mockups",
+      "evidencia": "q520–556 (folha-previa-4b, folha-sistema-placa-onda)",
+      "correcao": "Entre em k≈1,3 no cartão 'Preço de sócio liberado' (título ≥ 48 px, corpo ≥ 40 px) com centro em y≈1000, deixando os chips 'Sou sócio / Público' saírem por cima do quadro ou caírem a 60% de opacidade. Segure ≥ 1,2 s antes do recuo de 'Quem cobra'."
+    },
+    {
+      "descricao": "Moldura do aparelho cortada nas bordas na carteirinha: nem celular inteiro nem 'sem moldura'.",
+      "gravidade": "baixa",
+      "criterio": "mockups",
+      "evidencia": "sf-c (bisel em x≈0–40 e 1040–1080, cabeçalho do app em y≈175)",
+      "correcao": "Na carteirinha use k ≥ 1,3, com a moldura inteira fora do quadro (x < 0 e > 1080) e o topo do app fora pelo céu opaco; ou recue até o aparelho caber inteiro. Não fique no meio."
+    },
+    {
+      "descricao": "Revelação palavra a palavra deixa fragmentos de uma palavra sozinha no quadro.",
+      "gravidade": "baixa",
+      "criterio": "tipografia",
+      "evidencia": "q612 ('A'), q463 ('a' durante o clarão), q72 ('Quem da')",
+      "correcao": "Revele por sintagma, com no mínimo 2 palavras por entrada: 'A diretoria' / 'continua' / 'parceira' / 'do sócio.'; 'a carteirinha' entra junto; 'Quem da sua' / 'diretoria' / 'vai cobrar?'. Refazer com o take da voz."
+    },
+    {
+      "descricao": "No primeiro segundo, a placa que apaga ocupa ~11% da largura (~120 px) num mar de ~150 placas: o herói do gancho chega pequeno.",
+      "gravidade": "baixa",
+      "criterio": "ritmo",
+      "evidencia": "q12–q48 (folha-peca-0-684)",
+      "correcao": "Comece o empurrão mais perto ou acelere a curva para a placa cinza ter ≥ 15% da largura (≥ 160 px) até q30 (1,0 s), mantendo os 30% no fim do plano 2."
+    }
+  ],
+  "riscos": [
+    "Retenção entre 8 e 17 s: o e-mail parado + o 4b denso é o trecho mais longo de produto. Se a curva cair ali, a correção é a do e-mail (câmera andando até a data).",
+    "Os valores de ingresso (R$ 120/150/165/132) e a mensalidade do sócio (R$ 33,00) aparecem no quadro. São preços da torcida fictícia, não da plataforma (C4 não é violado), mas alguém pode ler 'R$ 33,00' como preço da Somos. O comentário fixado e o texto do post devem deixar claro: 'mensalidade fixa da plataforma, sem preço no vídeo'.",
+    "Com a voz real, o desfecho pode ficar ainda mais corrido se 'A diretoria continua parceira do sócio' sair mais rápido que 2,6 palavras/s.",
+    "O roxo da torcida fictícia domina ~10 s do miolo; com o azul do mundo, a peça tem duas cores dominantes. É o produto real (correto), mas a volta ao azul precisa ser nítida para a marca ficar com a última palavra.",
+    "Não julguei a física da onda nem a do carimbo (movimento inferido de quadros); motion-review deve confirmar."
+  ],
+  "argumento_contra_o_meu_veredito": "Dá para dizer que fui duro na composição: o 'céu escuro' já derruba o conteúdo fantasma a ~25%, e no celular, em movimento e com voz, ninguém lê o cabeçalho por trás de 'vence.'. As provas que mais importam (VENCIDA, 'Sua associação não está em dia', QR) já estão grandes. E o plano aberto final pode estar lendo mal só no quadro parado: em movimento, a onda pode ser evidente. Se a mesa de motion confirmar a onda no MP4, direção de arte e composição subiriam ~0,5 cada. No sentido contrário, também dá para dizer que eu deveria vetar: com 4 de 5 critérios abaixo de 9 e a meta do dono em 9 em tudo, 'aprova com condição' pode soar brando. Mantenho porque nenhum problema é crítico e todas as correções são de execução, com valor definido.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

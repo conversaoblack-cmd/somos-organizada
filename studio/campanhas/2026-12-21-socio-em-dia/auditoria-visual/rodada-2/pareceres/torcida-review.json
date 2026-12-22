@@ -1,0 +1,123 @@
+{
+  "avaliador": "torcida-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Nenhum veto da arquibancada (sem violência, sem rival, sem verde de marca, sem clube/torcida/cântico real, linguagem de dentro). Condições para seguir: (1) a onda precisa ser lida como 'nasce da placa reacesa e acende a torcida' (anel visível a partir do herói), não como clareamento geral; (2) o véu do 'céu escuro' não pode deixar o cabeçalho 'GUARDA VIOLETA' fantasma atrás da frase; (3) antes do render final, a batucada CC0 ganha 'sócio em dia' na coluna Peças de studio/audio/LICENCAS.md e o nome 'Guarda Violeta' é conferido (Instagram/Google) para não coincidir com torcida real.",
+  "evidencias_usadas": [
+    "auditoria-visual/rodada-2/pacote.md",
+    "studio/auditoria/rubrica-visual.md",
+    "studio/auditoria/rubrica.md",
+    "studio/auditoria/criterios-visual.json",
+    "02-direcao-de-arte.md",
+    "03-copy.md",
+    "studio/docs/jurisprudencia-do-dono.md",
+    "studio/campanhas/2026-12-20-socios/referencia-editorial.md",
+    "studio/marca/marca.md",
+    "studio/public/socio-em-dia/telas/LEIA.md",
+    "studio/public/socio-em-dia/telas/carteirinha-vencida.png (para conferir posição real do carimbo e a cor da carteirinha vencida)",
+    "studio/audio/LICENCAS.md (para conferir a licença da batucada)",
+    "studio/src/composicoes/socio-em-dia/ (grep: onda, brilho, reacende, clarão em mundo.ts, tempos.ts, Produto.tsx)",
+    "evidencias/sf-a-gancho.png",
+    "evidencias/sf-b-rascunho.png",
+    "evidencias/sf-c-vencida.png",
+    "evidencias/sf-d-onda.png",
+    "evidencias/folha-peca-0-684.png",
+    "evidencias/folha-previa-4b-a-cada-3-quadros.png",
+    "evidencias/folha-gancho-rascunho-lembrete.png",
+    "evidencias/folha-email-carimbo-compra.png",
+    "evidencias/folha-sistema-placa-onda.png",
+    "auditoria-visual/rodada-2/qc.json"
+  ],
+  "notas": {"direcao_de_arte": 8.5, "fidelidade_visual": 9.0, "efeitos": 8.5},
+  "justificativa": {
+    "direcao_de_arte": {
+      "natureza": "execucao",
+      "texto": "A imagem-conceito é da casa e respeita a arquibancada: a arquibancada de placas (o mosaico da Sócios) acesa porque são sócios, e o atrasado é UMA placa que apaga para o concreto #20242D, sem vermelho, sem 'caloteiro', sem humilhação (q12–q120, sf-a). O rascunho 'Fala, parceiro… e a mensalidade?' digitado e apagado na própria placa (q132–q208) é exatamente o que um diretor escreve e não manda: linguagem de dentro, sem WhatsApp, sem verde. A placa reacende com mais luz que as vizinhas (q608–q628) e a torcida inteira acende junto: a diretoria sai como parceira, nunca como problema. Q2 no gancho e na volta: não poderia ser de outra marca. O que segura em 8,5: entre q236 e q588 (≈ 11,7 s, 40% da peça) o mundo some e a peça vira 'frase em cima, celular violeta embaixo', com nada da linguagem da placa (apagar/reacender) no aparelho; ali a resposta ao Q2 é 'poderia'. E a onda, que é a imagem de fechamento do argumento ('a torcida acende junto'), não se lê como nascendo da placa: a partir de q632 o herói se perde no meio das outras e a crista vira um clareamento geral (sf-d).",
+      "por_que_nao_e_10": "Dois problemas médios: o bloco de produto não carrega a metáfora da placa (a carteirinha vence e volta sem eco do 'apaga/reacende' do mundo) e a onda não mostra a origem na placa reacesa; o styleframe D não tem herói identificável."
+    },
+    "fidelidade_visual": {
+      "natureza": "execucao",
+      "texto": "Paleta da marca correta: azul #2E6BFF no mundo e nas palavras (sozinho, voltam, sistema, parceira), branco no resto, nenhum verde como cor de marca; o verde só aparece dentro da tela real (selo 'Pago' do histórico, q430–q445) e a barra verde de validade da carteirinha ficou fora do quadro. Archivo/Archivo Black. Telas reais: o carimbo VENCIDA assenta na mesma posição do print real (sobre o nome, conferido em carteirinha-vencida.png), o violeta é o tema da torcida fictícia, 'Sua associação não está em dia' e 'Preço de sócio liberado' são do produto. Torcida fictícia (Guarda Violeta, escudo GV 1980) sem rótulo na tela (H4); nenhum 'Somos Organizada' antes do fechamento nas folhas. Nada na tela desmente a fala. Ficam detalhes baixos: ~11 quadros (q476–q487) em que o carimbo VENCIDA ainda está inteiro sobre a carteirinha que já diz ATIVO e 'Válida até 21/01/2027' (estado que o produto nunca mostra); o selo verde 'Pago' ao lado de 'Pagar no Pix' antes de pagar (é a adesão de 19/11, mas lê-se 'já pago'); 'Sócio desde dez/2026' na carteirinha contra 'Adesão 19/11/2026' no histórico (dado da semente).",
+      "por_que_nao_e_10": "Três detalhes de baixa gravidade (estado misto VENCIDA+ATIVO, 'Pago' verde antes do pagamento, datas da semente que não batem)."
+    },
+    "efeitos": {
+      "natureza": "execucao",
+      "texto": "Efeitos com função na maior parte: a placa apaga 'de dentro' sem clarão (q12–q24); o carimbo bate grande e assenta com peso (q352–q360) e descola na volta (q487–q493); o clarão do QR sobe ao branco e segura (q460–q466) e marca a virada 'pagou' no ritmo de luz; a placa reacesa tem ~2× a luz das vizinhas e se lê (q608–q628); a tela apaga para o cinza da placa antes de virar mundo (q596–q604). O que derruba: (a) o 'céu escuro' que guarda a frase é um véu parcial: deixa o cabeçalho 'GUARDA VIOLETA ← Ver site' e o topo da carteirinha 'GUARDA VIOLETA SÓCIO OFICIAL' fantasmas a 15–30% atrás da frase (sf-c y≈170 e y≈360; q316–q384; q445–q520), parece sujeira de máscara, não luz; (b) a onda (CRISTA_BRILHO 2,1, virada 4 quadros) se lê como 'a arquibancada clareou' e não como anel saindo do herói (q632–q668, sf-d); (c) a saída do clarão é uma dissolução lavada para a carteirinha vencida (q469), efeito de transição genérico; (d) uma bolinha solta acima do celular em q232 (7,73 s), aparentemente o indicador de toque fora de hora.",
+      "por_que_nao_e_10": "Um problema médio (véu com texto fantasma, repetido em vários planos) e a onda sem leitura de origem; mais dois detalhes baixos (dissolução lavada, bolinha solta)."
+    }
+  },
+  "pontos_fortes": [
+    "A metáfora respeita o sócio e a diretoria: o atrasado é uma placa que apaga (concreto, não vermelho), nunca um vilão; a diretoria nunca aparece cobrando nem sendo cobrada.",
+    "O rascunho 'Fala, parceiro… e a mensalidade?' é a fala real de diretoria, digitada e apagada na placa: arquibancada sem caricatura, sem WhatsApp e sem verde.",
+    "Mundo da Sócios mantido (continuidade da série): arquibancada de placas, noite #070A12, luz de cima; no gancho, uma placa cinza entre as azuis é herói claro em 1 s (sf-a).",
+    "Sem verde como cor de marca, sem clube, escudo, cor ou cântico real; torcida fictícia com escudo verossímil e sem rótulo na tela (H4).",
+    "O carimbo VENCIDA é a camada recortada do print real e assenta na posição exata do produto (carteirinha-vencida.png).",
+    "A placa reacesa (q608–q628) finalmente é vista reacendendo, com a tela do celular apagando para o mesmo cinza antes."
+  ],
+  "problemas": [
+    {
+      "descricao": "A onda não nasce visivelmente da placa reacesa: quando a câmera abre, o herói se perde entre as vizinhas e a crista vira clareamento geral da arquibancada; o 'a torcida acende junto a partir dele' não se lê.",
+      "gravidade": "media",
+      "criterio": "direcao_de_arte",
+      "evidencia": "folha-sistema-placa-onda q632–q668; sf-d-onda (q640): nenhuma placa identificável como origem, faixas inteiras igualmente claras",
+      "correcao": "mundo.ts: manter a placa herói em REACESA_BRILHO 2,0 até o fim do plano (tirar o retorno ao normal em ondaDe+22) para ela seguir sendo o ponto mais claro; subir a virada da crista de 4 para 8 quadros e baixar CRISTA_BRILHO de 2,1 para 1,6, com a placa voltando a 1,0 em 10 quadros depois da crista, para existir uma frente estreita (anel de 1–2 placas de largura) entre o já-passado e o ainda-não; tirar o random(...)*2,5 da defasagem (ou reduzir a 0,8) para o anel ficar redondo; e segurar a abertura da câmera até a frente passar do 2º anel (mundo.ts:102, começar a abrir em MOMENTO.ondaDe+10, não em reacende+6). Refazer o styleframe D em ~q636 com a placa herói no centro e o anel visível em volta."
+    },
+    {
+      "descricao": "No bloco de produto (≈ 11,7 s) a peça perde a linguagem do mundo: a carteirinha vence e volta sem nenhum eco do 'apaga/reacende' da placa; é aí que a peça poderia ser de outra marca.",
+      "gravidade": "media",
+      "criterio": "direcao_de_arte",
+      "evidencia": "folha-peca-0-684 q236–q588; folha-email-carimbo-compra q312–q396",
+      "correcao": "Sem tocar a tela (H7): dar ao aparelho a luz da placa. Produto.tsx: um contorno/halo de luz azul #2E6BFF atrás do celular (o mesmo halo da arquibancada, ~0,14) aceso enquanto o sócio está em dia (q312–q350); quando o carimbo bate (q352) o halo apaga em 12 quadros, como a placa em 'atrasou'; no clarão do QR (q460) ele reacende com o branco e assenta no azul (q472–q505). Assim o celular É a placa durante todo o bloco, e o morph q588–q608 fecha a ideia em vez de inaugurá-la."
+    },
+    {
+      "descricao": "O 'céu escuro' que protege a frase é um véu parcial e deixa o cabeçalho e o topo da carteirinha ('GUARDA VIOLETA ← Ver site', 'GUARDA VIOLETA SÓCIO OFICIAL') fantasmas atrás do texto: parece máscara mal resolvida.",
+      "gravidade": "media",
+      "criterio": "efeitos",
+      "evidencia": "sf-c-vencida y≈150–200 e y≈330–420; folha-email-carimbo-compra q316–q384; folha-previa-4b q445–q520",
+      "correcao": "Produto.tsx: o céu passa a opaco (#070A12 a 100%) de y=0 até 40 px abaixo da última linha da frase (≈ y 500 no sf-c) e só então degradê de 0 a 100% em 120 px; ou, melhor, enquadrar a página para que o cabeçalho do app e a faixa do nome da torcida fiquem acima do céu opaco (subir o centro do recorte ~80 px). Nenhum texto do app pode ficar entre 5% e 60% de opacidade no quadro."
+    },
+    {
+      "descricao": "Saída do clarão para a carteirinha é uma dissolução lavada (carteirinha esbranquiçada, lavanda), transição genérica logo no momento da virada.",
+      "gravidade": "baixa",
+      "criterio": "efeitos",
+      "evidencia": "folha-previa-4b q466–q472",
+      "correcao": "tempos.ts: claraoAte 471 → 469 com curva SAIDA mais rápida no início (o branco cai 70% nos 2 primeiros quadros) para a carteirinha 'aparecer na luz' em vez de dissolver; ou recolher o branco do centro para fora (máscara radial que abre), coerente com o halo."
+    },
+    {
+      "descricao": "Bolinha solta acima do celular no fim do morph para o e-mail.",
+      "gravidade": "baixa",
+      "criterio": "efeitos",
+      "evidencia": "folha-gancho-rascunho-lembrete q232 (7,73 s), círculo pequeno acima do aparelho",
+      "correcao": "Conferir em Produto.tsx o indicador de toque: ele só pode existir entre o quadro do toque em 'Pagar com Pix' e o deslize da página; zerar a opacidade fora dessa janela (e não renderizar antes de q424)."
+    },
+    {
+      "descricao": "Estado misto que o produto nunca mostra: carimbo VENCIDA inteiro sobre a carteirinha que já diz ATIVO e 'Válida até 21/01/2027'.",
+      "gravidade": "baixa",
+      "criterio": "fidelidade_visual",
+      "evidencia": "folha-previa-4b q476–q487 (≈ 11 quadros)",
+      "correcao": "Inverter a ordem: o carimbo descola primeiro (começar o 'descola' em q474) e só depois a camada ATIVO/validade nova entra por baixo (q480+); nunca VENCIDA a 100% com ATIVO visível no mesmo quadro."
+    },
+    {
+      "descricao": "Selo verde 'Pago' e ícone verde no histórico ao lado de 'Pagar no Pix', antes do pagamento: lê-se 'já pago' e põe verde no momento-chave.",
+      "gravidade": "baixa",
+      "criterio": "fidelidade_visual",
+      "evidencia": "folha-previa-4b q430–q445",
+      "correcao": "Enquadrar a aba Mensalidade só até o botão 'Pagar com cartão' (cortar o bloco 'Histórico de pagamentos' com o céu de baixo ou subir o recorte ~200 px), mantendo a tela real."
+    },
+    {
+      "descricao": "Datas da semente não batem: carteirinha 'Sócio desde dez/2026' e histórico 'Adesão · Pix 19/11/2026'; também 'sócio desde dez' e vencida em 19/12 sugere sócio que entrou e já atrasou no mesmo mês.",
+      "gravidade": "baixa",
+      "criterio": "fidelidade_visual",
+      "evidencia": "sf-c-vencida (SÓCIO DESDE dez/2026); folha-previa-4b q430 (Adesão 19/11/2026)",
+      "correcao": "Na próxima captura, semente-estudio.mjs com criadoEm do sócio em 2025 (ex.: mar/2025) para 'Sócio desde' anterior à adesão do histórico; se não houver nova captura, sair o histórico do quadro (problema anterior) já resolve a contradição visível."
+    }
+  ],
+  "riscos": [
+    "Onda ≠ 'ola': muita organizada despreza a ola de estádio ('coisa de turista'). A onda em anel saindo da placa lê como mosaico acendendo, o que é bom; não chamar de 'ola' no post, na legenda nem no comentário fixado, e não trocar o anel por varredura lateral.",
+    "'Guarda Violeta' e o escudo GV 1980 com três estrelas: conferir que não existe torcida real com esse nome (busca no Instagram e Google) antes de publicar; se existir, trocar na semente.",
+    "Trilha: a batucada CC0 está em studio/audio/LICENCAS.md só para 'apresentação; sócios'; acrescentar 'sócio em dia' na coluna Peças antes do render final.",
+    "Violeta da torcida fictícia domina 40% da peça; se o público ler violeta como cor da Somos, a série perde identidade. A correção do halo azul no aparelho reduz esse risco.",
+    "'Sistema' é gíria de arquibancada para polícia: a imagem da virada (q576–q600) é o celular virando placa, não máquina; manter assim, sem ícones de engrenagem/robô no fechamento."
+  ],
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

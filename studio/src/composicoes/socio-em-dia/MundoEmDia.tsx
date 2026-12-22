@@ -57,7 +57,7 @@ export const MundoEmDia: React.FC<{recorte?: Recorte; quadro?: number}> = ({reco
         <directionalLight position={[0, 30, 25]} intensity={0.28} color="#E8EEFF" />
         <primitive object={alvoRefletor} />
         <spotLight position={[0, 30, 10]} target={alvoRefletor} angle={0.4} penumbra={1} decay={0} intensity={0.5 + 0.4 * gancho} color="#E8EEFF" />
-        <ArquibancadaTorcida placas={linhaDoTempo} semente={SEMENTE} apagada={PLACA_APAGADA} emissao={0.55} halo={0.14} erguida={erguida} />
+        <ArquibancadaTorcida placas={linhaDoTempo} semente={SEMENTE} apagada={PLACA_APAGADA} emissao={0.55} halo={0.14} erguida={erguida} acabamento={1} />
         <Refletor posicao={[-7.5, TOPO.y + 4.2, TOPO.z - 3]} intensidade={0.9} escala={5} />
         <Refletor posicao={[7.5, TOPO.y + 4.2, TOPO.z - 3]} intensidade={0.9} escala={5} />
       </ThreeCanvas>

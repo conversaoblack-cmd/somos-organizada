@@ -1,0 +1,105 @@
+{
+  "avaliador": "estrategia-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Antes de ir ao dono: (1) o fecho do mundo (q606–672) precisa mostrar a placa reacesa e a onda saindo dela de forma legível numa imagem parada; (2) nenhuma frase sobre o conteúdo da tela, mesmo apagado (q448–457, q514–529, sf-c); (3) o 1º plano do gancho não pode competir com a placa cinza. Nada disso pede verba nem muda público: é execução.",
+  "evidencias_usadas": [
+    "auditoria-visual/rodada-2/pacote.md",
+    "auditoria-visual/rodada-2/evidencias/sf-a-gancho.png",
+    "auditoria-visual/rodada-2/evidencias/sf-a-gancho-zona.png",
+    "auditoria-visual/rodada-2/evidencias/sf-b-rascunho.png",
+    "auditoria-visual/rodada-2/evidencias/sf-b-rascunho-zona.png",
+    "auditoria-visual/rodada-2/evidencias/sf-c-vencida.png",
+    "auditoria-visual/rodada-2/evidencias/sf-c-vencida-zona.png",
+    "auditoria-visual/rodada-2/evidencias/sf-d-onda.png",
+    "auditoria-visual/rodada-2/evidencias/sf-d-onda-zona.png",
+    "auditoria-visual/rodada-2/evidencias/folha-peca-0-684.png",
+    "auditoria-visual/rodada-2/evidencias/folha-gancho-rascunho-lembrete.png",
+    "auditoria-visual/rodada-2/evidencias/folha-email-carimbo-compra.png",
+    "auditoria-visual/rodada-2/evidencias/folha-previa-4b-a-cada-3-quadros.png",
+    "auditoria-visual/rodada-2/evidencias/folha-sistema-placa-onda.png",
+    "studio/auditoria/rubrica-visual.md",
+    "studio/auditoria/rubrica.md",
+    "studio/auditoria/criterios-visual.json",
+    "campanhas/2026-12-21-socio-em-dia/01-briefing.md",
+    "campanhas/2026-12-21-socio-em-dia/02-direcao-de-arte.md",
+    "campanhas/2026-12-21-socio-em-dia/03-copy.md",
+    "studio/docs/jurisprudencia-do-dono.md",
+    "campanhas/2026-12-20-socios/referencia-editorial.md",
+    "grep em src/composicoes/socio-em-dia/ (mundo.ts: REACESA_BRILHO 2.0, CRISTA_BRILHO 2.1; tempos.ts: reacende 606, ondaDe 626, ondaEspalha 40), só para conferir o valor que a direção diz ter e que o quadro não mostra"
+  ],
+  "notas": {"direcao_de_arte": 8.0, "composicao": 7.5},
+  "justificativa": {
+    "direcao_de_arte": {
+      "natureza": "execucao",
+      "texto": "A imagem-conceito existe e é da marca: a arquibancada de placas da Sócios (continuidade da série), uma placa que apaga, a placa que vira o celular (q212–232, a morph cinza → e-mail claro funciona) e o celular que volta a ser placa (q588–608). Na pergunta Q2 passa: a placa cinza entre as azuis e o carimbo recortado do print real não são de outra marca. O ritmo de luz da direção aparece na folha: escuro (gancho) → claro (e-mail, q228–300) → escuro (carteirinha) → clarão branco do QR (q460–466) → escuro (arquibancada). O carimbo VENCIDA assentado na carteirinha real (sf-c) é a melhor imagem da peça. O que trava o 9 é o desfecho do conceito: 'reacende' e 'a onda nasce dela' não se leem. Em q608–628 a placa reacesa fica só um pouco mais clara que as vizinhas (o código pede 2,0× de brilho, mas o azul satura e a diferença que se vê no quadro fica em ~10–15%). De q640 a q672 a câmera abre até as placas virarem uma textura uniforme (sf-d): não há anel, crista nem origem. A frase da virada ('A diretoria continua parceira') cai sobre um papel de parede azul, sem a imagem que daria corpo a ela. O rascunho (sf-b) virou a placa, mas no quadro parado lê como um cartão escuro genérico de nota/prompt sobre preto: nada nele (vizinhas, trilho, refletor) diz 'placa da arquibancada' depois de q140.",
+      "por_que_nao_e_10": "O momento que resolve a metáfora (placa reacende → onda) não aparece num quadro parado, e o rascunho perde o vínculo visual com o mundo da marca. Com o material disponível, os dois têm correção."
+    },
+    "composicao": {
+      "natureza": "execucao",
+      "texto": "Nas cenas de produto a composição está no padrão: um celular só, grande, frase em cima, fundo escuro e quieto (H2). Os avisos ampliados ('Sua associação não está em dia' em q408–420, 'Preço de sócio liberado' em q532–550) estão legíveis e dentro da zona essencial. Os problemas estão nas pontas e nas trocas. (1) Fim do bloco 5 sem herói: sf-d e q640–672 são campos de placas iguais e não dá para apontar o herói em 1 s (H1). (2) Frase sobre conteúdo lido, mesmo atrás do 'céu escuro': em sf-c, 'Atrasou, a carteirinha vence.' cai sobre o cabeçalho da carteirinha (GUARDA VIOLETA / SÓCIO OFICIAL e o escudo, y ≈ 340–420); em q448–457, 'Pagou no Pix,' cai sobre o 'R$ 33,00' da página do Pix; em q514–529, 'voltam' (Archivo Black) cai sobre o passo a passo 'Passo 1 de 3' e encosta nos cartões de preço. (3) Gancho: a placa cinza (≈ 330 px de largura em sf-a) é menor e menos luminosa que a placa azul do 1º plano logo abaixo dela (≈ 480 px, y 1340–1920, a mais clara do quadro). O olho chega pelo contraste de cor, mas o maior peso visual do quadro fica embaixo, fora da zona essencial. (4) Rascunho: o texto ocupa só o topo da placa (y ≈ 710–820) e cerca de 70% dela fica vazia (y 830–1520). O vazio é o maior bloco do quadro e não diz nada; a direção pedia o texto em y ≈ 900. (5) Trocas com dois cabeçalhos do app ao mesmo tempo (q508–511: 'GUARDA VIOLETA · Carteirinha' embaixo e em cima).",
+      "por_que_nao_e_10": "Um problema médio (o fim do mundo sem herói) e quatro baixos visíveis na folha (frase sobre conteúdo, 1º plano do gancho, vazio do rascunho, troca com dois cabeçalhos)."
+    }
+  },
+  "metrica_que_confirma": "Os dois critérios são de execução, mas a hipótese de negócio por trás deles se confere no post: retenção nos 3 s ≥ 60% (o gancho lê 'uma placa apagou'?), curva de retenção entre 19 e 23 s (se cair no campo de placas, o fecho do conceito não segura até o CTA) e toques no link da bio ≥ 1% do alcance comparados com a Sócios em desempenho/registro.md.",
+  "pontos_fortes": [
+    "Continuidade de série: o mesmo mundo da Sócios, agora azul (sócios ativos), e uma placa cinza como o problema. Linguagem própria, não animação genérica de interface.",
+    "Morph placa → celular (q212–232) e celular → placa (q588–608): cada cena nasce da anterior, como pede a regra editorial 3.",
+    "Carimbo VENCIDA recortado do print real (sf-c, q352–384): prova de produto com cara de peça publicitária, sem inventar tela.",
+    "Ritmo de luz claro/escuro nas duas viradas (e-mail branco, clarão do QR) marca 'o sistema cobra' e 'pagou'.",
+    "Provas grandes e legíveis no celular ('Sua associação não está em dia', 'Preço de sócio liberado'), dentro da zona essencial: o argumento de negócio (o benefício cobra no lugar da diretoria) se vê no mudo.",
+    "Nada de marca, nome ou rótulo durante a peça (H4); nenhum custo novo (sem verba, música CC0 já licenciada)."
+  ],
+  "problemas": [
+    {
+      "descricao": "O desfecho da metáfora não se lê: a placa reacesa é só um pouco mais clara que as vizinhas (q608–628) e a onda não tem crista nem origem visíveis. A câmera abre até um campo uniforme de placas (q640–672, sf-d). A virada 'A diretoria continua parceira' fica sem imagem.",
+      "gravidade": "media",
+      "criterio": "direcao_de_arte",
+      "evidencia": "folha-sistema-placa-onda q608–q672; sf-d-onda (quadro 640): nenhuma placa se distingue",
+      "correcao": "mundo.ts: em vez de subir a herói (o azul satura e REACESA_BRILHO 2.0 vira ~10–15% visível), baixe as vizinhas para brilho 0,55 de 600 a 626 e mantenha a herói em 1,0 com halo (bloom raio ~40 px, opacidade 0,5) e borda de luz de cima. Onda (626–666): a crista em 2,1 com halo, e as placas atrás dela voltam a 0,8 (não a 1,0), para a crista ser uma faixa clara em anel que se afasta da herói. Câmera: segure o recuo para que em 640 a herói ainda tenha ≥ 120 px de largura no centro (x ≈ 540, y ≈ 1000) e a crista se veja como anel; o recuo amplo só depois de 660."
+    },
+    {
+      "descricao": "Fim do bloco 5 sem herói (H1): papel de parede de placas iguais sob a frase.",
+      "gravidade": "media",
+      "criterio": "composicao",
+      "evidencia": "sf-d-onda; folha-peca q648–q672",
+      "correcao": "Mesma correção acima. Critério de aceite: no styleframe D refeito (quadro 640), quem olha aponta a placa de origem em 1 s; a frase 'A diretoria continua parceira' fica acima da faixa da onda (y ≤ 420) e a herói no centro da zona essencial."
+    },
+    {
+      "descricao": "Frase de cena sobre conteúdo da tela (mesmo apagado pelo céu escuro): cabeçalho da carteirinha em sf-c, 'R$ 33,00' do Pix em q448–457, passo a passo e topo dos cartões de preço sob 'voltam' em q514–529.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-c-vencida (y 340–420); folha-previa q448–q457 e q514–q529",
+      "correcao": "Produto.tsx: posicione cada página para que o 1º conteúdo legível comece ≥ 40 px abaixo da linha de base da frase (frase de 2 linhas termina em y ≈ 470 → conteúdo a partir de y ≈ 510). Na carteirinha, desloque a página +90 px ou corte o cabeçalho do cartão. No Pix (q445–457), comece a rolagem já com o 'R$ 33,00' acima de y = 0 ou abaixo de y = 510. Em q514–529, a câmera de entrada no aviso termina com 'SOU SÓCIO' em y ≥ 1060, sem nada da página entre y 380 e 500."
+    },
+    {
+      "descricao": "Gancho: a placa azul do 1º plano (a maior e mais clara do quadro, logo abaixo da placa cinza) puxa o peso visual para fora da zona essencial.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-a-gancho: herói ≈ 330 px × y 765–1240; placa do 1º plano ≈ 480 px × y 1340–1920; folha-peca q0–q108",
+      "correcao": "mundo.ts (plano 1–2, quadros 0–128): fileira da frente com brilho 0,5 e desfoque de profundidade ~6 px, ou câmera 8° mais baixa para tirá-la do quadro abaixo de y 1500. Refletor de cima com um contorno fino na placa cinza (borda superior +15% de luz), para ela ler como objeto apagado e não como buraco."
+    },
+    {
+      "descricao": "Rascunho: cerca de 70% da placa fica vazia abaixo do texto. O quadro parado lê como cartão/prompt escuro genérico e perde o vínculo com a arquibancada.",
+      "gravidade": "baixa",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-b-rascunho: texto em y ≈ 710–820, placa até y 1520; folha-gancho q140–q208",
+      "correcao": "Rascunho.tsx: texto centrado na vertical da placa (centro em y ≈ 900, como a direção pede), 60 → 68 px. Mantenha no escuro, a ~15% de brilho, as duas placas vizinhas e o trilho da fileira (silhueta nas bordas x < 200 e x > 880), para a placa continuar sendo placa da arquibancada."
+    },
+    {
+      "descricao": "Troca de página com dois cabeçalhos do app no quadro (carteirinha saindo e compra entrando).",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "folha-previa q508–q511",
+      "correcao": "Na subida da página (Produto.tsx, ~505–512), escureça a página que sai para opacidade 0 antes de o cabeçalho da que entra passar de y 1700, ou corte o cabeçalho da página que entra (comece a rolagem já abaixo dele)."
+    }
+  ],
+  "riscos": [
+    "Se o fecho do mundo continuar ilegível, os 2–3 s antes da assinatura são o ponto provável de queda de retenção, e é justo onde a peça diz o ganho da diretoria ('continua parceira'), que é a hipótese do briefing.",
+    "q478–484: o chip já diz ATIVO e a validade já é 21/01/2027 enquanto o carimbo VENCIDA ainda está em cima. Lido em quadro parado, a carteirinha mostra dois estados ao mesmo tempo (é da competência de animação/fidelidade; aviso aqui).",
+    "Cerca de 11 s no violeta da torcida fictícia: correto (é a tela real), mas a cor da marca Somos some do miolo. Por isso o fecho azul precisa ser forte para a peça ser lembrada como Somos.",
+    "Tempos provisórios: com a voz real, o recuo da câmera em 626–672 pode encurtar e piorar a leitura da onda. Refazer o styleframe D depois do take."
+  ],
+  "argumento_contra_meu_veredito": "Dá para dizer que eu deveria aprovar sem condição: em movimento, a 30 q/s, o olho acompanha a placa que vira celular e vira placa de novo (q588–612), e a onda pode ler como 'a arquibancada acendeu' mesmo sem crista visível num quadro parado. E a peça já cumpre o objetivo de negócio com as provas do miolo, grandes e legíveis. Do outro lado, um motion mais duro diria que eu deveria vetar: o conceito vendido no portão ('a placa que apaga e REACENDE') não aparece na única imagem feita para prová-lo (sf-d), e a mesa aprovaria uma promessa visual que o quadro não entrega. Fico na condição porque nada aqui gasta verba nem erra o público (meus motivos de veto), mas a meta de 9 não é minha para arredondar.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

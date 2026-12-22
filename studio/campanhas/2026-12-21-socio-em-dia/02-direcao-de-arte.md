@@ -159,3 +159,22 @@ A rodada 1 deu 7,5 com 2 vetos (motion e roteirista). Mudanças, cada uma pela e
 | "Pagou no Pix, / a carteirinha" sem verbo; "e o desconto voltam" parecia erro | um cartão só, 3 linhas: "Pagou no Pix, / a carteirinha e o desconto / **voltam** na hora." |
 | Rodapé com "Somos Organizada" passava no quadro (H4) | as páginas "acabam" antes do rodapé (`fim`: repete um trecho vazio da própria página) |
 | Aviso da carteirinha com lista de benefícios ✓ | o toque sai da aba Mensalidade (mesmo botão, sem a lista) |
+
+## Rodada 3 da mesa visual (22/12): o que mudou e por quê
+
+A rodada 2 deu 7,97, sem veto (técnica 9,5; o resto entre 7 e 8,8). Mudanças, cada uma pelo que 2 ou mais cadeiras pediram:
+
+| Problema (rodada 2) | Mudança |
+|---|---|
+| O clarão do QR branqueava o quadro inteiro (o "flash branco" que a skill de reels proíbe) | a luz NASCE no QR (brilho só ali) e um anel de luz abre a carteirinha em círculo, por dentro do vidro; halo fora do aparelho ≤ 25% |
+| A tela ia ao cinza sob "sistema." (lia "o sistema desligou") e o celular se DISSOLVIA na placa | a tela vai ao azul da placa acesa; o vidro muda de proporção e de canto até o retângulo da placa herói e só então o mundo assume; ela reacende com mais luz que todas |
+| A onda não se lia e o quadro aberto era uma parede azul, sem herói | as vizinhas baixam a 40% antes da onda; a placa reacesa fica com 2,6× de luz até o fim; a crista (1,6×) corre devagar o bastante para o anel caber no quadro e deixa a torcida a 72%; a câmera segura perto até "parceira" e abre só até ~7 fileiras |
+| Texto da tela aparecia esmaecido atrás da frase | o céu escuro em cima é OPACO até 560 px (degradê até 660) sempre que a tela passa por trás da frase |
+| Carimbo VENCIDA junto com ATIVO / 21/01/2027 | o carimbo descola primeiro (por baixo, a vencida sem carimbo, derivada dos prints: `LEIA.md`); só depois a cor e o ATIVO voltam; na chegada, a cor cai junto com a batida |
+| Provas pequenas (e-mail, botão, avisos) e avisos cortados na lateral | e-mail com o remetente à vista e depois em macro na data (~48 px); botão "Pagar no Pix" em k 1,05; avisos em k 1,18–1,2, centrados no texto |
+| Seguras curtas (QR, ATIVA, "Preço de sócio liberado") | toque ~0,6 s; QR ~0,4 s; ATIVA ~0,65 s; aviso liberado ~0,9 s |
+| E-mail sem remetente; histórico "Pago" na aba Mensalidade | o e-mail começa no escudo + "GUARDA VIOLETA"; a aba acaba no fim do card |
+| A placa de frente competia com a cinza; placas chapadas | a luz vem de cima e de trás: as fileiras da frente ficam mais escuras; cartão com borda chanfrada e luz própria mais forte em cima |
+| Rascunho = cartão escuro com texto no topo | a placa maior (~700 px), o texto a 66 px no meio dela, a arquibancada em silhueta em volta |
+| A luz azul atrás do celular não contava a história | ela é a placa no produto: acesa em dia, apaga quando o carimbo bate, reacende com o QR |
+| "A" / "a" sozinhos no quadro | artigo e preposição chegam junto com a palavra seguinte |

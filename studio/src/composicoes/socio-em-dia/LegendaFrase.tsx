@@ -60,7 +60,12 @@ export function montarFrases(frases: Frase[]): FraseMontada[] {
         return {texto, de: tempos[i] ?? tempos[tempos.length - 1], estilo, riscaEm: m?.[3] ? Number(m[3]) : undefined};
       }),
     );
-    const de = fr.de ?? Math.min(...linhas.flat().map((p) => p.de));
+    // nunca uma palavra curta sozinha no quadro (mesa r2: "A" e "a" sozinhos): artigo e preposição chegam com a seguinte
+    const todas = linhas.flat();
+    for (let i = todas.length - 2; i >= 0; i--) {
+      if (todas[i].texto.replace(/[^\p{L}]/gu, '').length <= 2) todas[i].de = Math.max(todas[i].de, todas[i + 1].de);
+    }
+    const de = fr.de ?? Math.min(...todas.map((p) => p.de));
     return {de, ate: fr.ate, y: fr.y, linhas};
   });
 }

@@ -27,28 +27,38 @@ const TONS = [COR.azul, '#2A63EE', '#3573FF'];
  * a crista da onda: o azul da marca MAIS aceso, sem perder a cor (mesa r1: #A9C2FF saía cinza-lavanda na luz da cena,
  * e cinza nesta peça é a cor de quem atrasou)
  */
-const CRISTA_BRILHO = 2.1;
-/** a placa herói ao reacender: mais luz que as vizinhas (o mesmo azul), e volta ao normal quando a onda sai dela */
-const REACESA_BRILHO = 2.0;
+const CRISTA_BRILHO = 1.6;
+/** a placa herói ao reacender: mais luz que todas, até o fim do plano (mesa r2: ela é o herói do quadro aberto) */
+const REACESA_BRILHO = 2.6;
+/** no fim, antes da onda, as vizinhas baixam (a crista precisa de para onde subir); a onda deixa a torcida mais acesa */
+const ANTES_DA_ONDA = 0.4;
+const DEPOIS_DA_ONDA = 0.72;
+/**
+ * a luz vem de cima e de trás: as fileiras da FRENTE da placa herói ficam mais escuras (mesa r2: a placa da frente,
+ * nítida e clara, competia com a placa cinza no gancho)
+ */
+export const luzDaFileira = (l: number) => (l >= HEROI.l ? 1 : 0.15 + 0.6 * Math.pow(l / HEROI.l, 4));
 
 export function linhaDoTempo(c: number, l: number): EstadoPlaca[] {
   const tom = TONS[Math.floor(random(`${SEMENTE}-tom-${c}-${l}`) * TONS.length)];
-  const estados: EstadoPlaca[] = [{cor: tom, de: -200, virada: 1, acende: true}];
+  const luz = luzDaFileira(l);
+  const estados: EstadoPlaca[] = [{cor: tom, brilho: luz, de: -200, virada: 1, acende: true}];
   if (ehHeroi(c, l)) {
     estados.push({cor: PLACA_APAGADA, de: MOMENTO.apaga, virada: 14, acende: true});
-    estados.push({cor: COR.azul, brilho: REACESA_BRILHO, de: MOMENTO.reacende, virada: 12, acende: true});
-    estados.push({cor: COR.azul, brilho: CRISTA_BRILHO, de: MOMENTO.ondaDe, virada: 4, acende: true});
-    estados.push({cor: COR.azul, de: MOMENTO.ondaDe + 22, virada: 16, acende: true});
+    // o celular vira ESTA placa já azul (a tela foi ao azul dela); em 606 ela reacende com mais luz que todas e fica
+    estados.push({cor: COR.azul, de: MOMENTO.telaApagaDe, virada: 1, acende: true});
+    estados.push({cor: COR.azul, brilho: REACESA_BRILHO, de: MOMENTO.reacende, virada: 8, acende: true});
     return estados;
   }
-  // a onda de luz NASCE da placa reacesa e corre em anel pela arquibancada (o sócio voltou: a torcida inteira acende
-  // junto com ele). Distância em metros na arquibancada (coluna × passo, fileira × ~1 m de degrau)
+  estados.push({cor: tom, brilho: ANTES_DA_ONDA * luz, de: MOMENTO.telaApagaDe - 2, virada: 1, acende: true});
+  // a onda de luz NASCE da placa reacesa e corre em anel, devagar o bastante para o anel caber no quadro que abre
+  // (mesa r2: rápida, ela saía do quadro antes de ser vista). Distância em metros na arquibancada
   const dx = (c - HEROI.c) * G.passo;
   const dy = (l - HEROI.l) * Math.hypot(G.patamar, G.espelho);
   const dist = Math.hypot(dx, dy);
-  const t = MOMENTO.ondaDe + 2 + (dist / 12) * MOMENTO.ondaEspalha + random(`${SEMENTE}-o-${c}-${l}`) * 2.5;
-  estados.push({cor: tom, brilho: CRISTA_BRILHO, de: t, virada: 4, acende: true});
-  estados.push({cor: tom, de: t + 8, virada: 14, acende: true});
+  const t = MOMENTO.ondaDe + 2 + (dist / 12) * MOMENTO.ondaEspalha + random(`${SEMENTE}-o-${c}-${l}`) * 0.8;
+  estados.push({cor: tom, brilho: CRISTA_BRILHO * luz, de: t, virada: 4, acende: true});
+  estados.push({cor: tom, brilho: DEPOIS_DA_ONDA * luz, de: t + 9, virada: 10, acende: true});
   return estados;
 }
 
@@ -59,8 +69,8 @@ export type Camera = {posicao: [number, number, number]; alvo: [number, number, 
 const mix3 = (a: number[], b: number[], t: number) => a.map((v, i) => v + (b[i] - v) * t) as [number, number, number];
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 
-/** fim do gancho: a câmera para com a placa herói a 600 px de largura, centro em (540, 1080): ali ela vira o rascunho */
-export const D_RASCUNHO = 1.505;
+/** fim do gancho: a câmera para com a placa herói a ~700 px de largura, centro em (540, 1080): ali ela vira o rascunho */
+export const D_RASCUNHO = 1.29;
 export const PLACA_RASCUNHO_ACIMA = -120;
 /** o retângulo da placa no quadro nesse instante (cartão 0,38 × 0,56 m; fov 44°) */
 export const PLACA_RASCUNHO = (() => {
@@ -96,9 +106,13 @@ export function cameraNoQuadro(f: number): Camera {
     const dentro = naPlaca(D_RASCUNHO, PLACA_RASCUNHO_ACIMA);
     return {posicao: mix3(b.posicao, dentro.posicao, t3), alvo: mix3(b.alvo, dentro.alvo, t3), fov: 44};
   }
-  // parceira: perto → abre e sobe até ver a arquibancada inteira embaixo da frase
+  // parceira: segura PERTO da placa reacesa (a onda nasce dela no quadro) até "parceira" (646); só então abre, até a
+  // placa ficar com ~100 px no meio de umas 7 fileiras, o anel ainda dentro do quadro
   const perto = naPlaca(2.8, -40);
-  const aberto: Camera = {posicao: [0, 7.0, 13.5], alvo: [0, 6.6, -9], fov: 44};
-  const t = FIRME(interpolate(f, [MOMENTO.reacende + 6, PLANO.assinatura - 6], [0, 1], clamp));
-  return {posicao: mix3(perto.posicao, aberto.posicao, t), alvo: mix3(perto.alvo, aberto.alvo, t), fov: 44};
+  const segura = naPlaca(3.3, -55);
+  const aberto = naPlaca(7, -150);
+  const t1 = FIRME(interpolate(f, [MOMENTO.reacende + 4, MOMENTO.abreDe], [0, 1], clamp));
+  const a = {posicao: mix3(perto.posicao, segura.posicao, t1), alvo: mix3(perto.alvo, segura.alvo, t1)};
+  const t2 = FIRME(interpolate(f, [MOMENTO.abreDe, PLANO.assinatura], [0, 1], clamp));
+  return {posicao: mix3(a.posicao, aberto.posicao, t2), alvo: mix3(a.alvo, aberto.alvo, t2), fov: 44};
 }

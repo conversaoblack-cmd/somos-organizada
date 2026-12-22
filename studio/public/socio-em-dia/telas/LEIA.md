@@ -22,3 +22,16 @@ Firebase CLI: a global da nuvem virou 16.0.1 (exige Java 25; a nuvem tem 21). Us
   na peça, só o título "Pagamento confirmado!".
 - Login e cabeçalho "Olá, Bruno · Matrícula …" com e-mail; barra verde de validade só dentro da tela (C4: verde nunca
   como cor da marca).
+
+## `carteirinha-vencida-sem-carimbo.png` (derivada, 22/12/2026)
+
+Não é um estado do produto (o produto só mostra a carteirinha vencida COM o carimbo). Existe só por baixo do carimbo que
+descola na peça, para o carimbo sair ANTES de a cor e o selo ATIVO voltarem (mesa visual r2: produto, torcida e motion).
+Feita dos dois prints reais: a `carteirinha-vencida.png`, com a área do carimbo (alfa de `carimbo-vencida-recorte.png`,
+dilatado 6 px) refeita a partir da `carteirinha-voltou.png` com a cor da vencida (transformação de cor ajustada no anel em
+volta do carimbo + correção do resíduo). Nada além dessa área foi tocado.
+
+## Nome da torcida de demonstração
+
+"Guarda Violeta" é fictícia. Busca na web em 22/12/2026 ("Guarda Violeta" torcida / torcida organizada) não achou torcida
+real com esse nome (mesa visual r2, torcida-review).

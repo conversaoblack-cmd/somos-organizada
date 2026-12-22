@@ -49,7 +49,7 @@ export const MOMENTO = {
   /** o e-mail: a câmera desce até "Vencimento 19/12/2026" enquanto a frase diz "vai sozinho" */
   emailDe: 244,
   emailAte: 300,
-  /** o carimbo VENCIDA bate em "vence" (350): entra grande e assenta; a carteirinha perde a cor por baixo */
+  /** o carimbo VENCIDA bate em "vence" (350): entra grande e assenta; a cor cai por baixo JUNTO com a batida */
   carimboDe: 346,
   carimboAte: 354,
   /** a página sobe para a compra em "no ingresso" (386): a carteirinha vencida fica ~1 s inteira na tela */
@@ -58,32 +58,40 @@ export const MOMENTO = {
   /** a câmera entra no aviso "Sua associação não está em dia" (macro, sem moldura) até "pausa." (408) e segura */
   avisoVenceDe: 394,
   avisoVenceAte: 410,
-  /** toque em "Pagar no Pix" em "Pagou" (432): a bolinha chega, afunda e some antes de a página andar */
-  toquePix: 436,
-  /** o Pix (QR) sobe */
-  pixDe: 444,
-  pixAte: 452,
-  /** o QR vira luz: sobe ao branco, segura 4 quadros, e abre na carteirinha ainda vencida */
-  claraoDe: 458,
-  claraoPico: 463,
-  claraoSegura: 466,
-  claraoAte: 471,
-  /** a carteirinha ainda VENCIDA, limpa, por ~0,2 s; então o carimbo SAI: a cor volta por baixo, ele descola devagar e some */
-  carimboSaiDe: 477,
+  /** toque em "Pagar no Pix" em "Pagou" (432): a bolinha chega, afunda e some antes de a página andar (~0,6 s à vista) */
+  toquePix: 440,
+  /** o Pix (QR) sobe e o QR fica parado ~0,4 s */
+  pixDe: 448,
+  pixAte: 454,
+  /**
+   * o QR vira LUZ sem branquear o quadro (skill de reels: nada de flash branco): um brilho nasce no QR (462–466) e um
+   * anel de luz abre dali a carteirinha (466–476), por dentro do vidro
+   */
+  claraoDe: 462,
+  revelaDe: 466,
+  claraoAte: 478,
+  /** a carteirinha ainda VENCIDA, limpa, ~0,15 s; o carimbo DESCOLA e some (478–488); só então a cor e o ATIVO voltam (486–494) */
+  carimboSaiDe: 480,
   carimboSaiAte: 490,
-  /** a página sobe para a compra em "voltam" (517): a carteirinha ATIVA fica ~0,5 s inteira na tela */
-  compraVoltaDe: 504,
-  compraVoltaAte: 516,
-  /** a câmera entra no aviso "Preço de sócio liberado" e segura até "hora." */
-  avisoVoltaDe: 516,
-  avisoVoltaAte: 532,
-  /** o celular recua até o tamanho da placa; a tela apaga para o cinza da placa; o mundo entra; a placa reacende */
-  recuoDe: 556,
+  corVoltaDe: 488,
+  corVoltaAte: 496,
+  /** a carteirinha ATIVA fica ~0,7 s inteira na tela; a página sobe para a compra em "voltam" (517) */
+  compraVoltaDe: 516,
+  compraVoltaAte: 524,
+  /** a câmera entra no aviso "Preço de sócio liberado" e segura ~1 s, até o recuo */
+  avisoVoltaDe: 524,
+  avisoVoltaAte: 534,
+  /**
+   * o celular recua até o tamanho da placa; a tela vira o AZUL da placa (mesa r2: o cinza sob "sistema." lia "desligou");
+   * o vidro vira a placa (largura, altura e canto) e o mundo entra por baixo; a placa reacende com mais luz que as vizinhas
+   */
+  recuoDe: 560,
   telaApagaDe: 586,
   telaApagaAte: 596,
   viraPlaca: 600,
   reacende: 606,
-  /** a onda nasce da placa reacesa em "continua" (630) e corre em anel até "parceira" (646) e além */
+  /** a onda nasce da placa reacesa em "continua" (630) e corre em anel; a câmera segura perto até "parceira" (646) e só então abre */
   ondaDe: 626,
-  ondaEspalha: 40,
+  ondaEspalha: 240,
+  abreDe: 644,
 } as const;
