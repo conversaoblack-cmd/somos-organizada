@@ -1,0 +1,31 @@
+{
+  "_comentario": "Bateria GRAVADA (Felix Blume, CC0; audio/LICENCAS.md): 17 compassos 2/4 do trecho medido (39,493 s + 17 × 1,45523), do quadro 211 (a placa vira o celular) ao 846 (golpe final). A bateria É o sócio em dia: abafada enquanto a tela prova, PARA no carimbo VENCIDA (343) e volta com a faixa de luz (499), abre na placa reacesa. O silêncio está na automação do mix.json.",
+  "fonte": "audio/biblioteca/blume-batucada-valparaiso.mp3",
+  "trecho": {
+    "deS": 39.493,
+    "ateS": 64.232
+  },
+  "frameInicioArquivo": 61.6,
+  "deFrame": 211,
+  "ateFrame": 846,
+  "ganhoDb": 0,
+  "abafar": [
+    {
+      "deFrame": 226,
+      "ateFrame": 508,
+      "lowpassHz": 620,
+      "ganhoDb": -3,
+      "entradaS": 0.8,
+      "saidaS": 0.35
+    },
+    {
+      "deFrame": 553,
+      "ateFrame": 602,
+      "lowpassHz": 900,
+      "ganhoDb": -2,
+      "entradaS": 0.4,
+      "saidaS": 0.2
+    }
+  ],
+  "fimS": 0.06
+}

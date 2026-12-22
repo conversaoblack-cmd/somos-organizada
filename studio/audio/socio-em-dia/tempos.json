@@ -1,0 +1,69 @@
+{
+  "fps": 30,
+  "duracaoFrames": 872,
+  "falas": [
+    {
+      "id": "gancho",
+      "frame": 1,
+      "inicioMs": 30,
+      "fimMs": 3650,
+      "duracaoMs": 3620,
+      "palavrasFaladas": 10,
+      "fimFrame": 110
+    },
+    {
+      "id": "dor",
+      "frame": 134,
+      "inicioMs": 4450,
+      "fimMs": 6890,
+      "duracaoMs": 2440,
+      "palavrasFaladas": 8,
+      "fimFrame": 207
+    },
+    {
+      "id": "lembrete",
+      "frame": 226,
+      "inicioMs": 7520,
+      "fimMs": 9270,
+      "duracaoMs": 1750,
+      "palavrasFaladas": 6,
+      "fimFrame": 278
+    },
+    {
+      "id": "vence",
+      "frame": 299,
+      "inicioMs": 9960,
+      "fimMs": 13400,
+      "duracaoMs": 3440,
+      "palavrasFaladas": 10,
+      "fimFrame": 402
+    },
+    {
+      "id": "volta",
+      "frame": 426,
+      "inicioMs": 14200,
+      "fimMs": 18080,
+      "duracaoMs": 3880,
+      "palavrasFaladas": 11,
+      "fimFrame": 542
+    },
+    {
+      "id": "sistema",
+      "frame": 555,
+      "inicioMs": 18500,
+      "fimMs": 23093,
+      "duracaoMs": 4593,
+      "palavrasFaladas": 11,
+      "fimFrame": 693
+    },
+    {
+      "id": "cta",
+      "frame": 707,
+      "inicioMs": 23553,
+      "fimMs": 28273,
+      "duracaoMs": 4720,
+      "palavrasFaladas": 13,
+      "fimFrame": 848
+    }
+  ]
+}

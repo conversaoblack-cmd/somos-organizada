@@ -1,0 +1,15 @@
+{
+  "_comentario": "Só a TENSÃO do gancho e do rascunho (surdo abafado), na grade da bateria: 82,46 BPM medidos × 1,16877 = 96,377. Começa no quadro 61,6 e acaba no 211, onde a placa vira o celular e a bateria entra (batucada.json).",
+  "bpm": 96.377,
+  "compassos": [
+    {
+      "n": 2,
+      "padrao": "tensao"
+    },
+    {
+      "n": 12,
+      "padrao": "silencio"
+    }
+  ],
+  "viradasNoFim": []
+}

@@ -188,6 +188,100 @@ export const SFX = {
     for (let i = n - corte; i < n; i++) y[i] *= (n - i) / corte;
     return y;
   },
+  // ---- "Sócio em dia" (r6): sons presos à matéria da cena
+  // a luz da placa falhando: zumbido de rede cortado em pedaços, com um estalo de contato
+  falha: (rnd) => {
+    const n = amostras(0.13);
+    const x = new Float32Array(n);
+    for (let i = 0; i < n; i++) x[i] = Math.sign(Math.sin((2 * Math.PI * 118 * i) / TAXA)) * (Math.sin((2 * Math.PI * 23 * i) / TAXA) > -0.2 ? 0.5 : 0.05);
+    return soma([env(biquad(x, 'bp', 900, 0.6), 0.001, 0.05), 0.6], [env(biquad(ruido(n, rnd), 'hp', 3200), 0.0003, 0.006), 0.35]);
+  },
+  // a placa apagando: o tom cai e morre abafado
+  apaga: (rnd) => {
+    const n = amostras(0.6);
+    return soma([tom(n, 210, 48, 0.16, 0.17), 0.55], [env(biquad(ruido(n, rnd), 'lp', 520), 0.002, 0.09), 0.3]);
+  },
+  // tecla de celular: clique seco e curtinho
+  tecla: (rnd) => {
+    const n = amostras(0.045);
+    return soma([env(biquad(ruido(n, rnd), 'bp', 1900 + 900 * rnd(), 1.6), 0.0003, 0.005), 0.5], [tom(n, 420, 300, 0.004, 0.007), 0.28]);
+  },
+  // a virada da marca (placa ↔ celular): ar comprimido que cresce até o perfil (0,30 s) e o estalo do cartão ao passar
+  gira: (rnd) => {
+    const n = amostras(0.62);
+    const x = ruido(n, rnd);
+    const y = new Float32Array(n);
+    let lp = 0;
+    let hp = 0;
+    for (let i = 0; i < n; i++) {
+      const t = i / TAXA;
+      const k = t < 0.3 ? Math.pow(t / 0.3, 2.4) : Math.exp(-(t - 0.3) / 0.075);
+      const a = Math.exp((-2 * Math.PI * (260 + 3200 * k)) / TAXA);
+      lp = (1 - a) * x[i] + a * lp;
+      hp += 0.012 * (lp - hp);
+      y[i] = (lp - hp) * k * 1.1;
+    }
+    const estalo = SFX.virada(rnd);
+    const off = amostras(0.295);
+    for (let i = 0; i < estalo.length && off + i < n; i++) y[off + i] += estalo[i] * 0.55;
+    return y;
+  },
+  // página que sobe no vidro: sopro curto e macio
+  pagina: (rnd) => {
+    const n = amostras(0.34);
+    const x = biquad(biquad(ruido(n, rnd), 'bp', 1500, 0.6), 'lp', 4200);
+    for (let i = 0; i < n; i++) x[i] *= Math.pow(Math.sin(Math.PI * Math.pow(i / n, 0.6)), 2) * 0.6;
+    return x;
+  },
+  // o carimbo batendo: madeira na mesa, o tapa da borracha e o peso embaixo
+  carimbo: (rnd) => {
+    const n = amostras(0.55);
+    const tapa = env(biquad(ruido(n, rnd), 'bp', 1700, 0.7), 0.0004, 0.016);
+    const madeira = soma([tom(n, 236, 188, 0.01, 0.045), 0.7], [tom(n, 412, 360, 0.008, 0.022), 0.3]);
+    const peso = tom(n, 112, 46, 0.035, 0.16);
+    return soma([tapa, 0.75], [madeira, 0.7], [peso, 0.85]);
+  },
+  // o adesivo descolando: grãos de cola soltando, cada vez mais juntos
+  descola: (rnd) => {
+    const n = amostras(0.42);
+    const y = new Float32Array(n);
+    let t = 0;
+    while (t < 0.36) {
+      const g = env(biquad(ruido(amostras(0.012), rnd), 'bp', 1800 + 3400 * (t / 0.36), 1.4), 0.0003, 0.003);
+      const o = amostras(t);
+      const v = (0.25 + 0.5 * Math.sin((Math.PI * t) / 0.36)) * (0.6 + 0.4 * rnd());
+      for (let i = 0; i < g.length && o + i < n; i++) y[o + i] += g[i] * v;
+      t += 0.004 + 0.012 * rnd() * (1 - t / 0.5);
+    }
+    return y;
+  },
+  // a faixa de luz subindo (0,67 s): ar que clareia, com um brilho afinado por dentro
+  varre: (rnd) => {
+    const n = amostras(0.95);
+    const x = ruido(n, rnd);
+    const y = new Float32Array(n);
+    let lp = 0;
+    for (let i = 0; i < n; i++) {
+      const t = i / TAXA;
+      const k = t < 0.67 ? Math.pow(t / 0.67, 1.5) : Math.exp(-(t - 0.67) / 0.08);
+      const a = Math.exp((-2 * Math.PI * (500 + 6500 * Math.min(1, t / 0.67))) / TAXA);
+      lp = (1 - a) * x[i] + a * lp;
+      const nota = Math.sin(2 * Math.PI * (392 * t + 146 * t * t)) + 0.5 * Math.sin(2 * Math.PI * (588 * t + 219 * t * t));
+      y[i] = (0.42 * lp + 0.12 * nota) * k;
+    }
+    return y;
+  },
+  // a luz que nasce: um acorde aberto e quente que incha e fica
+  luz: (rnd) => {
+    const n = amostras(1.3);
+    const y = new Float32Array(n);
+    for (let i = 0; i < n; i++) {
+      const t = i / TAXA;
+      const e = Math.min(1, t / 0.09) * Math.exp(-Math.max(0, t - 0.09) / 0.36);
+      y[i] = e * [196, 294, 392, 587].reduce((a, f, j) => a + Math.sin(2 * Math.PI * f * (1 + 0.0012 * j) * t) * [0.2, 0.15, 0.13, 0.06][j], 0);
+    }
+    return soma([y, 1], [tom(n, 98, 52, 0.05, 0.28), 0.45], [env(biquad(ruido(n, rnd), 'hp', 5000), 0.002, 0.03), 0.08]);
+  },
 };
 
 /** Coloca um som mono numa trilha estéreo (Float32 intercalado), com ganho e pan (-1..1). */
