@@ -41,7 +41,7 @@ export const MOMENTO = {
   /** o rascunho NA PLACA: digita durante "Cobrar parceiro", segura inteiro ~0,6 s, apaga em "pior" (170) */
   digitaDe: 130,
   digitaAte: 156,
-  apagaDe: 174,
+  apagaDe: 178,
   apagaAte: 200,
   /** a placa vazia vira o vidro do celular */
   morphDe: 206,
@@ -58,29 +58,29 @@ export const MOMENTO = {
   /** a câmera entra no aviso "Sua associação não está em dia" (macro, sem moldura) até "pausa." (408) e segura */
   avisoVenceDe: 394,
   avisoVenceAte: 410,
-  /** toque em "Pagar no Pix" em "Pagou" (432): a bolinha chega, afunda e some antes de a página andar (~0,6 s à vista) */
+  /** toque em "Pagar no Pix" em "Pagou" (432): a bolinha chega em 431, afunda em 440 e some em 448, antes de a página andar (mesa r3) */
   toquePix: 440,
-  /** o Pix (QR) sobe e o QR fica parado ~0,4 s */
-  pixDe: 448,
-  pixAte: 454,
+  /** o Pix (QR) sobe e o QR fica PARADO ≥ 0,5 s (mesa r3: 0,27 s não se lia) */
+  pixDe: 447,
+  pixAte: 453,
   /**
-   * o QR vira LUZ sem branquear o quadro (skill de reels: nada de flash branco): um brilho nasce no QR (462–466) e um
-   * anel de luz abre dali a carteirinha (466–476), por dentro do vidro
+   * o QR vira LUZ, sem branquear o quadro: um brilho azul nasce no QR (467–471) e a luz abre NA FORMA DA PLACA a
+   * carteirinha (471–485). O carimbo VENCIDA descola no instante em que o fio de luz passa por ele (a luz CAUSA a
+   * mudança, mesa r3); a cor e o ATIVO voltam no fim da abertura
    */
-  claraoDe: 462,
-  revelaDe: 466,
-  claraoAte: 478,
-  /** a carteirinha ainda VENCIDA, limpa, ~0,15 s; o carimbo DESCOLA e some (478–488); só então a cor e o ATIVO voltam (486–494) */
-  carimboSaiDe: 480,
-  carimboSaiAte: 490,
-  corVoltaDe: 488,
-  corVoltaAte: 496,
-  /** a carteirinha ATIVA fica ~0,7 s inteira na tela; a página sobe para a compra em "voltam" (517) */
-  compraVoltaDe: 516,
-  compraVoltaAte: 524,
-  /** a câmera entra no aviso "Preço de sócio liberado" e segura ~1 s, até o recuo */
-  avisoVoltaDe: 524,
-  avisoVoltaAte: 534,
+  claraoDe: 467,
+  revelaDe: 471,
+  claraoAte: 485,
+  /** o carimbo leva tantos quadros para descolar e sumir, a partir da passagem do fio de luz */
+  carimboSai: 9,
+  corVoltaDe: 485,
+  corVoltaAte: 493,
+  /** a carteirinha ATIVA fica ≥ 0,9 s inteira na tela (mesa r3: 0,67 s); a página sobe para a compra em "voltam" (517) */
+  compraVoltaDe: 521,
+  compraVoltaAte: 529,
+  /** a câmera entra no aviso "Preço de sócio liberado" e segura até o recuo */
+  avisoVoltaDe: 529,
+  avisoVoltaAte: 540,
   /**
    * o celular recua até o tamanho da placa; a tela vira o AZUL da placa (mesa r2: o cinza sob "sistema." lia "desligou");
    * o vidro vira a placa (largura, altura e canto) e o mundo entra por baixo; a placa reacende com mais luz que as vizinhas
@@ -92,6 +92,6 @@ export const MOMENTO = {
   reacende: 606,
   /** a onda nasce da placa reacesa em "continua" (630) e corre em anel; a câmera segura perto até "parceira" (646) e só então abre */
   ondaDe: 626,
-  ondaEspalha: 240,
+  ondaEspalha: 420,
   abreDe: 644,
 } as const;

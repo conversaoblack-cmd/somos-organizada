@@ -30,7 +30,7 @@ function escritos(f: number) {
   const em: number[] = [];
   for (let i = 0; i < n; i++) {
     em.push(t);
-    t += 0.55 + random(`rascunho-${i}`) * 0.6;
+    t += 0.85 + random(`rascunho-${i}`) * 0.5; // ~27 caracteres/s (mesa r3: 37/s corria demais)
     if (TEXTO[i] === '…') t += 5;
   }
   let k = em.filter((q) => f >= q).length;

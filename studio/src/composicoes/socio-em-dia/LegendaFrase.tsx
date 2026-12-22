@@ -73,7 +73,12 @@ export function montarFrases(frases: Frase[]): FraseMontada[] {
 const HALO =
   '0 0 3px rgba(7,10,18,0.95), 0 0 10px rgba(7,10,18,0.9), 0 0 24px rgba(7,10,18,0.8), 0 0 48px rgba(7,10,18,0.6)';
 
-const PalavraCena: React.FC<{p: Palavra; f: number; grandePx: number}> = ({p, f, grandePx}) => {
+/**
+ * A frase inteira nasce de uma vez, apagada (`fantasma`), e cada palavra ACENDE no tempo da voz (mesa visual r3: com a
+ * frase montando palavra por palavra, as linhas ficavam tortas e pela metade). Sem blur animado (`limitacoes.md`).
+ */
+const FANTASMA = 0.2;
+const PalavraCena: React.FC<{p: Palavra; f: number; grandePx: number; fantasma: number}> = ({p, f, grandePx, fantasma}) => {
   const k = interpolate(f, [p.de, p.de + CHEGA], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   const grande = p.estilo !== 'normal';
   const cor = p.estilo === 'azul' ? COR.azul : p.estilo === 'amarelo' ? COR.amarelo : p.estilo === 'caixa' ? COR.sobreAmarelo : COR.texto;
@@ -91,12 +96,12 @@ const PalavraCena: React.FC<{p: Palavra; f: number; grandePx: number}> = ({p, f,
         fontSize: grande ? grandePx : NORMAL_PX,
         letterSpacing: grande ? '-0.03em' : '-0.01em',
         color: cor,
-        opacity: k * (1 - 0.25 * risco), // mesa r4: a 45% "custo" sumia na arquibancada amarela
-        filter: k < 1 ? `blur(${(1 - k) * 10}px)` : undefined,
-        transform: `translateY(${(1 - k) * 14}px)`,
+        opacity: (fantasma + (1 - fantasma) * k) * (1 - 0.25 * risco), // mesa r4: a 45% "custo" sumia na arquibancada amarela
+        transform: `translateY(${(1 - k) * 6}px)`,
         backgroundColor: caixa ? `rgba(255,204,0,${k})` : undefined,
         borderRadius: caixa ? 10 : undefined,
-        textShadow: caixa ? undefined : HALO,
+        // o halo escuro só com a palavra acesa (no fantasma ele sujaria o céu)
+        textShadow: caixa || k <= 0 ? undefined : HALO,
       }}
     >
       {p.texto}
@@ -120,9 +125,10 @@ const PalavraCena: React.FC<{p: Palavra; f: number; grandePx: number}> = ({p, f,
 
 export const LegendaFrase: React.FC<{frases: FraseMontada[]}> = ({frases}) => {
   const f = useCurrentFrame();
-  const fr = frases.find((x) => f >= x.de && f < x.ate + SAI);
+  const fr = frases.find((x) => f >= x.de - 3 && f < x.ate + SAI);
   if (!fr) return null;
   const sai = interpolate(f, [fr.ate, fr.ate + SAI], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const fantasma = FANTASMA * interpolate(f, [fr.de - 3, fr.de + 2], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   return (
     <div
       style={{
@@ -133,7 +139,6 @@ export const LegendaFrase: React.FC<{frases: FraseMontada[]}> = ({frases}) => {
         transform: `translateY(-50%) translateY(${-18 * sai}px)`,
         textAlign: 'center',
         opacity: 1 - sai,
-        filter: sai > 0 ? `blur(${sai * 12}px)` : undefined,
       }}
     >
       {fr.linhas.map((linha, i) => {
@@ -145,7 +150,7 @@ export const LegendaFrase: React.FC<{frases: FraseMontada[]}> = ({frases}) => {
         return (
           <div key={i} style={{lineHeight: grande ? 1.02 : 1.12, whiteSpace: 'nowrap'}}>
             {linha.map((p, j) => (
-              <PalavraCena key={j} p={p} f={f} grandePx={grandePx} />
+              <PalavraCena key={j} p={p} f={f} grandePx={grandePx} fantasma={fantasma} />
             ))}
           </div>
         );

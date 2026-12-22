@@ -27,9 +27,9 @@ const TONS = [COR.azul, '#2A63EE', '#3573FF'];
  * a crista da onda: o azul da marca MAIS aceso, sem perder a cor (mesa r1: #A9C2FF saía cinza-lavanda na luz da cena,
  * e cinza nesta peça é a cor de quem atrasou)
  */
-const CRISTA_BRILHO = 1.6;
+const CRISTA_BRILHO = 1.3;
 /** a placa herói ao reacender: mais luz que todas, até o fim do plano (mesa r2: ela é o herói do quadro aberto) */
-const REACESA_BRILHO = 2.6;
+const REACESA_BRILHO = 3.0;
 /** no fim, antes da onda, as vizinhas baixam (a crista precisa de para onde subir); a onda deixa a torcida mais acesa */
 const ANTES_DA_ONDA = 0.4;
 const DEPOIS_DA_ONDA = 0.72;
@@ -51,15 +51,22 @@ export function linhaDoTempo(c: number, l: number): EstadoPlaca[] {
     return estados;
   }
   estados.push({cor: tom, brilho: ANTES_DA_ONDA * luz, de: MOMENTO.telaApagaDe - 2, virada: 1, acende: true});
-  // a onda de luz NASCE da placa reacesa e corre em anel, devagar o bastante para o anel caber no quadro que abre
-  // (mesa r2: rápida, ela saía do quadro antes de ser vista). Distância em metros na arquibancada
-  const dx = (c - HEROI.c) * G.passo;
-  const dy = (l - HEROI.l) * Math.hypot(G.patamar, G.espelho);
-  const dist = Math.hypot(dx, dy);
-  const t = MOMENTO.ondaDe + 2 + (dist / 12) * MOMENTO.ondaEspalha + random(`${SEMENTE}-o-${c}-${l}`) * 0.8;
+  const t = cristaDe(c, l)!;
   estados.push({cor: tom, brilho: CRISTA_BRILHO * luz, de: t, virada: 4, acende: true});
   estados.push({cor: tom, brilho: DEPOIS_DA_ONDA * luz, de: t + 9, virada: 10, acende: true});
   return estados;
+}
+
+/**
+ * O quadro em que a crista passa pela placa (c, l): a onda NASCE da placa reacesa e corre em anel, devagar o bastante para
+ * o anel caber no quadro (mesa r2). Variação de ±0,15 quadro só (mesa r3: com 0,8 o anel se desmanchava em pontos soltos).
+ */
+export function cristaDe(c: number, l: number): number | undefined {
+  if (ehHeroi(c, l)) return undefined;
+  const dx = (c - HEROI.c) * G.passo;
+  const dy = (l - HEROI.l) * Math.hypot(G.patamar, G.espelho);
+  const dist = Math.hypot(dx, dy);
+  return MOMENTO.ondaDe + 2 + (dist / 12) * MOMENTO.ondaEspalha + (random(`${SEMENTE}-o-${c}-${l}`) - 0.5) * 0.3;
 }
 
 /** Todas já erguidas (a torcida está de pé desde o 1º quadro). */
@@ -106,11 +113,11 @@ export function cameraNoQuadro(f: number): Camera {
     const dentro = naPlaca(D_RASCUNHO, PLACA_RASCUNHO_ACIMA);
     return {posicao: mix3(b.posicao, dentro.posicao, t3), alvo: mix3(b.alvo, dentro.alvo, t3), fov: 44};
   }
-  // parceira: segura PERTO da placa reacesa (a onda nasce dela no quadro) até "parceira" (646); só então abre, até a
-  // placa ficar com ~100 px no meio de umas 7 fileiras, o anel ainda dentro do quadro
+  // parceira: segura PERTO da placa reacesa (a onda nasce dela no quadro) até "parceira" (646); só então abre, pouco: a
+  // placa fica com ≥ 210 px no meio de ~5 fileiras (mesa r3: aberta demais, a placa herói sumia em 135 px)
   const perto = naPlaca(2.8, -40);
   const segura = naPlaca(3.3, -55);
-  const aberto = naPlaca(7, -150);
+  const aberto = naPlaca(4.3, -150);
   const t1 = FIRME(interpolate(f, [MOMENTO.reacende + 4, MOMENTO.abreDe], [0, 1], clamp));
   const a = {posicao: mix3(perto.posicao, segura.posicao, t1), alvo: mix3(perto.alvo, segura.alvo, t1)};
   const t2 = FIRME(interpolate(f, [MOMENTO.abreDe, PLANO.assinatura], [0, 1], clamp));

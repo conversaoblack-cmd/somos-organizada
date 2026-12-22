@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Semente PRÓPRIA do estúdio (seção 6.6): roda DEPOIS do testes-e2e/semear.mjs, só no emulador local, e transforma a
- * torcida de demonstração (slug "brasil", que fica igual) na torcida FICTÍCIA "Guarda Violeta": nome, escudo, cores,
+ * torcida de demonstração (slug "brasil", que fica igual) na torcida FICTÍCIA "Guarda Violeta" (ou outra de IDENTIDADES): nome, escudo, cores,
  * textos, pessoas com nomes brasileiros comuns, planos com valores plausíveis e o movimento do mês (vendas pagas de
  * verdade pelo próprio produto, para os números do painel não ficarem com cara de teste).
  * - Nome conferido como inexistente (busca da direção de arte, 20/12/2026). Sem rótulo na tela (jurisprudência H4):
@@ -10,6 +10,8 @@
  * - Cores: roxo e branco (não remetem a clube grande do Brasil; sem verde; não colidem com a semântica do vídeo).
  * - Idempotente: rodar de novo só reaplica identidade e nomes; o movimento do mês é criado uma vez (marca em _estudio/).
  * Uso: node scripts/semente-estudio.mjs   (com `bash testes-e2e/dev-local.sh` no ar; Pagar.me simulada na 4010)
+ *      TORCIDA_ESTUDIO=anil node scripts/semente-estudio.mjs   (a "Guarda Anil", azul e branco no azul da marca: peça
+ *      "Sócio em dia", 22/12/2026; sem a variável continua a Guarda Violeta, da qual a peça "Sócios" depende)
  *      CONTA_ADESAO=outra@exemplo.test node scripts/semente-estudio.mjs   (conta nova para regravar a adesão; troque a conta e o CPF nos roteiros)
  */
 import {readFileSync} from 'node:fs';
@@ -32,12 +34,28 @@ const {getFunctions, connectFunctionsEmulator, httpsCallable} = require('firebas
 const PROJETO = 'demo-somos';
 const PAGARME = 'http://127.0.0.1:4010';
 const SENHA = 'senha123456';
-export const NOME_TORCIDA = 'Guarda Violeta';
+// Identidades fictícias do estúdio (nome conferido como inexistente na web antes de usar; ver o LEIA.md das telas)
+const IDENTIDADES = {
+  violeta: {
+    nome: 'Guarda Violeta',
+    escudo: 'escudo-guarda-violeta.svg',
+    tema: {corPrimaria: '#7C3AED', corSecundaria: '#F5F3FF', corFundo: '#0B0714', corTexto: '#F4F2FA'},
+  },
+  // azul e branco no azul da marca (#2E6BFF): a carteirinha em dia fica da cor da "placa acesa" do 3D
+  anil: {
+    nome: 'Guarda Anil',
+    escudo: 'escudo-guarda-anil.svg',
+    tema: {corPrimaria: '#2E6BFF', corSecundaria: '#E8EEFF', corFundo: '#070A12', corTexto: '#F1F4FA'},
+  },
+};
+const ID = IDENTIDADES[process.env.TORCIDA_ESTUDIO ?? 'violeta'];
+if (!ID) throw new Error(`TORCIDA_ESTUDIO desconhecida: ${process.env.TORCIDA_ESTUDIO} (use ${Object.keys(IDENTIDADES).join(' ou ')})`);
+export const NOME_TORCIDA = ID.nome;
 
 adminApp({projectId: PROJETO});
 const db = getFirestore();
 const aAuth = adminAuth();
-const svg = readFileSync(new URL('../marca/demo/escudo-guarda-violeta.svg', import.meta.url));
+const svg = readFileSync(new URL(`../marca/demo/${ID.escudo}`, import.meta.url));
 const logoUrl = `data:image/svg+xml;base64,${svg.toString('base64')}`;
 
 const q = await db.collection('torcidas').where('slug', '==', 'brasil').limit(1).get();
@@ -54,7 +72,7 @@ await ref.update({
     sobre: 'Presente em 12 distritos. Ser sócio é manter a nossa história viva e a estrutura de pé.',
   },
   contato: FieldValue.delete(),
-  tema: {corPrimaria: '#7C3AED', corSecundaria: '#F5F3FF', corFundo: '#0B0714', corTexto: '#F4F2FA', logoUrl},
+  tema: {...ID.tema, logoUrl},
 });
 
 // ── 2. Planos com valores plausíveis (mensalidade de organizada: dezenas de reais) ──

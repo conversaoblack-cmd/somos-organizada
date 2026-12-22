@@ -1,10 +1,13 @@
 {
   "fonte": "produto real, ambiente local de demonstração (testes-e2e/dev-local.sh)",
   "avisoNoPost": "Telas reais do sistema com dados fictícios.",
+  "torcida": "Guarda Anil (fictícia, demonstração; TORCIDA_ESTUDIO=anil node scripts/semente-estudio.mjs)",
+  "roteiro": "campanhas/2026-12-21-socio-em-dia/captura/socio-paga-pix.json",
+  "estadoNoEmulador": "Bruno Almeida (socio5@exemplo.test) no emulador local: validoAte = 2026-12-20T02:59:00Z (19/12 23:59, Bahia), status ativo; pedido de adesão datado de 19/11/2026 21:08 (Bahia) em criadoEm/pagoEm. Depois do Pix pago, o servidor gravou validoAte = agora + 1 mês (22/01/2027); um vigia no emulador repôs, em < 0,1 s e antes de a carteirinha abrir, 2027-01-22T00:27:00Z (21/01/2027 21:27, Bahia), a mesma validade da gravação violeta (feita em 21/12 21:27).",
   "base": "http://127.0.0.1:4173",
   "conta": "socio5@exemplo.test",
-  "commitDoProduto": "9e2b9326a042b4029260a06dc6b310ba49e8af7f",
-  "gravadoEm": "2026-12-22T00:27:31.506Z",
+  "commitDoProduto": "3240791cadadc46f9c1a902936968d13aa9bf273",
+  "gravadoEm": "2026-12-22T20:18:50.850Z",
   "viewport": {
     "width": 390,
     "height": 844
@@ -53,27 +56,27 @@
     {
       "nome": "pix-mensalidade",
       "arquivo": "pix-mensalidade.png",
-      "ms": 12068
+      "ms": 13125
     },
     {
       "nome": "pix-pagamento-confirmado",
       "arquivo": "pix-pagamento-confirmado.png",
-      "ms": 16936
+      "ms": 18329
     },
     {
       "nome": "carteirinha-voltou",
       "arquivo": "carteirinha-voltou.png",
-      "ms": 21451
+      "ms": 23188
     },
     {
       "nome": "carteirinha-voltou-em-dia",
       "arquivo": "carteirinha-voltou-em-dia.png",
-      "ms": 25935
+      "ms": 27704
     },
     {
       "nome": "carteirinha-voltou-em-dia-6x",
       "arquivo": "carteirinha-voltou-em-dia-6x.png",
-      "ms": 26587,
+      "ms": 28586,
       "escala": 6,
       "regiaoCss": {
         "x": 23,
@@ -91,12 +94,12 @@
     {
       "nome": "ingresso-preco-liberado",
       "arquivo": "ingresso-preco-liberado.png",
-      "ms": 39831
+      "ms": 41878
     },
     {
       "nome": "ingresso-preco-liberado-6x",
       "arquivo": "ingresso-preco-liberado-6x.png",
-      "ms": 40046,
+      "ms": 42107,
       "escala": 6,
       "regiaoCss": {
         "x": 27,
@@ -128,8 +131,8 @@
     "corretor ortográfico desligado"
   ],
   "quadrosDaFluida": {
-    "usados": 399,
-    "descartadosAmpliados": 55
+    "usados": 392,
+    "descartadosAmpliados": 79
   },
   "errosNoConsole": []
 }

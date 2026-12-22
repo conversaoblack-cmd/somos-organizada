@@ -42,8 +42,8 @@ type Estado = {
 
 /** o azul da placa acesa no mundo (medido no quadro 612 da cena: a placa reacesa sob a luz da arquibancada) */
 export const AZUL_PLACA: [number, number, number] = [0.27, 0.5, 1];
-/** a luz do QR (quase branca, nunca o quadro todo: mesa r2) */
-const LUZ: [number, number, number] = [0.9, 0.92, 0.96];
+/** a luz do QR: o azul da marca aceso, nunca branco leitoso (mesa r3) nem o quadro todo (mesa r2) */
+const LUZ: [number, number, number] = [0.36, 0.56, 1];
 
 export function telaNoQuadro(f: number): Estado {
   const M = MOMENTO;
@@ -59,7 +59,7 @@ export function telaNoQuadro(f: number): Estado {
         a: PAGINA.vespera,
         b: PAGINA.vencidaLimpa,
         mistura: p01(f, M.carimboDe + 1, M.carimboDe + 5, FIRME),
-        carimbo: {escala: mix(1.32, 1, bate), opacidade: Math.min(1, bate * 1.6)},
+        carimbo: {escala: mix(1.32, 1, bate), opacidade: Math.min(1, bate * 3)},
       };
     }
     if (f < M.compraVenceDe) return {a: PAGINA.vencida};
@@ -68,24 +68,22 @@ export function telaNoQuadro(f: number): Estado {
     if (f < M.pixDe) return {a: PAGINA.aviso};
     if (f < M.pixAte) return {a: PAGINA.aviso, b: PAGINA.pix, deslize: p01(f, M.pixDe, M.pixAte, FIRME)};
     if (f < M.claraoDe) return {a: PAGINA.pix};
-    // o QR vira LUZ: um brilho nasce nele; um anel de luz abre dali a carteirinha (ainda vencida), por dentro do vidro
+    // o QR vira LUZ: um brilho azul nasce nele; a luz abre NA FORMA DA PLACA a carteirinha ainda vencida (sem carimbo por
+    // baixo, com o carimbo como camada por cima); o carimbo descola quando o fio de luz passa por ele
     if (f < M.claraoAte) {
       const nasce = p01(f, M.claraoDe, M.revelaDe, ENTRADA);
-      const abre = p01(f, M.revelaDe, M.claraoAte - 2, (t) => t * t);
       const apaga = 1 - p01(f, M.claraoAte - 4, M.claraoAte, SAIDA);
-      return {a: PAGINA.pix, b: PAGINA.vencida, revela: 1.4 * abre, clarao: 0.85 * Math.min(nasce, apaga)};
-    }
-    if (f < M.carimboSaiDe) return {a: PAGINA.vencida};
-    // o carimbo DESCOLA e some (por baixo, a vencida sem carimbo); só depois a cor e o ATIVO voltam
-    if (f < M.corVoltaAte) {
-      const descola = p01(f, M.carimboSaiDe, M.carimboSaiAte, (t) => t * t);
+      const d = descolaCarimbo(f);
       return {
-        a: PAGINA.vencidaLimpa,
-        b: PAGINA.voltou,
-        mistura: p01(f, M.corVoltaDe, M.corVoltaAte, FIRME),
-        carimbo: f < M.carimboSaiAte ? {escala: mix(1, 1.2, descola), opacidade: 1 - descola} : undefined,
+        a: PAGINA.pix,
+        b: PAGINA.vencidaLimpa,
+        revela: raioRevela(f),
+        clarao: Math.min(nasce, apaga),
+        carimbo: d < 1 ? {escala: mix(1, 1.35, d), opacidade: 1 - d} : undefined,
       };
     }
+    // a cor e o ATIVO voltam (a vencida sem carimbo → a carteirinha em dia)
+    if (f < M.corVoltaAte) return {a: PAGINA.vencidaLimpa, b: PAGINA.voltou, mistura: p01(f, M.corVoltaDe, M.corVoltaAte, FIRME)};
     if (f < M.compraVoltaDe) return {a: PAGINA.voltou};
     if (f < M.compraVoltaAte) return {a: PAGINA.voltou, b: PAGINA.compraLiberada, deslize: p01(f, M.compraVoltaDe, M.compraVoltaAte, FIRME)};
     return {a: PAGINA.compraLiberada};
@@ -93,6 +91,24 @@ export function telaNoQuadro(f: number): Estado {
   // o fim do sistema: a tela vira o AZUL da placa acesa (o celular vira a placa do sócio, em dia)
   if (f >= M.telaApagaDe) return {...base, clarao: p01(f, M.telaApagaDe, M.telaApagaAte, FIRME), placa: true};
   return base;
+}
+
+/** a meia altura da luz em forma de placa (larguras de tela): abre devagar, acelera e assenta (cobre a tela em 1,3) */
+const RAIO_REVELA = 1.45;
+function raioRevela(f: number) {
+  return RAIO_REVELA * p01(f, MOMENTO.revelaDe, MOMENTO.claraoAte - 2, (t) => t * t * (3 - 2 * t));
+}
+/** o quadro em que o fio de luz passa pelo centro do carimbo (mesma métrica do shader: retângulo 0,68 : 1) */
+const PASSA_NO_CARIMBO = (() => {
+  const dx = Math.abs(PONTO.carimbo.x - PONTO.qr.x) / TELA_LARGURA_PX;
+  const dy = Math.abs(PONTO.carimbo.y - PONTO.qr.y) / TELA_LARGURA_PX;
+  const alvo = Math.max(dx / 0.6786, dy);
+  for (let f = MOMENTO.revelaDe; f < MOMENTO.claraoAte; f += 0.25) if (raioRevela(f) >= alvo) return f;
+  return MOMENTO.revelaDe;
+})();
+/** 0 → 1: o carimbo descolando (cresce na direção da câmera e some) a partir da passagem da luz */
+function descolaCarimbo(f: number) {
+  return p01(f, PASSA_NO_CARIMBO, PASSA_NO_CARIMBO + MOMENTO.carimboSai, (t) => t * t);
 }
 
 /** a força da luz azul atrás do aparelho: acesa com o sócio em dia, apaga quando o carimbo bate, reacende com o QR */
@@ -142,44 +158,48 @@ const TOPO = 600;
 export const PLACA_NO_QUADRO = {x: 540, y: 1000, largura: 322, altura: 475};
 const K_PLACA = PLACA_NO_QUADRO.largura / TELA_LARGURA_PX;
 /**
- * enquadres de leitura (mesa r2, H3: texto da prova ≥ 40 px, dentro da zona essencial y ≤ 1250). k ≥ 0,95: a tela passa
- * da largura do quadro e a moldura do aparelho sai (macro sem moldura, nunca moldura cortada)
+ * Enquadres de leitura (mesa r3): a escala fica entre 0,88 e 1,0 no bloco inteiro (sem salto de cartão inteiro para
+ * macro em 4 quadros), o que se lê fica abaixo do céu (y ≥ 620) e dentro da zona essencial (y ≤ 1250), e a carteirinha
+ * cabe na largura com margem (as faixas da cor secundária da torcida ficam dentro do cartão, longe da borda do quadro).
  */
-const CARTEIRINHA = (k: number, y = 1030) => e(PONTO.carimbo, y, k);
-/** o texto dos avisos vai de x ≈ 190 a 1010 na captura: centrado em 600 ele cabe inteiro no quadro até k ≈ 1,2 */
-const NA_COMPRA = (ponto: {x: number; y: number}, k: number, y = 1060) => e({x: 600, y: ponto.y}, y, k);
+const K = 0.88;
+const CARTEIRINHA = (k = K, y = 1000) => e(PONTO.carimbo, y, k);
+/** o título do e-mail ("Bruno, sua mensalidade vence hoje", captura 589; rolagem 60) logo abaixo do céu, com a data à vista */
+const TITULO_EMAIL = {x: 585, y: 589 - 60};
+/** o quadro de aviso da compra (título na 1ª linha) com a 1ª linha logo abaixo do céu */
+const NA_COMPRA = (ponto: {x: number; y: number}, k: number, y = 790) => e({x: 585, y: ponto.y}, y, k);
 
-/** Chaves da câmera (quadro global). Entre as chaves: FIRME, salvo quando indicado. Escala só cresce dentro de cada bloco. */
+/** Chaves da câmera (quadro global). Entre as chaves: FIRME, salvo quando indicado. */
 const CHAVES: Chave[] = [
   // lembrete: o celular nasce da placa e assenta com o remetente à vista; enquanto a frase diz "vai sozinho", a câmera
-  // entra até "Vencimento 19/12/2026" (macro: a data a ~48 px)
+  // desce até o título e a data do vencimento, os dois à vista
   {f: PLANO.lembrete, e: topo(700, 0.56)},
   {f: PLANO.lembrete + 18, e: topo(TOPO, 0.6), ease: ENTRADA},
   {f: MOMENTO.emailDe, e: noTopo(PONTO.dataEmail.y, TOPO - 6, 0.61)},
-  {f: MOMENTO.emailAte, e: e(PONTO.dataEmail, 1010, 1.0)},
-  // vence: a página sobe e a câmera passa da data para o carimbo, que vai bater no mesmo lugar
-  {f: PLANO.vence, e: e(PONTO.dataEmail, 1008, 1.0)},
-  {f: PLANO.vence + 14, e: CARTEIRINHA(0.96)},
-  {f: MOMENTO.carimboDe, e: CARTEIRINHA(0.97)},
-  {f: MOMENTO.carimboAte + 4, e: CARTEIRINHA(1.02, 1020), ease: SAIDA},
-  {f: MOMENTO.compraVenceDe, e: CARTEIRINHA(1.03, 1018)},
-  // a compra: a página sobe com o aviso já no lugar; em "pausa" a câmera entra no aviso (macro, sem moldura) e segura
-  {f: MOMENTO.compraVenceAte, e: NA_COMPRA(PONTO.avisoCompra, 1.04)},
-  {f: MOMENTO.avisoVenceAte, e: NA_COMPRA(PONTO.avisoCompra, 1.18, 1052), ease: SAIDA},
-  {f: PLANO.volta - 1, e: NA_COMPRA(PONTO.avisoCompra, 1.2, 1050)},
-  // volta (corte seco): "Mensalidade vencida" e o botão de perto; o toque; o Pix sobe e a câmera sobe até o QR, que segura
-  {f: PLANO.volta, e: e({x: 590, y: PONTO.botaoPix.y}, 1040, 1.05)},
-  {f: MOMENTO.pixDe, e: e({x: 590, y: PONTO.botaoPix.y}, 1036, 1.06)},
-  {f: MOMENTO.pixAte, e: e(PONTO.qr, 1060, 1.0)},
-  {f: MOMENTO.claraoDe, e: e(PONTO.qr, 1058, 1.01)},
-  // a luz abre a carteirinha a partir do QR: a câmera quase parada, depois desliza até o carimbo
-  {f: MOMENTO.claraoAte, e: e({x: 585, y: 1120}, 1040, 1.01)},
-  {f: MOMENTO.carimboSaiDe, e: CARTEIRINHA(1.01, 1022)},
-  {f: MOMENTO.compraVoltaDe, e: CARTEIRINHA(1.04, 1016)},
-  // a compra liberada; em "voltam" a câmera entra no "Preço de sócio liberado" e segura ~1 s
-  {f: MOMENTO.compraVoltaAte, e: NA_COMPRA(PONTO.avisoLiberado, 1.04)},
-  {f: MOMENTO.avisoVoltaAte, e: NA_COMPRA(PONTO.avisoLiberado, 1.18, 1058), ease: SAIDA},
-  {f: MOMENTO.recuoDe, e: NA_COMPRA(PONTO.avisoLiberado, 1.2, 1056)},
+  {f: MOMENTO.emailAte, e: e(TITULO_EMAIL, 690, K)},
+  // vence: a página sobe e a câmera passa do e-mail ao carimbo, na MESMA escala (só o ponto de ancoragem anda)
+  {f: PLANO.vence, e: e(TITULO_EMAIL, 684, K)},
+  {f: PLANO.vence + 14, e: CARTEIRINHA()},
+  {f: MOMENTO.carimboDe, e: CARTEIRINHA(0.885, 998)},
+  {f: MOMENTO.carimboAte + 6, e: CARTEIRINHA(0.9, 994), ease: SAIDA},
+  {f: MOMENTO.compraVenceDe, e: CARTEIRINHA(0.905, 992)},
+  // a compra: a página sobe com o aviso logo abaixo do céu; em "pausa" a câmera aproxima devagar e segura
+  {f: MOMENTO.compraVenceAte, e: NA_COMPRA(PONTO.avisoCompra, 0.94)},
+  {f: MOMENTO.avisoVenceAte + 8, e: NA_COMPRA(PONTO.avisoCompra, 1.0, 800), ease: SAIDA},
+  {f: PLANO.volta - 1, e: NA_COMPRA(PONTO.avisoCompra, 1.0, 800)},
+  // volta (corte seco): o card "Mensalidade vencida" com o botão na zona essencial; o toque; o Pix sobe e o QR para
+  {f: PLANO.volta, e: e(PONTO.botaoPix, 880, K)},
+  {f: MOMENTO.pixDe, e: e(PONTO.botaoPix, 876, 0.89)},
+  {f: MOMENTO.pixAte, e: e(PONTO.qr, 1000, 0.9)},
+  {f: MOMENTO.claraoDe, e: e(PONTO.qr, 1000, 0.905)},
+  // a luz abre a carteirinha a partir do QR: a câmera quase parada; depois assenta no carimbo/ATIVO
+  {f: MOMENTO.claraoAte, e: e(PONTO.qr, 1000, 0.91)},
+  {f: MOMENTO.corVoltaAte + 6, e: CARTEIRINHA(0.91, 1000)},
+  {f: MOMENTO.compraVoltaDe, e: CARTEIRINHA(0.92, 998)},
+  // a compra liberada; em "voltam" a câmera aproxima devagar do "Preço de sócio liberado" (o herói) e segura
+  {f: MOMENTO.compraVoltaAte, e: NA_COMPRA(PONTO.avisoLiberado, 0.94)},
+  {f: MOMENTO.avisoVoltaAte, e: NA_COMPRA(PONTO.avisoLiberado, 1.0, 800), ease: SAIDA},
+  {f: MOMENTO.recuoDe, e: NA_COMPRA(PONTO.avisoLiberado, 1.0, 800)},
   // sistema: o celular recua até o tamanho e o lugar da placa herói (devagar no começo: a tela ainda se lê em "sistema")
   {f: MOMENTO.viraPlaca, e: e(PONTO.centro, PLACA_NO_QUADRO.y, K_PLACA), ease: (t) => t * t * (2.2 - 1.2 * t)},
 ];
@@ -223,6 +243,43 @@ const ToqueDedo: React.FC<{x: number; y: number; toque: number; raio: number; ch
   );
 };
 
+/** as caixas de aviso da compra (px da captura; a página não rola): "Sua associação não está em dia" e "Preço de sócio liberado" */
+const CAIXA_PAUSADA = {x0: 112, y0: 730, x1: 1056, y1: 1016};
+const CAIXA_LIBERADA = {x0: 112, y0: 698, x1: 1056, y1: 976};
+
+/**
+ * O herói da compra (mesa r3, estratégia): o resto da tela baixa e a caixa do aviso fica acesa; no "Preço de sócio
+ * liberado", um contorno no azul da marca (a mesma luz da placa). A tela por baixo continua o print real, sem retoque.
+ */
+const Destaque: React.FC<{caixa: typeof CAIXA_PAUSADA; cam: CameraPalco; baixa: number; contorno: number}> = ({caixa, cam, baixa, contorno}) => {
+  if (baixa <= 0 && contorno <= 0) return null;
+  const a = projetarNaTela({x: caixa.x0, y: caixa.y0}, [0, 0, 0], cam);
+  const b = projetarNaTela({x: caixa.x1, y: caixa.y1}, [0, 0, 0], cam);
+  const k = a.S * (CELULAR.telaL / TELA_LARGURA_PX);
+  const folga = 6;
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        left: a.x - folga,
+        top: a.y - folga,
+        width: b.x - a.x + 2 * folga,
+        height: b.y - a.y + 2 * folga,
+        borderRadius: 38 * k + folga,
+        boxSizing: 'border-box',
+        border: contorno > 0 ? `${3 + 1 * contorno}px solid rgba(46,107,255,${contorno})` : undefined,
+        boxShadow: [
+          contorno > 0 ? `0 0 ${28 * contorno}px rgba(46,107,255,${0.55 * contorno})` : null,
+          `0 0 0 3000px rgba(7,10,18,${baixa})`,
+        ]
+          .filter(Boolean)
+          .join(', '),
+        pointerEvents: 'none',
+      }}
+    />
+  );
+};
+
 /** O celular inteiro em quadro (com `opacidade` para o cruzamento com o mundo e com o rascunho). */
 export const CelularEmDia: React.FC<{quadro?: number; opacidade?: number; fundo?: number}> = ({quadro, opacidade = 1, fundo = 1}) => {
   const atual = useCurrentFrame();
@@ -254,7 +311,7 @@ export const CelularEmDia: React.FC<{quadro?: number; opacidade?: number; fundo?
             borderRadius: v.raio + 160,
             pointerEvents: 'none',
             backgroundColor: 'rgba(0,0,0,0)',
-            backgroundImage: `radial-gradient(ellipse at 50% 50%, rgba(230,235,245,${0.25 * halo}) 0%, rgba(230,235,245,${0.1 * halo}) 55%, rgba(241,244,250,0) 75%)`,
+            backgroundImage: `radial-gradient(ellipse at 50% 50%, rgba(46,107,255,${0.3 * halo}) 0%, rgba(46,107,255,${0.12 * halo}) 55%, rgba(46,107,255,0) 75%)`,
           }}
         />
       ) : null}
@@ -283,6 +340,17 @@ export const CelularEmDia: React.FC<{quadro?: number; opacidade?: number; fundo?
             backgroundColor: 'rgba(0,0,0,0)',
             backgroundImage: `linear-gradient(180deg, rgba(7,10,18,${ceu}) 0px, rgba(7,10,18,${ceu}) 560px, rgba(7,10,18,0) 660px)`,
           }}
+        />
+      ) : null}
+      {f >= MOMENTO.avisoVenceDe && f < PLANO.volta ? (
+        <Destaque caixa={CAIXA_PAUSADA} cam={cam} baixa={0.38 * p01(f, MOMENTO.avisoVenceDe, MOMENTO.avisoVenceDe + 10, FIRME)} contorno={0} />
+      ) : null}
+      {f >= MOMENTO.avisoVoltaDe && f < MOMENTO.recuoDe + 8 ? (
+        <Destaque
+          caixa={CAIXA_LIBERADA}
+          cam={cam}
+          baixa={0.42 * p01(f, MOMENTO.avisoVoltaDe, MOMENTO.avisoVoltaDe + 10, FIRME) * (1 - p01(f, MOMENTO.recuoDe - 4, MOMENTO.recuoDe + 8))}
+          contorno={p01(f, MOMENTO.avisoVoltaDe + 2, MOMENTO.avisoVoltaDe + 10, ENTRADA) * (1 - p01(f, MOMENTO.recuoDe - 4, MOMENTO.recuoDe + 8))}
         />
       ) : null}
       <ToqueDedo x={toque.x} y={toque.y} toque={MOMENTO.toquePix} raio={Math.min(70, 0.1 * toque.S)} chega={9} />

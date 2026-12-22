@@ -130,19 +130,26 @@ function materialTela() {
       '  if (temMapaB > 0.5) {' +
       '   if (deslize > 0.0) { if (y > 1.0 - deslize) c = amostra(mapaB, y - (1.0 - deslize), rolagemB, fixoB, fimB); }' +
       '   else if (mistura > 0.0) c = mix(c, amostra(mapaB, y, rolagemB, fixoB, fimB), mistura); }' +
-      // a camada recortada (PNG com alfa, do MESMO print): escala em torno de `centroC` (x, y a partir do topo)
-      '  if (temMapaC > 0.5 && opacidadeC > 0.0) { vec2 q = centroC + (vec2(vUv.x, y) - centroC) / escalaC;' +
-      '   float yc = q.y > fixoC ? q.y + rolagemC : q.y;' +
-      '   if (q.x >= 0.0 && q.x <= 1.0 && yc >= 0.0 && yc <= 1.0) { vec4 s = texture2D(mapaC, vec2(q.x, 1.0 - yc));' +
+      // a revelação NA FORMA DA PLACA (retângulo 0,38 × 0,56 de canto curto, `revelaR` = meia altura em larguras de
+      // tela): a tela B aparece por dentro; a borda é um fio de luz nítido com brilho por fora (mesa visual r3: o círculo
+      // leitoso lia genérico). Antes de abrir (raio 0), `clarao` é um brilho no ponto.
+      '  float k = clarao; float dentro = 1.0;' +
+      '  if (revelaR > -0.5) { vec2 p = vec2(vUv.x - revelaC.x, (y - revelaC.y) * 2.1641);' +
+      '   vec2 b = vec2(revelaR * 0.6786, revelaR); float rr = 0.07 * revelaR;' +
+      '   vec2 q = abs(p) - b + rr; float dist = length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - rr;' +
+      '   dentro = step(dist, 0.0) * step(0.001, revelaR);' +
+      '   if (temMapaB > 0.5 && dentro > 0.5) c = amostra(mapaB, y, rolagemB, fixoB, fimB);' +
+      '   float fio = exp(-(dist / 0.006) * (dist / 0.006));' +
+      '   float fora = exp(-max(dist, 0.0) / 0.035) * (1.0 - dentro) * 0.55;' +
+      '   float rp = length(p);' +
+      '   float nucleo = exp(-(rp / 0.3) * (rp / 0.3)) * (1.0 - step(0.001, revelaR));' +
+      '   k = clarao * clamp(max(fio, fora) * step(0.001, revelaR) + nucleo, 0.0, 1.0); }' +
+      // a camada recortada (PNG com alfa, do MESMO print): escala em torno de `centroC` (x, y a partir do topo); com a
+      // revelação ligada, só aparece por dentro dela
+      '  if (temMapaC > 0.5 && opacidadeC > 0.0 && dentro > 0.5) { vec2 q2 = centroC + (vec2(vUv.x, y) - centroC) / escalaC;' +
+      '   float yc = q2.y > fixoC ? q2.y + rolagemC : q2.y;' +
+      '   if (q2.x >= 0.0 && q2.x <= 1.0 && yc >= 0.0 && yc <= 1.0) { vec4 s = texture2D(mapaC, vec2(q2.x, 1.0 - yc));' +
       '    c = mix(c, s.rgb, s.a * opacidadeC); } }' +
-      // a revelação em círculo (a luz nasce de um ponto da tela e abre a tela B por dentro de um anel de luz): `clarao`
-      // vira a força do núcleo (antes de abrir) e do anel, nunca a tela inteira
-      '  float k = clarao;' +
-      '  if (revelaR > -0.5) { vec2 d = vec2(vUv.x - revelaC.x, (y - revelaC.y) * 2.1641); float r = length(d);' +
-      '   if (temMapaB > 0.5 && r < revelaR) c = amostra(mapaB, y, rolagemB, fixoB, fimB);' +
-      '   float aro = exp(-pow((r - revelaR) / 0.05, 2.0)) * step(0.001, revelaR);' +
-      '   float nucleo = exp(-pow(r / 0.24, 2.0)) * (1.0 - step(0.001, revelaR));' +
-      '   k = clarao * clamp(aro + nucleo, 0.0, 1.0); }' +
       '  c = mix(c, corClarao, k); gl_FragColor = vec4(c * brilho, 1.0); }',
     toneMapped: false,
   });
@@ -248,8 +255,9 @@ export type CelularMarcaProps = {
    */
   camada?: {src: string; rolagem?: number; fixo?: number; centro: {x: number; y: number}; escala?: number; opacidade?: number};
   /**
-   * Revelação em círculo: a tela B (`fonteB`) aparece dentro de um círculo de `raio` (fração da LARGURA da tela) em torno
-   * de `centro` (px da tela), com um anel de luz `clarao` na borda (com raio 0: um brilho no ponto). Sem branquear a tela.
+   * Revelação na forma da placa: a tela B (`fonteB`) aparece dentro de um retângulo 0,38 × 0,56 de meia altura `raio`
+   * (fração da LARGURA da tela) em torno de `centro` (px da tela), com um fio de luz `clarao` na borda (com raio 0: um
+   * brilho no ponto). Sem branquear a tela. A `camada`, com a revelação ligada, só aparece por dentro dela.
    */
   revela?: {centro: {x: number; y: number}; raio: number};
 };

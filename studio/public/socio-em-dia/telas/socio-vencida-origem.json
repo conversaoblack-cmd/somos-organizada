@@ -1,10 +1,14 @@
 {
   "fonte": "produto real, ambiente local de demonstração (testes-e2e/dev-local.sh)",
   "avisoNoPost": "Telas reais do sistema com dados fictícios.",
+  "torcida": "Guarda Anil (fictícia, demonstração; TORCIDA_ESTUDIO=anil node scripts/semente-estudio.mjs)",
+  "roteiro": "campanhas/2026-12-21-socio-em-dia/captura/socio-vencida.json (+ relogioFixo, a hora da gravação violeta)",
+  "relogioFixo": "2026-12-21T21:24:00-03:00",
+  "estadoNoEmulador": "Bruno Almeida (socio5@exemplo.test) no emulador local: validoAte = 2026-12-20T02:59:00Z (19/12 23:59, Bahia), status ativo; pedido de adesão datado de 19/11/2026 21:08 (Bahia) em criadoEm/pagoEm.",
   "base": "http://127.0.0.1:4173",
   "conta": "socio5@exemplo.test",
-  "commitDoProduto": "9e2b9326a042b4029260a06dc6b310ba49e8af7f",
-  "gravadoEm": "2026-12-22T00:24:36.563Z",
+  "commitDoProduto": "3240791cadadc46f9c1a902936968d13aa9bf273",
+  "gravadoEm": "2026-12-22T20:16:29.307Z",
   "viewport": {
     "width": 390,
     "height": 844
@@ -45,12 +49,12 @@
     {
       "nome": "carteirinha-vencida",
       "arquivo": "carteirinha-vencida.png",
-      "ms": 8890
+      "ms": 9577
     },
     {
       "nome": "carteirinha-vencida-carimbo-6x",
       "arquivo": "carteirinha-vencida-carimbo-6x.png",
-      "ms": 9873,
+      "ms": 10813,
       "escala": 6,
       "regiaoCss": {
         "x": 136.703125,
@@ -68,17 +72,17 @@
     {
       "nome": "carteirinha-venceu-aviso",
       "arquivo": "carteirinha-venceu-aviso.png",
-      "ms": 14081
+      "ms": 15573
     },
     {
       "nome": "ingresso-nao-esta-em-dia",
       "arquivo": "ingresso-nao-esta-em-dia.png",
-      "ms": 30393
+      "ms": 32473
     },
     {
       "nome": "ingresso-nao-esta-em-dia-4x",
       "arquivo": "ingresso-nao-esta-em-dia-4x.png",
-      "ms": 30542,
+      "ms": 32678,
       "escala": 4,
       "regiaoCss": {
         "x": 25,
@@ -110,8 +114,8 @@
     "corretor ortográfico desligado"
   ],
   "quadrosDaFluida": {
-    "usados": 293,
-    "descartadosAmpliados": 43
+    "usados": 324,
+    "descartadosAmpliados": 51
   },
   "errosNoConsole": []
 }

@@ -188,12 +188,20 @@ export type ArquibancadaTorcidaProps = {
    * cima que embaixo (o refletor vem de cima). 1 = cheio.
    */
   acabamento?: number;
+  /**
+   * Quadro em que a crista de uma onda passa por este cartão (undefined = nenhuma): o torcedor ergue o cartão um palmo e
+   * inclina para a luz, e volta (`PULO` quadros). A onda lê como movimento, não só como cor.
+   */
+  crista?: (coluna: number, linha: number) => number | undefined;
 };
+
+/** quadros do pulo de um cartão quando a crista passa */
+export const PULO = 16;
 
 /** quadros que um torcedor leva para erguer o cartão */
 export const ERGUER = 9;
 
-export const ArquibancadaTorcida: React.FC<ArquibancadaTorcidaProps> = ({placas, semente, apagada, emissao, halo = 0, erguida, geometria = GEOMETRIA_TORCIDA, acabamento = 0}) => {
+export const ArquibancadaTorcida: React.FC<ArquibancadaTorcidaProps> = ({placas, semente, apagada, emissao, halo = 0, erguida, geometria = GEOMETRIA_TORCIDA, acabamento = 0, crista}) => {
   const g = geometria;
   const frame = useCurrentFrame();
   const cartoesRef = useRef<THREE.InstancedMesh>(null);
@@ -224,7 +232,7 @@ export const ArquibancadaTorcida: React.FC<ArquibancadaTorcidaProps> = ({placas,
   const corApagada = useMemo(() => new THREE.Color(apagada), [apagada]);
 
   const dados = useMemo(() => {
-    const out: {pos: THREE.Vector3; rot: THREE.Euler; estados: EstadoPlaca[]; ergue?: number}[] = [];
+    const out: {pos: THREE.Vector3; rot: THREE.Euler; estados: EstadoPlaca[]; ergue?: number; crista?: number}[] = [];
     for (let l = 0; l < g.linhas; l++)
       for (let c = 0; c < g.colunas; c++) {
         if (g.corredores.includes(c)) continue;
@@ -232,10 +240,10 @@ export const ArquibancadaTorcida: React.FC<ArquibancadaTorcidaProps> = ({placas,
         const pos = centroDoCartao(c, l, g).add(new THREE.Vector3(r('x') * 0.05, r('y') * 0.08, r('z') * 0.06));
         // gente segurando nunca alinha perfeito: ±4° em X (inclina para trás/frente) e ±4,5° em Z (torto)
         const rot = new THREE.Euler(-0.16 + r('rx') * 0.07, r('ry') * 0.06, r('rz') * 0.08);
-        out.push({pos, rot, estados: [...placas(c, l)].sort((a, b) => a.de - b.de), ergue: erguida?.(c, l)});
+        out.push({pos, rot, estados: [...placas(c, l)].sort((a, b) => a.de - b.de), ergue: erguida?.(c, l), crista: crista?.(c, l)});
       }
     return out;
-  }, [g, placas, semente, erguida]);
+  }, [g, placas, semente, erguida, crista]);
   const n = dados.length;
 
   useLayoutEffect(() => {
@@ -271,10 +279,13 @@ export const ArquibancadaTorcida: React.FC<ArquibancadaTorcidaProps> = ({placas,
       // erguer: baixo (−0,95 m, deitado 70° para a frente, 60% do tamanho) → erguido, passando 4% do ponto e voltando
       const pe = d.ergue === undefined ? 1 : Math.min(1, Math.max(0, (frame - d.ergue) / ERGUER));
       const sobe = pe >= 1 ? 1 : pe < 0.75 ? 1.04 * ENTRADA(pe / 0.75) : 1.04 - 0.04 * ((pe - 0.75) / 0.25);
+      // pulo da crista: sobe um palmo e inclina para a luz (seno: sai e volta sem tranco)
+      const pp = d.crista === undefined ? -1 : (frame - d.crista) / PULO;
+      const pulo = pp > 0 && pp < 1 ? Math.sin(Math.PI * pp) : 0;
       tmp.position.copy(d.pos);
-      tmp.position.y -= 0.95 * (1 - sobe);
-      tmp.position.z += 0.25 * (1 - sobe);
-      tmp.rotation.set(d.rot.x + ang - 1.22 * (1 - Math.min(1, sobe)), d.rot.y, d.rot.z);
+      tmp.position.y -= 0.95 * (1 - sobe) - 0.17 * pulo;
+      tmp.position.z += 0.25 * (1 - sobe) + 0.04 * pulo;
+      tmp.rotation.set(d.rot.x + ang - 1.22 * (1 - Math.min(1, sobe)) - 0.24 * pulo, d.rot.y, d.rot.z);
       tmp.scale.setScalar(pe <= 0 ? 0.0001 : 0.6 + 0.4 * Math.min(1, sobe));
       tmp.updateMatrix();
       m.setMatrixAt(i, tmp.matrix);
@@ -282,7 +293,7 @@ export const ArquibancadaTorcida: React.FC<ArquibancadaTorcidaProps> = ({placas,
       // halo só atrás de cartão aceso (o verso apagado não brilha)
       const acesa = !!atual && frente;
       const forca = acesa ? (deDentro ? e : 1) * halo * Math.max(0, 1 + (brilho - 1) * 2) : 0;
-      tmp.position.set(d.pos.x, d.pos.y, d.pos.z - 0.05);
+      tmp.position.set(d.pos.x, d.pos.y + 0.17 * pulo, d.pos.z - 0.05);
       tmp.rotation.set(0, 0, 0);
       tmp.scale.setScalar(forca > 0 ? 1.15 : 0.0001);
       tmp.updateMatrix();

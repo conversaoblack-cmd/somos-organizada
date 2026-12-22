@@ -1,10 +1,14 @@
 {
   "fonte": "produto real, ambiente local de demonstração (testes-e2e/dev-local.sh)",
   "avisoNoPost": "Telas reais do sistema com dados fictícios.",
+  "torcida": "Guarda Anil (fictícia, demonstração; TORCIDA_ESTUDIO=anil node scripts/semente-estudio.mjs)",
+  "roteiro": "campanhas/2026-12-21-socio-em-dia/captura/socio-mensalidade-vencida.json (+ relogioFixo, a hora da gravação violeta: \"vencida há 1 dia\")",
+  "relogioFixo": "2026-12-21T22:51:00-03:00",
+  "estadoNoEmulador": "Bruno Almeida (socio5@exemplo.test) no emulador local: validoAte = 2026-12-20T02:59:00Z (19/12 23:59, Bahia), status ativo; pedido de adesão datado de 19/11/2026 21:08 (Bahia) em criadoEm/pagoEm.",
   "base": "http://127.0.0.1:4173",
   "conta": "socio5@exemplo.test",
-  "commitDoProduto": "9e2b9326a042b4029260a06dc6b310ba49e8af7f",
-  "gravadoEm": "2026-12-22T01:51:46.315Z",
+  "commitDoProduto": "3240791cadadc46f9c1a902936968d13aa9bf273",
+  "gravadoEm": "2026-12-22T20:16:46.153Z",
   "viewport": {
     "width": 390,
     "height": 844
@@ -25,12 +29,12 @@
     {
       "nome": "mensalidade-vencida-topo",
       "arquivo": "mensalidade-vencida-topo.png",
-      "ms": 9626
+      "ms": 9804
     },
     {
       "nome": "mensalidade-vencida",
       "arquivo": "mensalidade-vencida.png",
-      "ms": 12811
+      "ms": 13178
     }
   ],
   "ocultado": [

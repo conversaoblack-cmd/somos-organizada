@@ -1,7 +1,7 @@
 import {staticFile} from 'remotion';
 
 /**
- * Telas REAIS da "Sócio em dia" (H7), gravadas do produto (torcida fictícia Guarda Violeta, sócio Bruno Almeida):
+ * Telas REAIS da "Sócio em dia" (H7), gravadas do produto (torcida fictícia Guarda Anil, azul e branco, sócio Bruno Almeida):
  * `public/socio-em-dia/telas/LEIA.md`. Coordenadas em px da captura 3× (1170×2532).
  *
  * Cada print vira uma PÁGINA no celular: `rolagem` sobe o conteúdo por baixo do cabeçalho fixo do app (`fixo`), como

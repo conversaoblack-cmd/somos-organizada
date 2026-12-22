@@ -1,10 +1,14 @@
 {
   "fonte": "produto real, ambiente local de demonstração (testes-e2e/dev-local.sh)",
   "avisoNoPost": "Telas reais do sistema com dados fictícios.",
+  "torcida": "Guarda Anil (fictícia, demonstração; TORCIDA_ESTUDIO=anil node scripts/semente-estudio.mjs)",
+  "roteiro": "campanhas/2026-12-21-socio-em-dia/captura/socio-em-dia-vespera.json",
+  "relogioFixo": "2026-12-18T14:00:00-03:00",
+  "estadoNoEmulador": "Bruno Almeida (socio5@exemplo.test) no emulador local: validoAte = 2026-12-20T02:59:00Z (19/12 23:59, Bahia), status ativo; pedido de adesão datado de 19/11/2026 21:08 (Bahia) em criadoEm/pagoEm.",
   "base": "http://127.0.0.1:4173",
   "conta": "socio5@exemplo.test",
-  "commitDoProduto": "9e2b9326a042b4029260a06dc6b310ba49e8af7f",
-  "gravadoEm": "2026-12-22T00:38:15.172Z",
+  "commitDoProduto": "3240791cadadc46f9c1a902936968d13aa9bf273",
+  "gravadoEm": "2026-12-22T20:14:48.477Z",
   "viewport": {
     "width": 390,
     "height": 844
@@ -21,7 +25,7 @@
     {
       "nome": "carteirinha-em-dia-vespera",
       "arquivo": "carteirinha-em-dia-vespera.png",
-      "ms": 8878
+      "ms": 9724
     }
   ],
   "ocultado": [

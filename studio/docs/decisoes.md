@@ -365,3 +365,27 @@ embaixo, arquibancada de quadradinhos chamando atenção atrás, legenda): preci
   próxima peça. (4) A cor da torcida de demonstração ocupa a tela toda nos macros: escolher o tema da torcida de
   demonstração pela marca da peça antes de gravar as telas. (5) Estado que o produto não tem (VENCIDA + ATIVO juntos)
   aparece em troca por mistura: trocar camada a camada.
+
+## 22/12/2026 · Sócio em dia: melhorias grandes antes da r4 (dono: "não renderize, não ligue o áudio")
+
+- Take da voz recebido (`audio/socio-em-dia/take/take-1-lucas-z.mp3`, 27,17 s), **ainda não ligado** por pedido do dono.
+- **Pós-processamento instalado** (decisão pedida pela skill `somos-luz-e-acabamento`): `postprocessing@6.39.5` e
+  `@react-three/postprocessing@3.2.2`, versão exata; `npm ls` com uma cópia de three, postprocessing e fiber. Uso só no
+  mundo 3D (`Acabamento` em `biblioteca/Atmosfera3D.tsx`): DOF no herói, bloom por luminância (limiar 1,05; a tela e as
+  placas não florescem), vinheta leve. Nunca na tela do produto (o celular é outra camada). **Custo medido** (still do
+  quadro 660, nuvem, cache quente): 5,3 s com o composer, 4,2 s sem (+~25%). O composer nasce depois do 1º `advance` do
+  Remotion e o still saía preto: `DesenharComComposer` segura o render 4 quadros do navegador e desenha de novo.
+- **Névoa visível**: só no gancho (o plano único de névoa da peça), azulada e atrás do herói. **Feixes de refletor
+  testados e retirados**: no 9:16 com a frase em cima, só cabiam atrás do texto (H2).
+- Onda: a placa sobe e inclina na passagem da crista (`crista`/`PULO` em `ArquibancadaTorcida`); onda mais lenta
+  (espalha 420); câmera final mais perto (herói ≈ 210 px).
+- Luz do QR em forma de placa (fio nítido azul, sem flash branco); o carimbo VENCIDA descola quando o fio passa por ele.
+- Enquadres do produto com escala estável (0,88–1,0, sem salto para macro); o que se lê abaixo do céu e na zona
+  essencial; destaque no aviso da compra (o resto baixa; "Preço de sócio liberado" com contorno azul).
+- Frase: palavras pré-desenhadas a 20% ("fantasma") que acendem com a voz; sem blur animado.
+- Rascunho digitado a ~27 caracteres/s (era 37).
+- **Telas regravadas com a torcida fictícia "Guarda Anil"** (azul e branco, escudo próprio sem estrelas; buscas no
+  `LEIA.md` das telas). Mesmo layout pixel a pixel. As faixas claras da carteirinha são a cor secundária da torcida
+  (desenho do produto), não defeito.
+- **Não feito, de propósito:** "Pagamento confirmado!" (o bloco já tem 8 acontecimentos em 4 s; o ATIVO é a
+  confirmação). Segurar "Quem cobra é o sistema" ≥ 2 s depende da voz: fica para quando o dono liberar o áudio.

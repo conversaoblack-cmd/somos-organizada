@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 240">
+  <!-- Escudo FICTÍCIO da "Guarda Anil" (torcida de demonstração do estúdio, só no emulador local). Não representa clube nem torcida real.
+       Azul e branco, sem estrelas (estrelas em escudo azul e branco lembram clube grande). -->
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4A82FF"/>
+      <stop offset="1" stop-color="#1F4FD1"/>
+    </linearGradient>
+  </defs>
+  <path d="M100 6 L188 34 L188 112 C188 170 148 208 100 234 C52 208 12 170 12 112 L12 34 Z" fill="#E8EEFF"/>
+  <path d="M100 18 L176 42 L176 112 C176 162 141 196 100 220 C59 196 24 162 24 112 L24 42 Z" fill="url(#g)"/>
+  <path d="M24 92 L176 92 L176 120 L24 120 Z" fill="#E8EEFF"/>
+  <text x="100" y="114" text-anchor="middle" font-family="Archivo Black, Arial Black, sans-serif" font-size="22" fill="#1F4FD1" letter-spacing="1">GUARDA</text>
+  <text x="100" y="176" text-anchor="middle" font-family="Archivo Black, Arial Black, sans-serif" font-size="52" fill="#E8EEFF">GA</text>
+  <g fill="none" stroke="#E8EEFF" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M72 70 L100 52 L128 70"/>
+    <path d="M72 86 L100 68 L128 86"/>
+  </g>
+  <text x="100" y="204" text-anchor="middle" font-family="Archivo, Arial, sans-serif" font-weight="700" font-size="13" fill="#C9D8FF">1990</text>
+</svg>
