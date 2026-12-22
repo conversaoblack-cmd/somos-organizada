@@ -1,0 +1,159 @@
+{
+  "avaliador": "roteirista",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Corrigir os três problemas de tempo (a prova do desconto que chega depois da frase, 'do sócio.' que sai antes de ser lida com 'Cadastre' sem texto, e 'vence.' curta) e o celular com meia tela vazia em 'Quem cobra é o sistema'.",
+  "evidencias_usadas": [
+    "auditoria-visual/rodada-6/pacote.md",
+    "auditoria-visual/rodada-6/sincronia.md",
+    "auditoria-visual/rodada-6/som.json",
+    "auditoria-visual/rodada-6/qc.json",
+    "evidencias/onda.png",
+    "evidencias/folha-peca.jpg",
+    "evidencias/folha-gancho.jpg",
+    "evidencias/folha-virada-celular.jpg",
+    "evidencias/folha-email-carimbo-compra.jpg",
+    "evidencias/folha-pix-ativo.jpg",
+    "evidencias/folha-volta-onda.png (o pacote cita .jpg; o arquivo é .png)",
+    "evidencias/folha-fechamento.jpg",
+    "evidencias/sf-20.jpg",
+    "evidencias/sf-118.jpg",
+    "evidencias/sf-172.jpg",
+    "evidencias/sf-262.jpg",
+    "evidencias/sf-348.jpg",
+    "evidencias/sf-380.jpg",
+    "evidencias/sf-438.jpg",
+    "evidencias/sf-472.jpg",
+    "evidencias/sf-512.jpg",
+    "evidencias/sf-548.jpg",
+    "evidencias/sf-590.jpg",
+    "evidencias/sf-612.jpg",
+    "evidencias/sf-672.jpg",
+    "evidencias/sf-760.jpg",
+    "evidencias/sf-842.jpg",
+    "studio/auditoria/rubrica.md",
+    "studio/auditoria/rubrica-visual.md",
+    "studio/auditoria/criterios-visual.json",
+    "02-direcao-de-arte.md",
+    "03-copy.md",
+    "studio/docs/jurisprudencia-do-dono.md",
+    "campanhas/2026-12-20-socios/referencia-editorial.md",
+    "studio/marca/marca.md",
+    "studio/.claude/skills/somos-direcao-reels/SKILL.md",
+    "studio/.claude/skills/somos-luz-e-acabamento/SKILL.md",
+    "public/socio-em-dia/telas/LEIA.md",
+    "public/socio-em-dia/telas/ingresso-preco-liberado.png",
+    "src/formatos.json",
+    "src/composicoes/socio-em-dia/tempos.ts, frases.ts, LegendaFrase.tsx, Fechamento.tsx, Produto.tsx, telas.ts, SocioEmDia.tsx (só para dar valores às correções)"
+  ],
+  "notas": {
+    "composicao": 8.6,
+    "tipografia": 8.7,
+    "ritmo": 8.4,
+    "animacao": 8.7
+  },
+  "justificativa": {
+    "composicao": {
+      "natureza": "execucao",
+      "texto": "Um herói por quadro em quase toda a peça: a placa que apaga (20), a placa cinza de frente (118), o rascunho (172), o carimbo (348), o aviso com contorno (380), a placa reacesa (672). A frase mora sempre em cima e nunca cobre o que se lê na tela.",
+      "por_que_nao_e_10": "No plano da resposta ao gancho (590) o celular aparece inteiro com metade da tela preta sobre fundo quase preto. O card do Pix encosta nas duas bordas do quadro (438). No fechamento, o botão e o fim da frase passam do limite de x 780 que o estúdio usa abaixo de y 840 (842)."
+    },
+    "tipografia": {
+      "natureza": "execucao",
+      "texto": "Frase inteira com uma palavra destacada, Archivo e Archivo Black, 64 px e até 136 px, contraste alto quando acesa. A frase que nasce apagada e acende com a voz evita linha torta e deixa ver o tamanho da frase.",
+      "por_que_nao_e_10": "Duas palavras quase não descansam acesas: 'do sócio.' chega ao brilho cheio em ~684 e a frase começa a sair em 685; 'vence.' fica cheia só de 345 a 354 (0,3 s). O destaque do CTA ('torcida', ~98 px) é o menor da peça, contra 136 px de 'atrasou' e 'no ar.'."
+    },
+    "ritmo": {
+      "natureza": "hipotese",
+      "texto": "Com as pausas, cada bloco fica em ~2,2 a 2,6 palavras/s e a peça em ~2,4, dentro do limite. O respiro antes de 'Pagou no Pix' funciona, e a peça alterna mundo, tela clara, tela escura e mundo.",
+      "por_que_nao_e_10": "A prova do desconto chega depois da frase que a anuncia: 'desconto' é dito em 502–515, 'Preço de sócio liberado' só fica nítido em ~550, com a frase já saindo e 'Quem' entrando em 555. A passagem para o fechamento tem só 14 quadros de pausa (693–707) para uma assinatura de ~35: corta o fim de uma frase e atrasa o texto da seguinte.",
+      "metrica_que_confirma": "Retenção média e a curva entre 14 e 24 s do post publicado: queda em 17–19 s confirma o problema da prova; queda em 23–24 s confirma o do fechamento. Cliques no link da bio medem o CTA."
+    },
+    "animacao": {
+      "natureza": "execucao",
+      "texto": "Os gestos contam a história: a placa falha e apaga, alguém digita e apaga o rascunho, o carimbo cai com peso e a cor muda a partir da batida, o dedo toca em 'Pagar no Pix', a faixa de luz troca VENCIDA por ATIVO e o carimbo descola. Anima o caminho, não a palavra.",
+      "por_que_nao_e_10": "Depois de 'Pagou no Pix' a tela volta a mostrar VENCIDA de ~466 a 508 (1,4 s), o que no mudo contradiz a fala. A janela de luz abre por cima da tela do Pix e corta textos dos dois lados (472). A volta do celular para a placa passa por quadros quase pretos (599–601)."
+    }
+  },
+  "pontos_fortes": [
+    "O rascunho 'Fala, parceiro… e a mensalidade?' digitado e apagado na própria placa: a objeção vira ação e se entende no mudo.",
+    "O carimbo VENCIDA bate junto com a palavra 'vence' (342–343) e a bateria para ali: imagem, voz e som na mesma mudança.",
+    "A mesma virada leva da placa ao celular e do celular à placa; o gancho e a resposta rimam.",
+    "O aviso da compra com o resto da tela rebaixado (380): a prova é lida sem esforço.",
+    "A onda em 'continua parceira' (650–682) abre o quadro e mantém a placa reacesa como a mais clara."
+  ],
+  "problemas": [
+    {
+      "descricao": "A prova do desconto chega atrasada e disputa com a frase seguinte. No mudo, 'Preço de sócio liberado' aparece quando a tela já escreve 'Quem cobra'. Antes disso, a carteirinha fica VENCIDA por 1,4 s depois de 'Pagou no Pix'.",
+      "gravidade": "media",
+      "criterio": "ritmo",
+      "evidencia": "folha-pix-ativo 466–508 (VENCIDA), 548 ainda borrado, 550–554 com a frase saindo, 556–560 com 'Quem'; sf-548; sincronia: 'desconto' 502–515, 'hora.' 530–542",
+      "correcao": "Adiantar 11 quadros o trecho, sem mexer na voz. Em tempos.ts: varreDe 499→488, varreAte 519→508, compraVoltaDe 537→526, compraVoltaAte 550→539, avisoVoltaDe 549→538. Em mix.json, os mesmos −11: varre 499→488, descola 508→497, encaixe 519→508, pagina4 537→526, encaixe 551→540. Resultado: ATIVO aparece em ~497 e fica limpo em ~513, 'voltam' (515) acende sobre a carteirinha ativa e o preço fica nítido em ~539, com ~10 quadros sob a frase acesa."
+    },
+    {
+      "descricao": "A passagem para o fechamento não cabe na pausa da voz. 'do sócio.' mal acende e a frase já sai, com a voz ainda em 'sócio.' e as placas virando por cima. Depois, 'Cadastre' é dito em 707 sobre quatro blocos de cor sem texto; a palavra só aparece em 717.",
+      "gravidade": "media",
+      "criterio": "ritmo",
+      "evidencia": "folha-volta-onda 678–682; folha-fechamento 684–690 e 707–717; sincronia: 'sócio.' 681–693, 'Cadastre' 707–724; frases.ts: ate 685 e de 720",
+      "correcao": "Somar 14 quadros de silêncio depois de 'sócio.' (o mesmo método já usado em montar-voz-em-dia.py; nenhuma fala muda): 'Cadastre' vai para 721. Então: PLANO.assinatura 686→694; frase 'A diretoria continua…' ate 685→693; frase 'Cadastre sua torcida' de 720→728 e ate 782→796; noArDe 822→836; linkEntra 796→810; pouso 862→876; PLANO.fim 872→886; sons da assinatura +8 e os do fim +14. A peça vai a 29,5 s."
+    },
+    {
+      "descricao": "Na resposta ao gancho ('Quem cobra é o sistema.'), o celular aparece inteiro com a metade de baixo da tela vazia, escuro sobre fundo escuro. O herói do plano mais importante lê como tela que não carregou.",
+      "gravidade": "media",
+      "criterio": "composicao",
+      "evidencia": "sf-590 (nada na tela de y ~1150 a 1640); folha-volta-onda 582–596",
+      "correcao": "Em telas.ts, compraLiberada.fim 1300→2200: o print real já tem o resumo (R$ 132,00) e o botão azul 'Continuar' até y ~1955, e o rodapé só começa depois de 2350. O botão aceso dá luz e base ao aparelho. No plano próximo, essa parte fica rebaixada pelo Destaque (0,52); conferir que o resumo não compete em 550–570."
+    },
+    {
+      "descricao": "'vence.', a palavra que muda o sentido, fica cheia só ~9 quadros antes de a frase sair.",
+      "gravidade": "media",
+      "criterio": "tipografia",
+      "evidencia": "folha-email-carimbo-compra: 344 ainda acendendo, 345–354 cheia, 356 saindo",
+      "correcao": "Em LegendaFrase.tsx, CHEGA 5→3 só para a palavra destacada (cheia em 343, na batida do carimbo). Em frases.ts, ate 354→357 nesta frase e de 360→363 na seguinte. Passa a ~14 quadros cheios (0,47 s), sem mexer na voz."
+    },
+    {
+      "descricao": "A janela de luz que nasce do QR abre a carteirinha por cima da tela do Pix e corta textos: 'Copiar código Pix' pela metade, 'BRUNO ALMEIDA' sem as pontas, 'Ou … lho.' dos lados.",
+      "gravidade": "baixa",
+      "criterio": "animacao",
+      "evidencia": "sf-472; folha-pix-ativo 466–474",
+      "correcao": "Manter a tela do Pix rebaixada durante a abertura: hoje o Destaque do QR some em revelaDe+1 (471). Segurar baixa 0,68→0,85 até 476, para só a janela ficar legível."
+    },
+    {
+      "descricao": "O card 'Mensalidade vencida' encosta nas duas bordas do quadro e parece cortado.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-438: borda do card de x ~2 a ~1078",
+      "correcao": "Em Produto.tsx, NO_AVISO(0.96)→NO_AVISO(0.89) em PLANO.volta e NO_AVISO(1.0)→NO_AVISO(0.92) em pixDe: o card fica com ~990 px, com ~45 px de respiro por lado."
+    },
+    {
+      "descricao": "No fechamento, o botão (x 122–958, y 1111–1215) e o fim das frases passam do limite de x 780 abaixo de y 840, a faixa dos ícones do Reels.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-842, sf-760; src/formatos.json (vertical.inferior 120–780)",
+      "correcao": "Subir o conjunto 110 px (LOGO.y 540→430, frases do cta y 930→820, botão top 1180→1070) e reduzir o botão para fonte 40 e padding lateral 36 (~750 px de largura). Conferir com um print atual do Reels antes de publicar."
+    },
+    {
+      "descricao": "O destaque do CTA é o menor da peça: 'torcida' sai a ~98 px porque divide a linha com 'Cadastre sua'.",
+      "gravidade": "baixa",
+      "criterio": "tipografia",
+      "evidencia": "sf-760 comparado com sf-20 e sf-842",
+      "correcao": "Em frases.ts, quebrar em ['Cadastre sua', '{torcida|amarelo} antes', 'da temporada.'] ou ['Cadastre', 'sua {torcida|amarelo}', 'antes da temporada.']: a palavra volta a ~136 px. Conferir a distância até o logo."
+    },
+    {
+      "descricao": "No quadro 0 só 'Sócio' está aceso; a dor ('atrasou') só acende em ~18, e a frase inteira em ~1,1 s.",
+      "gravidade": "baixa",
+      "criterio": "tipografia",
+      "evidencia": "folha-gancho 0–16; sf-20",
+      "correcao": "Subir o fantasma só da 1ª frase de 0,16 para 0,35, para 'atrasou' ser lido desde o quadro 0 sem perder o acender com a voz. Na publicação, escolher como capa um quadro entre 36 e 48."
+    }
+  ],
+  "riscos": [
+    "Leitura dupla em 128–196: a frase de cena e o rascunho mudam ao mesmo tempo. Funciona com som; no mudo, parte do público lê só um dos dois.",
+    "Dentro dos blocos, sem contar as pausas, a voz passa de 2,6 palavras/s ('O lembrete vai sozinho pro sócio.' ~3,5; 'Cobrar parceiro…' ~3,3). Não veto: as pausas entre blocos trazem cada trecho para até ~2,6 e a fala está toda escrita. É mais um motivo para não encurtar nenhuma permanência de texto.",
+    "As telas de desconto pausado e liberado têm os mesmos preços e a mesma opção marcada; só a caixa muda. A diferença depende de o aviso ser lido.",
+    "Movimento entre quadros foi inferido das folhas; não assisti ao vídeo. As correções de tempo foram calculadas pelo código e pela sincronia, não renderizadas."
+  ],
+  "argumento_contra_o_proprio_veredito": "Quem assiste com som talvez nem perceba esses desencontros: são de 10 a 15 quadros, a frase apagada já deixa ler a palavra antes de ela acender, e a sequência toque, QR, ATIVO, preço se entende mesmo com o preço chegando um pouco depois. Por esse lado, a peça já estaria em 9 e a condição seria excesso de zelo. Mantenho porque o público rola o feed no mudo, onde a tela é a única fonte, e porque os desencontros caem na prova, na resposta ao gancho e na entrada do CTA.",
+  "alcancavel_com_o_codigo_atual": "Sim: as correções são de tempo, enquadre e recorte do print, sem recurso novo.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

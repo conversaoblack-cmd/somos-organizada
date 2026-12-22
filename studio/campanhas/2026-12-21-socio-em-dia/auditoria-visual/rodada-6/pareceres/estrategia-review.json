@@ -1,0 +1,106 @@
+{
+  "avaliador": "estrategia-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Antes do render final: (1) a chamada 'CADASTRE PELO LINK NA BIO' inteira dentro da zona essencial do Reels; (2) a tela do celular sem a metade de baixo vazia em 'Quem cobra é o sistema'.",
+  "evidencias_usadas": [
+    "auditoria-visual/rodada-6/pacote.md",
+    "evidencias/sf-20.jpg", "evidencias/sf-118.jpg", "evidencias/sf-172.jpg", "evidencias/sf-262.jpg", "evidencias/sf-348.jpg",
+    "evidencias/sf-380.jpg", "evidencias/sf-438.jpg", "evidencias/sf-472.jpg", "evidencias/sf-512.jpg", "evidencias/sf-548.jpg",
+    "evidencias/sf-590.jpg", "evidencias/sf-612.jpg", "evidencias/sf-672.jpg", "evidencias/sf-760.jpg", "evidencias/sf-842.jpg",
+    "evidencias/folha-peca.jpg", "evidencias/folha-gancho.jpg", "evidencias/folha-virada-celular.jpg",
+    "evidencias/folha-email-carimbo-compra.jpg", "evidencias/folha-pix-ativo.jpg", "evidencias/folha-volta-onda.png",
+    "evidencias/folha-fechamento.jpg", "evidencias/onda.png",
+    "som.json", "qc.json", "sincronia.md",
+    "auditoria/rubrica-visual.md", "auditoria/rubrica.md", "auditoria/criterios-visual.json",
+    "01-briefing.md", "02-direcao-de-arte.md", "03-copy.md",
+    "docs/jurisprudencia-do-dono.md", "campanhas/2026-12-20-socios/referencia-editorial.md", "marca/marca.md",
+    ".claude/skills/somos-direcao-reels/SKILL.md", ".claude/skills/somos-luz-e-acabamento/SKILL.md",
+    "public/socio-em-dia/telas/LEIA.md", "public/socio-em-dia/telas/ingresso-preco-liberado.png", "public/socio-em-dia/telas/carteirinha-voltou.png",
+    "src/formatos.json",
+    "src/composicoes/socio-em-dia/SocioEmDia.tsx", "src/composicoes/socio-em-dia/Fechamento.tsx", "src/composicoes/socio-em-dia/Produto.tsx",
+    "src/composicoes/socio-em-dia/mundo.ts", "src/composicoes/socio-em-dia/tempos.ts", "src/composicoes/socio-em-dia/telas.ts",
+    "src/composicoes/socio-em-dia/frases.ts", "src/composicoes/socio-em-dia/Rascunho.tsx"
+  ],
+  "notas": {"direcao_de_arte": 8.8, "composicao": 8.5},
+  "justificativa": {
+    "direcao_de_arte": {
+      "natureza": "execucao",
+      "texto": "A ideia é própria e conta a venda sozinha: a placa do sócio apaga entre as acesas, vira o lugar do recado constrangedor, vira o celular que cobra e volta acesa para a arquibancada. Mãos, placas e o rascunho 'Fala, parceiro… e a mensalidade?' não serviriam a outra marca. A virada placa → celular → placa costura os blocos com um gesto só.",
+      "por_que_nao_e_10": "O fechamento abandona a matéria que a peça construiu: as 4 placas do logo são retângulos chapados de cor (690–710), sem borda nem luz de cartão. E nos trechos 374–415 e 416–440 o quadro é só cartão de interface sobre preto, sem nada do mundo da marca: é onde mais se aproxima de um app qualquer. Para 9: dar matéria às 4 placas e resolver o celular vazio da virada de argumento.",
+      "metrica_que_confirma": "retenção média (≥ 50%) e a curva entre 12 e 15 s; toques no link da bio ≥ 1% do alcance"
+    },
+    "composicao": {
+      "natureza": "execucao",
+      "texto": "Um herói por quadro em quase toda a peça, frase sempre no mesmo lugar em cima e tela grande embaixo, sem texto sobre o conteúdo lido. O gancho isola a placa apagada com clareza; a carteirinha com VENCIDA é o melhor quadro de produto.",
+      "por_que_nao_e_10": "Dois problemas médios nos momentos que mais valem para o cadastro: a chamada fica em y 1111–1215 com 836 px de largura e entra 178 px no trilho de botões do Reels; e em 'Quem cobra é o sistema' o herói é um celular escuro com a metade de baixo vazia.",
+      "metrica_que_confirma": "toques no link da bio sobre o alcance e cadastros de torcida em 7 dias"
+    }
+  },
+  "pontos_fortes": [
+    "A dor da diretoria é entendida sem som: placa apagada (28 em diante) e o rascunho escrito e apagado (128–196) mostram o constrangimento de cobrar.",
+    "A virada da placa em celular (207–217) leva da dor ao produto sem corte e sem transição de prateleira.",
+    "VENCIDA → faixa de luz → ATIVO (343 e 499–524): causa e efeito legíveis no mesmo enquadre, com tela real.",
+    "A placa reacesa continua sendo o ponto mais claro quando a câmera abre (672): a torcida inteira aparece sem perder o herói.",
+    "A marca só aparece no fechamento e a garantia 'no ar.' tem destaque próprio."
+  ],
+  "problemas": [
+    {
+      "descricao": "A chamada para o cadastro está fora da zona essencial: vai de x 122 a 958 em y 1111–1215, e abaixo de y 840 o limite do estúdio é x 780. Os botões de curtir e comentar podem cobrir o fim de 'LINK NA BIO', o único passo que leva à receita. O nome da marca também passa do limite (x 970 contra 960).",
+      "gravidade": "media",
+      "criterio": "composicao",
+      "evidencia": "sf-842.jpg; folha-fechamento.jpg 801–871; src/formatos.json (inferior: 120, 840, 780, 1250)",
+      "correcao": "Subir o bloco inteiro para a zona superior, onde a largura vai até 960. Fechamento.tsx: LOGO.y 540 → 300; botão top 1180 → 790 (fica em y ~718–822 depois da subida de 20 px); nome fontSize 86 → 84 (borda direita ~955). frases.ts: as duas frases 'cta' y 930 → 610. Conferir em still nos quadros 760 e 842 com a zona desenhada."
+    },
+    {
+      "descricao": "Na frase que responde ao gancho ('Quem cobra é o sistema'), o celular aparece com a tela vazia de y ~1150 a 1640, escuro sobre fundo escuro. O sistema, que é o herói da frase, parece desligado ou inacabado. A captura real tem conteúdo ali (Total R$ 132,00 e o botão azul 'Continuar'), cortado pelo 'fim'.",
+      "gravidade": "media",
+      "criterio": "composicao",
+      "evidencia": "sf-590.jpg; folha-volta-onda.png 584–597; public/socio-em-dia/telas/ingresso-preco-liberado.png",
+      "correcao": "telas.ts: compraLiberada.fim 1300 → 2100 (inclui o resumo e 'Continuar' e para antes do rodapé, que começa em ~2350). O escurecimento de 0,52 do Destaque já segura o resumo até o recuo. Em Produto.tsx, manter a luz azul atrás do aparelho até 595: trocar M.viraPlacaDe - 12 por M.viraPlacaDe - 2 na saída do 'fundo'."
+    },
+    {
+      "descricao": "As 4 placas que formam a marca são retângulos chapados, sem borda, luz ou espessura, logo depois de uma arquibancada com cartões de matéria. Entre 691 e 698 o quadro lê como painéis de apresentação virando, com um trapézio cinza no lugar do branco da marca.",
+      "gravidade": "media",
+      "criterio": "direcao_de_arte",
+      "evidencia": "folha-fechamento.jpg 690–710; folha-peca.jpg 696 e 708",
+      "correcao": "SocioEmDia.tsx, 'verso' da AssinaturaA: sobre MARCA.grade[i], somar um degradê vertical de luz (branco a 16% no topo → 0 em 45% → preto a 14% na base) e um fio interno claro de 3 px a 35% no topo e nas laterais, como a borda do cartão 3D. Repetir em Placa (Fechamento.tsx) depois do filtro de cor, com a força indo de 1 a 0 em 706–722, para o logo pousar chapado. Limitar o escurecimento da virada a 25% para o branco não virar cinza."
+    },
+    {
+      "descricao": "No clímax, a placa reacesa ocupa só ~320 px de largura (30% do quadro), e a placa escura da frente, logo abaixo, é maior (~470 px de largura) e tem um ponto de luz na borda que puxa o olho.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-612.jpg (herói x 380–700; placa da frente x 270–740, ponto claro em 528, 1272)",
+      "correcao": "mundo.ts: D_PARCEIRA 2.8 → 2.2 (herói ~410 × 605 px, de y ~698 a 1302; o celular acompanha por PLACA_PARCEIRA) e, em cameraNoQuadro, 1.75 * t2 → 2.35 * t2 para manter a abertura final. Tirar o brilho especular da placa da frente entre 606 e 650."
+    },
+    {
+      "descricao": "O card 'Mensalidade vencida' encosta nas duas bordas do quadro (x ~2 a 1078): nem margem, nem sangria assumida.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-438.jpg; folha-pix-ativo.jpg 430–440",
+      "correcao": "Produto.tsx, CHAVES: NO_AVISO(0.96) → NO_AVISO(0.88) em PLANO.volta e NO_AVISO(1.0) → NO_AVISO(0.92) em pixDe. Sobram ~38 px de cada lado e o texto do botão fica em ~41 px."
+    },
+    {
+      "descricao": "O fim do rascunho ('mensalidade?') passa do limite lateral da zona inferior: termina em x ~822 em y ~1125, contra 780.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-172.jpg",
+      "correcao": "Rascunho.tsx: PX 70 → 64 (a segunda linha termina em x ~772)."
+    },
+    {
+      "descricao": "No quadro final a ação é o elemento mais fraco: contorno fino e texto de 44 px, abaixo de um 'no ar.' amarelo muito maior e com as placas azuis clareando atrás.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-842.jpg; folha-fechamento.jpg 836–871",
+      "correcao": "Fechamento.tsx: preencher o botão com COR.amarelo e texto #070A12 de 840 a 850 (depois de 'ar.') e manter até 871; baixar o ganho do fundo em 'no ar.' de 0.22 para 0.12."
+    }
+  ],
+  "riscos": [
+    "Os toques na bio podem ficar abaixo do que o vídeo merece se a interface do Reels cobrir a chamada; conferir com um print atual do aplicativo antes de publicar.",
+    "Fora da peça, o funil ainda passa por cadastro, vídeo de verificação e aprovação antes de a torcida publicar: medir cadastros e torcidas publicadas, não só cliques.",
+    "Canal: Reels orgânico. Nada aqui autoriza verba paga.",
+    "A nota sai de quadros parados: movimento entre quadros é inferido. A prévia está em 540×960, então a falha crítica do qc.json é só da resolução da prévia; repetir o QC no render em 1080×1920."
+  ],
+  "argumento_contra_o_meu_veredito": "O conceito já vende sozinho e a frase do link também está no texto do post; segurar a peça por posição de botão e por um celular que aparece por cerca de meio segundo pode custar mais, com a temporada chegando, do que o ganho em cadastros. Pelo outro lado, um avaliador mais duro diria que 374–440 é interface genérica e que a direção de arte não deveria passar de 8,5.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

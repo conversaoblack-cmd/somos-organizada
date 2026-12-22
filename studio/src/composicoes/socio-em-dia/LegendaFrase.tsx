@@ -23,6 +23,8 @@ type FraseMontada = {de: number; ate: number; y: number; linhas: Palavra[][]};
 
 const LEAD = 2;
 const CHEGA = 5;
+/** a palavra destacada chega em 3: é ela que muda o sentido e precisa de tempo cheia (roteirista r6) */
+const CHEGA_DESTAQUE = 3;
 const SAI = 6;
 const NORMAL_PX = 64;
 const GRANDE_PX = 136;
@@ -65,6 +67,8 @@ export function montarFrases(frases: Frase[]): FraseMontada[] {
     for (let i = todas.length - 2; i >= 0; i--) {
       if (todas[i].texto.replace(/[^\p{L}]/gu, '').length <= 2) todas[i].de = Math.max(todas[i].de, todas[i + 1].de);
     }
+    // frase com início marcado: nenhuma palavra já nasce acesa antes dela
+    if (fr.de !== undefined) for (const p of todas) p.de = Math.max(p.de, fr.de);
     const de = fr.de ?? Math.min(...todas.map((p) => p.de));
     return {de, ate: fr.ate, y: fr.y, linhas};
   });
@@ -78,6 +82,8 @@ const HALO =
  * frase montando palavra por palavra, as linhas ficavam tortas e pela metade). Sem blur animado (`limitacoes.md`).
  */
 const FANTASMA = 0.16;
+/** na 1ª frase, "atrasou" já se lê no quadro 0 (a dor não pode esperar a voz) */
+const FANTASMA_ABERTURA = 0.35;
 /** mistura de duas cores #RRGGBB (o fantasma é sempre neutro; a cor do destaque só entra quando a palavra acende) */
 const misturaCor = (a: string, b: string, t: number) => {
   const c = (h: string, i: number) => parseInt(h.slice(1 + 2 * i, 3 + 2 * i), 16);
@@ -85,7 +91,7 @@ const misturaCor = (a: string, b: string, t: number) => {
 };
 const PalavraCena: React.FC<{p: Palavra; f: number; grandePx: number; fantasma: number}> = ({p, f, grandePx, fantasma}) => {
   // a 1ª palavra da peça já acesa no quadro 0 (a capa do Reels não pode abrir só com fantasma; mesa r4)
-  const k = p.de <= 6 ? 1 : interpolate(f, [p.de, p.de + CHEGA], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const k = p.de <= 6 ? 1 : interpolate(f, [p.de, p.de + (p.estilo === 'normal' ? CHEGA : CHEGA_DESTAQUE)], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   const grande = p.estilo !== 'normal';
   const cor = p.estilo === 'azul' ? COR.azul : p.estilo === 'amarelo' ? COR.amarelo : p.estilo === 'caixa' ? COR.sobreAmarelo : COR.texto;
   const risco = p.riscaEm !== undefined ? interpolate(f, [p.riscaEm, p.riscaEm + 7], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}) : 0;
@@ -134,7 +140,7 @@ export const LegendaFrase: React.FC<{frases: FraseMontada[]}> = ({frases}) => {
   const fr = frases.find((x) => f >= x.de - 3 && f < x.ate + SAI);
   if (!fr) return null;
   const sai = interpolate(f, [fr.ate, fr.ate + SAI], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
-  const fantasma = FANTASMA * interpolate(f, [fr.de - 3, fr.de + 2], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const fantasma = (fr.de <= 6 ? FANTASMA_ABERTURA : FANTASMA) * interpolate(f, [fr.de - 3, fr.de + 2], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   return (
     <div
       style={{

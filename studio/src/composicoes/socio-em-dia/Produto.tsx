@@ -30,6 +30,8 @@ type Estado = {
   b?: Pagina;
   deslize?: number;
   clarao?: number;
+  /** a cor do `clarao` (padrão: LUZ) */
+  cor?: [number, number, number];
   carimbo?: Camada;
   /** a luz que nasce no QR e abre a carteirinha na forma da placa (meia altura em larguras de tela) */
   revela?: number;
@@ -41,6 +43,8 @@ type Estado = {
 
 /** a luz do produto: o azul da marca aceso, nunca branco leitoso (mesa r3) */
 const LUZ: [number, number, number] = [0.3, 0.52, 1];
+/** #2E6BFF, a cor da placa acesa */
+const AZUL: [number, number, number] = [46 / 255, 107 / 255, 1];
 const suave = (t: number) => t * t * (3 - 2 * t);
 /** a página sobe: sai rápido e assenta sem quique (10–12 quadros, já no tamanho final) */
 const SOBE = Easing.bezier(0.3, 0, 0.12, 1);
@@ -82,36 +86,34 @@ export function telaNoQuadro(f: number): Estado {
     const apaga = 1 - p01(f, M.claraoAte - 4, M.claraoAte, SAIDA);
     return {a: PAGINA.pix, b: PAGINA.vencidaLimpa, revela: raioRevela(f), clarao: Math.min(nasce, apaga), carimbo: ASSENTADO};
   }
-  if (f < M.varreDe) return {a: PAGINA.vencidaLimpa, carimbo: ASSENTADO};
-  // a faixa de luz sobe; atrás dela a carteirinha já está ATIVO; o carimbo descola quando ela passa por ele
-  const descola = p01(f, PASSA_NO_CARIMBO, PASSA_NO_CARIMBO + 16);
-  if (descola < 1) return {a: PAGINA.vencidaLimpa, b: PAGINA.voltou, varre: alturaVarre(f), carimbo: carimboDescola(descola)};
+  if (f < M.descolaDe) return {a: PAGINA.vencidaLimpa, carimbo: ASSENTADO};
+  // o carimbo descola e sai por cima; a luz sobe atrás dele e, por baixo dela, a carteirinha já está ATIVO
+  const descola = p01(f, M.descolaDe, M.descolaDe + 12);
+  if (f < M.varreAte + 6) return {a: PAGINA.vencidaLimpa, b: PAGINA.voltou, varre: alturaVarre(f), carimbo: descola < 1 ? carimboDescola(descola) : undefined};
   if (f < M.compraVoltaDe) return {a: PAGINA.voltou};
   if (f < M.compraVoltaAte) return {a: PAGINA.voltou, b: PAGINA.compraLiberada, deslize: p01(f, M.compraVoltaDe, M.compraVoltaAte, SOBE)};
-  return {a: PAGINA.compraLiberada};
+  // no recuo a página inteira aparece (o total e "Continuar"); na virada a tela acende no azul da placa: é a mesma luz
+  const inteira = {...PAGINA.compraLiberada, fim: 1300 + 850 * p01(f, M.recuoDe + 2, M.recuoDe + 14, suave)};
+  return {a: inteira, clarao: 0.96 * p01(f, M.viraPlacaDe + 1, M.viraPlacaDe + 10, suave), cor: AZUL};
 }
 
-/** o carimbo descola como adesivo: levanta, gira e se afasta do cartão (a sombra abre); inteiro na 1ª metade, some no fim */
+/** o carimbo descola como adesivo: levanta, gira e SAI por cima (a sombra abre); inteiro até passar do nome, some já no alto */
 function carimboDescola(t: number): Camada {
   const m = DESCOLA(t);
   return {
-    escala: 1 + 0.09 * m,
-    opacidade: 1 - interpolate(t, [0.6, 1], [0, 1], clamp),
-    giro: 9 * m,
-    desloc: {x: 14 * m, y: -84 * m},
-    sombra: {x: 14 * m, y: 5 - 84 * m + 58 * m, borra: 3 + 2.4 * m, forca: 0.34 * (1 - interpolate(t, [0.35, 0.95], [0, 1], clamp))},
+    escala: 1 + 0.16 * m,
+    opacidade: 1 - interpolate(t, [0.5, 0.95], [0, 1], clamp),
+    giro: 14 * m,
+    desloc: {x: 46 * m, y: -290 * m},
+    sombra: {x: 46 * m, y: 5 - 290 * m + 74 * m, borra: 3 + 2.4 * m, forca: 0.34 * (1 - interpolate(t, [0.2, 0.7], [0, 1], clamp))},
   };
 }
-const DESCOLA = Easing.bezier(0.2, 0.8, 0.3, 1);
+const DESCOLA = Easing.bezier(0.45, 0.05, 0.5, 1);
 
 /** a faixa sobe do pé ao alto da carteirinha (px da tela) */
 function alturaVarre(f: number) {
   return 2080 - 2080 * p01(f, MOMENTO.varreDe, MOMENTO.varreAte, (t) => 0.35 * t + 0.65 * suave(t)) - 60 * Math.max(0, f - MOMENTO.varreAte);
 }
-const PASSA_NO_CARIMBO = (() => {
-  for (let f = MOMENTO.varreDe; f < MOMENTO.varreAte; f++) if (alturaVarre(f) <= PONTO.carimbo.y + 60) return f;
-  return MOMENTO.varreAte;
-})();
 
 /** a meia altura da luz em forma de placa (larguras de tela): cobre o QR em `revelaDe`, depois abre até a tela inteira */
 const RAIO_REVELA = 1.6;
@@ -209,8 +211,8 @@ const CHAVES: Chave[] = [
   {f: MOMENTO.compraVenceAte, e: NA_COMPRA(PONTO.avisoCompra, 0.97), ease: SOBE},
   {f: PLANO.volta - 1, e: NA_COMPRA(PONTO.avisoCompra, 1.03), ease: ASSENTA},
   // volta (corte seco)
-  {f: PLANO.volta, e: NO_AVISO(0.96)},
-  {f: MOMENTO.pixDe, e: NO_AVISO(1.0), ease: (t) => t},
+  {f: PLANO.volta, e: NO_AVISO(0.89)},
+  {f: MOMENTO.pixDe, e: NO_AVISO(0.92), ease: (t) => t},
   {f: MOMENTO.pixAte, e: NO_PIX(0.88), ease: SOBE},
   {f: MOMENTO.claraoDe, e: NO_PIX(0.92), ease: (t) => t},
   {f: MOMENTO.claraoAte, e: CARTEIRINHA(0.84), ease: suave},
@@ -225,12 +227,12 @@ const CHAVES: Chave[] = [
  * Fundo quieto: o preto da marca com a luz azul atrás do aparelho (o e-mail é a cena clara: a luz abre um pouco). A luz é a
  * placa no produto (mesa r2): acesa com o sócio em dia, apaga quando o carimbo bate, reacende com o QR (`azulAtras`).
  */
-const FundoProduto: React.FC<{abre: number; opacidade: number; azul: number}> = ({abre, opacidade, azul}) => (
+const FundoProduto: React.FC<{abre: number; opacidade: number; azul: number; apoio: number}> = ({abre, opacidade, azul, apoio}) => (
   <AbsoluteFill
     style={{
       opacity: opacidade,
       backgroundColor: COR.fundo,
-      backgroundImage: `radial-gradient(ellipse ${760 + 200 * abre}px ${1050 + 300 * abre}px at 50% 60%, rgba(46,107,255,${(0.34 + 0.08 * abre) * azul}) 0%, rgba(46,107,255,${0.12 * azul}) 52%, rgba(46,107,255,0) 100%)`,
+      backgroundImage: `radial-gradient(ellipse ${760 + 200 * abre}px ${1050 + 300 * abre}px at 50% 60%, rgba(46,107,255,${(0.34 + 0.08 * abre + 0.34 * apoio) * azul}) 0%, rgba(46,107,255,${(0.12 + 0.1 * apoio) * azul}) 52%, rgba(46,107,255,0) 100%)`,
     }}
   />
 );
@@ -282,12 +284,11 @@ const AMBAR = '245,158,11';
  * O herói da compra (mesa r3, estratégia): o resto da tela baixa e a caixa do aviso fica acesa; no "Preço de sócio
  * liberado", um contorno no azul da marca (a mesma luz da placa). A tela por baixo continua o print real, sem retoque.
  */
-const Destaque: React.FC<{caixa: typeof CAIXA_PAUSADA; cam: CameraPalco; baixa: number; contorno: number; cor?: string; raio?: number}> = ({caixa, cam, baixa, contorno, cor = '46,107,255', raio = 38}) => {
+const Destaque: React.FC<{caixa: typeof CAIXA_PAUSADA; cam: CameraPalco; baixa: number; contorno: number; cor?: string; raio?: number; folga?: number}> = ({caixa, cam, baixa, contorno, cor = '46,107,255', raio = 48, folga = 0}) => {
   if (baixa <= 0 && contorno <= 0) return null;
   const a = projetarNaTela({x: caixa.x0, y: caixa.y0}, [0, 0, 0], cam);
   const b = projetarNaTela({x: caixa.x1, y: caixa.y1}, [0, 0, 0], cam);
   const k = a.S * (CELULAR.telaL / TELA_LARGURA_PX);
-  const folga = 6;
   return (
     <div
       style={{
@@ -321,17 +322,19 @@ export const CelularEmDia: React.FC = () => {
   // obturador de 180°: quanto a página anda em meio quadro
   const rastro = s.deslize === undefined ? 0 : Math.abs((telaNoQuadro(f + 0.25).deslize ?? 1) - (telaNoQuadro(f - 0.25).deslize ?? 0));
   const clara = 1 - p01(f, PLANO.vence, M.venceAte);
-  const toque = projetarNaTela(PONTO.botaoPix, [0, 0, 0], cam);
+  const toque = projetarNaTela(PONTO.toquePix, [0, 0, 0], cam);
   // o fundo nasce e morre no escuro do mundo: a virada acontece no mesmo preto
-  const fundo = p01(f, PLANO.lembrete, M.viraAte + 6) * (1 - p01(f, M.viraPlacaDe - 12, PLANO.parceira - 2));
+  const fundo = p01(f, PLANO.lembrete, M.viraAte + 6) * (1 - p01(f, M.viraPlacaDe + 4, PLANO.parceira));
+  // "Quem cobra é o sistema": a luz atrás do aparelho cresce, para ele ser o herói da frase
+  const apoio = p01(f, M.recuoDe + 4, M.recuoDe + 20, suave);
   // o céu opaco onde mora a frase: só abre quando o aparelho, recuando, já desceu para baixo dela (o cabeçalho nunca passa atrás)
   const ceu = p01(f, M.emailDe, M.emailDe + 14) * (1 - p01(f, M.recuoDe + 15, M.recuoDe + 23));
-  const qr = p01(f, M.pixAte + 3, M.claraoDe, FIRME) * (1 - p01(f, M.claraoDe - 1, M.revelaDe + 1));
+  const qr = p01(f, M.pixAte + 3, M.claraoDe, FIRME) * (f < M.claraoDe ? 1 : 0); // dali em diante quem apaga a página é o próprio vidro (`baixa`)
   const botao = p01(f, M.toquePix - 2, M.toquePix) * (1 - p01(f, M.toquePix + 2, M.toquePix + 5));
   const saiAviso = 1 - p01(f, M.recuoDe - 6, M.recuoDe + 6);
   return (
     <AbsoluteFill style={{backgroundColor: COR.fundo}}>
-      <FundoProduto abre={clara} opacidade={fundo} azul={azulAtras(f)} />
+      <FundoProduto abre={clara} opacidade={fundo} azul={azulAtras(f)} apoio={apoio} />
       <PalcoMarca cam={cam}>
         <CelularMarca
           key={`${s.a.src}|${s.b?.src ?? ''}|${s.carimbo ? 'c' : ''}`}
@@ -344,14 +347,18 @@ export const CelularEmDia: React.FC = () => {
           rastro={rastro}
           paralaxe={0.22}
           clarao={s.clarao ?? 0}
-          corClarao={LUZ}
-          revela={s.revela !== undefined ? {centro: PONTO.qr, raio: s.revela} : undefined}
+          corClarao={s.cor ?? LUZ}
+          revela={
+            s.revela !== undefined
+              ? {centro: PONTO.qr, raio: s.revela, baixa: {fora: mix(0.68, 0.9, p01(f, M.claraoDe, M.revelaDe)), dentro: 0.9 * p01(f, M.claraoDe + 1, M.revelaDe + 2), caixa: CAIXA_QR}}
+              : undefined
+          }
           mancha={s.mancha !== undefined ? {centro: PONTO.carimbo, raio: s.mancha} : undefined}
           varre={s.varre}
           camada={s.carimbo ? {...CARIMBO, centro: PONTO.carimbo, ...s.carimbo} : undefined}
           posicao={[0, 0, po.recua]}
           rotacao={po.rotacao}
-          brilhoTela={1 - 0.45 * po.virando}
+          brilhoTela={f < PLANO.volta ? 1 - 0.45 * po.virando : 1}
           vidro={0.04 + 0.28 * po.virando}
         />
       </PalcoMarca>
@@ -363,7 +370,7 @@ export const CelularEmDia: React.FC = () => {
         <Destaque caixa={CAIXA_LIBERADA} cam={cam} baixa={0.52 * p01(f, M.avisoVoltaDe, M.avisoVoltaDe + 10, FIRME) * saiAviso} contorno={p01(f, M.avisoVoltaDe + 2, M.avisoVoltaDe + 10, ENTRADA) * saiAviso} />
       ) : null}
       {/* na tela do Pix só o QR fica aceso: é dele que a luz nasce */}
-      {qr > 0 ? <Destaque caixa={CAIXA_QR} cam={cam} raio={44} baixa={0.68 * qr} contorno={0} /> : null}
+      {qr > 0 ? <Destaque caixa={CAIXA_QR} cam={cam} raio={44} folga={6} baixa={0.68 * qr} contorno={0} /> : null}
       {ceu > 0 ? (
         <AbsoluteFill
           style={{
@@ -373,7 +380,7 @@ export const CelularEmDia: React.FC = () => {
           }}
         />
       ) : null}
-      <ToqueDedo x={toque.x} y={toque.y + 6} chega={M.dedoChega} toque={M.toquePix} raio={62} />
+      <ToqueDedo x={toque.x} y={toque.y + 6} chega={M.dedoChega} toque={M.toquePix} raio={56} />
     </AbsoluteFill>
   );
 };

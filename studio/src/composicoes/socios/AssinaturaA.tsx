@@ -71,9 +71,11 @@ export type AssinaturaAProps = {
   vao?: number;
   raio?: number;
   vaoFinal?: boolean;
+  /** o mínimo de luz da face de trás (0..1): evita o branco da marca virar cinza no giro */
+  luzMinimaVerso?: number;
 };
 
-export const AssinaturaA: React.FC<AssinaturaAProps> = ({inicio, frente, verso, semente, virada = VIRADA_QUADROS, vao = 30, raio = 44, vaoFinal = false}) => {
+export const AssinaturaA: React.FC<AssinaturaAProps> = ({inicio, frente, verso, semente, virada = VIRADA_QUADROS, vao = 30, raio = 44, vaoFinal = false, luzMinimaVerso = 0}) => {
   const frame = useCurrentFrame();
   const atrasos = atrasosAssinatura(semente);
   return (
@@ -119,7 +121,7 @@ export const AssinaturaA: React.FC<AssinaturaAProps> = ({inicio, frente, verso, 
             </div>
             <div style={{...face, transform: 'rotateX(180deg)'}}>
               {conteudo(verso(q, i))}
-              <Luz fator={luzDaFace(theta, true)} />
+              <Luz fator={Math.max(luzMinimaVerso, luzDaFace(theta, true))} />
               <Borda rr={rr} forca={forma} />
             </div>
           </div>

@@ -14,6 +14,7 @@
  *   "deFrame": 252, "ateFrame": 1332,                 // onde o trecho cai na peça (o acento de "deS" cai em deFrame)
  *   "ganhoDb": 0,
  *   "abafar": [{"deFrame": 828, "ateFrame": 1080, "lowpassHz": 450, "ganhoDb": -7, "entradaS": 0.4, "saidaS": 0.6}],
+ *   "pausa": {"emFrame": 420, "quadros": 14},        // opcional: a bateria espera N quadros ali (só onde o mix está mudo)
  *   "fimS": 0.06                                      // corte seco no ateFrame (o golpe final é SFX no mix)
  * }
  * A razão de velocidade sai de (ateS − deS) / (ateFrame − deFrame): o trecho entra e sai no acento. A bateria segue o
@@ -53,6 +54,13 @@ const m = termos.length ? termos.map((t) => t.expr).join('+') : '0';
 const abaf = cfg.abafar?.[0];
 const ganhoAbafado = abaf ? Math.pow(10, (abaf.ganhoDb ?? -7) / 20) : 1;
 
+// a espera: corta a bateria e emenda silêncio; do corte em diante, `abafar` e `ateFrame` seguem no tempo da bateria (sem a espera)
+const corte = cfg.pausa ? ((cfg.pausa.emFrame - cfg.deFrame) / fps).toFixed(4) : 0;
+const pausa = cfg.pausa
+  ? `asplit=2[x][y];[x]atrim=end=${corte},asetpts=PTS-STARTPTS[x1];[y]atrim=start=${corte},asetpts=PTS-STARTPTS[y1];` +
+    `anullsrc=r=48000:cl=stereo,atrim=end=${(cfg.pausa.quadros / fps).toFixed(4)}[z];[x1][z][y1]concat=n=3:v=0:a=1,`
+  : '';
+
 const filtro = [
   `[0:a]atrim=start=${cfg.trecho.deS}:end=${cfg.trecho.ateS},asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo,` +
     `rubberband=tempo=${razao.toFixed(5)}:transients=crisp:detector=percussive,atrim=end=${durPeca.toFixed(3)},` +
@@ -61,7 +69,7 @@ const filtro = [
   `[seco]volume='1-(${m})':eval=frame[s1]`,
   `[abaf]volume='${ganhoAbafado.toFixed(4)}*(${m})':eval=frame[a1]`,
   `[s1][a1]amix=inputs=2:normalize=0,afade=t=out:st=${(durPeca - (cfg.fimS ?? 0.06)).toFixed(3)}:d=${cfg.fimS ?? 0.06},` +
-    `adelay=${Math.round(atraso * 1000)}|${Math.round(atraso * 1000)}[bat]`,
+    `${pausa}adelay=${Math.round(atraso * 1000)}|${Math.round(atraso * 1000)}[bat]`,
   `[1:a]aresample=48000,aformat=channel_layouts=stereo[ten]`,
   `[ten][bat]amix=inputs=2:normalize=0:duration=longest[saida]`,
 ].join(';');

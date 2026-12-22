@@ -14,7 +14,7 @@ const L1 = 'Fala, parceiro…';
 const L2 = 'e a mensalidade?';
 const TEXTO = `${L1}\n${L2}`;
 /** mesa r2: o texto maior e no meio da placa (a placa inteira é o lugar onde se escreve, não um campo no topo) */
-const PX = 70;
+const PX = 64;
 /** a largura da placa em que PX e MARGEM valem 1:1 (a câmera segue entrando e o texto cresce junto) */
 const LARGURA_REF = 690;
 const MARGEM = 56;

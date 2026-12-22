@@ -69,6 +69,8 @@ export const PONTO = {
   /** o card "Mensalidade vencida" (captura 534–1239) e o botão "Pagar no Pix" (captura 585, 932) */
   avisoMensalidade: {x: 585, y: (534 + 1239) / 2},
   botaoPix: {x: 585, y: 932},
+  /** o dedo toca à direita do texto: "Pagar no Pix · R$ 33,00" fica legível enquanto a voz diz */
+  toquePix: {x: 968, y: 938},
   /** o Pix: do valor ao QR */
   pix: {x: 585, y: 195 + (1020 - 395)},
   /** o centro da tela inteira */

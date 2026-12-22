@@ -8,7 +8,7 @@ import {random} from 'remotion';
 import {gravarJson, lerJson, RAIZ} from '../lib/comum.mjs';
 import {DURACAO, FPS, MOMENTO as M, PLANO as P} from '../../src/composicoes/socio-em-dia/tempos.ts';
 
-const FIM_GOLPE = 846;
+const FIM_GOLPE = 860;
 const sfx = [];
 const som = (nome, frame, ganhoDb, quando, pan) => sfx.push({arquivo: `audio/sfx/${nome}.wav`, frame, ganhoDb, ...(pan ? {pan} : {}), ...(quando ? {_quando: quando} : {})});
 
@@ -33,7 +33,7 @@ som('toque', M.toquePix, -7, 'o toque no Pagar no Pix');
 som('pagina3', M.pixDe, -12, 'o Pix sobe');
 som('rele', M.claraoDe, -11, 'a luz nasce no QR');
 som('varre', M.varreDe, -9, 'a faixa de luz sobe');
-som('descola', M.varreDe + 9, -13, 'o carimbo descola');
+som('descola', M.descolaDe, -13, 'o carimbo descola');
 som('encaixe', M.varreAte, -8, 'ATIVO: encaixou');
 som('pagina4', M.compraVoltaDe, -13, 'a página sobe: o preço liberado');
 som('encaixe', M.avisoVoltaDe + 2, -15, 'preço de sócio liberado');
@@ -54,7 +54,7 @@ som('golpe', FIM_GOLPE, -7, 'acento final, depois de "no ar."');
 
 const auto = [
   [0, -6], [110, -3], [204, -2], [211, 1], [222, 1], [230, -7], [M.carimboBate - 4, -6], [M.carimboBate - 1, -8], [M.carimboBate, -60],
-  [P.volta + 18, -60], [M.varreDe - 6, -40], [M.varreAte - 2, -5.5], [545, -6], [P.sistema, -8], [596, -7], [M.reacende, -1], [P.parceira + 20, -2], [627, -6.5], [P.assinatura - 6, -5], [P.assinatura, 0], [702, 0], [708, -6.5], [FIM_GOLPE, -6],
+  [P.volta + 18, -60], [M.varreDe - 6, -40], [M.varreAte - 2, -5.5], [M.compraVoltaDe + 6, -6], [P.sistema, -8], [596, -7], [M.reacende, -1], [P.parceira + 20, -2], [627, -6.5], [P.assinatura - 6, -5], [P.assinatura, 0], [716, 0], [722, -6.5], [FIM_GOLPE, -6],
 ];
 gravarJson(join(RAIZ, 'audio/socio-em-dia/mix.json'), {
   _comentario: 'Gerado por audio/socio-em-dia/gerar-mix.mjs: não edite à mão.',

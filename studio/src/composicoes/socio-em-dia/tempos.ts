@@ -26,9 +26,9 @@ export const PLANO = {
   sistema: 572,
   /** o celular VIRA e o verso é a placa: de perfil neste quadro, no silêncio depois de "sistema." (594–624) */
   parceira: 601,
-  /** assinatura A, na pausa antes de "Cadastre" (707) */
-  assinatura: 686,
-  fim: 872,
+  /** assinatura A, na pausa antes de "Cadastre" (721) */
+  assinatura: 692,
+  fim: 886,
 } as const;
 
 export const DURACAO = PLANO.fim;
@@ -64,23 +64,25 @@ export const MOMENTO = {
   pixAte: 451,
   /** o QR vira LUZ e abre, na forma da placa, a carteirinha ainda VENCIDA, em "a carteirinha" (475–480) */
   claraoDe: 465,
-  revelaDe: 470,
-  claraoAte: 487,
+  revelaDe: 469,
+  claraoAte: 481,
   /** uma faixa de luz sobe pela carteirinha: atrás dela já está ATIVO; o carimbo descola quando ela passa. "voltam" = 515 */
-  varreDe: 499,
-  varreAte: 519,
-  /** a compra sobe depois de "hora." (535): ATIVO fica ~0,9 s na tela */
-  compraVoltaDe: 537,
-  compraVoltaAte: 550,
-  avisoVoltaDe: 549,
+  varreDe: 489,
+  varreAte: 508,
+  /** o carimbo descola ANTES de a luz chegar ao selo: VENCIDA e ATIVO nunca aparecem juntos (mesa r6) */
+  descolaDe: 488,
+  /** a compra sobe em "na hora." (523–542): a prova do desconto chega com a fala; ATIVO limpo fica ~0,7 s */
+  compraVoltaDe: 528,
+  compraVoltaAte: 540,
+  avisoVoltaDe: 539,
   /** o celular recua e vira; a placa abre de frente e reacende */
   recuoDe: 570,
   viraPlacaDe: 589,
   viraPlacaAte: 616,
-  reacende: 606,
+  reacende: 603,
   /** a onda nasce da placa reacesa em "continua" (652) */
-  ondaDe: 646,
-  abreDe: 632,
+  ondaDe: 650,
+  abreDe: 626,
   /** fechamento: em "no ar." a arquibancada acende de novo, em onda, atrás do texto */
-  noArDe: 822,
+  noArDe: 836,
 } as const;

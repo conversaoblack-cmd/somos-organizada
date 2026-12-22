@@ -4,6 +4,7 @@ import {random, useCurrentFrame} from 'remotion';
 import * as THREE from 'three';
 import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import {ENTRADA} from '../lib/movimento';
+import {capsula, elipsoide, espelhada, funde, malhaSdf, type P3, type Sdf} from './malhaSdf';
 import type {EstadoPlaca, LinhaDoTempoPlaca} from './Arquibancada3D';
 import {CARTAO, GEOMETRIA_TORCIDA, piso, texturaHalo, xDaColuna, centroDoCartao, type GeometriaTorcida} from './ArquibancadaTorcida';
 
@@ -41,63 +42,105 @@ export type ArquibancadaVivaProps = {
   /** só estas placas são desenhadas (o que a câmera nunca vê não custa) */
   visivel?: (c: number, l: number) => boolean;
   geometria?: GeometriaTorcida;
+  /** desloca um torcedor (m): ex. o vizinho que atrapalha o close */
+  afasta?: (c: number, l: number) => [number, number, number];
 };
 
 /** quadros do pulo quando a crista passa */
 export const PULO_VIVA = 20;
 
 // ---------------------------------------------------------------------------------------------- geometrias
-const tubo = (a: [number, number, number], b: [number, number, number], ra: number, rb: number) => {
-  const p = new THREE.Vector3(...a);
-  const q = new THREE.Vector3(...b);
-  const d = q.clone().sub(p);
-  const g = new THREE.CylinderGeometry(rb, ra, d.length(), 9, 1);
-  g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()));
-  g.translate((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2);
-  return g;
-};
-const bola = (x: number, y: number, z: number, r: number, sx = 1, sy = 1, sz = 1) => {
-  const g = new THREE.SphereGeometry(r, 12, 9);
-  g.scale(sx, sy, sz);
-  g.translate(x, y, z);
-  return g;
-};
-/** pinta a peça inteira (multiplica a cor da instância) */
-const tom = (g: THREE.BufferGeometry, v: number) => {
-  const n = g.index ? g.toNonIndexed() : g;
-  n.setAttribute('color', new THREE.BufferAttribute(new Float32Array(n.attributes.position.count * 3).fill(v), 3));
-  return n;
-};
 /**
- * o torcedor em volta do CENTRO da placa (0,0,0). Roupa: tronco, ombros e mangas até o punho. Pele: rosto (atrás da placa, como
- * num mosaico de verdade: só o cabelo aparece por cima), mãos e os dedos dobrados na frente da borda, segurando o cartão.
+ * O torcedor em volta do CENTRO da placa (0,0,0), feito de superfícies contínuas (`malhaSdf`). Roupa: moletom com punho. Pele:
+ * rosto (atrás da placa, como num mosaico de verdade: só o cabelo aparece por cima) e as mãos, com os dedos dobrados na frente da
+ * borda, segurando o cartão. `perto` = malha fina, para quem está no close; o resto da arquibancada usa a leve.
  */
-function geometriasDoTorcedor() {
-  const tronco = new THREE.CapsuleGeometry(0.17, 0.5, 6, 18);
-  tronco.scale(1.14, 1, 0.68);
-  tronco.translate(0, -0.55, -0.28);
-  const roupa: THREE.BufferGeometry[] = [tom(tronco, 1)];
-  const maos: THREE.BufferGeometry[] = [];
-  const pele: THREE.BufferGeometry[] = [
-    tom(bola(0, 0.13, -0.22, 0.1, 0.94, 1.2, 1.02), 0.8),
-    tom(bola(0, 0.178, -0.235, 0.108, 0.98, 1.05, 1.06), 0.07),
-    tom(tubo([0, -0.12, -0.27], [0, 0.04, -0.235], 0.058, 0.05), 0.7),
-  ];
-  for (const s of [-1, 1]) {
-    const ombro: [number, number, number] = [s * 0.19, -0.25, -0.27];
-    const cotovelo: [number, number, number] = [s * 0.262, -0.5, -0.12];
-    const punho: [number, number, number] = [s * 0.224, -0.262, -0.034];
-    roupa.push(tom(bola(...ombro, 0.078), 1), tom(tubo(ombro, cotovelo, 0.072, 0.056), 1), tom(bola(...cotovelo, 0.0565), 1), tom(tubo(cotovelo, punho, 0.056, 0.041), 0.92), tom(bola(punho[0], punho[1], punho[2], 0.041, 1, 0.7, 1), 0.8));
-    // a palma atrás do cartão e quatro dedos juntos por cima da borda (na cor cheia da pele: é o que a luz mostra)
-    maos.push(tom(bola(s * 0.209, -0.205, -0.024, 0.038, 0.72, 1.3, 0.62), 1.5));
-    for (let d = 0; d < 4; d++) {
-      const y = -0.176 - d * 0.0202;
-      const ponta = s * (0.163 + 0.005 * Math.abs(d - 1.2));
-      const raio = d === 3 ? 0.0102 : 0.0117;
-      maos.push(tom(tubo([s * 0.208, y - 0.002, -0.006], [s * 0.198, y, 0.017], raio, raio), 1.6), tom(tubo([s * 0.198, y, 0.017], [ponta, y + 0.004, 0.0185], raio, raio * 0.88), 1.9), tom(bola(ponta, y + 0.004, 0.0185, raio * 0.89), 1.9), tom(bola(s * 0.198, y, 0.017, raio * 1.02), 1.8));
+const PUNHO: P3 = [0.226, -0.268, -0.036];
+const COTOVELO: P3 = [0.268, -0.5, -0.12];
+const OMBRO: P3 = [0.17, -0.27, -0.27];
+
+function maoDireita(perto: boolean) {
+  // quatro dedos em leque leve, cada um com três falanges: sai do nó atrás da borda, dobra por cima dela e a ponta pousa no cartão
+  const dedos = [
+    {y: -0.174, dy: 0.007, ponta: 0.158, r: 0.0113},
+    {y: -0.1945, dy: 0.0022, ponta: 0.1525, r: 0.0118},
+    {y: -0.215, dy: -0.0024, ponta: 0.1565, r: 0.0114},
+    {y: -0.234, dy: -0.0072, ponta: 0.1675, r: 0.0098},
+  ].map((d) => {
+    const no: P3 = [0.2215, d.y, -0.012];
+    const dobra: P3 = [0.2065, d.y + 0.15 * d.dy, 0.0172];
+    const meio: P3 = [0.5 * (0.2065 + d.ponta) + 0.002, d.y + 0.6 * d.dy, 0.0212];
+    const ponta: P3 = [d.ponta, d.y + d.dy, 0.0162];
+    const partes = [capsula(no, dobra, d.r * 1.08, d.r), capsula(dobra, meio, d.r * 1.02, d.r * 0.9), capsula(meio, ponta, d.r * 0.93, d.r * 0.8)];
+    const f: Sdf = (x, y, z) => funde(funde(partes[0](x, y, z), partes[1](x, y, z), 0.004), partes[2](x, y, z), 0.004);
+    return {f, ponta: ponta[0], pontaY: ponta[1], pontaZ: ponta[2], meioX: meio[0], meioY: meio[1], r: d.r};
+  });
+  const palma = elipsoide([0.2165, -0.206, -0.0215], [0.0235, 0.043, 0.0185]);
+  const base = capsula([0.2185, -0.222, -0.024], PUNHO, 0.026, 0.0235);
+  const polegar = capsula([0.212, -0.2, -0.03], [0.176, -0.168, -0.0235], 0.0135, 0.0108);
+  const f: Sdf = (x, y, z) => {
+    let d = dedos[0].f(x, y, z);
+    for (let i = 1; i < 4; i++) d = funde(d, dedos[i].f(x, y, z), 0.0022);
+    return funde(funde(funde(palma(x, y, z), base(x, y, z), 0.016), polegar(x, y, z), 0.012), d, 0.009);
+  };
+  const passo = perto ? 0.0021 : 0.0062;
+  return malhaSdf(f, [0.13, -0.3, -0.068], [0.262, -0.145, 0.044], passo, (x, y, z) => {
+    if (!perto) return 1.8;
+    let t = 1.72;
+    for (const d of dedos) {
+      // a unha: placa clara no dorso da ponta; a dobra de cada junta escurece um pouco
+      const u = Math.hypot((x - d.ponta - 0.0015) / 0.0078, (y - d.pontaY) / 0.0062);
+      if (z > d.pontaZ + 0.35 * d.r) t = Math.max(t, 1.72 + 0.75 * (1 - THREE.MathUtils.smoothstep(u, 0.78, 1)));
+      t -= 0.3 * Math.exp(-Math.pow((x - d.meioX) / 0.0022, 2)) * Math.exp(-Math.pow((y - d.meioY) / 0.009, 2)) * (z > 0.012 ? 1 : 0);
     }
-  }
-  return {camisa: mergeGeometries(roupa), pele: mergeGeometries(pele), maos: mergeGeometries(maos)};
+    return t;
+  });
+}
+function mangaDireita(perto: boolean) {
+  const braco = capsula(OMBRO, COTOVELO, 0.074, 0.06);
+  const ante = capsula(COTOVELO, PUNHO, 0.058, 0.0375);
+  const eixo = new THREE.Vector3(PUNHO[0] - COTOVELO[0], PUNHO[1] - COTOVELO[1], PUNHO[2] - COTOVELO[2]);
+  const compr = eixo.length();
+  eixo.normalize();
+  const f: Sdf = (x, y, z) => {
+    // ao longo do antebraço: as dobras do moletom (mais juntas perto do punho e do cotovelo) e o punho de malha, justo e com borda
+    const s = (x - COTOVELO[0]) * eixo.x + (y - COTOVELO[1]) * eixo.y + (z - COTOVELO[2]) * eixo.z;
+    const volta = Math.atan2(z - COTOVELO[2] - s * eixo.z, x - COTOVELO[0] - s * eixo.x);
+    const dentro = THREE.MathUtils.smoothstep(s, -0.09, 0.03) * (1 - THREE.MathUtils.smoothstep(s, compr - 0.062, compr - 0.048));
+    const dobra = 0.0036 * Math.sin(s * 118 + 1.6 * Math.sin(volta + 0.6) + 5 * s * s * 40) * (0.45 + 0.55 * Math.sin(volta * 1.5 + 2)) + 0.0022 * Math.sin(s * 61 - 2.1 * volta);
+    let d = funde(braco(x, y, z), ante(x, y, z) - dobra * dentro, 0.03);
+    // a boca da manga corta em cima do punho
+    const corte = s - (compr - 0.012);
+    const punho = THREE.MathUtils.smoothstep(s, compr - 0.052, compr - 0.046);
+    d += 0.0036 * punho - 0.0007 * punho * Math.sin(volta * 26);
+    return Math.max(d, corte);
+  };
+  return malhaSdf(f, [0.07, -0.585, -0.36], [0.36, -0.215, 0.03], perto ? 0.0062 : 0.017, () => 0.95);
+}
+type MalhasDoTorcedor = {camisa: THREE.BufferGeometry; pele: THREE.BufferGeometry; maos: THREE.BufferGeometry};
+/** montadas uma vez por aba: o rastro desenha a cena até 15 vezes no mesmo quadro */
+const prontas: Record<string, MalhasDoTorcedor> = {};
+function geometriasDoTorcedor(perto: boolean): MalhasDoTorcedor {
+  return (prontas[String(perto)] ??= montarTorcedor(perto));
+}
+function montarTorcedor(perto: boolean): MalhasDoTorcedor {
+  const tronco = elipsoide([0, -0.62, -0.28], [0.205, 0.44, 0.13]);
+  const ombros = capsula([-0.13, -0.285, -0.278], [0.13, -0.285, -0.278], 0.072, 0.072);
+  const gola = capsula([0, -0.21, -0.275], [0, -0.165, -0.262], 0.078, 0.066);
+  const roupa = malhaSdf((x, y, z) => funde(funde(tronco(x, y, z), ombros(x, y, z), 0.09), gola(x, y, z), 0.045), [-0.25, -1.1, -0.45], [0.25, -0.08, -0.1], perto ? 0.013 : 0.03, () => 1);
+  const cranio = elipsoide([0, 0.125, -0.225], [0.088, 0.122, 0.1]);
+  const cabelo = elipsoide([0, 0.168, -0.238], [0.1, 0.1, 0.106]);
+  const pescoco = capsula([0, -0.14, -0.262], [0, 0.04, -0.235], 0.054, 0.05);
+  const cabeca = malhaSdf(
+    (x, y, z) => funde(Math.min(cranio(x, y, z), cabelo(x, y, z)), pescoco(x, y, z), 0.03),
+    [-0.13, -0.18, -0.37],
+    [0.13, 0.29, -0.1],
+    perto ? 0.011 : 0.024,
+    (x, y, z) => (cabelo(x, y, z) < cranio(x, y, z) ? 0.07 : 0.78),
+  );
+  const manga = mangaDireita(perto);
+  const mao = maoDireita(perto);
+  return {camisa: mergeGeometries([roupa, manga, espelhada(manga)]), pele: cabeca, maos: mergeGeometries([mao, espelhada(mao)])};
 }
 /** o cartão com quina chanfrada (pega a luz de cima) */
 function geometriaPlaca() {
@@ -129,7 +172,7 @@ float rn(vec2 p){ vec2 i = floor(p); vec2 f = fract(p); vec2 u = f*f*(3.0-2.0*f)
 type Casa = {value: number};
 
 function materialPlaca(uEmissao: {value: number}, uCasa: Casa) {
-  const m = new THREE.MeshPhysicalMaterial({color: '#FFFFFF', roughness: 0.52, metalness: 0, clearcoat: 0.7, clearcoatRoughness: 0.24, envMapIntensity: 1});
+  const m = new THREE.MeshPhysicalMaterial({color: '#FFFFFF', roughness: 0.52, metalness: 0, clearcoat: 0.5, clearcoatRoughness: 0.36, envMapIntensity: 1});
   m.onBeforeCompile = (sh) => {
     sh.uniforms.uEmissao = uEmissao;
     sh.uniforms.uCasa = uCasa;
@@ -162,7 +205,7 @@ function materialPlaca(uEmissao: {value: number}, uCasa: Casa) {
         float nucleo = exp(-dot(vLocal.xy, vLocal.xy) / 0.05);
         vec3 luzPropria = vec3(0.036, 0.172, 1.0) * mix(0.92, 1.22, alto) * (0.94 + 0.16 * nucleo) + vec3(0.24, 0.32, 0.5) * bordaLuz * (0.55 + 0.45 * alto);`,
       )
-      .replace('#include <opaque_fragment>', 'outgoingLight *= mix(uCasa, 1.0, vHeroi);\noutgoingLight = mix(outgoingLight, luzPropria * (0.9 + 0.12 * max(0.0, vLuz - 1.0)) + 0.06 * min(outgoingLight, vec3(1.0)), 0.94 * clamp(vLuz, 0.0, 1.0));\n#include <opaque_fragment>');
+      .replace('#include <opaque_fragment>', '// só o herói brilha acima de 1: o reflexo das outras placas não vira estrela no bloom\noutgoingLight = mix(min(outgoingLight, vec3(0.55, 0.72, 1.0)), outgoingLight, vHeroi);\noutgoingLight *= mix(uCasa, 1.0, vHeroi);\noutgoingLight = mix(outgoingLight, luzPropria * (0.9 + 0.12 * max(0.0, vLuz - 1.0)) + 0.03 * min(outgoingLight, vec3(1.0)), 0.94 * clamp(vLuz, 0.0, 1.0));\n#include <opaque_fragment>');
   };
   return m;
 }
@@ -251,14 +294,15 @@ const CAMISAS = ['#131A2B', '#1A2236', '#10141F', '#20263A', '#161B28', '#0E1626
 /** peles brasileiras, de clara a retinta */
 const PELES = ['#8A5A3C', '#6B432C', '#4A2D1E', '#A87552', '#5A3826', '#3A2318'];
 
-export const ArquibancadaViva: React.FC<ArquibancadaVivaProps> = ({placas, semente, apagada, emissao, halo, heroi, crista, casa, visivel, geometria = GEOMETRIA_TORCIDA}) => {
+export const ArquibancadaViva: React.FC<ArquibancadaVivaProps> = ({placas, semente, apagada, emissao, halo, heroi, crista, casa, visivel, afasta, geometria = GEOMETRIA_TORCIDA}) => {
   const g = geometria;
   const frame = useCurrentFrame();
   const {invalidate} = useThree();
   const rPlaca = useRef<THREE.InstancedMesh>(null);
-  const rCamisa = useRef<THREE.InstancedMesh>(null);
-  const rPele = useRef<THREE.InstancedMesh>(null);
-  const rMaos = useRef<THREE.InstancedMesh>(null);
+  // a gente em duas malhas: [leve, fina]. Quem está a até 2 lugares do herói (o close) usa a fina; o resto, a leve
+  const rCamisa = [useRef<THREE.InstancedMesh>(null), useRef<THREE.InstancedMesh>(null)];
+  const rPele = [useRef<THREE.InstancedMesh>(null), useRef<THREE.InstancedMesh>(null)];
+  const rMaos = [useRef<THREE.InstancedMesh>(null), useRef<THREE.InstancedMesh>(null)];
   const rHalo = useRef<THREE.InstancedMesh>(null);
   const uCasa = useMemo<Casa>(() => ({value: 1}), []);
   const uEmissao = useMemo(() => ({value: 0}), []);
@@ -273,7 +317,7 @@ export const ArquibancadaViva: React.FC<ArquibancadaVivaProps> = ({placas, semen
           c,
           l,
           heroi: c === heroi.c && l === heroi.l,
-          pos: centroDoCartao(c, l, g).add(new THREE.Vector3(r('x') * 0.05, r('y') * 0.08, r('z') * 0.06)),
+          pos: centroDoCartao(c, l, g).add(new THREE.Vector3(r('x') * 0.05, r('y') * 0.08, r('z') * 0.06)).add(new THREE.Vector3(...(afasta?.(c, l) ?? [0, 0, 0]))),
           rot: new THREE.Euler(-0.16 + r('rx') * 0.09, r('ry') * 0.11, r('rz') * 0.08),
           estados: [...placas(c, l)].sort((a, b) => a.de - b.de),
           crista: crista?.(c, l),
@@ -284,15 +328,23 @@ export const ArquibancadaViva: React.FC<ArquibancadaVivaProps> = ({placas, semen
         });
       }
     return out;
-  }, [g, placas, semente, crista, visivel, heroi.c, heroi.l]);
+  }, [g, placas, semente, crista, visivel, afasta, heroi.c, heroi.l]);
   const n = dados.length;
+  const malha = useMemo(() => {
+    const conta = [0, 0];
+    const onde = dados.map((d) => {
+      const k = Math.abs(d.c - heroi.c) <= 2 && Math.abs(d.l - heroi.l) <= 2 ? 1 : 0;
+      return {k, i: conta[k]++};
+    });
+    return {onde, conta};
+  }, [dados, heroi.c, heroi.l]);
 
   const geo = useMemo(() => {
     const placa = geometriaPlaca();
     placa.setAttribute('aSorte', new THREE.InstancedBufferAttribute(new Float32Array(dados.map((d) => d.sorte)), 1));
     placa.setAttribute('aHeroi', new THREE.InstancedBufferAttribute(new Float32Array(dados.map((d) => (d.heroi ? 1 : 0))), 1));
     placa.setAttribute('aLuz', new THREE.InstancedBufferAttribute(new Float32Array(dados.length), 1));
-    return {placa, ...geometriasDoTorcedor()};
+    return {placa, gente: [geometriasDoTorcedor(false), geometriasDoTorcedor(true)]};
   }, [dados]);
   const mat = useMemo(() => ({placa: materialPlaca(uEmissao, uCasa), camisa: materialGente(uCasa, 0.95, 0.3), pele: materialGente(uCasa, 1, 0.1), maos: materialGente(uCasa, 0.62, 0.12)}), [uCasa, uEmissao]);
   const texHalo = useMemo(() => texturaHalo(), []);
@@ -300,15 +352,14 @@ export const ArquibancadaViva: React.FC<ArquibancadaVivaProps> = ({placas, semen
 
   useLayoutEffect(() => {
     dados.forEach((d, i) => {
-      rCamisa.current!.setColorAt(i, new THREE.Color(CAMISAS[Math.floor(random(`${semente}-camisa-${d.c}-${d.l}`) * CAMISAS.length)]));
+      const {k: q, i: j} = malha.onde[i];
+      rCamisa[q].current!.setColorAt(j, new THREE.Color(CAMISAS[Math.floor(random(`${semente}-camisa-${d.c}-${d.l}`) * CAMISAS.length)]));
       const pele = new THREE.Color(PELES[Math.floor(random(`${semente}-pele-${d.c}-${d.l}`) * PELES.length)]).multiplyScalar(0.42);
-      rPele.current!.setColorAt(i, pele);
-      rMaos.current!.setColorAt(i, pele);
+      rPele[q].current!.setColorAt(j, pele);
+      rMaos[q].current!.setColorAt(j, pele);
     });
-    rCamisa.current!.instanceColor!.needsUpdate = true;
-    rPele.current!.instanceColor!.needsUpdate = true;
-    rMaos.current!.instanceColor!.needsUpdate = true;
-  }, [dados, semente]);
+    for (const r of [...rCamisa, ...rPele, ...rMaos]) if (r.current!.instanceColor) r.current!.instanceColor.needsUpdate = true;
+  }, [dados, semente, malha]);
 
   useLayoutEffect(() => {
     uCasa.value = casa;
@@ -362,16 +413,17 @@ export const ArquibancadaViva: React.FC<ArquibancadaVivaProps> = ({placas, semen
       o.scale.setScalar(1);
       if (giro !== 0) o.position.z -= 0.05 * Math.min(1, Math.abs(giro));
       o.updateMatrix();
-      rMaos.current!.setMatrixAt(i, o.matrix);
+      const {k: q, i: j} = malha.onde[i];
+      rMaos[q].current!.setMatrixAt(j, o.matrix);
       luz.setX(i, d.heroi ? heroi.luz : 0);
 
       // o corpo acompanha a placa (e fica de pé quando ela gira no herói)
-      o.position.set(d.pos.x + balX * 0.7, d.pos.y + d.altura * vivo + balY + 0.15 * pc, d.pos.z - 0.012);
+      o.position.set(d.pos.x + balX * 0.7, d.pos.y + d.altura * vivo + balY + 0.15 * pc, d.pos.z - 0.012 - (giro !== 0 ? 0.42 * Math.sin(Math.min(Math.PI / 2, Math.abs(giro))) : 0)); // quem vira a placa recua: a borda não corta a cabeça
       o.rotation.set(0, d.rot.y * 0.8 * vivo, balR * 0.8);
       o.scale.setScalar(1);
       o.updateMatrix();
-      rCamisa.current!.setMatrixAt(i, o.matrix);
-      rPele.current!.setMatrixAt(i, o.matrix);
+      rCamisa[q].current!.setMatrixAt(j, o.matrix);
+      rPele[q].current!.setMatrixAt(j, o.matrix);
 
       const f = (halo * Math.max(0, brilho - 0.35) + (d.heroi ? 0.85 * heroi.luz : 0)) * (d.heroi ? 1 : casa);
       o.position.set(d.pos.x + balX, d.pos.y + 0.24 * pp, d.pos.z - 0.06);
@@ -383,18 +435,22 @@ export const ArquibancadaViva: React.FC<ArquibancadaVivaProps> = ({placas, semen
       mh.setColorAt(i, cor.set(atual.cor).multiplyScalar(f));
     });
     luz.needsUpdate = true;
-    for (const m of [mp, rCamisa.current!, rPele.current!, rMaos.current!, mh]) m.instanceMatrix.needsUpdate = true;
+    for (const m of [mp, mh, ...[...rCamisa, ...rPele, ...rMaos].map((r) => r.current!)]) m.instanceMatrix.needsUpdate = true;
     mp.instanceColor!.needsUpdate = true;
     mh.instanceColor!.needsUpdate = true;
     invalidate();
-  }, [frame, dados, geo, corApagada, emissao, halo, casa, heroi, uCasa, uEmissao, invalidate]);
+  }, [frame, dados, malha, geo, corApagada, emissao, halo, casa, heroi, uCasa, uEmissao, invalidate]);
 
   return (
     <group>
       <Concreto g={g} uCasa={uCasa} />
-      <instancedMesh ref={rCamisa} args={[geo.camisa, mat.camisa, n]} frustumCulled={false} />
-      <instancedMesh ref={rPele} args={[geo.pele, mat.pele, n]} frustumCulled={false} />
-      <instancedMesh ref={rMaos} args={[geo.maos, mat.maos, n]} frustumCulled={false} />
+      {geo.gente.map((g3, k) => (
+        <React.Fragment key={k}>
+          <instancedMesh ref={rCamisa[k]} args={[g3.camisa, mat.camisa, malha.conta[k]]} frustumCulled={false} />
+          <instancedMesh ref={rPele[k]} args={[g3.pele, mat.pele, malha.conta[k]]} frustumCulled={false} />
+          <instancedMesh ref={rMaos[k]} args={[g3.maos, mat.maos, malha.conta[k]]} frustumCulled={false} />
+        </React.Fragment>
+      ))}
       <instancedMesh ref={rPlaca} args={[geo.placa, mat.placa, n]} frustumCulled={false} />
       <instancedMesh ref={rHalo} args={[undefined, undefined, n]} frustumCulled={false} renderOrder={1}>
         <planeGeometry args={[1, 1]} />
@@ -435,10 +491,10 @@ export const AmbienteNoite: React.FC<{intensidade?: number}> = ({intensidade = 0
       amb.add(p);
     };
     // banco de refletores do outro lado do campo: blocos separados (o reflexo no verniz lê como lâmpada, não como degradê)
-    for (let i = -3; i <= 3; i++) luz(2.2, 1.5, '#E8EEFF', 9, [i * 3.4, 9.5 + 0.4 * Math.abs(i), 14]);
-    luz(30, 1.1, '#BFD0FF', 1.6, [0, 5.4, 16]);
+    for (let i = -3; i <= 3; i++) luz(2.2, 1.5, '#A9C6FF', 9, [i * 3.4, 9.5 + 0.4 * Math.abs(i), 14]);
+    luz(30, 1.1, '#9DBBFF', 1.6, [0, 5.4, 16]);
     luz(30, 4, COR_TORCIDA, 0.5, [0, -4, 14]);
-    luz(20, 3, '#E8EEFF', 3, [0, 14, -10]);
+    luz(20, 3, '#A9C6FF', 3, [0, 14, -10]);
     const pm = new THREE.PMREMGenerator(gl);
     const rt = pm.fromScene(amb, 0.015);
     scene.environment = rt.texture;

@@ -4,7 +4,7 @@ import {AbsoluteFill, staticFile, useCurrentFrame} from 'remotion';
 import {Borrao, type Faixa} from '../../biblioteca/Borrao';
 import {COR, MARCA} from '../../marca/tokens';
 import {AssinaturaA, duracaoAssinatura} from '../socios/AssinaturaA';
-import {Fechamento} from './Fechamento';
+import {Fechamento, LuzDaPlaca} from './Fechamento';
 import {FRASES} from './frases';
 import {LegendaFrase, montarFrases} from './LegendaFrase';
 import {MundoEmDia} from './MundoEmDia';
@@ -18,14 +18,14 @@ import {MOMENTO, PLANO} from './tempos';
  * placa, e a arquibancada inteira vira a marca. Determinístico: tudo é função do quadro.
  */
 const SEMENTE = 'emdia-assina';
-const VIRADA = 12;
+const VIRADA = 10;
 const VAO = 30;
 const RAIO = 44;
 const FECHA = PLANO.assinatura + duracaoAssinatura(SEMENTE, VIRADA) - 1;
 
 /** onde o gesto é rápido demais para um instante só: as duas viradas e o carimbo caindo (a troca de página borra na própria tela) */
 const BORRAO: Record<'placa' | 'celular' | 'volta', Faixa[]> = {
-  placa: [[PLANO.lembrete - 6, PLANO.lembrete - 1]],
+  placa: [[PLANO.lembrete - 6, PLANO.lembrete - 1, 15]],
   celular: [
     [PLANO.lembrete, PLANO.lembrete + 3, 15],
     [PLANO.lembrete + 4, PLANO.lembrete + 7],
@@ -65,11 +65,16 @@ export const SocioEmDia: React.FC = () => {
         vao={VAO}
         raio={RAIO}
         vaoFinal
+        luzMinimaVerso={0.75}
         frente={(q) => <MundoEmDia recorte={q} />}
-        verso={(_, i) => <AbsoluteFill style={{backgroundColor: MARCA.grade[i]}} />}
+        verso={(_, i) => (
+          <AbsoluteFill style={{backgroundColor: MARCA.grade[i]}}>
+            <LuzDaPlaca raio={RAIO} folga={VAO / 2} />
+          </AbsoluteFill>
+        )}
       />
     );
-  else cena = <Fechamento inicio={FECHA} vao={VAO} raio={RAIO} linkEntra={796} pouso={862} />;
+  else cena = <Fechamento inicio={FECHA} vao={VAO} raio={RAIO} linkEntra={810} pouso={876} />;
   return (
     <AbsoluteFill style={{backgroundColor: COR.fundo}}>
       <Audio src={staticFile('audio/socio-em-dia/final.wav')} />

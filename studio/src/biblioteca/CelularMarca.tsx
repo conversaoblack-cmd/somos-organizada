@@ -122,6 +122,8 @@ function materialTela() {
       manchaC: {value: new THREE.Vector2(0.5, 0.5)},
       revelaR: {value: -1},
       revelaC: {value: new THREE.Vector2(0.5, 0.5)},
+      baixa: {value: new THREE.Vector2(0, 0)},
+      baixaCaixa: {value: new THREE.Vector4(-1, -1, 0, 0)},
     },
     vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
     fragmentShader:
@@ -130,7 +132,7 @@ function materialTela() {
       ' uniform float mistura; uniform float deslize; uniform float clarao; uniform vec3 corClarao; varying vec2 vUv;' +
       ' uniform sampler2D mapaC; uniform float temMapaC; uniform float rolagemC; uniform float fixoC;' +
       ' uniform vec2 centroC; uniform float escalaC; uniform float opacidadeC; uniform float revelaR; uniform vec2 revelaC;' +
-      ' uniform float giroC; uniform vec2 deslocC; uniform vec4 sombraC; uniform float paralaxe; uniform float varreY; uniform float manchaR; uniform vec2 manchaC; uniform float rastro;' +
+      ' uniform float giroC; uniform vec2 deslocC; uniform vec4 sombraC; uniform float paralaxe; uniform float varreY; uniform float manchaR; uniform vec2 manchaC; uniform float rastro; uniform vec2 baixa; uniform vec4 baixaCaixa;' +
       // rolagem da página por baixo do cabeçalho fixo (fração da altura, a partir do topo); além do fim da captura: o fundo
       ' vec3 amostra(sampler2D m, float y, float rol, float fx, float fi){ if (y > fx) y += rol; float alem = y - fi; y = min(y, fi);' +
       '  vec2 uv = y > 1.0 ? vec2(0.01, 0.0005) : vec2(vUv.x, 1.0 - y); vec3 a = texture2D(m, uv).rgb;' +
@@ -145,13 +147,13 @@ function materialTela() {
       '  vec3 c = temMapa > 0.5 ? amostra(mapa, y + deslize * paralaxe, rolagem, fixo, fim) : vazio; float luzB = 0.0;' +
       '  if (temMapaB > 0.5) {' +
       // o obturador: a média de 16 instantes do deslize dentro do quadro (deslocados por pixel, para não virar listras)
-      '   if (deslize > 0.0) { if (rastro > 0.0005) { vec3 soma = vec3(0.0);' +
+      '   if (deslize > 0.0) { if (rastro > 0.0005) { vec3 soma = vec3(0.0); float pesos = 0.0;' +
       '     float ruido = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))));' +
-      '     for (int i = 0; i < 16; i++) { vec3 q = paginas(y, clamp(deslize + rastro * ((float(i) + ruido) / 16.0 - 0.5), 0.0, 1.0)); soma += q * q; }' +
-      '     c = sqrt(soma / 16.0); } else c = paginas(y, deslize); }' +
-      // a faixa de luz que sobe pela tela: abaixo dela já é a tela B
-      '   else if (varreY > -0.5) { if (y > varreY) c = amostra(mapaB, y, rolagemB, fixoB, fimB);' +
-      '    float dv = y - varreY; luzB = (dv > 0.0 ? 0.42 * exp(-dv / 0.05) : 0.5 * exp(dv / 0.012)) + 0.75 * exp(-(dv / 0.0022) * (dv / 0.0022)); }' +
+      '     for (int i = 0; i < 16; i++) { float o = (float(i) + ruido) / 16.0 - 0.5; float w = 1.0 - 1.7 * abs(o); vec3 q = paginas(y, clamp(deslize + 1.25 * rastro * o, 0.0, 1.0)); soma += w * q * q; pesos += w; }' +
+      '     c = sqrt(soma / pesos); } else c = paginas(y, deslize); }' +
+      // o facho que sobe pela tela (largo e macio, luz de refletor: o fio nítido lia "scanner"): abaixo dele já é a tela B
+      '   else if (varreY > -0.5) { c = mix(c, amostra(mapaB, y, rolagemB, fixoB, fimB), smoothstep(varreY - 0.022, varreY + 0.022, y));' +
+      '    float dv = y - varreY; luzB = dv > 0.0 ? 0.42 * exp(-dv / 0.15) : 0.42 * exp(dv / 0.05); }' +
       // a mancha: a tela B se espalha a partir de um ponto (a batida do carimbo), com a borda macia
       '   else if (manchaR > -0.5) { vec2 pm = vec2(vUv.x - manchaC.x, (y - manchaC.y) * 2.1641); float dm = length(pm);' +
       '    float dentroM = smoothstep(manchaR, manchaR - 0.22, dm); c = mix(c, amostra(mapaB, y, rolagemB, fixoB, fimB), dentroM);' +
@@ -166,8 +168,11 @@ function materialTela() {
       '   vec2 q = abs(p) - b + rr; float dist = length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - rr;' +
       '   dentro = step(dist, 0.0) * step(0.001, revelaR);' +
       '   if (temMapaB > 0.5 && dentro > 0.5) c = amostra(mapaB, y, rolagemB, fixoB, fimB);' +
+      // a página de baixo fica apagada enquanto a placa de luz abre (nunca duas telas legíveis no mesmo lugar); a caixa apaga depois
+      '   else { vec2 qb = abs(vec2(vUv.x, y) - baixaCaixa.xy) - baixaCaixa.zw; float naCaixa = step(max(qb.x, qb.y), 0.0);' +
+      '    c = mix(c, vec3(0.027, 0.039, 0.071), mix(baixa.x, baixa.y, naCaixa)); }' +
       '   float fio = exp(-(dist / 0.006) * (dist / 0.006));' +
-      '   float fora = exp(-max(dist, 0.0) / 0.035) * (1.0 - dentro) * 0.55;' +
+      '   float fora = exp(-max(dist, 0.0) / 0.035) * (1.0 - dentro) * 0.36;' +
       // mesa r4: a luz cresce de um ponto, sem banho no QR inteiro antes (lia "piscar"): pequena, a placa de luz é quase
       // toda brilho; ao crescer, o brilho de dentro some e fica o fio na borda
       '   float dentroLuz = dentro * exp(-revelaR / 0.09) * 0.8;' +
@@ -305,7 +310,7 @@ export type CelularMarcaProps = {
    * (fração da LARGURA da tela) em torno de `centro` (px da tela), com um fio de luz `clarao` na borda (com raio 0: um
    * brilho no ponto). Sem branquear a tela. A `camada`, com a revelação ligada, só aparece por dentro dela.
    */
-  revela?: {centro: {x: number; y: number}; raio: number};
+  revela?: {centro: {x: number; y: number}; raio: number; /** quanto a página A apaga (0..1) fora e dentro da `caixa` (px da tela) */ baixa?: {fora: number; dentro: number; caixa: {x0: number; y0: number; x1: number; y1: number}}};
 };
 
 /** O aparelho (objeto da cena). Use dentro de <PalcoMarca>. */
@@ -359,6 +364,10 @@ export const CelularMarca: React.FC<CelularMarcaProps> = ({fonte, posicao = [0, 
   if (mancha) mat.uniforms.manchaC.value.set(mancha.centro.x / TELA_LARGURA_PX, mancha.centro.y / TELA_ALTURA_PX);
   mat.uniforms.revelaR.value = revela ? revela.raio : -1;
   if (revela) mat.uniforms.revelaC.value.set(revela.centro.x / TELA_LARGURA_PX, revela.centro.y / TELA_ALTURA_PX);
+
+  const bx = revela?.baixa;
+  mat.uniforms.baixa.value.set(bx?.fora ?? 0, bx?.dentro ?? 0);
+  if (bx) mat.uniforms.baixaCaixa.value.set((bx.caixa.x0 + bx.caixa.x1) / 2 / TELA_LARGURA_PX, (bx.caixa.y0 + bx.caixa.y1) / 2 / TELA_ALTURA_PX, (bx.caixa.x1 - bx.caixa.x0) / 2 / TELA_LARGURA_PX, (bx.caixa.y1 - bx.caixa.y0) / 2 / TELA_ALTURA_PX);
 
   const zFrente = corpoP / 2 + 0.001;
   const telaCom = (t: THREE.Texture | null, tB: THREE.Texture | null, tC: THREE.Texture | null) => {

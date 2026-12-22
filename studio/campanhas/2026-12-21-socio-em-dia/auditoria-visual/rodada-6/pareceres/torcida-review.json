@@ -1,0 +1,117 @@
+{
+  "avaliador": "torcida-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Refinar mãos e braços do close da placa (quadros 96-205) e trocar o fio de scanner do momento ATIVO (499-519) por luz de refletor. Nada fere a cultura da torcida: não há motivo de veto.",
+  "evidencias_usadas": [
+    "auditoria-visual/rodada-6/pacote.md",
+    "evidencias/sf-20.jpg", "evidencias/sf-118.jpg", "evidencias/sf-172.jpg", "evidencias/sf-262.jpg", "evidencias/sf-348.jpg",
+    "evidencias/sf-380.jpg", "evidencias/sf-438.jpg", "evidencias/sf-472.jpg", "evidencias/sf-512.jpg", "evidencias/sf-548.jpg",
+    "evidencias/sf-590.jpg", "evidencias/sf-612.jpg", "evidencias/sf-672.jpg", "evidencias/sf-760.jpg", "evidencias/sf-842.jpg",
+    "evidencias/folha-peca.jpg", "evidencias/folha-gancho.jpg", "evidencias/folha-virada-celular.jpg",
+    "evidencias/folha-email-carimbo-compra.jpg", "evidencias/folha-pix-ativo.jpg", "evidencias/folha-volta-onda.png",
+    "evidencias/folha-fechamento.jpg", "evidencias/onda.png", "som.json", "qc.json", "sincronia.md",
+    "auditoria/rubrica-visual.md", "auditoria/rubrica.md", "auditoria/criterios-visual.json",
+    "02-direcao-de-arte.md", "03-copy.md", "docs/jurisprudencia-do-dono.md",
+    "campanhas/2026-12-20-socios/referencia-editorial.md", "marca/marca.md", "public/socio-em-dia/telas/LEIA.md",
+    ".claude/skills/somos-direcao-reels/SKILL.md", ".claude/skills/somos-luz-e-acabamento/SKILL.md", "audio/LICENCAS.md",
+    "src/biblioteca/ArquibancadaViva.tsx", "src/biblioteca/Borrao.tsx", "src/biblioteca/CelularMarca.tsx (trecho do material da tela)",
+    "src/composicoes/socio-em-dia/MundoEmDia.tsx", "src/composicoes/socio-em-dia/mundo.ts", "src/composicoes/socio-em-dia/tempos.ts",
+    "src/composicoes/socio-em-dia/Produto.tsx", "src/composicoes/socio-em-dia/SocioEmDia.tsx", "src/composicoes/socio-em-dia/Fechamento.tsx"
+  ],
+  "notas": {
+    "direcao_de_arte": 8.8,
+    "fidelidade_visual": 9.1,
+    "efeitos": 8.7
+  },
+  "justificativa": {
+    "direcao_de_arte": {
+      "natureza": "execucao",
+      "texto": "O mosaico erguido por gente na arquibancada é da cultura da torcida, e a placa que apaga, vira rascunho, vira celular e volta acesa no meio das outras conta 'atrasou / voltou' sem humilhar o sócio. Passa no Q2: não serve para outra marca. A diretoria não aparece como cobradora nem a torcida como problema.",
+      "por_que_nao_e_10": "No plano mais próximo e mais longo com gente (96-205, cerca de 3,6 s), mãos e braços leem como boneco articulado: dedos em cápsula, palma em disco facetado, antebraço liso. E 'Quem cobra é o sistema' cai sobre um celular escuro com a metade de baixo vazia (588-600)."
+    },
+    "fidelidade_visual": {
+      "natureza": "execucao",
+      "texto": "Azul e amarelo da marca, Archivo e amarelo só no fechamento. Verde só no ponto do selo ATIVO, dentro da tela. Torcida fictícia com busca de nome registrada, sem clube, escudo, uniforme ou cântico real. Datas e valores coerentes (19/12/2026, R$ 33,00, 21/01/2027, R$ 120,00 x R$ 150,00). Bateria CC0 registrada em LICENCAS.md.",
+      "por_que_nao_e_10": "O carimbo VENCIDA convive com o selo ATIVO e a validade nova por cerca de meio segundo (508-522), estado que o produto não mostra. Nas quinas altas de várias placas o azul puxa para o lilás (sf-612, sf-672, sf-842)."
+    },
+    "efeitos": {
+      "natureza": "execucao",
+      "texto": "Os efeitos contam a história: a placa falha antes de apagar, o carimbo bate com sombra, a luz nasce no QR, a placa reacende e a onda sai dela. Nada lembra sinalizador, fumaça ou pirotecnia.",
+      "por_que_nao_e_10": "O fio ciano que varre a carteirinha é o clichê de scanner de aplicativo, com a moldura neon do QR logo antes. Há degraus visíveis no borrão da virada (209-210) e estrelinhas de brilho estouradas nas quinas das placas."
+    }
+  },
+  "pontos_fortes": [
+    "Mosaico com gente segurando as placas: a diretoria reconhece a cena, sem caricatura e sem violência.",
+    "O rascunho 'Fala, parceiro… e a mensalidade?' escrito e apagado na própria placa (125-196) mostra o constrangimento de cobrar com respeito ao sócio.",
+    "A placa do sócio volta acesa no meio das outras e a onda nasce dela (606-685): pertencimento, não punição.",
+    "Torcedores sem rosto, escudo ou marca, com tons de pele variados: não há pessoa filmada nem torcida real para autorizar.",
+    "As placas viram as cores do logo no fechamento (687-724): a marca nasce da arquibancada."
+  ],
+  "problemas": [
+    {
+      "descricao": "Mãos e braços de boneco no close da placa: dedos em cápsula separados, palma em disco com facetas visíveis e antebraço liso como pino. O braço do vizinho da direita ainda passa na frente da mão de quem segura a placa herói. É o momento em que a diretoria deveria se ver ali.",
+      "gravidade": "media",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-118 e sf-172; folha-gancho 96-204",
+      "correcao": "ArquibancadaViva.tsx, geometriasDoTorcedor: subir as esferas de 12x9 para 28x20 e os cilindros de 9 para 24 lados; juntar os dedos (passo de 0.0202 para 0.0185, raio de 0.0117 para 0.0122); trocar a palma-bola por cápsula achatada que encoste na base dos dedos, com polegar atrás do cartão; pôr punho de manga (anel de 0,045 de raio por 0,02 de altura) entre punho e mão. Em 88-211, afastar o torcedor da coluna 21, fileira 6, em +0,08 no eixo x para o braço dele não cruzar a mão do herói."
+    },
+    {
+      "descricao": "O momento 'ATIVO' é contado por um fio ciano horizontal que varre a carteirinha, com brilho dos dois lados. Lê como scanner genérico de aplicativo e sai da linguagem de refletor e placa do resto da peça. A moldura neon que abre o QR (466-476) reforça a impressão.",
+      "gravidade": "media",
+      "criterio": "efeitos",
+      "evidencia": "sf-512; folha-pix-ativo 502-512; sf-472",
+      "correcao": "CelularMarca.tsx, linha 154: tirar o núcleo fino (0.75 * exp(-(dv/0.0022)^2) para 0.0) e alargar a luz (0.42 * exp(-dv/0.05) para 0.34 * exp(-dv/0.16); 0.5 * exp(dv/0.012) para 0.30 * exp(dv/0.06)), para ler como facho de refletor subindo. Manter varreDe 499 e varreAte 519. Na moldura do QR, linha 170: brilho de fora de 0.55 para 0.30."
+    },
+    {
+      "descricao": "'Quem cobra é o sistema' é a resposta ao gancho, mas a imagem é um celular quase preto sobre preto, com a metade de baixo da tela vazia, que encolhe e some. O herói do quadro fica sendo só o texto até a placa reacender em 606.",
+      "gravidade": "baixa",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-590; folha-volta-onda 586-600",
+      "correcao": "Produto.tsx: segurar a luz azul atrás do aparelho até a virada (em 'fundo', trocar a saída de viraPlacaDe-12 -> parceira-2 por viraPlacaDe-2 -> parceira-1) e subir o gradiente de 0.34 para 0.50 entre 580 e 596. Manter o contorno azul do 'Preço de sócio liberado' aceso até 592 (saiAviso de recuoDe+10 a recuoDe+22) e não sair antes de o celular recuar."
+    },
+    {
+      "descricao": "Selo ATIVO e validade 21/01/2027 aparecem com o carimbo VENCIDA ainda sobre o nome por cerca de 14 quadros. O gesto se entende, mas quem pausa vê a carteirinha dizer as duas coisas. O LEIA.md das telas registra a intenção contrária: o carimbo sai antes de a cor e o ATIVO voltarem.",
+      "gravidade": "baixa",
+      "criterio": "fidelidade_visual",
+      "evidencia": "sf-512; folha-pix-ativo 508-522",
+      "correcao": "Produto.tsx: começar a descolar o carimbo em 499 com 10 quadros (some em 509) e mover a faixa de luz para varreDe 505 e varreAte 521, de modo que ela chegue ao selo por volta de 512-514, com o carimbo já fora. ATIVO fica limpo em 'voltam' (515). Adiantar descola.wav de 508 para 500; manter encaixe.wav em 519."
+    },
+    {
+      "descricao": "O reflexo branco do verniz sobre o azul deixa o alto de várias placas lilás. O azul é a cor de quem está em dia nesta história, e o violeta já tinha sido retirado da peça.",
+      "gravidade": "baixa",
+      "criterio": "fidelidade_visual",
+      "evidencia": "sf-612 (placas da esquerda e da direita), sf-672 (canto inferior esquerdo), sf-842 (placas atrás do texto)",
+      "correcao": "ArquibancadaViva.tsx, materialPlaca: clearcoat de 0.7 para 0.4 e envMapIntensity de 1 para 0.6. AmbienteNoite: refletores de '#E8EEFF' para '#A9C6FF'. MundoEmDia.tsx: directionalLight de trás de '#DCE6FF' para '#A9C6FF'. Conferir nos stills 612, 672 e 842 que o vermelho do pixel não passa do verde nas placas."
+    },
+    {
+      "descricao": "Degraus de sobreposição na virada da placa: no quadro 210 as bordas aparecem repetidas em camadas, em vez de borrão contínuo.",
+      "gravidade": "baixa",
+      "criterio": "efeitos",
+      "evidencia": "folha-virada-celular 209-210",
+      "correcao": "SocioEmDia.tsx, BORRAO.placa: usar [PLANO.lembrete - 6, PLANO.lembrete - 1, 15], o mesmo número de amostras já usado do outro lado da virada (211-214)."
+    },
+    {
+      "descricao": "Pontos de brilho estourados nas quinas das placas, com aspecto de estrelinha, e um clarão branco na borda da placa da frente. Distraem da placa herói.",
+      "gravidade": "baixa",
+      "criterio": "efeitos",
+      "evidencia": "sf-20 (x 1030 y 685; x 680 y 1515), sf-612 (x 530 y 1272), folha-fechamento 686",
+      "correcao": "ArquibancadaViva.tsx: clearcoatRoughness de 0.24 para 0.42 e, no fragment da placa, limitar a luz refletida das placas que não são o herói a 1.0 antes do bloom. MundoEmDia.tsx: bloom de 0.6 para 0.45."
+    },
+    {
+      "descricao": "Entre as placas da frente, as silhuetas parecem cabeças com duas pontas, como chifres ou orelhas. Fica na faixa coberta pela interface do Reels, mas aparece no vídeo limpo.",
+      "gravidade": "baixa",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-612 (x 110-250 e x 810-960, y 1640-1800); folha-volta-onda 608-646",
+      "correcao": "Entre 601 e 650, baixar essas figuras da fileira da frente em 0,12 ou girar 8 graus em Y até as pontas sumirem atrás das placas; conferir no still 612."
+    }
+  ],
+  "riscos": [
+    "A torcida de exemplo é azul e branca: alguém pode associar a um clube real. O nome e o escudo são fictícios, com busca registrada; o aviso de dados fictícios precisa ir no texto do post (H4).",
+    "'Sistema' é gíria de arquibancada para polícia e Estado. O celular com a tela da torcida resolve o sentido, desde que esteja visível na hora da palavra.",
+    "Comentários podem citar torcida real: moderar, como já previsto na copy.",
+    "O movimento foi inferido das folhas de quadros; não assisti ao vídeo nem ouvi o áudio."
+  ],
+  "argumento_contra_o_proprio_veredito": "O público vê a peça em um celular, em movimento e uma vez só: a mão de boneco fica escura e em volta do texto, o fio de luz dura menos de um segundo e o carimbo saindo com ATIVO embaixo é entendido como 'voltou'. Por essa leitura, os três critérios já estariam em 9 e minhas condições seriam preciosismo de quem olha quadro parado.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

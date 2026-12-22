@@ -1,0 +1,197 @@
+{
+  "avaliador": "motion-review",
+  "veredito": "VETA",
+  "condicao_que_derruba_o_veto": "Pôr o fechamento dentro da zona essencial (src/formatos.json: abaixo de y 840 o limite é x 780). Hoje o texto 'CADASTRE PELO LINK NA BIO' vai de x≈172 a x≈905 em y≈1145–1180: 'NA BIO' cai no trilho de ícones do Reels. Subir logo + frase + botão para acima de y 840 (valores no problema 1).",
+  "evidencias_usadas": [
+    "rodada-6/pacote.md",
+    "evidencias/sf-20.jpg", "evidencias/sf-118.jpg", "evidencias/sf-172.jpg", "evidencias/sf-262.jpg", "evidencias/sf-348.jpg",
+    "evidencias/sf-380.jpg", "evidencias/sf-438.jpg", "evidencias/sf-472.jpg", "evidencias/sf-512.jpg", "evidencias/sf-548.jpg",
+    "evidencias/sf-590.jpg", "evidencias/sf-612.jpg", "evidencias/sf-672.jpg", "evidencias/sf-760.jpg", "evidencias/sf-842.jpg",
+    "evidencias/folha-peca.jpg", "evidencias/folha-gancho.jpg", "evidencias/folha-virada-celular.jpg",
+    "evidencias/folha-email-carimbo-compra.jpg", "evidencias/folha-pix-ativo.jpg",
+    "evidencias/folha-volta-onda.png (o pacote cita .jpg; o arquivo é .png)",
+    "evidencias/folha-fechamento.jpg", "evidencias/onda.png",
+    "rodada-6/som.json", "rodada-6/qc.json", "rodada-6/sincronia.md",
+    "auditoria/rubrica-visual.md", "auditoria/rubrica.md", "auditoria/criterios-visual.json",
+    "02-direcao-de-arte.md", "03-copy.md", "docs/jurisprudencia-do-dono.md",
+    "campanhas/2026-12-20-socios/referencia-editorial.md", "marca/marca.md",
+    ".claude/skills/somos-direcao-reels/SKILL.md", ".claude/skills/somos-luz-e-acabamento/SKILL.md",
+    "public/socio-em-dia/telas/LEIA.md", "src/formatos.json",
+    "docs/decisoes.md (linhas 290–419 e busca por 'zona')",
+    "src/composicoes/socio-em-dia/{SocioEmDia,Produto,Fechamento,MundoEmDia,LegendaFrase}.tsx, frases.ts, tempos.ts, mundo.ts",
+    "src/biblioteca/Borrao.tsx", "src/biblioteca/CelularMarca.tsx (busca)", "src/biblioteca/ArquibancadaViva.tsx (busca)"
+  ],
+  "ressalva_de_independencia": "Não abri nenhum parecer nem resultado.json. Mas o docs/decisoes.md, que o pacote oferece como consulta, resume notas e pedidos das rodadas 1 a 5 desta peça, e eu li esse trecho depois de ver as imagens e antes de fechar as notas. A avaliação não foi 100% cega.",
+  "notas": {
+    "direcao_de_arte": 8.9,
+    "composicao": 8.1,
+    "motion": 8.7,
+    "tres_d": 8.3,
+    "animacao": 8.8,
+    "efeitos": 8.6,
+    "tipografia": 8.3,
+    "mockups": 8.4,
+    "ritmo": 8.6,
+    "fidelidade_visual": 9.0,
+    "tecnica": 8.5
+  },
+  "justificativa": {
+    "direcao_de_arte": {
+      "natureza": "execucao",
+      "texto": "A placa que apaga, vira celular e volta a ser placa é imagem própria; coberto o logo, ainda é a Somos. O gancho (sf-20) e o rascunho na placa (sf-172) são os melhores quadros.",
+      "por_que_nao_e_10": "No clímax da ideia ('Quem cobra é o sistema', 586–600) o mundo some: celular preto sobre preto. Entre 10 e 19 s, a compra e o Pix (sf-380, sf-438) são interface sobre preto, sem rastro da arquibancada."
+    },
+    "composicao": {
+      "natureza": "execucao",
+      "texto": "Um herói por plano quase sempre; frase em cima e produto embaixo sem se cobrirem.",
+      "por_que_nao_e_10": "O botão final sai da zona essencial (até x≈905 contra 780), 'Cobrar parceiro' e 'Pagou no Pix,' começam em y≈248 (limite 270) e o sf-590 tem um aparelho com metade da tela vazia."
+    },
+    "motion": {
+      "natureza": "execucao",
+      "texto": "A virada placa→celular (206–217) tem antecipação, perfil no quadro 211 e assentamento sem quique. Empurrão único no gancho. Corrente para cima mantida nas trocas de página.",
+      "por_que_nao_e_10": "Na volta (597–603) o gesto se perde no preto; na abertura final (650–682) o recuo da câmera e a onda acontecem juntos e a onda não se lê como onda. Movimento entre quadros é inferido das folhas."
+    },
+    "tres_d": {
+      "natureza": "execucao",
+      "texto": "Profundidade com DOF, contraluz nos ombros, placa cinza com luz de cima crível no macro.",
+      "por_que_nao_e_10": "No macro (sf-118, sf-172) as mãos são cápsulas com palma e cabeça facetadas; no sf-612 há marcas escuras nos dedos e pontas nos ombros da frente; no quadro 210 aparece uma mordida escura no topo da placa. O que está aqui é corrigível com o código atual; acima de ~9,3 pediria um modelo 3D de pessoa com malha e pele melhores."
+    },
+    "animacao": {
+      "natureza": "execucao",
+      "texto": "Digitar e apagar o rascunho conta a objeção; o carimbo cai, bate em 343 junto de 'vence' (342) e a cor escorre da batida; o toque no Pix tem chegada, pressão e soltura.",
+      "por_que_nao_e_10": "Na volta, VENCIDA e ATIVO convivem de 508 a ~521 (0,4 s) e o carimbo termina em dissolução sobre o nome (520–524), sem a física que teve na chegada."
+    },
+    "efeitos": {
+      "natureza": "execucao",
+      "texto": "A luz sai do QR e fica dentro da tela, sem flash branco; o contorno âmbar e o azul apontam a prova.",
+      "por_que_nao_e_10": "A linha de varredura (504–512) é clichê de scanner; o borrão da troca de página deixa o texto duplicado em sf-548; há franja rosada do DOF em volta das mãos (sf-20, sf-672)."
+    },
+    "tipografia": {
+      "natureza": "execucao",
+      "texto": "Frase inteira, uma palavra destacada, Archivo, tamanho grande; a cor segue o sentido (dor em branco, solução em azul, torcida em amarelo).",
+      "por_que_nao_e_10": "O texto do botão sai da zona; 'Cadastre' é dita em 707 e só aparece em ~717; no fechamento, as palavras ainda não ditas ficam cinza sobre placas azuis (sf-760)."
+    },
+    "mockups": {
+      "natureza": "execucao",
+      "texto": "Telas reais, grandes e nítidas nos closes: título do e-mail e avisos legíveis (sf-262, sf-380); sem moldura quando a câmera entra.",
+      "por_que_nao_e_10": "O único momento em que o aparelho aparece inteiro (sf-590) é o mais fraco: corpo preto sem recorte de luz, tela vazia abaixo de y≈1150 e texto pequeno."
+    },
+    "ritmo": {
+      "natureza": "hipotese",
+      "texto": "Os gestos caem na voz: apaga em 'atrasou', carimbo em 'vence', ATIVO em torno de 'voltam'. O silêncio de 402 a 426 prepara o resultado.",
+      "por_que_nao_e_10": "'Preço de sócio liberado' fica nítido em ~550, depois de 'hora.' (542), e disputa com a frase seguinte, que entra em 555.",
+      "metrica_que_confirma": "Retenção nos 3 s para o gancho; curva de retenção entre 14 e 20 s para o bloco do Pix; retenção média da peça."
+    },
+    "fidelidade_visual": {
+      "natureza": "execucao",
+      "texto": "Paleta correta, verde só no ponto do ATIVO dentro da tela, logo 2×2 na ordem certa, marca só no fechamento, telas do produto com origem registrada.",
+      "por_que_nao_e_10": "VENCIDA e ATIVO no mesmo quadro (sf-512) é um estado que o produto não tem, e a carteirinha segue VENCIDA por ~1 s depois do QR."
+    },
+    "tecnica": {
+      "natureza": "execucao",
+      "texto": "−14,1 LUFS, −1,5 dBTP, 30 fps, bt709, sem trecho preto nem congelado. A falha crítica do qc.json é só a meia resolução da prévia, declarada no pacote; não pesei.",
+      "por_que_nao_e_10": "Mordida na placa em 209–210, marcas nos dedos em sf-612 e texto duplicado em sf-548. A entrega em 1080×1920 ainda precisa de QC próprio."
+    }
+  },
+  "pontos_fortes": [
+    "Gancho: em 0,5 s (quadro 16) a placa já falha junto de 'atrasou'; em 1,0 s (28–32) há uma única placa cinza no meio do azul. Entende-se no mudo.",
+    "Rascunho digitado e apagado na própria placa (128–196): a objeção virou objeto.",
+    "Virada placa→celular (206–217): costura com objeto que atravessa e peso.",
+    "Carimbo VENCIDA (337–345): queda, batida e cor escorrendo, sincronizados com 'vence'.",
+    "Destaque dos avisos (sf-380): o resto da tela baixa e a prova fica legível."
+  ],
+  "problemas": [
+    {
+      "descricao": "O chamado final está fora da zona essencial. O texto do botão vai até x≈905 e as frases até x≈930 ('torcida') e ≈848 ('temporada.'), abaixo de y 840, onde o limite é x 780.",
+      "gravidade": "alta",
+      "criterio": "composicao",
+      "evidencia": "sf-842 e sf-760; src/formatos.json (inferior: 120,840,780,1250); Fechamento.tsx linhas 15 e 94; frases.ts linhas 22–23",
+      "correcao": "Subir o conjunto para a faixa y 270–840, onde vale x 120–960: LOGO {x:128, y:300, tamanho:160}, nome a 82 px (termina em x≈928), as duas frases do cta com y 595, botão com top 786 (ocupa y≈734–838, x≈122–958) e `sobe` = 0. A arquibancada acesa passa a ocupar a metade de baixo. Conferir com o contorno da zona nos quadros 760 e 842."
+    },
+    {
+      "descricao": "Em 'Quem cobra é o sistema.' o herói apaga. O aparelho é preto sobre fundo quase preto, tem metade da tela vazia e, de 599 a 601, sobra só a frase no quadro.",
+      "gravidade": "media",
+      "criterio": "mockups",
+      "evidencia": "sf-590; folha-volta-onda.png 586–601; Produto.tsx linhas 326 e 354",
+      "correcao": "Manter a luz azul atrás do aparelho até o perfil: `fundo` sair de viraPlacaDe+6 a parceira, com piso 0,5, em vez de viraPlacaDe-12 a parceira-2. Levar a tela ao azul da placa (#2E6BFF) de 592 a 600 e tirar a queda de brilho (`brilhoTela` 1 nessa virada). Acrescentar um recorte azul de trás na borda do aparelho e baixar o ponto de corte da página para preencher a tela até perto da base com conteúdo real."
+    },
+    {
+      "descricao": "O 3D não segura o macro: palma e cabeça facetadas, dedos em cápsula, marcas escuras nos dedos e pontas nos ombros da frente.",
+      "gravidade": "media",
+      "criterio": "tres_d",
+      "evidencia": "sf-118 (mão direita, x≈990 y≈1370; cabeça, x≈950 y≈1220), sf-172, sf-612 (x≈390 e 690, y≈1198; x≈105 e 955, y≈1650)",
+      "correcao": "ArquibancadaViva.tsx linhas 54 e 60: malha própria para o herói e os vizinhos com cilindro de 9 para 24 lados e esfera de 12×9 para 32×24. Afastar os dedos ~0,004 da face da placa para tirar a interseção, e fundir ombro e tronco. Conferir em still nos quadros 118, 172 e 612."
+    },
+    {
+      "descricao": "Uma mordida escura aparece no topo da placa durante a virada. Parece a cabeça do torcedor atravessando a placa que gira (hipótese, não conferi na cena).",
+      "gravidade": "media",
+      "criterio": "tecnica",
+      "evidencia": "folha-virada-celular.jpg, quadros 209 e 210",
+      "correcao": "Esconder a cabeça do torcedor herói de 206 a 211 ou recuá-la ~0,15 em z enquanto a placa gira. Se não for a cabeça, isolar os objetos do herói em still no quadro 210."
+    },
+    {
+      "descricao": "'Cadastre' é falada em 707 e só aparece em ~717, enquanto 4 placas lisas ocupam o quadro inteiro sem texto (704–709).",
+      "gravidade": "media",
+      "criterio": "tipografia",
+      "evidencia": "folha-fechamento.jpg 704–717; sincronia.md (cta-0); frases.ts linha 22 (de: 720)",
+      "correcao": "Encurtar a assinatura para as placas começarem a encolher em ~700 (VIRADA de 12 para 9) e pousarem em ~716; frase com de: 710. A palavra acende no máximo 3 quadros depois da voz."
+    },
+    {
+      "descricao": "A prova do desconto chega atrasada: 'Preço de sócio liberado' só fica nítido em ~550, a frase 'voltam na hora.' some em 549–555 e 'Quem cobra' entra por cima da leitura.",
+      "gravidade": "media",
+      "criterio": "ritmo",
+      "evidencia": "folha-pix-ativo.jpg 538–560; sf-548; tempos.ts (compraVoltaDe 537, compraVoltaAte 550)",
+      "correcao": "Subir a página de 528 a 539, com 'na hora.' (523–542), e acender o contorno em 540. Para o ATIVO não perder tempo, antecipar a faixa de luz de 499 para 490."
+    },
+    {
+      "descricao": "VENCIDA e ATIVO aparecem juntos por ~0,4 s, e o carimbo acaba em dissolução em cima do nome.",
+      "gravidade": "media",
+      "criterio": "animacao",
+      "evidencia": "sf-512; folha-pix-ativo.jpg 508–524",
+      "correcao": "O carimbo descola antes: começa 6 quadros antes de a faixa chegar ao selo e sai em 9 quadros para cima e para fora (y −260, giro 14°), opaco até passar do avatar. O selo só troca para ATIVO quando o carimbo já saiu de cima do nome."
+    },
+    {
+      "descricao": "A onda não se lê: o recuo da câmera cobre a crista e as placas clareiam quase juntas.",
+      "gravidade": "media",
+      "criterio": "motion",
+      "evidencia": "folha-volta-onda.png 650–682; sf-672; mundo.ts linhas 28–29 e 159",
+      "correcao": "Abrir a câmera antes (632–654) e segurar; soltar a onda em 654 com CRISTA_BRILHO de 1,35 para 1,7 e DEPOIS_DA_ONDA de 0,8 para 0,65, para a crista ter contraste contra o que já passou."
+    },
+    {
+      "descricao": "As frases de 3 linhas começam acima da zona essencial.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-172, sf-472 e sf-512: topo das letras em y≈248 (limite 270)",
+      "correcao": "frases.ts: 'Cobrar parceiro' de y 375 para 399, com PLACA_ACIMA de −120 para −150 para não encostar na placa; 'Pagou no Pix,' de y 380 para 403."
+    },
+    {
+      "descricao": "O texto da interface aparece duplicado nos últimos quadros da troca de página.",
+      "gravidade": "baixa",
+      "criterio": "efeitos",
+      "evidencia": "sf-548; folha-email-carimbo-compra.jpg 370–372",
+      "correcao": "CelularMarca.tsx linha 150: peso triangular nas 16 amostras, no lugar do peso igual, e `rastro` = 0 nos 3 últimos quadros da troca."
+    },
+    {
+      "descricao": "A luz abre a carteirinha por cima do botão 'Copiar código Pix' com nome e escudo cortados: por ~8 quadros são duas telas no mesmo lugar.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-472; folha-pix-ativo.jpg 466–474",
+      "correcao": "Baixar a tela do Pix a 15% de 464 a 476 (hoje ela volta a acender em 468) e abrir a luz em 8 quadros, não em 17."
+    },
+    {
+      "descricao": "As palavras ainda não ditas ficam cinza sujo sobre as placas azuis no fechamento.",
+      "gravidade": "baixa",
+      "criterio": "tipografia",
+      "evidencia": "sf-760 ('da temporada.')",
+      "correcao": "FANTASMA 0 no bloco cta, ou fundo atrás da frase a brightness 0,25 até a frase acender inteira."
+    }
+  ],
+  "riscos": [
+    "A trilha quase não existe sob a voz: margem de 14,6 a 32,8 dB (som.json; mínimo pedido 8 dB) e música a −46 LUFS no gancho. A direção pede a batucada cheia ali. Não entra na nota porque som não é critério desta rodada.",
+    "Entre 14 e 20 s há toque, QR, luz, carteirinha, faixa, ATIVO e compra: é o trecho com maior risco de perda no mudo.",
+    "Avaliei por quadros: suavidade, tremulação e o borrão em movimento precisam ser vistos no vídeo em 1080×1920."
+  ],
+  "argumento_contra_o_proprio_veredito": "O veto se apoia no limite conservador do estúdio. O docs/decisoes.md registra que a peça Sócios foi publicada pelo dono com o mesmo botão 'CADASTRE PELO LINK NA BIO', e o fechamento desta segue a mesma gramática. O texto que passa de x 780 pode continuar legível no aparelho, a ação também é dita na legenda do post, e nenhum outro defeito impede publicar. Quem aceitar esse precedente tem motivo para trocar o veto por APROVA COM CONDIÇÃO.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

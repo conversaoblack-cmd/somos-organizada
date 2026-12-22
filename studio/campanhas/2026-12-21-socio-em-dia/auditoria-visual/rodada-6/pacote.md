@@ -29,7 +29,7 @@ Em `studio/campanhas/2026-12-21-socio-em-dia/auditoria-visual/rodada-6/`:
 | `evidencias/folha-virada-celular.jpg` | quadro a quadro: a placa vira o celular (200–230) |
 | `evidencias/folha-email-carimbo-compra.jpg` | a cada 3 quadros (284–376), com o carimbo quadro a quadro |
 | `evidencias/folha-pix-ativo.jpg` | a cada 2 quadros (430–560): toque → QR → luz → ATIVO → compra |
-| `evidencias/folha-volta-onda.jpg` | a volta para a placa quadro a quadro (570–616) e a onda (618–685) |
+| `evidencias/folha-volta-onda.png` | a volta para a placa quadro a quadro (570–616) e a onda (618–685) |
 | `evidencias/folha-fechamento.jpg` | a virada para a marca quadro a quadro (684–722) e o fim (724–871) |
 | `evidencias/onda.png` | forma de onda do áudio |
 | `som.json` | medição do som: volume, picos, distância da voz para música e efeitos |

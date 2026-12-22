@@ -1,0 +1,147 @@
+{
+  "avaliador": "produto-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Corrigir o celular com a metade de baixo vazia em \"Quem cobra é o sistema\" (f584–598), antecipar a prova \"Preço de sócio liberado\" para dentro da fala \"voltam na hora\" e encurtar o tempo em que a carteirinha segue VENCIDA depois do Pix.",
+  "evidencias_usadas": [
+    "pacote.md",
+    "sincronia.md",
+    "qc.json",
+    "som.json",
+    "evidencias/sf-20.jpg",
+    "evidencias/sf-118.jpg",
+    "evidencias/sf-172.jpg",
+    "evidencias/sf-262.jpg",
+    "evidencias/sf-348.jpg",
+    "evidencias/sf-380.jpg",
+    "evidencias/sf-438.jpg",
+    "evidencias/sf-472.jpg",
+    "evidencias/sf-512.jpg",
+    "evidencias/sf-548.jpg",
+    "evidencias/sf-590.jpg",
+    "evidencias/sf-612.jpg",
+    "evidencias/sf-672.jpg",
+    "evidencias/sf-760.jpg",
+    "evidencias/sf-842.jpg",
+    "evidencias/folha-peca.jpg",
+    "evidencias/folha-gancho.jpg",
+    "evidencias/folha-virada-celular.jpg",
+    "evidencias/folha-email-carimbo-compra.jpg",
+    "evidencias/folha-pix-ativo.jpg",
+    "evidencias/folha-volta-onda.png",
+    "evidencias/folha-fechamento.jpg",
+    "studio/auditoria/rubrica-visual.md",
+    "studio/auditoria/rubrica.md",
+    "studio/auditoria/criterios-visual.json",
+    "studio/campanhas/2026-12-21-socio-em-dia/02-direcao-de-arte.md",
+    "studio/campanhas/2026-12-21-socio-em-dia/03-copy.md",
+    "studio/campanhas/2026-12-20-socios/referencia-editorial.md",
+    "studio/docs/jurisprudencia-do-dono.md",
+    "studio/docs/dividas-do-produto.md",
+    "studio/marca/marca.md",
+    "studio/conhecimento/verdade-do-produto.md",
+    "studio/public/socio-em-dia/telas/LEIA.md",
+    "studio/public/socio-em-dia/telas/email-renovacao-hoje.png",
+    "studio/public/socio-em-dia/telas/carteirinha-vencida.png",
+    "studio/public/socio-em-dia/telas/carteirinha-voltou.png",
+    "studio/public/socio-em-dia/telas/mensalidade-vencida.png",
+    "studio/public/socio-em-dia/telas/pix-mensalidade.png",
+    "studio/public/socio-em-dia/telas/ingresso-nao-esta-em-dia.png",
+    "studio/public/socio-em-dia/telas/ingresso-preco-liberado.png",
+    "studio/src/composicoes/socio-em-dia/Produto.tsx",
+    "studio/src/composicoes/socio-em-dia/telas.ts",
+    "studio/src/composicoes/socio-em-dia/tempos.ts",
+    "studio/src/composicoes/socio-em-dia/MundoEmDia.tsx",
+    "web/src/modulos/conta/Assinatura.tsx (linhas 205-264)",
+    "functions/src/api/agendados.ts (linhas 100-167)",
+    "buscas por texto: web/src/modulos (rótulos do Pix e do aviso da compra), functions/src (cobrancaAbertaId), functions/src/config.ts (prazos), studio/src/biblioteca/CelularMarca.tsx"
+  ],
+  "notas": {
+    "mockups": 8.5,
+    "animacao": 8.6,
+    "fidelidade_visual": 8.8
+  },
+  "justificativa": {
+    "mockups": {
+      "natureza": "execucao",
+      "texto": "Conferi as telas do quadro contra os prints: e-mail, carteirinha, aba Mensalidade, Pix e as duas compras são o produto, com os textos reais. São grandes e nítidas nos planos de leitura (título do e-mail e avisos com corpo de cerca de 40 px ou mais no quadro). A chegada do aparelho no e-mail (f215–245) é crível.",
+      "por_que_nao_e_10": "No único plano em que o celular aparece inteiro no escuro (f584–598, sf-590), metade da tela está vazia, porque a página foi cortada em y 1300, e o corpo preto quase some no fundo. O contorno desenhado sobre o aviso não coincide com a borda real (sf-380) e o card da mensalidade encosta nas duas bordas do quadro (sf-438)."
+    },
+    "animacao": {
+      "natureza": "execucao",
+      "texto": "Os gestos contam o caminho do produto: digita e apaga o rascunho, carimbo que cai em \"vence\", toque no botão certo, Pix que sobe, faixa de luz que troca o estado, página que sobe para a compra. Quase tudo cai na palavra da voz.",
+      "por_que_nao_e_10": "A prova do desconto só fica legível por volta do f550, depois de \"na hora.\" (termina em 542), e é lida sob a frase seguinte. A carteirinha fica parada em VENCIDA por mais de 0,7 s depois do Pix. A placa aparece com uma mordida preta na virada (f209–210) e o dedo cobre \"no Pix\" no botão."
+    },
+    "fidelidade_visual": {
+      "natureza": "execucao",
+      "texto": "Nada incomunicável aparece: sem preço de plano da plataforma, sem portaria offline, sem lista de benefícios, sem faixa de teste, sem clube real. O verde só existe no ponto do selo ATIVO, dentro da tela. Paleta, Archivo e logo estão corretos. Datas e valores fecham entre as telas (19/12/2026, 21/01/2027, R$ 33,00, R$ 120,00 e R$ 150,00).",
+      "por_que_nao_e_10": "Depois de \"Pagou no Pix\" a tela mostra VENCIDA por cerca de 1,4 s (f466–508), e em seguida o carimbo VENCIDA convive com ATIVO e 21/01/2027 por cerca de 14 quadros (f508–522, sf-512). O produto não mostra esse estado e ele enfraquece \"na hora\". Há também uma pequena incoerência de estado entre o e-mail e o botão do Pix."
+    }
+  },
+  "pontos_fortes": [
+    "Telas conferidas uma a uma contra os prints: rótulos, valores e datas batem.",
+    "O e-mail real com o remetente e \"Bruno, sua mensalidade vence hoje\" prova \"O lembrete vai sozinho\" sem explicação (sf-262).",
+    "O carimbo VENCIDA cai em cima de \"vence\" (batida em f343, palavra em 342) e muda a cor e o selo da carteirinha, como no produto (sf-348).",
+    "\"Sua associação não está em dia\" com os preços de sócio e público à vista prova que o desconto pausou (sf-380).",
+    "O fechamento tem uma ação só, verdadeira: cadastrar pelo link na bio, com a garantia \"Você só paga quando estiver no ar\" (sf-842)."
+  ],
+  "problemas": [
+    {
+      "descricao": "Celular inteiro com a metade de baixo da tela vazia e o corpo quase invisível no fundo, justo em \"Quem cobra é o sistema\". No produto essa página continua com o resumo, o Total R$ 132,00 e o botão Continuar.",
+      "gravidade": "media",
+      "criterio": "mockups",
+      "evidencia": "sf-590.jpg; folha-volta-onda.png f584–598; comparado com ingresso-preco-liberado.png; telas.ts compraLiberada fim: 1300",
+      "correcao": "telas.ts: compraLiberada com fim 2300 em vez de 1300 (mostra Total e Continuar e para antes do rodapé, que começa em y 2355). Produto.tsx, variável `fundo`: começar a apagar a luz azul em M.viraPlacaDe (589), não em M.viraPlacaDe - 12 (577), para o contorno do aparelho aparecer contra a luz em f584–592."
+    },
+    {
+      "descricao": "A prova de que o desconto voltou chega depois da fala: a página só começa a subir em f537, ainda está borrada em f548 e o aviso é lido já sob \"Quem cobra\" (f555).",
+      "gravidade": "media",
+      "criterio": "animacao",
+      "evidencia": "sf-548.jpg; folha-pix-ativo.jpg f538–560; sincronia.md: \"voltam\" 515–523, \"hora.\" 530–542",
+      "correcao": "tempos.ts: compraVoltaDe 537 -> 529, compraVoltaAte 550 -> 541, avisoVoltaDe 549 -> 540, junto com a antecipação da faixa de luz (próximo item) para o ATIVO limpo continuar legível antes da troca. Mover os sons pagina4 (537 -> 529) e encaixe (551 -> 542)."
+    },
+    {
+      "descricao": "Depois do Pix a carteirinha segue VENCIDA por cerca de 1,4 s, e o carimbo VENCIDA fica opaco sobre o selo ATIVO e a data 21/01/2027. Quem vê no mudo pode ler \"pagou e continua vencida\".",
+      "gravidade": "media",
+      "criterio": "fidelidade_visual",
+      "evidencia": "folha-pix-ativo.jpg f466–522; sf-472.jpg; sf-512.jpg",
+      "correcao": "tempos.ts: varreDe 499 -> 490 e varreAte 519 -> 508. Produto.tsx: PASSA_NO_CARIMBO disparar em PONTO.carimbo.y + 260 em vez de + 60, duração do descolamento 16 -> 11 quadros e opacidade saindo em [0.4, 0.85] em vez de [0.6, 1]. Meta: carimbo fora do cartão até cerca de f510 e ATIVO limpo em \"voltam\" (515). Mover junto os sons varre, descola e encaixe."
+    },
+    {
+      "descricao": "Na virada da placa para o celular aparece um recorte preto em meia-lua no alto da placa: a leitura é de uma cabeça atravessando a placa quando ela tomba.",
+      "gravidade": "baixa",
+      "criterio": "animacao",
+      "evidencia": "folha-virada-celular.jpg f209 e f210 (a causa é inferida da imagem; não abri o código da figura)",
+      "correcao": "Esconder a cabeça e o tronco da figura que segura a placa herói entre f207 e f211, ou trazer a placa cerca de 0,4 unidade para a câmera durante o giro, para a borda de cima não cruzar o corpo."
+    },
+    {
+      "descricao": "O contorno âmbar desenhado sobre o aviso não coincide com a borda real: aparecem duas linhas com vão preto nos cantos, como se fosse um retângulo colado sobre a tela.",
+      "gravidade": "baixa",
+      "criterio": "mockups",
+      "evidencia": "sf-380.jpg, cantos da caixa em y 930 e y 1220; Produto.tsx Destaque (raio 38, folga 6); o aviso liberado usa rounded-2xl = 48 px na captura 3x (CheckoutIngresso.tsx:344)",
+      "correcao": "Destaque: raio 48 e folga 0 nas caixas dos dois avisos (manter o do QR), para o brilho nascer em cima da borda do próprio produto."
+    },
+    {
+      "descricao": "O dedo cobre \"no Pix\", a parte do botão que a voz está dizendo, e o card encosta nas duas bordas do quadro.",
+      "gravidade": "baixa",
+      "criterio": "animacao",
+      "evidencia": "sf-438.jpg; folha-pix-ativo.jpg f430–440",
+      "correcao": "Criar PONTO.toquePix = {x: 970, y: 945} só para o ToqueDedo (a câmera continua em PONTO.botaoPix), à direita do texto e dentro do botão. Enquadre NO_AVISO de 0.96 -> 1.0 para 0.90 -> 0.94, deixando respiro lateral no card."
+    },
+    {
+      "descricao": "O e-mail mostrado diz que o Pix da mensalidade \"ainda está em aberto\". Com essa cobrança aberta, a aba Mensalidade mostraria \"Ver meu Pix em aberto\", não \"Pagar no Pix · R$ 33,00\". O botão existe, mas no estado sem cobrança aberta.",
+      "gravidade": "baixa",
+      "criterio": "fidelidade_visual",
+      "evidencia": "sf-262.jpg e sf-438.jpg; Assinatura.tsx:242; agendados.ts:135-141; config.ts:42-43 (cobrança criada 5 dias antes, expira em 7)",
+      "correcao": "Não bloqueia: o botão e a ação são reais. Registrar a escolha no LEIA.md das telas. Se houver nova captura, gravar a aba com a cobrança aberta e tocar em \"Ver meu Pix em aberto\", que leva ao mesmo QR."
+    }
+  ],
+  "riscos": [
+    "Movimento entre quadros foi inferido das folhas; não assisti ao vídeo.",
+    "As folhas estão em meia resolução; a nitidez final do texto da interface precisa ser conferida no render 1080×1920.",
+    "Antecipar a faixa de luz e a página da compra mexe em som e sincronia: conferir de novo se ATIVO fica legível por pelo menos 0,4 s sem o carimbo.",
+    "Com fim em 2300, o resumo do pedido passa a aparecer escurecido abaixo do aviso em f541–570: conferir se não disputa a leitura com \"Preço de sócio liberado\"."
+  ],
+  "argumento_contra": "Contra a condição: as telas são reais, os valores fecham e o plano do celular vazio dura meio segundo, em movimento, com o olho na palavra \"sistema.\"; a VENCIDA depois do Pix é a preparação do antes e depois, e o público entende a virada. Por essa leitura a peça já estaria em 9. Mantenho porque o celular vazio é o retrato do \"sistema\" na frase-chave da peça, e porque a prova do desconto chega fora da frase que a promete.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

@@ -1,0 +1,154 @@
+{
+  "avaliador": "marketing-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Corrigir a tela vazia e escura em \"Quem cobra é o sistema.\" (580-601), antecipar a volta para ATIVO (o resultado limpo dura só ~0,5 s) e dar peso de botão à chamada final.",
+  "evidencias_usadas": [
+    "pacote.md",
+    "evidencias/folha-peca.jpg",
+    "evidencias/folha-gancho.jpg",
+    "evidencias/folha-virada-celular.jpg",
+    "evidencias/folha-email-carimbo-compra.jpg",
+    "evidencias/folha-pix-ativo.jpg",
+    "evidencias/folha-volta-onda.png",
+    "evidencias/folha-fechamento.jpg",
+    "evidencias/onda.png",
+    "evidencias/sf-20.jpg",
+    "evidencias/sf-118.jpg",
+    "evidencias/sf-172.jpg",
+    "evidencias/sf-262.jpg",
+    "evidencias/sf-348.jpg",
+    "evidencias/sf-380.jpg",
+    "evidencias/sf-438.jpg",
+    "evidencias/sf-472.jpg",
+    "evidencias/sf-512.jpg",
+    "evidencias/sf-548.jpg",
+    "evidencias/sf-590.jpg",
+    "evidencias/sf-612.jpg",
+    "evidencias/sf-672.jpg",
+    "evidencias/sf-760.jpg",
+    "evidencias/sf-842.jpg",
+    "sincronia.md",
+    "som.json",
+    "qc.json",
+    "auditoria/rubrica-visual.md",
+    "auditoria/rubrica.md",
+    "auditoria/criterios-visual.json",
+    "02-direcao-de-arte.md",
+    "03-copy.md",
+    "docs/jurisprudencia-do-dono.md",
+    "campanhas/2026-12-20-socios/referencia-editorial.md",
+    "marca/marca.md",
+    "conhecimento/verdade-do-produto.md",
+    ".claude/skills/somos-direcao-reels/SKILL.md",
+    ".claude/skills/somos-luz-e-acabamento/SKILL.md",
+    "public/socio-em-dia/telas/LEIA.md",
+    "public/socio-em-dia/telas/ingresso-preco-liberado.png",
+    "src/composicoes/socio-em-dia/tempos.ts",
+    "src/composicoes/socio-em-dia/Fechamento.tsx",
+    "src/composicoes/socio-em-dia/Produto.tsx (linhas 180-269 e busca)",
+    "src/composicoes/socio-em-dia/telas.ts (só pela busca)"
+  ],
+  "notas": {
+    "direcao_de_arte": 9.1,
+    "composicao": 8.7,
+    "tipografia": 8.8,
+    "ritmo": 8.7,
+    "mockups": 8.6
+  },
+  "justificativa": {
+    "direcao_de_arte": {
+      "natureza": "execucao",
+      "texto": "Uma ideia só, contada com objeto próprio: a placa que apaga vira rascunho, vira celular, volta a ser placa e reacende no meio da torcida. Cobrindo o logo, não serve para outro aplicativo de cobrança. Passa em Q2.",
+      "por_que_nao_e_10": "No fechamento as 4 placas viram retângulos chapados, sem matéria nem luz (696-711): o trecho mais genérico da peça é justamente a chegada da marca. As mãos de cápsula ficam simples de perto (118, 172)."
+    },
+    "composicao": {
+      "natureza": "execucao",
+      "texto": "Um herói claro em quase todo quadro, frase sempre em cima e prova embaixo, avisos isolados por luz (380, 560). Gancho e onda têm profundidade e hierarquia.",
+      "por_que_nao_e_10": "No quadro da virada comercial (588-600) o herói é um celular pequeno, escuro e com um terço da tela vazio, seguido de ~3 quadros quase pretos. No fim, as placas acendem atrás da garantia e disputam com o texto (842)."
+    },
+    "tipografia": {
+      "natureza": "execucao",
+      "texto": "Frase inteira com uma palavra destacada, Archivo, entrada com a voz, contraste alto e boa quebra de linha. Lê-se no mudo.",
+      "por_que_nao_e_10": "A chamada \"CADASTRE PELO LINK NA BIO\" é o menor texto do fechamento (44 px) e está só com contorno, abaixo de \"no ar.\" em amarelo e muito maior. É a única instrução que gera cadastro e nem é falada pela voz."
+    },
+    "ritmo": {
+      "natureza": "hipotese",
+      "texto": "A dor chega no primeiro segundo, o carimbo bate em \"vence\" e há respiro real antes de \"Pagou\". Os planos seguem a fala sem corrida no gancho nem no e-mail.",
+      "por_que_nao_e_10": "Depois do Pix, a carteirinha ainda VENCIDA fica de 476 a ~522 (~1,5 s) e a carteirinha limpa, ATIVO, só de 524 a 537 (~0,45 s). O problema dura três vezes mais que o resultado que vende.",
+      "metrica_que_confirma": "Retenção média e curva entre 14 e 20 s: queda antes de 18 s derruba a nota. Retenção nos 3 s confirma o gancho; cliques no link da bio e cadastros no período confirmam o fechamento."
+    },
+    "mockups": {
+      "natureza": "execucao",
+      "texto": "Telas reais, grandes e nítidas nos momentos de prova: e-mail (262), carteirinha (348), aviso (380) e botão do Pix (438) com texto principal acima de 40 px. O celular do e-mail tem volume e borda críveis.",
+      "por_que_nao_e_10": "A única vez que o aparelho aparece inteiro (590) mostra uma tela interrompida: a página some depois de \"Quantidade\" e sobram ~500 px de preto dentro do vidro. O print real tem total e botão \"Continuar\" ali. A borda do aparelho quase não se separa do fundo."
+    }
+  },
+  "pontos_fortes": [
+    "Gancho visual contável: uma placa apaga entre as azuis exatamente sobre \"atrasou\" (20-32).",
+    "O rascunho \"Fala, parceiro… e a mensalidade?\" digitado e apagado na própria placa mostra o constrangimento sem humilhar o sócio e sem imitar aplicativo de terceiro.",
+    "A placa vira o celular e o celular vira a placa (206-216 e 597-606): a transição carrega o argumento.",
+    "O carimbo VENCIDA batendo em \"vence\" (343) é entendido no mudo.",
+    "Avisos do produto isolados por luz, com o resto da tela rebaixado (380, 560): a prova é lida sem seta nem lupa.",
+    "Sem preço de plano da plataforma na peça; os valores visíveis são os da torcida, nas telas do sócio."
+  ],
+  "problemas": [
+    {
+      "descricao": "Em \"Quem cobra é o sistema.\", a resposta ao gancho, o celular mostra uma tela cortada: abaixo de \"Quantidade\" há ~500 px de preto. Parece aplicativo quebrado ou inacabado bem na frase que vende o sistema.",
+      "gravidade": "media",
+      "criterio": "mockups",
+      "evidencia": "sf-590.jpg (y ~1150 a 1640); folha-volta-onda.png 584-597; telas.ts:35 (`fim: 1300`)",
+      "correcao": "Em telas.ts, `compraLiberada.fim`: 1300 -> 2100. O print real tem o resumo com \"Total R$ 132,00\" e o botão azul \"Continuar\" até y ~2015, e o rodapé só começa em ~2350, então a marca continua fora. Se o resumo incomodar no macro (548-570), usar 1300 até o quadro 572 e abrir para 2100 entre 572 e 582, com o recuo."
+    },
+    {
+      "descricao": "O mesmo momento é o mais escuro da peça: celular preto sobre fundo quase preto, encolhendo, e 599-601 praticamente sem imagem enquanto \"sistema.\" está em destaque.",
+      "gravidade": "media",
+      "criterio": "composicao",
+      "evidencia": "folha-volta-onda.png 588-601; folha-peca.jpg 588 e 600; sf-590.jpg",
+      "correcao": "Entre 580 e 598, subir a luz azul atrás do aparelho (FundoProduto: alfa central de 0,34 para ~0,55) e a luz de recorte da borda em ~1,8x, para a silhueta separar do fundo. Manter a tela acesa até 599 (hoje ela escurece desde 597) e antecipar `reacende` de 606 para 603, para o escuro durar no máximo 1 quadro."
+    },
+    {
+      "descricao": "O resultado passa rápido demais: a carteirinha ATIVO sem carimbo fica limpa ~14 quadros, contra ~46 quadros ainda VENCIDA depois de o Pix ter sido pago. Quem vê sem som pode guardar \"pagou e continua vencida\".",
+      "gravidade": "media",
+      "criterio": "ritmo",
+      "evidencia": "folha-pix-ativo.jpg 476-522 (VENCIDA) e 524-537 (ATIVO limpo); tempos.ts `varreDe: 499`, `varreAte: 519`",
+      "correcao": "Em tempos.ts, `varreDe` 499 -> 490 e `varreAte` 519 -> 510. O carimbo passa a sumir por volta de 515, junto com \"voltam\" (515), e o ATIVO limpo fica até 537 (~22 quadros, 0,73 s). Mover junto os sons: varre 490, descola 499, encaixe 510."
+    },
+    {
+      "descricao": "A chamada para ação é o elemento mais fraco do fechamento: 44 px, só contorno, menor que a garantia e que o nome. O amarelo do contorno também foge da marca, em que botão e CTA são azuis.",
+      "gravidade": "media",
+      "criterio": "tipografia",
+      "evidencia": "sf-842.jpg (y 1110-1215); folha-fechamento.jpg 801-871; Fechamento.tsx linhas 90-110; marca.md (azul = botão, CTA)",
+      "correcao": "Em Fechamento.tsx, preencher o botão com #2E6BFF e texto #F1F4FA, sem contorno amarelo, `fontSize` 44 -> 50, `letterSpacing` 0.06em -> 0.01em, `padding` 26px 36px (largura estimada ~850 px, conferir no still). Fica igual ao \"Pagar no Pix\" já tocado na peça. Trocar o acender em \"no ar.\" por um clarear do próprio azul (até +12%)."
+    },
+    {
+      "descricao": "Em \"no ar.\" a arquibancada acende atrás do texto, e as bordas claras das placas cruzam \"Você só paga quando\" e o botão no momento em que devem ser lidos (H2).",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-842.jpg; folha-fechamento.jpg 836-857",
+      "correcao": "Manter a onda só fora do bloco de texto: véu radial rgba(7,10,18,0.55) centrado em (540, 980), ~980x620 px, com borda suave, entre o mundo e o texto; ou baixar o ganho de `brightness` de 0,22 para 0,12."
+    },
+    {
+      "descricao": "As 4 placas do fechamento são retângulos de cor chapada em tela cheia, sem a luz, a borda e a espessura das placas da arquibancada. A assinatura perde o mundo que a peça construiu.",
+      "gravidade": "baixa",
+      "criterio": "direcao_de_arte",
+      "evidencia": "folha-fechamento.jpg 696-711",
+      "correcao": "Sobre cada placa, aplicar gradiente vertical de luz (branco 14% no topo a preto 16% na base) e borda superior clara de 3 px, com opacidade 1 até 711 e 0 em 722, para o logo pousar na cor exata da marca."
+    },
+    {
+      "descricao": "Na passagem do QR para a carteirinha, o cartão cobre o botão \"Copiar código Pix\" com o texto cortado ao meio e o nome \"BRUNO ALMEIDA\" cortado nas laterais; por alguns quadros há três assuntos no mesmo ponto.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-472.jpg; folha-pix-ativo.jpg 466-474",
+      "correcao": "Manter a página do Pix rebaixada durante a abertura: a folha mostra o botão voltando a acender de 466 a 474 depois de apagar em 460-464. Segurar o escurecimento em ~25% de luz de 464 até 476."
+    }
+  ],
+  "riscos": [
+    "A instrução \"link na bio\" só existe no botão, por ~2,3 s; quem apenas ouve não recebe o caminho. A copy está aprovada, então o peso visual do botão precisa compensar.",
+    "Trecho de produto longo (~7 a 19 s) com quatro subidas de página parecidas (287, 363, 439, 537): ponto provável de queda de retenção.",
+    "Fora da minha competência: som.json mostra a música 15 a 33 dB abaixo da voz (gancho a -46 LUFS). No celular ela tende a sumir, e a energia do gancho depende dela. Conferir com quem julga o som.",
+    "Movimento entre quadros foi inferido pelas folhas; não assisti ao vídeo. A nota de ritmo é previsão."
+  ],
+  "argumento_contra_o_proprio_veredito": "Os quatro problemas médios somam poucos segundos de uma peça de 29 s, com conceito próprio, produto real e sincronia precisa; no celular, a virada do aparelho para a placa pode ser percebida como um único gesto, e o escuro de 599-601 como o respiro que faz a placa reacender. Nesse caso, composição, ritmo e mockups já estariam em 9 e a condição seria excesso de zelo.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

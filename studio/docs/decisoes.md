@@ -423,3 +423,16 @@ embaixo, arquibancada de quadradinhos chamando atenção atrás, legenda): preci
 - **Fechamento:** estava parado por ~4 s. A câmera segue subindo e, em "no ar.", a arquibancada acende de novo em onda.
 - **Render na nuvem:** a assinatura desenhava 4 cenas 3D ao mesmo tempo e estourava o tempo. A frente da placa que já está de
   costas não é mais desenhada, e a prévia sai em sequência de imagens por trecho (refaz só o que mudou).
+- **Mesa r6 (prévia com voz): 8,46, com veto** da cadeira de motion. O número inclui o controle técnico zerado pela meia
+  resolução da prévia (técnica 4,25). Direção de arte 8,9, fidelidade 8,97, motion 8,7, animação 8,7, efeitos 8,65, tipografia
+  8,6, ritmo 8,57, mockups 8,5, composição 8,48, 3D 8,3. O fechamento entrou na avaliação pela 1ª vez e trouxe o veto: a
+  chamada estava fora da zona essencial (abaixo de y 840 o limite é x 780).
+- **Correções da r6 (prévia 2):** fechamento inteiro em y 270–840, botão azul cheio (igual ao "Pagar no Pix"), véu atrás do texto e
+  a onda acesa embaixo; placas do logo com luz de papel e rastro de 51 amostras; +14 quadros de silêncio depois de "sócio." (peça
+  com 29,53 s; a bateria espera os mesmos 14 quadros dentro do silêncio do carimbo); ATIVO e "Preço de sócio liberado" ~10 quadros
+  antes; o carimbo sai por cima antes de o selo virar ATIVO; facho macio no lugar do fio de "scanner"; página do Pix apagada
+  enquanto a luz abre; celular com a página inteira (total e "Continuar") e luz atrás, e a tela acende no azul da placa na virada.
+- **Gente em superfície contínua** (`biblioteca/malhaSdf.ts`): mãos, mangas, ombros e cabeça saem de uma função de distância,
+  sem emenda de peça. Malha fina só a até 2 lugares do herói; leve no resto. Malhas em cache por aba (o rastro monta a cena 15×).
+- **Taxa de 10%:** aparece pequena no recuo do celular ("Taxa de serviço (10%) R$ 12,00"), porque é a tela real inteira. O dono
+  já autorizou a taxa na comunicação; se ele preferir fora, voltar `fim` para 1300 em `Produto.tsx`.

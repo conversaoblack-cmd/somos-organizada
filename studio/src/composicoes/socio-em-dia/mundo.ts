@@ -22,11 +22,11 @@ const ehHeroi = (c: number, l: number) => c === HEROI.c && l === HEROI.l;
 
 /** tons do azul da marca (±4% de luz), sorteados: torcida de verdade não segura placas idênticas sob a mesma luz */
 const TONS = [COR.azul, '#2A63EE', '#3573FF'];
-const CRISTA_BRILHO = 1.35;
+const CRISTA_BRILHO = 1.7;
 /** a placa reacesa fica no azul da marca; o "mais luz" vem da luz própria (fio na borda, núcleo, halo), nunca de clarear a cor */
 const REACESA_BRILHO = 1.12;
 const ANTES_DA_ONDA = 0.42;
-const DEPOIS_DA_ONDA = 0.8;
+const DEPOIS_DA_ONDA = 0.68;
 /** as fileiras da FRENTE do herói ficam mais escuras (a luz vem de cima e de trás) */
 export const luzDaFileira = (l: number) => (l >= HEROI.l ? 1 : 0.2 + 0.55 * Math.pow(l / HEROI.l, 4));
 
@@ -39,7 +39,7 @@ export function linhaDoTempo(c: number, l: number): EstadoPlaca[] {
     estados.push({cor: COR.azul, brilho: 0.3, de: MOMENTO.apaga, virada: 2, acende: true});
     estados.push({cor: COR.azul, brilho: 0.78, de: MOMENTO.apaga + 3, virada: 2, acende: true});
     estados.push({cor: PLACA_APAGADA, de: MOMENTO.apaga + 6, virada: 9, acende: true});
-    estados.push({cor: COR.azul, brilho: 0.5, de: PLANO.parceira - 4, virada: 1, acende: true});
+    estados.push({cor: COR.azul, brilho: 0.85, de: PLANO.parceira - 4, virada: 1, acende: true});
     estados.push({cor: COR.azul, brilho: REACESA_BRILHO, de: MOMENTO.reacende, virada: 8, acende: true});
     return estados;
   }
@@ -66,6 +66,9 @@ const cristaDesde = (de: number) => (c: number, l: number): number | undefined =
 export const cristaDe = cristaDesde(MOMENTO.ondaDe);
 /** a segunda onda, no fechamento: "no ar." */
 export const cristaFinal = cristaDesde(MOMENTO.noArDe);
+
+/** no close, o vizinho da direita se afasta: o braço dele não cruza a mão de quem segura a placa */
+export const afasta = (c: number, l: number): [number, number, number] => (c === HEROI.c + 1 && l === HEROI.l ? [0.09, 0, -0.04] : [0, 0, 0]);
 
 /** o que a câmera pode ver (o resto não é desenhado): o cone do quadro 9:16 com folga para o arco da câmera */
 export function visivel(c: number, l: number) {
@@ -130,14 +133,14 @@ function naPlaca(d: number, acima: number, eleva: number, giro: number): Camera 
 const FOV_K = 1920 / (2 * Math.tan((22 * Math.PI) / 180));
 /** a distância da câmera à placa no rascunho: continua entrando devagar enquanto alguém escreve */
 const dRascunho = (f: number) => interpolate(f, [PLANO.dor, PLANO.lembrete], [1.32, 1.22], clamp);
-export const PLACA_ACIMA = -120;
+export const PLACA_ACIMA = -150;
 /** o retângulo da placa no quadro (de frente), para o texto do rascunho andar colado nela */
 export function placaNoQuadro(f: number) {
   const k = FOV_K / dRascunho(f);
   return {x: 540, y: 960 - PLACA_ACIMA, w: 0.38 * k, h: 0.56 * k};
 }
 /** o herói no 1º quadro da "parceira": o celular chega a este tamanho e lugar */
-const D_PARCEIRA = 2.8;
+const D_PARCEIRA = 2.35;
 export const PLACA_PARCEIRA = {x: 540, y: 1000, largura: (0.38 * FOV_K) / D_PARCEIRA};
 
 /**
@@ -156,9 +159,10 @@ export function cameraNoQuadro(f: number): Camera {
     return naPlaca(d, -225 + (PLACA_ACIMA + 225) * e, 0.3 * (1 - e), 0.5 * (1 - e));
   }
   const t1 = p01(f, 614, MOMENTO.abreDe + 6);
-  const t2 = p01(f, MOMENTO.abreDe, PLANO.assinatura + 26);
+  // abre ANTES da onda e quase segura: a crista corre com a câmera calma (mesa r6: o recuo cobria a onda)
+  const t2 = 0.78 * p01(f, MOMENTO.abreDe, MOMENTO.ondaDe + 6) + 0.22 * p01(f, MOMENTO.ondaDe - 6, PLANO.assinatura + 26);
   // no fechamento a câmera não para: continua subindo devagar atrás do texto
   const t3 = Math.max(0, f - PLANO.assinatura - 14) / (PLANO.fim - PLANO.assinatura);
-  const d = D_PARCEIRA + 0.25 * t1 + 1.75 * t2 + 0.7 * t3;
+  const d = D_PARCEIRA + 0.25 * t1 + 2.2 * t2 + 0.7 * t3;
   return naPlaca(d, -40 - 25 * t1 - 45 * t2, 0.05 * t1 + 0.31 * t2 + 0.03 * t3, -0.05 * t1 - 0.4 * t2 + 0.22 * t3);
 }
