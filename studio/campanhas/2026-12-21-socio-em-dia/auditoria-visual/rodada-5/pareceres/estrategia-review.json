@@ -1,0 +1,101 @@
+{
+  "avaliador": "estrategia-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Limpar o quadro da luz do QR (q466–q478): é o único momento da peça com 4 elementos lidos ao mesmo tempo, justo na virada 'pagou' que vende a peça. Com isso a composição passa de 9.",
+  "evidencias_usadas": [
+    "studio/campanhas/2026-12-21-socio-em-dia/auditoria-visual/rodada-5/pacote.md",
+    "studio/auditoria/criterios-visual.json",
+    "studio/auditoria/rubrica-visual.md",
+    "studio/auditoria/rubrica.md",
+    "studio/campanhas/2026-12-21-socio-em-dia/01-briefing.md",
+    "studio/campanhas/2026-12-21-socio-em-dia/02-direcao-de-arte.md",
+    "studio/campanhas/2026-12-21-socio-em-dia/03-copy.md",
+    "studio/docs/jurisprudencia-do-dono.md",
+    "studio/docs/decisoes.md (seções de 22/12: r3 e 'melhorias grandes antes da r4')",
+    "evidencias/folha-peca-0-684.png",
+    "evidencias/folha-4b-pix-a-cada-2-quadros.png",
+    "evidencias/folha-sistema-placa-onda.png",
+    "evidencias/sf-a-gancho-zona.png",
+    "evidencias/sf-a2-chegada-zona.png",
+    "evidencias/sf-b-rascunho-zona.png",
+    "evidencias/sf-c-vencida-zona.png",
+    "evidencias/sf-g-aviso-pausado-zona.png",
+    "evidencias/sf-h-toque-pix-zona.png",
+    "evidencias/sf-e-luz-do-qr-zona.png",
+    "evidencias/sf-e2-carimbo-descola-zona.png",
+    "evidencias/sf-f-preco-liberado-zona.png",
+    "evidencias/sf-d-onda-zona.png"
+  ],
+  "notas": {"direcao_de_arte": 9.0, "composicao": 8.8},
+  "justificativa": {
+    "direcao_de_arte": {
+      "natureza": "execucao",
+      "texto": "Imagem-conceito própria e legível no quadro: a placa cinza no meio do azul (sf-a, q24) é a dor da diretoria, o rascunho NA placa (sf-b) é a objeção virando objeto, o carimbo recortado do print real (sf-c) e a placa reacesa de onde nasce a onda (sf-d) fecham o arco. Q2: não poderia ser de outra marca (é o mundo de placas da Sócios, já publicada, agora azul). O ritmo de luz da direção está no quadro: escuro (q0–q204) → claro (e-mail, q228–q300) → escuro (carteirinha) → luz que nasce do QR (q470–q476) → escuro (arquibancada). Cor do destaque segue a mensagem (dor em branco, solução em azul: 'voltam', 'sistema', 'parceira'). Pelo meu objetivo (diretoria que cadastra), o herói de cada bloco é o que a diretoria teme ou ganha, não o sócio: bom alinhamento.",
+      "por_que_nao_e_10": "No fecho do mundo (q614–q682) a placa reacesa sai lavanda-clara, a menos azul do quadro (mistura sRGB com #8FB0FF); em q602–q610 ela era o azul da marca, e a troca enfraquece a leitura 'voltou a ser sócio como os outros'. Na luz do QR (sf-e) a base branca do QR fica atrás da carteirinha como um segundo cartão, ambíguo. O miolo de produto (q228–q588) é tela real sobre fundo escuro por regra (H2/H7): correto, mas é onde a peça menos parece só da Somos."
+    },
+    "composicao": {
+      "natureza": "execucao",
+      "texto": "Um herói por quadro em quase toda a peça: placa cinza (sf-a), placa grande (sf-a2), rascunho (sf-b), carimbo (sf-c), aviso âmbar com o resto baixado (sf-g), botão com o toque no centro (sf-h), 'Preço de sócio liberado' com contorno azul (sf-f), placa reacesa no centro da zona (sf-d). O céu opaco guarda a frase em todos os styleframes; a frase nunca cobre o que se lê na tela.",
+      "por_que_nao_e_10": "q466–q478 (sf-e) junta botão 'Copiar código Pix' colado sob a frase, QR virando carteirinha com a base branca atrás, 'Ou esc…arelho' cortado e a lista 1–2–3 nítida embaixo: 4 coisas lidas ao mesmo tempo (H1) na virada da peça. Detalhes: avatar 'BA' cortado ao meio pelo degradê do céu (sf-c y≈560–700; sf-e2); bordas dos chips 'Sou sócio/Público' espiando entre a frase e o aviso (sf-g e sf-f, y≈540–600); 1 quadro de página intermediária ('Aguardando pagamento · expira em 167h 59min', q450) entre o toque e o QR; '· R$ 33,00' (sf-h) e a 3ª linha de 'Preço de sócio liberado' (sf-f) passam da zona essencial à direita (x > 780)."
+    }
+  },
+  "pontos_fortes": [
+    "Conceito da série mantido e só da marca: a placa que apaga e reacende responde ao 'Quem vai cobrar?' sem precisar de rosto nem de interface de terceiro.",
+    "O espelho do bloco 4 (carimbo chega / carimbo descola, no mesmo celular e mesma posição: sf-c × sf-e2) mostra só o que mudou, e o aviso âmbar e o liberado azul têm o mesmo tratamento de destaque (sf-g × sf-f).",
+    "Morph placa → celular (q204–q228) e celular → placa (q590–q610) amarram mundo e produto: o produto parece parte da arquibancada, não um anexo.",
+    "Zona essencial respeitada pelo que é lido em todos os styleframes do mundo (sf-a, sf-a2, sf-b, sf-d)."
+  ],
+  "problemas": [
+    {
+      "descricao": "Quadro sobrecarregado na virada 'pagou': botão 'Copiar código Pix', QR/carteirinha com base branca atrás, texto cortado e a lista de instruções legível competem (H1).",
+      "gravidade": "media",
+      "criterio": "composicao",
+      "evidencia": "sf-e-luz-do-qr-zona.png (q472); folha-4b q466–q478",
+      "correcao": "q462–q480: baixar a página fora do QR a 35% de opacidade (o mesmo 'o resto baixa' de sf-g) e/ou empurrar a câmera de k 1,0 para k 1,3 centrada no QR (centro y≈1040) para o botão e a lista 1–2–3 saírem do quadro; levar a opacidade da base branca do QR de 1 a 0 entre q468 e q472, para não sobrar um segundo cartão atrás da carteirinha."
+    },
+    {
+      "descricao": "Placa reacesa muda de azul da marca (q602–q610) para lavanda-clara (q614–q682) e fica a menos azul do quadro no fecho.",
+      "gravidade": "baixa",
+      "criterio": "direcao_de_arte",
+      "evidencia": "folha-sistema-placa-onda q606 × q614; sf-d-onda (q672)",
+      "correcao": "Em ArquibancadaTorcida (matizFixo), trocar a mistura com #8FB0FF por cor #3D7BFF com emissivo/brilho ~2,2 acima do limiar do bloom (1,05), para a diferença vir de luz e halo e não de dessaturação; manter as vizinhas a 80%."
+    },
+    {
+      "descricao": "Avatar 'BA' cortado ao meio pelo degradê do céu, logo abaixo da frase.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-c-vencida-zona (q364) y≈560–700; sf-e2 (q478)",
+      "correcao": "q312–q395 e q478–q522: descer a página da carteirinha +140 px (carimbo passa a y≈1040–1230, ainda dentro da zona inferior) para o avatar ficar inteiro abaixo do céu; ou subir 160 px para ele sumir inteiro sob o céu opaco."
+    },
+    {
+      "descricao": "Bordas dos chips 'Sou sócio / Público' aparecem entre a frase e o aviso.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-g (q412) e sf-f (q548), faixa y≈540–600",
+      "correcao": "q396–q430 e q528–q588: estender o céu opaco de 560 para 620 px (degradê até 700) ou rolar a página +70 px."
+    },
+    {
+      "descricao": "Um quadro da página 'Aguardando pagamento · expira em 167h 59min' entre o toque e o QR: terceira página relâmpago.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "folha-4b q450",
+      "correcao": "Cortar de q448 (toque) direto para o QR (q452) dentro do vidro, ou começar a página do Pix já rolada até o QR."
+    },
+    {
+      "descricao": "Partes lidas passam da zona essencial à direita, onde ficam os botões do Reels.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-h (q438) '33,00' até x≈835 em y≈1000; sf-f (q548) 'valor público.' até x≈957 em y≈860",
+      "correcao": "sf-h: botão em k 0,95 e deslocar a página −40 px em x; sf-f: rolar a página −60 px para a 3ª linha subir para a faixa y < 840 (zona larga até x 960)."
+    }
+  ],
+  "riscos": [
+    "Custo de oportunidade: esta é a 5ª rodada visual sem voz; a própria mesa já declarou que ritmo não passa de ~8,5 sem o take. Rodada visual extra sem ligar a voz rende pouco por hora; a próxima deveria já vir com o áudio ligado.",
+    "O miolo mostra a visão do sócio (e-mail, carteirinha, checkout); a diretoria, que é quem cadastra, nunca vê o painel. Foi decisão da copy aprovada e o post cobre o painel; vigiar se os comentários perguntam 'e a diretoria vê o quê?'.",
+    "Métrica que confirma ou derruba a leitura visual do conceito: retenção nos 3 s ≥ 60% (a placa cinza achável) e queda de retenção entre 14 e 17 s (a virada do QR, onde está o quadro sobrecarregado); toques na bio ≥ 1% do alcance e cadastros em 7 dias contra a Sócios no desempenho/registro.md.",
+    "Verba paga: nenhuma prevista; canal Reels orgânico. Não impulsionar antes de comparar com a Sócios."
+  ],
+  "argumento_contra_meu_veredito": "O quadro carregado do QR dura ~0,2 s durante uma transformação com luz própria; no celular, o olho segue o brilho e a lista de instruções é lida como textura. Por esse argumento a composição já é 9 e a condição é preciosismo que adia a publicação.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

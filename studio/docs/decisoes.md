@@ -400,3 +400,10 @@ embaixo, arquibancada de quadradinhos chamando atenção atrás, legenda): preci
   manter o matiz, converter para sRGB antes de misturar.
 - **Limites declarados pela mesa (r4):** 3D acima de ~9,3 com gente na arquibancada (silhuetas, braços) pede asset 3D de
   multidão com licença livre; ritmo não passa de ~8,5 sem ligar a voz (as seguras das palavras dependem do take).
+- **Mesa r5: 8,79** (sem veto; tipografia 9,03, fidelidade 9,17; mockups 8,97, direção de arte 8,93, composição 8,88,
+  efeitos 8,8, animação 8,83, técnica 8,8, motion 8,5, ritmo 8,5, 3D 8,3). Consenso de 3 cadeiras: a placa reacesa
+  clareada com #8FB0FF lê pastel/lilás (nesta peça, placa de outra cor = "atrasou"): manter #2E6BFF/#3D7BFF e dar o
+  destaque por emissão + halo + bloom. Outros pedidos: carimbo descolando em 16 quadros; trocas de página num movimento
+  só na escala final (q308, q388, q450, q526); lista e botão do Pix a 30% durante a luz; resumo da compra (taxa 10%)
+  a 20%; "voltam" junto com o ATIVO. Limites: ritmo ≥ 9 só com a voz ligada (as 3 cadeiras); 3D ≥ 9 pede material
+  melhor nas placas (reflexo de ambiente, sombra de contato) e acima de ~9,3 um asset de multidão com licença livre.

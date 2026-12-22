@@ -1,0 +1,201 @@
+{
+  "avaliador": "motion-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Sem veto (nada ilegível no essencial, sem verde de marca, sem falha técnica crítica), mas a peça NÃO bate 9 em todos os critérios. Para subir: (1) o carimbo descolar em 16 quadros com física (hoje some em 2 a 4); (2) a placa reacesa ganhar luz no azul da marca, sem ficar pálida/dessaturada; (3) as trocas de página q448–q454 e q308–q316 num movimento só, sem quadros intermediários de outra escala.",
+  "evidencias_usadas": [
+    "auditoria-visual/rodada-5/pacote.md",
+    "studio/auditoria/rubrica-visual.md",
+    "studio/auditoria/rubrica.md",
+    "studio/auditoria/criterios-visual.json",
+    "campanhas/2026-12-21-socio-em-dia/02-direcao-de-arte.md",
+    "studio/docs/jurisprudencia-do-dono.md",
+    "campanhas/2026-12-20-socios/referencia-editorial.md",
+    "studio/docs/decisoes.md (seções de 22/12)",
+    "studio/marca/marca.md (paleta, tipografia, verde)",
+    "studio/.claude/skills/somos-luz-e-acabamento/SKILL.md (busca: material, bloom)",
+    "studio/public/socio-em-dia/telas/LEIA.md",
+    "evidencias/sf-a-gancho-zona.png",
+    "evidencias/sf-a2-chegada-zona.png",
+    "evidencias/sf-b-rascunho-zona.png",
+    "evidencias/sf-c-vencida-zona.png",
+    "evidencias/sf-g-aviso-pausado-zona.png",
+    "evidencias/sf-h-toque-pix-zona.png",
+    "evidencias/sf-e-luz-do-qr-zona.png",
+    "evidencias/sf-e2-carimbo-descola-zona.png",
+    "evidencias/sf-f-preco-liberado-zona.png",
+    "evidencias/sf-d-onda-zona.png",
+    "evidencias/sf-d-onda.png",
+    "evidencias/folha-peca-0-684.png",
+    "evidencias/folha-gancho-rascunho-lembrete.png",
+    "evidencias/folha-email-carimbo-compra.png",
+    "evidencias/folha-4b-pix-a-cada-2-quadros.png",
+    "evidencias/folha-sistema-placa-onda.png"
+  ],
+  "notas": {
+    "direcao_de_arte": 8.7,
+    "composicao": 8.6,
+    "motion": 8.5,
+    "tres_d": 8.3,
+    "animacao": 8.7,
+    "efeitos": 8.6,
+    "tipografia": 8.8,
+    "mockups": 8.7,
+    "ritmo": 8.3,
+    "fidelidade_visual": 9.1,
+    "tecnica": 8.8
+  },
+  "justificativa": {
+    "direcao_de_arte": {
+      "natureza": "execucao",
+      "texto": "Imagem-conceito própria e legível de ponta a ponta: placa cinza entre as azuis (q24) → empurrão até ela (q64–q132) → a placa vira o lugar do rascunho (q140–q208) → vira o vidro do celular (q212–q228) → o celular volta a ser a placa (q590–q602) → onda (q610–q682). Q2: não poderia ser de outra marca no arco de abertura e fechamento. O miolo de produto (q228–q574), porém, é tela real sobre fundo escuro com céu opaco: correto (H2), mas com pouca linguagem própria além do carimbo e da luz do QR.",
+      "por_que_nao_e_10": "A placa reacesa (q610–q682, sf-d) sai periwinkle pálida: em vez de 'acendeu mais', lê 'desbotou' e volta a ser a placa diferente das outras, que no gancho era o problema. E o 3D da arquibancada ainda é de apresentação (ver tres_d)."
+    },
+    "composicao": {
+      "natureza": "execucao",
+      "texto": "Um herói por quadro na maior parte da peça; o céu opaco protege a frase; os avisos estão no centro da zona com o resto baixado (sf-g, sf-f); o toque está no centro do botão (sf-h, x 540).",
+      "por_que_nao_e_10": "q470–q476 (sf-e): o botão 'Copiar código Pix' azul saturado (y 565–705) logo abaixo da frase e a lista '1 Toque em…' (y 1640–1840) competem com a placa de luz. 'BA' fatiado pelo degradê do céu em q478–q486 (y 560–600) e restos de cartões cortados em sf-f/sf-g (y 560–600). sf-h: '· R$ 33,00' vai até x 835, fora do trilho (x ≤ 780 abaixo de y 840). sf-d: o 'p' de 'parceira' (y ≈ 475) encosta no topo das placas da fileira de trás."
+    },
+    "motion": {
+      "natureza": "execucao",
+      "texto": "O empurrão do gancho agora é contínuo (q64–q132, sem o salto q124→128); o morph placa → vidro (q208–q228) e celular → placa (q578–q602) têm intenção clara; a página que sobe (q376–q396) é limpa; corrente para cima respeitada.",
+      "por_que_nao_e_10": "O carimbo 'descola' em 2 a 4 quadros (q476 inteiro, q478 semitransparente, q480 sumiu): lê como dissolver, não como física. Troca para o Pix com 4 estados em 6 quadros (q448 toque → q450 topo da página com 'Minha conta' e 'expira em 167h 59min' → q452 QR pequeno → q454 QR grande): salto. Idem q308 → q312 (página em k≈0,7 com cabeçalho 'GUARDA ANIL · Ver site') → q316 (k 1,0): salto de escala ~1,4× em 4 quadros."
+    },
+    "tres_d": {
+      "natureza": "execucao",
+      "texto": "Mundo sem tone mapping, azul puro, DOF na frente (sf-a, sf-d), névoa só no gancho, luz de cima e de trás com a fileira da frente mais escura.",
+      "por_que_nao_e_10": "As placas são caixas arredondadas com degradê chapado: sem resposta de material (sem reflexo especular, sem clearcoat, sem borda de luz visível), sem sombra de contato no degrau, degraus em faixas cinza lisas. Lê como '3D de apresentação' bem iluminado, não como matéria. A placa herói reacesa não floresce (o bloom foi limitado a 1,05 e as placas ficam abaixo)."
+    },
+    "animacao": {
+      "natureza": "execucao",
+      "texto": "Anima o caminho: toque real no Pix → QR → luz nasce no QR (q468) → abre a carteirinha (q470–q476) → carimbo sai → ATIVO (q488) → preço liberado (q528). Rascunho digitado e apagado letra a letra (q140–q200) é ótimo dispositivo.",
+      "por_que_nao_e_10": "Anel de toque visível só ~0,4 s (q434–q446) e o carimbo sai rápido demais para ser visto (q476–q480): os dois gestos centrais da virada passam como piscada."
+    },
+    "efeitos": {
+      "natureza": "execucao",
+      "texto": "Luz do QR nasce de um ponto (q468) e cresce sem flash branco; destaque âmbar e azul dos avisos com função; DOF e névoa só no mundo.",
+      "por_que_nao_e_10": "A 'luz' da placa reacesa é feita por dessaturação (mistura com #8FB0FF) e não por emissão/halo: em q610–q682 a placa fica mais clara e menos azul, sem glow. Em sf-e a moldura de luz em volta da placa (x 300–778) sai lavanda clara e parece um segundo cartão atrás."
+    },
+    "tipografia": {
+      "natureza": "execucao",
+      "texto": "Frase inteira com UMA palavra em Archivo Black, Archivo 700 no resto, centrada em cima, contraste alto sobre o céu; fantasma neutro e legível como 'a seguir'; 'voltam' e 'parceira' em azul da marca, dor em branco.",
+      "por_que_nao_e_10": "A primeira linha encosta no limite de cima da zona (sf-b 'Cobrar parceiro', sf-h/sf-e 'Pagou' com o topo em y ≈ 275 para o limite 270). Tempos provisórios: 'sistema.' aceso só ~0,5 s (q590–q606)."
+    },
+    "mockups": {
+      "natureza": "execucao",
+      "texto": "Telas reais (LEIA.md), grandes e nítidas nos styleframes; carteirinha, aviso e botão ≥ 40 px; sem moldura nos macros, celular com corpo nas pontes (q228–q264, q578–q590).",
+      "por_que_nao_e_10": "No e-mail (q280–q304) só o título passa de 40 px; o corpo e 'Vencimento 19/12/2026' ficam ~27–30 px. q450 mostra por 1 quadro o topo da página do Pix (cabeçalho 'Minha conta', 'expira em 167h 59min')."
+    },
+    "ritmo": {
+      "natureza": "hipotese",
+      "texto": "Sequência clara e corrente única; respiro antes do Pix (q420–q430). Julgado sem a voz, como pedido.",
+      "por_que_nao_e_10": "Bloco 4b com ~8 acontecimentos em 3,3 s: QR ~0,4 s (q454–q466), carimbo saindo ~0,1 s, toque ~0,4 s; 'sistema.' ~0,5 s aceso. Parte disso só resolve com o take ligado.",
+      "metrica_que_confirma": "retenção média e a curva de retenção entre 14 e 19 s do post (queda no bloco do Pix derruba a nota)"
+    },
+    "fidelidade_visual": {
+      "natureza": "execucao",
+      "texto": "Paleta azul sem verde de marca (o verde só no ponto do selo ATIVO, dentro da tela); âmbar e azul do próprio produto nos avisos; Archivo; telas reais; 'Sócio desde nov/2026' coerente com plano Mensal; validade 21/01/2027 coerente com o produto (LEIA.md). Nada desmente a fala.",
+      "por_que_nao_e_10": "A placa reacesa pálida dilui a semântica 'azul = sócio em dia' no plano que fecha a história."
+    },
+    "tecnica": {
+      "natureza": "execucao",
+      "texto": "Sem banding visível nos styleframes, nitidez boa nas telas, carimbo recortado sem fantasma.",
+      "por_que_nao_e_10": "Quadros intermediários de troca (q450, q312) com outra escala/página; 'BA' fatiado pelo degradê (q478–q486). Não há qc.json no pacote desta rodada: julgo só a leitura técnica, não loudness/QC automático."
+    }
+  },
+  "pontos_fortes": [
+    "Arco placa → vidro do celular → placa reacesa, contínuo nos dois sentidos (q208–q228 e q578–q602).",
+    "Empurrão do gancho contínuo e herói achável a 1,0 s (placa cinza ~200 px entre as azuis, q24–q32).",
+    "Rascunho digitado e apagado na própria placa (q140–q200): a objeção vira objeto da marca.",
+    "Luz do QR que nasce de um ponto (q468) e abre a carteirinha por dentro do vidro, sem flash branco.",
+    "Destaque simétrico dos avisos (âmbar pausado q396–q428; azul liberado q528–q558) com o resto baixado.",
+    "Céu opaco protegendo a frase em todas as cenas de produto."
+  ],
+  "problemas": [
+    {
+      "descricao": "O carimbo VENCIDA some em 2–4 quadros (q476 inteiro, q478 a ~30%, q480 sumiu): lê como dissolver, não como 'descolar com física'; é o gesto-chave da virada.",
+      "gravidade": "media",
+      "criterio": "motion",
+      "evidencia": "folha-4b q476–q480; sf-e2 (q478)",
+      "correcao": "Descolar em 16 quadros (q476→q492): translateY 0→−66 px, rotate 0→+8°, scale 1,00→1,06, sombra projetada crescendo (offset-y 0→14 px, blur 0→18 px, alfa 0,35) com ease-out cubic-bezier(0.2,0.8,0.3,1); opacidade 100% até q486 e 100→0 em q486–q492. Atrasar a volta da cor/ATIVO de q488 para q494 (carimbo sai antes de a cor voltar)."
+    },
+    {
+      "descricao": "Placa reacesa clareada por mistura com #8FB0FF: sai periwinkle pálida, menos saturada que as vizinhas, sem halo; lê 'desbotada' e repete a leitura de 'placa diferente = problema'.",
+      "gravidade": "media",
+      "criterio": "efeitos",
+      "evidencia": "folha-sistema q606→q610 (azul puro vira pálido) até q682; sf-d (q672) placa central #7A98E8 aprox.",
+      "correcao": "q602–q684: cor base #2E6BFF (mesma saturação das vizinhas) e luz por emissão: emissive #2E6BFF × 1,8 (HDR acima do limiar 1,05, só nesta placa) para o bloom dar halo de 30–50 px; borda superior de luz 2–3 px #9DBBFF; manter as vizinhas a 40–72% como hoje. Tirar o matizFixo/#8FB0FF do herói."
+    },
+    {
+      "descricao": "Troca toque → Pix com 4 enquadramentos em 6 quadros: q450 mostra o topo da página (cabeçalho 'Minha conta', 'R$ 33,00', 'expira em 167h 59min'), q452 o QR pequeno, q454 o QR grande (salto de escala).",
+      "gravidade": "media",
+      "criterio": "motion",
+      "evidencia": "folha-4b q448, q450, q452, q454",
+      "correcao": "Um movimento só: a página do Pix sobe de baixo em 10 quadros (q446–q456), já na escala final (k do q454) desde o 1º quadro, ease-out; sem o quadro do topo da página e sem troca de k entre q452 e q454."
+    },
+    {
+      "descricao": "Troca e-mail → carteirinha com salto de escala: q312 mostra a página em k≈0,7 com o cabeçalho 'GUARDA ANIL · Ver site' e a faixa branca do e-mail; q316 já em k 1,0.",
+      "gravidade": "baixa",
+      "criterio": "motion",
+      "evidencia": "folha-email-carimbo-compra q308, q312, q316",
+      "correcao": "A carteirinha sobe já em k 1,0 (enquadre do q316) de q306 a q318, com o cabeçalho do app abaixo do céu opaco; sem quadro em k 0,7."
+    },
+    {
+      "descricao": "Na luz do QR, o botão 'Copiar código Pix' (azul saturado, y 565–705, logo abaixo da frase) e a lista '1 Toque em… / 2 Abra o app…' (y 1640–1840, texto grande) competem com a placa de luz.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-e (q472); folha-4b q454–q476",
+      "correcao": "q464–q476: baixar a página do Pix inteira (menos o QR/placa) para 35% de opacidade, como já é feito no aviso pausado; ou céu opaco até y 720 nesses quadros."
+    },
+    {
+      "descricao": "Corte do céu fatiando conteúdo: 'BA' cortado ao meio (y 560–600) durante o descolar; bordas de cartões cortadas sob o céu em sf-f e sf-g.",
+      "gravidade": "baixa",
+      "criterio": "tecnica",
+      "evidencia": "sf-e2 (q478), folha-4b q478–q486; sf-f (q548) e sf-g (q412) y 560–600",
+      "correcao": "q478–q486: subir a carteirinha 70 px para o avatar ficar inteiro sob o céu opaco (ou descer 90 px para ficar inteiro abaixo de y 660). Nas compras (q396–q574): enquadrar com o 1º elemento abaixo do céu começando em y ≥ 640, sem pedaços de cartão na faixa 540–620."
+    },
+    {
+      "descricao": "Anel de toque visível só ~0,4 s (q434–q446) no gesto central do bloco 4b.",
+      "gravidade": "baixa",
+      "criterio": "animacao",
+      "evidencia": "folha-4b q432–q448; sf-h (q438)",
+      "correcao": "Anel aparece em q426 (cresce de 0,6 a 1,0 em 6 quadros), pressiona em q434 (botão escurece 8%), some em q446–q450; com a voz ligada, levar a ~1,0 s no total sem atrasar a página."
+    },
+    {
+      "descricao": "Preço do botão fora do trilho: '· R$ 33,00' vai até x 835 (limite 780 abaixo de y 840).",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-h-toque-pix-zona (q438), botão y 918–1085",
+      "correcao": "q430–q446: deslocar o enquadre 60 px para a esquerda (texto do botão em x 270–775) ou k 0,92 com centro em x 510; o toque continua no centro do botão."
+    },
+    {
+      "descricao": "'parceira' encosta no topo das placas da fileira de trás (azul sobre azul).",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-d (q672), descendente do 'p' em y ≈ 475 sobre placa que começa em y ≈ 470",
+      "correcao": "q610–q684: frase 30 px acima (centro da linha 2 em y ≈ 400) ou vinheta escura de cima até y 540 (placas da fileira de trás a 50% nessa faixa)."
+    },
+    {
+      "descricao": "Placas sem resposta de material e sem sombra de contato: o mundo lê como 3D de apresentação.",
+      "gravidade": "media",
+      "criterio": "tres_d",
+      "evidencia": "sf-a (q24), sf-a2 (q118), sf-d (q672)",
+      "correcao": "Placas em MeshPhysicalMaterial (roughness 0,35, clearcoat 0,6, clearcoatRoughness 0,2) com environment do RoomEnvironment do three (PMREM, intensidade 0,25, sem asset externo, determinístico); sombra de contato por placa no degrau (plano com degradê radial alfa 0,45, 1,2× a largura); degraus com leve rugosidade/variação de valor ±6%. Tudo alcançável com o código atual."
+    },
+    {
+      "descricao": "No e-mail só o título passa de 40 px; corpo e 'Vencimento 19/12/2026' ~27–30 px.",
+      "gravidade": "baixa",
+      "criterio": "mockups",
+      "evidencia": "folha-email-carimbo-compra q280–q304",
+      "correcao": "q284–q304: k +0,25 centrado no bloco título + 'Vencimento 19/12/2026' (data ≥ 40 px), mantendo o título inteiro abaixo do céu."
+    }
+  ],
+  "riscos": [
+    "Ritmo não passa de ~8,5 sem a voz ligada: o bloco 4b tem ~8 acontecimentos em 3,3 s; ligar o take pode exigir redistribuir as seguras (QR, carimbo, ATIVO).",
+    "Limite do código atual: 3D acima de ~9,3 pede gente na arquibancada (silhuetas/braços), que exige asset de multidão com licença livre (ou silhuetas 2D instanciadas a partir de um SVG CC0). Material, luz, sombra de contato e bloom seletivo do herói são alcançáveis com Remotion + R3F + postprocessing.",
+    "Bloom no herói em render por software custa (+~25% medido): rodar o composer em meia resolução só nos planos do mundo.",
+    "Sem qc.json no pacote: loudness/QC automático não foi auditado nesta rodada."
+  ],
+  "argumento_contra_o_meu_veredito": "Dá para dizer que eu deveria aprovar sem condição e com notas mais altas: as correções da r4 foram todas feitas, o conceito é próprio e coerente, e o que aponto são problemas de 2 a 6 quadros (q450, q478) que a 30 q/s quase ninguém percebe no celular; a placa pálida pode ser lida como 'mais luz' por quem não compara com a q602. Também dá para dizer o contrário: abaixo de 9 em 10 de 11 critérios, a meta do dono não foi atingida e um 'condição' pode ser lido como aprovação. Mantenho APROVA COM CONDIÇÃO porque não há bloqueio, mas as notas não sobem enquanto o carimbo, a placa reacesa e as trocas de página não mudarem.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

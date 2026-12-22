@@ -1,0 +1,93 @@
+{
+  "avaliador": "torcida-review",
+  "veredito": "APROVA",
+  "evidencias_usadas": [
+    "auditoria-visual/rodada-5/pacote.md",
+    "studio/auditoria/rubrica-visual.md",
+    "studio/auditoria/rubrica.md",
+    "studio/auditoria/criterios-visual.json",
+    "campanhas/2026-12-21-socio-em-dia/02-direcao-de-arte.md",
+    "campanhas/2026-12-21-socio-em-dia/03-copy.md",
+    "studio/docs/jurisprudencia-do-dono.md",
+    "campanhas/2026-12-20-socios/referencia-editorial.md",
+    "studio/marca/marca.md",
+    "studio/public/socio-em-dia/telas/LEIA.md",
+    "studio/docs/decisoes.md (seções de 22/12/2026)",
+    "evidencias/sf-a-gancho.png",
+    "evidencias/sf-a2-chegada.png",
+    "evidencias/sf-b-rascunho.png",
+    "evidencias/sf-c-vencida.png",
+    "evidencias/sf-g-aviso-pausado.png",
+    "evidencias/sf-h-toque-pix.png",
+    "evidencias/sf-e-luz-do-qr.png",
+    "evidencias/sf-e2-carimbo-descola.png",
+    "evidencias/sf-f-preco-liberado.png",
+    "evidencias/sf-d-onda.png",
+    "evidencias/folha-peca-0-684.png",
+    "evidencias/folha-gancho-rascunho-lembrete.png",
+    "evidencias/folha-email-carimbo-compra.png",
+    "evidencias/folha-4b-pix-a-cada-2-quadros.png",
+    "evidencias/folha-sistema-placa-onda.png"
+  ],
+  "notas": {
+    "direcao_de_arte": 9.0,
+    "fidelidade_visual": 9.2,
+    "efeitos": 9.0
+  },
+  "justificativa": {
+    "direcao_de_arte": {
+      "natureza": "execucao",
+      "texto": "A imagem-conceito é da marca e fala a língua da arquibancada sem caricatura: a arquibancada de placas (o mosaico da Sócios, já publicado) com UMA placa que apaga, o rascunho 'Fala, parceiro… e a mensalidade?' escrito na própria placa (é exatamente a mensagem que todo diretor já digitou e apagou no grupo), o carimbo que vem e vai na carteirinha real e a onda que passa pela torcida no fim. Nada trata o sócio como caloteiro nem a torcida como bagunça: a dor é da diretoria ('pior' em branco/cinza, não em vermelho), o carimbo é azul-marinho do produto, e a volta é celebração coletiva (a onda), não punição. Q2: não poderia ser de outra marca. Continuidade com a Sócios preservada.",
+      "por_que_nao_e_10": "(1) No clímax (q610–q682, sf-d) a placa reacesa sai azul-claro lavado (~#7390E0) enquanto as vizinhas estão no azul cheio; no q594–q606 ela estava no azul vivo da marca e depois desbota. Para quem é de arquibancada, 'acesa' é a mais viva do mosaico, não a mais pálida. (2) Sem gente, as placas em fileira leem como cadeiras numeradas de estádio, não como mosaico erguido pela torcida (limite já declarado: pede asset 3D de multidão). (3) O 'BA' grande do avatar (iniciais de Bruno Almeida) no topo da carteirinha azul pode ser lido como Bahia."
+    },
+    "fidelidade_visual": {
+      "natureza": "execucao",
+      "texto": "Paleta sem verde como cor de marca: azul #2E6BFF no mundo, nos destaques e na placa; âmbar e roxo/verde só dentro das telas reais (aviso pausado, ponto do ATIVO). Nenhum clube, escudo, uniforme ou torcida real: Guarda Anil é fictícia (buscas registradas no LEIA.md das telas), escudo próprio sem estrelas, 'GA 1990'. Nenhum rótulo de 'dados fictícios' na tela (H4); o aviso está no texto do post ('Telas reais do sistema com dados fictícios'). Nenhuma pessoa filmada (não há autorização de imagem a pedir). Verdade: VENCIDA → aviso 'Sua associação não está em dia' → Pix → ATIVO 21/01/2027 → 'Preço de sócio liberado' R$ 120,00, tudo de print real, sem a lista de benefícios com ✓.",
+      "por_que_nao_e_10": "O 'BA' do avatar a ~120 px no quadro da carteirinha (sf-c, q316–q380, q478–q522) cria uma associação involuntária com Bahia (UF e clube) numa carteirinha azul; numa peça para diretorias de todo o país, inclusive rivais, é um detalhe perceptível. E o ponto verde do 'ATIVO' aparece pequeno dentro da tela (permitido, mas é verde)."
+    },
+    "efeitos": {
+      "natureza": "execucao",
+      "texto": "Efeitos com função e sem nada que lembre pirotecnia: a luz do QR nasce num fio azul e cresce dentro do vidro (sem flash branco, sf-e e folha 4b q468–q476); o halo azul atrás do celular é a 'placa no produto' e apaga na vencida; o carimbo descola com sombra e giro (sf-e2); a placa reacesa ganha um halo em disco de refletor (sf-d); névoa só no gancho, discreta. Não vi banding nos degradês dos styleframes.",
+      "por_que_nao_e_10": "(1) A névoa azul do gancho (sf-a, faixa y 0–600) é sutil, mas fumaça colorida na arquibancada é exatamente o que o torcedor associa a sinalizador/fumaça (proibidos); hoje lê como céu/refletor, mantenha assim. (2) Na passagem placa → vidro (q212–q216) a placa vira um retângulo cinza-claro chapado (~#9EA2AA) antes do e-mail: é o claro planejado, mas sem matéria por 2–3 quadros. (3) A onda em si quase não aparece num still (sf-d): a crista se infere pelo pulo das placas na folha (q646–q658); movimento não dá para julgar além disso."
+    }
+  },
+  "pontos_fortes": [
+    "O rascunho 'Fala, parceiro… e a mensalidade?' é a fala real da diretoria, respeitosa, sem WhatsApp nem verde, digitado e apagado na própria placa (sf-b; folha q144–q204).",
+    "O sócio atrasado nunca é humilhado: carimbo azul-marinho do produto, 'pior' é o trabalho da diretoria, não o sócio.",
+    "A volta é coletiva: a placa reacende e a onda passa pela arquibancada inteira, 'a diretoria continua parceira' (sf-d).",
+    "Zero verde de marca, zero clube real, zero rótulo de demonstração na tela; torcida fictícia documentada.",
+    "Nenhum elemento de violência, rival, sinalizador ou pirotecnia em quadro algum da folha 0–684."
+  ],
+  "problemas": [
+    {
+      "descricao": "A placa reacesa desbota para azul-claro lavado no clímax; lê como 'diferente/pálida', não como 'a mais acesa do mosaico'.",
+      "gravidade": "baixa",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-d-onda.png (q672, placa central ~#7390E0 vs vizinhas ~#2E5BD8); folha-sistema-placa-onda q610–q682 (desbota depois de q606, que estava vivo)",
+      "correcao": "Em ArquibancadaTorcida, manter a placa herói no matiz de q594–q606: cor base #2E6BFF com mais emissão (brilho ~2,2) em vez de misturar com #8FB0FF; se precisar clarear, limitar a mistura sRGB a ≤ 25% (hoje parece > 50%) e deixar o halo/bloom carregar o 'mais luz'. Conferir no quadro 672 que o centro da placa fica com saturação ≥ à das vizinhas."
+    },
+    {
+      "descricao": "O avatar 'BA' (iniciais de Bruno Almeida) aparece grande no topo da carteirinha azul e pode ser lido como Bahia (UF/clube), associação involuntária com clube real numa peça nacional.",
+      "gravidade": "baixa",
+      "criterio": "fidelidade_visual",
+      "evidencia": "sf-c-vencida.png (y 620–700, ~120 px); sf-e2 (y 560–600); folha-4b q488–q522",
+      "correcao": "Mais barato: subir o enquadre da carteirinha ~260 px (q316–q384 e q478–q522) para o avatar ficar sob o céu opaco (y < 560), deixando nome, carimbo e validade na zona. Alternativa: na próxima regravação, semear o sócio com iniciais neutras (ex.: 'Caio Mendes' → CM) e regravar as carteirinhas."
+    },
+    {
+      "descricao": "Na costura placa → vidro do celular, a placa passa 2–3 quadros como um retângulo cinza-claro chapado, sem matéria.",
+      "gravidade": "cosmetica",
+      "criterio": "efeitos",
+      "evidencia": "folha-gancho-rascunho-lembrete q212–q216",
+      "correcao": "q208–q218: em vez de clarear a placa inteira para cinza uniforme, abrir a luz do e-mail de dentro (mesmo vocabulário da luz do QR: um fio claro que cresce do centro), mantendo o chanfro e a luz de cima da placa até q218."
+    }
+  ],
+  "riscos": [
+    "Som (fora desta rodada): batucada só com licença registrada em studio/audio/LICENCAS.md; nada de cântico real de torcida; SFX da onda não pode soar como estouro/rojão.",
+    "A névoa azul do gancho não pode crescer nem ganhar cor quente: fumaça colorida na arquibancada evoca sinalizador.",
+    "Comentários podem trazer nome de torcida real ou provocação entre rivais: moderar o comentário fixado (já previsto na copy).",
+    "Sem gente, o mosaico pode ser lido como cadeiras vazias; se um dia entrar multidão 3D, nada de uniforme, bandeira ou faixa que lembre torcida real."
+  ],
+  "argumento_contra_meu_veredito": "Dá para sustentar 8,x em direção de arte: o clímax emocional da peça é a placa que reacende, e ela termina mais pálida que as vizinhas; somado a uma arquibancada sem gente que lê como cadeiras, o torcedor pode não sentir 'voltou a ser dos nossos', e isso é um problema médio na imagem-conceito, não um detalhe. Também se pode dizer que 'BA' numa carteirinha azul é risco de leitura clubística que eu deveria condicionar, não só apontar.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

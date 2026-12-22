@@ -1,0 +1,88 @@
+{
+  "avaliador": "produto-review",
+  "veredito": "APROVA",
+  "evidencias_usadas": [
+    "auditoria-visual/rodada-5/pacote.md",
+    "studio/auditoria/criterios-visual.json",
+    "studio/auditoria/rubrica-visual.md",
+    "studio/auditoria/rubrica.md",
+    "02-direcao-de-arte.md",
+    "03-copy.md",
+    "studio/docs/jurisprudencia-do-dono.md",
+    "studio/docs/decisoes.md (seções de 22/12/2026)",
+    "studio/public/socio-em-dia/telas/LEIA.md",
+    "studio/public/socio-em-dia/telas/*-origem.json (só a existência dos 5 arquivos, via glob)",
+    "evidencias/folha-peca-0-684.png",
+    "evidencias/folha-email-carimbo-compra.png",
+    "evidencias/folha-4b-pix-a-cada-2-quadros.png",
+    "evidencias/sf-c-vencida.png",
+    "evidencias/sf-g-aviso-pausado.png",
+    "evidencias/sf-h-toque-pix.png",
+    "evidencias/sf-e-luz-do-qr.png",
+    "evidencias/sf-e2-carimbo-descola.png",
+    "evidencias/sf-f-preco-liberado.png"
+  ],
+  "notas": {"mockups": 9.1, "animacao": 9.0, "fidelidade_visual": 9.2},
+  "justificativa": {
+    "mockups": {
+      "natureza": "execucao",
+      "texto": "Toda tela vem do produto real gravado no ambiente local, com origem registrada (5 *-origem.json + LEIA.md). Nos styleframes a tela ocupa ~90% da largura, sem moldura no macro (H6), e o que se lê passa de 40 px: 'Sua associação não está em dia' ~40 px (sf-g), 'Pagar no Pix · R$ 33,00' ~44 px (sf-h), 'VÁLIDA ATÉ 19/12/2026' ~34-36 px e 'Preço de sócio liberado' ~40 px (sf-f). Nada de mockup imitando tela. O celular só aparece no e-mail (q228-264) e em 'sistema' (q576-588) e entra em macro logo depois.",
+      "por_que_nao_e_10": "O aparelho do e-mail (q228-264) e o de 'sistema' (q576-588) só aparecem nas folhas a 1/3: não deu para julgar borda, volume e reflexo em resolução cheia (nenhum styleframe desses quadros). Nesses quadros o corpo do e-mail fica em ~24 px, abaixo dos 40, por ~1 s antes do macro (q276). As linhas pequenas da carteirinha ('PLANO', 'Toque para ver o QR de conferência') ficam em ~30 px."
+    },
+    "animacao": {
+      "natureza": "execucao",
+      "texto": "Anima o caminho, não a palavra. Os toques e os estados são do produto: e-mail 'vence hoje' → carteirinha ATIVO, válida até 19/12 (véspera) → carimbo VENCIDA → checkout 'Sou sócio' → 'Sua associação não está em dia' (q388-428). Depois o toque em 'Pagar no Pix' (q434-446, a bolinha some antes de a página andar) → QR do Pix (q452-468) → carteirinha → ATIVO, válida até 21/01/2027 (q488) → 'Preço de sócio liberado' (q526-564). A ordem é a que o produto permite, e o carimbo usa o recorte do print real.",
+      "por_que_nao_e_10": "Entre o QR e a carteirinha o produto passa por 'Pagamento confirmado!' e pelo toque em 'Ver minha carteirinha'. O vídeo troca isso pela luz que nasce no QR (q470-476): é uma metáfora, não um estado do produto. Um diretor leigo vê o QR virar a carteirinha sem ver o pagamento registrado. Também há ~8 quadros (q480-486) da carteirinha com a pílula VENCIDA e sem carimbo, estado que o produto não tem (derivado, declarado no LEIA.md)."
+    },
+    "fidelidade_visual": {
+      "natureza": "execucao",
+      "texto": "Nada na tela desmente a fala nem o produto. Os valores fecham: R$ 150 + 15 = 165 no público e R$ 120 + 12 = 132 no de sócio; o aviso promete R$ 120. A data da carteirinha bate com o e-mail (19/12) e, na volta, mostra 21/01/2027 com 'nov/2026' no 'Sócio desde'. Ficam fora do quadro, como pedido: a lista de benefícios com ✓ (dívida), o 'Bem-vindo!' da renovação, a faixa 'Ambiente de teste', o rodapé 'Somos Organizada' e o cabeçalho com e-mail. Não aparece recurso 'Comunicável: Não': portaria, offline, preço de plano e domínio não entram. O verde só aparece no ponto do ATIVO, dentro da tela. A torcida é fictícia (Guarda Anil) e nenhum clube real aparece.",
+      "por_que_nao_e_10": "1) O nome da torcida de exemplo aparece na tela como dado de UI: o cabeçalho 'GUARDA ANIL' do e-mail (q228-264), o cabeçalho do app (q312, q388, q450) e a marca d'água 'GUARDA/GA/1990' na carteirinha (sf-c). É dado fictício e não rótulo, mas a minha cadeira tem a instrução de apontar. 2) O 'Continuar' escurecido no aviso pausado (sf-g, q396-428) pode sugerir que a compra foi bloqueada. No produto ela segue pelo preço público, e o R$ 165,00 visível atenua."
+    }
+  },
+  "pontos_fortes": [
+    "Caminho fiel e seguível no mudo: lembrete → vencida → checkout nega o preço de sócio → toque no Pix → QR → ATIVO → preço liberado, na ordem do produto e com os números coerentes entre as telas.",
+    "Carimbo VENCIDA recortado do print real e o 'antes/depois' da carteirinha na mesma rolagem: quem assiste vê só o que muda.",
+    "Os destaques 'Sua associação não está em dia' (âmbar do produto) e 'Preço de sócio liberado' (azul) são simétricos e reforçam uma borda que já existe na tela, sem inventar toast ou modal.",
+    "Ficam fora do quadro tudo o que a mesa de copy mandou tirar (lista de benefícios ✓, 'Bem-vindo!', faixa de teste, rodapé com a marca)."
+  ],
+  "problemas": [
+    {
+      "descricao": "O pagamento confirmado não aparece: o QR vira a carteirinha por luz, sem o estado real que prova que o Pix entrou.",
+      "gravidade": "baixa",
+      "criterio": "animacao",
+      "evidencia": "folha-4b q452-476; sf-e-luz-do-qr (q472)",
+      "correcao": "Quando a voz for ligada e houver folga no bloco 4b: entre q468 e q470, mostrar por 8-10 quadros o título real 'Pagamento confirmado!' do print de confirmação (só o título, como manda o LEIA.md), e fazer a luz nascer dali em vez do QR. Sem folga, manter como está: a fala 'Pagou no Pix' cobre a elipse."
+    },
+    {
+      "descricao": "Por ~8 quadros a carteirinha mostra a pílula VENCIDA sem carimbo, estado que o produto não tem.",
+      "gravidade": "baixa",
+      "criterio": "fidelidade_visual",
+      "evidencia": "folha-4b q480-486; sf-e2-carimbo-descola (q478)",
+      "correcao": "Trocar para o ATIVO (pílula + 21/01/2027) no quadro em que o carimbo sai da caixa (~q482), deixando no máximo 4 quadros da derivada sem carimbo. O carimbo continua descolando por cima da troca, para não voltar o VENCIDA + ATIVO juntos da r2."
+    },
+    {
+      "descricao": "Nome da torcida de exemplo na tela, como dado de UI: o cabeçalho 'GUARDA ANIL' do e-mail, o cabeçalho do app e a marca d'água do escudo.",
+      "gravidade": "baixa",
+      "criterio": "fidelidade_visual",
+      "evidencia": "folha-email-carimbo-compra q236-264 (cabeçalho do e-mail), q312, q388; folha-4b q450; sf-c (marca d'água 'GUARDA')",
+      "correcao": "Confirmar com o dono que H4 não proíbe o nome fictício dentro da tela real (a regra fala de rótulo e assinatura; o dado fictício é permitido). Se proibir: no e-mail, começar o enquadre em 'VENCE HOJE' (cortar o cabeçalho azul) e, nas trocas de página q312/q388/q450, entrar a página já rolada abaixo do cabeçalho."
+    },
+    {
+      "descricao": "O 'Continuar' escurecido no aviso pausado pode ser lido como compra bloqueada; o produto vende pelo preço público.",
+      "gravidade": "baixa",
+      "criterio": "fidelidade_visual",
+      "evidencia": "sf-g-aviso-pausado (q412); folha q396-428",
+      "correcao": "Q396-428: baixar menos o resumo e o botão (opacidade ~0,55 em vez de ~0,35) para 'Total R$ 165,00' e 'Continuar' continuarem legíveis como ativos, ou deixar 'Total R$ 165,00' a 100%, pois o preço público é a prova do 'pausa'."
+    }
+  ],
+  "riscos": [
+    "Comentário de diretor: 'e se o sócio pagou e não voltou?'. A peça não mostra a confirmação; o post já diz 'normalmente em segundos', que é a frase correta.",
+    "Se o dono ler H4 como 'nenhum nome de torcida na tela', os quadros do e-mail e as trocas de página precisam de novo enquadre (correção acima).",
+    "A carteirinha aparece VENCIDA dentro da carência de 5 dias, enquanto o painel mostraria 'Ativo'. Os prints são reais, mas a peça não deve ser usada para afirmar o status do painel."
+  ],
+  "limites_do_codigo_atual": "Nada nos meus critérios depende de recurso que falta: a confirmação de pagamento já existe gravada (socio-paga-pix.webm ~15,2-17,0 s), e as correções são de montagem.",
+  "argumento_contra_meu_veredito": "Esta cadeira tem a instrução explícita de que nome da torcida de exemplo na tela é problema, e 'GUARDA ANIL' aparece em vários quadros. Uma leitura estrita levaria a APROVA COM CONDIÇÃO ou a fidelidade abaixo de 9. Além disso, a metáfora QR → carteirinha pula o único estado ('Pagamento confirmado!') que prova a promessa 'na hora'. Mantenho APROVA porque H4 permite dado fictício verossímil, o nome está dentro da UI real e não como rótulo, e a elipse não mostra nada que o produto não faça.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

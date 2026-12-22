@@ -1,0 +1,126 @@
+{
+  "avaliador": "roteirista",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Ao ligar a voz, o bloco \"Quem cobra é o sistema.\" fica na tela ≥ 60 quadros (2,0 s = 5 palavras × 0,3 + 0,5) e \"sistema.\" aceso ≥ 1,2 s antes de a frase sair. Hoje o bloco dura 562→608 (1,53 s): abaixo do orçamento de leitura, que é gatilho de veto desta cadeira. Não veto agora só porque o tempo é provisório e o adiamento foi declarado pelo dono (pacote, \"NÃO feito de propósito\"). No render com voz, se ficar abaixo de 2,0 s, é veto.",
+  "evidencias_usadas": [
+    "studio/campanhas/2026-12-21-socio-em-dia/auditoria-visual/rodada-5/pacote.md",
+    "studio/auditoria/rubrica-visual.md",
+    "studio/auditoria/rubrica.md",
+    "studio/auditoria/criterios-visual.json",
+    "studio/campanhas/2026-12-21-socio-em-dia/02-direcao-de-arte.md",
+    "studio/campanhas/2026-12-21-socio-em-dia/03-copy.md",
+    "studio/docs/jurisprudencia-do-dono.md",
+    "studio/campanhas/2026-12-20-socios/referencia-editorial.md",
+    "studio/marca/marca.md",
+    "studio/.claude/skills/somos-direcao-reels/SKILL.md (o caminho .claude/skills/somos-direcao-reels/SKILL.md do pacote não existe na raiz)",
+    "studio/public/socio-em-dia/telas/LEIA.md",
+    "studio/docs/decisoes.md (seções de 22/12/2026)",
+    "studio/src/composicoes/socio-em-dia/tempos.ts (para dar as correções em quadro: duração das trocas de página e dos blocos de frase)",
+    "evidencias/sf-a-gancho-zona.png",
+    "evidencias/sf-a2-chegada.png",
+    "evidencias/sf-b-rascunho.png",
+    "evidencias/sf-c-vencida-zona.png",
+    "evidencias/sf-g-aviso-pausado-zona.png",
+    "evidencias/sf-h-toque-pix-zona.png",
+    "evidencias/sf-e-luz-do-qr.png",
+    "evidencias/sf-e2-carimbo-descola.png",
+    "evidencias/sf-f-preco-liberado-zona.png",
+    "evidencias/sf-d-onda-zona.png",
+    "evidencias/folha-peca-0-684.png",
+    "evidencias/folha-gancho-rascunho-lembrete.png",
+    "evidencias/folha-email-carimbo-compra.png",
+    "evidencias/folha-4b-pix-a-cada-2-quadros.png",
+    "evidencias/folha-sistema-placa-onda.png"
+  ],
+  "notas": {"composicao": 9.0, "tipografia": 9.1, "animacao": 8.8, "ritmo": 8.6},
+  "justificativa": {
+    "composicao": {
+      "natureza": "execucao",
+      "texto": "Um herói por quadro em quase toda a peça: a placa cinza achável pela cor entre as azuis já em q24 (sf-a), a placa em pé com o rascunho (sf-b), o carimbo sobre a carteirinha (sf-c), o aviso âmbar com o resto baixado (sf-g), o botão do Pix com o toque no centro (sf-h), o liberado em azul (sf-f), a placa reacesa no meio da onda (sf-d). O céu opaco guarda a frase em todas as cenas de produto; a frase fica sempre em y ≈ 270–530 e o detalhe que prova fica abaixo dela e dentro da zona (x 120–960 acima de 840; x 120–780 abaixo). A exceção é q466–q482: a luz do QR divide o quadro com o botão \"Copiar código Pix\" (o azul mais saturado do quadro), o QR branco atrás e a lista de passos 1–3 legível embaixo (sf-e).",
+      "por_que_nao_e_10": "sf-e (q472) tem 3 coisas acesas ao mesmo tempo (luz/carteirinha, botão Copiar, lista de passos); o rascunho encosta na frase (borda da placa em y 565, frase termina em y 545: 20 px); a placa cinza do gancho passa ~45 px abaixo de y 1250 em q24."
+    },
+    "tipografia": {
+      "natureza": "execucao",
+      "texto": "LegendaFrase consistente: frase inteira, Archivo 700 ~64 px + UMA palavra em Archivo Black ~136 px; dor em branco (atrasou, cobrar?, pior, vence, pausa) e solução em azul (sozinho, voltam, sistema, parceira), uma semântica que se lê no mudo. Artigos chegam com a palavra seguinte (\"é o pior\", \"é o sistema\"), sem palavra solta. Fantasma neutro a ~20%: dá o desenho da frase sem competir. Posição constante em todas as cenas. O rascunho (60 px, cinza claro) é menor que a palavra destacada, como a direção pede.",
+      "por_que_nao_e_10": "O bloco 4b é o único de 3 linhas e 11 palavras (\"Pagou no Pix, / a carteirinha e o desconto / voltam na hora.\"), acima do teto de 6 palavras/2 linhas da skill de reels; vem da copy aprovada, mas pesa a leitura no trecho mais denso da peça. Destaques curtos (\"pausa.\" 408→430 = 0,7 s; \"sistema.\" 588→608 = 0,67 s) dependem da voz."
+    },
+    "animacao": {
+      "natureza": "execucao",
+      "texto": "Anima o caminho, não a palavra: o rascunho digita e apaga NA placa; o carimbo VENCIDA bate em \"vence\" e a cor cai junto; o toque em \"Pagar no Pix\" com a bolinha que afunda e some antes de a página andar; a luz nasce no QR, abre a carteirinha ainda vencida e o carimbo descola quando o fio passa (q478–q486), depois volta o ATIVO (q488) e o 21/01/2027; o aviso âmbar e o liberado azul com o resto baixando; a tela vira a placa e a placa reacende antes da onda. Cada micro-animação muda o estado da história.",
+      "por_que_nao_e_10": "As trocas de página são mais rápidas que todo o resto e mostram conteúdo de passagem: o Pix sobe em 6 quadros (pixDe 447 → pixAte 453) e em q450 aparece o topo de outra página (\"R$ 33,00 · Mensalidade de sócio · Aguardando pagamento\") por 1–2 quadros; a compra da 4a passa pelo seletor \"SOU SÓCIO R$ 120,00 / PÚBLICO R$ 150,00\" em q388; a da 4b, em q526. Leem como solavanco, não como \"a página sobe\". O carimbo que descola em sf-e2 lê mais como esmaecer no lugar (fantasma translúcido quase sem giro) do que como \"sobe e gira\"."
+    },
+    "ritmo": {
+      "natureza": "hipotese",
+      "texto": "Os planos têm o tamanho certo para a ideia: gancho 2,1 s, pergunta 2,2 s, rascunho 3,1 s, e-mail 2,5 s, vencida 2,0 s, pausa 2,0 s com respiro (q418–q430), Pix 4,1 s, parceira 2,5 s. Os blocos de frase cumprem o orçamento de leitura (palavras × 0,3 + 0,5), exceto \"Quem cobra é o sistema.\" (1,53 s para 2,0 s) e \"Quem da sua diretoria vai cobrar?\" (2,2 s para 2,3 s). O 4b ainda tem 7 acontecimentos em 4,1 s (toque, troca de página, QR, luz, carimbo sai, ATIVO, troca de página, liberado); com o QR parado só 453→467 (0,47 s). Ganha tempo quando a voz entrar, mas hoje é o trecho com mais risco de perder o espectador (8–17 s, a mesa de copy já pediu para vigiar).",
+      "por_que_nao_e_10": "Hold da virada abaixo do orçamento; 4b denso; trocas de página de 6–8 quadros; a imagem atrasa a frase em q370–q392 (\"O desconto no ingresso\" aceso sobre a carteirinha vencida antes de a página do ingresso chegar).",
+      "metrica_que_confirma": "Retenção média e a curva de retenção entre 14 s e 19 s (bloco 4b e virada): queda acima da média do perfil nesse trecho derruba a nota; curva plana até 22 s confirma. Taxa de pulo nos 3 s confirma o gancho visual (placa que apaga em \"atrasou\")."
+    }
+  },
+  "pontos_fortes": [
+    "Cor da palavra destacada carrega a história no mudo: dor em branco, solução em azul, e o azul só aparece depois do sistema agir.",
+    "O rascunho na própria placa (digita durante \"Cobrar parceiro\", apaga em \"pior\") é a objeção virando objeto, sem interface de terceiro.",
+    "Sincronia palavra-objeto no 4b: \"a carteirinha\" acende quando a carteirinha aparece (q468), \"voltam\" acende sobre o ATIVO (q518) e o liberado chega em \"na hora\".",
+    "Céu opaco e posição fixa da frase: nenhum texto do produto aparece atrás da frase em nenhum quadro da folha.",
+    "Aviso pausado (âmbar) e liberado (azul) com o mesmo tratamento: o espelho 4a/4b da direção é visível."
+  ],
+  "problemas": [
+    {
+      "descricao": "Troca de página do Pix em 6 quadros com o topo de outra página aparecendo de passagem; o mesmo nas duas trocas para a compra.",
+      "gravidade": "media",
+      "criterio": "animacao",
+      "evidencia": "folha-4b q448–q452 (q450 mostra \"R$ 33,00 · Mensalidade de sócio · Aguardando pagamento\"); folha-email q388 (seletor SOU SÓCIO/PÚBLICO); folha-4b q526",
+      "correcao": "tempos.ts: pixDe 447 → pixAte 459 (12 quadros, ease-out), compraVoltaDe 521 → compraVoltaAte 531 (10 quadros). Em Produto.tsx, a página nova entra JÁ rolada no ponto final (QR; aviso do ingresso) e só ela sobe do pé do vidro; nada de rolar pela página de cima a baixo durante a troca, para nenhum quadro mostrar o topo de outra tela. Para pagar os 6 quadros: claraoDe 467 → 471 e corVoltaAte 493 → 495, mantendo o ATIVO inteiro ≥ 0,85 s (495→521)."
+    },
+    {
+      "descricao": "A luz do QR divide o quadro com o botão \"Copiar código Pix\" (o azul mais forte do quadro), o QR e a lista de passos legível.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-e-luz-do-qr.png (q472): botão em y 565–705, lista 1–3 em y 1630–1920",
+      "correcao": "q463–q467: baixar a página do Pix (botão Copiar, QR, \"Ver o código Pix\", lista) a 30% de opacidade, a mesma regra do aviso pausado; só o QR fica a 100% até virar luz em 467. Retirar a baixa junto com a página em compraVoltaDe."
+    },
+    {
+      "descricao": "\"Quem cobra é o sistema.\" sai antes do orçamento de leitura e \"sistema.\" fica aceso ~0,67 s.",
+      "gravidade": "media",
+      "criterio": "ritmo",
+      "evidencia": "folha-sistema q562 (fantasma) → q606 (último quadro com a frase); tempos.ts sistema.@588, A@609",
+      "correcao": "Com o take: o bloco fica ≥ 60 quadros e \"sistema.\" ≥ 36 quadros aceso; a pausa antes de \"A diretoria\" sai do take (PARA-ELEVENLABS pede pausa ali). Se o take não der o tempo, segurar a frase até reacende (606) + 18 (624) e começar \"A diretoria\" na fala real, sem acelerar nada (V1)."
+    },
+    {
+      "descricao": "A frase anda na frente da imagem: \"O desconto no ingresso\" acende sobre a carteirinha vencida por ~0,5 s antes de a página do ingresso chegar.",
+      "gravidade": "baixa",
+      "criterio": "ritmo",
+      "evidencia": "folha-email q372–q384 (frase nova, carteirinha VENCIDA); a página só chega em q392",
+      "correcao": "Com o take: compraVenceDe = quadro de \"desconto\" − 4 (hoje 370 − 4 = 366), compraVenceAte = +12. Mantém a VENCIDA inteira 354→366 + a batida (≈ 0,7 s). Se a mesa preferir a VENCIDA mais longa, segurar a frase \"Atrasou, a carteirinha vence.\" até o início da troca."
+    },
+    {
+      "descricao": "O carimbo que descola lê como esmaecer no lugar (fantasma translúcido, quase sem giro), não como algo que solta e sai.",
+      "gravidade": "baixa",
+      "criterio": "animacao",
+      "evidencia": "sf-e2-carimbo-descola.png (q478); folha-4b q478–q486",
+      "correcao": "Opacidade a 100% nos primeiros 5 dos 10 quadros de carimboSai (só sobe 30 px e gira 4°), depois sobe os 36 px restantes, gira até 8° e some em 5 quadros; uma sombra de contato (preto 25%, desfoque 6 px) que fica no lugar e some nos 3 primeiros quadros mostra que ele soltou."
+    },
+    {
+      "descricao": "A placa do rascunho encosta na 3ª linha da frase.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-b-rascunho.png (q172): borda de cima da placa em y 565, linha \"trabalho da diretoria.\" termina em y 545",
+      "correcao": "Rascunho.tsx: descer o centro da placa 40 px (topo em y ≥ 600), ou reduzir a altura da placa em 60 px mantendo o texto em y ≈ 1060."
+    },
+    {
+      "descricao": "A placa cinza do gancho passa da linha de segurança de baixo.",
+      "gravidade": "cosmetica",
+      "criterio": "composicao",
+      "evidencia": "sf-a-gancho-zona.png (q24): placa em y 995–1295, a zona termina em y 1250",
+      "correcao": "Câmera do gancho (mundo.ts): alvo 60 px mais alto entre q0 e q60, para a placa caber em y ≤ 1240."
+    }
+  ],
+  "riscos": [
+    "O take tem 27,17 s e a montagem provisória 28,9 s: se a voz ficar mais rápida, o 4b e a virada ficam ainda mais curtos. Montar no take sem comprimir as seguras (QR ≥ 0,5 s, ATIVO ≥ 0,85 s, \"sistema.\" ≥ 1,2 s).",
+    "No mudo, o fantasma a 20% deixa a frase inteira legível antes de acender; quem lê rápido lê o \"voltam\" antes do toque no Pix. Aceitável, mas tira um pouco da surpresa da volta.",
+    "8–17 s é o trecho mais longo de produto e o mais denso; é aí que a retenção cai se cair."
+  ],
+  "limite_do_codigo": "Nenhum dos meus critérios depende de recurso que falte: composição, tipografia e animação sobem a 9 com o que está no código (tempos.ts, Produto.tsx, Rascunho.tsx). Ritmo só passa de ~8,8 ligando a voz (decisão do dono, não limite técnico).",
+  "argumento_contra_meu_veredito": "Pela regra da cadeira, \"Quem cobra é o sistema.\" fica 1,53 s para um orçamento de 2,0 s, e isso já é veto. Aprovar com condição aposta que o take vai dar a pausa, e o take é mais curto que a montagem. Do outro lado, ritmo e animação abaixo de 9 numa rodada extra podem ser excesso de rigor: as trocas de 6 quadros duram 0,2 s e quase ninguém nota o quadro de passagem no celular.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

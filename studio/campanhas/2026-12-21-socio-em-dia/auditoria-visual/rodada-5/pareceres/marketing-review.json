@@ -1,0 +1,127 @@
+{
+  "avaliador": "marketing-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Ritmo só é rejulgado com o take da voz ligado (V1): o destaque de 'voltam' tem de acender junto com o chip ATIVO (hoje q518, o ATIVO entra em q488) e 'Quem cobra é o sistema.' precisa segurar >= 1,2 s. Sem isso, ritmo fica abaixo de 9 por definição; nada na parte visual é veto de marketing (sem promessa maior que o produto, sem preço da plataforma, sem marca da Conversão Black, fechamento/CTA fora desta rodada).",
+  "evidencias_usadas": [
+    "studio/campanhas/2026-12-21-socio-em-dia/auditoria-visual/rodada-5/pacote.md",
+    "studio/auditoria/criterios-visual.json",
+    "studio/auditoria/rubrica-visual.md",
+    "studio/auditoria/rubrica.md",
+    "studio/campanhas/2026-12-21-socio-em-dia/02-direcao-de-arte.md",
+    "studio/campanhas/2026-12-21-socio-em-dia/03-copy.md",
+    "studio/docs/jurisprudencia-do-dono.md",
+    "studio/campanhas/2026-12-20-socios/referencia-editorial.md",
+    "studio/docs/decisoes.md (seções de 22/12/2026)",
+    "studio/conhecimento/verdade-do-produto.md (busca: taxa de serviço 10%, linha 22 e seção 'Taxa de 10%: como falar')",
+    "evidencias/folha-peca-0-684.png",
+    "evidencias/folha-gancho-rascunho-lembrete.png",
+    "evidencias/folha-email-carimbo-compra.png",
+    "evidencias/folha-4b-pix-a-cada-2-quadros.png",
+    "evidencias/folha-sistema-placa-onda.png",
+    "evidencias/sf-a-gancho.png",
+    "evidencias/sf-a2-chegada.png",
+    "evidencias/sf-b-rascunho.png",
+    "evidencias/sf-c-vencida.png",
+    "evidencias/sf-c-vencida-zona.png",
+    "evidencias/sf-g-aviso-pausado.png",
+    "evidencias/sf-h-toque-pix.png",
+    "evidencias/sf-e-luz-do-qr.png",
+    "evidencias/sf-e2-carimbo-descola.png",
+    "evidencias/sf-f-preco-liberado.png",
+    "evidencias/sf-f-preco-liberado-zona.png",
+    "evidencias/sf-d-onda.png"
+  ],
+  "notas": {
+    "direcao_de_arte": 9.0,
+    "composicao": 9.1,
+    "tipografia": 9.2,
+    "mockups": 9.1,
+    "ritmo": 8.6
+  },
+  "justificativa": {
+    "direcao_de_arte": {
+      "natureza": "execucao",
+      "texto": "A imagem-conceito é própria e serve à promessa (desejo = respeito e paz com o parceiro, não a feature): a placa que apaga no meio do azul (q12-q24, dentro do 1º segundo), o rascunho 'Fala, parceiro… e a mensalidade?' digitado e apagado na própria placa (sf-b, a objeção virou objeto), o carimbo VENCIDA recortado do print real que bate e depois descola (sf-c, sf-e2) e a placa reacesa com a onda (sf-d). Ritmo de luz escuro → claro (e-mail) → escuro → luz do QR → arquibancada, como manda a regra editorial 4. Q2: não poderia ser de outra marca; continua a série da Sócios.",
+      "por_que_nao_e_10": "A placa reacesa no fim (sf-d, q672) sai num azul claro lavado (mistura com #8FB0FF): no celular, a 1 m, ela lê mais como 'diferente/desbotada' do que como 'a mais acesa', e diferença de cor nesta peça significa 'atrasou'. E a arquibancada é de cartões sem nenhum sinal de gente: a metáfora 'placa = sócio' depende da frase para ser entendida no 1º segundo."
+    },
+    "composicao": {
+      "natureza": "execucao",
+      "texto": "Um herói por quadro na quase totalidade: placa cinza (sf-a, sf-a2), rascunho (sf-b), carteirinha em macro sem moldura (sf-c), aviso âmbar com o resto baixado (sf-g), botão do Pix no centro com o toque (sf-h), 'Preço de sócio liberado' com contorno azul (sf-f). Frase sempre em cima com céu opaco; prova dentro da zona essencial (sf-c-zona: VENCIDA e o chip inteiros no retângulo; sf-f-zona: título e 'R$ 120,00' dentro).",
+      "por_que_nao_e_10": "Dois quadros de passagem ainda juntam elementos: q470-q476 (sf-e) a carteirinha nasce dentro do QR com o botão 'Copiar código Pix' aceso e o texto 'Ou esc…arelho.' cortado nas laterais (3 coisas competem por ~0,25 s); q450 mostra uma página intermediária ('GUARDA ANIL · Minha conta · Aguardando pagamento · expira em 167h 59min') por 2 quadros."
+    },
+    "tipografia": {
+      "natureza": "execucao",
+      "texto": "Frase inteira com UMA palavra destacada em Archivo Black, Archivo 700 no resto; cor segue a mensagem (dor em branco: atrasou, cobrar?, pior, vence, pausa; solução em azul: sozinho, voltam, sistema, parceira). Fantasma neutro a ~20% que acende com a fala; tamanho e contraste legíveis no celular em todos os styleframes; texto da tela real nunca sob a frase.",
+      "por_que_nao_e_10": "A frase mais longa ('Pagou no Pix, / a carteirinha e o desconto / voltam na hora.', 3 linhas, sf-f) ocupa 270-530 px e é a que mais pesa no trecho mais denso; 'voltam' (a palavra que muda o sentido) só acende em q518, 30 quadros depois do ATIVO (q488): a palavra chega atrasada em relação à prova. Depende da voz, mas hoje está descasado."
+    },
+    "mockups": {
+      "natureza": "execucao",
+      "texto": "Telas reais do produto, grandes e nítidas (texto do app bem acima de 40 px nos styleframes: 'Sua associação não está em dia', 'Pagar no Pix · R$ 33,00', 'Preço de sócio liberado'), torcida fictícia Guarda Anil coerente com a paleta da marca, 'Sócio desde nov/2026' coerente com o plano mensal, lista de benefícios com ✓ fora do quadro, nada de H4. Celular com moldura só quando o aparelho é o assunto (e-mail, q228-q264; 'sistema', q578-q594); macro sem moldura no resto.",
+      "por_que_nao_e_10": "O resumo da compra deixa 'Taxa de serviço (10%)' legível (~40 px, baixado mas lido) em sf-g e sf-f por ~2,5 s somados: é verdade e é 'Comunicável: Sim', mas numa peça sobre mensalidade é um 3º número que a peça não explica e que um diretor pode ler como 'a plataforma fica com 10%', contra a oferta 'mensalidade fixa, sem porcentagem das vendas'. E o e-mail no celular (q228-q264) começa com texto pequeno antes do macro."
+    },
+    "ritmo": {
+      "natureza": "hipotese",
+      "texto": "Os planos de mundo e o rascunho respiram (gancho ~1,9 s com a placa apagando no 1º segundo; rascunho digitado e apagado ~2 s; VENCIDA ~0,9 s; aviso pausado ~1 s). O bloco 4b concentra toque (~0,6 s) → QR (~0,55 s) → luz/carteirinha (~0,25 s) → carimbo descola (~0,3 s) → ATIVO (~1 s) → compra liberada em ~3,3 s, e 'Quem cobra é o sistema.' fica ~1,5 s (q562-q606) com o celular encolhendo.",
+      "por_que_nao_e_10": "Sem a voz, o trecho de maior risco de retenção (8-17 s, apontado pela mesa de copy) tem 6 acontecimentos em ~3,3 s e a palavra-chave da virada ('sistema') segura pouco. Não passa de ~8,6 sem ligar o take.",
+      "metrica_que_confirma": "retenção média e a curva de retenção entre 8 e 17 s do Reels publicado (queda > 15 pontos nesse trecho derruba a nota); retenção nos 3 s confirma o gancho visual (placa apagando no 1º segundo)."
+    }
+  },
+  "pontos_fortes": [
+    "A objeção vira objeto: o rascunho 'Fala, parceiro… e a mensalidade?' digitado e apagado na placa (sf-b, q144-q204) é o momento de identificação mais forte da peça para a diretoria.",
+    "Promessa do tamanho do produto: a prova mostra só o que o sistema trava (carteirinha VENCIDA, 'Sua associação não está em dia') e o que volta (ATIVO, 21/01/2027, 'Preço de sócio liberado'), com a mesma tela nos dois estados.",
+    "Simetria âmbar (pausa) × azul (liberado) com o resto baixado: o espectador vê só o que mudou (sf-g × sf-f).",
+    "Nenhum preço da plataforma, nenhuma marca da Conversão Black, nenhum H4 antes do fechamento; os preços que aparecem são da torcida fictícia (mensalidade R$ 33, ingresso R$ 150/120).",
+    "A placa que apaga aparece dentro do 1º segundo (q12-q24), dando mudança visual ao gancho antes de qualquer fala."
+  ],
+  "problemas": [
+    {
+      "descricao": "'voltam' acende 30 quadros depois da prova (ATIVO): a palavra que muda o sentido chega quando a tela já mudou de página.",
+      "gravidade": "media",
+      "criterio": "ritmo",
+      "evidencia": "folha-4b: chip ATIVO em q488; 'voltam' azul só em q518-q520; compra entra em q524",
+      "correcao": "Com os tempos provisórios: acender 'voltam' em q488 (junto com o chip ATIVO) e segurar a carteirinha ATIVA até q512 antes de a página subir; com a voz: casar o início da sílaba 'vol-' com q do ATIVO (±2 quadros)."
+    },
+    {
+      "descricao": "Placa reacesa sai num azul claro lavado; no celular pode ler como 'diferente' (a semântica da peça para placa diferente é 'atrasou'), não como 'a mais acesa'.",
+      "gravidade": "baixa",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-d-onda (q672), placa central em ~#7A98E0 contra vizinhas #2A5BE0",
+      "correcao": "ArquibancadaTorcida: em vez de misturar com #8FB0FF, manter o núcleo saturado (#3D7BFF) com emissivo acima do limiar do bloom (brilho >= 1,3 com limiar 1,05) para a placa FLORESCER em azul (halo de ~24 px) e não clarear para pastel."
+    },
+    {
+      "descricao": "'Taxa de serviço (10%)' legível no resumo da compra: 3º número que a peça não explica e que pode ser lido como porcentagem da plataforma.",
+      "gravidade": "baixa",
+      "criterio": "mockups",
+      "evidencia": "sf-g-aviso-pausado (y 1420) e sf-f-preco-liberado (y 1458), q396-q428 e q526-q570",
+      "correcao": "Baixar o cartão do resumo para 20% (o mesmo nível do fantasma da frase) em q400-q428 e q536-q560, ou subir o enquadre em ~300 px para que a câmera acabe em 'Quantidade' (a prova do desconto já está no aviso: 'para pagar R$ 120,00' / 'Seu ingresso sai por R$ 120,00')."
+    },
+    {
+      "descricao": "Quadro de passagem com 3 elementos: a carteirinha nasce dentro do QR com o botão 'Copiar código Pix' aceso e a linha 'Ou esc…arelho.' cortada.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-e-luz-do-qr (q472); folha-4b q470-q476",
+      "correcao": "q466-q476: baixar a página do Pix (botão, legenda do QR e passos) a 35%, como já se faz no resumo da compra, para que só a placa de luz da carteirinha fique acesa."
+    },
+    {
+      "descricao": "Página intermediária com 'Aguardando pagamento · expira em 167h 59min' aparece por 2 quadros entre o toque e o QR.",
+      "gravidade": "cosmetica",
+      "criterio": "composicao",
+      "evidencia": "folha-4b q450",
+      "correcao": "Cortar q449-q451 (ir do toque em q448 direto para o QR em q452) ou subir o enquadre para começar no QR."
+    }
+  ],
+  "riscos": [
+    "Retenção entre 8 e 17 s: o bloco de produto é o mais longo e o 4b o mais denso; se a curva cair aí, o problema é ritmo (voz), não a direção.",
+    "Gancho abstrato: cartões azuis sem gente dependem da frase para virar 'sócios'. No mudo, 'Sócio atrasou a mensalidade' carrega; se a taxa de pulo nos 3 s ficar acima da média da conta, o caminho é a placa com indício de torcida (silhueta/cachecol), o que pede asset 3D de multidão com licença livre (limite já declarado na r4, não alcançável só com o código atual).",
+    "'Sistema' como gíria de polícia: a imagem do celular encolhendo para a placa azul evita a máquina fria; manter assim.",
+    "Comentários sobre a taxa de 10% se ela continuar legível; o texto do post não a explica (copy fora de julgamento, só registrando)."
+  ],
+  "argumento_contra_meu_veredito": "Dá para dizer que eu deveria VETAR o ritmo ou dar null: a rodada pede para julgar o ritmo visual sem a voz, e com tempos provisórios qualquer nota de ritmo é palpite; e a placa reacesa pastel pode ser lida como erro de semântica de cor (cor diferente = atrasou) na imagem que fecha a promessa, o que puxaria direção de arte abaixo de 9. Na direção oposta, os 4 problemas restantes de execução são de baixa gravidade e a direção de arte, a tipografia e os mockups estão em padrão profissional; ritmo abaixo de 9 é declarado e conhecido (depende de V1), não falha da direção.",
+  "alcancavel_com_codigo_atual": {
+    "direcao_de_arte, composicao, tipografia, mockups": "sim; as correções acima são de parâmetro (cor/emissivo, opacidade, enquadre, corte).",
+    "ritmo": "não sem ligar o take da voz (V1): as seguras dependem dos tempos reais; nenhuma ferramenta nova falta.",
+    "direcao_de_arte acima de ~9,3": "pede asset 3D de torcida (silhuetas/multidão, licença livre) para a placa ler como gente no 1º segundo."
+  },
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}
