@@ -389,3 +389,14 @@ embaixo, arquibancada de quadradinhos chamando atenção atrás, legenda): preci
   (desenho do produto), não defeito.
 - **Não feito, de propósito:** "Pagamento confirmado!" (o bloco já tem 8 acontecimentos em 4 s; o ATIVO é a
   confirmação). Segurar "Quem cobra é o sistema" ≥ 2 s depende da voz: fica para quando o dono liberar o áudio.
+- **Mesa r4: 8,69** (sem veto; fidelidade 9,03, técnica 9,0). Correções para a r5: gancho num empurrão só em escala log
+  (a placa cinza com ~200 px desde o 1º quadro; as vizinhas baixam a ~80%); placa reacesa clareada no matiz da marca
+  (`matizFixo` em `ArquibancadaTorcida`: mistura em sRGB com #8FB0FF; multiplicar saturava em ciano e misturar com branco
+  em espaço linear virava lavanda) e câmera final mais alta (herói inteiro); onda sem sorteio por placa, pulo 1,5×;
+  luz do QR que nasce de um ponto e cresce sem piscar; carimbo que sobe 66 px e gira 8° ao descolar; botão do Pix no
+  centro; lista do Pix e resumo da compra baixam; aviso pausado em âmbar (o do produto); luz azul atrás apagada na
+  vencida; fantasma da frase neutro e 1ª palavra acesa no quadro 0; "Sócio desde nov/2026" (semente com `criadoEm`
+  19/11/2026 e carteirinhas regravadas). **Lição:** clarear cor em three.js com `lerp` acontece em espaço linear; para
+  manter o matiz, converter para sRGB antes de misturar.
+- **Limites declarados pela mesa (r4):** 3D acima de ~9,3 com gente na arquibancada (silhuetas, braços) pede asset 3D de
+  multidão com licença livre; ritmo não passa de ~8,5 sem ligar a voz (as seguras das palavras dependem do take).

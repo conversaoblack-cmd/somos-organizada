@@ -3,11 +3,11 @@
   "avisoNoPost": "Telas reais do sistema com dados fictícios.",
   "torcida": "Guarda Anil (fictícia, demonstração; TORCIDA_ESTUDIO=anil node scripts/semente-estudio.mjs)",
   "roteiro": "campanhas/2026-12-21-socio-em-dia/captura/socio-paga-pix.json",
-  "estadoNoEmulador": "Bruno Almeida (socio5@exemplo.test) no emulador local: validoAte = 2026-12-20T02:59:00Z (19/12 23:59, Bahia), status ativo; pedido de adesão datado de 19/11/2026 21:08 (Bahia) em criadoEm/pagoEm. Depois do Pix pago, o servidor gravou validoAte = agora + 1 mês (22/01/2027); um vigia no emulador repôs, em < 0,1 s e antes de a carteirinha abrir, 2027-01-22T00:27:00Z (21/01/2027 21:27, Bahia), a mesma validade da gravação violeta (feita em 21/12 21:27).",
+  "estadoNoEmulador": "Bruno Almeida (socio5@exemplo.test) no emulador local: validoAte = 2026-12-20T02:59:00Z (19/12 23:59, Bahia), status ativo (PATCH antes de gravar); ficha do sócio (socios/{uid}.criadoEm) e pedido de adesão (criadoEm/pagoEm) em 19/11/2026 21:08 (Bahia), pela semente (TORCIDA_ESTUDIO=anil node scripts/semente-estudio.mjs, seção 6): a carteirinha mostra \"SÓCIO DESDE nov/2026\". Depois do Pix pago, o servidor gravou validoAte = agora + 1 mês (22/01/2027); um vigia no emulador repôs, antes de a carteirinha abrir, 2027-01-22T00:27:00Z (21/01/2027 21:27, Bahia), a mesma validade da gravação violeta (feita em 21/12 21:27).",
   "base": "http://127.0.0.1:4173",
   "conta": "socio5@exemplo.test",
   "commitDoProduto": "3240791cadadc46f9c1a902936968d13aa9bf273",
-  "gravadoEm": "2026-12-22T20:18:50.850Z",
+  "gravadoEm": "2026-12-22T21:07:40.161Z",
   "viewport": {
     "width": 390,
     "height": 844
@@ -56,27 +56,29 @@
     {
       "nome": "pix-mensalidade",
       "arquivo": "pix-mensalidade.png",
-      "ms": 13125
+      "ms": 13125,
+      "daGravacaoDe": "2026-12-22T20:18:50.850Z"
     },
     {
       "nome": "pix-pagamento-confirmado",
       "arquivo": "pix-pagamento-confirmado.png",
-      "ms": 18329
+      "ms": 18329,
+      "daGravacaoDe": "2026-12-22T20:18:50.850Z"
     },
     {
       "nome": "carteirinha-voltou",
       "arquivo": "carteirinha-voltou.png",
-      "ms": 23188
+      "ms": 21346
     },
     {
       "nome": "carteirinha-voltou-em-dia",
       "arquivo": "carteirinha-voltou-em-dia.png",
-      "ms": 27704
+      "ms": 25844
     },
     {
       "nome": "carteirinha-voltou-em-dia-6x",
       "arquivo": "carteirinha-voltou-em-dia-6x.png",
-      "ms": 28586,
+      "ms": 26579,
       "escala": 6,
       "regiaoCss": {
         "x": 23,
@@ -94,7 +96,8 @@
     {
       "nome": "ingresso-preco-liberado",
       "arquivo": "ingresso-preco-liberado.png",
-      "ms": 41878
+      "ms": 41878,
+      "daGravacaoDe": "2026-12-22T20:18:50.850Z"
     },
     {
       "nome": "ingresso-preco-liberado-6x",
@@ -112,7 +115,8 @@
         "y": 667,
         "width": 1008,
         "height": 342
-      }
+      },
+      "daGravacaoDe": "2026-12-22T20:18:50.850Z"
     }
   ],
   "ocultado": [
@@ -131,8 +135,28 @@
     "corretor ortográfico desligado"
   ],
   "quadrosDaFluida": {
-    "usados": 392,
-    "descartadosAmpliados": 79
+    "usados": 408,
+    "descartadosAmpliados": 64
   },
-  "errosNoConsole": []
+  "errosNoConsole": [],
+  "build": "site de produção do commit 3240791 (vite build --mode emulador, servido em :4173); web/ e functions/ sem mudança até 5c1f783, o HEAD na regravação de 22/12/2026 ~21h UTC",
+  "regravacao": {
+    "motivo": "mesa de avaliadores, 22/12/2026: \"SÓCIO DESDE dez/2026\" com \"VÁLIDA ATÉ 19/12/2026\" num plano Mensal não fecha; a semente passou a datar a ficha do Bruno na adesão (19/11/2026 21:08, Bahia)",
+    "regravados": [
+      "carteirinha-voltou.png",
+      "carteirinha-voltou-em-dia.png",
+      "carteirinha-voltou-em-dia-6x.png",
+      "socio-paga-pix.webm",
+      "socio-paga-pix-nitida.webm",
+      "socio-paga-pix-marcas.json"
+    ],
+    "mantidosDaGravacaoAnterior": [
+      "pix-mensalidade.png",
+      "pix-pagamento-confirmado.png",
+      "ingresso-preco-liberado.png",
+      "ingresso-preco-liberado-6x.png"
+    ],
+    "versaoAnterior": "/tmp/claude-0/s/191308205529/scratchpad/telas-anil-v1/ (cópia local, fora do Git; no Git: commit 5c1f783)",
+    "nota": "os mantidos não mostram \"Sócio desde\" e ficaram os da gravação anterior (o \"ms\" deles é daquela gravação, em \"daGravacaoDe\", não do .webm novo); na regravação eles saíram iguais: 0 px diferente (pix-pagamento-confirmado: 15 px com diferença <= 4 de 255)"
+  }
 }
