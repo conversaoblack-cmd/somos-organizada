@@ -1,6 +1,7 @@
 import {Audio} from '@remotion/media';
 import React, {useMemo} from 'react';
 import {AbsoluteFill, staticFile, useCurrentFrame} from 'remotion';
+import {Borrao, type Faixa} from '../../biblioteca/Borrao';
 import {COR, MARCA} from '../../marca/tokens';
 import {AssinaturaA, duracaoAssinatura} from '../socios/AssinaturaA';
 import {Fechamento} from './Fechamento';
@@ -22,19 +23,39 @@ const VAO = 30;
 const RAIO = 44;
 const FECHA = PLANO.assinatura + duracaoAssinatura(SEMENTE, VIRADA) - 1;
 
+/** onde o gesto é rápido demais para um instante só: as duas viradas e o carimbo caindo (a troca de página borra na própria tela) */
+const BORRAO: Record<'placa' | 'celular' | 'volta', Faixa[]> = {
+  placa: [[PLANO.lembrete - 6, PLANO.lembrete - 1]],
+  celular: [
+    [PLANO.lembrete, PLANO.lembrete + 3, 15],
+    [PLANO.lembrete + 4, PLANO.lembrete + 7],
+    [MOMENTO.carimboBate - 4, MOMENTO.carimboBate - 1],
+    [PLANO.parceira - 7, PLANO.parceira - 1],
+  ],
+  volta: [[PLANO.parceira, PLANO.parceira + 6]],
+};
+
 export const SocioEmDia: React.FC = () => {
   const f = useCurrentFrame();
   const frases = useMemo(() => montarFrases(FRASES), []);
   let cena: React.ReactNode;
   if (f < PLANO.lembrete)
     cena = (
-      <>
+      <Borrao faixas={BORRAO.placa}>
         <MundoEmDia />
         {f >= MOMENTO.digitaDe - 6 ? <Rascunho /> : null}
-      </>
+      </Borrao>
     );
-  else if (f < PLANO.parceira) cena = <CelularEmDia />;
-  else if (f < PLANO.assinatura) cena = <MundoEmDia />;
+  else if (f < PLANO.parceira) cena = (
+      <Borrao faixas={BORRAO.celular}>
+        <CelularEmDia />
+      </Borrao>
+    );
+  else if (f < PLANO.assinatura) cena = (
+      <Borrao faixas={BORRAO.volta}>
+        <MundoEmDia />
+      </Borrao>
+    );
   else if (f < FECHA)
     cena = (
       <AssinaturaA
@@ -51,7 +72,7 @@ export const SocioEmDia: React.FC = () => {
   else cena = <Fechamento inicio={FECHA} vao={VAO} raio={RAIO} linkEntra={796} pouso={862} />;
   return (
     <AbsoluteFill style={{backgroundColor: COR.fundo}}>
-      <Audio src={staticFile('audio/socio-em-dia/voz.wav')} />
+      <Audio src={staticFile('audio/socio-em-dia/final.wav')} />
       {cena}
       <LegendaFrase frases={frases} />
     </AbsoluteFill>

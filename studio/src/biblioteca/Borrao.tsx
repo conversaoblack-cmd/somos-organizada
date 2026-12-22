@@ -1,0 +1,31 @@
+import React from 'react';
+import {AbsoluteFill, Freeze, useCurrentFrame} from 'remotion';
+
+/**
+ * Borrão de movimento de verdade (o obturador da câmera): dentro de `faixas`, a cena é desenhada em `amostras` instantes do
+ * mesmo quadro e a média vira a imagem. Fora delas, desenha uma vez só (nítido e barato). Cada faixa é [primeiro, último]
+ * quadro, e os instantes nunca saem dela: a cena de um lado do corte não vaza para o outro.
+ * Diferente do `CameraMotionBlur` da Remotion, o obturador é CENTRADO no quadro (a imagem não adianta em relação à voz) e a
+ * média é por opacidade em pilha (1, 1/2, 1/3…): o preto da marca não escurece por arredondamento.
+ */
+/** [primeiro quadro, último quadro, amostras (se o gesto pedir mais que o padrão; o Chrome aguenta até 16 telas 3D)] */
+export type Faixa = [number, number, number?];
+
+export const Borrao: React.FC<{faixas: Faixa[]; amostras?: number; obturador?: number; children: React.ReactNode}> = ({faixas, amostras = 7, obturador = 0.6, children}) => {
+  const f = useCurrentFrame();
+  const faixa = faixas.find(([a, b]) => f >= a && f <= b);
+  if (!faixa) return <>{children}</>;
+  const n = faixa[2] ?? amostras;
+  return (
+    <AbsoluteFill style={{isolation: 'isolate'}}>
+      {Array.from({length: n}, (_, i) => {
+        const t = f + obturador * ((i + 0.5) / n - 0.5);
+        return (
+          <AbsoluteFill key={i} style={{opacity: 1 / (i + 1)}}>
+            <Freeze frame={Math.min(faixa[1] + 0.49, Math.max(faixa[0], t))}>{children}</Freeze>
+          </AbsoluteFill>
+        );
+      })}
+    </AbsoluteFill>
+  );
+};

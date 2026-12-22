@@ -318,6 +318,8 @@ export const CelularEmDia: React.FC = () => {
   const cam = camera(enquadreNoQuadro(f, CHAVES));
   const s = telaNoQuadro(f);
   const po = pose(f);
+  // obturador de 180°: quanto a página anda em meio quadro
+  const rastro = s.deslize === undefined ? 0 : Math.abs((telaNoQuadro(f + 0.25).deslize ?? 1) - (telaNoQuadro(f - 0.25).deslize ?? 0));
   const clara = 1 - p01(f, PLANO.vence, M.venceAte);
   const toque = projetarNaTela(PONTO.botaoPix, [0, 0, 0], cam);
   // o fundo nasce e morre no escuro do mundo: a virada acontece no mesmo preto
@@ -339,6 +341,7 @@ export const CelularEmDia: React.FC = () => {
           fim={s.a.fim}
           fonteB={s.b}
           deslize={s.deslize ?? 0}
+          rastro={rastro}
           paralaxe={0.22}
           clarao={s.clarao ?? 0}
           corClarao={LUZ}

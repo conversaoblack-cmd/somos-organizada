@@ -103,6 +103,7 @@ function materialTela() {
       fimB: {value: 2},
       mistura: {value: 0},
       deslize: {value: 0},
+      rastro: {value: 0},
       clarao: {value: 0},
       corClarao: {value: new THREE.Vector3(1, 1, 1)},
       mapaC: {value: null},
@@ -129,19 +130,25 @@ function materialTela() {
       ' uniform float mistura; uniform float deslize; uniform float clarao; uniform vec3 corClarao; varying vec2 vUv;' +
       ' uniform sampler2D mapaC; uniform float temMapaC; uniform float rolagemC; uniform float fixoC;' +
       ' uniform vec2 centroC; uniform float escalaC; uniform float opacidadeC; uniform float revelaR; uniform vec2 revelaC;' +
-      ' uniform float giroC; uniform vec2 deslocC; uniform vec4 sombraC; uniform float paralaxe; uniform float varreY; uniform float manchaR; uniform vec2 manchaC;' +
+      ' uniform float giroC; uniform vec2 deslocC; uniform vec4 sombraC; uniform float paralaxe; uniform float varreY; uniform float manchaR; uniform vec2 manchaC; uniform float rastro;' +
       // rolagem da página por baixo do cabeçalho fixo (fração da altura, a partir do topo); além do fim da captura: o fundo
       ' vec3 amostra(sampler2D m, float y, float rol, float fx, float fi){ if (y > fx) y += rol; float alem = y - fi; y = min(y, fi);' +
       '  vec2 uv = y > 1.0 ? vec2(0.01, 0.0005) : vec2(vUv.x, 1.0 - y); vec3 a = texture2D(m, uv).rgb;' +
       // depois do fim da página, a última linha se desfaz na cor da margem dela (sem listras esticadas)
       '  return alem > 0.0 ? mix(a, texture2D(m, vec2(0.004, 1.0 - y)).rgb, smoothstep(0.0, 0.035, alem)) : a; }' +
+      // a troca de página no instante `d` do deslize; com paralaxe, a de baixo recua devagar, escurece e recebe a sombra da que sobe
+      ' vec3 paginas(float y, float d){ float bordaB = 1.0 - d;' +
+      '  if (y > bordaB) { vec3 b = amostra(mapaB, y - bordaB, rolagemB, fixoB, fimB); if (paralaxe < 0.999) b += vec3(0.10, 0.14, 0.24) * exp(-(y - bordaB) / 0.0016) * (1.0 - d); return b; }' +
+      '  vec3 a = temMapa > 0.5 ? amostra(mapa, y + d * paralaxe, rolagem, fixo, fim) : vec3(0.02, 0.03, 0.05);' +
+      '  return paralaxe < 0.999 ? a * (1.0 - 0.55 * d) * (1.0 - 0.6 * exp(-(bordaB - y) / 0.035)) : a; }' +
       ' void main(){ float y = 1.0 - vUv.y; vec3 vazio = vec3(0.02, 0.03, 0.05);' +
       '  vec3 c = temMapa > 0.5 ? amostra(mapa, y + deslize * paralaxe, rolagem, fixo, fim) : vazio; float luzB = 0.0;' +
       '  if (temMapaB > 0.5) {' +
-      '   if (deslize > 0.0) { float bordaB = 1.0 - deslize;' +
-      '    if (y > bordaB) { c = amostra(mapaB, y - bordaB, rolagemB, fixoB, fimB); if (paralaxe < 0.999) c += vec3(0.10, 0.14, 0.24) * exp(-(y - bordaB) / 0.0016) * (1.0 - deslize); }' +
-      // com paralaxe, a página de baixo recua devagar, escurece e recebe a sombra da que sobe
-      '    else if (paralaxe < 0.999) c *= (1.0 - 0.55 * deslize) * (1.0 - 0.6 * exp(-(bordaB - y) / 0.035)); }' +
+      // o obturador: a média de 16 instantes do deslize dentro do quadro (deslocados por pixel, para não virar listras)
+      '   if (deslize > 0.0) { if (rastro > 0.0005) { vec3 soma = vec3(0.0);' +
+      '     float ruido = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))));' +
+      '     for (int i = 0; i < 16; i++) { vec3 q = paginas(y, clamp(deslize + rastro * ((float(i) + ruido) / 16.0 - 0.5), 0.0, 1.0)); soma += q * q; }' +
+      '     c = sqrt(soma / 16.0); } else c = paginas(y, deslize); }' +
       // a faixa de luz que sobe pela tela: abaixo dela já é a tela B
       '   else if (varreY > -0.5) { if (y > varreY) c = amostra(mapaB, y, rolagemB, fixoB, fimB);' +
       '    float dv = y - varreY; luzB = (dv > 0.0 ? 0.42 * exp(-dv / 0.05) : 0.5 * exp(dv / 0.012)) + 0.75 * exp(-(dv / 0.0022) * (dv / 0.0022)); }' +
@@ -276,6 +283,8 @@ export type CelularMarcaProps = {
   fonteB?: {src: string; rolagem?: number; fixo?: number; fim?: number};
   mistura?: number;
   deslize?: number;
+  /** borrão de movimento da troca de página: quanto o `deslize` anda com o obturador aberto (0 = nítido) */
+  rastro?: number;
   clarao?: number;
   /** a cor para onde o `clarao` leva a tela (padrão branco) */
   corClarao?: [number, number, number];
@@ -300,7 +309,7 @@ export type CelularMarcaProps = {
 };
 
 /** O aparelho (objeto da cena). Use dentro de <PalcoMarca>. */
-export const CelularMarca: React.FC<CelularMarcaProps> = ({fonte, posicao = [0, 0, 0], rotacao = [0, 0, 0], brilhoTela = 1, vidro = 0.07, rolagem = 0, fixo = 0, fim, fonteB, mistura = 0, deslize = 0, clarao = 0, corClarao = [1, 1, 1], camada, revela, paralaxe = 1, varre, mancha}) => {
+export const CelularMarca: React.FC<CelularMarcaProps> = ({fonte, posicao = [0, 0, 0], rotacao = [0, 0, 0], brilhoTela = 1, vidro = 0.07, rolagem = 0, fixo = 0, fim, fonteB, mistura = 0, deslize = 0, rastro = 0, clarao = 0, corClarao = [1, 1, 1], camada, revela, paralaxe = 1, varre, mancha}) => {
   const {corpoL, corpoA, corpoP, telaL, telaA} = CELULAR;
   const geo = useMemo(() => {
     const bisel = 0.045;
@@ -332,6 +341,7 @@ export const CelularMarca: React.FC<CelularMarcaProps> = ({fonte, posicao = [0, 
   mat.uniforms.fimB.value = fonteB?.fim === undefined ? 2 : fonteB.fim / TELA_ALTURA_PX;
   mat.uniforms.mistura.value = mistura;
   mat.uniforms.deslize.value = deslize;
+  mat.uniforms.rastro.value = rastro;
   mat.uniforms.clarao.value = clarao;
   mat.uniforms.corClarao.value.set(...corClarao);
   mat.uniforms.rolagemC.value = (camada?.rolagem ?? 0) / TELA_ALTURA_PX;
