@@ -1,0 +1,195 @@
+{
+  "avaliador": "motion-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Sem veto: o texto essencial é legível e está na zona, não há verde como cor de marca e não há falha técnica. Mas o portão (todos ≥ 9) NÃO foi atingido: 10 de 11 critérios ficam abaixo de 9. Para ir ao dono, executar as correções P1 a P8 (luz do QR revelando VENCIDA, botão do Pix e anel de toque, saltos de zoom em 10,3 s e 12,9 s, borda do aparelho, céu cortando linhas de texto, onda sem anel legível, acabamento 3D, frase montada torta).",
+  "evidencias_usadas": [
+    "rodada-3/pacote.md",
+    "rodada-3/qc.json",
+    "rodada-3/evidencias/sf-a-gancho.png",
+    "rodada-3/evidencias/sf-a-gancho-zona.png",
+    "rodada-3/evidencias/sf-b-rascunho.png",
+    "rodada-3/evidencias/sf-b-rascunho-zona.png",
+    "rodada-3/evidencias/sf-c-vencida.png",
+    "rodada-3/evidencias/sf-c-vencida-zona.png",
+    "rodada-3/evidencias/sf-e-luz-do-qr.png",
+    "rodada-3/evidencias/sf-e-luz-do-qr-zona.png",
+    "rodada-3/evidencias/sf-d-onda.png",
+    "rodada-3/evidencias/sf-d-onda-zona.png",
+    "rodada-3/evidencias/folha-peca-0-684.png",
+    "rodada-3/evidencias/folha-previa-4b-a-cada-3-quadros.png",
+    "rodada-3/evidencias/folha-gancho-rascunho-lembrete.png",
+    "rodada-3/evidencias/folha-email-carimbo-compra.png",
+    "rodada-3/evidencias/folha-sistema-placa-onda.png",
+    "studio/auditoria/rubrica-visual.md",
+    "studio/auditoria/rubrica.md",
+    "studio/auditoria/criterios-visual.json",
+    "campanhas/2026-12-21-socio-em-dia/02-direcao-de-arte.md",
+    "campanhas/2026-12-21-socio-em-dia/03-copy.md",
+    "studio/docs/jurisprudencia-do-dono.md",
+    "campanhas/2026-12-20-socios/referencia-editorial.md",
+    "studio/marca/marca.md",
+    "studio/.claude/skills/somos-direcao-reels/SKILL.md",
+    "studio/public/socio-em-dia/telas/LEIA.md"
+  ],
+  "notas": {
+    "direcao_de_arte": 8.2,
+    "composicao": 8.0,
+    "motion": 8.0,
+    "tres_d": 7.5,
+    "animacao": 8.3,
+    "efeitos": 7.6,
+    "tipografia": 8.4,
+    "mockups": 8.0,
+    "ritmo": 7.6,
+    "fidelidade_visual": 8.8,
+    "tecnica": 9.3
+  },
+  "justificativa": {
+    "direcao_de_arte": {
+      "natureza": "execucao",
+      "texto": "A imagem-conceito é própria e segue a série: uma placa cinza no meio do azul (sf-a), a placa que vira o rascunho (sf-b), o vidro do celular que volta a ser placa (q588–q600) e a onda (sf-d). À pergunta Q2 ('poderia ser de outra marca?') respondo NÃO para o mundo e para as costuras. O miolo de produto (10,4–18,8 s, ~38% da peça) é uma tela roxa da torcida de demonstração ocupando o quadro todo. É verdade do produto, mas a ideia de levar a placa azul para dentro do produto (a luz atrás do celular que apaga e reacende) não aparece em nenhum quadro de macro (q316–q560: a tela cobre o quadro inteiro).",
+      "por_que_nao_e_10": "O acabamento do mundo é de 3D de apresentação (P7). A placa some como personagem justamente no trecho em que a peça mais precisa dela (o carimbo e a volta). E no momento-chave a luz do pagamento revela a palavra VENCIDA (P1)."
+    },
+    "composicao": {
+      "natureza": "execucao",
+      "texto": "Na maioria dos quadros dá para apontar um herói em 1 s, e o céu opaco tirou o texto de cima da tela, o que melhorou em relação à rodada 2. Há falhas: em sf-a a fileira da frente (y 1330–1920, ~45% da área) é azul saturado, grande e nítida, e pesa mais que a placa cinza; em sf-d e q660–q680, com a câmera aberta, a placa herói fica com ~138 px de largura e quase tão clara quanto a crista; em sf-e o halo e o círculo competem com o botão roxo de 935 px; a faixa do céu corta linhas de texto ao meio (q276–q300 'vence hoje', sf-c avatar 'BA' em y 560–680); em q408–q420 a caixa 'SOU SÓCIO' fica cortada na borda esquerda.",
+      "por_que_nao_e_10": "Hierarquia fraca no fim da onda e no gancho (a fileira da frente compete) e cortes de texto na borda do céu."
+    },
+    "motion": {
+      "natureza": "execucao",
+      "texto": "As costuras são fortes: o empurrão até a placa (1,6–4,0 s), a placa que vira o vidro (q204–q228), o recuo em Z do celular até ele virar a placa (q572–q600) e a página que sobe. A corrente é para cima. Os problemas, inferidos dos quadros a cada 4: (a) a carteirinha chega como cartão inteiro (q312) e em 4 quadros já está em macro (q316), um salto de ~1,2× em 0,13 s; o mesmo acontece no checkout (q388→q392); (b) a arquibancada apaga em ~4 quadros (q124→q128) e isso se lê como corte; (c) a luz do QR se lê como uma íris de transição (q469–q472); (d) a crista da onda (q644–q680) aparece como placas espalhadas acendendo, não como um anel que corre.",
+      "por_que_nao_e_10": "Dois saltos de escala sem curva legível, uma transição em íris e uma onda que não se lê como movimento."
+    },
+    "tres_d": {
+      "natureza": "execucao",
+      "texto": "As placas são caixas de cantos arredondados com chanfro e um degradê de luz por cima, todas do mesmo material liso, sem textura nem micro-rugosidade. Não há feixe de refletor visível nem névoa com volume, e não há profundidade de campo: as fileiras do fundo (sf-d y 0–280) e a da frente (sf-a y 1330+) estão igualmente nítidas. Os trilhos/bancos são faixas cinza chapadas (sf-a y 905–930, 1150–1230). A luz que vem de cima e de trás escureceu a fileira da frente (sf-d), o que é uma melhora.",
+      "por_que_nao_e_10": "Falta matéria, atmosfera e lente: hoje se lê como 3D de apresentação, não como acabamento publicitário."
+    },
+    "animacao": {
+      "natureza": "execucao",
+      "texto": "Há ações reais com função: o rascunho digitado e apagado letra por letra (q132–q204, ótimo), o carimbo que bate e assenta (q352) e que descola antes de a cor voltar (q484–q493), e o toque em 'Pagar no Pix'. Mas o anel do toque dura ~0,4 s (q433–q445), quando a casa exige pelo menos 1,5 s ('anel de toque < 1,5 s'), e a tela do botão fica só ~0,6 s (q430–q448). Na luz do QR, o carimbo VENCIDA aparece de novo inteiro por ~0,5 s (q469–q484) antes de sair.",
+      "por_que_nao_e_10": "Toque curto demais para ser visto como ação, e a volta mostra o problema de novo antes da solução."
+    },
+    "efeitos": {
+      "natureza": "execucao",
+      "texto": "O clarão branco que tomava o quadro saiu, e isso é uma melhora. Mesmo assim, a luz do QR (sf-e) é um círculo com halo branco e borda mole que parece vinheta/íris, e o QR some dentro dele. O céu opaco cumpre a função, mas o degradê de 560→660 é curto e se lê como uma linha dura que fatia o conteúdo (sf-c em y ≈ 560). A onda ganhou herói, mas a crista não forma anel. Não vi banding nem efeito de enfeite.",
+      "por_que_nao_e_10": "O efeito principal (a luz do QR) tem cara de transição genérica, e a borda do céu é dura."
+    },
+    "tipografia": {
+      "natureza": "execucao",
+      "texto": "Archivo 700 a ~64 px com uma palavra em Archivo Black a ~136 px, sem caixa, dentro da zona (todas as -zona). O sistema de cor é coerente: branco para a dor (atrasou, cobrar?, pior, vence, pausa) e azul para o sistema/sócio (sozinho, voltam, sistema, parceira). O rascunho a 66 px, mais leve que a frase, está certo. O problema: a frase é montada já no layout final, então a linha incompleta fica torta por muito tempo. Em sf-e e q460–q496 a linha 1 está centrada e a linha 2, 'a carteirinha', fica pendurada à esquerda (x 150–525) por ~1,2 s, no momento mais importante; o mesmo acontece com 'Atrasou,' (q312–q328) e 'O desconto' (q372–q384). Em sf-d, 'parceira' em #2E6BFF sobre placas azul-escuras tem o menor contraste da peça (passa como texto grande, mas é azul sobre azul).",
+      "por_que_nao_e_10": "Frase torta durante a montagem e um destaque azul sobre fundo azul."
+    },
+    "mockups": {
+      "natureza": "execucao",
+      "texto": "As telas são reais, com origem registrada (LEIA.md) e nítidas. O aparelho no e-mail (q228–q260) é crível. Mas: em sf-c e q316–q380 a borda direita do aparelho aparece como duas linhas claras verticais (x ≈ 1030–1065) enquanto a esquerda está fora do quadro, e se lê como borda desenhada (H6). O título do e-mail é fatiado pelo céu (q276–q300). O corpo dos avisos ('Regularize a mensalidade…', 'Seu ingresso sai por R$ 120,00') fica em ~30–35 px e o texto do botão 'Pagar no Pix · R$ 33,00' em ~40 px; os títulos dos avisos chegam a ~40–45 px. Na volta, a carteirinha 'vencida sem carimbo' é derivada, não um estado do produto (LEIA.md), e aparece ~2–3 quadros (q487–q490).",
+      "por_que_nao_e_10": "A borda do aparelho é um artefato, há texto de prova fatiado e as provas ficam no limite dos 40 px."
+    },
+    "ritmo": {
+      "natureza": "hipotese",
+      "texto": "Do gancho ao bloco 5 o ritmo é bom: empurrão de 4 s, rascunho de 2,8 s e e-mail de 2,8 s. O bloco 6 (14,4–18,8 s) passa por 5 estados em ~4,2 s: botão 0,6 s, QR 0,4 s, vencida na luz 0,5 s, ATIVO 0,6 s e preço liberado 1,2 s. Nenhum deles chega a 2 s, e 'Pagar no Pix · R$ 33,00' (5 palavras pedem 2,0 s de leitura) fica 0,6 s. O respiro de 0,4 s antes de 'Pagou' existe (q424–q430). Os tempos são provisórios, mas a densidade visual do bloco 6 é da montagem, não da voz.",
+      "por_que_nao_e_10": "O resultado ('voltam na hora') chega empilhado; é a parte que mais precisa ser entendida e é a mais apressada.",
+      "metrica_que_confirma": "Retenção média e a curva de retenção entre 14 e 19 s (queda acentuada nesse trecho derruba a nota). A taxa de pulo nos 3 s confirma o gancho."
+    },
+    "fidelidade_visual": {
+      "natureza": "execucao",
+      "texto": "Não há verde de marca: o ponto verde do selo ATIVO fica dentro da tela real. Tipografia em Archivo, sem vermelho, sem rótulo nem logo antes do fechamento (H4), semântica azul = sistema/sócio. Nada na tela desmente a fala. Ressalvas: a imagem derivada sem carimbo não é um estado do produto (2–3 quadros, declarada no LEIA.md), e é preciso conferir se em q493 o selo ATIVO aparece ainda com 'VÁLIDA ATÉ 19/12/2026' (pela folha, a data nova só aparece em q496).",
+      "por_que_nao_e_10": "Um estado composto (curto e declarado) e um possível quadro de ATIVO com a data antiga."
+    },
+    "tecnica": {
+      "natureza": "execucao",
+      "texto": "qc.json: nota 10, 1080×1920, 30 fps, h264 yuv420p bt709, −13,9 LUFS (alvo −14 ± 1), true peak −1,5 dBTP, deriva −0,015, sem trecho preto nem congelado. Na leitura técnica não vi aliasing nem banding. Observações: o pacote diz −13,7 LUFS e o qc.json diz −13,9; o QC cobre só a prévia de 4,6 s, não a peça de 0–22,7 s; a borda do céu em y ≈ 560 é dura (sf-c).",
+      "por_que_nao_e_10": "O QC é só da prévia e há a borda dura do céu; não dá para medir a peça inteira."
+    }
+  },
+  "pontos_fortes": [
+    "Costura placa → rascunho → vidro do celular (q120–q228) e celular → placa reacesa (q572–q600): cada cena nasce de dentro da anterior, como pede a regra editorial 3.",
+    "O rascunho digitado e apagado na placa (q132–q204) é um achado próprio: a objeção vira objeto sem cair em interface de terceiro.",
+    "O carimbo é camada recortada do print real: bate e assenta (q352) e descola antes de a cor voltar (q484–q493). A ordem da rodada 2 foi corrigida.",
+    "O céu opaco tira a frase de cima da tela lida; o texto essencial está sempre dentro da zona (todas as -zona).",
+    "Cor de destaque com sentido: branco para a dor, azul para sistema/sócio; sem verde e sem rótulo antes do fechamento.",
+    "Fim do flash branco e onda que agora nasce de um herói (q600–q640): a rodada 3 melhorou de verdade nesses dois pontos.",
+    "QC 10/10 na prévia."
+  ],
+  "problemas": [
+    {
+      "descricao": "P1. Na virada 'Pagou no Pix', a luz que nasce no QR revela a carteirinha COM o carimbo VENCIDA, a palavra maior do quadro, por ~0,5 s. A recompensa mostra o problema antes da solução, e o círculo se lê como íris de transição.",
+      "gravidade": "media",
+      "criterio": "efeitos",
+      "evidencia": "sf-e-luz-do-qr.png (q470); folha-previa q469–q484",
+      "correcao": "Quadros 466–484: o carimbo começa a descolar NO quadro em que a borda do anel de luz passa por ele (q469). O anel empurra o carimbo para fora (escala 1,0→1,15 e opacidade 1→0 em 9 quadros, ease-out) e por dentro do anel já está a vencida sem carimbo; a cor e o ATIVO voltam em q478–q484. Dar ao anel uma borda fina e nítida (2–4 px de luz azul #2E6BFF sobre branco, sem halo mole) e manter os módulos do QR visíveis fora do anel até ele passar. Sobram ~0,3 s, que vão para o botão do Pix (P2)."
+    },
+    {
+      "descricao": "P2. O toque em 'Pagar no Pix' quase não se vê: a tela do botão fica ~0,6 s e o anel ~0,4 s. Isso está abaixo do mínimo da casa para anel de toque (1,5 s) e do tempo de leitura do botão (5 palavras = 2,0 s).",
+      "gravidade": "media",
+      "criterio": "animacao",
+      "evidencia": "folha-previa q430–q448",
+      "correcao": "A tela do botão vai de q430 a ≥ q475 (1,5 s). Toque em q440 com o estado pressionado do botão (escurece ~8% por 4 quadros) e o anel visível de q440 a q458 (0,6 s), sumindo antes de a página andar (q460). O tempo vem do P1 e da voz real; se não couber, tirar o QR parado (q454–q466) e deixar o QR ser só o objeto de onde nasce a luz."
+    },
+    {
+      "descricao": "P3. Saltos de escala: a carteirinha entra como cartão inteiro e em 4 quadros já está em macro, e o checkout repete o salto. Dá a sensação de pulo de zoom, não de câmera.",
+      "gravidade": "media",
+      "criterio": "motion",
+      "evidencia": "folha-email-carimbo q308→q312→q316; q384→q388→q392",
+      "correcao": "Na costura do e-mail com a carteirinha (q300–q320) e na da carteirinha com o checkout (q380–q400), a página nova sobe já na escala final do macro (k 1,18–1,2), sem passar pela vista do cartão inteiro. Se o cartão inteiro for necessário, a escala vai de 1,0 a 1,2 em ≥ 15 quadros com ease-in-out cúbico, nunca em 4."
+    },
+    {
+      "descricao": "P4. Borda do aparelho: no macro da carteirinha aparecem duas linhas claras verticais na direita e nada na esquerda. Lê-se como borda desenhada (H6) e como enquadramento torto.",
+      "gravidade": "media",
+      "criterio": "mockups",
+      "evidencia": "sf-c-vencida.png x ≈ 1030–1065, y 560–1890; folha-email-carimbo q316–q380",
+      "correcao": "No macro (k ≥ 1,18) usar o modo sem moldura: borda do aparelho fora do quadro dos dois lados (centralizar o vidro em x 540 e escalar até a borda passar de x 1080) ou máscara só do vidro. Se o aparelho tiver que aparecer, as duas bordas aparecem, simétricas, com o reflexo do componente."
+    },
+    {
+      "descricao": "P5. A borda do céu opaco fatia linhas de texto: o título do e-mail 'Bruno, sua mensalidade vence hoje' passa cortado ao meio enquanto a câmera segura, e o avatar 'BA' da carteirinha fica pela metade.",
+      "gravidade": "media",
+      "criterio": "composicao",
+      "evidencia": "folha-email-carimbo q276–q300; sf-c-vencida.png y 560–680",
+      "correcao": "Alongar o degradê de 560→660 para 560→760 e, nas seguras, posicionar a página para que nenhuma linha de texto cruze a faixa de 540 a 760. No e-mail (q270–q305), descer o conteúdo ~120 px, de modo que 'Bruno, sua mensalidade vence hoje' fique inteiro em y ≥ 700 com a data embaixo, ou subir ~90 px até ele sumir por inteiro. No macro da carteirinha, subir ~140 px para o 'BA' sair por inteiro."
+    },
+    {
+      "descricao": "P6. A onda não se lê como anel e, com a câmera aberta, o herói fica pequeno (~138 px) e quase tão claro quanto a crista. O fim do bloco vira placas espalhadas piscando.",
+      "gravidade": "media",
+      "criterio": "composicao",
+      "evidencia": "sf-d-onda.png (herói x 470–608, crista em x 5–125, 350–730, 950–1075); folha-sistema-placa-onda q644–q680",
+      "correcao": "Crista como banda contínua: luz 1,6× em toda placa com |distância ao herói − r| < 0,6 placa, com queda suave (smoothstep) e raio crescendo em velocidade constante, para o anel ficar completo no quadro em q650–q665. Herói: manter 2,6× e acrescentar avanço em z (+8% de escala) e uma borda mais clara. Parar a abertura da câmera em ~5 fileiras, com o herói ≥ 180 px de largura em q680."
+    },
+    {
+      "descricao": "P7. O 3D tem acabamento de apresentação: material liso igual em todas as placas, sem feixe de refletor, sem névoa com volume, sem profundidade de campo; trilhos chapados; fileira da frente nítida e saturada competindo no gancho.",
+      "gravidade": "media",
+      "criterio": "tres_d",
+      "evidencia": "sf-a-gancho.png (fileira da frente y 1330–1920; trilhos y 905–930); sf-d-onda.png (fundo y 0–280 tão nítido quanto a frente)",
+      "correcao": "(1) Material: roughness 0,55–0,7 com ruído leve (escala ~2 mm) e um brilho especular fino na borda chanfrada. (2) Luz: um refletor de cima e de trás com cone visível na névoa (densidade baixa, só no gancho e na volta). (3) Lente: profundidade de campo com foco na fileira da placa herói e desfoque de 6–10 px nas fileiras de trás e de 12–16 px na da frente. (4) No gancho, a fileira da frente cai para 45–55% de luz. (5) Trilhos com degradê de luz e oclusão sob as placas."
+    },
+    {
+      "descricao": "P8. A frase montada no layout final fica torta: a linha incompleta fica pendurada à esquerda por até 1,2 s, justamente na virada 'Pagou no Pix'.",
+      "gravidade": "baixa",
+      "criterio": "tipografia",
+      "evidencia": "sf-e-luz-do-qr.png ('Pagou no Pix,' x 333–748 e 'a carteirinha' x 150–525); folha-previa q460–q496; folha-peca q312 'Atrasou,', q372 'O desconto'",
+      "correcao": "As palavras ainda não ditas da linha ficam visíveis a 18–22% de opacidade, já no lugar, e vão a 100% com a voz. A linha fica sempre centrada e equilibrada, sem deslocamento lateral."
+    },
+    {
+      "descricao": "Possível quadro com o selo ATIVO e a validade antiga (19/12/2026) antes da data nova, e o estado composto 'vencida sem carimbo' em tela.",
+      "gravidade": "baixa",
+      "criterio": "fidelidade_visual",
+      "evidencia": "folha-previa q490–q496 (a data 21/01/2027 só é legível a partir de q496)",
+      "correcao": "Conferir em q490–q496: a troca da data e a do selo ATIVO acontecem no mesmo quadro (ou a data troca antes). O estado composto não fica mais de 3 quadros sozinho."
+    },
+    {
+      "descricao": "'parceira' em azul #2E6BFF sobre placas azul-escuras: o destaque de menor contraste da peça.",
+      "gravidade": "baixa",
+      "criterio": "tipografia",
+      "evidencia": "sf-d-onda.png y 380–470",
+      "correcao": "q636–q684: escurecer as placas atrás da frase (fileiras em y 300–500) para ≤ 30% de luz, ou um céu escuro em degradê até y 520, como nas cenas de produto. O azul da palavra fica igual."
+    }
+  ],
+  "riscos": [
+    "O miolo roxo (tema da Guarda Violeta) ocupa ~38% da peça. Sem a placa azul visível no produto, a marca some no trecho mais longo; quem pula para o meio vê um 'app roxo'.",
+    "Quando a voz entrar, o bloco 6 só fica legível se ganhar tempo. Se a voz for rápida (≈ 2,6 palavras/s), os estados continuarão abaixo de 1 s.",
+    "A crista da onda espalhada pode ser lida como 'placas piscando' (H2) em telas pequenas.",
+    "O QC cobre só a prévia; a peça inteira (e o fechamento, fora desta rodada) ainda não foi medida."
+  ],
+  "argumento_contra_meu_veredito": "Dá para dizer que estou sendo duro demais em 3D, efeitos e ritmo. O mundo de placas é deliberadamente estilizado, segue a Sócios já publicada e aprovada pelo dono, e enfeitá-lo com feixes e profundidade de campo pode quebrar a continuidade da série. A densidade do bloco 6 é provisória e a voz real deve alongá-la. A luz revelar VENCIDA é um antes/depois legítimo, e o carimbo sai logo depois. Por essa leitura, a peça estaria em ~8,5 e não em ~8,1, ainda abaixo de 9. Por outro lado, 'APROVA COM CONDIÇÃO' pode soar brando demais para a última rodada com 10 critérios abaixo do mínimo; mantenho sem veto porque nenhum problema é de veto (texto legível na zona, marca correta, QC limpo).",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

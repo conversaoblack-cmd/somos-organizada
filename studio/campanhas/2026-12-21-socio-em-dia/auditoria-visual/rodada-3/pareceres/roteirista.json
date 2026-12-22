@@ -1,0 +1,158 @@
+{
+  "avaliador": "roteirista",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Nenhum bloco de frase de cena some antes do orçamento de leitura (palavras × 0,3 s + 0,5 s). Hoje a virada 'Quem cobra é o sistema.' fica 1,47 s na tela (q562–q606) contra 2,0 s de orçamento e só 0,53 s inteira (q588–q604). Isso derruba o veto da minha cadeira. As notas abaixo de 9 são do portão, não do veto.",
+  "evidencias_usadas": [
+    "auditoria-visual/rodada-3/pacote.md",
+    "studio/auditoria/rubrica-visual.md",
+    "studio/auditoria/rubrica.md",
+    "studio/auditoria/criterios-visual.json",
+    "campanhas/2026-12-21-socio-em-dia/02-direcao-de-arte.md",
+    "campanhas/2026-12-21-socio-em-dia/03-copy.md",
+    "studio/docs/jurisprudencia-do-dono.md",
+    "campanhas/2026-12-20-socios/referencia-editorial.md",
+    "studio/marca/marca.md",
+    "studio/.claude/skills/somos-direcao-reels/SKILL.md",
+    "rodada-3/qc.json",
+    "rodada-3/evidencias/sf-a-gancho-zona.png",
+    "rodada-3/evidencias/sf-b-rascunho-zona.png",
+    "rodada-3/evidencias/sf-c-vencida-zona.png",
+    "rodada-3/evidencias/sf-e-luz-do-qr-zona.png",
+    "rodada-3/evidencias/sf-d-onda-zona.png",
+    "rodada-3/evidencias/folha-peca-0-684.png",
+    "rodada-3/evidencias/folha-previa-4b-a-cada-3-quadros.png",
+    "rodada-3/evidencias/folha-gancho-rascunho-lembrete.png",
+    "rodada-3/evidencias/folha-email-carimbo-compra.png",
+    "rodada-3/evidencias/folha-sistema-placa-onda.png",
+    "src/composicoes/socio-em-dia/tempos.ts (para medir as seguras em quadros)",
+    "src/composicoes/socio-em-dia/Produto.tsx linhas 140-199 (para conferir se a subida de página tinha zoom: não tem, k fica entre 0,96 e 1,2)",
+    "src/composicoes/socio-em-dia/LegendaFrase.tsx (grep: confirma que cada linha é montada já na largura final e as palavras só ganham opacidade)"
+  ],
+  "notas": {"composicao": 8.3, "tipografia": 8.5, "ritmo": 7.8, "animacao": 8.5},
+  "justificativa": {
+    "composicao": {
+      "natureza": "execucao",
+      "texto": "Melhorou de verdade. Na maior parte dos quadros dá para apontar um herói só: a placa cinza entre as azuis (SF-A, a placa tem ~325 px, 30% da largura, inteira na zona), a placa-rascunho (SF-B, ~700 px), o carimbo (SF-C), o QR (SF-E) e a tela em macro, sem moldura. A frase fica sempre em cima (y ≈ 280–470), sobre o céu opaco, e o conteúdo lido nunca passa por baixo dela. O que segura a nota em 8: (1) no fim da onda (SF-D, q660–q684) a placa reacesa tem ~135 × 200 px (≈2,6% do quadro) e as placas da crista (x 0–120 y 810–985; x 950–1075 y 850–1030; x 480–595 y 668–830) têm quase o mesmo brilho dela, então em 1 s não dá para apontar o herói; (2) no e-mail, a manchete 'Bruno, sua mensalidade vence hoje', a prova mais forte do lembrete, entra sob o céu a partir de q280 e a macro termina no parágrafo e na data; (3) no SF-E, o botão 'Copiar código Pix' (930 px, roxo saturado, y 580–750) disputa com a luz do QR; (4) o carimbo (SF-C, borda direita em x ≈ 795) e o cursor do rascunho (SF-B, x ≈ 785) passam do limite x 780 da zona de texto abaixo de y 840.",
+      "por_que_nao_e_10": "O herói some no quadro final do mundo, a manchete do e-mail fica escondida e há dois elementos fortes no momento da luz do QR."
+    },
+    "tipografia": {
+      "natureza": "execucao",
+      "texto": "O sistema é bom e coerente: Archivo 700 a 64 px, UMA palavra em Archivo Black (~136 px), o mesmo lugar em todas as cenas e o céu opaco que garante o contraste. A cor tem semântica: destaque branco no problema (atrasou, cobrar?, pior, vence, pausa) e azul na solução (sozinho, voltam, sistema, parceira). O que segura a nota: o LegendaFrase monta cada linha já na largura final e só acende as palavras, então a linha parcial fica torta. No SF-E, 'a carteirinha' fica de x 150 a 525 enquanto a linha de cima está centrada, por ~1 s (q460–q489), bem no clímax do Pix. O mesmo acontece com 'vai' (q100–q108), 'trabalho' (q180–q200) e 'parceira' (q646–q667). Isso também foge da regra editorial 1 ('a frase aparece inteira, entra com a voz'). O bloco 'Pagou no Pix, / a carteirinha e o desconto / voltam na hora.' tem 11 palavras em 3 linhas (a skill pede ≤ 6 palavras e ≤ 2 linhas), e o destaque, na 3ª linha, só chega em q517. 'parceira' em #2E6BFF sobre o mundo azul (SF-D) fica perto de 3,5:1: lê, mas não salta.",
+      "por_que_nao_e_10": "Linhas parciais descentradas no momento mais importante, bloco de 3 linhas e destaque azul sobre o fundo azul."
+    },
+    "ritmo": {
+      "natureza": "hipotese",
+      "texto": "O gancho é rápido e limpo: a placa apaga em 'atrasou' (q12–q24). A alternância de luz funciona (escuro → e-mail claro → carteirinha → luz do QR → arquibancada), o corte seco no respiro de 0,4 s funciona como pontuação, e as seguras de VENCIDA (~0,95 s) e de 'Preço de sócio liberado' (~1,2 s, com o recuo) estão boas. O problema está no 4b (q430–q552): 8 acontecimentos em 4,07 s. Tela do Pix com o toque (0,6 s), Pix sobe (0,2 s), QR parado só 0,27 s (q454–q462), brilho, anel, VENCIDA, carimbo descola, ATIVO por 0,67 s (q496–q516), página sobe e aviso liberado. Tudo isso enquanto quem assiste no mudo lê uma frase de 11 palavras. É uma troca a cada ~0,5 s na prova central da peça. Na virada, 'Quem cobra é o sistema.' fica 1,47 s contra 2,0 s de orçamento. O aviso 'Sua associação não está em dia' (6 palavras) fica ~1,2 s (q394–q430) disputando com a frase 'O desconto no ingresso pausa.'.",
+      "por_que_nao_e_10": "O 4b está comprimido demais para quem lê no mudo, e a virada e o aviso de 'pausa' ficam abaixo do tempo de leitura.",
+      "metrica_que_confirma": "Curva de retenção do post entre 14 e 20 s (queda no 4b e na virada derruba a nota; curva plana ou replays nesse trecho confirmam) e retenção média."
+    },
+    "animacao": {
+      "natureza": "execucao",
+      "texto": "A peça anima o caminho, não a palavra: a placa apaga → o rascunho é digitado e apagado NA placa → a placa vira o vidro → o carimbo (camada do print real) bate grande e assenta → toque real em 'Pagar no Pix' → o QR vira luz → o carimbo descola (q480–q490) e só depois o ATIVO e a data nova (21/01/2027) entram → a página sobe → a tela vai ao azul e vira a placa → a placa reacende → a onda. Cada micro-animação tem função e é uma mudança de estado do produto. Falta: (1) a luz do QR abre a carteirinha AINDA vencida (SF-E) e o carimbo só sai depois de o anel terminar, então a luz não causa a mudança e lê 'pagou… vencida'; (2) o toque, único gesto humano da peça, aparece ~0,3 s (q436–q445) numa tela que dura 0,6 s; (3) o rascunho é digitado a ~37 caracteres/s (32 caracteres em q130–q156), velocidade de máquina, e a direção pede 'devagar'; (4) a 'cor que cai por baixo' do carimbo não aparece nas folhas: a carteirinha vencida e a ativa têm o mesmo roxo (q352 × q493).",
+      "por_que_nao_e_10": "A causa e o efeito entre a luz e o carimbo estão separados, o toque é um piscar e a digitação não tem a hesitação que a cena pede."
+    }
+  },
+  "pontos_fortes": [
+    "Gancho com uma imagem só: a placa cinza no meio do azul, e o apagar acontece exatamente em 'atrasou' (q12–q24). Entende-se no mudo.",
+    "O rascunho NA placa ('Fala, parceiro… e a mensalidade?' digita e apaga em 'pior') transforma a objeção em objeto da marca, sem WhatsApp nem verde.",
+    "A frase de cena fica no mesmo lugar em toda a peça, sobre um céu opaco: o texto nunca cai em cima do que se lê na tela.",
+    "Antes e depois no mesmo enquadre: o carimbo VENCIDA bate e, na volta, descola antes de o ATIVO e a data nova entrarem. Quem assiste vê só o que mudou.",
+    "A tela que vai ao azul sob 'sistema.' e vira a placa reacesa liga o produto ao mundo com sentido (o sistema é a placa que reacende).",
+    "Corte seco usado uma vez só, no respiro, como pontuação."
+  ],
+  "problemas": [
+    {
+      "descricao": "O 4b está comprimido: 8 acontecimentos em 4,07 s (troca a cada ~0,5 s) enquanto a frase de 11 palavras é lida. QR parado só 0,27 s, ATIVO 0,67 s.",
+      "gravidade": "media",
+      "criterio": "ritmo",
+      "evidencia": "folha-previa-4b q430–q552; tempos.ts pixAte 454, claraoDe 462, corVoltaAte 496, compraVoltaDe 516",
+      "correcao": "Na direção do take (PARA-ELEVENLABS), pausa de 0,3 s depois de 'Pix,' (sem mudar a copy). Com ela, em tempos.ts: toquePix 440 (bolinha visível de 434 a 450), pixDe 452 / pixAte 458, QR parado até claraoDe 474 (≥ 0,5 s), revelaDe 478, claraoAte 488, carimboSaiDe 484 / carimboSaiAte 494, corVolta 492–500, ATIVO segurando até compraVoltaDe 528 (≥ 0,9 s), avisoVolta 536–546, recuoDe 566. Sem a pausa no take, tire o reenquadre do Pix (o QR já sobe no enquadre e(PONTO.qr, 1060, 1.0)) e use os 6 quadros no QR parado."
+    },
+    {
+      "descricao": "A virada 'Quem cobra é o sistema.' fica 1,47 s na tela (inteira só 0,53 s), abaixo do orçamento de 2,0 s. É a frase que responde ao gancho.",
+      "gravidade": "media",
+      "criterio": "ritmo",
+      "evidencia": "folha-sistema-placa-onda q564 (entra 'Quem') → q600 (inteira) → q604 (sai) → q608 (vazio); tempos.ts sistema.@588, A@609",
+      "correcao": "No take, pausa ≥ 0,6 s depois de 'sistema.' ('A diretoria' em ≥ q624). No legenda.json, o bloco 'Quem cobra é o sistema.' com ate ≥ 622, segurando sobre a placa que reacende (reacende 606): a frase do sistema fica em cima da placa acesa, e a imagem prova a frase."
+    },
+    {
+      "descricao": "O aviso 'Sua associação não está em dia' (a prova de 'pausa') fica ~1,2 s na tela e divide o tempo com a frase de 5 palavras, abaixo do orçamento do aviso (2,3 s).",
+      "gravidade": "baixa",
+      "criterio": "ritmo",
+      "evidencia": "folha-email-carimbo-compra q392 (13,07 s) → folha-previa q427 (14,23 s); tempos.ts compraVenceDe 382, avisoVenceAte 410, volta 430",
+      "correcao": "compraVenceDe 372 (a página sobe em 'desconto'@370, não em 'no ingresso'), avisoVenceDe 384 / avisoVenceAte 400. Respiro de 0,6 s no take (volta em 436): o aviso fica ≥ 1,7 s."
+    },
+    {
+      "descricao": "As linhas parciais ficam descentradas: a linha é montada na largura final e as palavras só acendem. No SF-E, 'a carteirinha' fica à esquerda (x 150–525) por ~1 s, no clímax do Pix. Também foge da regra editorial 1 (a frase entra inteira).",
+      "gravidade": "media",
+      "criterio": "tipografia",
+      "evidencia": "sf-e-luz-do-qr-zona.png (q470); folha-previa q460–q487; folha-peca q180 ('trabalho'), q648 ('parceira'); folha-gancho q104 ('vai')",
+      "correcao": "LegendaFrase.tsx: revelar por LINHA, não por palavra. Cada linha entra inteira (foco que chega, 4 quadros) no quadro da 1ª palavra falada dela. A palavra destacada mantém a própria entrada no quadro dela: quando ela divide a linha com palavras normais, só ela fica apagada até ser dita, e as normais já entram. Ex.: 'a carteirinha e o desconto' entra inteira em q460; 'trabalho da diretoria.' em q179; '{voltam} na hora.' com 'na hora.' em q517 junto com 'voltam'."
+    },
+    {
+      "descricao": "Bloco de 11 palavras em 3 linhas ('Pagou no Pix, / a carteirinha e o desconto / voltam na hora.'): passa do limite de ≤ 6 palavras e ≤ 2 linhas, e o destaque chega por último (q517), quando a carteirinha ativa já passou.",
+      "gravidade": "baixa",
+      "criterio": "tipografia",
+      "evidencia": "folha-previa q532–q550",
+      "correcao": "Sem mudar a voz: dois cartões no mesmo lugar. 'Pagou no Pix,' (q432–q458, sobre o toque e o QR) e depois 'a carteirinha e o desconto / {voltam} na hora.' (q460–q556). Cada cartão fica com ≤ 2 linhas, e o destaque cai sobre a tela que prova."
+    },
+    {
+      "descricao": "No fim da onda o herói se perde: a placa reacesa tem ~135 px de largura e as placas da crista têm quase o mesmo brilho. Em 1 s não dá para apontar o herói.",
+      "gravidade": "media",
+      "criterio": "composicao",
+      "evidencia": "sf-d-onda-zona.png (q672): herói x 472–607 y 1003–1203; crista x 0–120 y 810–985, x 950–1075 y 850–1030, x 480–595 y 668–830; folha-sistema q664–q680",
+      "correcao": "mundo.ts / MundoEmDia.tsx: a crista decai para ≤ 1,3× quando passa de 2 placas do centro. A placa reacesa sobe para 3,0×, com a borda de cima chanfrada acesa, e fica com luminância ≥ 1,3× a da placa mais clara do quadro. A abertura da câmera (abreDe 644) para em ~5 fileiras, com o herói ≥ 200 px de largura em q684."
+    },
+    {
+      "descricao": "A manchete do e-mail ('Bruno, sua mensalidade vence hoje'), a prova mais forte do lembrete, entra sob o céu opaco a partir de ~q280. A macro termina no parágrafo e na data.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "folha-email-carimbo-compra q276–q300",
+      "correcao": "Produto.tsx, chave MOMENTO.emailAte: em vez de e(PONTO.dataEmail, 1010, 1.0), ancorar no meio entre a manchete e a data com k ≈ 0,9. Assim a manchete fica em y ≈ 700 (≥ 44 px, abaixo do degradê de 660) e 'Vencimento 19/12/2026' em y ≈ 1050."
+    },
+    {
+      "descricao": "Durante a luz do QR, o botão 'Copiar código Pix' (930 px, roxo saturado) disputa com o anel de luz: são dois elementos fortes no mesmo quadro.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-e-luz-do-qr-zona.png (q470), botão em y 580–750",
+      "correcao": "Entre claraoDe 462 e claraoAte 478, a página fora do anel cai a 60% de brilho (o anel passa a ser a única fonte de luz), ou o QR sobe até quadro.y ≈ 980 para o botão passar sob o céu (≤ 660)."
+    },
+    {
+      "descricao": "A luz do QR abre a carteirinha AINDA vencida e o carimbo só descola depois de o anel terminar: a luz não causa a mudança e lê 'pagou… vencida'.",
+      "gravidade": "baixa",
+      "criterio": "animacao",
+      "evidencia": "sf-e-luz-do-qr-zona.png (q470); folha-previa q472–q484; tempos.ts claraoAte 478, carimboSaiDe 480",
+      "correcao": "O anel descola o carimbo ao passar por ele: carimboSaiDe = revelaDe + 8 (474 nos tempos atuais), com o descolar empurrado do centro do anel para fora (escala 1→1,2 e deslocamento de 30 px no sentido do raio)."
+    },
+    {
+      "descricao": "O toque em 'Pagar no Pix', o único gesto humano da peça, aparece ~0,3 s numa tela de 0,6 s: lê como um piscar.",
+      "gravidade": "media",
+      "criterio": "animacao",
+      "evidencia": "folha-previa q436–q445 (bolinha visível), q448 (a página já anda)",
+      "correcao": "A bolinha chega em q434, afunda de q440 a q446 (o botão escurece 8% e encolhe a 0,98, um estado pressionado só de câmera, sem redesenhar a tela) e some em q450. A página só anda em q452 (entra no orçamento do 1º problema)."
+    },
+    {
+      "descricao": "O rascunho é digitado a ~37 caracteres/s (32 caracteres em 26 quadros), velocidade de máquina. A direção pede 'devagar', a hesitação de quem não quer mandar.",
+      "gravidade": "baixa",
+      "criterio": "animacao",
+      "evidencia": "folha-gancho-rascunho-lembrete q132–q160; tempos.ts digitaDe 130, digitaAte 156",
+      "correcao": "digitaDe 124 (assim que a placa assenta), 'Fala, parceiro…' até q140, pausa com o cursor piscando de q140 a q148, 'e a mensalidade?' de q148 a q162 (com a última palavra mais lenta), segurar até q176. O apagar acelera (backspace segurado) de q176 a q196."
+    },
+    {
+      "descricao": "O texto passa do trilho à direita: a borda do carimbo fica em x ≈ 795 e o cursor do rascunho em x ≈ 785. O limite da zona de texto abaixo de y 840 é 780.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-c-vencida-zona.png, sf-b-rascunho-zona.png",
+      "correcao": "Rascunho: margem direita interna da placa de 100 px (texto até x ≤ 760). Carimbo: PONTO.carimbo 15 px para a esquerda, ou escala final 0,97."
+    }
+  ],
+  "riscos": [
+    "Os tempos são provisórios (V1). Se o take sair mais rápido que 2,6 palavras/s, o 4b e a virada pioram. Conferir o orçamento de leitura de cada bloco no legenda.json do take antes do render.",
+    "As subidas de página (q308→q316, q384→q392, q448→q454, q517→q523) andam ~600 px em 4 a 6 quadros e mostram de relance o cabeçalho da torcida ('GUARDA VIOLETA', 'Passo 1 de 3'). Movimento inferido das folhas (o código confirma que não há zoom). Pode ler como solavanco.",
+    "O destaque azul sobre o mundo azul ('sistema.', 'parceira') depende do céu escuro em cima. Se a câmera do mundo subir, o contraste cai abaixo de 3:1.",
+    "A palavra VENCIDA aparece duas vezes em 250 px (carimbo + selo real) sob 'vence.': redundância que dilui a batida (o selo é do produto e não deve ser editado)."
+  ],
+  "argumento_contra_meu_veredito": "A pressa do 4b pode ser a mensagem: 'na hora' se prova com velocidade, e quem assiste não precisa ler cada estado, só ver o carimbo sair e a cor voltar, que é a imagem mais forte e está nítida. Por esse argumento, o ritmo merece mais que 7,8. As linhas parciais 'tortas' são o preço de nunca refluir o texto (o refluxo seria pior), e a virada curta se resolve sozinha quando a voz real tiver a pausa natural depois de 'sistema.'. Então a condição seria desnecessária, e as notas de ritmo e tipografia estariam punindo o que é provisório.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

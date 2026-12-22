@@ -1,0 +1,115 @@
+{
+  "avaliador": "torcida-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Sem motivo de veto: não há violência, rival, pirotecnia, clube ou torcida real, verde como cor de marca nem linguagem de 'gente de fora'. Para chegar a 9 nos meus três critérios: (1) o VENCIDA não pode ficar 0,7 s sob 'Pagou no Pix' e a luz do pagamento não pode sair cinza-leitosa; (2) a onda tem de ser lida como festa da arquibancada (anel limpo, com a placa reagindo), não como placas piscando ao acaso; (3) o mundo azul da marca precisa de um fio visível no bloco de produto (10,4–19,2 s) ou a direção deixa de prometer isso.",
+  "evidencias_usadas": [
+    "auditoria-visual/rodada-3/pacote.md",
+    "auditoria-visual/rodada-3/evidencias/sf-a-gancho.png",
+    "auditoria-visual/rodada-3/evidencias/sf-b-rascunho.png",
+    "auditoria-visual/rodada-3/evidencias/sf-c-vencida.png",
+    "auditoria-visual/rodada-3/evidencias/sf-e-luz-do-qr.png",
+    "auditoria-visual/rodada-3/evidencias/sf-e-luz-do-qr-zona.png",
+    "auditoria-visual/rodada-3/evidencias/sf-d-onda.png",
+    "auditoria-visual/rodada-3/evidencias/sf-d-onda-zona.png",
+    "auditoria-visual/rodada-3/evidencias/folha-peca-0-684.png",
+    "auditoria-visual/rodada-3/evidencias/folha-previa-4b-a-cada-3-quadros.png",
+    "auditoria-visual/rodada-3/evidencias/folha-gancho-rascunho-lembrete.png",
+    "auditoria-visual/rodada-3/evidencias/folha-email-carimbo-compra.png",
+    "auditoria-visual/rodada-3/evidencias/folha-sistema-placa-onda.png",
+    "auditoria-visual/rodada-3/qc.json",
+    "studio/auditoria/rubrica-visual.md",
+    "studio/auditoria/rubrica.md",
+    "studio/auditoria/criterios-visual.json",
+    "campanhas/2026-12-21-socio-em-dia/02-direcao-de-arte.md",
+    "campanhas/2026-12-21-socio-em-dia/03-copy.md",
+    "studio/docs/jurisprudencia-do-dono.md",
+    "campanhas/2026-12-20-socios/referencia-editorial.md",
+    "studio/marca/marca.md",
+    "studio/public/socio-em-dia/telas/LEIA.md",
+    "studio/src/composicoes/socio-em-dia/mundo.ts (grep: onda/crista/anel, só para confirmar que a onda é só brilho, com atraso aleatório de até 0,8 quadro-unidade por placa)"
+  ],
+  "notas": {
+    "direcao_de_arte": 8.5,
+    "fidelidade_visual": 9.0,
+    "efeitos": 8.4
+  },
+  "justificativa": {
+    "direcao_de_arte": {
+      "natureza": "execucao",
+      "texto": "A imagem-conceito é da casa e fala a língua da arquibancada: as placas azuis são lidas como cartões de mosaico, e o sócio atrasado vira UM buraco cinza no mosaico (sf-a, q24–q120), sem pessoa, sem rosto, sem humilhação. O rascunho 'Fala, parceiro… e a mensalidade?' NA placa (sf-b, q132–q196) é exatamente o jeito de falar de diretoria com sócio: respeitoso, meio sem graça, e apagado em 'pior'. A diretoria é tratada como quem organiza, e a torcida nunca aparece como problema. A costura celular → tela azul → placa reacesa (q584–q612) é a melhor passagem da peça e está clara. Q2: o gancho, o rascunho e a placa que reacende não poderiam ser de outra marca. O que segura em 8,5: (a) o bloco de produto (10,4–19,2 s, ~30% da peça) é todo roxo da torcida fictícia, com faixa preta em cima. A 'luz azul atrás do celular, que é a placa no produto' (direção, r3) não aparece em quadro nenhum entre q312 e q560, porque o celular ocupa a largura toda. Nesses 9 s a peça vira 'gravação de tela com legenda' e o fio do mundo some. (b) A onda final, que deveria ser a festa da torcida, lê como placas acendendo ao acaso (q660–q680 na folha), sem anel e sem gesto de arquibancada.",
+      "por_que_nao_e_10": "O mundo da marca some no bloco de produto, e o clímax (a onda) não é lido como festa de torcida. Faltam o fio azul no produto e uma onda legível como anel, com as placas reagindo."
+    },
+    "fidelidade_visual": {
+      "natureza": "execucao",
+      "texto": "Paleta: azul da marca no mundo e nas palavras de solução (sozinho, voltam, sistema, parceira). As palavras de dor (atrasou, cobrar?, pior, vence, pausa) ficam em branco, nunca em vermelho de 'calote': está certo para a torcida. Verde só no pontinho do chip ATIVO, dentro da tela real (permitido por marca.md), e a barra verde de validade fica fora (sf-c, borda direita lilás/branca). Archivo e Archivo Black em todas as frases. Torcida fictícia e verossímil (Guarda Violeta, escudo GV 1990), sem rótulo de demonstração na tela (H4). Roxo não é cor de clube grande brasileiro, então não há leitura de rival. Telas reais, com os rótulos do produto (Sou sócio/Público, 'Sua associação não está em dia', 'Preço de sócio liberado'). O que impede de passar de 9: o VENCIDA fica ~0,7 s (q469–q490) sob 'Pagou no Pix, a carteirinha'. A primeira coisa que a luz do pagamento revela é VENCIDA duas vezes (carimbo e chip; sf-e). E entre q487 e q490 aparece por instantes a 'vencida sem carimbo', estado que o produto não tem (LEIA.md admite). É transição e está documentada, então a gravidade é baixa.",
+      "por_que_nao_e_10": "Por meio segundo a tela diz VENCIDA enquanto a frase diz 'Pagou'. Por alguns quadros aparece um estado da carteirinha que não existe no produto."
+    },
+    "efeitos": {
+      "natureza": "execucao",
+      "texto": "O que funciona: a placa apaga sem clarão (q12–q36). A névoa fria do gancho dá atmosfera de noite de jogo e não lembra fumaça de sinalizador (importante para a torcida). A placa reacesa tem 2,6× de luz e uma poça de luz no degrau (q600–q640): limpa e com função. O desfoque de saída das frases é discreto. Não há flash branco de quadro inteiro (o problema da r2 foi resolvido). O que não funciona: (1) a luz do QR (sf-e, q466–q478) não sai como luz da marca. O halo fora do QR é branco-acinzentado, e a borda do círculo é um degradê leitoso cinza-lavanda que 'embaça' a carteirinha. Os cantos do QR (padrões de localização) continuam visíveis atrás, como dupla exposição. Na virada 'pagou', a luz lê como névoa cinza, e cinza nesta peça é 'atrasou'. Em q472 o anel branco ainda vaza bem além do aparelho, até a borda inferior do quadro. (2) A onda é só brilho, com atraso aleatório por placa (mundo.ts: random × 0,8), e o resultado em q660–q680 é cintilação espalhada, não um anel. A crista não tem halo próprio, e nada se move fisicamente. (3) O 'céu escuro opaco' (sf-c, y ≈ 560) funciona para a leitura, mas corta a carteirinha numa linha quase reta de ~100 px: lê como tarja, não como luz.",
+      "por_que_nao_e_10": "A luz-chave da peça (pagou) sai cinza-leitosa com dupla exposição do QR. A onda é cintilação aleatória em vez de anel. A tarja escura de cima tem borda dura."
+    }
+  },
+  "pontos_fortes": [
+    "As placas lidas como cartões de mosaico e o sócio atrasado como UM buraco cinza no mosaico: linguagem de arquibancada, sem pessoa exposta e sem 'caloteiro' (sf-a).",
+    "O rascunho 'Fala, parceiro… e a mensalidade?' é a frase que toda diretoria já escreveu e não mandou. Ela é apagada em 'pior', sem deboche do sócio (sf-b, q132–q196).",
+    "A dor fica em branco, não em vermelho de perigo, e a solução fica no azul da marca. O carimbo VENCIDA é o do produto, sem dramatização extra.",
+    "A diretoria é protagonista ('A diretoria continua parceira do sócio' sobre a torcida inteira acesa). A torcida nunca aparece como problema.",
+    "Nada de pirotecnia: a névoa é fria e azul, sem fumaça e sem luz vermelha/laranja que lembre sinalizador.",
+    "A costura celular → tela azul → placa reacesa (q584–q612) é a melhor passagem da peça e é da marca.",
+    "Torcida fictícia verossímil (Guarda Violeta, GV 1990), sem rótulo de demonstração na tela (H4), sem clube real nem verde de marca."
+  ],
+  "problemas": [
+    {
+      "descricao": "A luz do pagamento revela primeiro o VENCIDA (carimbo + chip) e ele fica ~0,7 s sob 'Pagou no Pix, a carteirinha'. A tela desmente a frase durante a virada.",
+      "gravidade": "baixa",
+      "criterio": "fidelidade_visual",
+      "evidencia": "sf-e (q470), folha-previa q469–q490 (15,63–16,33 s)",
+      "correcao": "Começar o descolar do carimbo em q473 (hoje ~q481) e terminar em q481. A cor/ATIVO volta de q482 a q488, e o ATIVO segura até q505 (~0,6 s, mantido). Na abertura do círculo (q466–q472), mostrar dentro dele a carteirinha já com o carimbo levantando (escala 1,04, rotação +3°, sombra crescendo), para o primeiro VENCIDA que se vê já estar saindo. Meta: VENCIDA legível ≤ 0,3 s depois de 'Pagou no Pix'."
+    },
+    {
+      "descricao": "Por alguns quadros aparece a 'carteirinha vencida sem carimbo' (chip VENCIDA, sem o carimbo grande), estado que não existe no produto.",
+      "gravidade": "baixa",
+      "criterio": "fidelidade_visual",
+      "evidencia": "folha-previa q487–q490 (16,23–16,33 s)",
+      "correcao": "Sobrepor a volta da cor/ATIVO ao fim do descolar: o ATIVO começa a entrar quando o carimbo está a 50% de opacidade (não depois). Assim a derivada nunca aparece sozinha e parada em quadro inteiro (máx. 2 quadros com o chip VENCIDA sem o carimbo por cima)."
+    },
+    {
+      "descricao": "A luz do QR sai cinza-leitosa: halo branco-acinzentado fora do QR, borda do círculo em degradê lavanda que embaça a carteirinha, padrões do QR visíveis atrás (dupla exposição), e o anel vaza até a borda do quadro em q472. Na virada 'pagou', o cinza contradiz a semântica da peça (cinza = atrasou).",
+      "gravidade": "media",
+      "criterio": "efeitos",
+      "evidencia": "sf-e-luz-do-qr.png (halo em volta de x 270–805, y 810–1345); folha-previa q466–q472",
+      "correcao": "Halo e borda do anel no azul da marca: núcleo #FFFFFF nos 15% internos, borda #2E6BFF a 60% de alfa, raio de desfoque da borda de ~60 px para ~24 px (borda definida, não névoa). Dentro do círculo, opacidade do QR = 0 (máscara do próprio círculo sobre a camada do QR). Halo fora do aparelho limitado a 12% de alfa e cortado no contorno do vidro em q472–q478 (sem anel branco até a borda do quadro)."
+    },
+    {
+      "descricao": "A onda final lê como placas piscando ao acaso, não como um anel que nasce da placa reacesa. Para a torcida, a onda deveria parecer festa de arquibancada (mosaico vivo), não cintilação.",
+      "gravidade": "media",
+      "criterio": "direcao_de_arte",
+      "evidencia": "folha-sistema-placa-onda q652–q680; sf-d (placas acesas em posições espalhadas: fileira 3 x≈400/540/680, fileira 4 x≈60/1010); mundo.ts linha 59 (atraso aleatório × 0,8)",
+      "correcao": "mundo.ts:59: trocar random(...) * 0.8 por random(...) * 0.15 (anel coeso). Na crista, além do brilho 1,6, cada placa sobe 8 px e inclina 4° para a câmera e volta em 10 quadros, como cartão de mosaico sendo erguido: a onda vira gesto da torcida, não só luz. Halo de crista: plano aditivo #2E6BFF a 25% de alfa, 1,3× o tamanho da placa, só durante as 4 primeiras unidades da 'virada'. Conferir no still de q672 que se aponta o anel inteiro em volta da placa reacesa."
+    },
+    {
+      "descricao": "O mundo azul da marca some no bloco de produto (10,4–19,2 s). A direção diz que a luz azul atrás do celular é a placa (acesa → apaga no carimbo → reacende no QR), mas ela não está visível em nenhum quadro de q312 a q560, porque o celular ocupa a largura toda. São ~9 s de tela roxa com tarja preta, sem nada da linguagem própria.",
+      "gravidade": "media",
+      "criterio": "direcao_de_arte",
+      "evidencia": "folha-peca q312–q564; folha-email-carimbo-compra q312–q420; sf-c (nenhum azul de marca no quadro)",
+      "correcao": "Uma luz de borda no vidro, visível mesmo com o celular cheio: filete de 6 px de #2E6BFF a 45% de alfa, com glow de 30 px, nas bordas laterais do aparelho (x 0–40 e 1040–1080). Acesa em q312–q352, apaga em 12 quadros junto com a batida do carimbo (q352–q364; mesmo tempo da placa do gancho), fica apagada até q469 e reacende com a luz do QR (q469–q481). Se não der para fazer, tirar a frase da direção (r3) para não prometer o que o quadro não mostra."
+    },
+    {
+      "descricao": "A tarja escura de cima ('céu opaco até 560 px') corta a carteirinha numa linha quase reta de ~100 px de degradê: lê como tarja de pós, não como luz.",
+      "gravidade": "baixa",
+      "criterio": "efeitos",
+      "evidencia": "sf-c-vencida.png (y 540–600 corta o avatar BA); folha-email-carimbo-compra q316–q368",
+      "correcao": "Degradê de 560 → 760 px (200 px) com curva ease-in (não linear) e uma leve vinheta radial nas bordas laterais (alfa 0 → 0,35), para a tela parecer sair da sombra do refletor e não de uma tarja. Manter o opaco até 560 (leitura da frase)."
+    }
+  ],
+  "riscos": [
+    "A onda (a 'ola') é gesto de estádio genérico. Para a organizada, o gesto 'nosso' é o mosaico, o bandeirão, a festa. Se a onda não ganhar a física de cartão erguido, a diretoria pode ler o final como 'torcida comum', não 'organizada'. Não é veto.",
+    "O carimbo VENCIDA cobre o nome do sócio (sf-c). É o produto real e o nome é fictício, mas no post o comentário fixado deve ser moderado: um sócio real pode se sentir exposto ('virou o caloteiro do vídeo'). O texto do post já trata o sócio como parceiro; manter.",
+    "'Taxa de serviço (10%)' aparece no checkout (q396–q560). É verdade do produto, mas diretoria desconfiada pode ler como 'o torcedor paga 10% para a plataforma'. Fora dos meus critérios visuais; registrar para o post/FAQ.",
+    "Roxo (Guarda Violeta) domina ~30% da peça. Hoje não remete a clube grande nem a rival, mas se o estúdio reusar a semente em outra peça, conferir de novo que nenhuma torcida real com roxo e 'GV' surgiu.",
+    "A trilha é a batucada CC0 da Sócios: ela tem que seguir registrada em audio/LICENCAS.md, e nenhum cântico real pode entrar quando a voz chegar."
+  ],
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

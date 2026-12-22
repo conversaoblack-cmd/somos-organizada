@@ -350,3 +350,18 @@ embaixo, arquibancada de quadradinhos chamando atenção atrás, legenda): preci
   acumulado das rodadas e atacar o que se repete. **v5 r5 9,18** (gancho com "sua" e a dor no 1º segundo; "a carteirinha
   vence e o desconto no ingresso pausa", do tamanho do produto; sem a batida repetida antes da virada). **v6 r6 9,35**
   (sujeito no "voltam", "a mensalidade" no gancho; post sem prometer modo demonstração antes da aprovação). Vai ao dono.
+
+## 22/12/2026 · Sócio em dia: portão visual ABAIXO DA META (8,27)
+
+- Direção "a placa que apaga e reacende sozinha"; telas reais gravadas no ambiente local (relógio fixo, Bruno da torcida
+  fictícia Guarda Violeta); rubrica visual nova (11 critérios, mínimo 9).
+- **Mesa visual r1 7,5 (vetos de motion e roteirista) → r2 7,97 (sem veto) → r3 8,27 (sem veto).** Limite de rodadas
+  usado; diagnóstico em `campanhas/2026-12-21-socio-em-dia/auditoria-visual/rodada-3/diagnostico.md`.
+- O que funcionou (citado por 3+ cadeiras): o arco placa → vidro do celular → placa reacesa; o carimbo recortado do print
+  real; o céu opaco sob a frase; a cor do destaque seguindo a mensagem (dor em branco, solução em azul).
+- **Lições:** (1) cena 3D da marca sem tone mapping (`flat`): com ACES o azul da marca vira lavanda/cinza; mais luz = o
+  mesmo azul × brilho. (2) Nunca flash branco: luz nasce de um ponto e fica dentro do vidro. (3) Num bloco de produto com
+  8 acontecimentos em 4 s, o ritmo não passa sem o take de voz com pausas: gravar a voz ANTES do portão visual da
+  próxima peça. (4) A cor da torcida de demonstração ocupa a tela toda nos macros: escolher o tema da torcida de
+  demonstração pela marca da peça antes de gravar as telas. (5) Estado que o produto não tem (VENCIDA + ATIVO juntos)
+  aparece em troca por mistura: trocar camada a camada.

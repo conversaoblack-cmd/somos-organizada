@@ -20,6 +20,13 @@ Avisado ao dono em 15/10/2026. A sessão do produto decide se muda o texto ou o 
 4. "Cadastro em 5 minutos" e o passo 1 dos "4 passos" não citam o vídeo de verificação obrigatório.
 5. "Um passo a passo com vídeo mostra onde pegar as chaves da Pagar.me": o vídeo é o tour do painel, não do site da Pagar.me.
 
+## A conferir: faixas brancas na carteirinha (22/12/2026, estúdio)
+
+Nos prints da carteirinha do sócio (`studio/public/socio-em-dia/telas/carteirinha-*.png`, Chromium sem GPU, 390 px × 3)
+aparecem duas faixas brancas verticais na borda direita do cartão. O código da frente não desenha nada ali (mesa visual r3,
+produto-review). Pode ser o efeito 3D do cartão no navegador da captura ou um defeito real: **abrir a carteirinha num
+iPhone e num Android** antes de tratar como bug.
+
 ## Observações (não são bugs)
 
 - 15/10/2026: no ambiente local de demonstração, o site da torcida mostra a faixa "Ambiente de teste da Pagar.me" no topo

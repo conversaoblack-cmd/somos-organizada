@@ -36,7 +36,7 @@ Em `studio/campanhas/2026-12-21-socio-em-dia/auditoria-visual/rodada-3/evidencia
 | `folha-email-carimbo-compra.png` | a cada 4 quadros (236–420): o e-mail → a carteirinha → o carimbo bate → a compra pausada |
 | `folha-sistema-placa-onda.png` | a cada 4 quadros (556–680): o celular recua, a tela vai ao azul, o vidro vira a placa, ela reacende, a onda, a câmera abre |
 
-`qc.json` (nesta pasta): o QC medido da prévia (nota 10/10, −13,7 LUFS; a trilha é a batucada CC0 da Sócios, provisória até a voz).
+`qc.json` (nesta pasta): o QC medido da prévia (nota 10/10, −13,9 LUFS; a trilha é a batucada CC0 da Sócios, provisória até a voz).
 
 (O MP4 da prévia está em `studio/campanhas/2026-12-21-socio-em-dia/portao-visual/previa-4b-pix.mp4`; se você não abre
 vídeo, a folha a cada 3 quadros é o vídeo.) Zona essencial (verde-limão): `studio/src/formatos.json`.

@@ -1,0 +1,121 @@
+{
+  "avaliador": "estrategia-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Sem veto: nada gasta verba, nada mente, o público continua sendo a diretoria. Para ir ao dono com 9 em direção de arte e composição faltam 3 correções de parâmetro, sem 3D novo nem créditos: (1) o 'Preço de sócio liberado' vira o herói do quadro (hoje a prova da volta é menos vista que a prova da pausa); (2) a luz que abre a carteirinha usa a geometria e a cor da placa (retângulo de placa, azul), não um círculo com halo branco genérico; (3) a placa reacesa segue sendo o herói inconfundível até o fim da onda.",
+  "evidencias_usadas": [
+    "rodada-3/pacote.md",
+    "studio/auditoria/rubrica-visual.md",
+    "studio/auditoria/rubrica.md",
+    "studio/auditoria/criterios-visual.json",
+    "02-direcao-de-arte.md",
+    "03-copy.md",
+    "01-briefing.md",
+    "studio/docs/jurisprudencia-do-dono.md",
+    "studio/campanhas/2026-12-20-socios/referencia-editorial.md",
+    "studio/marca/marca.md",
+    "studio/.claude/skills/somos-direcao-reels/SKILL.md",
+    "evidencias/sf-a-gancho.png",
+    "evidencias/sf-a-gancho-zona.png",
+    "evidencias/sf-b-rascunho.png",
+    "evidencias/sf-b-rascunho-zona.png",
+    "evidencias/sf-c-vencida.png",
+    "evidencias/sf-c-vencida-zona.png",
+    "evidencias/sf-e-luz-do-qr.png",
+    "evidencias/sf-e-luz-do-qr-zona.png",
+    "evidencias/sf-d-onda.png",
+    "evidencias/sf-d-onda-zona.png",
+    "evidencias/folha-peca-0-684.png",
+    "evidencias/folha-previa-4b-a-cada-3-quadros.png",
+    "evidencias/folha-gancho-rascunho-lembrete.png",
+    "evidencias/folha-email-carimbo-compra.png",
+    "evidencias/folha-sistema-placa-onda.png",
+    "studio/src/composicoes/socio-em-dia/Produto.tsx (linhas 90-270: só para contestar o fato 'a luz azul atrás do celular é a placa no produto')"
+  ],
+  "notas": {"direcao_de_arte": 8.5, "composicao": 8.2},
+  "justificativa": {
+    "direcao_de_arte": {
+      "natureza": "execucao",
+      "texto": "Há uma imagem-conceito própria e ela atravessa a peça: a placa cinza no meio do azul (q24-q120), a placa que vira o lugar do rascunho (q128-q208), a placa que vira o vidro do celular (q212-q228) e, na volta, o celular que encolhe, a tela que vai ao azul e vira a placa reacesa (q584-q600). Esse arco placa → celular → placa é o melhor achado da série até aqui e responde Q2 com 'não, isto não é de outra marca' nos capítulos. A cena clara do e-mail e o 'claro' do QR cumprem o ritmo de luz da regra editorial 4. O que segura abaixo de 9: entre q312 e q588 (cerca de 9 s, o miolo do argumento) a metáfora desaparece do quadro. A direção diz que 'a luz azul atrás do celular é a placa no produto: acesa em dia, apaga quando o carimbo bate, reacende com o QR'; no código ela existe (Produto.tsx, azulAtras/FundoProduto), mas a câmera está em k 0,96-1,2 e a tela cobre o quadro inteiro: em nenhum quadro de sf-c, sf-e ou das folhas (q312-q559) essa luz aparece. O fio da marca no produto ficou só no papel. E o momento-assinatura do miolo, 'a luz que nasce no QR', é uma máscara circular com halo branco-acinzentado (sf-e): forma e cor genéricas, de qualquer app, fora da geometria da marca (placas = retângulos de canto redondo; logo = grade 2×2) e fora da semântica da peça (azul = em dia; cinza = atrasou).",
+      "por_que_nao_e_10": "Para 10, o miolo de produto também precisaria carregar a placa (a volta do sócio contada pela mesma luz/forma que fecha a peça), o rascunho precisaria se ler como placa da arquibancada mesmo isolado (sf-b sozinho é um cartão escuro com texto digitado, perto do clichê da caixa de prompt) e a onda final precisaria se ler como anel em volta da placa reacesa."
+    },
+    "composicao": {
+      "natureza": "execucao",
+      "texto": "Na maior parte dos quadros dá para apontar um herói em 1 s: a placa cinza (sf-a), o rascunho (sf-b), o carimbo VENCIDA (sf-c), o aviso âmbar 'Sua associação não está em dia' (q396-q420), a placa reacesa sozinha (q600-q628). A frase mora num céu opaco e não cobre o que se lê; texto e prova ficam na zona essencial (as folhas com zona confirmam). Abaixo de 9 por dois problemas médios e quatro baixos. (1) Assimetria de prova: a pausa tem herói fortíssimo (caixa âmbar), mas a volta não. Em q523-q559 o 'Preço de sócio liberado' é uma caixa roxo-sobre-roxo com título ~38 px, e o olho vai primeiro aos cartões 'SOU SÓCIO R$ 120,00 / PÚBLICO R$ 150,00', maiores e com borda: a prova que fecha o argumento é a menos vista do bloco 4. (2) O fim do capítulo perde o herói: em q640-q660 as vizinhas da crista ficam tão claras quanto a placa reacesa (três placas iguais em linha) e, com a câmera aberta (sf-d, q672), a placa herói tem ~136 × 200 px (≈1,3% do quadro) e só um tom mais clara que a parede azul; o 'anel' se lê como placas acesas ao acaso, e a metade de baixo dele não aparece.",
+      "por_que_nao_e_10": "Além dos dois médios: a tarja de céu fatia o título do e-mail ('vence hoje' cortado ao meio em q280-q300); em sf-e o botão roxo saturado 'Copiar código Pix' (935 px de largura, logo abaixo da frase) disputa com a luz do QR; em sf-c a borda do aparelho entra pela direita como duas linhas brancas (x ≈ 1025-1065), as mais claras do quadro, e a moldura do carimbo passa de x 780 (até ≈ 795); linhas incompletas da frase ficam fora do eixo ('a carteirinha' sozinha em x 150-525 por ~1,5 s, q466-q511; 'trabalho' sozinho à esquerda em q180-q200)."
+    }
+  },
+  "pontos_fortes": [
+    "O arco placa → vidro → placa (q204-q228 e q584-q600) é uma costura própria da marca, com objeto que atravessa o corte nos dois sentidos; é o que a referência editorial pede (regra 3) e não existe em template.",
+    "A placa cinza no meio do azul é a dor da diretoria em uma imagem, legível no mudo e no 1º segundo de 'Sócio atrasou' (q24-q36).",
+    "O rascunho 'Fala, parceiro… e a mensalidade?' digitado e apagado na própria placa transforma a objeção em objeto sem usar interface de terceiro (sem verde, sem WhatsApp).",
+    "O carimbo VENCIDA assentado no print real (sf-c) e descolando depois do Pix (q481-q490) mostra só o que muda, com a tela verdadeira por baixo (regra editorial 1).",
+    "O aviso âmbar da pausa (q396-q420) é herói claro e centrado, sem a frase por cima.",
+    "O flash branco da rodada 2 saiu: a luz agora nasce no QR e o halo fica junto do aparelho."
+  ],
+  "problemas": [
+    {
+      "descricao": "A prova da volta ('Preço de sócio liberado') é menos saliente que a prova da pausa e que os cartões de preço acima dela: o argumento termina com a prova mais fraca do bloco 4.",
+      "gravidade": "media",
+      "criterio": "composicao",
+      "evidencia": "folha-previa-4b q523-q559 (17,4-18,6 s) contra folha-email-carimbo-compra q396-q420 (13,2-14,0 s)",
+      "correcao": "Produto.tsx, de MOMENTO.avisoVoltaDe até MOMENTO.recuoDe: sobre o CelularMarca, uma camada que escurece a tela a 55% fora de um retângulo de cantos de placa em volta da caixa (o retângulo da caixa + 24 px de folga, borda suave de 48 px), entrando em 8 quadros com SAIDA; e a mesma luz azul do QR como contorno da caixa (box-shadow 0 0 40px rgba(46,107,255,0.45)). Não mexe no conteúdo da tela (H7); só tira o peso dos cartões R$ 120,00/R$ 150,00 e da quantidade enquanto 'voltam' é dito."
+    },
+    {
+      "descricao": "A metáfora da placa some do miolo de produto: a 'luz azul atrás do aparelho' (azulAtras) nunca aparece, porque a tela cobre o quadro em k ≥ 0,96; e o momento-assinatura do miolo é um círculo com halo branco-acinzentado, forma e cor genéricas, fora da geometria (placa) e da semântica (azul = em dia) da peça.",
+      "gravidade": "media",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-e-luz-do-qr (q470), folha-previa-4b q469-q472; sf-c (q364) e folha-email-carimbo-compra q312-q420 sem a luz azul em nenhum quadro; Produto.tsx linhas 98-104 e 191-199 (a luz existe no código, atrás de uma tela que ocupa o quadro)",
+      "correcao": "Trocar a máscara circular da revelação (claraoDe → claraoAte) por um retângulo com a proporção e o canto da placa (PLACA_NO_QUADRO: 322 × 475, raio proporcional), que nasce do quadrado branco do QR e cresce até o vidro inteiro; borda de luz em #2E6BFF (não rgba(230,235,245)) e halo fora do aparelho também azul a ≤ 25% (linha 257: rgba(46,107,255,0.25*halo) → 0). Assim 'a placa acende dentro do celular' em 15,6 s e prepara a tela que vai ao azul e vira a placa em 19,7 s. Se a luz azul de fundo continuar na direção, ou ela aparece (k ≤ 0,9 em algum quadro do carimbo), ou sai do texto do 02-direcao-de-arte."
+    },
+    {
+      "descricao": "No fim da onda a placa reacesa deixa de ser o herói: as vizinhas da crista chegam ao mesmo brilho e, com a câmera aberta, ela fica pequena e só levemente mais clara; o anel não se lê.",
+      "gravidade": "media",
+      "criterio": "composicao",
+      "evidencia": "folha-sistema-placa-onda q640-q660 (21,3-22,0 s: três placas iguais em linha) e q664-q680; sf-d-onda (q672): placa herói ≈ 136 × 200 px em x 472-608, y 1003-1203",
+      "correcao": "MundoEmDia/mundo.ts: limitar a crista a ≤ 0,6 do brilho da placa herói no 1º anel (vizinhas imediatas) e ≤ 0,75 nos anéis seguintes; manter a herói com uma cor mais clara que qualquer crista (ex.: #6E97FF no rosto, contra o pico da crista em #2E6BFF × 1,6); e parar a abertura da câmera em ~4 fileiras em vez de ~7, para a herói fechar com ≥ 220 px de largura. A onda segue passando por todas; a herói segue sendo a primeira coisa que o olho acha em q672."
+    },
+    {
+      "descricao": "A tarja de céu fatia o título do e-mail: 'vence hoje' aparece cortado ao meio na borda do degradê.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "folha-email-carimbo-compra q280-q300 (9,3-10,0 s)",
+      "correcao": "Produto.tsx CHAVES: {f: MOMENTO.emailAte, e: e(PONTO.dataEmail, 1100, 1.0)} e {f: PLANO.vence, e: e(PONTO.dataEmail, 1098, 1.0)} (eram 1010/1008): o título fica abaixo de y 660 (fora do degradê) e a data continua dentro de y ≤ 1250."
+    },
+    {
+      "descricao": "Na luz do QR, o botão roxo saturado 'Copiar código Pix' (≈ 935 × 170 px, logo abaixo da frase) disputa com o herói (a luz que abre a carteirinha).",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-e-luz-do-qr (q470): botão em y 580-750; folha-previa-4b q460-q469",
+      "correcao": "Produto.tsx CHAVES: {f: MOMENTO.claraoDe, e: e(PONTO.qr, 970, 1.01)} (era 1058): o QR sobe ~90 px e o botão passa para baixo do céu opaco (até y 560) e do degradê; a luz fica sozinha no centro do quadro."
+    },
+    {
+      "descricao": "Na carteirinha em macro, a borda do aparelho entra pela direita (duas linhas brancas, as mais claras do quadro) e a moldura do carimbo passa do limite x 780 da zona essencial.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-c-vencida-zona (q364): linhas em x ≈ 1025-1065; carimbo até x ≈ 795",
+      "correcao": "Produto.tsx linha 234: yaw = 0 a partir de PLANO.vence (o giro de 5° → 1,5° só no e-mail), ou CARTEIRINHA com k ≥ 1,08; e o ponto do carimbo com qx 525 em vez de 540 (a moldura do carimbo termina em ≈ 780)."
+    },
+    {
+      "descricao": "Linhas incompletas da frase ficam fora do eixo enquanto esperam a palavra seguinte, desequilibrando o bloco sobre o herói.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "folha-previa-4b q466-q511 ('a carteirinha' sozinha em x 150-525 por ~1,5 s); folha-gancho-rascunho-lembrete q180-q200 ('trabalho' sozinho à esquerda)",
+      "correcao": "LegendaFrase: quando a linha está incompleta por mais de 0,5 s, centrar a parte já dita e deslizar para a posição final em 6 quadros quando a próxima palavra chega; ou fazer a linha 2 entrar inteira ('a carteirinha e o desconto'). Reavaliar quando a voz chegar."
+    },
+    {
+      "descricao": "O rascunho, isolado, não se lê como placa da arquibancada: as vizinhas ficam quase pretas e o quadro vira um cartão escuro com texto digitado.",
+      "gravidade": "baixa",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-b-rascunho (q172): silhuetas azuis em x 0-160 e 910-1080 quase invisíveis",
+      "correcao": "Subir as placas vizinhas durante o plano 3 para ~20-25% do brilho de acesa (hoje ~8%), com o azul visível só nas bordas (x < 190 e x > 890), e um fio de luz de cima na borda superior da placa (2 px, #2E6BFF a 40%): o quadro sozinho passa a dizer 'uma placa na arquibancada'."
+    }
+  ],
+  "riscos": [
+    "Retenção entre 8 e 19 s: é o trecho mais longo sem o mundo da marca e com a tela no roxo da torcida fictícia; se a curva do post cair ali mais que na Sócios (`desempenho/registro.md`), o motivo provável é a falta de um fio visual próprio no miolo. Métrica: retenção média ≥ 50% e a queda entre 8 s e 17 s.",
+    "Se a prova da volta continuar fraca, a diretoria sai do vídeo lembrando o castigo (VENCIDA, 'não está em dia') e não a saída fácil: isso pode soar como 'o sistema pune meu sócio', o oposto do 'continua parceira'. Métrica: comentários no fixado e toques na bio ≥ 1% do alcance.",
+    "Custo: é a última rodada permitida. Todas as correções acima são de parâmetro no código (enquadre, máscara, brilho, cor), sem 3D novo, voz ou licença; não vale abrir frente nova (cenas, telas novas) neste ponto.",
+    "O fechamento (assinatura A → logo → CTA) não foi julgado; a nota de direção de arte assume que ele repete a Sócios publicada."
+  ],
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

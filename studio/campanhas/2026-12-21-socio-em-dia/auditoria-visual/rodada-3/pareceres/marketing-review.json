@@ -1,0 +1,142 @@
+{
+  "avaliador": "marketing-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Não vai ao dono antes de corrigir os 5 problemas médios abaixo (linhas órfãs da frase, manchete do e-mail fatiada pelo céu, moldura cortada na carteirinha, cartões da compra cortados na lateral, placa herói diluída na onda). Nenhum deles mente nem exige trocar a direção: são de execução.",
+  "evidencias_usadas": [
+    "rodada-3/pacote.md",
+    "studio/auditoria/rubrica-visual.md",
+    "studio/auditoria/rubrica.md",
+    "studio/auditoria/criterios-visual.json",
+    "studio/campanhas/2026-12-21-socio-em-dia/02-direcao-de-arte.md",
+    "studio/campanhas/2026-12-21-socio-em-dia/03-copy.md",
+    "studio/docs/jurisprudencia-do-dono.md",
+    "studio/campanhas/2026-12-20-socios/referencia-editorial.md",
+    "studio/marca/marca.md",
+    "studio/.claude/skills/somos-direcao-reels/SKILL.md",
+    "evidencias/sf-a-gancho.png",
+    "evidencias/sf-a-gancho-zona.png",
+    "evidencias/sf-b-rascunho.png",
+    "evidencias/sf-b-rascunho-zona.png",
+    "evidencias/sf-c-vencida.png",
+    "evidencias/sf-c-vencida-zona.png",
+    "evidencias/sf-e-luz-do-qr.png",
+    "evidencias/sf-e-luz-do-qr-zona.png",
+    "evidencias/sf-d-onda.png",
+    "evidencias/sf-d-onda-zona.png",
+    "evidencias/folha-peca-0-684.png",
+    "evidencias/folha-previa-4b-a-cada-3-quadros.png",
+    "evidencias/folha-gancho-rascunho-lembrete.png",
+    "evidencias/folha-email-carimbo-compra.png",
+    "evidencias/folha-sistema-placa-onda.png",
+    "studio/src/composicoes/socio-em-dia/Produto.tsx (linhas 130-259, só para conferir a regra 'nunca moldura cortada' e as chaves de câmera CARTEIRINHA/NA_COMPRA)"
+  ],
+  "notas": {
+    "direcao_de_arte": 8.5,
+    "composicao": 8.0,
+    "tipografia": 8.5,
+    "ritmo": 8.5,
+    "mockups": 8.5
+  },
+  "justificativa": {
+    "direcao_de_arte": {
+      "natureza": "execucao",
+      "texto": "A imagem-conceito é própria e atravessa a peça: a placa cinza entre as azuis (sf-a), o rascunho escrito NA placa (sf-b), a placa vazia que vira o vidro do celular (q204-q236), o carimbo VENCIDA recortado do print real (sf-c), o celular que recua, vai ao azul e vira a placa reacesa sob 'sistema.' (q576-q612). Isso responde ao Q2 no gancho e na volta: não poderia ser de outra marca. Melhorou muito em relação ao que a r3 descreve da r2 (a tela não vai mais ao cinza, a placa reacesa é o herói claro em q600-q632). O que segura abaixo de 9: (1) no meio da peça (8,0-19,6 s, ~40% do tempo) o quadro é violeta (tema da torcida fictícia Guarda Violeta) e a luz azul 'placa no produto' prevista na direção não se lê em nenhum quadro de produto, porque a tela cobre o quadro: o fio azul da série some exatamente onde está a prova; (2) a onda, que é a imagem da promessa 'continua parceira', termina diluída (q660-q680, sf-d): a placa reacesa fica com ~135 px de largura e com brilho parecido com o das cristas, e o anel não se lê como anel.",
+      "por_que_nao_e_10": "Falta o fio azul da marca dentro do produto e falta a onda terminar com um herói inconfundível; a placa do rascunho ainda lê como 'cartão escuro com texto'."
+    },
+    "composicao": {
+      "natureza": "execucao",
+      "texto": "Na maioria dos quadros há um herói e a frase fica em cima, fora do conteúdo lido (regra 6 cumprida; o céu opaco resolveu o texto esmaecido). Zona essencial respeitada nos stills (frase e prova dentro do verde em sf-a, sf-c, sf-d). Problemas médios que se somam: a manchete do e-mail 'Bruno, sua mensalidade vence hoje' é fatiada pelo céu no macro (q276-q300); a moldura do aparelho aparece cortada só na direita da carteirinha como duas barras claras (sf-c x≈1025-1065, y 560-1900; q316-q514), contra a própria regra do código ('nunca moldura cortada'); os cartões 'SOU SÓCIO R$ 120,00' encostam/saem na borda esquerda na compra (q396-q420, q532-q560); em sf-e o botão violeta 'Copiar código Pix' com halo é o elemento mais saturado e disputa com o QR que é o herói do momento; na onda o herói se perde (sf-d). Baixa: no gancho (sf-a) a placa azul da fileira da frente (x 240-725, y 1345-1920) é a maior massa clara do quadro e pesa mais que a placa cinza.",
+      "por_que_nao_e_10": "Vários problemas médios de enquadre em quadros de prova (e-mail, carteirinha, compra, QR) e o herói final diluído."
+    },
+    "tipografia": {
+      "natureza": "execucao",
+      "texto": "Archivo 700 + uma palavra em Archivo Black, sem caixa, tamanhos legíveis no celular (frase ~64 px, destaque ~130 px), uma palavra destacada por frase e um sistema de cor coerente: dor em branco (atrasou, cobrar?, pior, vence, pausa), solução em azul (sozinho, voltam, sistema, parceira). Artigo e preposição já chegam com a palavra seguinte. O que impede o 9: as palavras entram já no lugar da frase final, então os estados parciais deixam linhas órfãs desalinhadas por mais de 1 s: 'trabalho' encostado à esquerda sob 'é o pior' centrado (q180-q200), 'a carteirinha' à esquerda sob 'Pagou no Pix,' centrado (sf-e, q460-q499, ~1,3 s). É exatamente o que a regra editorial 1 evita: 'a frase aparece inteira, entra com a voz (foco que chega, sem pulo)'. 'parceira' em azul sobre a arquibancada azul (sf-d) lê, mas com o menor contraste da peça.",
+      "por_que_nao_e_10": "Os estados parciais da frase desequilibram o quadro e contrariam a regra 1 ('a frase aparece inteira'); contraste do azul sobre azul no fim."
+    },
+    "ritmo": {
+      "natureza": "hipotese",
+      "texto": "As seguras subiram: VENCIDA ~0,9 s, 'pausa' + aviso ~0,6 s, respiro antes do corte seco (q420-q430), toque ~0,4-0,6 s, ATIVO ~0,7 s, 'Preço de sócio liberado' ~1,1 s (q523-q556). O bloco 4b continua o trecho mais denso (toque → QR → luz → carimbo sai → ATIVO → página sobe → preço em ~4 s) e gasta ~0,5 s mostrando a carteirinha AINDA VENCIDA logo depois de 'Pagou no Pix' (q469-q487): é um passo para trás no meio da virada e é tempo que falta ao ATIVO. A onda tem ~1,3 s de leitura antes do fechamento (q636-q680). Gancho: a placa já está cinza em 0,8 s (q24), bom.",
+      "por_que_nao_e_10": "4b ainda apertado e com um beat invertido (VENCIDA de novo depois de 'Pagou'); onda curta para a imagem que carrega a promessa. Tempos provisórios: a voz real pode mudar tudo.",
+      "metrica_que_confirma": "Retenção média e a curva de retenção do Reels entre 8 s e 19 s (o trecho de produto): queda acentuada em 14-18 s derruba esta nota; curva plana nesse trecho e retenção nos 3 s ≥ média da conta confirmam. Cliques no link da bio e cadastros de torcida no período medem o efeito final."
+    },
+    "mockups": {
+      "natureza": "execucao",
+      "texto": "Telas reais (carteirinha, e-mail do modelo, checkout, Pix) com dado fictício verossímil; celular com volume e borda crível no e-mail (q228-q260) e na volta 'sistema' (q580-q592); macros sem moldura nos avisos; 'VENCIDA', 'Sua associação não está em dia', 'Preço de sócio liberado', 'Copiar código Pix' e a data do e-mail chegam perto ou acima de 40 px. O carimbo recortado do print é o melhor mockup da peça. Abaixo de 9 por: moldura cortada visível só de um lado na carteirinha (sf-c, q316-q514: duas barras claras verticais na direita, lê como defeito, não como aparelho); manchete do e-mail fatiada pelo céu no macro (q276-q300); cartões de preço cortados na borda esquerda (q396-q420, q532-q560).",
+      "por_que_nao_e_10": "Três enquadres de tela real com corte errado (moldura de um lado, manchete fatiada, cartão saindo na lateral)."
+    }
+  },
+  "pontos_fortes": [
+    "Continuidade de objeto de verdade: placa → rascunho na placa → vidro do celular → … → celular que vai ao azul e vira a placa reacesa sob 'sistema.' (q576-q612). É a ideia da marca e não serve a outro app.",
+    "O carimbo VENCIDA recortado do print real (sf-c) é a imagem mais forte da peça: chega, assenta, e na volta descola antes de a cor e o ATIVO voltarem (q487-q493).",
+    "Sistema de cor do destaque coerente com a mensagem: dor em branco, solução em azul (sozinho, voltam, sistema, parceira).",
+    "Frase sempre em cima e fora do conteúdo lido; céu opaco resolveu o texto esmaecido atrás da frase.",
+    "A luz do Pix agora nasce no QR e não branqueia o quadro (sf-e, q463-q472)."
+  ],
+  "problemas": [
+    {
+      "descricao": "Estados parciais da frase deixam linhas órfãs desalinhadas (a palavra entra já na posição da linha final): 'trabalho' à esquerda sob 'é o pior' centrado; 'a carteirinha' à esquerda sob 'Pagou no Pix,' centrado. Contraria a regra editorial 1 ('a frase aparece inteira, entra com a voz: foco que chega').",
+      "gravidade": "media",
+      "criterio": "tipografia",
+      "evidencia": "folha-peca q180-q200 (6,0-6,67 s); sf-e quadro 470; folha-previa q460-q499 (15,33-16,63 s)",
+      "correcao": "LegendaFrase: desenhar a frase INTEIRA desde o 1º quadro do cartão, com as palavras ainda não ditas a opacidade 0,18 e blur 6 px; cada palavra vai a opacidade 1 / blur 0 em 4 quadros no seu tempo de fala (0-2 quadros antes). O layout não muda nunca e não há linha órfã. Se preferir manter o 'entra por palavra', centrar cada linha pela largura do que já está visível é proibido (pula); então quebre o bloco 4 em 'Pagou no Pix, a carteirinha' / 'e o desconto voltam na hora.' como dois cartões."
+    },
+    {
+      "descricao": "No macro do e-mail, a manchete 'Bruno, sua mensalidade vence hoje' fica cortada pelo céu escuro ('vence hoje' meio coberto) enquanto a frase diz 'sozinho pro sócio': a linha que prova o lembrete é a que some.",
+      "gravidade": "media",
+      "criterio": "composicao",
+      "evidencia": "folha-email-carimbo-compra q276-q300 (9,2-10,0 s); folha-peca q276-q300",
+      "correcao": "Produto.tsx, chave MOMENTO.emailAte: trocar e(PONTO.dataEmail, 1010, 1.0) por um enquadre cujo topo da manchete fique em y ≥ 690 no quadro (abaixo do degradê do céu, que termina em ~660), com k 0,95-1,0; se a data não couber acima de y 1250, aceite a data em ~1180 e deixe 'Pagou e já recebeu…' sair por baixo. Nenhuma linha de texto do app pode ficar atravessada pela borda do céu."
+    },
+    {
+      "descricao": "Moldura do aparelho cortada e visível só no lado direito da carteirinha (duas barras claras verticais), contra a regra do próprio código ('k ≥ 0,95: a moldura sai; nunca moldura cortada'). Lê como defeito.",
+      "gravidade": "media",
+      "criterio": "mockups",
+      "evidencia": "sf-c-vencida x≈1025-1065, y 560-1900; folha-email-carimbo-compra q316-q384; folha-previa q472-q514",
+      "correcao": "Produto.tsx, CARTEIRINHA(k): centrar a câmera no centro horizontal da tela (x da tela/2), não em PONTO.carimbo.x, ou subir k para ≥ 1,08 em todas as chaves CARTEIRINHA (0,96/0,97/1,02/1,03/1,01/1,04) para que as duas bordas do aparelho saiam do quadro; alternativa: opacidade da moldura = 0 sempre que k ≥ 0,95."
+    },
+    {
+      "descricao": "Na compra (antes e depois do Pix), os cartões 'SOU SÓCIO R$ 120,00' e 'PÚBLICO' encostam/saem da borda esquerda: a câmera centra no texto do aviso (x 600) e o resto da tela fica desequilibrado.",
+      "gravidade": "media",
+      "criterio": "mockups",
+      "evidencia": "folha-peca q408-q420, q528-q564; folha-previa q424-q427, q532-q559",
+      "correcao": "Produto.tsx, NA_COMPRA: centro x 560 (não 600) e k máximo 1,12 (não 1,18-1,2) com y do aviso em ~1050; se o título do aviso cair abaixo de 40 px, recorte a página só acima/abaixo (o 'fim' que já existe) em vez de cortar a lateral."
+    },
+    {
+      "descricao": "Na onda, a placa reacesa (o herói, ~135 px de largura) tem brilho próximo ao das cristas (esquerda x 0-120 y 810-990, direita x 950-1075 y 850-1030); o anel não se lê e o quadro volta a ser 'parede azul com pontos claros'.",
+      "gravidade": "media",
+      "criterio": "composicao",
+      "evidencia": "sf-d-onda (quadro 672); folha-sistema-placa-onda q656-q680",
+      "correcao": "mundo.ts / MundoEmDia.tsx: crista da onda de 1,6× para 1,25× e largura do anel menor; placa reacesa mantém 2,6× e ganha +8% de escala; abrir a câmera só até ~5 fileiras em 672 (placa herói ≥ 200 px de largura). Regra de conferência: no quadro 672, a luminância média da placa herói ≥ 1,3× a da crista mais clara."
+    },
+    {
+      "descricao": "Em sf-e o botão violeta 'Copiar código Pix' com halo próprio é o elemento mais saturado do quadro e disputa com o QR, que é onde a luz nasce (H1).",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-e-luz-do-qr (quadro 470), y 580-750",
+      "correcao": "Entre MOMENTO.pixAte e claraoAte, escurecer a tela fora do QR a 70% (máscara radial centrada no QR, raio ~380 px) para que o QR seja o único ponto claro; ou enquadrar o QR com centro em y ~900 para o botão subir para trás do céu."
+    },
+    {
+      "descricao": "Depois de 'Pagou no Pix', a luz abre a carteirinha ainda com o carimbo VENCIDA por ~0,5 s antes de ele descolar: um passo para trás no meio da virada e tempo tirado do ATIVO.",
+      "gravidade": "baixa",
+      "criterio": "ritmo",
+      "evidencia": "folha-previa q469-q487 (15,63-16,23 s)",
+      "correcao": "tempos.ts: começar MOMENTO.carimboSaiDe junto com o fim da abertura do círculo (~q476 em vez de ~q487); o carimbo descola enquanto a luz termina de abrir e o ATIVO ganha ~0,35 s de segura."
+    },
+    {
+      "descricao": "No gancho, a placa azul da fileira da frente é a maior massa clara do quadro e pesa mais que a placa cinza, que é o herói.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-a-gancho, x 240-725, y 1345-1920",
+      "correcao": "mundo.ts: luz da fileira da frente no gancho a 55% (hoje parece ~80%) ou câmera 4-6° mais alta para a fileira da frente sair por baixo; a placa cinza deve ser o maior contraste local do quadro."
+    }
+  ],
+  "riscos": [
+    "Violeta da torcida fictícia domina 8,0-19,6 s: no mudo e no feed, o trecho de prova pode ser lido como 'app de outra marca' até o mundo azul voltar. Se o dono quiser o fio da série, a saída é semear a Guarda Violeta com tema azul e regravar as telas (custo alto; não é condição desta rodada).",
+    "A luz azul 'placa no produto' (FundoProduto/azulAtras) não aparece em nenhum quadro de produto porque a tela cobre o quadro: o recurso existe no código e não conta a história no quadro.",
+    "Tempos provisórios: com a voz real o 4b pode ficar mais curto; se encurtar, cortar seguras do QR antes de cortar o ATIVO e o 'Preço de sócio liberado'.",
+    "A placa do rascunho ainda lê como 'cartão escuro com texto' em tela pequena (folha q132-q200): a identidade de placa depende da luz de cima na borda, que mal aparece no tamanho do feed."
+  ],
+  "argumento_contra_meu_veredito": "Pode-se dizer que fui duro demais: nenhum dos problemas mente, a ideia é única e o carimbo e a placa↔celular são de padrão publicitário; quem assiste no feed a 1x talvez nunca perceba a moldura na borda ou a linha órfã. Mas o portão é 'todos ≥ 9' e a âncora de 9 é 'só detalhes de baixa gravidade': com cinco problemas médios de enquadre em quadros de prova, 9 seria inflar.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

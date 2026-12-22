@@ -1,0 +1,118 @@
+{
+  "avaliador": "produto-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Sem veto: nenhuma tela é inventada e nada na tela desmente o produto. Para mockups e animação chegarem a 9: (1) resolver as duas faixas brancas verticais na borda direita da carteirinha, que aparecem em todos os planos dela; (2) o título 'vence hoje' do e-mail não pode ficar cortado pela borda do céu durante a segura em macro; (3) mostrar a confirmação real do Pix em vez de só a luz, ou assumir o corte de forma explícita (ver problemas).",
+  "evidencias_usadas": [
+    "rodada-3/pacote.md",
+    "rodada-3/evidencias/folha-peca-0-684.png",
+    "rodada-3/evidencias/folha-previa-4b-a-cada-3-quadros.png",
+    "rodada-3/evidencias/folha-email-carimbo-compra.png",
+    "rodada-3/evidencias/folha-gancho-rascunho-lembrete.png",
+    "rodada-3/evidencias/folha-sistema-placa-onda.png",
+    "rodada-3/evidencias/sf-c-vencida.png",
+    "rodada-3/evidencias/sf-c-vencida-zona.png",
+    "rodada-3/evidencias/sf-e-luz-do-qr.png",
+    "rodada-3/evidencias/sf-d-onda.png",
+    "rodada-3/evidencias/sf-b-rascunho.png",
+    "studio/auditoria/rubrica-visual.md",
+    "studio/auditoria/rubrica.md",
+    "studio/auditoria/criterios-visual.json",
+    "studio/campanhas/2026-12-21-socio-em-dia/02-direcao-de-arte.md",
+    "studio/campanhas/2026-12-21-socio-em-dia/03-copy.md",
+    "studio/docs/jurisprudencia-do-dono.md (H1-H7, por busca)",
+    "studio/docs/dividas-do-produto.md (busca: faixa/borda/verso)",
+    "studio/public/socio-em-dia/telas/LEIA.md",
+    "studio/public/socio-em-dia/telas/carteirinha-vencida.png",
+    "studio/public/socio-em-dia/telas/email-renovacao-origem.json",
+    "studio/src/composicoes/socio-em-dia/telas.ts (busca)",
+    "web/src/modulos/conta/Carteirinha.tsx (CARIMBO l.45-52, frente l.195-269: grayscale .85/opacity .70 na vencida, 'Toque para ver o QR de conferência' em todos os estados, face com backface-visibility hidden l.191)",
+    "web/src/modulos/conta/comum.tsx (so-reflexo)",
+    "web/src/modulos/conta/Assinatura.tsx l.225-249 ('Mensalidade vencida', 'Pagar no Pix · R$ 33,00' / 'Ver meu Pix em aberto')",
+    "web/src/modulos/publico/PaginaPedido.tsx l.219-296 (tela do Pix: 'Aguardando pagamento · expira em', 'Copiar código Pix', 'Esta tela atualiza sozinha', 'Já paguei') e l.393-418 (SocioConfirmado: 'Pagamento confirmado!' + 'Ver minha carteirinha')",
+    "web/src/modulos/publico/CheckoutIngresso.tsx l.344-356 ('Preço de sócio liberado', 'Sua associação não está em dia')",
+    "functions/src/api/agendados.ts l.110-155 (renovação Pix: cobrança 5 dias antes, lembrete 'vence hoje' só com Pix em aberto)",
+    "functions/src/config.ts (pixRenovacaoExpiraDias 7, diasAntecedenciaRenovacao 5)",
+    "functions/src/email/modelos.ts l.232-238 (emailRenovacaoPix)"
+  ],
+  "notas": {
+    "mockups": 8.5,
+    "animacao": 8.5,
+    "fidelidade_visual": 9.0
+  },
+  "justificativa": {
+    "mockups": {
+      "natureza": "execucao",
+      "texto": "Todas as telas de produto são prints/gravações reais com origem registrada (H7): e-mail do modelo emailRenovacaoPix, aba Mensalidade (Assinatura.tsx), tela do Pix (PaginaPedido.tsx), carteirinha (Carteirinha.tsx), checkout (CheckoutIngresso.tsx). Conferi texto a texto e bate: 'Mensalidade vencida / Pague R$ 33,00 pelo Pix e continue com preço de sócio', 'Pagar no Pix · R$ 33,00', 'Aguardando pagamento · expira em 167h 59min' (Pix de renovação de 7 dias), 'Sua associação não está em dia / Regularize a mensalidade na sua conta para pagar R$ 120,00', 'Preço de sócio liberado / Seu ingresso sai por R$ 120,00. Acompanhantes pagam o valor público.' Os números fecham entre si (30+3=33; 150+15=165; 120+12=132). Sem faixa de teste, sem cabeçalho com e-mail, sem lista de benefícios, sem 'Bem-vindo!'. Nos macros não há moldura (H6) e as provas passam de 40 px: 'Copiar código Pix' ~46 px (sf-e), VÁLIDA ATÉ 19/12/2026 ~40 px (sf-c), avisos do checkout ~40-44 px (q408-420, q526-550). O aparelho só aparece no e-mail (q216-300) e na saída (q576-596), com volume e borda críveis. Melhorou muito desde a r2 (avisos centrados, remetente à vista, toque no botão).",
+      "por_que_nao_e_10": "(a) Duas faixas brancas verticais na borda direita da carteirinha (sf-c x≈1030-1065, y 560-1900; o mesmo no print carteirinha-vencida.png x≈1065-1105) aparecem em todos os planos da carteirinha (q312-q516, ~3,5 s somados): no macro a k≈1,2 parecem defeito de render ou borda de aparelho num plano que deveria ser sem moldura. (b) No macro do e-mail o título 'Bruno, sua mensalidade vence hoje', que é a prova da frase, fica fatiado pela borda do céu (q276-q304): metade da linha some sob o degradê. Na fase com o aparelho (q228-q260) o título tem ~36 px, abaixo dos 40 px do H3. (c) A carteirinha vencida sem carimbo é derivada (documentada no LEIA) e aparece ~0,2 s (q487-q490)."
+    },
+    "animacao": {
+      "natureza": "execucao",
+      "texto": "Há ações reais e estados reais: o toque com bolinha em 'Pagar no Pix' (q433-q445), que some antes de a página andar; a página sobe para a tela do Pix real; o rascunho digita e apaga letra por letra (q132-q196: anima o caminho, não a palavra); a página desce até a data no e-mail; o carimbo VENCIDA (camada recortada do print real) bate e assenta, e na volta descola antes de a cor e o ATIVO voltarem (q472-q493), como a mesa pediu na r2. A luz azul atrás do celular, que acompanha o estado, é uma micro-animação com função.",
+      "por_que_nao_e_10": "(a) O momento central do bloco 4b, 'pagou', é uma luz que nasce no QR e abre a carteirinha (q466-q472, sf-e). O produto tem um estado real para isso: a tela do Pix 'atualiza sozinha' e mostra 'Pagamento confirmado!' com o botão 'Ver minha carteirinha' (PaginaPedido.tsx l.278 e l.393-410). A peça troca a prova real por um efeito e sugere que o QR do Pix vira a carteirinha. Não é mentira, porque a carteirinha volta sem a diretoria e sem novo passo de cobrança, mas é animar a palavra no ponto em que havia o caminho. (b) Na troca ATIVO→VENCIDA do selo (q344-q348) os dois rótulos ainda se fundem num fantasma borrado ('•ATIVO•' sob 'VENCIDA'), resto do problema de chips sobrepostos da r2. (c) No checkout a peça entra direto no aviso: não há toque em 'Sou sócio' (a gravação tem o toque em 25,9 s), então o aviso aparece sem causa visível. É aceitável pelo tempo, mas é uma ação real que ficou de fora."
+    },
+    "fidelidade_visual": {
+      "natureza": "execucao",
+      "texto": "Nada na tela desmente a fala nem o produto. Carimbo 'Vencida' e selo 'VENCIDA' são os do código (CARIMBO.vencida, SeloCartao). O conteúdo da carteirinha vencida fica dessaturado (grayscale .85, opacity .70), como o produto faz. A validade nova (21/01/2027) é a da gravação real. O lembrete 'vence hoje' só sai com Pix em aberto (agendados.ts l.135-141), o Pix de renovação expira em 7 dias (config.ts), e o Pix novo de 167h59 dois dias depois do vencimento é coerente com a cobrança anterior já expirada. Marca: Archivo nas frases, azul da marca no mundo, roxo e âmbar só dentro da tela da torcida, verde só no pontinho do selo ATIVO dentro da tela real (não como cor da marca). Sem 'Somos Organizada' antes do fechamento (H4), sem faixa da Pagar.me, sem nome de clube real. O rascunho é a placa da marca com cursor azul, sem nada de WhatsApp (sf-b).",
+      "por_que_nao_e_10": "Dois detalhes de baixa gravidade: (a) a ordem da volta (o carimbo sai e por ~0,2 s a carteirinha fica com o selo VENCIDA, cinza e validade 19/12; só depois cor, ATIVO e 21/01/2027 chegam juntos, q487-q493) sugere uma atualização em duas etapas que o produto não faz (ele troca tudo de uma vez quando a ficha muda); (b) a elipse QR→carteirinha pula o 'Pagamento confirmado!' e o toque em 'Ver minha carteirinha'. As faixas brancas da carteirinha, se forem do produto, são um defeito real à vista; se forem da captura, não são o produto."
+    }
+  },
+  "pontos_fortes": [
+    "Todas as telas são do produto real, conferidas texto a texto no código (Assinatura.tsx, PaginaPedido.tsx, Carteirinha.tsx, CheckoutIngresso.tsx, modelos.ts). Os valores fecham entre si em todas as telas.",
+    "A simetria do bloco 4 é verdadeira: os mesmos prints na mesma rolagem, e só muda o que o produto muda (carimbo, selo, validade, aviso de preço).",
+    "O toque em 'Pagar no Pix · R$ 33,00' é o rótulo exato do botão quando não há Pix aberto, e a tela do Pix que vem depois é a real, com o prazo de 7 dias da renovação.",
+    "As provas em macro, sem moldura, passam de 40 px: avisos do checkout, 'Copiar código Pix', validade da carteirinha.",
+    "Higiene de quadro: sem faixa 'Ambiente de teste', sem cabeçalho com e-mail, sem lista de benefícios com ✓, sem 'Bem-vindo!', sem rodapé da Somos, sem demonstração da Pagar.me."
+  ],
+  "problemas": [
+    {
+      "descricao": "Duas faixas brancas verticais na borda direita da carteirinha, em todos os planos dela. Estão no próprio print real (carteirinha-vencida.png x≈1065-1105). O código da frente não desenha nada branco ali (Carteirinha.tsx l.191-269; o so-reflexo fica oculto na vencida e as faixas continuam), então é provável artefato do 3D (preserve-3d/backface) no navegador da captura, ou um defeito real do produto. No macro parecem glitch ou borda de aparelho num plano que deveria ser sem moldura.",
+      "gravidade": "media",
+      "criterio": "mockups",
+      "evidencia": "sf-c-vencida.png x≈1030-1065, y 560-1900; folha-previa q472-q517; folha-peca q312-q516",
+      "correcao": "1) Abrir /guarda-violeta/socio num iPhone ou Chrome com GPU e ver se as faixas existem. 2) Se for da captura: regravar vespera, vencida e voltou com o navegador com GPU (ou a carteirinha com --rx/--ry 0 e sem transform-style 3D no roteiro de captura) e refazer carteirinha-vencida-sem-carimbo.png. 3) Se existir no produto: anotar em studio/docs/dividas-do-produto.md (o estúdio não edita o produto) e, na peça, deslocar o enquadre da carteirinha ~+45 px em x nos quadros 312-520 (telas.ts, foco carteirinha x 585→540 no print), para a borda direita do cartão sair do quadro. 'PLANO' continua em x≈135, dentro da zona."
+    },
+    {
+      "descricao": "O título do e-mail ('Bruno, sua mensalidade vence hoje'), a prova de 'O lembrete vai sozinho', fica fatiado pela borda do céu opaco (560-660 px) durante a segura em macro. Na fase com o aparelho tem ~36 px.",
+      "gravidade": "media",
+      "criterio": "mockups",
+      "evidencia": "folha-email-carimbo-compra q276-q304 (linha 'vence hoje' cortada ao meio); q228-q260 (título ~36 px no aparelho)",
+      "correcao": "Na segura em macro (q264-q304), nenhuma linha pode ficar sobre o degradê 560-660. Opção A (preferida): segurar o enquadre com o título inteiro em y≈700-800 (~48 px) e a linha 'Vencimento 19/12/2026' abaixo, ou seja, parar a descida ~120 px de tela antes do ponto atual. Opção B: descer mais ~70 px para o título sumir inteiro sob a parte opaca antes de q276."
+    },
+    {
+      "descricao": "O 'pagou' é mostrado por uma luz que nasce no QR e abre a carteirinha. O produto tem o estado real: a tela do Pix atualiza sozinha para 'Pagamento confirmado!' e o botão 'Ver minha carteirinha' leva até ela. A transição sugere que o QR do Pix vira a carteirinha e anima a palavra no ponto em que havia o caminho.",
+      "gravidade": "media",
+      "criterio": "animacao",
+      "evidencia": "sf-e-luz-do-qr.png; folha-previa q463-q472",
+      "correcao": "Inserir 10-12 quadros do print real pix-pagamento-confirmado.png, recortado no ícone e no título 'Pagamento confirmado!' (sem a linha 'Bem-vindo!'), entre o QR e a carteirinha. A luz que nasce no QR abre primeiro a confirmação; dela a página sobe para a carteirinha vencida, e o carimbo descola como hoje. Compensar o tempo encurtando a segura do QR de ~0,4 s para ~0,25 s, mantendo o respiro de 0,4 s antes de 'Pagou'. Se não couber, manter a luz, mas sem a carteirinha nascer de dentro do QR: corte de página que sobe (o mesmo tipo da costura 12,1 s)."
+    },
+    {
+      "descricao": "Na troca ATIVO→VENCIDA do selo, os dois rótulos se fundem num fantasma borrado antes de o carimbo bater (resto do problema de chips sobrepostos da r2).",
+      "gravidade": "baixa",
+      "criterio": "animacao",
+      "evidencia": "folha-email-carimbo-compra q344-q348 ('•ATIVO•' borrado sob 'VENCIDA')",
+      "correcao": "Trocar o selo num corte de quadro no mesmo quadro da batida do carimbo (q350), sem dissolver; ou fazer a cor cair com o selo ATIVO até a batida e entrar o print vencida inteiro na batida."
+    },
+    {
+      "descricao": "Estado que o produto não tem: por ~0,2 s a carteirinha fica sem carimbo, mas com selo VENCIDA, cinza e validade 19/12/2026, antes de cor, ATIVO e 21/01/2027 chegarem juntos. O produto troca tudo de uma vez. Está documentado no LEIA (pedido da mesa r2).",
+      "gravidade": "baixa",
+      "criterio": "fidelidade_visual",
+      "evidencia": "folha-previa q487-q490",
+      "correcao": "Encurtar o intervalo entre o fim do descolar e a chegada do print 'voltou' para ≤ 3 quadros (hoje ~6), para o estado derivado ser só passagem e não segura."
+    },
+    {
+      "descricao": "O LEIA.md diz que o botão da gravação é 'Pagar com Pix · R$ 33,00'. No produto e na peça é 'Pagar no Pix · R$ 33,00' (Assinatura.tsx l.242). Divergência só na documentação.",
+      "gravidade": "cosmetica",
+      "criterio": "fidelidade_visual",
+      "evidencia": "LEIA.md tabela, linha socio-vencida.webm; folha-previa q433",
+      "correcao": "Corrigir o texto no LEIA.md para 'Pagar no Pix · R$ 33,00'."
+    }
+  ],
+  "riscos": [
+    "Se as faixas brancas forem do produto (iPhone real), o vídeo expõe um defeito da carteirinha: anotar em studio/docs/dividas-do-produto.md antes de publicar.",
+    "Um diretor atento pode ler a luz do QR como 'o QR do Pix vira a carteirinha' e esperar que o sócio não precise abrir a carteirinha. O texto do post já fala em 'normalmente em segundos', o que segura a promessa.",
+    "O nome 'GUARDA VIOLETA' aparece dentro das telas (cabeçalho do e-mail, carteirinha, checkout). É dado do produto e não rótulo (H4 mira rótulos como 'dados de demonstração'), mas o aviso 'Telas reais do sistema com dados fictícios' precisa ir no post, como já está no rascunho.",
+    "Nos tempos definitivos da voz, se o bloco 4b encolher, a segura do 'Preço de sócio liberado' (~0,9 s) não pode cair abaixo de ~0,7 s: é a prova da metade 'desconto volta'."
+  ],
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}
