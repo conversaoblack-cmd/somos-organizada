@@ -1,0 +1,18 @@
+{
+  "_comentario": "Bloco 4a (o carimbo que CHEGA): a mesma carteirinha do Bruno Almeida EM DIA na véspera do vencimento (validade 19/12/2026, relógio do navegador fixo em 18/12/2026 14h, só o Date; o produto não muda). Mesmo enquadre do print 'carteirinha-vencida.png' (socio-vencida.json): a troca entre os dois prints mostra só o que o produto muda (carimbo, selo, 'Sócio em dia' → 'Vencida'). Antes de gravar: validoAte do Bruno = 2026-12-20T02:59:00Z (19/12 23:59 na Bahia), status ativo.",
+  "base": "http://127.0.0.1:4173",
+  "conta": "socio5@exemplo.test",
+  "entrarEm": "/brasil/socio",
+  "relogioFixo": "2026-12-18T14:00:00-03:00",
+  "ocultar": [
+    {"seletor": "button[aria-label^='Ajuda']"},
+    {"texto": "Ambiente de teste da Pagar.me"},
+    {"texto": "Ambiente de teste: nenhuma cobrança real"}
+  ],
+  "passos": [
+    {"acao": "tocar", "texto": "Pular", "exato": true, "opcional": true},
+    {"acao": "esperar", "texto": "Sócio oficial", "exato": false},
+    {"acao": "pausa", "ms": 2500},
+    {"acao": "print", "nome": "carteirinha-em-dia-vespera"}
+  ]
+}

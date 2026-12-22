@@ -81,17 +81,59 @@ function geometriaPlana(shape: THREE.Shape, w: number, h: number) {
   return g;
 }
 
-/** Material da tela: só amostra a textura (vezes o brilho). Sem tone mapping, sem conversão de cor. */
+/**
+ * Material da tela: só amostra a textura (vezes o brilho). Sem tone mapping, sem conversão de cor.
+ * Segunda tela opcional (`mapaB`), para trocar entre dois estados REAIS do app sem inventar interface:
+ * `mistura` (0..1, a mesma tela em dois estados: o carimbo que chega), `deslize` (0..1, a página B sobe por baixo da A,
+ * como a próxima tela entrando) e `clarao` (0..1, a tela vai ao branco: a virada de luz). Tudo 0 = a tela de sempre.
+ */
 function materialTela() {
   return new THREE.ShaderMaterial({
-    uniforms: {mapa: {value: null}, brilho: {value: 1}, temMapa: {value: 0}, rolagem: {value: 0}, fixo: {value: 0}},
+    uniforms: {
+      mapa: {value: null},
+      brilho: {value: 1},
+      temMapa: {value: 0},
+      rolagem: {value: 0},
+      fixo: {value: 0},
+      mapaB: {value: null},
+      temMapaB: {value: 0},
+      rolagemB: {value: 0},
+      fixoB: {value: 0},
+      fim: {value: 2},
+      fimB: {value: 2},
+      mistura: {value: 0},
+      deslize: {value: 0},
+      clarao: {value: 0},
+      corClarao: {value: new THREE.Vector3(1, 1, 1)},
+      mapaC: {value: null},
+      temMapaC: {value: 0},
+      rolagemC: {value: 0},
+      fixoC: {value: 0},
+      centroC: {value: new THREE.Vector2(0.5, 0.5)},
+      escalaC: {value: 1},
+      opacidadeC: {value: 0},
+    },
     vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
     fragmentShader:
-      'uniform sampler2D mapa; uniform float brilho; uniform float temMapa; uniform float rolagem; uniform float fixo; varying vec2 vUv;' +
+      'uniform sampler2D mapa; uniform float brilho; uniform float temMapa; uniform float rolagem; uniform float fixo;' +
+      ' uniform sampler2D mapaB; uniform float temMapaB; uniform float rolagemB; uniform float fixoB; uniform float fim; uniform float fimB;' +
+      ' uniform float mistura; uniform float deslize; uniform float clarao; uniform vec3 corClarao; varying vec2 vUv;' +
+      ' uniform sampler2D mapaC; uniform float temMapaC; uniform float rolagemC; uniform float fixoC;' +
+      ' uniform vec2 centroC; uniform float escalaC; uniform float opacidadeC;' +
       // rolagem da página por baixo do cabeçalho fixo (fração da altura, a partir do topo); além do fim da captura: o fundo
-      'void main(){ float y = 1.0 - vUv.y; if (y > fixo) y += rolagem;' +
-      ' vec2 uv = y > 1.0 ? vec2(0.01, 0.0005) : vec2(vUv.x, 1.0 - y);' +
-      ' vec3 c = temMapa > 0.5 ? texture2D(mapa, uv).rgb : vec3(0.02, 0.03, 0.05); gl_FragColor = vec4(c * brilho, 1.0); }',
+      ' vec3 amostra(sampler2D m, float y, float rol, float fx, float fi){ if (y > fx) y += rol; y = min(y, fi);' +
+      '  vec2 uv = y > 1.0 ? vec2(0.01, 0.0005) : vec2(vUv.x, 1.0 - y); return texture2D(m, uv).rgb; }' +
+      ' void main(){ float y = 1.0 - vUv.y; vec3 vazio = vec3(0.02, 0.03, 0.05);' +
+      '  vec3 c = temMapa > 0.5 ? amostra(mapa, y + deslize, rolagem, fixo, fim) : vazio;' +
+      '  if (temMapaB > 0.5) {' +
+      '   if (deslize > 0.0) { if (y > 1.0 - deslize) c = amostra(mapaB, y - (1.0 - deslize), rolagemB, fixoB, fimB); }' +
+      '   else if (mistura > 0.0) c = mix(c, amostra(mapaB, y, rolagemB, fixoB, fimB), mistura); }' +
+      // a camada recortada (PNG com alfa, do MESMO print): escala em torno de `centroC` (x, y a partir do topo)
+      '  if (temMapaC > 0.5 && opacidadeC > 0.0) { vec2 q = centroC + (vec2(vUv.x, y) - centroC) / escalaC;' +
+      '   float yc = q.y > fixoC ? q.y + rolagemC : q.y;' +
+      '   if (q.x >= 0.0 && q.x <= 1.0 && yc >= 0.0 && yc <= 1.0) { vec4 s = texture2D(mapaC, vec2(q.x, 1.0 - yc));' +
+      '    c = mix(c, s.rgb, s.a * opacidadeC); } }' +
+      '  c = mix(c, corClarao, clarao); gl_FragColor = vec4(c * brilho, 1.0); }',
     toneMapped: false,
   });
 }
@@ -178,10 +220,27 @@ export type CelularMarcaProps = {
    */
   rolagem?: number;
   fixo?: number;
+  /**
+   * Onde a página ACABA no quadro (px da captura): abaixo disso repete a última linha (um trecho vazio da própria página),
+   * para enquadrar sem mostrar o rodapé quando a página rola ou desliza. Padrão: a captura inteira.
+   */
+  fim?: number;
+  /** segunda tela (print REAL), para as trocas `mistura`, `deslize` e `clarao` (ver `materialTela`) */
+  fonteB?: {src: string; rolagem?: number; fixo?: number; fim?: number};
+  mistura?: number;
+  deslize?: number;
+  clarao?: number;
+  /** a cor para onde o `clarao` leva a tela (padrão branco) */
+  corClarao?: [number, number, number];
+  /**
+   * Camada recortada de um print REAL (PNG com alfa, do mesmo tamanho da captura), por cima da tela: `centro` em px da
+   * TELA (já rolada), `escala` em torno dele e `opacidade`. Ex.: o carimbo VENCIDA que chega e sai.
+   */
+  camada?: {src: string; rolagem?: number; fixo?: number; centro: {x: number; y: number}; escala?: number; opacidade?: number};
 };
 
 /** O aparelho (objeto da cena). Use dentro de <PalcoMarca>. */
-export const CelularMarca: React.FC<CelularMarcaProps> = ({fonte, posicao = [0, 0, 0], rotacao = [0, 0, 0], brilhoTela = 1, vidro = 0.07, rolagem = 0, fixo = 0}) => {
+export const CelularMarca: React.FC<CelularMarcaProps> = ({fonte, posicao = [0, 0, 0], rotacao = [0, 0, 0], brilhoTela = 1, vidro = 0.07, rolagem = 0, fixo = 0, fim, fonteB, mistura = 0, deslize = 0, clarao = 0, corClarao = [1, 1, 1], camada}) => {
   const {corpoL, corpoA, corpoP, telaL, telaA} = CELULAR;
   const geo = useMemo(() => {
     const bisel = 0.045;
@@ -207,13 +266,35 @@ export const CelularMarca: React.FC<CelularMarcaProps> = ({fonte, posicao = [0, 
   mat.uniforms.brilho.value = brilhoTela;
   mat.uniforms.rolagem.value = rolagem / TELA_ALTURA_PX;
   mat.uniforms.fixo.value = fixo / TELA_ALTURA_PX;
+  mat.uniforms.rolagemB.value = (fonteB?.rolagem ?? 0) / TELA_ALTURA_PX;
+  mat.uniforms.fixoB.value = (fonteB?.fixo ?? 0) / TELA_ALTURA_PX;
+  mat.uniforms.fim.value = fim === undefined ? 2 : fim / TELA_ALTURA_PX;
+  mat.uniforms.fimB.value = fonteB?.fim === undefined ? 2 : fonteB.fim / TELA_ALTURA_PX;
+  mat.uniforms.mistura.value = mistura;
+  mat.uniforms.deslize.value = deslize;
+  mat.uniforms.clarao.value = clarao;
+  mat.uniforms.corClarao.value.set(...corClarao);
+  mat.uniforms.rolagemC.value = (camada?.rolagem ?? 0) / TELA_ALTURA_PX;
+  mat.uniforms.fixoC.value = (camada?.fixo ?? 0) / TELA_ALTURA_PX;
+  if (camada) mat.uniforms.centroC.value.set(camada.centro.x / TELA_LARGURA_PX, camada.centro.y / TELA_ALTURA_PX);
+  mat.uniforms.escalaC.value = camada?.escala ?? 1;
+  mat.uniforms.opacidadeC.value = camada?.opacidade ?? 0;
 
   const zFrente = corpoP / 2 + 0.001;
-  const tela = (t: THREE.Texture | null) => {
+  const telaCom = (t: THREE.Texture | null, tB: THREE.Texture | null, tC: THREE.Texture | null) => {
     mat.uniforms.mapa.value = t;
     mat.uniforms.temMapa.value = t ? 1 : 0;
+    mat.uniforms.mapaB.value = tB;
+    mat.uniforms.temMapaB.value = tB ? 1 : 0;
+    mat.uniforms.mapaC.value = tC;
+    mat.uniforms.temMapaC.value = tC ? 1 : 0;
     return <mesh geometry={geo.tela} position={[0, 0, zFrente + 0.003]} material={mat} />;
   };
+  // com `fonteB`/`camada`, a tela só aparece quando todas as texturas estão prontas
+  const comC = (t: THREE.Texture | null, tB: THREE.Texture | null) =>
+    camada ? <TexturaImagem src={camada.src}>{(tC) => telaCom(t, tB, tC)}</TexturaImagem> : telaCom(t, tB, null);
+  const tela = (t: THREE.Texture | null) =>
+    fonteB ? <TexturaImagem src={fonteB.src}>{(tB) => comC(t, tB)}</TexturaImagem> : comC(t, null);
   // botões (proporções do device-frames): 3 à esquerda, 1 à direita; saliência ~0,0126
   const topo = corpoA / 2;
   const botoes: [number, number, number][] = [

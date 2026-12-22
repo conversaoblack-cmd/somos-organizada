@@ -1,0 +1,157 @@
+{
+  "avaliador": "marketing-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Nada aqui justifica veto: não há preço da plataforma, promessa falsa nem CTA errado. Mas a peça não chega a 9 nos meus critérios sem 4 correções: (1) juntar 'Pagou no Pix, a carteirinha' + 'e o desconto voltam na hora.' num cartão só; (2) a câmera entrar nas duas provas do desconto ('Sua associação não está em dia' / 'Preço de sócio liberado') até o texto ficar >= 40 px; (3) a onda ser luz (azul mais claro com brilho), não placas cinzentas, saindo da placa reacesa; (4) o celular virar a placa sem dissolver por cima da arquibancada já acesa.",
+  "evidencias_usadas": [
+    "auditoria-visual/rodada-1/pacote.md",
+    "auditoria-visual/rodada-1/evidencias/sf-a-gancho.png",
+    "auditoria-visual/rodada-1/evidencias/sf-a-gancho-zona.png",
+    "auditoria-visual/rodada-1/evidencias/sf-b-rascunho.png",
+    "auditoria-visual/rodada-1/evidencias/sf-b-rascunho-zona.png",
+    "auditoria-visual/rodada-1/evidencias/sf-c-vencida.png",
+    "auditoria-visual/rodada-1/evidencias/sf-c-vencida-zona.png",
+    "auditoria-visual/rodada-1/evidencias/sf-d-onda.png",
+    "auditoria-visual/rodada-1/evidencias/sf-d-onda-zona.png",
+    "auditoria-visual/rodada-1/evidencias/folha-peca-0-684.png",
+    "auditoria-visual/rodada-1/evidencias/folha-gancho-rascunho-lembrete.png",
+    "auditoria-visual/rodada-1/evidencias/folha-sistema-placa.png",
+    "auditoria-visual/rodada-1/evidencias/folha-previa-4b-a-cada-3-quadros.png",
+    "studio/auditoria/rubrica-visual.md",
+    "studio/auditoria/rubrica.md",
+    "studio/auditoria/criterios-visual.json",
+    "campanhas/2026-12-21-socio-em-dia/02-direcao-de-arte.md",
+    "campanhas/2026-12-21-socio-em-dia/03-copy.md",
+    "studio/docs/jurisprudencia-do-dono.md",
+    "campanhas/2026-12-20-socios/referencia-editorial.md",
+    "src/composicoes/socio-em-dia/frases.ts (para confirmar a quebra do bloco 'volta' em 2 cartões)",
+    "src/composicoes/socio-em-dia/tempos.ts (para conferir quanto dura cada tela do 4b)",
+    "src/composicoes/socio-em-dia/Produto.tsx (escala k da câmera, para medir o texto do app no quadro)",
+    "src/composicoes/socio-em-dia/telas.ts",
+    "public/socio-em-dia/telas/carteirinha-vencida.png (para conferir se as faixas brancas da carteirinha são do produto: são)",
+    "public/socio-em-dia/telas/ingresso-preco-liberado.png (para medir o 'Preço de sócio liberado' na captura)"
+  ],
+  "notas": {
+    "direcao_de_arte": 7.5,
+    "composicao": 8.0,
+    "tipografia": 8.0,
+    "ritmo": 8.5,
+    "mockups": 8.0
+  },
+  "justificativa": {
+    "direcao_de_arte": {
+      "natureza": "execucao",
+      "texto": "O conceito é próprio e conversa com a série: a placa que apaga no meio do azul, a objeção que vira objeto e a carteirinha real com o carimbo que chega e sai só existem na Somos. O Q2 passa no gancho (sf-a) e no bloco da carteirinha (sf-c, prévia q466–q484). Falha nos dois momentos que fecham a ideia. (a) A onda (sf-d, q636–q660) deixa as placas cinza-claras e dessaturadas. Nesta peça cinza quer dizer 'apagou/atrasou', então a imagem da 'diretoria parceira' parece uma onda de placas apagando. (b) Na volta, o celular não vira a placa: em q592 a arquibancada aparece de uma vez, com o celular ainda na frente, e o celular se dissolve por cima da placa (q596–q604). É um dissolve comum, não a placa que reacende. Somam-se o campo do rascunho (sf-b), uma caixa de texto escura horizontal que perdeu a proporção e o volume da placa (q134–q142: o retrato da placa vira paisagem), e o clarão do QR (q460–q463), que fica lilás acinzentado em vez de luz. O que se vê no fim é um celular com telas sobre fundo escuro, o que outra marca faria igual. São vários problemas médios, por isso 7,5.",
+      "por_que_nao_e_10": "Onda de luz que fica cinza (lida ao contrário), celular→placa por dissolve, campo do rascunho genérico e clarão do QR sem luz. As duas viradas de luz da regra editorial 4 ficam fracas, e o 'reacende' não acontece na tela."
+    },
+    "composicao": {
+      "natureza": "execucao",
+      "texto": "O sistema é bom e constante: frase em cima (y≈385) e herói embaixo, sem texto sobre o que se lê na tela (regra 6). A zona segura é respeitada nos styleframes, e o fundo fica quieto nas cenas de produto (H2). Pontos que derrubam: (1) no gancho, a placa apaga em f12, mas entre q24 e q60 (0,8–2,0 s) ela tem uns 60 px de largura, cerca de 6% do quadro, perdida entre centenas. O herói do 1º segundo não se vê no celular, e a frase faz todo o trabalho. (2) Em q592–q600 há três heróis ao mesmo tempo: 'sistema.' em azul sobre as placas, o celular e a arquibancada inteira acesa (H1). (3) No sf-b, o campo ocupa y 660–960 e a metade de baixo (y 1000–1920) fica preta e vazia por 3 s. (4) No sf-c, 'vence.' encosta na borda do celular (base do texto em y≈465, vidro em y≈470, sem folga). (5) No sf-c, a data 'VÁLIDA ATÉ 19/12/2026', o objeto da costura com o e-mail, fica em y≈1620, fora da zona essencial, embaixo da legenda do Reels.",
+      "por_que_nao_e_10": "Herói do gancho pequeno demais quando apaga, três heróis na volta ao mundo, metade do quadro vazia no rascunho e texto colado no aparelho."
+    },
+    "tipografia": {
+      "natureza": "execucao",
+      "texto": "Archivo 700 + Archivo Black, uma palavra destacada, posição constante e bom contraste. A semântica de cor é coerente: branco para o problema (atrasou, cobrar?, pior, vence., pausa.) e azul para a saída (sozinho, voltam, sistema., parceira). O problema principal está no bloco 'volta' (frases.ts, linhas 17–18): a frase aprovada foi quebrada em dois cartões. O 1º, 'Pagou no Pix, / a carteirinha' (q432–q486), fica 1,8 s sem palavra destacada e termina pendurado. O 2º, 'e o desconto / voltam na hora.' (q489–q552), lido sozinho no mudo, parece erro de concordância ('o desconto voltam'). Diante de um diretor que vai confiar o caixa ao sistema, isso custa credibilidade, e vai contra a regra do dono de que cada frase se entende sozinha no mudo. Menores: 'vence.' colado no celular (sf-c); 'parceira' alinhado à esquerda enquanto 'do sócio.' não chegou (sf-d, q648–q660), com o quadro descentralizado por cerca de 0,5 s; 'cobrar?' em branco sobre placas azuis claras (sf-a) é o destaque de menor contraste da peça.",
+      "por_que_nao_e_10": "A quebra do bloco 'volta' cria um cartão sem destaque e outro que parece ter erro de português. Há também uma colisão de texto com o aparelho e um quadro descentralizado durante a revelação."
+    },
+    "ritmo": {
+      "natureza": "hipotese",
+      "texto": "O ritmo geral funciona: gancho em 1,9 s + 2,2 s; o rascunho digita e apaga no 'pior' (f170); há um respiro antes do 'Pagou'; o recuo do 'sistema' é limpo. O momento que paga a peça, o Pix, passa como um flash. Pelos tempos.ts, a tela 'Pagar no Pix' fica 7 quadros (0,23 s) antes do toque (f430→437); o QR fica parado 2 quadros (f452→454) antes de começar a clarear; o carimbo sai de f472 a f486. Em 1,9 s há quatro estados de tela, e no mudo o diretor não lê 'Pagar no Pix' nem vê o QR. Também há 0,8 s de campo vazio (q190–q214) sem nada novo, que é um beat de intenção mas fica longo.",
+      "por_que_nao_e_10": "O passo de ação (Pix → QR) dura menos de meio segundo por tela, e o campo vazio do rascunho tem 0,8 s parado.",
+      "metrica_que_confirma": "Curva de retenção do post entre 14 e 18 s (o bloco do Pix): queda acentuada ou replays concentrados em 14–16 s confirmam que o Pix está rápido demais. Retenção média ≥ 35% e curva plana nesse trecho derrubam a crítica."
+    },
+    "mockups": {
+      "natureza": "execucao",
+      "texto": "O celular é crível (volume, borda, reflexo sutil, quase de frente) e todas as telas são reais, com origem registrada (H6, H7). O carimbo VENCIDA aparece grande (cerca de 80 px) e as faixas brancas da carteirinha são do produto (conferido na captura). Falha o H3 nas duas provas que sustentam 'o desconto pausa / volta'. Na compra, a câmera chega a k = 0,72–0,745 (Produto.tsx, linhas 100–114). 'Preço de sócio liberado' tem fonte de cerca de 42 px na captura 3×, ou seja, uns 30 px no quadro, com o corpo do aviso ainda menor. O mesmo vale para 'Sua associação não está em dia'. As duas linhas que provam a fala ficam abaixo de 40 px, num cartão discreto, sem que a câmera entre nelas, e os recortes a 4× e 6× já capturados (ingresso-preco-liberado-6x.png, ingresso-nao-esta-em-dia-4x.png) não são usados. No mesmo enquadre, a linha 'Taxa de serviço (10%) R$ 12,00' fica no quadro.",
+      "por_que_nao_e_10": "As provas do desconto (o resultado que a peça promete) ficam pequenas e paradas; só a carteirinha recebe tamanho de herói."
+    }
+  },
+  "pontos_fortes": [
+    "Conceito próprio e de série: a placa cinza no meio do azul (sf-a) diz 'um sócio atrasou' sem palavra, e o gancho só podia ser da Somos.",
+    "A carteirinha real com o carimbo que chega (f346–358) e sai (f472–486) no mesmo enquadre mostra só o que muda (regra editorial 1). É o melhor momento da peça.",
+    "Disciplina de quadro: frase em cima e herói embaixo do início ao fim; nenhum texto cobre a tela lida.",
+    "Semântica de destaque coerente: branco para o problema e azul para a saída, com o azul chegando em 'sozinho/voltam/sistema/parceira'.",
+    "O rascunho 'Fala, parceiro… e a mensalidade?' que se apaga no 'pior' é uma ideia forte de marketing: a objeção vira objeto e o diretor se reconhece.",
+    "Nenhum preço da plataforma, nenhum jargão e nenhuma marca da Conversão Black; os preços na tela são da torcida fictícia."
+  ],
+  "problemas": [
+    {
+      "descricao": "A frase do bloco 'volta' foi quebrada em dois cartões. 'Pagou no Pix, / a carteirinha' fica sem destaque e incompleta, e 'e o desconto / voltam na hora.' lido sozinho parece erro de concordância.",
+      "gravidade": "alta",
+      "criterio": "tipografia",
+      "evidencia": "frases.ts, linhas 17–18; folha-previa q457–q487 e q499–q553; folha-peca q468–q552",
+      "correcao": "frases.ts: trocar as 2 entradas do bloco 'volta' por uma só, {bloco: 'volta', linhas: ['Pagou no Pix, a carteirinha', 'e o desconto {voltam|azul}', 'na hora.'], y: 400, ate: 552}, com a revelação por palavra da legenda. Para 3 linhas sem encostar no celular, use o mesmo padrão do bloco 'dor' (y 410) e desça o TOPO da tela para 540 de f430 a f552 (Produto.tsx, chaves de PLANO.volta a PLANO.sistema)."
+    },
+    {
+      "descricao": "As provas do desconto ('Sua associação não está em dia' e 'Preço de sócio liberado') ficam com cerca de 30 px no quadro, abaixo do H3 (≥ 40 px), sem a câmera entrar nelas. Os recortes 4× e 6× capturados não são usados.",
+      "gravidade": "media",
+      "criterio": "mockups",
+      "evidencia": "folha-peca q384–q420 e q504–q552; Produto.tsx, linhas 100–114 (k 0,72–0,745); captura ingresso-preco-liberado.png (título ≈ 42 px a 3×)",
+      "correcao": "Produto.tsx: em 'pausa' (f408) e em 'voltam' (f517), empurrar até e(PONTO.avisoCompra, 1000, 1.0) com ease ENTRADA em 12 quadros e segurar até f424 / f552. O título do aviso passa a ≈ 42 px; acima de ~1,4× a moldura sai (H6). Usar ingresso-nao-esta-em-dia-4x.png e ingresso-preco-liberado-6x.png nesse trecho, para manter a nitidez. Com isso a linha 'Taxa de serviço (10%)' sai do quadro."
+    },
+    {
+      "descricao": "A onda de luz deixa as placas cinza-claras e dessaturadas. Como nesta peça cinza = apagada/atrasou, a 'diretoria parceira' parece uma onda apagando a arquibancada. Ela também não nasce da placa reacesa: a placa herói some na multidão.",
+      "gravidade": "media",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-d-onda.png (faixa y 840–1100 e fileiras do fundo y 600–770 em cinza); folha-peca q636–q660; folha-sistema q636",
+      "correcao": "MundoEmDia.tsx (onda, MOMENTO.ondaDe 628): em vez de baixar a saturação, subir a emissão do azul, #2E6BFF → #7FA6FF no pico, com bloom/halo aditivo (nunca chroma abaixo da base). Origem da onda na placa reacesa (PLACA_NO_QUADRO x 540, y 1000) em anel que se espalha (raio 0 → largura do quadro em ondaEspalha = 34 quadros). Os primeiros 6 quadros acendem só a placa herói, um pulso de 1,3× de brilho, antes de espalhar."
+    },
+    {
+      "descricao": "Celular → placa por dissolve: a arquibancada aparece de uma vez em q592 com o celular ainda na frente (três heróis com 'sistema.'), e o celular fica transparente por cima da placa. Falta o 'reacende' prometido.",
+      "gravidade": "media",
+      "criterio": "composicao",
+      "evidencia": "folha-sistema-placa q588 → q592 (mundo entra em cerca de 4 quadros) e q592–q604 (celular semitransparente sobre a placa)",
+      "correcao": "SocioEmDia.tsx (cruzamento com o mundo): de f588 a f598, tingir o vidro do celular para #2E6BFF (a tela vira a cor da placa), com a arquibancada ainda a 0% de opacidade e só o celular aceso. Em f598 (MOMENTO.reacende), trocar o celular pela placa no mesmo retângulo, já sem conteúdo de tela. De f598 a f620, as outras placas entram de 0 a 100%, do centro para fora. Nunca tela do app e placas visíveis no mesmo quadro."
+    },
+    {
+      "descricao": "No gancho, a placa que apaga em f12 tem uns 60 px (cerca de 6% da largura) até 2 s. O herói do 1º segundo não se vê no celular.",
+      "gravidade": "media",
+      "criterio": "composicao",
+      "evidencia": "folha-peca q24–q60 (0,8–2,0 s): retângulo escuro mínimo no centro",
+      "correcao": "mundo.ts (câmera do gancho): começar mais perto, com a placa herói ≥ 160 px de largura (≈ 15%) em f12, e empurrar até cerca de 30% em f124 como hoje. Ao apagar (f12–f24), baixar também a luz que a placa joga nas vizinhas (halo azul ao redor −60%), para o 'buraco' ler a distância."
+    },
+    {
+      "descricao": "O campo do rascunho é uma caixa de texto escura horizontal: perdeu a proporção e o volume da placa (q134 retrato → q142 paisagem) e parece um input genérico. A metade de baixo do quadro fica vazia por 3 s.",
+      "gravidade": "media",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-b-rascunho.png (campo 840×300 px em y 660–960; y 1000–1920 vazio); folha-gancho q130–q142",
+      "correcao": "Rascunho.tsx: manter a placa em retrato, cerca de 700×900 px centrada em y≈1050, com a mesma borda chanfrada e a luz de topo da placa 3D. O texto do rascunho vai no terço de cima da placa, com 64 px. O morph para o vidro do celular (f208–f228) fica mais curto porque a proporção já é de celular."
+    },
+    {
+      "descricao": "O passo do Pix passa rápido demais: 'Pagar no Pix' fica 0,23 s antes do toque e o QR fica parado cerca de 2 quadros antes do clarão.",
+      "gravidade": "media",
+      "criterio": "ritmo",
+      "evidencia": "tempos.ts: volta 430, toquePix 437, pixAte 452, claraoDe 454; folha-previa q430–q460",
+      "correcao": "tempos.ts, mantendo a voz: toquePix 437 → 440; pixDe 442, pixAte 452; claraoDe 454 → 462; claraoPico 463 → 468; claraoAte 472 → 476; carimboSaiDe 472 → 476; carimboSaiAte 486 → 490; compraVoltaDe 488 → 492; compraVoltaAte 502 → 506. O QR fica 10 quadros parado e legível, e o carimbo sai sobre 'carteirinha' (466) e 'e' (489)."
+    },
+    {
+      "descricao": "O clarão do QR (a 2ª virada de luz, 'pagou') sai lilás acinzentado e curto, não lê como luz.",
+      "gravidade": "baixa",
+      "criterio": "direcao_de_arte",
+      "evidencia": "folha-previa q460–q463",
+      "correcao": "CelularMarca (clarao): no pico, misturar para #F1F4FA (branco da marca) com 90% de opacidade, sem multiplicar pelo roxo da tela, com halo azul fora do vidro (o celular vira a fonte de luz por 4 quadros)."
+    },
+    {
+      "descricao": "'vence.' encosta na borda do celular.",
+      "gravidade": "baixa",
+      "criterio": "tipografia",
+      "evidencia": "sf-c-vencida.png: base do texto em y≈465, vidro em y≈470",
+      "correcao": "Produto.tsx: no bloco 'vence' (f304–f430), TOPO 510 → 540 (folga ≥ 32 px), ou Y de frases.ts 385 → 365 só nesse bloco."
+    },
+    {
+      "descricao": "A data 'VÁLIDA ATÉ 19/12/2026', o objeto da costura e-mail → carteirinha, fica fora da zona essencial (embaixo da legenda do Reels).",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-c-vencida-zona.png: data em y≈1620; zona até y 1250",
+      "correcao": "Na costura (f304–f318), ancorar a câmera na linha de validade (captura y≈2290) em y≈1150 do quadro e depois subir para o enquadre atual da carteirinha, ou fazer a data viajar do e-mail até a linha antes do 'Atrasou'."
+    }
+  ],
+  "riscos": [
+    "A linha 'Taxa de serviço (10%) R$ 12,00' fica legível no enquadre da compra (q504–q552). Pela regra de marketing, a taxa de 10% só entra com a frase confirmada pelo dono, e um diretor pode ler como 'taxa alta'. O empurrão sugerido no aviso tira a linha do quadro (a decisão de fidelidade é da produto-review).",
+    "A revelação palavra por palavra deixa quadros com a frase incompleta e descentralizada (sf-d). Se o dono entender a regra editorial 1 ao pé da letra ('a frase aparece inteira'), isso volta.",
+    "Os tempos são provisórios. Quando a voz chegar, o passo do Pix pode ficar ainda mais curto se o take for mais rápido que 2,6 palavras/s.",
+    "O cinza tem dois sentidos na peça (placa apagada e onda). Se a onda não for corrigida, o fim pode ser lido como o contrário da promessa."
+  ],
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false,
+  "argumento_contra_meu_veredito": "Dá para defender nota maior. A peça já tem o que a maioria dos Reels de SaaS não tem: tela real, carimbo que entra e sai, frase de 1 destaque e conceito de série. Os tamanhos de texto do app podem ser lidos como contexto, porque a frase de cena já diz 'pausa'/'voltam'. Os problemas da onda e do celular→placa também podem sumir em movimento, a 30 fps (julguei por quadros a cada 0,1–0,4 s e não vi o MP4). Por outro lado, dá para defender VETO no bloco 'volta': um 'o desconto voltam' na tela pode ser lido como erro de português pelo dono e pelo público. Fiquei em APROVA COM CONDIÇÃO porque a correção é simples e não toca a voz aprovada."
+}

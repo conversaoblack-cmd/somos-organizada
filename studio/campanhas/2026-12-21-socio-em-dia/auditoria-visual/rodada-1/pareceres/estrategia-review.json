@@ -1,0 +1,128 @@
+{
+  "avaliador": "estrategia-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Sem veto da minha cadeira: não há verba paga nem público errado. Para chegar a 9 nos meus dois critérios, porém, a onda precisa acender (não desbotar) e partir da placa reacesa; o rascunho precisa ser a placa, não uma caixa de chat; a prova do desconto ('Sua associação não está em dia' / 'Preço de sócio liberado') precisa ser o herói do quadro; e a virada 'Quem cobra é o sistema' precisa de um herói legível. Todas são correções baratas (código e câmera, sem regravar tela).",
+  "evidencias_usadas": [
+    "auditoria-visual/rodada-1/pacote.md",
+    "auditoria/rubrica-visual.md",
+    "auditoria/rubrica.md",
+    "auditoria/criterios-visual.json",
+    "campanhas/2026-12-21-socio-em-dia/01-briefing.md",
+    "campanhas/2026-12-21-socio-em-dia/02-direcao-de-arte.md",
+    "campanhas/2026-12-21-socio-em-dia/03-copy.md",
+    "docs/jurisprudencia-do-dono.md",
+    "campanhas/2026-12-20-socios/referencia-editorial.md",
+    "public/socio-em-dia/telas/LEIA.md",
+    "public/socio-em-dia/telas/carteirinha-vencida.png (para conferir se as faixas brancas da carteirinha são da tela real: são)",
+    "src/composicoes/socio-em-dia/mundo.ts (para conferir a cor da crista da onda e a direção da onda)",
+    "src/formatos.json (só a linha de comentário da zona)",
+    "evidencias/sf-a-gancho.png", "evidencias/sf-a-gancho-zona.png",
+    "evidencias/sf-b-rascunho.png", "evidencias/sf-b-rascunho-zona.png",
+    "evidencias/sf-c-vencida.png", "evidencias/sf-c-vencida-zona.png",
+    "evidencias/sf-d-onda.png", "evidencias/sf-d-onda-zona.png",
+    "evidencias/folha-peca-0-684.png",
+    "evidencias/folha-gancho-rascunho-lembrete.png",
+    "evidencias/folha-sistema-placa.png",
+    "evidencias/folha-previa-4b-a-cada-3-quadros.png",
+    "(grep incidental em campanhas/2026-12-20-socios, outra peça, para saber se a Guarda Violeta e o roxo vinham da série: vêm, aprovados pelo dono)"
+  ],
+  "notas": {"direcao_de_arte": 7.5, "composicao": 7.5},
+  "justificativa": {
+    "direcao_de_arte": {
+      "natureza": "execucao",
+      "texto": "A imagem-conceito é própria e serve ao argumento comercial: uma placa cinza no meio de uma arquibancada azul (sf-a, q24–q120) diz 'um sócio atrasou' sem nenhuma palavra e continua o mundo da Sócios já publicada. A semântica de cor está coerente com a venda: palavras da dor em branco ('atrasou', 'cobrar?', 'pior', 'vence.', 'pausa.') e as do sistema em azul ('sozinho', 'voltam', 'sistema.', 'parceira'). O conceito falha justamente onde se paga. (1) A onda de 'continua parceira' (sf-d, q636–q672) desbota as placas para um cinza-lavanda (CRISTA #A9C2FF em mundo.ts:27) em vez de acendê-las. No quadro parado, parece que a arquibancada perdeu a cor, numa peça em que perder a cor quer dizer atraso. (2) A placa reacesa, que é a protagonista, some entre as outras de q604 a q672, e a onda corre de baixo para cima sem passar 'por cima dela'. (3) O rascunho (sf-b, 4,3–7,6 s) é uma caixa de chat escura em formato paisagem (840×300). Fora da costura de q130–q138, nada nele lembra a placa (que é retrato), e esses 3,3 s poderiam ser de qualquer marca (Q2). (4) De 10,4 a 18,8 s (~37% do corpo), o roxo da torcida fictícia com um cartão de chip, o Pix e 'R$ 33,00' domina sem nenhum azul da marca atrás do celular, quando a série já tinha resolvido isso com a luz azul de fundo na Sócios.",
+      "por_que_nao_e_10": "Há quatro problemas médios de direção: a onda desbota em vez de acender, a heroína se perde no fim, o rascunho é genérico e falta o azul da marca no trecho de produto. Pela âncora, vários médios dão 7 a 7,5. O conceito em si chegaria a 9 com as correções."
+    },
+    "composicao": {
+      "natureza": "execucao",
+      "texto": "Na maior parte dos quadros há um herói só, o fundo fica quieto nas cenas de produto (H2) e a frase vem em cima com o celular embaixo. O e-mail (q240–q300) e a carteirinha vencida (sf-c) são limpos. O que tira ponto está sempre ligado a 'o que vende'. (a) A prova do argumento nunca é o herói. 'Sua associação não está em dia' (q384–q420) e 'Preço de sócio liberado' (q502–q553) aparecem como uma linha pequena num checkout cheio, onde o bloco de preços e o botão 'Continuar' pesam mais. O empurrão até o aviso, previsto na direção, não aparece nas folhas: o celular fica parado de corpo inteiro. (b) A virada 'Quem cobra é o sistema.' (q576–q600) tem como herói um celular de ~25% da largura com a tela ilegível, logo na frase que responde ao gancho. (c) No gancho, a placa cinza ocupa ~7% da largura entre q24 e q60 (0,8–2,0 s), um buraco pequeno no meio de ~200 placas claras. Na sf-a, a placa azul do primeiro plano (x 260–720, y 1340–1920) é a forma maior e mais clara do quadro, logo abaixo da heroína. (d) Na sf-c, o carimbo VENCIDA (y 1130–1280) passa da borda inferior da zona (y 1250), e a linha 'VÁLIDA ATÉ 19/12/2026' (y≈1620), objeto da costura com o e-mail, fica na área da legenda do Reels. (e) Na sf-d não há herói: centenas de placas iguais. (f) Há tangências pequenas: 'vence.' encosta no topo do celular (sf-c, y≈465–470) e 'voltam' encosta no cabeçalho 'GUARDA VIOLETA' (q517–q553). Na sf-b, metade de baixo vazia (y 960–1920) e o canto direito do campo (x 780–960, y 840–960) na área dos botões do Reels.",
+      "por_que_nao_e_10": "Há quatro médios (prova não é o herói, virada com herói ilegível, heroína pequena no gancho, costura fora da zona) e baixos de tangência e espaço. Faltam para 9 o empurrão nas duas linhas de prova, o celular grande em 'sistema' e a placa maior desde o início."
+    }
+  },
+  "metricas_que_confirmam_ou_derrubam": {
+    "direcao_de_arte": "A curva de retenção entre 10 e 19 s (trecho roxo): queda maior que a da Sócios no mesmo trecho indica perda de identidade da marca. Replays ou salvamentos acima da Sócios confirmam a força do conceito da placa. Os comentários respondendo 'como sua mensalidade é cobrada' mostram se a dor (rascunho) foi reconhecida.",
+    "composicao": "A retenção nos 3 s (≥ 60%, meta do briefing) mede a saliência da placa cinza no gancho. A retenção em 19–21 s mede a virada. Os cliques no link da bio e os cadastros de torcida em 7 dias, comparados com a Sócios, dizem se a prova do desconto foi entendida."
+  },
+  "pontos_fortes": [
+    "Imagem-conceito própria e contínua com a série: a placa cinza entre as azuis (sf-a, q24–q120). Ela passa no Q2 e diz 'atraso' no mudo.",
+    "Semântica de cor que vende: dor em branco e sistema em azul ('sozinho', 'voltam', 'sistema.', 'parceira').",
+    "Espelho do bloco 4 no mesmo celular e na mesma posição (q360 × q466–q490): quem assiste vê só o carimbo entrar e sair.",
+    "Ritmo de luz claro/escuro aplicado: o e-mail branco em 7,6–10,3 s é a virada 'o sistema cobra'.",
+    "Tudo é tela real; as faixas brancas da carteirinha também estão no print original (carteirinha-vencida.png).",
+    "Custo baixo das correções: nada exige regravar tela, contratar música ou gastar crédito de voz agora."
+  ],
+  "problemas": [
+    {
+      "descricao": "A onda de 'continua parceira' desbota as placas para cinza-lavanda em vez de acendê-las. No mundo desta peça, placa sem cor é placa de quem atrasou, e a imagem da virada fica ambígua.",
+      "gravidade": "media",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-d-onda.png (faixa y 840–1060 e arquibancada ao fundo y 560–780 em cinza); folha-sistema-placa q636; folha-peca q636–q648",
+      "correcao": "mundo.ts:27: CRISTA de '#A9C2FF' para um azul saturado e mais claro, ex. '#5C8DFF', com emissivo ×2,5 só na crista e bloom local (limiar só na crista). Critério de aceite: no quadro 648, a saturação HSL da crista ≥ a da placa base (#2E6BFF) e luminância maior. A névoa do fundo da arquibancada deve puxar para azul-noite (#0B1A3A), não para cinza."
+    },
+    {
+      "descricao": "A placa reacesa, protagonista do conceito, se perde de q604 a q672. A onda corre de baixo para cima sem nascer dela e sem passar 'por cima dela', como diz a direção.",
+      "gravidade": "media",
+      "criterio": "direcao_de_arte",
+      "evidencia": "folha-sistema-placa q604–q636; sf-d-onda.png (sem herói identificável)",
+      "correcao": "mundo.ts:40: a onda nasce na placa herói e se espalha em anel: t = MOMENTO.ondaDe + distancia(c,l,HEROI) * k (k ≈ 2,2 quadros por placa) + ruído 3. Na HEROI, crista 4 quadros antes das vizinhas. Câmera de 'parceira' (mundo.ts:79–82): manter a HEROI no terço central até o quadro 650 antes de abrir. Leitura pretendida: 'ela voltou e a torcida acolheu', que é o argumento 'continua parceira'."
+    },
+    {
+      "descricao": "O rascunho (4,3–7,6 s) é uma caixa de chat paisagem e escura, linguagem genérica de interface. Fora da costura, nada diz que é a placa. 3,3 s em que a peça poderia ser de qualquer marca (Q2).",
+      "gravidade": "media",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-b-rascunho.png (campo 840×300, x 120–960, y 660–960); folha-gancho-rascunho-lembrete q138–q214",
+      "correcao": "Rascunho.tsx: o campo mantém a proporção e o material da placa (retrato 3:4, ~600×800, centro em y≈960, cinza #20242D com o mesmo brilho de borda da placa 3D e cantos de placa). O texto 'Fala, parceiro… e a mensalidade?' fica no topo-esquerda interno (60 px). Ganho extra: o morph para o celular (q214–q230) passa a ser retrato para retrato. Isso também resolve o vazio de y 960–1920 e o canto do campo na área dos botões do Reels."
+    },
+    {
+      "descricao": "De 10,4 a 18,8 s (~37% do corpo) o roxo da torcida fictícia domina, com cartão de chip, Pix e 'R$ 33,00', e nenhum azul da marca no quadro além de 'voltam'. Isso lembra um anúncio de banco digital. A série já tinha corrigido com a luz azul atrás do celular.",
+      "gravidade": "media",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-c-vencida.png (fundo preto sem luz azul); folha-peca q312–q552",
+      "correcao": "Produto.tsx: luz de recorte azul da marca atrás do celular em 10,3–18,8 s, gradiente radial #2E6BFF a 22–28% de opacidade, raio ~650 px, centro em (540, 1150), respeitando o brilho médio do fundo ≤ 40. Não trocar a cor da torcida: exigiria regravar todas as telas (custo alto) e a Guarda Violeta é decisão do dono."
+    },
+    {
+      "descricao": "A prova do argumento comercial nunca é o herói do quadro: 'Sua associação não está em dia' e 'Preço de sócio liberado' são linhas pequenas num checkout cheio. O empurrão até o aviso, previsto na direção, não aparece; o celular fica parado de corpo inteiro.",
+      "gravidade": "media",
+      "criterio": "composicao",
+      "evidencia": "folha-peca q384–q420 (aviso âmbar); folha-previa q502–q553 ('Preço de sócio liberado')",
+      "correcao": "Produto.tsx: em 'pausa' (≈13,2 s, q396), empurrão de 1,0× para 1,8× até o bloco âmbar 'Sua associação não está em dia' + 'R$ 165,00' ocupar ~85% da largura útil, sem moldura (H6 acima de 2× já sem aparelho). Segurar no respiro. Em 'voltam' (≈17,2 s, q516), o mesmo empurrão até 'Preço de sócio liberado' + 'SOU SÓCIO R$ 120,00'. O texto do app deve ficar ≥ 40 px no quadro (H3)."
+    },
+    {
+      "descricao": "A virada 'Quem cobra é o sistema.', resposta direta ao gancho, tem como herói um celular de ~25% da largura com a tela ilegível, recuando no escuro.",
+      "gravidade": "media",
+      "criterio": "composicao",
+      "evidencia": "folha-sistema-placa q576–q596; folha-peca q588",
+      "correcao": "SocioEmDia.tsx/Produto.tsx: manter o celular ≥ 55% da largura, com 'Preço de sócio liberado' legível, até a palavra 'sistema' entrar (≈19,4 s, provisório). O Z para trás e a troca pela placa ficam comprimidos em 19,6–20,2 s. Quando a voz chegar, ancorar no fim de 'sistema' no tempos.json."
+    },
+    {
+      "descricao": "Gancho: a placa cinza ocupa ~7% da largura entre 0,8 e 2,0 s, e na sf-a a placa azul do primeiro plano é a maior e mais clara forma do quadro, logo abaixo da heroína.",
+      "gravidade": "media",
+      "criterio": "composicao",
+      "evidencia": "folha-peca q24–q60; sf-a-gancho.png (placa do 1º plano x 260–720, y 1340–1920)",
+      "correcao": "mundo.ts:66–72: abrir mais perto (câmera inicial com a placa ≈ 14% da largura no q0) e começar o empurrão (t2) no quadro 36 em vez de 56. Escurecer a fileira do 1º plano (l ≤ 1) em ~35% de emissivo, ou desfoque de profundidade nela, para que só a heroína tenha contraste máximo."
+    },
+    {
+      "descricao": "Na sf-c, o carimbo VENCIDA passa da borda inferior da zona essencial, e 'VÁLIDA ATÉ 19/12/2026', objeto da costura com o e-mail, fica sob a legenda do Reels.",
+      "gravidade": "media",
+      "criterio": "composicao",
+      "evidencia": "sf-c-vencida-zona.png (carimbo y 1130–1280, zona até y 1250; data em y≈1620)",
+      "correcao": "Produto.tsx: na costura de 10,3–10,8 s, enquadrar a linha 'VÁLIDA ATÉ' em y≤1180 (subir a tela ~450 px ou empurrar até ela) e só então rolar para o carimbo. No quadro parado do carimbo (q348–q372), subir a tela 120 px para o centro do carimbo ficar em y≈1080."
+    },
+    {
+      "descricao": "Tangências do destaque com o celular: 'vence.' encosta no topo do aparelho e 'voltam' encosta no cabeçalho 'GUARDA VIOLETA' da tela.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-c-vencida.png (y≈465–470); folha-previa q517–q553",
+      "correcao": "No layout de produto, deixar ≥ 48 px de ar entre a base da palavra destacada (136 px) e o topo do aparelho: subir a frase para centro y≈330 ou descer o celular 50 px."
+    }
+  ],
+  "riscos": [
+    "O trecho roxo de ~8 s, sem marca, é o ponto mais provável de queda de retenção (a própria mesa de copy mandou vigiar 8–17 s).",
+    "Se a onda continuar lida como 'desbotou', o fechamento 'continua parceira' perde a prova visual e a peça termina na dor, não na relação.",
+    "As faixas brancas verticais da carteirinha (sf-c, x≈855–880) são da tela real e são o elemento mais claro do quadro. Não dá para tirar (H7), mas o empurrão até o carimbo pode deixá-las fora do recorte.",
+    "Tempos provisórios: a correção da virada (celular grande até 'sistema') precisa ser refeita quando a voz chegar."
+  ],
+  "argumento_contra_meu_veredito": "Pode-se dizer que fui duro: a onda em movimento tende a ser lida como varredura de luz (a placa apagada é escura, a crista é clara), a placa reacesa sumir entre as outras é a própria mensagem ('voltou a ser igual'), e checkout pequeno com celular inteiro é o que dá credibilidade de tela real. Nessa leitura, direção e composição ficariam em 8,5. Mantenho 7,5 porque a mesa julga quadros parados e os quadros q636–q672 e sf-d mostram cinza, e porque a prova que fecha a venda ('Preço de sócio liberado') não pode ser a menor coisa do quadro numa peça de aquisição.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

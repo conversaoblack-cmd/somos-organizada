@@ -1,0 +1,8 @@
+{
+  "_comentario": "Origem dos prints do e-mail (H7: tela real). O HTML é o modelo REAL do produto, sem edição: `emailRenovacaoPix` de functions/lib/email/modelos.js (build de functions/src/email/modelos.ts), renderizado por studio/scripts/render-email-produto.mjs com os dados da torcida de demonstração e fotografado a 390 px × 3 (1170 px de largura).",
+  "modelo": "functions/src/email/modelos.ts → emailRenovacaoPix",
+  "script": "studio/scripts/render-email-produto.mjs",
+  "dados": {"torcida": "Guarda Violeta (demonstração)", "corPrimaria": "#7C3AED", "socio": "Bruno (demonstração)", "vencimento": "19/12/2026", "valor": "R$ 33,00"},
+  "arquivos": ["email-renovacao-hoje.png", "email-renovacao-antes.png"],
+  "data": "2026-12-22"
+}

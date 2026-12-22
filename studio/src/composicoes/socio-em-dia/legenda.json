@@ -1,0 +1,389 @@
+[
+ {
+  "id": "gancho-0",
+  "provisoria": true,
+  "palavras": [
+   {
+    "text": "Sócio",
+    "startMs": 100,
+    "endMs": 461
+   },
+   {
+    "text": "atrasou",
+    "startMs": 461,
+    "endMs": 925
+   },
+   {
+    "text": "a",
+    "startMs": 925,
+    "endMs": 1080
+   },
+   {
+    "text": "mensalidade.",
+    "startMs": 1080,
+    "endMs": 1750
+   },
+   {
+    "text": "Quem",
+    "startMs": 2050,
+    "endMs": 2350
+   },
+   {
+    "text": "da",
+    "startMs": 2350,
+    "endMs": 2550
+   },
+   {
+    "text": "sua",
+    "startMs": 2550,
+    "endMs": 2800
+   },
+   {
+    "text": "diretoria",
+    "startMs": 2800,
+    "endMs": 3350
+   },
+   {
+    "text": "vai",
+    "startMs": 3350,
+    "endMs": 3600
+   },
+   {
+    "text": "cobrar?",
+    "startMs": 3600,
+    "endMs": 4000
+   }
+  ]
+ },
+ {
+  "id": "dor-1",
+  "provisoria": true,
+  "palavras": [
+   {
+    "text": "Cobrar",
+    "startMs": 4400,
+    "endMs": 4822
+   },
+   {
+    "text": "parceiro",
+    "startMs": 4822,
+    "endMs": 5349
+   },
+   {
+    "text": "é",
+    "startMs": 5349,
+    "endMs": 5507
+   },
+   {
+    "text": "o",
+    "startMs": 5507,
+    "endMs": 5665
+   },
+   {
+    "text": "pior",
+    "startMs": 5665,
+    "endMs": 5982
+   },
+   {
+    "text": "trabalho",
+    "startMs": 5982,
+    "endMs": 6509
+   },
+   {
+    "text": "da",
+    "startMs": 6509,
+    "endMs": 6720
+   },
+   {
+    "text": "diretoria.",
+    "startMs": 6720,
+    "endMs": 7300
+   }
+  ]
+ },
+ {
+  "id": "lembrete-2",
+  "provisoria": true,
+  "palavras": [
+   {
+    "text": "O",
+    "startMs": 7750,
+    "endMs": 7915
+   },
+   {
+    "text": "lembrete",
+    "startMs": 7915,
+    "endMs": 8467
+   },
+   {
+    "text": "vai",
+    "startMs": 8467,
+    "endMs": 8742
+   },
+   {
+    "text": "sozinho",
+    "startMs": 8742,
+    "endMs": 9238
+   },
+   {
+    "text": "pro",
+    "startMs": 9238,
+    "endMs": 9514
+   },
+   {
+    "text": "sócio.",
+    "startMs": 9514,
+    "endMs": 9900
+   }
+  ]
+ },
+ {
+  "id": "vence-3",
+  "provisoria": true,
+  "palavras": [
+   {
+    "text": "Atrasou,",
+    "startMs": 10350,
+    "endMs": 10820
+   },
+   {
+    "text": "a",
+    "startMs": 10820,
+    "endMs": 10976
+   },
+   {
+    "text": "carteirinha",
+    "startMs": 10976,
+    "endMs": 11654
+   },
+   {
+    "text": "vence",
+    "startMs": 11654,
+    "endMs": 12020
+   },
+   {
+    "text": "e",
+    "startMs": 12020,
+    "endMs": 12176
+   },
+   {
+    "text": "o",
+    "startMs": 12176,
+    "endMs": 12333
+   },
+   {
+    "text": "desconto",
+    "startMs": 12333,
+    "endMs": 12854
+   },
+   {
+    "text": "no",
+    "startMs": 12854,
+    "endMs": 13063
+   },
+   {
+    "text": "ingresso",
+    "startMs": 13063,
+    "endMs": 13585
+   },
+   {
+    "text": "pausa.",
+    "startMs": 13585,
+    "endMs": 13950
+   }
+  ]
+ },
+ {
+  "id": "volta-4",
+  "provisoria": true,
+  "palavras": [
+   {
+    "text": "Pagou",
+    "startMs": 14400,
+    "endMs": 14814
+   },
+   {
+    "text": "no",
+    "startMs": 14814,
+    "endMs": 15050
+   },
+   {
+    "text": "Pix,",
+    "startMs": 15050,
+    "endMs": 15345
+   },
+   {
+    "text": "a",
+    "startMs": 15345,
+    "endMs": 15523
+   },
+   {
+    "text": "carteirinha",
+    "startMs": 15523,
+    "endMs": 16291
+   },
+   {
+    "text": "e",
+    "startMs": 16291,
+    "endMs": 16468
+   },
+   {
+    "text": "o",
+    "startMs": 16468,
+    "endMs": 16645
+   },
+   {
+    "text": "desconto",
+    "startMs": 16645,
+    "endMs": 17236
+   },
+   {
+    "text": "voltam",
+    "startMs": 17236,
+    "endMs": 17709
+   },
+   {
+    "text": "na",
+    "startMs": 17709,
+    "endMs": 17945
+   },
+   {
+    "text": "hora.",
+    "startMs": 17945,
+    "endMs": 18300
+   }
+  ]
+ },
+ {
+  "id": "sistema-5",
+  "provisoria": true,
+  "palavras": [
+   {
+    "text": "Quem",
+    "startMs": 18750,
+    "endMs": 19018
+   },
+   {
+    "text": "cobra",
+    "startMs": 19018,
+    "endMs": 19330
+   },
+   {
+    "text": "é",
+    "startMs": 19330,
+    "endMs": 19464
+   },
+   {
+    "text": "o",
+    "startMs": 19464,
+    "endMs": 19598
+   },
+   {
+    "text": "sistema.",
+    "startMs": 19598,
+    "endMs": 20000
+   },
+   {
+    "text": "A",
+    "startMs": 20300,
+    "endMs": 20453
+   },
+   {
+    "text": "diretoria",
+    "startMs": 20453,
+    "endMs": 21016
+   },
+   {
+    "text": "continua",
+    "startMs": 21016,
+    "endMs": 21527
+   },
+   {
+    "text": "parceira",
+    "startMs": 21527,
+    "endMs": 22038
+   },
+   {
+    "text": "do",
+    "startMs": 22038,
+    "endMs": 22242
+   },
+   {
+    "text": "sócio.",
+    "startMs": 22242,
+    "endMs": 22600
+   }
+  ]
+ },
+ {
+  "id": "cta-6",
+  "provisoria": true,
+  "palavras": [
+   {
+    "text": "Cadastre",
+    "startMs": 23100,
+    "endMs": 23578
+   },
+   {
+    "text": "sua",
+    "startMs": 23578,
+    "endMs": 23817
+   },
+   {
+    "text": "torcida",
+    "startMs": 23817,
+    "endMs": 24248
+   },
+   {
+    "text": "antes",
+    "startMs": 24248,
+    "endMs": 24583
+   },
+   {
+    "text": "da",
+    "startMs": 24583,
+    "endMs": 24774
+   },
+   {
+    "text": "temporada.",
+    "startMs": 24774,
+    "endMs": 25300
+   },
+   {
+    "text": "Você",
+    "startMs": 25600,
+    "endMs": 25937
+   },
+   {
+    "text": "só",
+    "startMs": 25937,
+    "endMs": 26161
+   },
+   {
+    "text": "paga",
+    "startMs": 26161,
+    "endMs": 26498
+   },
+   {
+    "text": "quando",
+    "startMs": 26498,
+    "endMs": 26946
+   },
+   {
+    "text": "estiver",
+    "startMs": 26946,
+    "endMs": 27451
+   },
+   {
+    "text": "no",
+    "startMs": 27451,
+    "endMs": 27676
+   },
+   {
+    "text": "ar.",
+    "startMs": 27676,
+    "endMs": 27900
+   }
+  ]
+ }
+]

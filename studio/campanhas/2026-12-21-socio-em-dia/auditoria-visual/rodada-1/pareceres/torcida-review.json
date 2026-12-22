@@ -1,0 +1,120 @@
+{
+  "avaliador": "torcida-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Sem motivo de veto (sem violência, rival, pirotecnia, clube ou torcida real, verde de marca nem rótulo de dado fictício). Condição para a próxima rodada: (1) a crista da onda e o clarão do QR precisam ler como LUZ azul, não como cinza (cinza é a cor do sócio que atrasou nesta peça); (2) o carimbo VENCIDA chega e sai como objeto, não como fusão de duas páginas com fantasma; (3) o nome 'Somos Organizada' dos rodapés das telas fica fora do quadro antes do fechamento (H4).",
+  "evidencias_usadas": [
+    "auditoria-visual/rodada-1/pacote.md",
+    "auditoria-visual/rodada-1/evidencias/sf-a-gancho.png",
+    "auditoria-visual/rodada-1/evidencias/sf-b-rascunho.png",
+    "auditoria-visual/rodada-1/evidencias/sf-c-vencida.png",
+    "auditoria-visual/rodada-1/evidencias/sf-d-onda.png",
+    "auditoria-visual/rodada-1/evidencias/sf-d-onda-zona.png",
+    "auditoria-visual/rodada-1/evidencias/folha-peca-0-684.png",
+    "auditoria-visual/rodada-1/evidencias/folha-previa-4b-a-cada-3-quadros.png",
+    "auditoria-visual/rodada-1/evidencias/folha-gancho-rascunho-lembrete.png",
+    "auditoria-visual/rodada-1/evidencias/folha-sistema-placa.png",
+    "studio/auditoria/rubrica-visual.md",
+    "studio/auditoria/rubrica.md",
+    "studio/auditoria/criterios-visual.json",
+    "campanhas/2026-12-21-socio-em-dia/02-direcao-de-arte.md",
+    "campanhas/2026-12-21-socio-em-dia/03-copy.md",
+    "studio/docs/jurisprudencia-do-dono.md",
+    "campanhas/2026-12-20-socios/referencia-editorial.md",
+    "studio/marca/marca.md",
+    "studio/public/socio-em-dia/telas/LEIA.md",
+    "studio/public/socio-em-dia/telas/carteirinha-vencida.png (para conferir se as faixas brancas da borda direita são do produto: são)",
+    "studio/public/socio-em-dia/telas/carteirinha-voltou.png (ponto verde do chip ATIVO)",
+    "src/composicoes/socio-em-dia/mundo.ts (cor e direção da onda: CRISTA #A9C2FF, de baixo para cima)",
+    "src/composicoes/socio-em-dia/Produto.tsx (grep: carimbo entra e sai por 'mistura' de página inteira)"
+  ],
+  "notas": {
+    "direcao_de_arte": 8.5,
+    "fidelidade_visual": 8.5,
+    "efeitos": 8.0
+  },
+  "justificativa": {
+    "direcao_de_arte": {
+      "natureza": "execucao",
+      "texto": "A imagem-conceito é própria e é da arquibancada: a placa de mosaico que apaga no meio das azuis (sf-a), o rascunho 'Fala, parceiro… e a mensalidade?' que toda diretoria já escreveu e apagou (sf-b, q146–q194), a carteirinha real da torcida com o carimbo (sf-c) e a volta à arquibancada (sf-d). Continua a série da Sócios e não poderia ser de outra marca. Trata o sócio com respeito: a placa é anônima, nada de humilhar o atrasado; 'sistema.' cai sobre a arquibancada (q588–q604), não sobre máquina fria, o que resolve o risco da gíria anotado na copy. Perde no último tempo do próprio conceito: a 'onda de luz' que deveria ser a festa da torcida em volta da placa reacesa sai cinza-esbranquiçada (sf-d, y≈580–1000), e a placa reacesa não se acha no quadro da onda.",
+      "por_que_nao_e_10": "Problema médio no fecho do conceito (a onda lê como 'apagou' e não como 'acendeu'), a onda corre de frente para trás quando a direção diz esquerda→direita, e o campo do rascunho (q144–q210) perdeu a matéria da placa e virou uma caixa de texto genérica sobre preto."
+    },
+    "fidelidade_visual": {
+      "natureza": "execucao",
+      "texto": "Paleta sem verde de marca; Archivo em todas as frases; torcida fictícia e verossímil (Guarda Violeta, escudo GV com estrelas e 1990, sócio Bruno Almeida) sem rótulo de exemplo na tela (H4/aviso vai no post); nenhum clube, uniforme ou cântico real; o roxo é o tema real da torcida no produto, só dentro da tela. As faixas brancas na borda direita da carteirinha (sf-c, x≈855–880) conferem com o print real (não é defeito). Nada na tela desmente a fala: carimbo VENCIDA + 'Sua associação não está em dia' (q384–q420) e validade 19/12/2026 → 21/01/2027 com 'Preço de sócio liberado' (q484–q553). Perde por semântica de cor própria da peça (cinza = sócio que atrasou) contrariada na onda e no clarão, e pelo nome da marca em rodapés de tela antes do fechamento.",
+      "por_que_nao_e_10": "A crista da onda (sf-d) e o pico do clarão (q460–q463) caem no cinza, a cor que a própria peça definiu como 'atrasou'; o rodapé 'Guarda Violeta · plataforma Somos Organizada' (q445–q448) e 'tecnologia Somos Organizada' no e-mail (q240–q246) aparecem antes do fechamento (H4), pequenos mas presentes."
+    },
+    "efeitos": {
+      "natureza": "execucao",
+      "texto": "Bons: névoa e refletor só no gancho, profundidade de campo nas fileiras de trás (sf-a), placa que apaga 'de dentro' sem clarão, sombra macia do campo do rascunho, luz de borda azul no celular (sf-c) sem banding visível na folha. Mas os três efeitos que carregam a virada positiva falham na leitura: (1) a onda: CRISTA #A9C2FF sob a luz fraca do fundo sai cinza neutro (sf-d, fileiras y≈580–770 e 850–1000), metade do quadro desbota; (2) o carimbo chega e sai por fusão de página inteira (Produto.tsx 'mistura'), com fantasma: q478 mostra 'VENCIDA' translúcido sobre o nome e os chips VENCIDA/ATIVO sobrepostos; um carimbo não desbota, ele bate e sai; (3) o clarão do QR (q460–q463) vira um véu cinza dentro do vidro, sem luz que transborde o aparelho. Além disso, o celular vira a placa por fusão com transparência (q596–q604: tela roxa fantasma sobre a placa azul).",
+      "por_que_nao_e_10": "Dois problemas médios (onda cinza; carimbo por fusão com fantasma) e dois baixos (clarão cinza; celular→placa por transparência). Efeito com função, mas com execução que contraria a função nos momentos de 'voltou'."
+    }
+  },
+  "pontos_fortes": [
+    "A placa de mosaico apagada entre as azuis (sf-a) é a dor dita na língua da arquibancada, anônima e sem humilhar o sócio.",
+    "O rascunho 'Fala, parceiro… e a mensalidade?' digitado e apagado (q146–q194) é a fala real de diretoria, sem WhatsApp, sem verde, sem interface de terceiro.",
+    "Carteirinha, cobrança Pix e checkout são telas reais da torcida fictícia, com escudo próprio, sem rótulo de 'exemplo' na tela (H4).",
+    "'Quem cobra é o sistema.' pousa sobre a arquibancada (q588–q604): o 'sistema' ganha cara de torcida, não de máquina/polícia.",
+    "Nenhum clube, uniforme, cântico ou cor de clube real; sem violência, rival ou pirotecnia; verde só em microdetalhe de tela do produto (permitido por marca.md)."
+  ],
+  "problemas": [
+    {
+      "descricao": "A crista da onda de luz renderiza como cinza neutro, não como azul mais aceso: o fecho do conceito ('a arquibancada passa uma onda de luz por cima da placa reacesa') lê como placas desbotando/apagando, justamente a cor que a peça usa para o sócio que atrasou.",
+      "gravidade": "media",
+      "criterio": "efeitos",
+      "evidencia": "sf-d-onda.png (q652): fileiras y≈580–770 e y≈850–1000 em cinza; folha-sistema-placa q636 (fileiras da frente brancas-acinzentadas); folha-peca q648; mundo.ts:27 CRISTA = '#A9C2FF' (azul muito dessaturado que a luz fraca do fundo leva ao cinza)",
+      "correcao": "mundo.ts:27 trocar CRISTA para '#5E8FFF' (mais claro que #2E6BFF, saturação HSL ≥ 90%) e, na passagem da crista, subir a emissão da placa ×1,6 (só nas placas com estado CRISTA) com bloom leve (raio 12 px, limiar 0,8) para 'acender mais' em vez de 'clarear para o branco'; aceitar o quadro 652 só se a crista medir saturação ≥ 55% e luminância maior que as azuis vizinhas, e nenhuma fileira cair abaixo de 40% de saturação."
+    },
+    {
+      "descricao": "O carimbo VENCIDA chega e sai por fusão da página inteira (vencida↔voltou), com fantasma: durante a saída o carimbo fica translúcido sobre o nome e os chips VENCIDA/ATIVO aparecem sobrepostos. Carimbo é objeto: bate e sai; desbotar enfraquece o 'voltou na hora'.",
+      "gravidade": "media",
+      "criterio": "efeitos",
+      "evidencia": "folha-previa-4b q475–q481 (q478: 'VENCIDA' translúcido sobre 'BRUNO ALMEIDA', chip duplo); entrada análoga em folha-peca q348–q360; Produto.tsx linhas 36 e 45 ('mistura' de PAGINA inteira)",
+      "correcao": "Sem editar os prints (H7), só em camadas: base = carteirinha-voltou.png; camada A = recorte do carimbo de carteirinha-vencida.png com máscara exatamente no contorno rotacionado do carimbo; camada B = recortes do chip 'VENCIDA' e da data '19/12/2026' do mesmo print (mesma rolagem, mesmas coordenadas). Entrada (MOMENTO.carimboDe): A em escala 1,15→1,0 em 6 quadros (FIRME) com sombra 0→24 px; B entra junto por mistura de 6 quadros. Saída (MOMENTO.carimboSaiDe): A escala 1,0→1,06 e opacidade 1→0 em 8 quadros; B sai por mistura de 6 quadros, defasada +4 quadros. Nenhum quadro com dois chips visíveis."
+    },
+    {
+      "descricao": "O clarão do QR (a virada clara 'pagou') aparece como véu cinza dentro do vidro, sem luz que extravase o aparelho: lê como tela esmaecendo, não como luz.",
+      "gravidade": "baixa",
+      "criterio": "efeitos",
+      "evidencia": "folha-previa-4b q460–q463 (inferido da folha: o pico fica cinza-claro e a carteirinha surge dessaturada)",
+      "correcao": "No pico (MOMENTO.claraoPico) o vidro chega a ≥ #F1F4FA (luminância ≥ 235) por 2 quadros, com halo radial fora do aparelho (raio 140 px, 30% de opacidade, branco-azulado #DCE6FF) que cai junto com o clarão; a carteirinha volta já com a saturação do print (sem passar pelo cinza)."
+    },
+    {
+      "descricao": "O celular vira a placa por fusão com transparência: a tela roxa aparece fantasma sobre a placa azul.",
+      "gravidade": "baixa",
+      "criterio": "efeitos",
+      "evidencia": "folha-sistema-placa q596–q604",
+      "correcao": "Trocar a fusão por morph de cor: a tela escurece para #070A12 em 6 quadros (q590–q596) e o vidro preenche com #2E6BFF de baixo para cima em 8 quadros (a placa 'reacende de dentro', espelho do apagar de 12 quadros do gancho), sem opacidade intermediária entre tela e placa."
+    },
+    {
+      "descricao": "Nome da marca em rodapés das telas antes do fechamento: 'Guarda Violeta · plataforma Somos Organizada' na página de Mensalidade e 'tecnologia Somos Organizada' no rodapé do e-mail.",
+      "gravidade": "baixa",
+      "criterio": "fidelidade_visual",
+      "evidencia": "folha-previa-4b q445–q448; folha-peca q240–q252 (rodapé do e-mail)",
+      "correcao": "Enquadrar para o rodapé ficar abaixo da borda do vidro (no e-mail, terminar o recorte acima do bloco 'Por segurança…'; na Mensalidade, encurtar a rolagem de q442→q445 para não passar pelo rodapé). Sem editar o print (H7): só recorte/enquadre."
+    },
+    {
+      "descricao": "A onda corre de frente para trás (de baixo para cima no quadro) e a placa reacesa não é identificável no quadro da onda; a direção diz 'da esquerda para a direita' e 'passa por cima dela'.",
+      "gravidade": "baixa",
+      "criterio": "direcao_de_arte",
+      "evidencia": "folha-sistema-placa q636 → sf-d q652; mundo.ts:36–40 (v pesa ondaEspalha, x pesa 6)",
+      "correcao": "Decidir e alinhar documento e código: ou mundo.ts:40 vira t = ondaDe + x*ondaEspalha + v*6 (lateral, como a direção), ou o 02-direcao-de-arte.md passa a dizer 'de baixo para cima'. Em ambos, a câmera da parceira mantém a placa herói marcada no quadro 652 (ela recebe a crista por último e segura 4 quadros a mais em CRISTA)."
+    },
+    {
+      "descricao": "O campo do rascunho perdeu a matéria da placa: depois do Z para dentro, vira um retângulo cinza chapado sobre preto, igual a qualquer caixa de prompt de outra marca.",
+      "gravidade": "baixa",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-b-rascunho.png; folha-gancho-rascunho q142–q210",
+      "correcao": "Rascunho.tsx: manter no campo o acabamento da placa do gancho: gradiente vertical #20242D→#1A1E26, fio de luz fria no topo (1 px, #2E6BFF a 20%) como o refletor da arquibancada e a mesma proporção de cantos da placa; sem mudar tamanho nem texto."
+    }
+  ],
+  "riscos": [
+    "Onda de arquibancada: parte da cultura de organizada vê a 'ola' como coisa de torcedor de ocasião. Hoje ela lê como luz passando pelas placas (mosaico), o que é bom; se o efeito ganhar 'gente levantando', vira estereótipo de 'gente de fora'. Manter como luz no mosaico.",
+    "Roxo da torcida fictícia domina ~10 s do miolo (q312–q588): é tema real do produto, mas não pode coincidir com torcida real; conferir que 'Guarda Violeta' + escudo GV não batem com nenhuma torcida existente antes de publicar.",
+    "Verde em microdetalhe de tela (ponto do chip ATIVO q481–q490, selo 'Pago' no histórico q430–q442): permitido por marca.md (só dentro da tela); não ampliar esses trechos.",
+    "Comentário fixado pode atrair nome de torcida real (já anotado na copy): moderar.",
+    "Não julguei som nem sincronia (voz ainda não existe); fechamento fora desta rodada."
+  ],
+  "argumento_contra_meu_veredito": "Quem defende nota maior diria que a onda e o clarão são cinza só na folha comprimida e no fundo escuro, que no celular, em movimento, a crista passa em 7 quadros e lê como brilho, e que o carimbo por fusão é a forma mais honesta de mostrar dois prints reais sem editar a tela (H7). É um bom argumento para o carimbo; mas o sf-d é um quadro parado, não folha comprimida, e nele metade da arquibancada está cinza; e o conserto do carimbo que proponho usa só os pixels dos prints, sem editar nada.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

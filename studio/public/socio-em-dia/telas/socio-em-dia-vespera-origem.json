@@ -1,0 +1,44 @@
+{
+  "fonte": "produto real, ambiente local de demonstração (testes-e2e/dev-local.sh)",
+  "avisoNoPost": "Telas reais do sistema com dados fictícios.",
+  "base": "http://127.0.0.1:4173",
+  "conta": "socio5@exemplo.test",
+  "commitDoProduto": "9e2b9326a042b4029260a06dc6b310ba49e8af7f",
+  "gravadoEm": "2026-12-22T00:38:15.172Z",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "escala": 3,
+  "navegador": "/opt/pw-browsers/chromium-1243/chrome-linux64/chrome",
+  "dimensoes": {
+    "carteirinha-em-dia-vespera.png": [
+      1170,
+      2532
+    ]
+  },
+  "prints": [
+    {
+      "nome": "carteirinha-em-dia-vespera",
+      "arquivo": "carteirinha-em-dia-vespera.png",
+      "ms": 8878
+    }
+  ],
+  "ocultado": [
+    {
+      "seletor": "button[aria-label^='Ajuda']"
+    },
+    {
+      "texto": "Ambiente de teste da Pagar.me"
+    },
+    {
+      "texto": "Ambiente de teste: nenhuma cobrança real"
+    }
+  ],
+  "configuracaoDoAparelho": [
+    "idioma pt-BR",
+    "corretor ortográfico desligado"
+  ],
+  "quadrosDaFluida": null,
+  "errosNoConsole": []
+}

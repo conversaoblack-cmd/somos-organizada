@@ -1,0 +1,33 @@
+{
+  "captura": {
+    "width": 1170,
+    "height": 2532
+  },
+  "escala": 3,
+  "marcas": [
+    {
+      "nome": "evento-caravana",
+      "x": 339,
+      "y": 901,
+      "w": 732,
+      "h": 70,
+      "ms": 20490
+    },
+    {
+      "nome": "comprar-ingresso",
+      "x": 111,
+      "y": 1225,
+      "w": 948,
+      "h": 84,
+      "ms": 22426
+    },
+    {
+      "nome": "sou-socio",
+      "x": 153,
+      "y": 601,
+      "w": 222,
+      "h": 48,
+      "ms": 25919
+    }
+  ]
+}

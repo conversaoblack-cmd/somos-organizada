@@ -1,0 +1,20 @@
+{
+  "_comentario": "Rubrica da MESA VISUAL (portão 2, depois da copy aprovada pelo dono). Decisão do dono (21-22/12/2026): a parte visual só vai para ele com TODOS os critérios ≥ 9 ('motion, 3D, animação, mockups, efeitos, tipografia, velocidade… tudo isso e muito mais'). Vale no portão visual (styleframes + prévia de movimento) e no render final; no final entra também 'som' (criterios-visual-final.json). Uso: node auditoria/pontuar.mjs <rodada> --criterios auditoria/criterios-visual.json. Texto em auditoria/rubrica-visual.md.",
+  "pesos": {"direcao_de_arte": 0.14, "composicao": 0.10, "motion": 0.12, "tres_d": 0.09, "animacao": 0.10, "efeitos": 0.07, "tipografia": 0.10, "mockups": 0.10, "ritmo": 0.08, "fidelidade_visual": 0.06, "tecnica": 0.04},
+  "natureza": {"direcao_de_arte": "execucao", "composicao": "execucao", "motion": "execucao", "tres_d": "execucao", "animacao": "execucao", "efeitos": "execucao", "tipografia": "execucao", "mockups": "execucao", "ritmo": "hipotese", "fidelidade_visual": "execucao", "tecnica": "execucao"},
+  "grupos": {"execucao": ["direcao_de_arte", "composicao", "motion", "tres_d", "animacao", "efeitos", "tipografia", "mockups", "fidelidade_visual", "tecnica"], "previsao_de_conteudo": ["ritmo"]},
+  "competencias": {
+    "motion-review": ["direcao_de_arte", "composicao", "motion", "tres_d", "animacao", "efeitos", "tipografia", "mockups", "ritmo", "fidelidade_visual", "tecnica"],
+    "roteirista": ["composicao", "tipografia", "ritmo", "animacao"],
+    "marketing-review": ["direcao_de_arte", "composicao", "tipografia", "ritmo", "mockups"],
+    "produto-review": ["mockups", "animacao", "fidelidade_visual"],
+    "torcida-review": ["direcao_de_arte", "fidelidade_visual", "efeitos"],
+    "estrategia-review": ["direcao_de_arte", "composicao"],
+    "qc": ["tecnica"]
+  },
+  "meta": 9.0,
+  "minimo_por_criterio": 9.0,
+  "cobertura_minima": 0.8,
+  "vereditos": ["APROVA", "APROVA COM CONDIÇÃO", "VETA"],
+  "gravidades": ["critica", "alta", "media", "baixa", "cosmetica"]
+}

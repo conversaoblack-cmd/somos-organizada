@@ -1,0 +1,49 @@
+{
+  "captura": {
+    "width": 1170,
+    "height": 2532
+  },
+  "escala": 3,
+  "marcas": [
+    {
+      "nome": "pagar-com-pix",
+      "x": 195,
+      "y": 1542,
+      "w": 716,
+      "h": 132,
+      "ms": 9431
+    },
+    {
+      "nome": "ja-paguei",
+      "x": 48,
+      "y": 2064,
+      "w": 1074,
+      "h": 132,
+      "ms": 14514
+    },
+    {
+      "nome": "ver-minha-carteirinha",
+      "x": 223,
+      "y": 783,
+      "w": 723,
+      "h": 168,
+      "ms": 16968
+    },
+    {
+      "nome": "evento-caravana",
+      "x": 339,
+      "y": 901,
+      "w": 732,
+      "h": 70,
+      "ms": 32918
+    },
+    {
+      "nome": "comprar-ingresso",
+      "x": 111,
+      "y": 1225,
+      "w": 948,
+      "h": 84,
+      "ms": 34946
+    }
+  ]
+}

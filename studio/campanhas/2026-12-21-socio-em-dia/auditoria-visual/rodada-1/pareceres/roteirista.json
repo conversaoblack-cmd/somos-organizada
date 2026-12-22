@@ -1,0 +1,174 @@
+{
+  "avaliador": "roteirista",
+  "veredito": "VETA",
+  "condicao_ou_correcao_que_derruba_o_veto": "(1) A placa reacende à vista: o celular encolhe até o encaixe da placa e a tela apaga para o cinza #20242D (590–600), o cinza fica parado 4 a 6 quadros e reacende de 604 a 616 com brilho acima das vizinhas; a onda nasce dela. (2) Seguras do resultado: a carteirinha com VENCIDA parada por ≥ 0,8 s (compraVenceDe 366→384, compraVenceAte 380→396) e a carteirinha ATIVO por ≥ 0,8 s antes de a página subir (carimboSaiDe 472→470, carimboSaiAte 486→482, compraVoltaDe 488→506, compraVoltaAte 502→518). (3) O bloco 'Pagou no Pix, / a carteirinha' (sem verbo e sem destaque) dividido de novo para cada bloco se entender sozinho.",
+  "evidencias_usadas": [
+    "auditoria-visual/rodada-1/pacote.md",
+    "auditoria/rubrica-visual.md",
+    "auditoria/rubrica.md",
+    "auditoria/criterios-visual.json",
+    "campanhas/2026-12-21-socio-em-dia/02-direcao-de-arte.md",
+    "campanhas/2026-12-21-socio-em-dia/03-copy.md",
+    "docs/jurisprudencia-do-dono.md",
+    "campanhas/2026-12-20-socios/referencia-editorial.md",
+    ".claude/skills/somos-direcao-reels/SKILL.md",
+    "public/socio-em-dia/telas/LEIA.md",
+    "src/formatos.json",
+    "evidencias/sf-a-gancho.png",
+    "evidencias/sf-a-gancho-zona.png",
+    "evidencias/sf-b-rascunho.png",
+    "evidencias/sf-b-rascunho-zona.png",
+    "evidencias/sf-c-vencida.png",
+    "evidencias/sf-c-vencida-zona.png",
+    "evidencias/sf-d-onda.png",
+    "evidencias/sf-d-onda-zona.png",
+    "evidencias/folha-peca-0-684.png",
+    "evidencias/folha-previa-4b-a-cada-3-quadros.png",
+    "evidencias/folha-gancho-rascunho-lembrete.png",
+    "evidencias/folha-sistema-placa.png",
+    "src/composicoes/socio-em-dia/LegendaFrase.tsx (para conferir a entrada palavra por palavra e a quebra dos blocos)",
+    "src/composicoes/socio-em-dia/tempos.ts (para medir as seguras em quadros)",
+    "src/composicoes/socio-em-dia/frases.ts (para conferir os blocos de texto)",
+    "src/composicoes/socio-em-dia/mundo.ts (para conferir reacende 598 e a cor da crista #A9C2FF)"
+  ],
+  "notas": {
+    "composicao": 7.5,
+    "tipografia": 8.0,
+    "ritmo": 7.0,
+    "animacao": 7.0
+  },
+  "justificativa": {
+    "composicao": {
+      "natureza": "execucao",
+      "texto": "O sistema de quadro está certo: a frase fica sempre em cima (y 290–520, dentro da zona superior), o herói fica embaixo, o texto nunca cobre o que se lê na tela e o fundo do produto é #070A12 parado. SF-A tem um herói claro (a placa cinza, ≈30% da largura, no centro óptico). Mas 3 quadros-chave têm problema médio. SF-D não tem herói: a placa reacesa não se distingue das outras e a crista da onda sai cinza. SF-B deixa a metade de baixo (y 960–1920) vazia por 3,4 s. Nas duas compras (q384–q420 e q502–q552) a tela inteira aparece sem foco: o aviso e o 'Preço de sócio liberado' são uma caixa pequena entre seis outras.",
+      "por_que_nao_e_10": "SF-D sem herói, SF-B com o peso todo em cima, as compras sem empurrão até o trecho que prova, a placa da frente brilhando mais que a heroína em SF-A e 'vence.' encostando na borda do celular em SF-C."
+    },
+    "tipografia": {
+      "natureza": "execucao",
+      "texto": "O sistema é bom e próprio: Archivo 700 a 64 px e UMA palavra em Archivo Black até 136 px, halo escuro em vez de caixa, posição constante e cor com semântica coerente (branco para a dor: atrasou, cobrar?, pior, vence, pausa; azul para o que o sistema devolve: sozinho, voltam, sistema, parceira). Cada palavra chega com a voz sem empurrar as outras. O problema médio fica no ponto mais importante: o bloco 'Pagou no Pix, / a carteirinha' (432–486, 1,8 s) não tem verbo nem destaque, justo enquanto o carimbo sai. No mudo ele não se entende sozinho (regra do dono).",
+      "por_que_nao_e_10": "Bloco sem destaque na virada do bloco 4. 'Quem cobra é o / sistema.' deixa o artigo pendurado no fim da linha. 'vence.' encosta no topo do celular (SF-C, y≈465 × 470). Durante a entrada, a linha parcial fica fora do centro ('parceira' sozinho em x 170–625, q646–q661)."
+    },
+    "ritmo": {
+      "natureza": "hipotese",
+      "texto": "O andamento geral é bom: os planos têm ≥ 2 s, há respiro antes de 'Pagou' e a corrente segue para cima. Mas os dois estados que provam a peça passam rápido demais para ler. A carteirinha com VENCIDA fica inteira e parada só de 358 a 366 (0,27 s) antes de a página subir. A carteirinha ATIVO, o resultado, fica de 486 a 488 (2 quadros) e a validade nova 21/01/2027 não dá para ler. No rascunho, a mensagem inteira 'Fala, parceiro… e a mensalidade?' aparece de 162 a 170 (0,27 s; digita a ~30 caracteres/s, quando a direção pede 'devagar'). Em contraste, o e-mail fica 2,6 s sem nada acontecer (q240–q300) e a compra liberada fica 1,7 s parada (q502–q552). O tempo está nos lugares errados.",
+      "por_que_nao_e_10": "A seguras do resultado (VENCIDA e ATIVO) estão abaixo do orçamento de leitura. O rascunho também. Sobra tempo parado no e-mail e na compra.",
+      "metrica_que_confirma": "Curva de retenção do post entre 10 e 18 s (queda sem degrau em 12 s e 16 s confirma a nota corrigida; degrau ali derruba) e retenção média; replays concentrados em 15–16 s indicam que a volta da carteirinha passou rápido."
+    },
+    "animacao": {
+      "natureza": "execucao",
+      "texto": "O caminho está animado e não a palavra. A placa apaga de dentro em 'atrasou'. O rascunho digita, hesita em 'parceiro…' e apaga segurando a tecla. O carimbo VENCIDA chega em 'vence' e sai no espelho do bloco 4b. A onda sobe pela arquibancada. Mas o fecho da metáfora não aparece: a placa reacende no quadro 598, debaixo da dissolução do celular (q596–q604, celular fantasma sobre uma placa já azul). Ninguém vê a placa que apagou no gancho voltar a acender. Três passagens são dissoluções e não transformações: o campo virando e-mail (q218, duas camadas translúcidas), o clarão do QR (q463, véu cinza) e o celular virando placa (q600). O toque em 'Pagar no Pix' dura ~0,2 s (q433–q439). O lembrete 'vai sozinho' não tem movimento nenhum. A crista #A9C2FF fica cinza na luz da cena e se lê como 'placas apagando', o contrário do sentido.",
+      "por_que_nao_e_10": "O reacender (payoff do gancho) está escondido. Há três dissoluções no lugar de transformações. O e-mail fica sem ação e o toque some rápido. A crista da onda desbota em vez de acender."
+    }
+  },
+  "pontos_fortes": [
+    "Imagem-conceito narrativa e coerente: a placa que apaga no gancho (q24) é o objeto que a câmera atravessa para virar o rascunho (q130) e o rascunho vira o vidro do celular (q214–q230): cada cena nasce da anterior.",
+    "O rascunho é o melhor achado da peça: a objeção vira objeto ('Fala, parceiro… e a mensalidade?' digitado e apagado), sem WhatsApp, sem verde, com a hesitação de 'parceiro…' (q146–q150).",
+    "Espelho do bloco 4 bem construído: carimbo VENCIDA chega em 'vence' (346–358) e o mesmo carimbo sai depois do Pix (472–486), no mesmo celular e na mesma posição.",
+    "Tipografia com semântica de cor própria: branco = a dor, azul = o que o sistema devolve; uma palavra grande por frase, halo em vez de caixa, posição constante em cima.",
+    "Ritmo de luz cumprido: escuro (gancho) → claro (e-mail) → escuro (carteirinha) → clarão do QR → escuro (arquibancada).",
+    "Texto nunca sobre o conteúdo lido (regra editorial 6) em nenhum quadro da folha."
+  ],
+  "problemas": [
+    {
+      "descricao": "A placa que apagou no gancho não é vista reacendendo. O reacende (quadro 598, virada 10) acontece por baixo da dissolução do celular (q596–q604), e a placa já aparece azul. Depois a onda passa por todas e a heroína fica igual às vizinhas (SF-D). A promessa visual do gancho (uma placa apagada) fica sem fecho.",
+      "gravidade": "alta",
+      "criterio": "animacao",
+      "evidencia": "folha-sistema-placa q592–q608 (19,73–20,27 s); sf-d-onda (q652) sem herói identificável",
+      "correcao": "Produto/MundoEmDia: de 584 a 596, o celular encolhe até o tamanho e a posição da placa HEROI, e a tela apaga para #20242D (sem dissolução: a tela escurece, a moldura some com escala). 596–604: placa cinza parada entre as azuis, o mesmo enquadramento de SF-A (rima com o gancho). mundo.ts: reacende 598→604, virada 10→12, com emissão 1,35× nas 10 primeiras e caindo para 1,0 em 616 (ela acende mais que as vizinhas). A onda nasce dela: t = ondaDe + dist(c,l,HEROI)·k (anel que sai da heroína e sobe), em vez da faixa de baixo para cima."
+    },
+    {
+      "descricao": "As seguras da prova estão abaixo do orçamento de leitura. A carteirinha com VENCIDA fica inteira e parada 0,27 s (358–366) antes de a página subir. A carteirinha ATIVO, o resultado da peça, fica 2 quadros (486–488) e a validade nova não dá para ler.",
+      "gravidade": "alta",
+      "criterio": "ritmo",
+      "evidencia": "folha-peca q360→q372; folha-previa-4b q481 (16,03 s, ATIVO) → q487 (16,23 s, frase saindo) → q493 (16,43 s, página subindo)",
+      "correcao": "tempos.ts MOMENTO: compraVenceDe 366→384 e compraVenceAte 380→396 (a página sobe em 'ingresso'@392; VENCIDA parada 358–384 = 0,87 s; o aviso parado 396–430 com o respiro). 4b: claraoDe 454→452, claraoPico 463→460, claraoAte 472→466, carimboSaiDe 472→470, carimboSaiAte 486→482 (sai em 'carteirinha'@466) e compraVoltaDe 488→506, compraVoltaAte 502→518 (a compra assenta em 'voltam'@517). ATIVO parado 482–506 = 0,8 s."
+    },
+    {
+      "descricao": "O bloco 'Pagou no Pix, / a carteirinha' fica 1,8 s sem verbo e sem palavra destacada, justo enquanto o carimbo sai. No mudo ele não se entende sozinho e quebra a regra 'frase inteira com UMA palavra destacada'.",
+      "gravidade": "media",
+      "criterio": "tipografia",
+      "evidencia": "frases.ts bloco 'volta' (linha 17); folha-previa-4b q457–q487",
+      "correcao": "frases.ts: {bloco:'volta', linhas:['Pagou no Pix,'], y: Y, ate: 458} e {bloco:'volta', linhas:['a carteirinha e o desconto', '{voltam|azul} na hora.'], y: Y, ate: 552}. 'a carteirinha e o desconto' tem 26 caracteres ≈ 900 px a 64 px e cabe nos 940. O 2º bloco é uma frase inteira com o destaque e cobre o carimbo saindo, o ATIVO e a compra."
+    },
+    {
+      "descricao": "O rascunho fica inteiro 0,27 s (162–170). Digita a ~30 caracteres/s (a direção pede 'devagar') e apaga a ~60 caracteres/s. Depois o campo vazio fica parado 0,8 s (190–214). A mensagem que a diretoria 'nunca mandou' mal chega a ser lida inteira.",
+      "gravidade": "media",
+      "criterio": "ritmo",
+      "evidencia": "folha-gancho-rascunho-lembrete q138–q194 (4,60–6,47 s); tempos.ts digitaDe 136, digitaAte 162, apagaDe 170, apagaAte 190",
+      "correcao": "tempos.ts: digitaDe 136→130 (começa assim que o Z enche o quadro de cinza), digitaAte 162→156, apagaDe 170→174 (logo depois de 'pior'@170), apagaAte 190→200. A mensagem fica inteira 156–174 (0,6 s, com o cursor piscando) e o campo vazio 200–208 antes do morph."
+    },
+    {
+      "descricao": "O lembrete 'vai sozinho' não tem ação nenhuma: o e-mail fica 2,6 s parado (q232–q304) e o match pela data '19/12/2026' não se percebe (a data tem ~28 px e fica abaixo de y 1250 na carteirinha).",
+      "gravidade": "media",
+      "criterio": "animacao",
+      "evidencia": "folha-peca q240–q300; folha-gancho-rascunho-lembrete q230–q246; sf-c-vencida-zona ('VÁLIDA ATÉ 19/12/2026' em y≈1620, fora da zona)",
+      "correcao": "Produto.tsx: 254–300 (de 'vai' até 'sócio.'), a câmera empurra 1,0→1,3× até a linha 'Vencimento 19/12/2026' do e-mail. Em 300–310 a data se destaca (o resto da tela baixa a 70% de opacidade) e a página sobe. Na carteirinha, a primeira posição (304–330) deixa a linha 'VÁLIDA ATÉ' em y ≤ 1200 e a câmera sobe até o carimbo em 346 (corrente ↑). Se não couber, tirar o match da data do livro de costuras para não prometer o que não se vê."
+    },
+    {
+      "descricao": "Três costuras são dissoluções e não transformações: o campo virando e-mail (q218, duas camadas translúcidas), o clarão do QR (q463, véu cinza que parece fade cruzado) e o celular virando placa (q600). A direção (morph/luz) e a SKILL (§1: nada de fade cruzado) pedem outra coisa.",
+      "gravidade": "media",
+      "criterio": "animacao",
+      "evidencia": "folha-gancho-rascunho-lembrete q214–q222; folha-previa-4b q460–q466; folha-sistema-placa q596–q604",
+      "correcao": "Campo→e-mail (208–228): o retângulo do campo cresce em escala até a proporção do vidro (cantos 28→56 px) e o e-mail acende de dentro, sem dois retângulos visíveis ao mesmo tempo. Clarão (452–466): o QR emite luz branca #F1F4FA a partir do centro (raio de 0 a 1400 px, pico 460) e a carteirinha aparece quando a luz recua, sem véu cinza. Celular→placa: ver o 1º problema."
+    },
+    {
+      "descricao": "A crista da onda (#A9C2FF) sai cinza na luz da cena (SF-D, faixa y 840–1000 e fileiras do fundo). Na linguagem da peça, placa sem azul quer dizer 'apagada', então a onda corre o risco de se ler como 'a torcida apagando'.",
+      "gravidade": "media",
+      "criterio": "animacao",
+      "evidencia": "sf-d-onda (q652); folha-peca q636–q660",
+      "correcao": "mundo.ts: CRISTA '#A9C2FF' → manter o matiz do azul (ex.: '#5C8DFF') e subir a emissão (0,62→1,1) e o halo (0,14→0,35) só na crista. A placa acende mais, sem perder saturação."
+    },
+    {
+      "descricao": "O toque em 'Pagar no Pix' aparece ~0,2 s (q433–q439) e a passagem até o QR mostra telas intermediárias confusas (q442–q445: histórico, 'Cancelar renovação' e dois cabeçalhos). O gesto que o CTA vai repetir mal se vê.",
+      "gravidade": "media",
+      "criterio": "animacao",
+      "evidencia": "folha-previa-4b q433–q448 (14,43–14,93 s)",
+      "correcao": "Produto.tsx: o indicador de toque entra em 430 (sobre o botão, 0,35 s de pressão com o estado 'pressionado' do botão real) e o toque é em 437. Corte dentro da gravação, de 9,4 s direto para o QR parado (~10,5 s do socio-paga-pix.webm), escondido pela subida do QR (440–452). Sem as telas intermediárias."
+    },
+    {
+      "descricao": "Em SF-B a metade de baixo do quadro (y 960–1920) fica preta e vazia por 3,4 s. O campo está em y 660–960, não em y≈900 como pede a direção, e o quadro pesa todo em cima.",
+      "gravidade": "media",
+      "criterio": "composicao",
+      "evidencia": "sf-b-rascunho e sf-b-rascunho-zona (q174)",
+      "correcao": "Rascunho.tsx: centro do campo de y≈810 para y≈930 (campo de 780 a 1080, dentro da zona inferior). Uma luz de refletor suave de cima no campo (radial #0E1424 → #070A12, raio 700 px) para o fundo não ficar morto embaixo."
+    },
+    {
+      "descricao": "Nas duas compras (aviso 'Sua associação não está em dia' e 'Preço de sócio liberado'), o celular mostra a tela inteira sem empurrar até o trecho que prova. O herói é uma caixa pequena no meio de seis.",
+      "gravidade": "media",
+      "criterio": "composicao",
+      "evidencia": "folha-peca q384–q420 e q504–q552; folha-sistema-placa q540–q552",
+      "correcao": "Produto.tsx: 4a, 396–418, empurrão 1,0→1,3× centrado no par 'Sou sócio R$ 120,00 / Público R$ 150,00' + o aviso âmbar, parado no respiro. 4b, 518–552, empurrão 1,0→1,3× centrado em 'Preço de sócio liberado' + 'Total R$ 132,00'."
+    },
+    {
+      "descricao": "SF-A: a placa azul da fileira da frente (x 260–720, y 1340–1920) é o objeto maior e mais claro do quadro e compete com a placa cinza heroína.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-a-gancho (q116)",
+      "correcao": "MundoEmDia: de 56 a 128, as 2 fileiras mais próximas da câmera com desfoque de profundidade (8–12 px) e exposição −35%. A luz fica na heroína e nas vizinhas imediatas."
+    },
+    {
+      "descricao": "SF-C: a base de 'vence.' (y≈465) encosta no topo do aparelho (y≈470): tangente entre texto e objeto.",
+      "gravidade": "baixa",
+      "criterio": "tipografia",
+      "evidencia": "sf-c-vencida (q362)",
+      "correcao": "Produto.tsx: celular 45 px mais baixo nas cenas de produto (topo em ≈515). Não subir a frase: com Y 385 a 1ª linha já começa em ≈290, perto do limite de 270 da zona."
+    },
+    {
+      "descricao": "'Quem cobra é o / sistema.' deixa o artigo 'o' pendurado no fim da 1ª linha.",
+      "gravidade": "baixa",
+      "criterio": "tipografia",
+      "evidencia": "folha-sistema-placa q588–q600; frases.ts linha 19",
+      "correcao": "frases.ts: linhas ['Quem cobra', 'é o {sistema.|azul}'] (cabe: 'é o' ≈ 138 px + 'sistema.' a 136 px)."
+    }
+  ],
+  "riscos": [
+    "Os tempos são provisórios (V1): quando a voz chegar, as seguras propostas (VENCIDA 0,8 s, ATIVO 0,8 s, rascunho 0,6 s) precisam ser refeitas no tempo real. Se a voz correr mais rápido no bloco 4, pedir pausa na voz e não cortar a segura.",
+    "Entre 8 e 18 s a peça muda de tela 6 vezes (e-mail, carteirinha, compra, Pix, QR, carteirinha, compra). Com as seguras mal distribuídas é o trecho mais exposto a pulo (a própria mesa de copy pediu para vigiar).",
+    "As faixas brancas verticais na borda direita da carteirinha (x≈855–885, y 640–1770, SF-C e q466–q490) são o elemento mais claro da tela. Conferir se vêm da tela real ou do recorte/3D. Se forem artefato, sair. Se forem da tela, baixar com vinheta para não roubar o olho do carimbo.",
+    "A entrada palavra por palavra (aprovada na Sócios) desloca para fora do centro a linha que ainda está se formando ('parceira' sozinho à esquerda em q646–q661). Num still mandado ao dono isso parece erro de alinhamento.",
+    "O fechamento (assinatura A, logo, CTA) não foi julgado. A onda e o reacender precisam levar até ele na mesma corrente."
+  ],
+  "argumento_contra_o_meu_veredito": "O veto pesa a sincronia de seguras que dependem de uma voz que ainda não existe. A direção diz que tempos.ts e legenda.json serão refeitos do take, e é possível que a voz real, com pausas, já dê os 0,8 s que peço. Além disso, o reacender e a onda são uma cena de capítulo de 2,8 s que o dono pode preferir sutil. Por esse ângulo, os problemas seriam 'APROVA COM CONDIÇÃO' e não veto. Mantenho o veto porque os dois defeitos estão no desenho (MOMENTO.reacende sob a dissolução; compraVoltaDe 2 quadros depois do carimbo sair) e não na voz: com qualquer take eles se repetem se o código não mudar.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

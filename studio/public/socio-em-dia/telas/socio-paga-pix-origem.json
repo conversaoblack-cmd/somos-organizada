@@ -1,0 +1,135 @@
+{
+  "fonte": "produto real, ambiente local de demonstração (testes-e2e/dev-local.sh)",
+  "avisoNoPost": "Telas reais do sistema com dados fictícios.",
+  "base": "http://127.0.0.1:4173",
+  "conta": "socio5@exemplo.test",
+  "commitDoProduto": "9e2b9326a042b4029260a06dc6b310ba49e8af7f",
+  "gravadoEm": "2026-12-22T00:27:31.506Z",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "escala": 3,
+  "navegador": "/opt/pw-browsers/chromium-1243/chrome-linux64/chrome",
+  "dimensoes": {
+    "pix-mensalidade.png": [
+      1170,
+      2532
+    ],
+    "pix-pagamento-confirmado.png": [
+      1170,
+      2532
+    ],
+    "carteirinha-voltou.png": [
+      1170,
+      2532
+    ],
+    "carteirinha-voltou-em-dia.png": [
+      1170,
+      2532
+    ],
+    "carteirinha-voltou-em-dia-6x.png": [
+      2064,
+      543
+    ],
+    "ingresso-preco-liberado.png": [
+      1170,
+      2532
+    ],
+    "ingresso-preco-liberado-6x.png": [
+      2016,
+      684
+    ],
+    "gravacao.mp4": [
+      1170,
+      2532
+    ],
+    "gravacao-nitida.mp4": [
+      1170,
+      2532
+    ]
+  },
+  "prints": [
+    {
+      "nome": "pix-mensalidade",
+      "arquivo": "pix-mensalidade.png",
+      "ms": 12068
+    },
+    {
+      "nome": "pix-pagamento-confirmado",
+      "arquivo": "pix-pagamento-confirmado.png",
+      "ms": 16936
+    },
+    {
+      "nome": "carteirinha-voltou",
+      "arquivo": "carteirinha-voltou.png",
+      "ms": 21451
+    },
+    {
+      "nome": "carteirinha-voltou-em-dia",
+      "arquivo": "carteirinha-voltou-em-dia.png",
+      "ms": 25935
+    },
+    {
+      "nome": "carteirinha-voltou-em-dia-6x",
+      "arquivo": "carteirinha-voltou-em-dia-6x.png",
+      "ms": 26587,
+      "escala": 6,
+      "regiaoCss": {
+        "x": 23,
+        "y": 406.140625,
+        "width": 344,
+        "height": 90.5
+      },
+      "regiaoNaCaptura3x": {
+        "x": 69,
+        "y": 1218,
+        "width": 1032,
+        "height": 272
+      }
+    },
+    {
+      "nome": "ingresso-preco-liberado",
+      "arquivo": "ingresso-preco-liberado.png",
+      "ms": 39831
+    },
+    {
+      "nome": "ingresso-preco-liberado-6x",
+      "arquivo": "ingresso-preco-liberado-6x.png",
+      "ms": 40046,
+      "escala": 6,
+      "regiaoCss": {
+        "x": 27,
+        "y": 222.4375,
+        "width": 336,
+        "height": 114
+      },
+      "regiaoNaCaptura3x": {
+        "x": 81,
+        "y": 667,
+        "width": 1008,
+        "height": 342
+      }
+    }
+  ],
+  "ocultado": [
+    {
+      "seletor": "button[aria-label^='Ajuda']"
+    },
+    {
+      "texto": "Ambiente de teste da Pagar.me"
+    },
+    {
+      "texto": "Ambiente de teste: nenhuma cobrança real"
+    }
+  ],
+  "configuracaoDoAparelho": [
+    "idioma pt-BR",
+    "corretor ortográfico desligado"
+  ],
+  "quadrosDaFluida": {
+    "usados": 399,
+    "descartadosAmpliados": 55
+  },
+  "errosNoConsole": []
+}

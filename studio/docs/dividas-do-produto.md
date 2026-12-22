@@ -33,3 +33,6 @@ Avisado ao dono em 15/10/2026. A sessão do produto decide se muda o texto ou o 
   preço de sócio seja negado no servidor. Para o sócio atrasado, parece que os benefícios seguem valendo. Sugestão ao
   produto: lista em cinza ou com "pausado até o pagamento" quando a situação for vencida/inadimplente. Na peça, a lista
   fica fora do quadro.
+- 22/12/2026 (captura da "Sócio em dia"): a confirmação do Pix de **renovação** da mensalidade diz "Pagamento
+  confirmado! **Bem-vindo!** Sua carteirinha digital já está disponível." (texto de adesão nova). Para quem só renovou,
+  o esperado seria "Sua carteirinha voltou a valer". Na peça, só o título entra no quadro.

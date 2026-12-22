@@ -1,0 +1,117 @@
+{
+  "fonte": "produto real, ambiente local de demonstração (testes-e2e/dev-local.sh)",
+  "avisoNoPost": "Telas reais do sistema com dados fictícios.",
+  "base": "http://127.0.0.1:4173",
+  "conta": "socio5@exemplo.test",
+  "commitDoProduto": "9e2b9326a042b4029260a06dc6b310ba49e8af7f",
+  "gravadoEm": "2026-12-22T00:24:36.563Z",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "escala": 3,
+  "navegador": "/opt/pw-browsers/chromium-1243/chrome-linux64/chrome",
+  "dimensoes": {
+    "carteirinha-vencida.png": [
+      1170,
+      2532
+    ],
+    "carteirinha-vencida-carimbo-6x.png": [
+      700,
+      320
+    ],
+    "carteirinha-venceu-aviso.png": [
+      1170,
+      2532
+    ],
+    "ingresso-nao-esta-em-dia.png": [
+      1170,
+      2532
+    ],
+    "ingresso-nao-esta-em-dia-4x.png": [
+      1360,
+      480
+    ],
+    "gravacao.mp4": [
+      1170,
+      2532
+    ],
+    "gravacao-nitida.mp4": [
+      1170,
+      2532
+    ]
+  },
+  "prints": [
+    {
+      "nome": "carteirinha-vencida",
+      "arquivo": "carteirinha-vencida.png",
+      "ms": 8890
+    },
+    {
+      "nome": "carteirinha-vencida-carimbo-6x",
+      "arquivo": "carteirinha-vencida-carimbo-6x.png",
+      "ms": 9873,
+      "escala": 6,
+      "regiaoCss": {
+        "x": 136.703125,
+        "y": 571.765625,
+        "width": 116.59375,
+        "height": 53.25
+      },
+      "regiaoNaCaptura3x": {
+        "x": 410,
+        "y": 1715,
+        "width": 350,
+        "height": 160
+      }
+    },
+    {
+      "nome": "carteirinha-venceu-aviso",
+      "arquivo": "carteirinha-venceu-aviso.png",
+      "ms": 14081
+    },
+    {
+      "nome": "ingresso-nao-esta-em-dia",
+      "arquivo": "ingresso-nao-esta-em-dia.png",
+      "ms": 30393
+    },
+    {
+      "nome": "ingresso-nao-esta-em-dia-4x",
+      "arquivo": "ingresso-nao-esta-em-dia-4x.png",
+      "ms": 30542,
+      "escala": 4,
+      "regiaoCss": {
+        "x": 25,
+        "y": 231.4375,
+        "width": 340,
+        "height": 120
+      },
+      "regiaoNaCaptura3x": {
+        "x": 75,
+        "y": 694,
+        "width": 1020,
+        "height": 360
+      }
+    }
+  ],
+  "ocultado": [
+    {
+      "seletor": "button[aria-label^='Ajuda']"
+    },
+    {
+      "texto": "Ambiente de teste da Pagar.me"
+    },
+    {
+      "texto": "Ambiente de teste: nenhuma cobrança real"
+    }
+  ],
+  "configuracaoDoAparelho": [
+    "idioma pt-BR",
+    "corretor ortográfico desligado"
+  ],
+  "quadrosDaFluida": {
+    "usados": 293,
+    "descartadosAmpliados": 43
+  },
+  "errosNoConsole": []
+}

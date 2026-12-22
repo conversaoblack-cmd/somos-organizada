@@ -1,0 +1,53 @@
+{
+  "fonte": "produto real, ambiente local de demonstração (testes-e2e/dev-local.sh)",
+  "avisoNoPost": "Telas reais do sistema com dados fictícios.",
+  "base": "http://127.0.0.1:4173",
+  "conta": "socio5@exemplo.test",
+  "commitDoProduto": "9e2b9326a042b4029260a06dc6b310ba49e8af7f",
+  "gravadoEm": "2026-12-22T01:51:46.315Z",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "escala": 3,
+  "navegador": "/opt/pw-browsers/chromium-1243/chrome-linux64/chrome",
+  "dimensoes": {
+    "mensalidade-vencida-topo.png": [
+      1170,
+      2532
+    ],
+    "mensalidade-vencida.png": [
+      1170,
+      2532
+    ]
+  },
+  "prints": [
+    {
+      "nome": "mensalidade-vencida-topo",
+      "arquivo": "mensalidade-vencida-topo.png",
+      "ms": 9626
+    },
+    {
+      "nome": "mensalidade-vencida",
+      "arquivo": "mensalidade-vencida.png",
+      "ms": 12811
+    }
+  ],
+  "ocultado": [
+    {
+      "seletor": "button[aria-label^='Ajuda']"
+    },
+    {
+      "texto": "Ambiente de teste da Pagar.me"
+    },
+    {
+      "texto": "Ambiente de teste: nenhuma cobrança real"
+    }
+  ],
+  "configuracaoDoAparelho": [
+    "idioma pt-BR",
+    "corretor ortográfico desligado"
+  ],
+  "quadrosDaFluida": null,
+  "errosNoConsole": []
+}

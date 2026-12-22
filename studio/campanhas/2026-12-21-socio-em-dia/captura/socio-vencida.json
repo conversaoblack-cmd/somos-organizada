@@ -1,0 +1,150 @@
+{
+  "_comentario": "Bloco 4 (1ª frase): a carteirinha VENCIDA do sócio Bruno Almeida (Pix, validade 2 dias atrás, dentro da carência de 5 dias: situação 'vencida', carimbo 'Vencida', QR trancado) e o checkout da 'Caravana para a Final' negando o preço de sócio ('Sua associação não está em dia'). Semente: testes-e2e/semear.mjs (dev-local.sh) + studio/scripts/semente-estudio.mjs (Guarda Violeta) + validoAte do Bruno = agora − 2 dias (PATCH no emulador). A lista de benefícios do plano NÃO entra na peça (continua com check na vencida: dividas-do-produto.md).",
+  "base": "http://127.0.0.1:4173",
+  "conta": "socio5@exemplo.test",
+  "entrarEm": "/brasil/socio",
+  "ocultar": [
+    {
+      "seletor": "button[aria-label^='Ajuda']"
+    },
+    {
+      "texto": "Ambiente de teste da Pagar.me"
+    },
+    {
+      "texto": "Ambiente de teste: nenhuma cobrança real"
+    }
+  ],
+  "passos": [
+    {
+      "acao": "tocar",
+      "texto": "Pular",
+      "exato": true,
+      "opcional": true
+    },
+    {
+      "acao": "esperar",
+      "texto": "Vencida",
+      "exato": true
+    },
+    {
+      "acao": "pausa",
+      "ms": 2500
+    },
+    {
+      "acao": "print",
+      "nome": "carteirinha-vencida"
+    },
+    {
+      "acao": "print",
+      "nome": "carteirinha-vencida-carimbo-6x",
+      "regiao": {
+        "texto": "Vencida",
+        "exato": true,
+        "subir": 1,
+        "folga": 14
+      },
+      "escala": 6
+    },
+    {
+      "acao": "rolar",
+      "texto": "Sua mensalidade venceu",
+      "exato": true,
+      "margem": 420,
+      "duracao": 1200
+    },
+    {
+      "acao": "pausa",
+      "ms": 1800
+    },
+    {
+      "acao": "print",
+      "nome": "carteirinha-venceu-aviso"
+    },
+    {
+      "acao": "pausa",
+      "ms": 800
+    },
+    {
+      "acao": "abrir",
+      "url": "/brasil",
+      "ms": 2000
+    },
+    {
+      "acao": "pausa",
+      "ms": 1000
+    },
+    {
+      "acao": "rolar",
+      "texto": "Caravana para a Final",
+      "exato": true,
+      "margem": 300,
+      "duracao": 1200
+    },
+    {
+      "acao": "pausa",
+      "ms": 800
+    },
+    {
+      "acao": "tocar",
+      "nome": "evento-caravana",
+      "texto": "Caravana para a Final",
+      "exato": true,
+      "depoisMs": 1800
+    },
+    {
+      "acao": "tocar",
+      "nome": "comprar-ingresso",
+      "texto": "Comprar ingresso",
+      "exato": true,
+      "depoisMs": 1500
+    },
+    {
+      "acao": "rolar",
+      "texto": "Sou sócio",
+      "exato": true,
+      "margem": 200,
+      "duracao": 900
+    },
+    {
+      "acao": "pausa",
+      "ms": 600
+    },
+    {
+      "acao": "tocar",
+      "nome": "sou-socio",
+      "texto": "Sou sócio",
+      "exato": true,
+      "depoisMs": 1200
+    },
+    {
+      "acao": "rolar",
+      "texto": "Sua associação não está em dia",
+      "exato": true,
+      "margem": 260,
+      "duracao": 900
+    },
+    {
+      "acao": "pausa",
+      "ms": 1800
+    },
+    {
+      "acao": "print",
+      "nome": "ingresso-nao-esta-em-dia"
+    },
+    {
+      "acao": "print",
+      "nome": "ingresso-nao-esta-em-dia-4x",
+      "regiao": {
+        "texto": "Sua associação não está em dia",
+        "exato": true,
+        "subir": 2,
+        "folga": 12
+      },
+      "escala": 4
+    },
+    {
+      "acao": "pausa",
+      "ms": 1200
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "_comentario": "Bloco 4b (o toque no Pix): a aba MENSALIDADE do sócio vencido Bruno Almeida, com 'Mensalidade vencida · Pague R$ 33,00 pelo Pix e continue com preço de sócio' e o botão 'Pagar no Pix · R$ 33,00'. Sai daqui e não do aviso da carteirinha porque embaixo do aviso vem a lista de benefícios com ✓ (dívida do produto: nunca no quadro). Antes: validoAte do Bruno = 2026-12-20T02:59:00Z; o pedido de renovação da gravação socio-paga-pix foi tirado do emulador local (o histórico não contradiz o 'vencida'). Rodada 2 da mesa visual: o pedido de adesão do Bruno foi datado de 19/11/2026 no emulador local (pagoEm/criadoEm), para o histórico não contradizer a mensalidade vencida em 19/12.",
+  "base": "http://127.0.0.1:4173",
+  "conta": "socio5@exemplo.test",
+  "entrarEm": "/brasil/socio",
+  "ocultar": [
+    {
+      "seletor": "button[aria-label^='Ajuda']"
+    },
+    {
+      "texto": "Ambiente de teste da Pagar.me"
+    },
+    {
+      "texto": "Ambiente de teste: nenhuma cobrança real"
+    }
+  ],
+  "passos": [
+    {
+      "acao": "tocar",
+      "texto": "Pular",
+      "exato": true,
+      "opcional": true
+    },
+    {
+      "acao": "esperar",
+      "texto": "Vencida",
+      "exato": true
+    },
+    {
+      "acao": "pausa",
+      "ms": 1200
+    },
+    {
+      "acao": "tocar",
+      "nome": "aba-mensalidade",
+      "texto": "Mensalidade",
+      "exato": true,
+      "depoisMs": 1500
+    },
+    {
+      "acao": "esperar",
+      "texto": "Mensalidade vencida",
+      "exato": true
+    },
+    {
+      "acao": "pausa",
+      "ms": 1500
+    },
+    {
+      "acao": "print",
+      "nome": "mensalidade-vencida-topo"
+    },
+    {
+      "acao": "rolar",
+      "texto": "Mensalidade vencida",
+      "exato": true,
+      "margem": 150,
+      "duracao": 1000
+    },
+    {
+      "acao": "pausa",
+      "ms": 1800
+    },
+    {
+      "acao": "print",
+      "nome": "mensalidade-vencida"
+    }
+  ]
+}

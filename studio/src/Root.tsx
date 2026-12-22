@@ -9,6 +9,8 @@ import {StyleframeCaixa} from './composicoes/apresentacao/StyleframeCaixa';
 import {Apresentacao} from './composicoes/apresentacao/Apresentacao';
 import {Socios} from './composicoes/socios/Socios';
 import {DURACAO_SOCIOS} from './composicoes/socios/tempos';
+import {SocioEmDia} from './composicoes/socio-em-dia/SocioEmDia';
+import {DURACAO as DURACAO_SOCIO_EM_DIA} from './composicoes/socio-em-dia/tempos';
 import {FORMATOS, FPS} from './formatos';
 import {carregarFontes} from './marca/fontes';
 
@@ -42,6 +44,7 @@ export const Root: React.FC = () => {
       </Folder>
       <Folder name="Socios">
         <Composition id="Socios" component={Socios} durationInFrames={DURACAO_SOCIOS} fps={FPS} width={v.width} height={v.height} />
+        <Composition id="SocioEmDia" component={SocioEmDia} durationInFrames={DURACAO_SOCIO_EM_DIA} fps={FPS} width={v.width} height={v.height} />
       </Folder>
       <Folder name="Testes">
         <Composition id="TesteKit" component={TesteKit} durationInFrames={180} fps={FPS} width={v.width} height={v.height} />

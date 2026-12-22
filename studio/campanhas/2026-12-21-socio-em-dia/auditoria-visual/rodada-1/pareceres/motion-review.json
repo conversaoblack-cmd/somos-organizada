@@ -1,0 +1,224 @@
+{
+  "avaliador": "motion-review",
+  "veredito": "VETA",
+  "condicao_ou_correcao_do_veto": "Texto essencial ilegível e fora da zona: as provas que a copy exige ('Sua associação não está em dia', 'Preço de sócio liberado') ficam com ~20-25 px de caixa-alta (k = 0,72-0,745 em Produto.tsx; H3 pede >= 40 px) e o 'VÁLIDA ATÉ 19/12/2026' do match de 10,3 s fica em y ~1600, abaixo de y 1250. O veto cai quando: (1) nos quadros 400-424 e 508-552 a câmera entra no aviso sem moldura (k >= 1,2; caixa-alta do título do aviso >= 40 px medida no still, centro do aviso em y ~900); (2) no match da data (quadros 304-318) a linha 'VÁLIDA ATÉ 19/12/2026' fica entre y 900 e 1150 (âncora noTopo(PONTO.validade.y) com quadro.y ~1050), e o centro do carimbo VENCIDA sobe de y ~1205 para ~1000 (quadros 346-366).",
+  "evidencias_usadas": [
+    "auditoria-visual/rodada-1/pacote.md",
+    "auditoria-visual/rodada-1/evidencias/sf-a-gancho.png",
+    "auditoria-visual/rodada-1/evidencias/sf-a-gancho-zona.png",
+    "auditoria-visual/rodada-1/evidencias/sf-b-rascunho.png",
+    "auditoria-visual/rodada-1/evidencias/sf-b-rascunho-zona.png",
+    "auditoria-visual/rodada-1/evidencias/sf-c-vencida.png",
+    "auditoria-visual/rodada-1/evidencias/sf-c-vencida-zona.png",
+    "auditoria-visual/rodada-1/evidencias/sf-d-onda.png",
+    "auditoria-visual/rodada-1/evidencias/sf-d-onda-zona.png",
+    "auditoria-visual/rodada-1/evidencias/folha-previa-4b-a-cada-3-quadros.png",
+    "auditoria-visual/rodada-1/evidencias/folha-peca-0-684.png",
+    "auditoria-visual/rodada-1/evidencias/folha-gancho-rascunho-lembrete.png",
+    "auditoria-visual/rodada-1/evidencias/folha-sistema-placa.png",
+    "studio/auditoria/rubrica-visual.md",
+    "studio/auditoria/rubrica.md",
+    "studio/auditoria/criterios-visual.json",
+    "02-direcao-de-arte.md",
+    "03-copy.md",
+    "studio/docs/jurisprudencia-do-dono.md",
+    "studio/campanhas/2026-12-20-socios/referencia-editorial.md",
+    "studio/marca/marca.md",
+    "studio/.claude/skills/somos-direcao-reels/SKILL.md",
+    "studio/public/socio-em-dia/telas/LEIA.md",
+    "studio/public/socio-em-dia/telas/carteirinha-vencida.png (para conferir se as faixas brancas à direita do cartão são da captura: são)",
+    "src/composicoes/socio-em-dia/tempos.ts (tempos de toque, Pix, clarão, carimbo)",
+    "src/composicoes/socio-em-dia/Produto.tsx (k da câmera, ToqueDedo, sequência de telas)",
+    "src/composicoes/socio-em-dia/mundo.ts (cor da crista da onda, reacende)",
+    "src/composicoes/socio-em-dia/frases.ts e LegendaFrase.tsx (revelação por palavra, cores do destaque)",
+    "src/composicoes/socio-em-dia/SocioEmDia.tsx (cruzamento celular → mundo, linhas 29-36)",
+    "src/biblioteca/CelularMarca.tsx (shader: clarao = mix com branco vezes brilho; deslize = B cobre A)"
+  ],
+  "notas": {
+    "direcao_de_arte": 7.5,
+    "composicao": 7.0,
+    "motion": 7.0,
+    "tres_d": 6.8,
+    "animacao": 7.5,
+    "efeitos": 6.8,
+    "tipografia": 8.0,
+    "mockups": 7.0,
+    "ritmo": 7.5,
+    "fidelidade_visual": 8.0,
+    "tecnica": 7.8
+  },
+  "justificativa": {
+    "direcao_de_arte": {
+      "natureza": "execucao",
+      "texto": "A ideia é própria e passa no Q2 no papel: a placa que apaga no meio do azul (sf-a), o rascunho que digita e apaga (q146-q190) e o carimbo que vem e vai são da Somos. Na execução, o fecho da imagem-conceito não aparece. A placa nunca é vista reacendendo: o reacende (quadro 598) fica escondido sob o celular, que some em fade entre os quadros 592 e 604 (q596-q604). A onda sai cinza-lavanda (sf-d, y 840-1100) e parece placa apagando, o contrário do que quer dizer. Entre 7,5 s e 19,6 s (mais de 40% da peça) o quadro é dominado pelo violeta da torcida fictícia (sf-c, q324-q552). Sem a placa e a frase, esse miolo parece demo de app genérico, com o azul da marca brigando com o violeta (q517: 'voltam' #2E6BFF logo acima do cabeçalho #7C3AED).",
+      "por_que_nao_e_10": "O pagamento visual da ideia (a placa reacendendo e a onda de luz) não funciona na tela, e o miolo de produto não tem nada da marca além da frase."
+    },
+    "composicao": {
+      "natureza": "execucao",
+      "texto": "sf-a está bom: o herói é a ausência de luz, centrado e dentro da zona. Mas a placa da frente (x 245-720, y 1335-1920) é o ponto mais claro do quadro e disputa com ele. Em sf-b o campo ocupa ~13% do quadro (840×300) e a metade de baixo (y 960-1920) fica preta e vazia por 3,3 s (q138-q214). Em sf-c a base de 'vence.' (y ~465) encosta no topo do aparelho (y ~470), sem respiro; o carimbo vai até y ~1280 e o 'VÁLIDA ATÉ 19/12/2026' do match fica em y ~1600, fora da zona. Em sf-d não há herói: centenas de placas sem foco, a placa reacesa não se distingue e a 2ª linha da frase aparece desalinhada à esquerda ('parceira' em x 170-625 contra 'A diretoria continua' em x 245-835), porque guarda o espaço de 'do sócio.' que ainda não entrou.",
+      "por_que_nao_e_10": "Um quadro-chave sem herói (D), um com metade vazia (B), um com colisão de texto e prova fora da zona (C)."
+    },
+    "motion": {
+      "natureza": "execucao",
+      "texto": "Na intenção, a corrente é boa: cada cena nasce da anterior (placa → campo → vidro → placa) e a câmera do bloco vence só aproxima (k 0,62 → 0,745). A execução quebra a lei do vetor em três pontos. (1) Na entrada na placa, aos 4,3 s, a câmera enche o quadro com a placa (q130, quadro cinza chapado) e logo o campo ENCOLHE para 840×300 (q134-q138): é um Z para frente seguido de Z para trás em 0,3 s. (2) No 4b o enquadramento vai e volta: k 0,72 → 0,56 (o Pix, pixAte 452) → 0,66 (claraoPico 463) → 0,72 (502), três inversões de escala em 2 s. (3) Celular → placa (SocioEmDia.tsx:29-36): a arquibancada surge de uma vez atrás do celular no quadro 592 (q588 → q592) e o celular some em fade de 12 quadros. É o fade cruzado que a skill proíbe, no ponto que deveria ser o morph mais nobre da peça. Além disso, o e-mail fica parado de 7,8 a 10,1 s (q234-q300) enquanto a frase diz 'vai sozinho'.",
+      "por_que_nao_e_10": "Há vaivém de escala em dois pontos, o fecho é um fade cruzado e um plano de 2,3 s não tem movimento com motivo."
+    },
+    "tres_d": {
+      "natureza": "execucao",
+      "texto": "As placas são planos chapados com canto arredondado e degradê único. Não têm espessura visível, textura de material (papelão ou plástico), especular nem profundidade de campo: em sf-a os três planos estão igualmente nítidos. Os degraus são barras cinza lisas (sf-a y 905-1230, sf-d). Ninguém segura as placas, que flutuam. É o '3D de apresentação' que a rubrica nomeia. O celular é melhor: bisel, filete de luz azul à esquerda, leve giro, cortado pela borda (sf-c). Ainda assim o vidro (vidro 0,04) não mostra reflexo e a tela não vaza luz no corpo.",
+      "por_que_nao_e_10": "O mundo, que é o elemento de marca, tem acabamento de protótipo: sem material, sem DOF, sem luz que modele a forma."
+    },
+    "animacao": {
+      "natureza": "execucao",
+      "texto": "O rascunho é o melhor momento da peça: a objeção vira objeto e a digitação apaga letra por letra em 'pior' (q146-q190), o caminho animado em vez da palavra. O toque no Pix e o carimbo que sai ainda VENCIDA depois do QR (q466-q481) contam bem a história. Falta ação nos pontos de prova. O carimbo VENCIDA chega por mistura (fade) de dois prints em 12 quadros (q348-q360), não por uma batida de carimbo. O e-mail 'vai sozinho' sem ir a lugar nenhum. O anel de toque (ToqueDedo, Produto.tsx:130) fica preso a um ponto da tela enquanto a página desliza (toquePix 437, pixDe 440, anel até 451) e acaba sobre 'Pagar com cartão' (q442) e depois sobre o rodapé (q445). No total dura 0,7 s, menos que os 1,5 s exigidos.",
+      "por_que_nao_e_10": "Duas das três provas (lembrete e carimbo) não têm ação, e o toque, a ação mais importante, sobra fora do alvo."
+    },
+    "efeitos": {
+      "natureza": "execucao",
+      "texto": "O fundo do produto é quieto e tem função (radial azul atrás do aparelho, H2 ok). O foco que chega com blur nas palavras funciona. Os dois efeitos de virada falham. O clarão do Pix (shader: mix(c, branco, clarao) × brilho, sem bloom) sai como véu cinza 50% sobre a tela (q460-q463), sem luz que transborde para o corpo ou o fundo: lê-se como 'apagou', não como 'pagou'. A crista da onda (#A9C2FF em mundo.ts:27), sem emissivo nem glow, renderiza cinza-lavanda (sf-d y 840-1100, q636-q660): a arquibancada parece desbotar. A névoa do gancho, prevista na direção, não se vê em sf-a nem em q0-q108.",
+      "por_que_nao_e_10": "Os dois momentos de luz que a direção usa como virada (o clarão do Pagou e a onda da Parceira) dizem o oposto do que deveriam."
+    },
+    "tipografia": {
+      "natureza": "execucao",
+      "texto": "O sistema está certo e é o aprovado na Sócios: Archivo 700 a 64 px + uma palavra em Archivo Black até 136 px, frase centrada no alto, contraste alto e halo escuro discreto. O destaque azul (#2E6BFF sobre #070A12) dá ~4,4:1, suficiente nesse tamanho. Problemas: em sf-c 'vence.' encosta no aparelho; em sf-d e q648-q660 a linha em revelação fica fora de centro (layout reserva o espaço das palavras ainda invisíveis); em q592-q600 'sistema.' azul fica sobre placas azuis, o contraste cai e só o halo segura. O branco como destaque dos problemas ('atrasou', 'cobrar?', 'pior', 'vence.', 'pausa.') diferencia só por tamanho. É escolha defensável (sem vermelho na legenda), mas convém registrar.",
+      "por_que_nao_e_10": "Colisão em C, linha descentrada durante a revelação e um destaque com contraste reduzido sobre o mundo azul."
+    },
+    "mockups": {
+      "natureza": "execucao",
+      "texto": "As telas são reais, com origem registrada (LEIA.md, roteiros de captura). O aparelho é crível e a captura a 3× é nítida (sf-c). Mas o H3 não é cumprido: com k = 0,72-0,745 a tela ocupa 842-872 px e o texto de 14 px CSS sai com ~20-25 px de caixa-alta. 'Sua associação não está em dia' (q408-q424) e 'Preço de sócio liberado' (q505-q553), as duas provas que a mesa de copy exigiu, ficam ilegíveis no celular. No e-mail (k 0,62, q234-q300) o corpo e a data 19/12/2026 ficam com ~20 px. A carteirinha real tem duas faixas brancas verticais na borda direita (sf-c x 855-880, y 640-1770). Estão no próprio print (carteirinha-vencida.png), mas no vídeo parecem defeito de render. A troca de telas por 'deslize' (B cobre A com borda dura, CelularMarca) mostra dois cabeçalhos ao mesmo tempo (q372, q445, q493) e sugere que carteirinha e compra são uma página só.",
+      "por_que_nao_e_10": "A tela é real e o aparelho é bom, mas o texto que prova fica abaixo de 40 px em todas as provas."
+    },
+    "ritmo": {
+      "natureza": "hipotese",
+      "texto": "Tempos provisórios (V1). Julgando o ritmo visual: o gancho é bom (a placa apaga em 0,4-0,9 s, a câmera já anda no quadro 0). O meio oscila. O e-mail fica parado 2,3 s. O VENCIDA cheio fica na tela só de 358 a 366 (0,27 s) antes de a compra começar a cobri-lo: 'VENCIDA' pede >= 0,8 s. Entre 14,4 e 16,7 s há cinco eventos (toque, Pix, clarão, carimbo sai, página sobe) em 2,3 s, com o QR legível por ~0,5 s. O respiro de 0,4 s existe (q424-q430), mas a frase sai em blur dentro dele em vez de segurar. A alternância de luz escuro → claro → escuro → clarão → escuro está desenhada, mas o 2º claro sai cinza.",
+      "por_que_nao_e_10": "Prova principal (VENCIDA) rápida demais, trecho morto no lembrete e trecho congestionado no Pagou.",
+      "metrica_que_confirma": "Curva de retenção entre 7 e 17 s (queda no lembrete parado ~8-10 s e no 4b) e retenção média. Se a curva ficar plana de 8 a 17 s, a nota sobe."
+    },
+    "fidelidade_visual": {
+      "natureza": "execucao",
+      "texto": "Sem verde de marca: o único verde é o selo 'Pago' dentro da tela (q432), permitido. A barra verde de validade fica fora. Archivo em tudo, sem rótulo, sem logo antes do fechamento (H4). As telas são reais e os dados batem (19/12/2026 no e-mail e na carteirinha vencida, 21/01/2027 na voltada, R$ 165 → R$ 132). Desvios: enquanto a frase diz 'Pagou no Pix', o anel de toque acaba sobre 'Pagar com cartão' (q442). O 'deslize' mostra carteirinha e checkout como uma página contínua, o que não é verdade no produto. O clarão cinza sobre a carteirinha ainda VENCIDA pode ser lido como pagamento recusado. O violeta da torcida domina o miolo e dilui a semântica azul = ação.",
+      "por_que_nao_e_10": "Detalhes de execução contradizem a fala em dois instantes (toque no cartão, clarão cinza)."
+    },
+    "tecnica": {
+      "natureza": "execucao",
+      "texto": "Sem qc.json nesta rodada (portão de styleframes): julgo só a leitura técnica dos stills e das folhas. Captura nítida, sem banding visível nos degradês de sf-a e sf-d, sem aliasing nas bordas das placas a 1080. Problemas: as faixas brancas na borda da carteirinha (do print, mas lidas como artefato); o quadro 130 (4,33 s) é um cinza chapado de tela inteira, que no feed parece falha; o clarão nunca chega ao branco (brilho multiplica) e vira cinza sujo; na base de sf-d (y 1895-1920) aparece a borda do mundo, uma faixa cinza com placas cortadas. Não abri o MP4.",
+      "por_que_nao_e_10": "Artefatos visíveis em quadros-chave, e o QC automático não está no pacote."
+    }
+  },
+  "pontos_fortes": [
+    "Imagem-conceito própria e coerente com a Sócios publicada: a placa cinza entre as azuis (sf-a) entende-se no mudo em 1 s.",
+    "O rascunho 'Fala, parceiro… e a mensalidade?' digitado e apagado em 'pior' (q146-q190) é o caminho animado, não a palavra: o melhor momento da peça.",
+    "O mesmo celular do lembrete à placa e o carimbo que sai só depois do Pix (q466-q481) fazem uma corrente narrativa real.",
+    "Telas 100% reais, com origem, dados consistentes entre elas e sem nada da lista 'nunca no quadro'.",
+    "Fundo do produto quieto (H2) e frase sempre em cima, sem cobrir o que se lê (regra editorial 6)."
+  ],
+  "problemas": [
+    {
+      "descricao": "Provas do produto ilegíveis: 'Sua associação não está em dia' e 'Preço de sócio liberado' com ~20-25 px de caixa-alta (H3 >= 40 px).",
+      "gravidade": "alta",
+      "criterio": "mockups",
+      "evidencia": "q408-q424 e q505-q553 (folha-previa-4b); Produto.tsx CHAVES k 0,72-0,745",
+      "correcao": "Produto.tsx: depois de compraVenceAte (380) e de compraVoltaAte (502), trocar topo(TOPO, 0.72) por noTopo(PONTO.aviso.y, ~900 - PONTO.aviso.y*k, k) com k = 1,2 (subir a 1,35 se o still medir < 40 px de caixa-alta no título do aviso), centro do aviso em y ~900, sem moldura (acima de 2× de escala de CSS a moldura sai do quadro). Empurrão contínuo 0,72 → 1,2 entre 380 e 404 e entre 502 e 526, curva FIRME."
+    },
+    {
+      "descricao": "O 'VÁLIDA ATÉ 19/12/2026' (o objeto do match de 10,3 s) e a base do carimbo VENCIDA ficam fora da zona essencial.",
+      "gravidade": "alta",
+      "criterio": "composicao",
+      "evidencia": "sf-c-vencida-zona: data em y ~1600-1650; carimbo y 1135-1280",
+      "correcao": "Quadros 304-318: enquadrar a linha de validade com noTopo(PONTO.validade.y, …) para cair em y ~1050 (k 0,66), e só depois (318-346) subir até o carimbo. Quadros 346-366: âncora do carimbo em y ~1000 em vez de TOPO-14 (o carimbo inteiro entre y 920 e 1080)."
+    },
+    {
+      "descricao": "A placa nunca é vista reacendendo: o celular some em fade cruzado sobre a arquibancada, que surge de uma vez no quadro 592, e o reacende (598) fica escondido.",
+      "gravidade": "alta",
+      "criterio": "motion",
+      "evidencia": "folha-sistema-placa q588 → q592 (mundo aparece) e q596-q604 (celular translúcido); SocioEmDia.tsx:29-36; mundo.ts reacende 598",
+      "correcao": "Trocar o fade por morph: 1) o mundo entra por trás desde o quadro 570 com opacidade 0 → 1 em 18 quadros e luz baixa (brilho 0,35); 2) quando o celular chega a 322 px (quadro 596), a tela vai ao cinza #20242D (a placa apagada) por 4 quadros; 3) corpo do celular some em 6 quadros e o vidro vira a placa cinza no mesmo retângulo; 4) a placa acende de dentro, cinza → azul #2E6BFF em 10 quadros com emissivo 0 → 1,6 → 1,0 e halo azul de 40 px, quadros 604-616, ANTES de a câmera abrir (passar PLANO.parceira + 4 para + 16 em cameraNoQuadro). Esse é o plano que a direção promete e hoje não existe."
+    },
+    {
+      "descricao": "A onda de luz renderiza cinza-lavanda e parece a arquibancada apagando, o oposto de 'continua parceira'.",
+      "gravidade": "alta",
+      "criterio": "efeitos",
+      "evidencia": "sf-d-onda y 840-1100; folha-peca q636-q660; mundo.ts CRISTA '#A9C2FF'",
+      "correcao": "mundo.ts: crista com a mesma saturação do azul e mais luz, cor #5C8DFF com emissivo 2,0 (ou bloom no pós com limiar 0,8, raio 24 px, só nas placas da crista) e um leve amarelo #FFCC00 a 15% no pico, se o dono aceitar ('a torcida no ar'); nunca clarear por dessaturação. Conferir no still 652: a faixa da onda deve ser o ponto mais claro e mais saturado do quadro."
+    },
+    {
+      "descricao": "O clarão do Pix sai como véu cinza (o shader mistura com branco e multiplica pelo brilho), sem luz que vaze, e se lê como 'apagou'.",
+      "gravidade": "media",
+      "criterio": "efeitos",
+      "evidencia": "folha-previa q460-q463; CelularMarca.tsx linha 119",
+      "correcao": "CelularMarca: aplicar o clarao DEPOIS do brilho (gl_FragColor = vec4(mix(c*brilho, vec3(1.0), clarao), 1)) para chegar a branco puro, e somar no Produto um brilho de tela fora do aparelho (radial branco-azulado, opacidade 0 → 0,55 → 0, raio 700 px, quadros 454-472) para a luz 'sair' do vidro."
+    },
+    {
+      "descricao": "O anel de toque fica preso a um ponto da tela enquanto a página desliza e acaba sobre 'Pagar com cartão'; dura 0,7 s (< 1,5 s).",
+      "gravidade": "media",
+      "criterio": "animacao",
+      "evidencia": "folha-previa q439 → q442 (anel sobre 'Pagar com cartão') → q445 (sobre o rodapé); tempos.ts toquePix 437, pixDe 440",
+      "correcao": "tempos.ts: toquePix 434 e pixDe 446 (o anel some todo antes de a página andar). ToqueDedo: chega 12 quadros antes, afunda no toque, some em 8 quadros, total >= 45 quadros (1,5 s) contando a chegada. Se o anel precisar durar mais, desligar o anel no quadro pixDe e não deixar ele sobre outra tela."
+    },
+    {
+      "descricao": "Vaivém de escala no 4b: k 0,72 → 0,56 → 0,66 → 0,72 em 2 s (três inversões).",
+      "gravidade": "media",
+      "criterio": "motion",
+      "evidencia": "Produto.tsx CHAVES pixAte (0,56), claraoPico (0,66), compraVoltaAte (0,72); folha-previa q445-q502",
+      "correcao": "Manter a câmera monotônica de 430 a 526: 0,70 no aviso → 0,72 no QR (sem recuar para 0,56: o QR já é grande) → 0,78 na carteirinha (o corte escondido no clarão continua valendo) → 1,2 no 'Preço de sócio liberado'."
+    },
+    {
+      "descricao": "Z para dentro da placa passa do ponto: a placa enche o quadro (cinza chapado em q130) e o campo encolhe em seguida, um vai e volta em 0,3 s.",
+      "gravidade": "media",
+      "criterio": "motion",
+      "evidencia": "folha-gancho-rascunho-lembrete q126 → q130 → q134 → q138",
+      "correcao": "mundo.ts: parar o Z em naPlaca(d) com a placa a ~840 px de largura (a largura do campo), não em 0,62; dali o retângulo muda de proporção (altura 1250 → 300 px, quadros 128-140, FIRME) com a câmera ainda andando para frente devagar (escala 1,00 → 1,04). Nenhum quadro cinza de tela cheia."
+    },
+    {
+      "descricao": "Carimbo VENCIDA entra por fade (mistura de prints) e fica cheio só 0,27 s antes de a compra cobri-lo.",
+      "gravidade": "media",
+      "criterio": "ritmo",
+      "evidencia": "tempos.ts carimboDe 346 / carimboAte 358 / compraVenceDe 366; folha-peca q348-q372",
+      "correcao": "1) Batida de carimbo: máscara retangular rotacionada do carimbo do próprio print vencida, escala 1,25 → 1,0 em 5 quadros (SAIDA) com sombra que aperta; o resto da tela troca por mistura em 4 quadros (continua sendo a tela real). 2) carimboDe 344, carimboAte 350, compraVenceDe 374, compraVenceAte 390: VENCIDA cheio >= 0,8 s."
+    },
+    {
+      "descricao": "O lembrete fica parado 2,3 s: 'vai sozinho' sem ação.",
+      "gravidade": "media",
+      "criterio": "animacao",
+      "evidencia": "folha-peca q240-q300; folha-gancho-rascunho-lembrete q234-q246",
+      "correcao": "Quadros 250-300: empurrão contínuo do topo do e-mail até o bloco 'VENCE HOJE / Bruno, sua mensalidade vence hoje' e a linha 19/12/2026 (k 0,62 → 1,0, título com >= 40 px de caixa-alta), terminando com a data em y ~1050 para o match com a carteirinha. Sem interface inventada (nada de notificação que não foi gravada)."
+    },
+    {
+      "descricao": "Rascunho com metade do quadro vazia e herói em ~13% da área.",
+      "gravidade": "media",
+      "criterio": "composicao",
+      "evidencia": "sf-b-rascunho (campo 840×300 em y 660-960; y 960-1920 preto)",
+      "correcao": "Rascunho.tsx: campo com 900×420 px centrado em y ~960, texto do rascunho a 72 px, e no fundo, desfocada (blur 18 px, brilho <= 30), a arquibancada azul com a placa cinza no centro: a cena continua dentro do mundo de onde a câmera entrou."
+    },
+    {
+      "descricao": "Frase colada no aparelho em C; linha da revelação descentrada em D.",
+      "gravidade": "baixa",
+      "criterio": "tipografia",
+      "evidencia": "sf-c ('vence.' y ~465 x topo do aparelho y ~470); sf-d ('parceira' x 170-625)",
+      "correcao": "frases.ts: Y 385 → 360 no bloco vence (ou TOPO 510 → 540 em Produto.tsx), com >= 40 px entre a base da frase e o aparelho. LegendaFrase: palavras ainda não ditas com visibility e largura reservada SÓ depois de entrarem (ou centrar cada linha pelo texto já visível com translateX animado em 6 quadros); o still do portão deve ter a linha completa."
+    },
+    {
+      "descricao": "Faixas brancas verticais na borda direita da carteirinha (estão na captura, mas parecem defeito).",
+      "gravidade": "baixa",
+      "criterio": "tecnica",
+      "evidencia": "sf-c x 855-880, y 640-1770; public/socio-em-dia/telas/carteirinha-vencida.png",
+      "correcao": "Recapturar a carteirinha com o cartão parado (sem o efeito de virar/holograma no meio) ou num Chromium com GPU; se for do produto, registrar em docs/dividas-do-produto.md e enquadrar com a borda direita fora do quadro (k que corte em x > 1080)."
+    },
+    {
+      "descricao": "Placas sem material: planos chapados, sem espessura, DOF ou especular; o mundo parece 3D de apresentação.",
+      "gravidade": "media",
+      "criterio": "tres_d",
+      "evidencia": "sf-a (todas nítidas, degradê único), sf-d",
+      "correcao": "Arquibancada3D: espessura de 0,02 u com borda mais clara (bisel), roughness 0,55 com leve textura de papelão (ruído 2% em normal map), especular do refletor de cima (faixa clara no terço superior de cada placa), DOF com foco na placa herói (abertura que deixe a fila da frente com blur ~8 px e as de trás com ~12 px) e névoa volumétrica fraca no feixe do refletor (densidade 0,02) só no gancho."
+    }
+  ],
+  "riscos": [
+    "Com a voz real o bloco 'vence e o desconto' pode ficar ainda mais apertado: refazer as janelas do carimbo e da compra pelo take, nunca acelerar.",
+    "O violeta da torcida fictícia no miolo pode fazer a peça ser lembrada como 'app roxo'; avaliar uma torcida de exemplo com cor neutra ou próxima do azul na próxima captura (decisão do dono).",
+    "Ampliar a câmera para k >= 1,2 expõe qualquer serrilhado da captura a 3×; usar os recortes a 4× e 6× já gravados quando k passar de 1,0.",
+    "O fechamento (assinatura A → logo → CTA) não foi avaliado; a ponte onda → assinatura precisa da mesma luz da onda corrigida."
+  ],
+  "argumento_contra_meu_veredito": "A peça é um portão de styleframes com tempos provisórios, e a ideia, o fio condutor e o sistema tipográfico já estão no padrão (a copy e o dispositivo da frase foram aprovados pelo dono). Vetar por tamanho de texto do app num portão de direção poderia ser rigor de render final: o tamanho é um número na tabela CHAVES, corrigível em minutos, e a frase em cima ('pausa.', 'voltam') já diz a prova no mudo. Mantenho o veto porque a minha regra de veto é exatamente 'texto essencial ilegível ou fora da zona' e porque a mesa de copy condicionou a aprovação a essas provas ficarem visíveis. Se elas não se leem, a fala fica sem prova.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

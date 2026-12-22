@@ -20,6 +20,11 @@ export type EstadoPlaca = {
   pisca?: boolean;
   /** acende de dentro, SEM virar: a cor sobe do estado anterior em `virada` quadros, sem clarão (o sócio que acende) */
   acende?: boolean;
+  /**
+   * Mais LUZ na mesma cor (1 = normal): multiplica a cor e reforça o halo, para a placa acender mais sem desbotar (use com a cena SEM tone
+   * mapping, `flat`: uma cor clara vira cinza no ACES; a mesma cor com mais luz continua azul). Só a `ArquibancadaTorcida` lê.
+   */
+  brilho?: number;
 };
 export type LinhaDoTempoPlaca = (coluna: number, linha: number) => EstadoPlaca[];
 

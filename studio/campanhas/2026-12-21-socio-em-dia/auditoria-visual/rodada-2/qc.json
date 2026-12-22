@@ -1,0 +1,36 @@
+{
+  "gerado": "2026-12-22T01:58:42.846Z",
+  "alvo": {
+    "lufs": -14,
+    "toleranciaLufs": 1,
+    "truePeakMax": -1,
+    "fps": 30,
+    "toleranciaDuracao": 0.1,
+    "derivaMax": 0.1
+  },
+  "formato": "vertical",
+  "medidas": {
+    "arquivo": "campanhas/2026-12-21-socio-em-dia/portao-visual/previa-4b-pix.mp4",
+    "bytes": 5367897,
+    "duracao": 4.433333,
+    "largura": 1080,
+    "altura": 1920,
+    "fps": 30,
+    "codec": "h264",
+    "pixFmt": "yuv420p",
+    "espacoDeCor": "bt709",
+    "primarias": "bt709",
+    "transferencia": "bt709",
+    "bitrateVideo": 9486983,
+    "deriva": -0.011,
+    "integradoLufs": -13.7,
+    "faixaLu": 0.6,
+    "truePeakDbtp": -1.5,
+    "volumeMedioDb": -16,
+    "segmentosPretos": [],
+    "congelados": []
+  },
+  "problemas": [],
+  "nota": 10,
+  "falhaCritica": false
+}

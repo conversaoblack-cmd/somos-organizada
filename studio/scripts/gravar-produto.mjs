@@ -10,6 +10,7 @@
  *   "base": "http://127.0.0.1:5173",
  *   "conta": "diretoria@brasil.test",          // opcional; senha de todas: senha123456 (testes-e2e/semear.mjs)
  *   "entrarEm": "/brasil/admin",               // página onde fica o formulário de login (com `conta`)
+ *   "relogioFixo": "2026-12-18T14:00:00-03:00", // opcional: Date.now fixo no navegador (estado que depende do dia)
  *   "passos": [
  *     {"acao": "abrir", "url": "/brasil/admin"},
  *     {"acao": "esperar", "texto": "Eventos"},                 // espera um texto aparecer (ou "seletor")
@@ -268,6 +269,26 @@ async function executar(page, passo, {base, t0, marcas, prints, pasta, ocultar, 
       await page.waitForTimeout(passo.depoisMs ?? 600);
       break;
     }
+    case 'pagarPix': {
+      // Só no ambiente local: o torcedor "paga" o Pix do pedido aberto na tela (/{slug}/pedido/{id}) na Pagar.me
+      // simulada (:4010), como o testes-e2e/navegador faz. Fora do 127.0.0.1 recusa.
+      if (!/^http:\/\/(127\.0\.0\.1|localhost)[:/]/.test(base)) throw new Error('pagarPix só roda no ambiente local');
+      const m = /\/([^/]+)\/pedido\/([^/?#]+)/.exec(new URL(page.url()).pathname);
+      if (!m) throw new Error(`pagarPix: a tela não é de pedido (${page.url()})`);
+      const FS = 'http://127.0.0.1:8080/v1/projects/demo-somos/databases/(default)/documents';
+      const ler = async (c) => (await fetch(`${FS}/${c}`, {headers: {Authorization: 'Bearer owner'}})).json();
+      const tid = (await ler(`slugs/${m[1]}`)).fields?.torcidaId?.stringValue;
+      let orderId = null;
+      for (let i = 0; i < 40 && !orderId; i++) {
+        orderId = (await ler(`torcidas/${tid}/pedidos/${m[2]}`)).fields?.pagarme?.mapValue?.fields?.orderId?.stringValue ?? null;
+        if (!orderId) await page.waitForTimeout(250);
+      }
+      if (!orderId) throw new Error(`pagarPix: pedido ${m[2]} sem orderId`);
+      const r = await fetch(`http://127.0.0.1:4010/__pagar/${orderId}`, {method: 'POST'});
+      if (!r.ok) throw new Error(`pagarPix: Pagar.me simulada respondeu ${r.status}`);
+      await page.waitForTimeout(passo.ms ?? 300);
+      break;
+    }
     default:
       throw new Error(`ação desconhecida: ${passo.acao}`);
   }
@@ -341,6 +362,9 @@ export async function gravar(roteiro, pasta, {video = true} = {}) {
     reducedMotion: roteiro.movimentoReduzido ? 'reduce' : 'no-preference',
   });
   await context.addInitScript(SEMENTE_JS);
+  // relógio fixo (só Date; os timers e a animação seguem): mostra um estado real que depende do dia (ex.: a carteirinha em
+  // dia na véspera do vencimento) sem mexer no produto
+  if (roteiro.relogioFixo) await context.clock.setFixedTime(new Date(roteiro.relogioFixo));
   // regras de ocultar desde a 1ª pintura de cada página (sem isso a faixa de teste aparecia nos primeiros quadros)
   if (roteiro.ocultar?.length) await context.addInitScript(`(${instalarOcultar.toString()})(${JSON.stringify(roteiro.ocultar)})`);
   // corretor ortográfico do navegador desligado: a nuvem só tem dicionário em inglês e sublinharia "Ônibus" de vermelho

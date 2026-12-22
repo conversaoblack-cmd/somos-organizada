@@ -1,0 +1,132 @@
+{
+  "avaliador": "produto-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "(1) o toque não pode escorregar para 'Pagar com cartão' (q440–451); (2) as linhas que provam a fala ('Sua associação não está em dia', 'Mensalidade vencida', 'Preço de sócio liberado') com texto do app ≥ 40 px no quadro (H3); (3) tirar do quadro o histórico 'Adesão · Pix 21/12/2026' que contradiz a validade 19/12/2026 (ou refazer a semente).",
+  "evidencias_usadas": [
+    "auditoria-visual/rodada-1/pacote.md",
+    "auditoria/rubrica-visual.md",
+    "auditoria/rubrica.md",
+    "auditoria/criterios-visual.json",
+    "campanhas/2026-12-21-socio-em-dia/02-direcao-de-arte.md",
+    "campanhas/2026-12-21-socio-em-dia/03-copy.md",
+    "docs/jurisprudencia-do-dono.md (H3, H6, H7, via busca)",
+    "public/socio-em-dia/telas/LEIA.md",
+    "public/socio-em-dia/telas/socio-em-dia-vespera-origem.json",
+    "public/socio-em-dia/telas/*-origem.json (busca pelos nomes dos prints)",
+    "public/socio-em-dia/telas/carteirinha-vencida.png",
+    "public/socio-em-dia/telas/carteirinha-em-dia-vespera.png",
+    "public/socio-em-dia/telas/ingresso-nao-esta-em-dia.png",
+    "public/socio-em-dia/telas/ingresso-preco-liberado.png",
+    "public/socio-em-dia/telas/mensalidade-vencida.png",
+    "public/socio-em-dia/telas/pix-mensalidade.png",
+    "public/socio-em-dia/telas/email-renovacao-hoje.png",
+    "evidencias/sf-b-rascunho.png",
+    "evidencias/sf-c-vencida.png",
+    "evidencias/sf-c-vencida-zona.png",
+    "evidencias/sf-d-onda.png",
+    "evidencias/folha-previa-4b-a-cada-3-quadros.png",
+    "evidencias/folha-peca-0-684.png",
+    "evidencias/folha-gancho-rascunho-lembrete.png",
+    "evidencias/folha-sistema-placa.png",
+    "src/composicoes/socio-em-dia/Produto.tsx",
+    "src/composicoes/socio-em-dia/telas.ts",
+    "src/composicoes/socio-em-dia/tempos.ts",
+    "web/src/modulos/conta/Carteirinha.tsx (carimbo, grayscale da vencida, faixa da cor secundária na margem direita)",
+    "web/src/modulos/publico/CheckoutIngresso.tsx:342-356 (Preço de sócio liberado / Sua associação não está em dia)",
+    "web/src/modulos/publico/PaginaPedido.tsx (Pix é outra rota; 'Esta tela atualiza sozinha', 'Pagamento confirmado!', 'Ver minha carteirinha')",
+    "web/src/modulos/conta/Assinatura.tsx:233-242 ('Mensalidade vencida', 'Pagar no Pix · R$')",
+    "web/src/modulos/conta/PainelSocio.tsx (imports: useMinhaFicha)",
+    "functions/src/email/modelos.ts:233-238 (e-mail 'vence hoje')"
+  ],
+  "notas": {"mockups": 7.5, "animacao": 7.5, "fidelidade_visual": 8.0},
+  "justificativa": {
+    "mockups": {
+      "natureza": "execucao",
+      "texto": "Todas as telas são prints reais do produto (H7), conferidos no código: carimbo VENCIDA e selo (Carteirinha.tsx:262-268), 'Sua associação não está em dia' e 'Preço de sócio liberado' (CheckoutIngresso.tsx:344-356), 'Mensalidade vencida · Pagar no Pix · R$ 33,00' (Assinatura.tsx:233-242), Pix com 'Esta tela atualiza sozinha' (PaginaPedido.tsx:278), e-mail 'Bruno, sua mensalidade vence hoje' (modelos.ts:235-238). Faixa 'Ambiente de teste' ocultada (origem.json), sem cabeçalho com e-mail, lista de benefícios fora do quadro. Celular crível, quase de frente, com bisel e volume (H6). O que segura a nota: a câmera fica no enquadre de tela inteira (k 0,56–0,745 px do quadro por px da captura 3×) e não entra no trecho que importa. Texto de 14 px CSS vira ≈ 30 px no quadro: 'Sua associação não está em dia' (q408–428), 'Preço de sócio liberado' (q517–552) e a data 'Vencimento 19/12/2026' do e-mail (≈ 22 px, q240–300) ficam abaixo dos 40 px de H3. A largura da tela a k 0,72 é 842 px (78% de 1080), também abaixo dos 80–90% de H3. Só o carimbo (≈ 47 px) e os preços passam.",
+      "por_que_nao_e_10": "As frases do produto que provam a fala estão a ≈ 30 px (H3 pede ≥ 40) e a câmera não chega nelas. O histórico 'Adesão · Pix 21/12/2026, 21:08 · Pago' aparece no quadro junto com uma validade de 19/12/2026 (q430–439): o estado é incoerente porque a semente foi manipulada. O e-mail não tem origem.json (H7)."
+    },
+    "animacao": {
+      "natureza": "execucao",
+      "texto": "Anima o caminho e não a palavra: carimbo chega → compra negada → toque em 'Pagar no Pix' → Pix → carteirinha sem carimbo → preço liberado. As trocas de estado são cruzamentos entre dois prints reais da mesma tela no mesmo enquadre, então só muda o que o produto muda (carimbo, selo, data), sem carimbo 'voando' inventado. Os problemas: (a) o toque (ToqueDedo, Produto.tsx:130) fica preso à posição do vidro e dura até toque+14 = q451, mas a página começa a subir em pixDe = q440. Entre q440 e q446 a bolinha fica em cima de 'Pagar com cartão' (folha 4b, q442) e depois do rodapé (q445): o vídeo sugere um toque no botão errado. (b) O Pix é outra rota (PaginaPedido) e a carteirinha e a compra são outras telas, mas tudo é mostrado como 'a página sobe'. O quadro q445 mostra a costura: o rodapé 'Guarda Violeta · plataforma Somos Organizada' seguido de um segundo cabeçalho. (c) Depois do clarão do QR volta a carteirinha AINDA VENCIDA por ≈ 0,5 s (q463–475) e o carimbo some no lugar, sem o estado real 'Pagamento confirmado!' (PaginaPedido.tsx:335/401). É defensável, porque a ficha é lida ao vivo (useMinhaFicha) e a tela aberta mudaria, mas não é o caminho que o sócio faz. (d) O match da data '19/12/2026' do e-mail para 'VÁLIDA ATÉ', prometido no livro de costuras (10,3 s), não existe: o código faz só um deslize (telaNoQuadro, linha 34). (e) O toque em 'Sou sócio', que é o que faz o checkout negar o preço, não aparece.",
+      "por_que_nao_e_10": "O toque que escorrega para 'Pagar com cartão' é um sinal de caminho errado (médio). A costura de data prometida não foi feita. O único toque real é sintético, sobre um print estático, e o botão não afunda (a gravação socio-paga-pix.webm com o toque em 9,4 s existe e não foi usada)."
+    },
+    "fidelidade_visual": {
+      "natureza": "execucao",
+      "texto": "Marca correta: fundo #070A12, placas azul #2E6BFF, Archivo e uma palavra destacada. O verde só aparece dentro da tela (ponto do ATIVO, chip 'Pago'), como pede o LEIA. Nenhuma tela desmente a fala: a vencida tem carimbo, selo cinza e conteúdo dessaturado (Carteirinha.tsx:219, grayscale .85 + opacity 70, o que é real), a compra nega o preço e a volta mostra 'Preço de sócio liberado' com total R$ 132,00. Sem nome de clube real. A faixa branca dupla na margem direita da carteirinha é do produto (faixa da cor secundária, Carteirinha.tsx:70-71) e não um defeito do render. Dois problemas de verdade/semântica: (1) dados incoerentes no quadro: 'Sócio desde dez/2026' com 'Válida até 19/12/2026' num plano mensal (sf-c) e 'Adesão · Pix 21/12/2026, 21:08 · Pago' com a mensalidade vencida em 19/12 (q430–439). O produto não gera esse estado sozinho; é efeito da validade forçada para 'agora − 2 dias' no emulador. (2) A onda (sf-d, q636–660) passa pelas placas deixando-as cinza-claras dessaturadas, e nesta peça cinza significa 'apagou/atrasou' (a placa #20242D). A crista da onda pode ser lida como 'a arquibancada toda apagou', o contrário de 'parceira'.",
+      "por_que_nao_e_10": "Dado incoerente visível no quadro e cor da onda que contradiz a semântica cinza = atrasado da própria peça."
+    }
+  },
+  "pontos_fortes": [
+    "Telas 100% reais e conferidas no código, com origem registrada para as do app. Nada de mockup redesenhado nem de toast ou número inventado.",
+    "A simetria vencida/voltou é feita com dois prints da mesma tela no mesmo enquadre: quem assiste vê só o que o produto muda (carimbo, selo, data).",
+    "As frases do produto batem com a fala aprovada: 'Sua associação não está em dia' → 'Preço de sócio liberado' (R$ 165,00 → R$ 132,00), prova exata do 'desconto no ingresso pausa/volta'.",
+    "Os riscos conhecidos ficaram de fora: lista de benefícios com ✓, 'Bem-vindo!' da renovação, faixa de teste e cabeçalho com e-mail.",
+    "O e-mail do lembrete é o modelo real (emailRenovacaoPix) e não leva QR, coerente com a regra do produto."
+  ],
+  "problemas": [
+    {
+      "descricao": "O toque no 'Pagar no Pix' escorrega: a bolinha fica fixa no vidro enquanto a página sobe e aparece em cima de 'Pagar com cartão' e depois do rodapé. Sugere o botão errado.",
+      "gravidade": "media",
+      "criterio": "animacao",
+      "evidencia": "folha-previa-4b q442 (14,73 s) e q445 (14,83 s); Produto.tsx:130-152 (some só em toque+14 = q451) × tempos.ts pixDe = 440",
+      "correcao": "Produto.tsx ToqueDedo: terminar antes do deslize (some de toque+3 a toque+6, ou seja, q440–443) OU tempos.ts: pixDe = 446, pixAte = 458 (e claraoDe/Pico/Ate +6 → 460/469/478, carimboSaiDe/Ate → 478/490) para o toque afundar e sumir antes de a página andar. Alternativa melhor: somar ao y do toque o mesmo deslocamento do deslize (a bolinha sobe junto com o botão) e cortar em toque+6."
+    },
+    {
+      "descricao": "As frases do app que provam a fala ficam a ≈ 30 px no quadro, e a data do e-mail a ≈ 22 px (H3 pede ≥ 40 px e câmera que entra no trecho que importa). A tela ocupa 78% da largura.",
+      "gravidade": "media",
+      "criterio": "mockups",
+      "evidencia": "folha-peca q408–420 ('Sua associação não está em dia'), q517–552 ('Preço de sócio liberado'), q240–300 ('Vencimento 19/12/2026'); Produto.tsx CHAVES k = 0,72–0,745 (14 px CSS × 3 × 0,745 ≈ 31 px)",
+      "correcao": "Produto.tsx CHAVES: no 'pausa' + respiro (q408 → PLANO.volta−1) trocar topo(TOPO−10, 0,745) por noTopo(PONTO.avisoCompra.y, …) com k = 0,98 e o aviso (captura y ≈ 870) em y ≈ 1040 do quadro. Em 'voltam … hora' (q517 → PLANO.sistema) fazer o mesmo, com âncora y ≈ 836 do ingresso-preco-liberado.png. A 0,98 o texto de 14 px CSS vira ≈ 41 px. Mascarar o vidro acima de y ≈ 480 para o cabeçalho não ficar sob a frase de cena (câmera dentro da tela, H6 sem moldura). No e-mail (q252–300), empurrar até k ≈ 0,9 na linha 'Vencimento 19/12/2026' (captura y ≈ 1165) para que a data, que é a costura para a carteirinha, fique legível."
+    },
+    {
+      "descricao": "Estado incoerente no quadro: 'Adesão · Pix 21/12/2026, 21:08 · Pago' no histórico enquanto a mensalidade está vencida desde 19/12/2026, e 'Sócio desde dez/2026' com validade 19/12/2026 num plano mensal. O produto não chega sozinho nesse estado: a validade foi forçada no emulador.",
+      "gravidade": "baixa",
+      "criterio": "fidelidade_visual",
+      "evidencia": "folha-previa-4b q430–439 (14,33–14,63 s), mensalidade-vencida.png y 1530–1650; sf-c-vencida.png 'SÓCIO DESDE dez/2026 · VÁLIDA ATÉ 19/12/2026'",
+      "correcao": "Refazer a semente (scripts/semente-estudio.mjs) com adesão e criadoEm em 19/11/2026 e validade 19/12/2026 e regravar os 4 prints da carteirinha e da mensalidade. Sem regravar: telas.ts PAGINA.aviso com rolagem que leve o card 'Mensalidade vencida' ao topo e câmera com o vidro cortado em y ≈ 1250 da captura, para o 'Histórico de pagamentos' não entrar no quadro."
+    },
+    {
+      "descricao": "A onda de luz deixa as placas cinza-claras dessaturadas. Nesta peça, cinza é a placa que apagou (atraso): a crista pode ser lida como 'todas apagaram'.",
+      "gravidade": "media",
+      "criterio": "fidelidade_visual",
+      "evidencia": "sf-d-onda.png (linhas de cima e do meio), folha-peca q636–660",
+      "correcao": "mundo.ts/MundoEmDia.tsx: a crista da onda soma luz ao azul em vez de trocar a cor. Emissivo #2E6BFF → #8FB2FF (azul-claro, saturação ≥ 60%) com bloom leve, e nunca abaixo do azul de base. Nenhuma placa pode passar pelo tom de #20242D nem por cinza neutro durante a onda."
+    },
+    {
+      "descricao": "Depois do clarão do QR volta a carteirinha ainda VENCIDA e o carimbo some no lugar. O estado real depois do Pix ('Pagamento confirmado!' → 'Ver minha carteirinha') fica de fora, e por ≈ 0,4 s o sócio aparece 'pago e ainda vencido'.",
+      "gravidade": "baixa",
+      "criterio": "animacao",
+      "evidencia": "folha-previa-4b q463–475 (15,43–15,83 s); Produto.tsx telaNoQuadro linhas 42-45",
+      "correcao": "Produto.tsx: no pico do clarão (q463) abrir direto em PAGINA.voltou e fazer o cruzamento vencida→voltou DENTRO do branco (q458–468), para que o espectador saia do clarão já com a carteirinha em dia. Assim o 'o carimbo sai' acontece na luz e o estado 'pago e vencido' não aparece. Se a direção quiser manter o carimbo saindo à vista, encurtar o trecho vencida parado (carimboSaiDe = claraoAte = 472 já está colado: reduzir claraoAte para 468)."
+    },
+    {
+      "descricao": "A costura 'a data 19/12/2026 do e-mail atravessa para VÁLIDA ATÉ' (livro de costuras, 10,3 s) não foi feita: é um deslize simples de página.",
+      "gravidade": "baixa",
+      "criterio": "animacao",
+      "evidencia": "folha-peca q300–312; Produto.tsx:34 (email → vespera com deslize)",
+      "correcao": "Ancorar a câmera na linha 'Vencimento 19/12/2026' do e-mail (captura y ≈ 1165) em q290–304 e, no deslize, levar o enquadre para 'VÁLIDA ATÉ 19/12/2026' da carteirinha (captura y ≈ 2300, rolagem 585 → tela y ≈ 1715) na mesma posição do quadro. Ou desistir do match e tirar a linha do livro de costuras."
+    },
+    {
+      "descricao": "O e-mail do lembrete não tem origem.json (H7 pede origem de toda tela); só o LEIA cita o script.",
+      "gravidade": "baixa",
+      "criterio": "mockups",
+      "evidencia": "public/socio-em-dia/telas/: há origem para os prints do app, nenhuma para email-renovacao-hoje.png",
+      "correcao": "Gerar public/socio-em-dia/telas/email-renovacao-origem.json com script (scripts/render-email-produto.mjs), função (emailRenovacaoPix, modelos.ts:233), commit do produto, dados da semente e largura 390 × 3."
+    },
+    {
+      "descricao": "O texto do cabeçalho translúcido do app vaza ('Renovação', 'omprar ingresso' borrados atrás de GUARDA VIOLETA). É real do produto, mas suja o topo da tela.",
+      "gravidade": "cosmetica",
+      "criterio": "mockups",
+      "evidencia": "mensalidade-vencida.png y ≈ 150; ingresso-nao-esta-em-dia.png y ≈ 125 (q384–428, q430–439)",
+      "correcao": "Com o empurrão do problema 2, o cabeçalho sai do quadro. Se ficar, regravar com rolagem 1 px maior ou registrar em docs/dividas-do-produto.md caso a diretoria julgue bug."
+    }
+  ],
+  "riscos": [
+    "O QR do Pix (q448–460) é legível e vem da Pagar.me simulada: quem escanear do Reels recebe 'código inválido' no banco. É baixo, mas um comentário 'o Pix de vocês não funciona' é possível; o clarão já o apaga rápido e encurtar a permanência nítida para < 0,4 s reduz o risco.",
+    "Mostrar o Pix, a carteirinha e a compra como uma página que sobe pode fazer o diretor achar que o sócio não sai da tela. O post já explica o fluxo; não é mentira, mas simplifica.",
+    "'Na hora' na tela, contra o 'normalmente em segundos' do produto: a copy aprovada assume e o clarão reforça. Se o webhook atrasar no 1º uso real, a expectativa vem do vídeo."
+  ],
+  "argumento_contra_meu_veredito": "Dá para dizer que eu deveria vetar. Um toque que cai visivelmente sobre 'Pagar com cartão' é literalmente 'botão errado', e a carteirinha vencida depois do pagamento mostra uma ordem que o sócio não vive. Na direção oposta, dá para dizer que eu deveria aprovar sem condição: a bolinha fica nesse botão ≈ 4 quadros, já perdendo opacidade, e nenhum espectador lê isso como escolha de cartão. Os ≈ 30 px no celular são lidos por quem pausa, as frases do produto repetem a legenda, e a ficha ao vivo (useMinhaFicha) faz a carteirinha aberta perder o carimbo de verdade. Mantenho a condição porque as três correções custam minutos e tiram o único sinal de caminho errado da peça.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

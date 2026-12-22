@@ -244,6 +244,11 @@ export const ArquibancadaTorcida: React.FC<ArquibancadaTorcidaProps> = ({placas,
       if (deDentro && atual) cor.copy(anterior).lerp(new THREE.Color(atual.cor), e);
       else if (atual && frente) cor.set(atual.cor);
       else cor.copy(atual ? anterior : corApagada);
+      const bAntes = antes?.brilho ?? 1;
+      const bAtual = atual?.brilho ?? 1;
+      const brilho = deDentro ? bAntes + (bAtual - bAntes) * e : atual && frente ? bAtual : bAntes;
+      // mais luz na mesma cor (cena sem tone mapping: o azul satura no canal azul e clareia sem virar cinza) + halo
+      if (brilho !== 1) cor.multiplyScalar(brilho);
       // erguer: baixo (−0,95 m, deitado 70° para a frente, 60% do tamanho) → erguido, passando 4% do ponto e voltando
       const pe = d.ergue === undefined ? 1 : Math.min(1, Math.max(0, (frame - d.ergue) / ERGUER));
       const sobe = pe >= 1 ? 1 : pe < 0.75 ? 1.04 * ENTRADA(pe / 0.75) : 1.04 - 0.04 * ((pe - 0.75) / 0.25);
@@ -257,7 +262,7 @@ export const ArquibancadaTorcida: React.FC<ArquibancadaTorcidaProps> = ({placas,
       m.setColorAt(i, cor);
       // halo só atrás de cartão aceso (o verso apagado não brilha)
       const acesa = !!atual && frente;
-      const forca = acesa ? (deDentro ? e : 1) * halo : 0;
+      const forca = acesa ? (deDentro ? e : 1) * halo * (1 + (brilho - 1) * 2) : 0;
       tmp.position.set(d.pos.x, d.pos.y, d.pos.z - 0.05);
       tmp.rotation.set(0, 0, 0);
       tmp.scale.setScalar(forca > 0 ? 1.15 : 0.0001);
