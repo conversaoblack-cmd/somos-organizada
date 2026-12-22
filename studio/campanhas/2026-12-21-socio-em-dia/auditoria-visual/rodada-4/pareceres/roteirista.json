@@ -1,0 +1,130 @@
+{
+  "avaliador": "roteirista",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Sem veto: o gancho entrega o que promete e nenhuma frase passa do orçamento de leitura no provisório (2,6 palavras/s). Faltam 4 correções de execução para composição, ritmo e animação chegarem a 9: (1) a palavra destacada fica acesa >= 0,6 s em 'cobrar?', 'vence.', 'pausa.' e 'sistema.'; (2) a placa cinza vira herói legível já no q12; (3) o aviso 'não está em dia' ganha o mesmo tratamento de herói do 'liberado', e a lista de instruções do Pix baixa; (4) as trocas de página em 2 saltos (q388, q451-454, q523-529) viram um movimento só, de >= 10 quadros.",
+  "evidencias_usadas": [
+    "studio/campanhas/2026-12-21-socio-em-dia/auditoria-visual/rodada-4/pacote.md",
+    "studio/auditoria/rubrica-visual.md",
+    "studio/auditoria/rubrica.md",
+    "studio/auditoria/criterios-visual.json",
+    "studio/campanhas/2026-12-21-socio-em-dia/02-direcao-de-arte.md",
+    "studio/campanhas/2026-12-21-socio-em-dia/03-copy.md",
+    "studio/docs/jurisprudencia-do-dono.md",
+    "studio/campanhas/2026-12-20-socios/referencia-editorial.md",
+    "studio/docs/decisoes.md (seção 'melhorias grandes antes da r4')",
+    "evidencias/sf-a-gancho.png",
+    "evidencias/sf-b-rascunho.png",
+    "evidencias/sf-c-vencida.png",
+    "evidencias/sf-c-vencida-zona.png",
+    "evidencias/sf-e-luz-do-qr.png",
+    "evidencias/sf-e-luz-do-qr-zona.png",
+    "evidencias/sf-f-preco-liberado.png",
+    "evidencias/sf-d-onda.png",
+    "evidencias/folha-peca-0-684.png",
+    "evidencias/folha-gancho-rascunho-lembrete.png",
+    "evidencias/folha-email-carimbo-compra.png",
+    "evidencias/folha-4b-pix-a-cada-3-quadros.png",
+    "evidencias/folha-sistema-placa-onda.png",
+    "studio/src/composicoes/socio-em-dia/frases.ts (para confirmar o 'ate' de cada frase)",
+    "studio/src/composicoes/socio-em-dia/tempos.ts (para confirmar palavra@quadro e MOMENTO)",
+    "studio/src/composicoes/socio-em-dia/mundo.ts, MundoEmDia.tsx, Rascunho.tsx, SocioEmDia.tsx (só os trechos da câmera do gancho e da chegada na placa, via busca)"
+  ],
+  "notas": {"composicao": 8.4, "tipografia": 9.0, "ritmo": 8.3, "animacao": 8.6},
+  "justificativa": {
+    "composicao": {
+      "natureza": "execucao",
+      "texto": "Melhorou muito desde a r3. A frase fica sempre em cima, na zona essencial (sf-c-zona, sf-e-zona), e o herói fica embaixo, com céu opaco atrás do texto. Nenhuma frase cobre conteúdo lido. O 'Preço de sócio liberado' tem contorno e o resto baixa (sf-f): herói claro. A carteirinha com o VENCIDA ocupa a largura toda e o carimbo fica dentro da zona. Os herói que ainda falham: (a) gancho de 0 a ~2 s, com a placa cinza de ~120 px (comentário em mundo.ts) no meio de ~150 placas azuis mais claras. Na folha, q24-q60, não consigo apontar a placa apagada, e ela só se destaca a partir de q72-q84. (b) No 'pausa' (q396-q420), o aviso âmbar é uma faixa estreita logo abaixo do céu, com título de ~37 px, e o maior bloco saturado do quadro é o botão 'Continuar'. É o espelho do 'liberado' sem o mesmo tratamento. (c) Na tela do QR (sf-e, q454-q475), a lista '1 Toque em Copiar código Pix / 2 Abra o app do seu banco…' está nítida e grande, e compete com o QR. (d) No fim da onda (sf-d, q668-q680), a placa reacesa tem a parte de baixo coberta pela placa da fileira da frente.",
+      "por_que_nao_e_10": "Os 4 pontos acima. O primeiro está no gancho, o mais caro em retenção."
+    },
+    "tipografia": {
+      "natureza": "execucao",
+      "texto": "É a LegendaFrase da Sócios bem aplicada. Frase inteira em Archivo, UMA palavra em Archivo Black grande. A semântica de cor funciona: o problema em branco (atrasou, cobrar?, pior, vence., pausa.) e a solução em azul (sozinho, voltam, sistema., parceira). A posição é constante (y ≈ 385/405). Artigos chegam com a palavra seguinte. O 'fantasma' a 20% deixa ler a frase inteira no mudo antes da voz, sem pulo nem blur. O rascunho (60-66 px, cinza claro) fica abaixo da palavra destacada e não vira legenda.",
+      "por_que_nao_e_10": "No 'voltam' (sf-e), o fantasma azul-marinho a 20% sobre o quase preto é a palavra MENOS legível da frase, enquanto as palavras brancas fantasmas se leem. No mudo, lê-se 'a carteirinha e o desconto ___ na hora'. No rascunho (sf-b), a linha fantasma 'trabalho da diretoria.' (y ~540) quase encosta no topo da placa (y ~565). Os dois são de gravidade baixa."
+    },
+    "ritmo": {
+      "natureza": "hipotese",
+      "texto": "Quase todas as seguras subiram para o orçamento: e-mail ~2,3 s (q236-q304), VENCIDA ~1,1 s (q352-q384), ATIVO ~1,1 s (q490-q523), 'liberado' ~1 s, rascunho a ~26 caracteres/s (q132-q168). O respiro antes do resultado existe (q418-q430), com o único corte seco ali. O problema está na palavra que muda o sentido nas frases que fecham em cima do corte. Pelo frases.ts e o tempos.ts: 'cobrar?'@108 até 124 = 16 quadros (0,53 s); 'vence'@350 até 364 = 14 (0,47 s); 'pausa.'@408 até 424 = 16; 'sistema.'@588 até 602 = 14 (0,47 s). A virada, o payoff do gancho, é a palavra destacada que menos tempo fica acesa na peça, e ainda divide o quadro com o celular recuando e virando placa. Em 4b são 8 acontecimentos em ~4 s, e as trocas de página andam em 2 saltos de 3-6 quadros (q388, q451→q454, q523→q529). A chegada na placa do rascunho concentra a maior parte do empurrão em q124→q128 (curva SAIDA de 110 a 128 em mundo.ts), e a placa quase dobra de tamanho em 4 quadros.",
+      "por_que_nao_e_10": "Destaques de 0,47-0,53 s em 4 frases, entre elas a virada. Saltos de página em 3-6 quadros no bloco mais denso. A sincronia com a voz real ainda não dá para julgar (o take não está ligado).",
+      "metrica_que_confirma": "retenção nos 3 s (gancho) e a curva de retenção entre 14 e 21 s: queda acima da média no trecho 4b/virada derruba a nota; curva plana até o fechamento confirma. Retenção média como segunda leitura."
+    },
+    "animacao": {
+      "natureza": "execucao",
+      "texto": "Anima o caminho, não a palavra. A placa apaga e o problema vira objeto (o rascunho digita e apaga em 'pior'). A placa vazia vira o vidro do celular (q212-q224). O carimbo bate junto com 'vence' (q352). Toque real em 'Pagar no Pix' (q436-q448). A luz do QR causa a saída do carimbo (q475-q484) e a cor/ATIVO voltam depois. O celular recua e vira a placa reacesa, de onde nasce a onda. Cada ação tem função e causa.",
+      "por_que_nao_e_10": "A luz do QR pisca: em q469 o QR está azul-claro, em q472 volta ao branco quase normal, e em q475 a placa de luz abre (lê como falha, não como causa). O carimbo descola e some em ~6 quadros (q478-q484), rápido para ler a 'física' de descolar. O toque dura ~0,4 s afundado, abaixo do 'gesto ≥ 1,5 s' do checklist (aceitável aqui porque não é o gesto do CTA). Trocas de página em 2 saltos (ver ritmo)."
+    }
+  },
+  "pontos_fortes": [
+    "Semântica de cor na palavra destacada: problema em branco, solução em azul. Conta a virada sozinha no mudo.",
+    "Fantasma a 20% que acende com a voz: lê-se a frase inteira no mudo, sem legenda pulando palavra por palavra.",
+    "O rascunho na placa ('Fala, parceiro… e a mensalidade?') é a objeção virando objeto, com digitação legível (~26 c/s) e apagamento em 'pior'.",
+    "Carimbo VENCIDA batendo exatamente em 'vence' (q352) e saindo pela luz do QR: causa e efeito visíveis.",
+    "'Preço de sócio liberado' com contorno e o resto baixo (sf-f): o herói da prova é inequívoco.",
+    "Costura contínua: placa → vidro → e-mail → carteirinha → compra → celular → placa reacesa. Um corte seco só, no respiro."
+  ],
+  "problemas": [
+    {
+      "descricao": "A palavra destacada que muda o sentido fica acesa só 0,47-0,53 s em 4 frases, entre elas o payoff do gancho ('sistema.') e o próprio gancho ('cobrar?'). No mudo, a virada passa enquanto o celular ainda recua.",
+      "gravidade": "media",
+      "criterio": "ritmo",
+      "evidencia": "frases.ts + tempos.ts: cobrar?@108 ate 124; vence@350 ate 364; pausa.@408 ate 424; sistema.@588 ate 602. Folha sistema-placa-onda q592 (aceso) → q612 (já é a frase seguinte).",
+      "correcao": "Regra: o destaque fica aceso >= 18 quadros (0,6 s) antes de a frase sair. No provisório: frases.ts 'vai cobrar?' ate 124 → 130 (Cobrar@132) e PLANO.dor 128 → 130; 'vence.' ate 364 → 369 e a frase do desconto de: 366 → 370 ('e o' chegam com 'desconto', como já é regra); 'sistema.' ate 602 → 612 ('A' chega com 'diretoria'@614), com recuoDe 560 → 570 para o celular virar placa EM 'sistema.' e não antes. 'pausa.' já tem o respiro: segurar a frase acesa até 430. Com o take: exigir pausa >= 0,5 s depois de 'cobrar?' e de 'sistema.' (se o take não tiver, ajustar o corte, nunca acelerar)."
+    },
+    {
+      "descricao": "Gancho sem herói legível nos primeiros ~2 s: a placa que apaga em 'atrasou' tem ~120 px no meio de ~150 placas azuis mais claras. O olho vai para o azul, não para o buraco escuro.",
+      "gravidade": "media",
+      "criterio": "composicao",
+      "evidencia": "folha-peca-0-684 q24-q60: a placa cinza não se distingue; ela só se destaca a partir de q72-q84. mundo.ts: 'abre já andando… com a placa ~120 px'.",
+      "correcao": "mundo.ts cameraNoQuadro: aproximar o 'largo' (naPlaca 7.4 → ~5.0) até a placa medir >= 220 px no q12 (≈ 20% da largura), mantendo o empurrão até ~320 px em 'diretoria'. Do q12 ao q40, baixar as vizinhas num raio de 2 placas para ~80% de luz (como a onda já faz com 40%), para a placa apagada ser o único vazio no centro do quadro (y ≈ 1000)."
+    },
+    {
+      "descricao": "No 'pausa', o aviso 'Sua associação não está em dia' não recebe o tratamento de herói que o 'Preço de sócio liberado' recebe: faixa estreita colada no céu, título de ~37 px, e o botão 'Continuar' como maior área saturada. Quebra a simetria 4a/4b da direção.",
+      "gravidade": "media",
+      "criterio": "composicao",
+      "evidencia": "folha-email-carimbo-compra q396-q420 (comparar com sf-f e folha-4b q541-q556)",
+      "correcao": "q394-q424: o mesmo destaque do 'liberado', em âmbar da própria tela. Contorno de 3 px no aviso, todo o resto (Quantidade, Total, Continuar) a 35%, e o aviso centrado em y ≈ 900-1000 (não colado no céu em y ≈ 600). Título >= 40 px (k ≈ 1,08 só neste enquadre, sem salto: entrar com a subida da página)."
+    },
+    {
+      "descricao": "Na tela do QR, a lista de instruções (1, 2, 3) aparece grande e nítida no terço de baixo e compete com o QR, o herói que está para virar luz.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-e-luz-do-qr (y 1620-1920), folha-4b q454-q475",
+      "correcao": "q451-q475: a lista abaixo de 'Ver o código Pix' a 30% (mesmo 'o resto baixa' do sf-f), ou subir o enquadre ~120 px para a lista sair por baixo de um degradê escuro de 1550 a 1920."
+    },
+    {
+      "descricao": "A luz do QR pisca: o QR acende azul, volta quase ao branco e só então abre a placa de luz. Lê como falha, não como causa.",
+      "gravidade": "baixa",
+      "criterio": "animacao",
+      "evidencia": "folha-4b q469 (QR azul), q472 (QR branco de novo), q475 (placa de luz com a carteirinha)",
+      "correcao": "Brilho monotônico de claraoDe (467) até revelaDe (471) e mantido até a placa de luz ocupar o vidro (~478): o QR não volta ao branco entre 469 e 475. Se o 'fio' é o que causa o pico, somar o fio ao brilho em vez de trocar um pelo outro."
+    },
+    {
+      "descricao": "Trocas de página em 2 saltos rápidos: página inteira por 1 quadro e depois macro, em 3-6 quadros.",
+      "gravidade": "baixa",
+      "criterio": "ritmo",
+      "evidencia": "q384→q388→q392 (carteirinha → compra com cabeçalho → aviso); q448→q451→q454 (botão → QR com 'Aguardando pagamento' → QR mais acima); q523→q526→q529 (carteirinha → compra inteira → 'liberado')",
+      "correcao": "Cada subida em um movimento só, de >= 10 quadros e curva única (compraVenceDe 382-394 → 380-394 já basta se a câmera não reenquadrar no meio; idem pixDe 447-453 → 444-456 e compraVoltaDe 521-529 → 519-531). Nada de reenquadre separado depois que a página para."
+    },
+    {
+      "descricao": "No quadro aberto da onda, a placa reacesa (herói) tem a parte de baixo coberta pela placa da fileira da frente.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-d-onda (herói y 943-1215, placa da frente começa em ~1205), folha-sistema-placa-onda q664-q680",
+      "correcao": "No abreDe (644) em diante, subir o alvo da câmera ~0,3 unidade ou a placa herói (PULO/altura) para a borda de baixo dela ficar >= 40 px acima da fileira da frente até o q684."
+    },
+    {
+      "descricao": "O fantasma do 'voltam' (azul-marinho a 20%) é a palavra menos legível da frase no mudo.",
+      "gravidade": "baixa",
+      "criterio": "tipografia",
+      "evidencia": "sf-e-luz-do-qr: 'voltam' fantasma quase some; 'e o desconto' e 'na hora' fantasmas se leem",
+      "correcao": "LegendaFrase: o fantasma de toda palavra (inclusive a destacada) com a mesma luminância (branco a 20%); a cor azul entra só ao acender."
+    }
+  ],
+  "riscos": [
+    "Os tempos são provisórios. Se o take real ligar 'sistema.' a 'A diretoria' sem pausa, o destaque da virada cai abaixo de 0,5 s de novo; a correção depende do corte, não de acelerar.",
+    "O bloco 4b segue denso (8 acontecimentos em ~4 s). Mesmo com as seguras corrigidas, pode ser o ponto de queda da curva de retenção (14-18 s).",
+    "Nada aqui exige recurso fora do código atual (Remotion + R3F + postprocessing): todas as correções são de tempo, enquadre e opacidade."
+  ],
+  "argumento_contra_meu_veredito": "Dá para dizer que eu devia vetar: a regra do dono manda a frase 'entrar com a voz e sumir junta', e o destaque da virada aceso 0,47 s, logo no payoff do gancho, quebra a promessa visual no mudo. Dá também para dizer o contrário, que eu devia aprovar sem condição: o fantasma a 20% deixa ler 'Quem cobra é o sistema' por ~1,4 s antes, a semântica azul já marca a virada, e o tempo real só existe com o take, que o dono pediu para não ligar. Fico na condição porque o problema é medido em quadros, a correção é barata e não depende de recurso novo.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

@@ -25,7 +25,7 @@ for (const h of [process.env.FIRESTORE_EMULATOR_HOST, process.env.FIREBASE_AUTH_
 const require = createRequire(new URL('../../testes-e2e/package.json', import.meta.url));
 const {initializeApp: adminApp} = require('firebase-admin/app');
 const {getAuth: adminAuth} = require('firebase-admin/auth');
-const {getFirestore, FieldValue} = require('firebase-admin/firestore');
+const {getFirestore, FieldValue, Timestamp} = require('firebase-admin/firestore');
 const {initializeApp} = require('firebase/app');
 const {getAuth, connectAuthEmulator, signInAnonymously, createUserWithEmailAndPassword} = require('firebase/auth');
 const {getFirestore: getFs, connectFirestoreEmulator, doc, getDoc} = require('firebase/firestore');
@@ -205,6 +205,24 @@ if (!(await ref.get()).get('pagamentos.webhookRecebidoEm')) {
     body: JSON.stringify({id: 'hook_estudio_1', type: 'order.paid', data: {id: orderId}}),
   });
   if (r.status !== 200) throw new Error(`webhook respondeu ${r.status}`);
+}
+
+// ── 6. Guarda Anil ("Sócio em dia"): o sócio Bruno Almeida (socio5) é sócio desde a adesão de 19/11/2026 21:08 (Bahia).
+// O movimento do mês cria a ficha com a data do dia da semente; a carteirinha mostra "Sócio desde" = mês/ano de
+// socios/{uid}.criadoEm, e "SÓCIO DESDE dez/2026" com "VÁLIDA ATÉ 19/12/2026" num plano Mensal não fecha (mesa de
+// avaliadores, 22/12/2026). Mesmo instante na ficha e no pedido de adesão (criadoEm/pagoEm; o histórico de pagamentos
+// mostra "Adesão · Pix 19/11/2026, 21:08"). Só a adesão (renovacao=false): a renovação paga na gravação fica como está.
+// A validade (validoAte) não entra aqui: é o estado de cada gravação (PATCH antes de gravar; ver o LEIA.md das telas).
+if (process.env.TORCIDA_ESTUDIO === 'anil') {
+  const ADESAO_BRUNO = Timestamp.fromDate(new Date('2026-11-19T21:08:00-03:00'));
+  const bruno = await aAuth.getUserByEmail('socio5@exemplo.test');
+  const ficha = ref.collection('socios').doc(bruno.uid);
+  if ((await ficha.get()).get('nome') !== 'Bruno Almeida') throw new Error('socio5 não é o Bruno Almeida: a semente mudou?');
+  await ficha.update({criadoEm: ADESAO_BRUNO});
+  const adesoes = (await ref.collection('pedidos').where('socioUid', '==', bruno.uid).get()).docs
+    .filter((p) => p.get('status') === 'pago' && p.get('renovacao') === false);
+  for (const p of adesoes) await p.ref.update({criadoEm: ADESAO_BRUNO, pagoEm: ADESAO_BRUNO});
+  console.log(`  Bruno Almeida (socio5): criadoEm e adesão (${adesoes.length} pedido) em 19/11/2026 21:08 (Bahia)`);
 }
 
 // conta do torcedor que vira sócio na gravação (só a conta: a adesão é feita pela tela, no vídeo). A adesão só vale uma

@@ -1,0 +1,97 @@
+{
+  "avaliador": "produto-review",
+  "veredito": "APROVA",
+  "evidencias_usadas": [
+    "auditoria-visual/rodada-4/pacote.md",
+    "studio/auditoria/criterios-visual.json",
+    "studio/auditoria/rubrica-visual.md",
+    "studio/auditoria/rubrica.md",
+    "02-direcao-de-arte.md",
+    "03-copy.md",
+    "studio/docs/jurisprudencia-do-dono.md",
+    "studio/docs/decisoes.md (seção 'melhorias grandes antes da r4')",
+    "studio/conhecimento/verdade-do-produto.md",
+    "studio/public/socio-em-dia/telas/LEIA.md",
+    "studio/public/socio-em-dia/telas/socio-em-dia-vespera-origem.json",
+    "studio/public/socio-em-dia/telas/ingresso-preco-liberado.png",
+    "studio/public/socio-em-dia/telas/ingresso-nao-esta-em-dia.png",
+    "studio/src/composicoes/socio-em-dia/telas.ts",
+    "web/src/modulos/conta/Carteirinha.tsx (linhas 246-259: 'Sócio desde' = ficha.criadoEm; 'Toque para ver o QR de conferência')",
+    "evidencias/sf-c-vencida.png",
+    "evidencias/sf-e-luz-do-qr.png",
+    "evidencias/sf-f-preco-liberado.png",
+    "evidencias/folha-peca-0-684.png",
+    "evidencias/folha-gancho-rascunho-lembrete.png",
+    "evidencias/folha-email-carimbo-compra.png",
+    "evidencias/folha-4b-pix-a-cada-3-quadros.png",
+    "evidencias/folha-sistema-placa-onda.png"
+  ],
+  "notas": {
+    "mockups": 9.0,
+    "animacao": 9.0,
+    "fidelidade_visual": 9.0
+  },
+  "justificativa": {
+    "mockups": {
+      "natureza": "execucao",
+      "texto": "Todas as telas são prints/gravações reais do produto com origem registrada (LEIA.md + *-origem.json, commit do produto, faixas 'Ambiente de teste' ocultadas). Escala estável (sem o salto para macro da r3); sem moldura quando a câmera está perto (carteirinha, compra, Pix) e celular com volume só no e-mail e no recuo (q228-264, q576-596), o que cumpre H6. As provas que sustentam a fala estão grandes: carimbo VENCIDA (sf-c), 'Bruno, sua mensalidade vence hoje' (q284-304), 'Sua associação não está em dia' e 'Preço de sócio liberado' (~40 px, sf-f, q396-420).",
+      "por_que_nao_e_10": "Texto secundário das provas fica abaixo de 40 px (sf-c: 'VÁLIDA ATÉ 19/12/2026' ~34 px; e-mail 'Vencimento 19/12/2026' ~30-35 px desde que o macro saiu); no recuo q576-588 o rodapé da página de compra (escudo + 'GUARDA ANIL' cortado ao meio) entra no pé do celular."
+    },
+    "animacao": {
+      "natureza": "execucao",
+      "texto": "Anima o caminho real: toque no botão 'Pagar no Pix · R$ 33,00' (bolinha q433-445, sai antes de a página andar), a tela do Pix com QR (q451-472), a carteirinha que volta, a página que sobe até a compra com 'Sou sócio R$ 120,00' selecionado (q523-529). O carimbo bate e descola com o fio de luz (q475-487); o rascunho digita e apaga letra a letra (q132-200). Movimento inferido das folhas a cada 3-4 quadros.",
+      "por_que_nao_e_10": "Entre o QR e a carteirinha o caminho real ('Já paguei' → 'Pagamento confirmado!') é elidido pela luz: é elipse editorial legítima, mas o diretor não vê o momento em que o pagamento é confirmado; o estado derivado 'vencida sem carimbo' fica visível ~4-6 quadros (q484-487) antes do ATIVO."
+    },
+    "fidelidade_visual": {
+      "natureza": "execucao",
+      "texto": "Nada na tela desmente a fala: a lista de benefícios com ✓ nunca entra; a compra negada mostra o próprio produto cobrando o público (R$ 165,00) e a liberada R$ 120,00 + 10% = R$ 132,00; validade nova 21/01/2027; torcida fictícia (Guarda Anil, buscas registradas); nenhum rótulo 'dados fictícios', nem assinatura da Somos antes do fechamento (H4); sem faixa da Pagar.me; verde só no ponto do selo ATIVO, dentro da tela. Nenhum recurso 'Comunicável: Não'.",
+      "por_que_nao_e_10": "Três detalhes de verossimilhança: 'SÓCIO DESDE dez/2026' com 'VÁLIDA ATÉ 19/12/2026' num plano Mensal (a adesão semeada é 19/11, mas o produto lê ficha.criadoEm, que a semente gravou em dezembro); o estado 'vencida sem carimbo' não existe no produto (documentado, sob a camada); o QR do Pix tingido de azul pela luz (sf-e) e o contorno azul reforçado no aviso liberado (sf-f) são intervenções sobre a tela real, aceitáveis como destaque mas não são o produto."
+    }
+  },
+  "pontos_fortes": [
+    "Caminho do sócio na ordem que o produto permite: carteirinha em dia (véspera, print real) → VENCIDA → compra negada → aba Mensalidade → toque 'Pagar no Pix' → QR → carteirinha ATIVO → compra 'Preço de sócio liberado'.",
+    "A troca de estado da carteirinha mostra só o que o produto muda (mesmo enquadre, deslocamento 0 px entre os prints).",
+    "Os números fecham entre telas (R$ 33,00 da mensalidade no e-mail, no botão e no Pix; 150/165 → 120/132).",
+    "Regravação na Guarda Anil tirou o violeta que brigava com a marca e manteve o produto real (cor da torcida, não retoque).",
+    "Nenhum recurso não comunicável, nenhum texto de demonstração, nenhuma tela inventada."
+  ],
+  "problemas": [
+    {
+      "descricao": "No recuo do celular ('Quem cobra é o sistema') o pé da página de compra mostra o rodapé da torcida cortado (escudo + 'GUARDA ANIL' pela metade), lido como defeito de tela.",
+      "gravidade": "baixa",
+      "criterio": "mockups",
+      "evidencia": "folha-sistema-placa-onda q576-q588 (pé do celular); print ingresso-preco-liberado.png y ≈ 2350-2532",
+      "correcao": "studio/src/composicoes/socio-em-dia/telas.ts: compraLiberada = {src: T('ingresso-preco-liberado.png'), rolagem: 0, fixo: 0, fim: 2040} (e compraPausada com fim: 2080), para a página acabar antes do rodapé como já é feito no e-mail e na aba Mensalidade."
+    },
+    {
+      "descricao": "'SÓCIO DESDE dez/2026' convive com 'VÁLIDA ATÉ 19/12/2026' num plano Mensal: quem lê a carteirinha vê um sócio de dezembro que já venceu em 19/12. A semente data a adesão em 19/11, mas a carteirinha usa ficha.criadoEm.",
+      "gravidade": "baixa",
+      "criterio": "fidelidade_visual",
+      "evidencia": "sf-c-vencida.png (y ≈ 1535-1580); q316-q520 em todas as carteirinhas",
+      "correcao": "Na próxima regravação: semente-estudio.mjs (TORCIDA_ESTUDIO=anil) gravar a ficha do Bruno com criadoEm = 2026-11-19T21:08-03:00 e refazer os 4 prints da carteirinha (véspera, vencida, voltou, sem-carimbo derivada). Sem regravação: aceitar (texto ~34 px, fora do foco)."
+    },
+    {
+      "descricao": "O estado intermediário 'carteirinha vencida sem carimbo, com o selo VENCIDA' (derivado, não existe no produto) fica parado alguns quadros antes do ATIVO.",
+      "gravidade": "baixa",
+      "criterio": "fidelidade_visual",
+      "evidencia": "folha-4b q484-q487",
+      "correcao": "Em tempos.ts, começar a dissolver para 'voltou' (cor + ATIVO + 21/01/2027) quando o carimbo estiver a ~60% da saída, para a 'vencidaLimpa' nunca ficar mais de 2 quadros sem nada se mexendo sobre ela (o carimbo ainda sai antes de o ATIVO ficar legível, como a r3 pediu)."
+    },
+    {
+      "descricao": "Bug/estranheza do produto exposto no print da compra: no cabeçalho fixo, o título 'Comprar ingresso' aparece fantasma por trás de 'GUARDA ANIL' (duas camadas de cabeçalho sobrepostas durante a rolagem).",
+      "gravidade": "baixa",
+      "criterio": "mockups",
+      "evidencia": "ingresso-nao-esta-em-dia.png e ingresso-preco-liberado.png (topo, y ≈ 60-150); entra no quadro em q388 e q523-526",
+      "correcao": "Manter o cabeçalho fora do quadro (iniciar a subida da página com rolagem ≥ 200 nos dois prints de compra) e o diretor anotar em studio/docs/dividas-do-produto.md: 'cabeçalho da compra sobrepõe o título da página ao nome da torcida ao rolar' (o estúdio não edita o produto)."
+    }
+  ],
+  "riscos": [
+    "Elipse do pagamento (QR → carteirinha sem 'Pagamento confirmado!'): um diretor pode achar que basta abrir o QR; o 'Pagou no Pix' da frase segura, mas se a voz atrasar em relação à luz, a imagem diz 'abriu o QR, voltou'. Conferir quando o áudio for ligado.",
+    "A compra negada mostra 'Sou sócio' selecionado com total no preço público: é o produto real, mas pode ler como erro para quem pausa o vídeo; o aviso âmbar resolve se ficar no quadro o tempo atual (~0,9 s).",
+    "O fechamento (assinatura → logo → CTA somosorganizada.com.br/cadastro / 'link na bio') ficou fora desta rodada: não verifiquei H4 nem o CTA nesta peça.",
+    "As folhas são a 1/3 da escala: alturas de texto do e-mail e da compra foram estimadas; confirmar ≥ 40 px nos títulos das provas no render final."
+  ],
+  "argumento_contra": "Pela letra da rubrica, mockups pede texto da tela ≥ 40 px e várias linhas que sustentam a fala (a data de vencimento no e-mail, a validade na carteirinha) ficam em ~30-35 px desde que o macro saiu; e a peça mostra um estado que o produto não tem (vencida sem carimbo) e um QR recolorido. Um avaliador estrito daria 8,5 em mockups e fidelidade. Mantenho 9 porque as provas centrais (título do e-mail, carimbo, avisos da compra) estão grandes, o estado derivado dura menos de 0,2 s sob movimento e está documentado, e nada disso faz o diretor entender o produto errado.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

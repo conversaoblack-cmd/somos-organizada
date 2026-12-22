@@ -122,7 +122,7 @@ escala, sem moldura nova.
 
 ## Telas gravadas (prontas, `public/socio-em-dia/telas/LEIA.md`)
 
-Produto real no ambiente local (emuladores + Pagar.me simulada + build de produção), torcida fictícia Guarda Violeta,
+Produto real no ambiente local (emuladores + Pagar.me simulada + build de produção), torcida fictícia Guarda Anil (azul e branco; até a r3, Guarda Violeta),
 sócio Bruno Almeida vencido há 2 dias (dentro da carência). Duas gravações (fluida + nítida + prints a 3×, recortes a 4×
 e 6×) e o e-mail real do lembrete gerado do modelo do produto. Nunca no quadro: a lista de benefícios com ✓ (dívida),
 o "Bem-vindo!" da confirmação de renovação (dívida), cabeçalho com e-mail, faixa "Ambiente de teste".

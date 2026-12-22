@@ -41,3 +41,6 @@ Avisado ao dono em 15/10/2026. A sessão do produto decide se muda o texto ou o 
 - 22/12/2026 (captura da "Sócio em dia"): a confirmação do Pix de **renovação** da mensalidade diz "Pagamento
   confirmado! **Bem-vindo!** Sua carteirinha digital já está disponível." (texto de adesão nova). Para quem só renovou,
   o esperado seria "Sua carteirinha voltou a valer". Na peça, só o título entra no quadro.
+- 22/12/2026 (mesa visual r4 da "Sócio em dia"): na compra de ingresso, ao rolar, o cabeçalho fixo deixa o título
+  "Comprar ingresso" aparecer fantasma atrás do nome da torcida ("GUARDA ANIL"). Sugestão ao produto: fundo opaco no
+  cabeçalho fixo da compra. Na peça, a página entra já rolada (cabeçalho fora do quadro).

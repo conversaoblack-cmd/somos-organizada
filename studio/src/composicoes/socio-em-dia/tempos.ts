@@ -69,11 +69,11 @@ export const MOMENTO = {
    * mudança, mesa r3); a cor e o ATIVO voltam no fim da abertura
    */
   claraoDe: 467,
-  revelaDe: 471,
-  claraoAte: 485,
+  revelaDe: 473,
+  claraoAte: 482,
   /** o carimbo leva tantos quadros para descolar e sumir, a partir da passagem do fio de luz */
-  carimboSai: 9,
-  corVoltaDe: 485,
+  carimboSai: 10,
+  corVoltaDe: 481,
   corVoltaAte: 493,
   /** a carteirinha ATIVA fica ≥ 0,9 s inteira na tela (mesa r3: 0,67 s); a página sobe para a compra em "voltam" (517) */
   compraVoltaDe: 521,

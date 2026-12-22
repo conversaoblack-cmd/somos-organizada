@@ -112,6 +112,8 @@ function materialTela() {
       centroC: {value: new THREE.Vector2(0.5, 0.5)},
       escalaC: {value: 1},
       opacidadeC: {value: 0},
+      giroC: {value: 0},
+      deslocC: {value: new THREE.Vector2(0, 0)},
       revelaR: {value: -1},
       revelaC: {value: new THREE.Vector2(0.5, 0.5)},
     },
@@ -122,6 +124,7 @@ function materialTela() {
       ' uniform float mistura; uniform float deslize; uniform float clarao; uniform vec3 corClarao; varying vec2 vUv;' +
       ' uniform sampler2D mapaC; uniform float temMapaC; uniform float rolagemC; uniform float fixoC;' +
       ' uniform vec2 centroC; uniform float escalaC; uniform float opacidadeC; uniform float revelaR; uniform vec2 revelaC;' +
+      ' uniform float giroC; uniform vec2 deslocC;' +
       // rolagem da página por baixo do cabeçalho fixo (fração da altura, a partir do topo); além do fim da captura: o fundo
       ' vec3 amostra(sampler2D m, float y, float rol, float fx, float fi){ if (y > fx) y += rol; y = min(y, fi);' +
       '  vec2 uv = y > 1.0 ? vec2(0.01, 0.0005) : vec2(vUv.x, 1.0 - y); return texture2D(m, uv).rgb; }' +
@@ -141,12 +144,15 @@ function materialTela() {
       '   if (temMapaB > 0.5 && dentro > 0.5) c = amostra(mapaB, y, rolagemB, fixoB, fimB);' +
       '   float fio = exp(-(dist / 0.006) * (dist / 0.006));' +
       '   float fora = exp(-max(dist, 0.0) / 0.035) * (1.0 - dentro) * 0.55;' +
-      '   float rp = length(p);' +
-      '   float nucleo = exp(-(rp / 0.3) * (rp / 0.3)) * (1.0 - step(0.001, revelaR));' +
-      '   k = clarao * clamp(max(fio, fora) * step(0.001, revelaR) + nucleo, 0.0, 1.0); }' +
+      // mesa r4: a luz cresce de um ponto, sem banho no QR inteiro antes (lia "piscar"): pequena, a placa de luz é quase
+      // toda brilho; ao crescer, o brilho de dentro some e fica o fio na borda
+      '   float dentroLuz = dentro * exp(-revelaR / 0.09) * 0.8;' +
+      '   k = clarao * clamp(max(max(fio, fora) * step(0.001, revelaR), dentroLuz), 0.0, 1.0); }' +
       // a camada recortada (PNG com alfa, do MESMO print): escala em torno de `centroC` (x, y a partir do topo); com a
       // revelação ligada, só aparece por dentro dela
-      '  if (temMapaC > 0.5 && opacidadeC > 0.0 && dentro > 0.5) { vec2 q2 = centroC + (vec2(vUv.x, y) - centroC) / escalaC;' +
+      '  if (temMapaC > 0.5 && opacidadeC > 0.0 && dentro > 0.5) { vec2 v = vec2(vUv.x, y) - centroC - deslocC; v.y *= 2.1641;' +
+      '   float cs = cos(giroC); float sn = sin(giroC); v = vec2(cs * v.x + sn * v.y, -sn * v.x + cs * v.y); v.y /= 2.1641;' +
+      '   vec2 q2 = centroC + v / escalaC;' +
       '   float yc = q2.y > fixoC ? q2.y + rolagemC : q2.y;' +
       '   if (q2.x >= 0.0 && q2.x <= 1.0 && yc >= 0.0 && yc <= 1.0) { vec4 s = texture2D(mapaC, vec2(q2.x, 1.0 - yc));' +
       '    c = mix(c, s.rgb, s.a * opacidadeC); } }' +
@@ -251,9 +257,10 @@ export type CelularMarcaProps = {
   corClarao?: [number, number, number];
   /**
    * Camada recortada de um print REAL (PNG com alfa, do mesmo tamanho da captura), por cima da tela: `centro` em px da
-   * TELA (já rolada), `escala` em torno dele e `opacidade`. Ex.: o carimbo VENCIDA que chega e sai.
+   * TELA (já rolada), `escala` em torno dele, `opacidade`, `giro` (graus) e `desloc` (px da tela). Ex.: o carimbo VENCIDA
+   * que chega e descola.
    */
-  camada?: {src: string; rolagem?: number; fixo?: number; centro: {x: number; y: number}; escala?: number; opacidade?: number};
+  camada?: {src: string; rolagem?: number; fixo?: number; centro: {x: number; y: number}; escala?: number; opacidade?: number; giro?: number; desloc?: {x: number; y: number}};
   /**
    * Revelação na forma da placa: a tela B (`fonteB`) aparece dentro de um retângulo 0,38 × 0,56 de meia altura `raio`
    * (fração da LARGURA da tela) em torno de `centro` (px da tela), com um fio de luz `clarao` na borda (com raio 0: um
@@ -302,6 +309,8 @@ export const CelularMarca: React.FC<CelularMarcaProps> = ({fonte, posicao = [0, 
   if (camada) mat.uniforms.centroC.value.set(camada.centro.x / TELA_LARGURA_PX, camada.centro.y / TELA_ALTURA_PX);
   mat.uniforms.escalaC.value = camada?.escala ?? 1;
   mat.uniforms.opacidadeC.value = camada?.opacidade ?? 0;
+  mat.uniforms.giroC.value = ((camada?.giro ?? 0) * Math.PI) / 180;
+  mat.uniforms.deslocC.value.set((camada?.desloc?.x ?? 0) / TELA_LARGURA_PX, (camada?.desloc?.y ?? 0) / TELA_ALTURA_PX);
   mat.uniforms.revelaR.value = revela ? revela.raio : -1;
   if (revela) mat.uniforms.revelaC.value.set(revela.centro.x / TELA_LARGURA_PX, revela.centro.y / TELA_ALTURA_PX);
 

@@ -193,7 +193,15 @@ export type ArquibancadaTorcidaProps = {
    * inclina para a luz, e volta (`PULO` quadros). A onda lê como movimento, não só como cor.
    */
   crista?: (coluna: number, linha: number) => number | undefined;
+  /**
+   * Brilho acima de 1 sem mudar o matiz: mistura com o azul claro da marca em vez de multiplicar (×3 satura o azul em 1 e o verde
+   * sobe: #2E6BFF virava ciano). O "mais luz" fica com o halo e o bloom. Padrão desligado (peças já publicadas).
+   */
+  matizFixo?: boolean;
 };
+
+/** o azul da marca clareado (#8FB0FF, matiz 222°, saturação cheia): clarear com branco acinzentava a placa herói */
+const AZUL_CLARO = new THREE.Color().setRGB(0.561, 0.69, 1); // #8FB0FF em sRGB (setRGB não converte): clareia sem acinzentar
 
 /** quadros do pulo de um cartão quando a crista passa */
 export const PULO = 16;
@@ -201,7 +209,7 @@ export const PULO = 16;
 /** quadros que um torcedor leva para erguer o cartão */
 export const ERGUER = 9;
 
-export const ArquibancadaTorcida: React.FC<ArquibancadaTorcidaProps> = ({placas, semente, apagada, emissao, halo = 0, erguida, geometria = GEOMETRIA_TORCIDA, acabamento = 0, crista}) => {
+export const ArquibancadaTorcida: React.FC<ArquibancadaTorcidaProps> = ({placas, semente, apagada, emissao, halo = 0, erguida, geometria = GEOMETRIA_TORCIDA, acabamento = 0, crista, matizFixo = false}) => {
   const g = geometria;
   const frame = useCurrentFrame();
   const cartoesRef = useRef<THREE.InstancedMesh>(null);
@@ -275,7 +283,9 @@ export const ArquibancadaTorcida: React.FC<ArquibancadaTorcidaProps> = ({placas,
       const bAtual = atual?.brilho ?? 1;
       const brilho = deDentro ? bAntes + (bAtual - bAntes) * e : atual && frente ? bAtual : bAntes;
       // mais luz na mesma cor (cena sem tone mapping: o azul satura no canal azul e clareia sem virar cinza) + halo
-      if (brilho !== 1) cor.multiplyScalar(brilho);
+      // a mistura em sRGB (em linear o branco puxa o azul para lavanda: #2E6BFF→#94A8FC, matiz 228°)
+      if (matizFixo && brilho > 1) cor.convertLinearToSRGB().lerp(AZUL_CLARO, Math.min(0.8, (brilho - 1) * 0.4)).convertSRGBToLinear();
+      else if (brilho !== 1) cor.multiplyScalar(brilho);
       // erguer: baixo (−0,95 m, deitado 70° para a frente, 60% do tamanho) → erguido, passando 4% do ponto e voltando
       const pe = d.ergue === undefined ? 1 : Math.min(1, Math.max(0, (frame - d.ergue) / ERGUER));
       const sobe = pe >= 1 ? 1 : pe < 0.75 ? 1.04 * ENTRADA(pe / 0.75) : 1.04 - 0.04 * ((pe - 0.75) / 0.25);
@@ -283,9 +293,9 @@ export const ArquibancadaTorcida: React.FC<ArquibancadaTorcidaProps> = ({placas,
       const pp = d.crista === undefined ? -1 : (frame - d.crista) / PULO;
       const pulo = pp > 0 && pp < 1 ? Math.sin(Math.PI * pp) : 0;
       tmp.position.copy(d.pos);
-      tmp.position.y -= 0.95 * (1 - sobe) - 0.17 * pulo;
-      tmp.position.z += 0.25 * (1 - sobe) + 0.04 * pulo;
-      tmp.rotation.set(d.rot.x + ang - 1.22 * (1 - Math.min(1, sobe)) - 0.24 * pulo, d.rot.y, d.rot.z);
+      tmp.position.y -= 0.95 * (1 - sobe) - 0.26 * pulo;
+      tmp.position.z += 0.25 * (1 - sobe) + 0.06 * pulo;
+      tmp.rotation.set(d.rot.x + ang - 1.22 * (1 - Math.min(1, sobe)) - 0.3 * pulo, d.rot.y, d.rot.z);
       tmp.scale.setScalar(pe <= 0 ? 0.0001 : 0.6 + 0.4 * Math.min(1, sobe));
       tmp.updateMatrix();
       m.setMatrixAt(i, tmp.matrix);
@@ -293,7 +303,7 @@ export const ArquibancadaTorcida: React.FC<ArquibancadaTorcidaProps> = ({placas,
       // halo só atrás de cartão aceso (o verso apagado não brilha)
       const acesa = !!atual && frente;
       const forca = acesa ? (deDentro ? e : 1) * halo * Math.max(0, 1 + (brilho - 1) * 2) : 0;
-      tmp.position.set(d.pos.x, d.pos.y + 0.17 * pulo, d.pos.z - 0.05);
+      tmp.position.set(d.pos.x, d.pos.y + 0.26 * pulo, d.pos.z - 0.05);
       tmp.rotation.set(0, 0, 0);
       tmp.scale.setScalar(forca > 0 ? 1.15 : 0.0001);
       tmp.updateMatrix();
@@ -305,7 +315,7 @@ export const ArquibancadaTorcida: React.FC<ArquibancadaTorcidaProps> = ({placas,
     h.instanceMatrix.needsUpdate = true;
     if (h.instanceColor) h.instanceColor.needsUpdate = true;
     invalidate();
-  }, [frame, dados, n, corApagada, emissao, halo, uEmissao, invalidate]);
+  }, [frame, dados, n, corApagada, emissao, halo, uEmissao, invalidate, matizFixo]);
 
   return (
     <group>

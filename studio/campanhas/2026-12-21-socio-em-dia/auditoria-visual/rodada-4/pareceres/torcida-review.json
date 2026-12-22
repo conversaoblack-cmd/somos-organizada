@@ -1,0 +1,100 @@
+{
+  "avaliador": "torcida-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Nada de veto: sem violência, sem rival, sem pirotecnia, sem clube, torcida, cântico ou pessoa reais, sem verde de marca, sem rótulo de demonstração. Para subir a 9 em efeitos: (1) a luz do QR não pode ir e voltar (q469 acende, q472 apaga, q475 acende de novo); (2) limpar a franja clara do DOF na base da placa reacesa (sf-d); (3) a placa reacesa no tom da marca (hoje puxa para celeste/ciano porque o canal verde satura).",
+  "evidencias_usadas": [
+    "studio/campanhas/2026-12-21-socio-em-dia/auditoria-visual/rodada-4/pacote.md",
+    "studio/auditoria/criterios-visual.json",
+    "studio/auditoria/rubrica-visual.md",
+    "studio/auditoria/rubrica.md",
+    "studio/campanhas/2026-12-21-socio-em-dia/02-direcao-de-arte.md",
+    "studio/campanhas/2026-12-21-socio-em-dia/03-copy.md",
+    "studio/docs/jurisprudencia-do-dono.md",
+    "studio/campanhas/2026-12-20-socios/referencia-editorial.md",
+    "studio/marca/marca.md",
+    "studio/.claude/skills/somos-luz-e-acabamento/SKILL.md",
+    "studio/public/socio-em-dia/telas/LEIA.md",
+    "studio/docs/decisoes.md (seções de 21/12 e 22/12)",
+    "evidencias/sf-a-gancho.png",
+    "evidencias/sf-b-rascunho.png",
+    "evidencias/sf-c-vencida.png",
+    "evidencias/sf-e-luz-do-qr.png",
+    "evidencias/sf-f-preco-liberado.png",
+    "evidencias/sf-d-onda.png",
+    "evidencias/folha-peca-0-684.png",
+    "evidencias/folha-email-carimbo-compra.png",
+    "evidencias/folha-4b-pix-a-cada-3-quadros.png",
+    "evidencias/folha-sistema-placa-onda.png",
+    "studio/public/socio-em-dia/telas/carteirinha-vencida.png (para contestar um fato: se a carteirinha vencida do produto é cinza; não é, continua azul)",
+    "studio/public/socio-em-dia/telas/carteirinha-voltou.png (idem)"
+  ],
+  "notas": {
+    "direcao_de_arte": 9.0,
+    "fidelidade_visual": 9.2,
+    "efeitos": 8.6
+  },
+  "justificativa": {
+    "direcao_de_arte": {
+      "natureza": "execucao",
+      "texto": "Pela ótica da arquibancada a imagem-conceito é da casa: a placa do mosaico que apaga no meio do azul (sf-a, q72–q120) é a língua de quem monta mosaico e festa, e diz 'atrasou' sem vermelho, sem dedo apontado e sem humilhar o sócio. O rascunho 'Fala, parceiro… e a mensalidade?' (sf-b) é exatamente a mensagem que todo diretor já escreveu e apagou: fala de dentro, sem caricatura, e não é o WhatsApp (sem verde, sem balão). A diretoria não aparece como problema nem a torcida como bagunça; o sistema cobra e a placa volta para o meio das outras (q604–q680). Continuidade com a Sócios (mesmo mundo de placas), sem gente filmada (não há autorização de imagem a resolver). Não poderia ser de outra marca.",
+      "por_que_nao_e_10": "Dois detalhes de leitura de arquibancada: (a) no produto a carteirinha vencida continua quase tão azul quanto a em dia (é o print real, sf-c × q332), então a 'placa que apagou' só fica no carimbo, na pílula e na luz atrás do celular, que na folha a 1/3 não percebo apagando entre q344 e q364; (b) a onda final, se for lida como 'ola', é gesto de torcida de arena, que organizada costuma desprezar. Hoje ela lê como mosaico que sobe e vira (placas inclinando, sem braços), o que é certo; é risco de leitura, não erro."
+    },
+    "fidelidade_visual": {
+      "natureza": "execucao",
+      "texto": "Paleta da marca sem verde como cor: o verde só aparece no ponto do selo ATIVO, dentro da tela real (permitido, marca.md); o âmbar do aviso 'Sua associação não está em dia' fica só na tela; nenhum vermelho de 'calote'. Archivo em toda frase. Torcida fictícia Guarda Anil com escudo próprio sem estrelas, nome pesquisado (LEIA.md), sem rótulo 'demonstração' na tela (H4); o aviso vai no post ('Telas reais do sistema com dados fictícios'). Nenhum clube, uniforme ou cântico real; nada de sinalizador, briga ou rival. A tela não desmente a fala: VENCIDA + preço público R$ 165,00 em 'pausa' (q396–q420); ATIVO + 'Preço de sócio liberado' R$ 120,00 em 'voltam' (q490–q556); lista de benefícios com ✓ e barra verde fora do quadro.",
+      "por_que_nao_e_10": "No print real, 'SÓCIO DESDE dez/2026' com 'VÁLIDA ATÉ 19/12/2026' no plano Mensal (sf-c, q324–q384) não fecha para um diretor que cuida de sócio: quem entrou em dezembro venceria em janeiro. A semente gravou o pedido de adesão em 19/11/2026, mas o 'sócio desde' saiu da data de criação do sócio. É detalhe de baixa gravidade, mas é o tipo de coisa que diretoria percebe."
+    },
+    "efeitos": {
+      "natureza": "execucao",
+      "texto": "O pós entrou com função: DOF e névoa só no gancho, a placa cinza nítida entre as azuis desfocadas (sf-a); no rascunho a arquibancada vira silhueta (sf-b); nada de flare, partícula ou pirotecnia visual (o brilho nunca vira 'sinalizador'). A luz do QR nasce no QR e vira a forma da placa (q472–q478), sem o clarão branco das rodadas anteriores, e o carimbo descola com ela (q478–q487). A placa reacesa tem mais luz que as vizinhas e a onda passa em volta dela (q652–q680).",
+      "por_que_nao_e_10": "Três pontos de execução: (1) a luz do QR vai e volta: o QR inteiro fica azul-leitoso em q469 (sf-e mostra o QR lavanda, módulos sem contraste), volta a branco em q472 e só então nasce a placa em q475: é um pulso de ~0,2 s antes do gesto, lido como piscada; (2) no sf-d (q672) há uma franja clara na base da placa reacesa (y ≈ 1205–1230, x ≈ 430–650) onde a placa desfocada da frente a encobre: o DOF/bloom vaza o herói nítido sobre o primeiro plano borrado; (3) a placa reacesa sai celeste (≈ RGB 74,160,255, matiz ~211°) e não o azul da marca mais aceso (#2E6BFF, matiz ~223°): multiplicar #2E6BFF por 2,6 sem tone mapping satura o verde e puxa para ciano, cor que a skill de luz põe na lista de 'nunca'."
+    }
+  },
+  "pontos_fortes": [
+    "A metáfora fala a língua da arquibancada: placa do mosaico que apaga e reacende; o atraso é mostrado como luz que falta, nunca como sócio caloteiro (sf-a, sf-d).",
+    "O rascunho 'Fala, parceiro… e a mensalidade?' digitado e apagado na própria placa é o momento mais 'de dentro' da peça e respeita o constrangimento da diretoria (sf-b, q144–q216).",
+    "Diretoria protagonista e parceira: ninguém aparece cobrando, a torcida não é tratada como problema; fecha em 'A diretoria continua parceira do sócio' sobre a placa de volta ao mosaico (q612–q680).",
+    "Zero risco de terceiros: sem pessoas filmadas, sem clube, torcida, cântico ou escudo reais, sem verde de marca, sem rótulo de dados fictícios na tela.",
+    "Cor com semântica respeitosa: o 'problema' é cinza-concreto, não vermelho; o âmbar e o verde ficam só dentro das telas reais."
+  ],
+  "problemas": [
+    {
+      "descricao": "A luz do QR pisca antes de virar placa: acende o QR inteiro em azul-leitoso, volta ao branco e só depois nasce a placa. Lê como pulso/flash, não como a luz que nasce num ponto e cresce.",
+      "gravidade": "media",
+      "criterio": "efeitos",
+      "evidencia": "folha-4b: q466 (QR branco) → q469 (QR inteiro azul-lavanda, sf-e) → q472 (QR branco de novo, ponto azul no centro) → q475 (placa)",
+      "correcao": "Tornar a curva da luz monotônica de q466 a q478: tirar o banho do QR inteiro em q467–q471 e começar direto pelo ponto central (o retângulo de placa nasce em q467 com 6% da área do QR, cresce em ease-out até cobrir o QR em q475 e vira a carteirinha em q478). Halo fora do QR ≤ 25% e só crescendo; os módulos do QR mantêm contraste ≥ 3:1 até serem cobertos pela placa."
+    },
+    {
+      "descricao": "Franja clara na base da placa reacesa onde a placa desfocada da fileira da frente a encobre: o herói nítido 'vaza' sobre o primeiro plano (artefato de DOF/bloom) e a base do herói fica cortada.",
+      "gravidade": "baixa",
+      "criterio": "efeitos",
+      "evidencia": "sf-d-onda.png (q672): y ≈ 1205–1230, x ≈ 430–650; folha-sistema-placa-onda q656–q680",
+      "correcao": "De q604 ao fim do bloco 8, deixar a placa reacesa inteira à vista: subir a fileira dela ~40 px no quadro (câmera 2–3° mais alta) ou baixar a placa da frente da coluna central em 0,15 unidade; se a franja continuar, aplicar o DOF antes do bloom e reduzir o bokehScale do primeiro plano de ~3 para 2."
+    },
+    {
+      "descricao": "A placa reacesa sai celeste/ciano (canal verde saturado ao multiplicar #2E6BFF por 2,6 sem tone mapping), não o azul da marca mais aceso.",
+      "gravidade": "baixa",
+      "criterio": "efeitos",
+      "evidencia": "sf-d-onda.png (q672), placa central ≈ RGB(74,160,255), matiz ~211° contra 223° do #2E6BFF; q604–q680",
+      "correcao": "Clarear a placa herói mantendo a matiz: cor base #2E6BFF (matiz 223°) e o 'mais luz' por halo aditivo branco-azulado (#C9D8FF, 0,15–0,2) e emissivo limitado a 1,6× por canal com clamp proporcional (escalar R,G,B pelo mesmo fator até o B chegar a 1,0, e o resto vira halo). Alvo no still: centro da placa ≈ #6E98FF a #8FB0FF, matiz 222–226°."
+    },
+    {
+      "descricao": "No print real, 'SÓCIO DESDE dez/2026' com 'VÁLIDA ATÉ 19/12/2026' no plano Mensal não fecha (entrou em dezembro e venceu em dezembro). Diretor que cuida de sócio repara.",
+      "gravidade": "baixa",
+      "criterio": "fidelidade_visual",
+      "evidencia": "sf-c-vencida.png (q364), folha-email-carimbo-compra q324–q384; telas/carteirinha-vencida.png",
+      "correcao": "Na semente do estúdio, gravar a data de criação do sócio Bruno em 2026-11-19 (igual ao pedido de adesão do LEIA.md) e regravar os 4 prints da carteirinha (vencida, voltou, recorte do carimbo e sem carimbo) para ler 'nov/2026'. Se regravar não couber, aceitar: é dado fictício coerente com o produto, só pouco verossímil."
+    }
+  ],
+  "riscos": [
+    "A onda pode ser chamada de 'ola' no post ou nos comentários: organizada costuma tratar 'ola' como coisa de torcida de arena. Manter as placas sem braços e sem gente, o movimento de mosaico que sobe e vira, e nunca escrever 'ola' no texto.",
+    "O carimbo VENCIDA batendo por cima do nome do sócio (q352) é o produto real e funciona, mas o som da batida (quando o áudio entrar) não pode ser humilhante (nada de buzina ou 'erro'); um baque seco e grave, como a direção prevê.",
+    "Azul e branco com o nome 'Anil' lembra de leve apelidos de clubes reais azul e branco ('Alvianil'); a pesquisa do LEIA.md não achou torcida real e o escudo não tem estrelas. Manter o comentário fixado moderado.",
+    "'Sistema' é gíria de arquibancada para polícia: o 'Quem cobra é o sistema' passa sobre o celular que vira placa no mosaico (q588–q604), sem imagem fria de máquina; não trocar por servidor, robô ou cadeado na edição final.",
+    "Métrica de hipótese ligada à minha leitura (objetivo, fora desta mesa): comentários com 'cobrança no grupo/na sede' no comentário fixado e cadastros de torcida no período confirmam que a diretoria se reconheceu; comentário falando de 'ola' ou 'torcida de shopping' derruba a leitura da onda."
+  ],
+  "argumento_contra_meu_veredito": "Dá para dizer que o 9,0 em direção de arte é generoso: entre 8 e 19 s o vídeo é tela de app sobre fundo escuro, e a cultura de arquibancada some; o mundo da torcida fica em ~9 s de 29, sem bandeirão, bateria ou festa, e a carteirinha vencida continua azul, então a metáfora 'apagou' não atravessa o produto. Contra isso: H2 manda o fundo calar nas cenas de produto, o produto real é o que é, e a placa entra e sai do celular nas duas pontas (q216–q228 e q588–q604).",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

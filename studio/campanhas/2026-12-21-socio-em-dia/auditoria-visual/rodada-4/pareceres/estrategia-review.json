@@ -1,0 +1,108 @@
+{
+  "avaliador": "estrategia-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Antes de ir ao dono: (1) o herói do gancho legível desde o 1º segundo (q0–q60) e (2) o vazio da metade de baixo no toque do Pix (q430–q448) resolvido. Nenhuma verba paga: o canal segue Reels orgânico.",
+  "evidencias_usadas": [
+    "studio/campanhas/2026-12-21-socio-em-dia/auditoria-visual/rodada-4/pacote.md",
+    "studio/auditoria/criterios-visual.json",
+    "studio/auditoria/rubrica-visual.md",
+    "studio/auditoria/rubrica.md",
+    "studio/campanhas/2026-12-21-socio-em-dia/01-briefing.md",
+    "studio/campanhas/2026-12-21-socio-em-dia/02-direcao-de-arte.md",
+    "studio/campanhas/2026-12-21-socio-em-dia/03-copy.md",
+    "studio/docs/jurisprudencia-do-dono.md",
+    "studio/campanhas/2026-12-20-socios/referencia-editorial.md",
+    "studio/docs/decisoes.md (seções de 21/12 e 22/12)",
+    "studio/public/socio-em-dia/telas/LEIA.md (busca: vencida/cinza)",
+    "evidencias/sf-a-gancho.png",
+    "evidencias/sf-a-gancho-zona.png",
+    "evidencias/sf-b-rascunho.png",
+    "evidencias/sf-c-vencida.png",
+    "evidencias/sf-c-vencida-zona.png",
+    "evidencias/sf-e-luz-do-qr.png",
+    "evidencias/sf-f-preco-liberado.png",
+    "evidencias/sf-f-preco-liberado-zona.png",
+    "evidencias/sf-d-onda.png",
+    "evidencias/sf-d-onda-zona.png",
+    "evidencias/folha-peca-0-684.png",
+    "evidencias/folha-gancho-rascunho-lembrete.png",
+    "evidencias/folha-email-carimbo-compra.png",
+    "evidencias/folha-4b-pix-a-cada-3-quadros.png",
+    "evidencias/folha-sistema-placa-onda.png",
+    "studio/src/composicoes/socio-em-dia/ (busca 'apag': tempos.ts apaga=12, mundo.ts) — para confirmar o quadro em que a placa apaga",
+    "web/src/modulos/conta/Carteirinha.tsx:195-243 — para confirmar se a carteirinha vencida fica cinza no produto (só o conteúdo: grayscale-[.85]; o fundo fica na cor da torcida)"
+  ],
+  "notas": {"direcao_de_arte": 8.9, "composicao": 8.6},
+  "justificativa": {
+    "direcao_de_arte": {
+      "natureza": "execucao",
+      "texto": "A imagem-conceito se sustenta do começo ao fim e é da Somos: a placa cinza entre as azuis (sf-a), o rascunho escrito NA placa e não num chat (sf-b), o vidro do celular que nasce da placa (q212–q228) e volta a ser placa (q588–q604), a placa reacesa com mais luz e a onda (sf-d). Q2: não poderia ser de outra marca. A troca da torcida para Guarda Anil acabou com a briga do violeta e a série fica coerente com a Sócios publicada. O ritmo de luz da direção (escuro → e-mail claro → escuro → luz do QR → escuro) aparece na folha. O meio (q228–q588) é produto puro sobre fundo quieto, como a direção manda.",
+      "por_que_nao_e_10": "A semântica de cor da peça (azul = sócio em dia, cinza = atrasou) é desmentida no momento central: a carteirinha VENCIDA continua azul cheia (sf-c, q352–q384), porque no produto só o conteúdo fica cinza e o fundo mantém a cor da torcida (Carteirinha.tsx:219). Com a torcida azul, quem assiste no mudo vê 'azul' no atraso. A luz azul atrás do aparelho, que deveria apagar no carimbo, ainda deixa halo azul nas bordas em sf-c. A onda final é tímida (folha q652–q680: inclinação de poucas placas) e o herói reaceso vira ciano-claro, um pouco fora do #2E6BFF."
+    },
+    "composicao": {
+      "natureza": "execucao",
+      "texto": "Na maior parte dos quadros há um herói só, com a frase em cima e o conteúdo lido abaixo do céu escuro: rascunho (sf-b), carimbo (sf-c), aviso liberado com o resto baixando (sf-f), placa reacesa (q604–q648). A zona essencial está respeitada em sf-a, sf-c, sf-d e sf-f. O céu opaco resolve o texto sob a frase.",
+      "por_que_nao_e_10": "(1) Gancho: de q0 a q60 (0–2 s) o plano aberto mostra ~100 placas de mesmo tamanho; a placa apaga em q12 (tempos.ts), mas a ~3% da largura do quadro ela não é encontrável em 1 s no celular; o herói só fica legível em q72–q84. (2) Toque no Pix (q430–q448): o card e o botão ficam no terço de cima e ~40% do quadro embaixo é degradê vazio. (3) sf-e: a lista de passos (y 1640–1920) clara e grande compete com o QR e cai na faixa da legenda do Reels. (4) sf-d (q672): a base da placa reacesa é cortada pela placa da fileira da frente (y≈1205) e a fileira da frente desfocada ocupa ~35% do quadro com o mesmo azul."
+    }
+  },
+  "pontos_fortes": [
+    "Arco placa → vidro do celular → placa reacesa: o objeto que atravessa a peça inteira é da marca e liga gancho, produto e virada.",
+    "Rascunho na placa (sf-b): a objeção 'cobrar parceiro' vira objeto sem interface de terceiro e sem verde.",
+    "sf-f: destaque do 'Preço de sócio liberado' com o resto baixando é o melhor quadro de produto da peça; prova o argumento de receita para o sócio e para a torcida.",
+    "Torcida Guarda Anil: acabou o conflito de cor marca × torcida da r3.",
+    "Mundo 3D com DOF e névoa só no gancho: o 3D deixou de ser 'de apresentação' sem invadir as cenas de produto (H2)."
+  ],
+  "problemas": [
+    {
+      "descricao": "Gancho sem herói legível nos primeiros 2 s: a placa cinza apaga em q12, mas no plano aberto (q0–q60) é uma entre ~100 placas iguais; só fica legível em q72–q84. É o trecho que decide a retenção de 3 s.",
+      "gravidade": "media",
+      "criterio": "composicao",
+      "evidencia": "folha-peca-0-684 q0–q60 (não consigo apontar a placa cinza); legível em q72/q84; tempos.ts apaga=12",
+      "correcao": "Começar a câmera já no enquadre de q72 (placa cinza ≈ 15–18% da largura, centrada em x 540, y ≈ 1000) e subir/empurrar dali até o enquadre de q118; ou, mantendo o aberto, baixar as vizinhas a 60% de emissão no raio de 3 placas entre q12 e q30 e manter o DOF no herói desde q0. Conferir: em q24 o herói tem que ser apontável em 1 s na folha a 1/3."
+    },
+    {
+      "descricao": "Toque em 'Pagar no Pix': card e botão no terço de cima, ~40% de baixo do quadro vazio (degradê azul). Quadro desequilibrado e produto pequeno para o momento que é o gesto do sócio.",
+      "gravidade": "media",
+      "criterio": "composicao",
+      "evidencia": "folha-4b q430–q448 (botão em y ≈ 860 no 1080×1920; vazio de y ≈ 1140 a 1920)",
+      "correcao": "q430–q448: subir o enquadre para o botão 'Pagar no Pix · R$ 33,00' ficar em y ≈ 1050 (centro da zona essencial) com escala 1,1–1,15 sobre o card 'Mensalidade vencida', e deixar a página acabar no fim do card (como já se faz com `fim`), sem degradê vazio abaixo; o fundo da cena (#070A12) ocupa o resto."
+    },
+    {
+      "descricao": "A carteirinha VENCIDA fica azul cheia; na peça, azul é 'sócio em dia' e cinza é 'atrasou'. O produto só acinzenta o conteúdo (Carteirinha.tsx:219), então a tela não pode ser editada (H7), mas o entorno pode contar a perda.",
+      "gravidade": "media",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-c (q364): carteirinha azul + halo azul nas bordas x 0–60; folha-email-carimbo-compra q352–q384",
+      "correcao": "Fora da tela: de q352 (carimbo bate) a q424, levar a luz atrás do aparelho (`azulAtras`) a 0 em 8 quadros e trocar por um filete concreto #20242D na borda (a 'placa apagada' no produto); vinheta do quadro +15% no mesmo intervalo. Reacender azul só no anel do QR (q469+). Não mexer nos pixels da tela."
+    },
+    {
+      "descricao": "Lista de passos do Pix ('Toque em Copiar código Pix', 'Abra o app do seu banco…') clara e grande embaixo do QR: segundo ponto de leitura e na faixa da legenda/botões do Reels.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-e (q470) y 1620–1920; folha-4b q454–q475",
+      "correcao": "q451–q478: baixar a página abaixo do QR para 35% de brilho (o mesmo 'resto baixa' de sf-f) ou subir o enquadre até a lista ficar abaixo de y 1700 já escurecida."
+    },
+    {
+      "descricao": "Placa reacesa com a base cortada pela placa da fileira da frente e fileira da frente desfocada ocupando ~35% do quadro no mesmo azul.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-d (q672) herói y ≈ 940–1210, placa da frente começa em y ≈ 1205; folha-sistema-placa-onda q664–q680",
+      "correcao": "q652–q684: subir a câmera ~4% (ou baixar a fileira da frente) para a base do herói ficar ≥ 40 px acima da fileira da frente, e baixar a emissão da fileira da frente a 50% (ela está desfocada; não precisa de luz)."
+    },
+    {
+      "descricao": "Onda final pouco legível como gesto (poucas placas inclinam) e herói reaceso puxando para ciano-claro.",
+      "gravidade": "baixa",
+      "criterio": "direcao_de_arte",
+      "evidencia": "folha-sistema-placa-onda q652–q680; sf-d",
+      "correcao": "Aumentar o PULO da crista para ~1,5× a altura atual e limitar o brilho do herói ao mesmo matiz do #2E6BFF (subir luminância sem deslocar matiz, ex.: #4F86FF no lugar do ciano)."
+    }
+  ],
+  "riscos": [
+    "Retenção nos 3 s: o gancho visual depende de achar a placa cinza; se o aberto continuar até q60, a taxa de pulo sobe. Métrica que confirma ou derruba: retenção aos 3 s ≥ 60% (briefing) e taxa de pulo comparada com a Sócios em desempenho/registro.md.",
+    "Retenção entre 8 e 17 s (8 acontecimentos de produto): o ritmo só fecha com a voz ligada; mais uma rodada visual sem o áudio gasta horas da mesa sem reduzir esse risco. Métrica: curva de retenção média ≥ 50% sem queda abrupta entre 8 e 17 s.",
+    "Custo de oportunidade: cada rodada extra adia a peça; as correções acima são de enquadre e luz (baratas). Nenhuma exige recurso que o código atual (Remotion + R3F + postprocessing) não tenha.",
+    "Verba paga: não há aval para impulsionar; manter Reels orgânico. O que mede receita é cadastro de torcida em 7 dias e cliques no link da bio (≥ 1% do alcance), não visualização."
+  ],
+  "alcancavel_com_codigo_atual": "Sim para os dois critérios desta cadeira: todas as correções são enquadre de câmera, emissão das placas e luz fora da tela.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

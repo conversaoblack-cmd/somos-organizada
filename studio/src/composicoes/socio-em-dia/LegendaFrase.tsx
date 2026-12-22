@@ -77,9 +77,15 @@ const HALO =
  * A frase inteira nasce de uma vez, apagada (`fantasma`), e cada palavra ACENDE no tempo da voz (mesa visual r3: com a
  * frase montando palavra por palavra, as linhas ficavam tortas e pela metade). Sem blur animado (`limitacoes.md`).
  */
-const FANTASMA = 0.2;
+const FANTASMA = 0.16;
+/** mistura de duas cores #RRGGBB (o fantasma é sempre neutro; a cor do destaque só entra quando a palavra acende) */
+const misturaCor = (a: string, b: string, t: number) => {
+  const c = (h: string, i: number) => parseInt(h.slice(1 + 2 * i, 3 + 2 * i), 16);
+  return `rgb(${[0, 1, 2].map((i) => Math.round(c(a, i) + (c(b, i) - c(a, i)) * t)).join(',')})`;
+};
 const PalavraCena: React.FC<{p: Palavra; f: number; grandePx: number; fantasma: number}> = ({p, f, grandePx, fantasma}) => {
-  const k = interpolate(f, [p.de, p.de + CHEGA], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  // a 1ª palavra da peça já acesa no quadro 0 (a capa do Reels não pode abrir só com fantasma; mesa r4)
+  const k = p.de <= 6 ? 1 : interpolate(f, [p.de, p.de + CHEGA], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   const grande = p.estilo !== 'normal';
   const cor = p.estilo === 'azul' ? COR.azul : p.estilo === 'amarelo' ? COR.amarelo : p.estilo === 'caixa' ? COR.sobreAmarelo : COR.texto;
   const risco = p.riscaEm !== undefined ? interpolate(f, [p.riscaEm, p.riscaEm + 7], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}) : 0;
@@ -95,7 +101,7 @@ const PalavraCena: React.FC<{p: Palavra; f: number; grandePx: number; fantasma: 
         fontWeight: grande ? 400 : 700,
         fontSize: grande ? grandePx : NORMAL_PX,
         letterSpacing: grande ? '-0.03em' : '-0.01em',
-        color: cor,
+        color: cor === COR.texto ? cor : misturaCor(COR.texto, cor, k),
         opacity: (fantasma + (1 - fantasma) * k) * (1 - 0.25 * risco), // mesa r4: a 45% "custo" sumia na arquibancada amarela
         transform: `translateY(${(1 - k) * 6}px)`,
         backgroundColor: caixa ? `rgba(255,204,0,${k})` : undefined,

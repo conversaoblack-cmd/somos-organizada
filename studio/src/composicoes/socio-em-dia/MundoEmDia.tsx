@@ -74,7 +74,7 @@ export const MundoEmDia: React.FC<{recorte?: Recorte; quadro?: number}> = ({reco
         <directionalLight position={[0, 30, 25]} intensity={0.28} color="#E8EEFF" />
         <primitive object={alvoRefletor} />
         <spotLight position={[0, 30, 10]} target={alvoRefletor} angle={0.4} penumbra={1} decay={0} intensity={0.5 + 0.4 * gancho} color="#E8EEFF" />
-        <ArquibancadaTorcida placas={linhaDoTempo} semente={SEMENTE} apagada={PLACA_APAGADA} emissao={0.55} halo={0.14} erguida={erguida} acabamento={1} crista={cristaDe} />
+        <ArquibancadaTorcida placas={linhaDoTempo} semente={SEMENTE} apagada={PLACA_APAGADA} emissao={0.55} halo={0.14} erguida={erguida} acabamento={1} crista={cristaDe} matizFixo />
         {LAMPADAS.map((p, i) => (
           <Refletor key={i} posicao={p} intensidade={2.4} escala={5} />
         ))}
