@@ -39,11 +39,15 @@ som('pagina4', M.compraVoltaDe, -13, 'a página sobe: o preço liberado');
 som('encaixe', M.avisoVoltaDe + 2, -15, 'preço de sócio liberado');
 som('gira', P.parceira - 9, -9, 'a virada: o celular vira a placa');
 som('refletor', M.reacende, -7, 'a placa reacende: o refletor liga');
-// a onda: dezenas de cartões subindo, cada vez mais longe
-for (let k = 0; k < 18; k++) {
-  const p = k / 17;
-  som('virada', Math.round((M.ondaDe + 3 + 38 * Math.pow(p, 0.8) + 2 * random(`onda-${k}`)) * 10) / 10, -19 - 7 * p + 3 * random(`forca-${k}`), k ? undefined : 'a onda de placas (abre para os dois lados)', (k % 2 ? 1 : -1) * 0.75 * p);
-}
+// a onda: dezenas de cartões subindo, cada vez mais longe, abrindo para os dois lados
+const onda = (id, de, ganhoDb, n, quando) => {
+  for (let k = 0; k < n; k++) {
+    const p = k / (n - 1);
+    som('virada', Math.round((de + 3 + 38 * Math.pow(p, 0.8) + 2 * random(`${id}-${k}`)) * 10) / 10, ganhoDb - 7 * p + 3 * random(`forca-${id}-${k}`), k ? undefined : quando, (k % 2 ? 1 : -1) * 0.75 * p);
+  }
+};
+onda('onda', M.ondaDe, -19, 18, 'a onda de placas');
+onda('no-ar', M.noArDe, -23, 10, '"no ar.": a arquibancada acende de novo, atrás do texto');
 [0, 2, 5, 8].forEach((d, k) => som('virada', P.assinatura + 1 + d, -8 + 0.5 * k, k ? undefined : 'as 4 placas viram a marca'));
 som('impacto', P.assinatura + 27, -13, 'a marca pousa');
 som('golpe', FIM_GOLPE, -7, 'acento final, depois de "no ar."');

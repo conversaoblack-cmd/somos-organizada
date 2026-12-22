@@ -50,16 +50,22 @@ export function linhaDoTempo(c: number, l: number): EstadoPlaca[] {
   const t = cristaDe(c, l)!;
   estados.push({cor: tom, brilho: CRISTA_BRILHO * luz, de: t, virada: 5, acende: true});
   estados.push({cor: tom, brilho: DEPOIS_DA_ONDA * luz, de: t + 9, virada: 12, acende: true});
+  const u = cristaFinal(c, l)!;
+  estados.push({cor: tom, brilho: 1.6 * luz, de: u, virada: 5, acende: true});
+  estados.push({cor: tom, brilho: 1.15 * luz, de: u + 8, virada: 14, acende: true});
   return estados;
 }
 
 /** a crista da onda: nasce da placa reacesa e corre em anel (a fase é só a distância até o herói) */
-export function cristaDe(c: number, l: number): number | undefined {
+const cristaDesde = (de: number) => (c: number, l: number): number | undefined => {
   if (ehHeroi(c, l)) return undefined;
   const dx = (c - HEROI.c) * G.passo;
   const dy = (l - HEROI.l) * Math.hypot(G.patamar, G.espelho);
-  return MOMENTO.ondaDe + (Math.hypot(dx, dy) / 12) * 100;
-}
+  return de + (Math.hypot(dx, dy) / 12) * 100;
+};
+export const cristaDe = cristaDesde(MOMENTO.ondaDe);
+/** a segunda onda, no fechamento: "no ar." */
+export const cristaFinal = cristaDesde(MOMENTO.noArDe);
 
 /** o que a câmera pode ver (o resto não é desenhado): o cone do quadro 9:16 com folga para o arco da câmera */
 export function visivel(c: number, l: number) {
@@ -151,6 +157,8 @@ export function cameraNoQuadro(f: number): Camera {
   }
   const t1 = p01(f, 614, MOMENTO.abreDe + 6);
   const t2 = p01(f, MOMENTO.abreDe, PLANO.assinatura + 26);
-  const d = D_PARCEIRA + 0.25 * t1 + 1.75 * t2;
-  return naPlaca(d, -40 - 25 * t1 - 45 * t2, 0.05 * t1 + 0.31 * t2, -0.05 * t1 - 0.4 * t2);
+  // no fechamento a câmera não para: continua subindo devagar atrás do texto
+  const t3 = Math.max(0, f - PLANO.assinatura - 14) / (PLANO.fim - PLANO.assinatura);
+  const d = D_PARCEIRA + 0.25 * t1 + 1.75 * t2 + 0.7 * t3;
+  return naPlaca(d, -40 - 25 * t1 - 45 * t2, 0.05 * t1 + 0.31 * t2 + 0.03 * t3, -0.05 * t1 - 0.4 * t2 + 0.22 * t3);
 }

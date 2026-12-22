@@ -81,4 +81,6 @@ export const MOMENTO = {
   /** a onda nasce da placa reacesa em "continua" (652) */
   ondaDe: 646,
   abreDe: 632,
+  /** fechamento: em "no ar." a arquibancada acende de novo, em onda, atrás do texto */
+  noArDe: 822,
 } as const;

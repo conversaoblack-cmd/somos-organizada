@@ -407,3 +407,19 @@ embaixo, arquibancada de quadradinhos chamando atenção atrás, legenda): preci
   só na escala final (q308, q388, q450, q526); lista e botão do Pix a 30% durante a luz; resumo da compra (taxa 10%)
   a 20%; "voltam" junto com o ATIVO. Limites: ritmo ≥ 9 só com a voz ligada (as 3 cadeiras); 3D ≥ 9 pede material
   melhor nas placas (reflexo de ambiente, sombra de contato) e acima de ~9,3 um asset de multidão com licença livre.
+
+### Sócio em dia · preparo da r6 (22/12/2026)
+
+- **Ordem do dono:** todos os critérios acima de 9; voz só na prévia; sem render final antes do ok dele (`04-plano-r6.md`).
+- **Voz:** take do Lucas Z sem acelerar nem esticar (V1); só silêncios alongados. `tempos.ts` e legenda saem do take.
+- **Skills novas, com o ok do dono:** `soundexpert`, `motionboard`, `threejs-ops` (ver `PROCEDENCIA.md`).
+- **Motion blur de verdade só onde há gesto rápido** (viradas, carimbo, logo): `biblioteca/Borrao.tsx`, 7 a 15 instantes por
+  quadro com obturador centrado. As trocas de página borram dentro do vidro (uniform `rastro`). **Lição:** somar cor em
+  frações arredonda em 8 bits e o branco vira ciano; com fundo transparente, some só a forma em 15 amostras (255 / 15 =
+  17) e aplique a cor depois.
+- **Som físico, nunca melódico:** acorde e nota subindo em mudança de interface soam a som de IA. A luz é disjuntor e reator de
+  refletor (120 Hz = 2 × a rede de 60 Hz), o ATIVO é um encaixe, o varrer é ar que aperta até a chegada. Pico do sopro no
+  quadro mais rápido; contato no quadro, nunca depois.
+- **Fechamento:** estava parado por ~4 s. A câmera segue subindo e, em "no ar.", a arquibancada acende de novo em onda.
+- **Render na nuvem:** a assinatura desenhava 4 cenas 3D ao mesmo tempo e estourava o tempo. A frente da placa que já está de
+  costas não é mais desenhada, e a prévia sai em sequência de imagens por trecho (refaz só o que mudou).

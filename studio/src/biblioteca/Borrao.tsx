@@ -11,7 +11,8 @@ import {AbsoluteFill, Freeze, useCurrentFrame} from 'remotion';
 /** [primeiro quadro, último quadro, amostras (se o gesto pedir mais que o padrão; o Chrome aguenta até 16 telas 3D)] */
 export type Faixa = [number, number, number?];
 
-export const Borrao: React.FC<{faixas: Faixa[]; amostras?: number; obturador?: number; children: React.ReactNode}> = ({faixas, amostras = 7, obturador = 0.6, children}) => {
+export const Borrao: React.FC<{faixas: Faixa[]; amostras?: number; obturador?: number; /** o conteúdo tem fundo transparente: soma as frações em vez de empilhar */
+  transparente?: boolean; children: React.ReactNode}> = ({faixas, transparente = false, amostras = 7, obturador = 0.6, children}) => {
   const f = useCurrentFrame();
   const faixa = faixas.find(([a, b]) => f >= a && f <= b);
   if (!faixa) return <>{children}</>;
@@ -21,7 +22,7 @@ export const Borrao: React.FC<{faixas: Faixa[]; amostras?: number; obturador?: n
       {Array.from({length: n}, (_, i) => {
         const t = f + obturador * ((i + 0.5) / n - 0.5);
         return (
-          <AbsoluteFill key={i} style={{opacity: 1 / (i + 1)}}>
+          <AbsoluteFill key={i} style={transparente ? {opacity: 1 / n, mixBlendMode: 'plus-lighter'} : {opacity: 1 / (i + 1)}}>
             <Freeze frame={Math.min(faixa[1] + 0.49, Math.max(faixa[0], t))}>{children}</Freeze>
           </AbsoluteFill>
         );

@@ -6,7 +6,7 @@ import * as THREE from 'three';
 import {AmbienteNoite, ArquibancadaViva} from '../../biblioteca/ArquibancadaViva';
 import {Acabamento, Nevoa} from '../../biblioteca/Atmosfera3D';
 import {COR} from '../../marca/tokens';
-import {cameraNoQuadro, casaNoQuadro, CENTRO_HEROI, cristaDe, heroiNoQuadro, linhaDoTempo, PLACA_APAGADA, SEMENTE, visivel, type Camera} from './mundo';
+import {cameraNoQuadro, casaNoQuadro, CENTRO_HEROI, cristaDe, cristaFinal, heroiNoQuadro, linhaDoTempo, PLACA_APAGADA, SEMENTE, visivel, type Camera} from './mundo';
 import {MOMENTO, PLANO} from './tempos';
 
 export type Recorte = {x: number; y: number; w: number; h: number};
@@ -72,7 +72,7 @@ export const MundoEmDia: React.FC<{recorte?: Recorte}> = ({recorte}) => {
         <primitive object={alvo} />
         <spotLight position={[FOCO[0] - 0.7, FOCO[1] + 3.2, FOCO[2] + 2.6]} target={alvo} angle={0.13} penumbra={1} decay={0} intensity={2.2 * foco} color="#E8EEFF" />
         <pointLight position={[FOCO[0], FOCO[1] - 0.05, FOCO[2] + 0.45]} intensity={1.5 * luzHeroi} distance={3.2} decay={1.6} color={COR.azul} />
-        <ArquibancadaViva placas={linhaDoTempo} semente={SEMENTE} apagada={PLACA_APAGADA} emissao={0.52} halo={0.16} heroi={heroi} crista={cristaDe} casa={casa} visivel={visivel} />
+        <ArquibancadaViva placas={linhaDoTempo} semente={SEMENTE} apagada={PLACA_APAGADA} emissao={0.52} halo={0.16} heroi={heroi} crista={frame < PLANO.assinatura + 40 ? cristaDe : cristaFinal} casa={casa} visivel={visivel} />
         {atmosfera > 0 ? <Nevoa camadas={CAMADAS_NEVOA} forca={0.2 * atmosfera} quadro={frame} cor="#5F86E6" /> : null}
         <Acabamento foco={FOCO} faixa={0.5} bokeh={bokeh} bloom={0.6} />
       </ThreeCanvas>
