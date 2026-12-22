@@ -40,7 +40,7 @@ export const GEOMETRIA_TORCIDA: GeometriaTorcida = {
   anelDeCima: 13,
 };
 
-const CARTAO = {w: 0.38, h: 0.56, e: 0.018, raio: 0.02};
+export const CARTAO = {w: 0.38, h: 0.56, e: 0.018, raio: 0.02};
 /** faixa de circulação: patamar mais fundo + mureta do anel de cima */
 const CIRC = {fundo: 1.6, mureta: 1.0};
 
@@ -62,11 +62,8 @@ export function centroDoCartao(c: number, l: number, g: GeometriaTorcida = GEOME
   return new THREE.Vector3(xDaColuna(c, g), p.y + 1.45, p.z - g.patamar * 0.45);
 }
 
-/** `chanfro` > 0: a borda chanfrada (pega a luz de cima na quina) sem mudar o tamanho do cartão */
-function geometriaCartao(chanfro = 0) {
-  const {raio: r} = CARTAO;
-  const w = CARTAO.w - 2 * chanfro;
-  const h = CARTAO.h - 2 * chanfro;
+export function geometriaCartao() {
+  const {w, h, raio: r} = CARTAO;
   const s = new THREE.Shape();
   s.moveTo(-w / 2 + r, -h / 2);
   s.lineTo(w / 2 - r, -h / 2);
@@ -77,15 +74,13 @@ function geometriaCartao(chanfro = 0) {
   s.quadraticCurveTo(-w / 2, h / 2, -w / 2, h / 2 - r);
   s.lineTo(-w / 2, -h / 2 + r);
   s.quadraticCurveTo(-w / 2, -h / 2, -w / 2 + r, -h / 2);
-  const g = chanfro > 0
-    ? new THREE.ExtrudeGeometry(s, {depth: CARTAO.e - 2 * chanfro, bevelEnabled: true, bevelThickness: chanfro, bevelSize: chanfro, bevelSegments: 2, curveSegments: 3})
-    : new THREE.ExtrudeGeometry(s, {depth: CARTAO.e, bevelEnabled: false, curveSegments: 3});
-  g.translate(0, 0, chanfro > 0 ? -(CARTAO.e - 2 * chanfro) / 2 : -CARTAO.e / 2);
+  const g = new THREE.ExtrudeGeometry(s, {depth: CARTAO.e, bevelEnabled: false, curveSegments: 3});
+  g.translate(0, 0, -CARTAO.e / 2);
   return g;
 }
 
 /** Textura de brilho radial (halo), gerada em canvas. */
-function texturaHalo() {
+export function texturaHalo() {
   const cv = document.createElement('canvas');
   cv.width = cv.height = 64;
   const ctx = cv.getContext('2d')!;
@@ -183,64 +178,34 @@ export type ArquibancadaTorcidaProps = {
    */
   erguida?: (coluna: number, linha: number) => number | undefined;
   geometria?: GeometriaTorcida;
-  /**
-   * Acabamento de objeto (0 = o cartão chapado da Sócios): borda chanfrada que pega a luz e a luz própria mais forte em
-   * cima que embaixo (o refletor vem de cima). 1 = cheio.
-   */
-  acabamento?: number;
-  /**
-   * Quadro em que a crista de uma onda passa por este cartão (undefined = nenhuma): o torcedor ergue o cartão um palmo e
-   * inclina para a luz, e volta (`PULO` quadros). A onda lê como movimento, não só como cor.
-   */
-  crista?: (coluna: number, linha: number) => number | undefined;
-  /**
-   * Brilho acima de 1 sem mudar o matiz: mistura com o azul claro da marca em vez de multiplicar (×3 satura o azul em 1 e o verde
-   * sobe: #2E6BFF virava ciano). O "mais luz" fica com o halo e o bloom. Padrão desligado (peças já publicadas).
-   */
-  matizFixo?: boolean;
 };
-
-/** o azul da marca clareado (#8FB0FF, matiz 222°, saturação cheia): clarear com branco acinzentava a placa herói */
-const AZUL_CLARO = new THREE.Color().setRGB(0.561, 0.69, 1); // #8FB0FF em sRGB (setRGB não converte): clareia sem acinzentar
-
-/** quadros do pulo de um cartão quando a crista passa */
-export const PULO = 16;
 
 /** quadros que um torcedor leva para erguer o cartão */
 export const ERGUER = 9;
 
-export const ArquibancadaTorcida: React.FC<ArquibancadaTorcidaProps> = ({placas, semente, apagada, emissao, halo = 0, erguida, geometria = GEOMETRIA_TORCIDA, acabamento = 0, crista, matizFixo = false}) => {
+export const ArquibancadaTorcida: React.FC<ArquibancadaTorcidaProps> = ({placas, semente, apagada, emissao, halo = 0, erguida, geometria = GEOMETRIA_TORCIDA}) => {
   const g = geometria;
   const frame = useCurrentFrame();
   const cartoesRef = useRef<THREE.InstancedMesh>(null);
   const halosRef = useRef<THREE.InstancedMesh>(null);
   const {invalidate} = useThree();
-  const geo = useMemo(() => geometriaCartao(acabamento > 0 ? 0.0035 : 0), [acabamento]);
+  const geo = useMemo(() => geometriaCartao(), []);
   const texHalo = useMemo(() => texturaHalo(), []);
   const uEmissao = useMemo(() => ({value: emissao}), []); // eslint-disable-line react-hooks/exhaustive-deps
-  const uAcabamento = useMemo(() => ({value: acabamento}), []); // eslint-disable-line react-hooks/exhaustive-deps
-  uAcabamento.value = acabamento;
   const material = useMemo(() => {
     const m = new THREE.MeshStandardMaterial({color: '#FFFFFF', roughness: 0.6, metalness: 0, side: THREE.DoubleSide});
     m.onBeforeCompile = (shader) => {
       shader.uniforms.uEmissao = uEmissao;
-      shader.uniforms.uAcabamento = uAcabamento;
-      shader.vertexShader = shader.vertexShader
-        .replace('#include <common>', '#include <common>\nvarying float vAltura;')
-        .replace('#include <begin_vertex>', '#include <begin_vertex>\nvAltura = position.y;');
       shader.fragmentShader = shader.fragmentShader
-        .replace('#include <common>', '#include <common>\nuniform float uEmissao;\nuniform float uAcabamento;\nvarying float vAltura;')
-        .replace(
-          '#include <emissivemap_fragment>',
-          '#include <emissivemap_fragment>\n#ifdef USE_COLOR\n totalEmissiveRadiance += vColor.rgb * uEmissao * mix(1.0, mix(0.7, 1.16, smoothstep(-0.28, 0.28, vAltura)), uAcabamento);\n#endif',
-        );
+        .replace('#include <common>', '#include <common>\nuniform float uEmissao;')
+        .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n#ifdef USE_COLOR\n totalEmissiveRadiance += vColor.rgb * uEmissao;\n#endif');
     };
     return m;
-  }, [uEmissao, uAcabamento]);
+  }, [uEmissao]);
   const corApagada = useMemo(() => new THREE.Color(apagada), [apagada]);
 
   const dados = useMemo(() => {
-    const out: {pos: THREE.Vector3; rot: THREE.Euler; estados: EstadoPlaca[]; ergue?: number; crista?: number}[] = [];
+    const out: {pos: THREE.Vector3; rot: THREE.Euler; estados: EstadoPlaca[]; ergue?: number}[] = [];
     for (let l = 0; l < g.linhas; l++)
       for (let c = 0; c < g.colunas; c++) {
         if (g.corredores.includes(c)) continue;
@@ -248,10 +213,10 @@ export const ArquibancadaTorcida: React.FC<ArquibancadaTorcidaProps> = ({placas,
         const pos = centroDoCartao(c, l, g).add(new THREE.Vector3(r('x') * 0.05, r('y') * 0.08, r('z') * 0.06));
         // gente segurando nunca alinha perfeito: ±4° em X (inclina para trás/frente) e ±4,5° em Z (torto)
         const rot = new THREE.Euler(-0.16 + r('rx') * 0.07, r('ry') * 0.06, r('rz') * 0.08);
-        out.push({pos, rot, estados: [...placas(c, l)].sort((a, b) => a.de - b.de), ergue: erguida?.(c, l), crista: crista?.(c, l)});
+        out.push({pos, rot, estados: [...placas(c, l)].sort((a, b) => a.de - b.de), ergue: erguida?.(c, l)});
       }
     return out;
-  }, [g, placas, semente, erguida, crista]);
+  }, [g, placas, semente, erguida]);
   const n = dados.length;
 
   useLayoutEffect(() => {
@@ -279,31 +244,21 @@ export const ArquibancadaTorcida: React.FC<ArquibancadaTorcidaProps> = ({placas,
       if (deDentro && atual) cor.copy(anterior).lerp(new THREE.Color(atual.cor), e);
       else if (atual && frente) cor.set(atual.cor);
       else cor.copy(atual ? anterior : corApagada);
-      const bAntes = antes?.brilho ?? 1;
-      const bAtual = atual?.brilho ?? 1;
-      const brilho = deDentro ? bAntes + (bAtual - bAntes) * e : atual && frente ? bAtual : bAntes;
-      // mais luz na mesma cor (cena sem tone mapping: o azul satura no canal azul e clareia sem virar cinza) + halo
-      // a mistura em sRGB (em linear o branco puxa o azul para lavanda: #2E6BFF→#94A8FC, matiz 228°)
-      if (matizFixo && brilho > 1) cor.convertLinearToSRGB().lerp(AZUL_CLARO, Math.min(0.8, (brilho - 1) * 0.4)).convertSRGBToLinear();
-      else if (brilho !== 1) cor.multiplyScalar(brilho);
       // erguer: baixo (−0,95 m, deitado 70° para a frente, 60% do tamanho) → erguido, passando 4% do ponto e voltando
       const pe = d.ergue === undefined ? 1 : Math.min(1, Math.max(0, (frame - d.ergue) / ERGUER));
       const sobe = pe >= 1 ? 1 : pe < 0.75 ? 1.04 * ENTRADA(pe / 0.75) : 1.04 - 0.04 * ((pe - 0.75) / 0.25);
-      // pulo da crista: sobe um palmo e inclina para a luz (seno: sai e volta sem tranco)
-      const pp = d.crista === undefined ? -1 : (frame - d.crista) / PULO;
-      const pulo = pp > 0 && pp < 1 ? Math.sin(Math.PI * pp) : 0;
       tmp.position.copy(d.pos);
-      tmp.position.y -= 0.95 * (1 - sobe) - 0.26 * pulo;
-      tmp.position.z += 0.25 * (1 - sobe) + 0.06 * pulo;
-      tmp.rotation.set(d.rot.x + ang - 1.22 * (1 - Math.min(1, sobe)) - 0.3 * pulo, d.rot.y, d.rot.z);
+      tmp.position.y -= 0.95 * (1 - sobe);
+      tmp.position.z += 0.25 * (1 - sobe);
+      tmp.rotation.set(d.rot.x + ang - 1.22 * (1 - Math.min(1, sobe)), d.rot.y, d.rot.z);
       tmp.scale.setScalar(pe <= 0 ? 0.0001 : 0.6 + 0.4 * Math.min(1, sobe));
       tmp.updateMatrix();
       m.setMatrixAt(i, tmp.matrix);
       m.setColorAt(i, cor);
       // halo só atrás de cartão aceso (o verso apagado não brilha)
       const acesa = !!atual && frente;
-      const forca = acesa ? (deDentro ? e : 1) * halo * Math.max(0, 1 + (brilho - 1) * 2) : 0;
-      tmp.position.set(d.pos.x, d.pos.y + 0.26 * pulo, d.pos.z - 0.05);
+      const forca = acesa ? (deDentro ? e : 1) * halo : 0;
+      tmp.position.set(d.pos.x, d.pos.y, d.pos.z - 0.05);
       tmp.rotation.set(0, 0, 0);
       tmp.scale.setScalar(forca > 0 ? 1.15 : 0.0001);
       tmp.updateMatrix();
@@ -315,7 +270,7 @@ export const ArquibancadaTorcida: React.FC<ArquibancadaTorcidaProps> = ({placas,
     h.instanceMatrix.needsUpdate = true;
     if (h.instanceColor) h.instanceColor.needsUpdate = true;
     invalidate();
-  }, [frame, dados, n, corApagada, emissao, halo, uEmissao, invalidate, matizFixo]);
+  }, [frame, dados, n, corApagada, emissao, halo, uEmissao, invalidate]);
 
   return (
     <group>

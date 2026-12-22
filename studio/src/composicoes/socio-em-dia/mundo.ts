@@ -1,7 +1,6 @@
 import {interpolate, random} from 'remotion';
 import type {EstadoPlaca} from '../../biblioteca/Arquibancada3D';
 import {centroDoCartao, GEOMETRIA_TORCIDA} from '../../biblioteca/ArquibancadaTorcida';
-import {FIRME} from '../../lib/movimento';
 import {COR} from '../../marca/tokens';
 import {MOMENTO, PLANO} from './tempos';
 
@@ -21,110 +20,137 @@ export const CENTRO_HEROI = centroDoCartao(HEROI.c, HEROI.l).add({x: rh('x') * 0
 
 const ehHeroi = (c: number, l: number) => c === HEROI.c && l === HEROI.l;
 
-/** três tons do azul da marca (±4% de luz), sorteados: torcida de verdade não segura placas idênticas sob a mesma luz */
+/** tons do azul da marca (±4% de luz), sorteados: torcida de verdade não segura placas idênticas sob a mesma luz */
 const TONS = [COR.azul, '#2A63EE', '#3573FF'];
-/**
- * a crista da onda: o azul da marca MAIS aceso, sem perder a cor (mesa r1: #A9C2FF saía cinza-lavanda na luz da cena,
- * e cinza nesta peça é a cor de quem atrasou)
- */
-const CRISTA_BRILHO = 1.3;
-/** a placa herói ao reacender: mais luz que todas, até o fim do plano (mesa r2: ela é o herói do quadro aberto) */
-const REACESA_BRILHO = 3.0;
-/** no fim, antes da onda, as vizinhas baixam (a crista precisa de para onde subir); a onda deixa a torcida mais acesa */
-const ANTES_DA_ONDA = 0.4;
-const DEPOIS_DA_ONDA = 0.72;
-/**
- * a luz vem de cima e de trás: as fileiras da FRENTE da placa herói ficam mais escuras (mesa r2: a placa da frente,
- * nítida e clara, competia com a placa cinza no gancho)
- */
-export const luzDaFileira = (l: number) => (l >= HEROI.l ? 1 : 0.15 + 0.6 * Math.pow(l / HEROI.l, 4));
+const CRISTA_BRILHO = 1.35;
+/** a placa reacesa fica no azul da marca; o "mais luz" vem da luz própria (fio na borda, núcleo, halo), nunca de clarear a cor */
+const REACESA_BRILHO = 1.12;
+const ANTES_DA_ONDA = 0.42;
+const DEPOIS_DA_ONDA = 0.8;
+/** as fileiras da FRENTE do herói ficam mais escuras (a luz vem de cima e de trás) */
+export const luzDaFileira = (l: number) => (l >= HEROI.l ? 1 : 0.2 + 0.55 * Math.pow(l / HEROI.l, 4));
 
 export function linhaDoTempo(c: number, l: number): EstadoPlaca[] {
   const tom = TONS[Math.floor(random(`${SEMENTE}-tom-${c}-${l}`) * TONS.length)];
   const luz = luzDaFileira(l);
   const estados: EstadoPlaca[] = [{cor: tom, brilho: luz, de: -200, virada: 1, acende: true}];
   if (ehHeroi(c, l)) {
-    estados.push({cor: PLACA_APAGADA, de: MOMENTO.apaga, virada: 14, acende: true});
-    // o celular vira ESTA placa já azul (a tela foi ao azul dela); em 606 ela reacende com mais luz que todas e fica
-    estados.push({cor: COR.azul, de: MOMENTO.telaApagaDe, virada: 1, acende: true});
+    // a luz FALHA antes de morrer (antecipação): cai, volta fraca e apaga
+    estados.push({cor: COR.azul, brilho: 0.3, de: MOMENTO.apaga, virada: 2, acende: true});
+    estados.push({cor: COR.azul, brilho: 0.78, de: MOMENTO.apaga + 3, virada: 2, acende: true});
+    estados.push({cor: PLACA_APAGADA, de: MOMENTO.apaga + 6, virada: 9, acende: true});
+    estados.push({cor: COR.azul, brilho: 0.5, de: PLANO.parceira - 4, virada: 1, acende: true});
     estados.push({cor: COR.azul, brilho: REACESA_BRILHO, de: MOMENTO.reacende, virada: 8, acende: true});
     return estados;
   }
-  // gancho: as vizinhas imediatas baixam quando o herói apaga (o olho acha a placa cinza em 1 s; mesa r4)
+  // gancho: quem está em volta sente a falta de luz (o olho acha a placa cinza em 1 s; mesa r4)
   const raio = Math.hypot(c - HEROI.c, (l - HEROI.l) * 1.4);
-  if (raio <= 2.6) estados.push({cor: tom, brilho: (0.72 + 0.08 * raio) * luz, de: MOMENTO.apaga, virada: 20, acende: true});
-  estados.push({cor: tom, brilho: ANTES_DA_ONDA * luz, de: MOMENTO.telaApagaDe - 2, virada: 1, acende: true});
+  if (raio <= 2.6) estados.push({cor: tom, brilho: (0.7 + 0.08 * raio) * luz, de: MOMENTO.apaga + 6, virada: 18, acende: true});
+  estados.push({cor: tom, brilho: ANTES_DA_ONDA * luz, de: PLANO.parceira - 6, virada: 1, acende: true});
   const t = cristaDe(c, l)!;
-  estados.push({cor: tom, brilho: CRISTA_BRILHO * luz, de: t, virada: 4, acende: true});
-  estados.push({cor: tom, brilho: DEPOIS_DA_ONDA * luz, de: t + 9, virada: 10, acende: true});
+  estados.push({cor: tom, brilho: CRISTA_BRILHO * luz, de: t, virada: 5, acende: true});
+  estados.push({cor: tom, brilho: DEPOIS_DA_ONDA * luz, de: t + 9, virada: 12, acende: true});
   return estados;
 }
 
-/**
- * O quadro em que a crista passa pela placa (c, l): a onda NASCE da placa reacesa e corre em anel, devagar o bastante para
- * o anel caber no quadro (mesa r2). Sem variação por placa (mesa r4: a fase é só a distância até o herói; o anel fica coeso).
- */
+/** a crista da onda: nasce da placa reacesa e corre em anel (a fase é só a distância até o herói) */
 export function cristaDe(c: number, l: number): number | undefined {
   if (ehHeroi(c, l)) return undefined;
   const dx = (c - HEROI.c) * G.passo;
   const dy = (l - HEROI.l) * Math.hypot(G.patamar, G.espelho);
-  const dist = Math.hypot(dx, dy);
-  return MOMENTO.ondaDe + 2 + (dist / 12) * MOMENTO.ondaEspalha;
+  return MOMENTO.ondaDe + (Math.hypot(dx, dy) / 12) * 100;
 }
 
-/** Todas já erguidas (a torcida está de pé desde o 1º quadro). */
-export const erguida = () => -200;
+/** o que a câmera pode ver (o resto não é desenhado): o cone do quadro 9:16 com folga para o arco da câmera */
+export function visivel(c: number, l: number) {
+  const dist = 5.2 + (l - HEROI.l) * G.patamar + (l >= G.anelDeCima ? 1.6 : 0);
+  return dist > 0.4 && Math.abs(c - HEROI.c) * G.passo <= 0.24 * dist + 0.35 * Math.max(0, dist - 4) + 1.1;
+}
+
+const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
+const suave = (t: number) => t * t * (3 - 2 * t);
+const p01 = (f: number, de: number, ate: number, ease: (t: number) => number = suave) => ease(interpolate(f, [de, ate], [0, 1], clamp));
+
+/** a virada da marca em duas metades: a parte de baixo vem para a frente e sobe (negativo), acelera até o perfil e assenta */
+export const GIRO_SAI = (t: number) => t * t * (1.7 * t - 0.7); // recua ~4° antes de ir (antecipação)
+export const GIRO_CHEGA = (t: number) => {
+  const c = 1.15; // passa ~3% do ponto e assenta (papel firme)
+  return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2);
+};
+
+/** o herói em cada quadro (o que a `ArquibancadaViva` desenha) */
+export function heroiNoQuadro(f: number) {
+  const base = {c: HEROI.c, l: HEROI.l};
+  if (f < PLANO.lembrete + 20) {
+    return {
+      ...base,
+      giro: (-Math.PI / 2) * GIRO_SAI(interpolate(f, [MOMENTO.viraDe, PLANO.lembrete], [0, 1], clamp)),
+      aprumo: p01(f, 88, 124),
+      // acesa como as outras no 1º quadro (um pouco mais), falha duas vezes e morre
+      luz: interpolate(f, [MOMENTO.apaga, MOMENTO.apaga + 2, MOMENTO.apaga + 5, MOMENTO.apaga + 13], [0.85, 0.2, 0.6, 0], clamp),
+      visivel: f < PLANO.lembrete,
+    };
+  }
+  // a virada de volta: de perfil em `parceira`, abre de frente e a luz vem junto; depois respira
+  const luz = p01(f, MOMENTO.reacende, MOMENTO.reacende + 7) * (1 + 0.5 * (1 - p01(f, MOMENTO.reacende + 7, MOMENTO.reacende + 24)));
+  return {
+    ...base,
+    giro: (Math.PI / 2) * (1 - GIRO_CHEGA(interpolate(f, [PLANO.parceira, MOMENTO.viraPlacaAte], [0, 1], clamp))),
+    aprumo: 1 - 0.75 * p01(f, 622, 660),
+    luz: luz * (1 + 0.06 * Math.sin((f - MOMENTO.reacende) / 9)),
+    visivel: f >= PLANO.parceira,
+  };
+}
+
+/** a luz da casa (tudo menos o herói): baixa quando a placa vira o rascunho, some na virada e volta com a placa reacesa */
+export function casaNoQuadro(f: number) {
+  if (f < PLANO.sistema) return 1 - 0.8 * p01(f, 112, 138) - 0.2 * p01(f, MOMENTO.viraDe, PLANO.lembrete - 1);
+  return p01(f, PLANO.parceira, MOMENTO.reacende + 16);
+}
 
 export type Camera = {posicao: [number, number, number]; alvo: [number, number, number]; fov: number};
-const mix3 = (a: number[], b: number[], t: number) => a.map((v, i) => v + (b[i] - v) * t) as [number, number, number];
-const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 
-/** fim do gancho: a câmera para com a placa herói a ~700 px de largura, centro em (540, 1080): ali ela vira o rascunho */
-export const D_RASCUNHO = 1.29;
-export const PLACA_RASCUNHO_ACIMA = -120;
-/** o retângulo da placa no quadro nesse instante (cartão 0,38 × 0,56 m; fov 44°) */
-export const PLACA_RASCUNHO = (() => {
-  const pxPorM = 1920 / (2 * D_RASCUNHO * Math.tan((22 * Math.PI) / 180));
-  const w = 0.38 * pxPorM;
-  const h = 0.56 * pxPorM;
-  return {x: 540 - w / 2, y: 960 - PLACA_RASCUNHO_ACIMA - h / 2, w, h, raio: 0.02 * pxPorM};
-})();
-
-/** a câmera olhando a placa herói de frente, a `d` unidades, com a placa `acima` px acima do centro do quadro */
-function naPlaca(d: number, acima = 0, fov = 44, eleva = 0.08): Camera {
+/** a câmera a `d` da placa herói, com a placa `acima` px acima do centro, `eleva` (sobe com a distância) e `giro` (arco em Y, rad) */
+function naPlaca(d: number, acima: number, eleva: number, giro: number): Camera {
+  const fov = 44;
   const h = CENTRO_HEROI;
   const desce = (acima / 960) * Math.tan((fov / 2) * (Math.PI / 180)) * d;
-  return {posicao: [h.x, h.y + eleva * d - desce, h.z + d], alvo: [h.x, h.y - desce, h.z], fov};
+  return {
+    posicao: [h.x + Math.sin(giro) * d, h.y + eleva * d - desce, h.z + Math.cos(giro) * d],
+    alvo: [h.x, h.y - desce, h.z],
+    fov,
+  };
 }
+const FOV_K = 1920 / (2 * Math.tan((22 * Math.PI) / 180));
+/** a distância da câmera à placa no rascunho: continua entrando devagar enquanto alguém escreve */
+const dRascunho = (f: number) => interpolate(f, [PLANO.dor, PLANO.lembrete], [1.32, 1.22], clamp);
+export const PLACA_ACIMA = -120;
+/** o retângulo da placa no quadro (de frente), para o texto do rascunho andar colado nela */
+export function placaNoQuadro(f: number) {
+  const k = FOV_K / dRascunho(f);
+  return {x: 540, y: 960 - PLACA_ACIMA, w: 0.38 * k, h: 0.56 * k};
+}
+/** o herói no 1º quadro da "parceira": o celular chega a este tamanho e lugar */
+const D_PARCEIRA = 2.8;
+export const PLACA_PARCEIRA = {x: 540, y: 1000, largura: (0.38 * FOV_K) / D_PARCEIRA};
 
 /**
- * Gancho (0–128): abre largo e sobe (corrente ↑), já andando no 1º quadro; em "Quem da sua diretoria" empurra até a
- * placa cinza (≈ 30% da largura); na pausa, entra nela (Z) até a placa encher o quadro (o corte para o rascunho).
- * Parceira (600–684): começa perto da placa reacesa (onde o celular virou ela) e abre, subindo, enquanto a onda passa.
+ * Gancho (0–128): um movimento só. A câmera entra em ARCO (de lado e de cima para a frente da placa): as fileiras deslizam
+ * umas sobre as outras (paralaxe) e a placa cinza cresce por igual (distância em log). Parceira (601–689): parte da placa
+ * reacesa, segura, e abre em arco para o outro lado subindo, enquanto a onda corre.
  */
 export function cameraNoQuadro(f: number): Camera {
-  if (f < PLANO.dor + 8) {
-    // mesa r4: o herói achável em 1 s (a placa já com ~200 px no 1º quadro, não 120 px entre 150 placas) e UM empurrão só
-    // até dentro dela, sem troca de curva (o salto q124→128). Distância interpolada em log: a escala cresce por igual.
-    const ld = Math.log;
-    const d = Math.exp(
-      interpolate(f, [0, 60, PLANO.dor], [ld(4.6), ld(4.0), ld(D_RASCUNHO)], {
-        ...clamp,
-        easing: (t) => t * t * (3 - 2 * t),
-      }),
-    );
-    // sobe devagar (corrente ↑): a placa de y ≈ 1170 até o lugar do rascunho (y 1080)
-    const acima = interpolate(f, [0, 60, PLANO.dor], [-210, -150, PLACA_RASCUNHO_ACIMA], clamp);
-    return naPlaca(d, acima);
+  if (f < PLANO.sistema) {
+    if (f >= PLANO.dor) return naPlaca(dRascunho(f), PLACA_ACIMA, 0, 0);
+    const t = suave(interpolate(f, [-14, PLANO.dor + 4], [0, 1], clamp));
+    const t0 = suave(14 / (PLANO.dor + 18));
+    const t1 = suave((PLANO.dor + 14) / (PLANO.dor + 18));
+    const e = (t - t0) / (t1 - t0);
+    const d = Math.exp(Math.log(4.9) + (Math.log(dRascunho(PLANO.dor)) - Math.log(4.9)) * e);
+    return naPlaca(d, -225 + (PLACA_ACIMA + 225) * e, 0.3 * (1 - e), 0.5 * (1 - e));
   }
-  // parceira: segura PERTO da placa reacesa (a onda nasce dela no quadro) até "parceira" (646); só então abre, pouco: a
-  // placa fica com ≥ 210 px no meio de ~5 fileiras (mesa r3: aberta demais, a placa herói sumia em 135 px)
-  const perto = naPlaca(2.8, -40);
-  // mesa r4: a câmera olha mais de cima ao abrir (a fileira da frente deixava a base do herói coberta)
-  const segura = naPlaca(3.3, -55, 44, 0.18);
-  const aberto = naPlaca(4.3, -90, 44, 0.36);
-  const t1 = FIRME(interpolate(f, [MOMENTO.reacende + 4, MOMENTO.abreDe], [0, 1], clamp));
-  const a = {posicao: mix3(perto.posicao, segura.posicao, t1), alvo: mix3(perto.alvo, segura.alvo, t1)};
-  const t2 = FIRME(interpolate(f, [MOMENTO.abreDe, PLANO.assinatura], [0, 1], clamp));
-  return {posicao: mix3(a.posicao, aberto.posicao, t2), alvo: mix3(a.alvo, aberto.alvo, t2), fov: 44};
+  const t1 = p01(f, 614, MOMENTO.abreDe + 6);
+  const t2 = p01(f, MOMENTO.abreDe, PLANO.assinatura + 26);
+  const d = D_PARCEIRA + 0.25 * t1 + 1.75 * t2;
+  return naPlaca(d, -40 - 25 * t1 - 45 * t2, 0.05 * t1 + 0.31 * t2, -0.05 * t1 - 0.4 * t2);
 }

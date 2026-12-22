@@ -1,83 +1,59 @@
+import {Audio} from '@remotion/media';
 import React, {useMemo} from 'react';
-import {AbsoluteFill, interpolate, useCurrentFrame} from 'remotion';
-import {COR} from '../../marca/tokens';
+import {AbsoluteFill, staticFile, useCurrentFrame} from 'remotion';
+import {COR, MARCA} from '../../marca/tokens';
+import {AssinaturaA, duracaoAssinatura} from '../socios/AssinaturaA';
+import {Fechamento} from './Fechamento';
 import {FRASES} from './frases';
 import {LegendaFrase, montarFrases} from './LegendaFrase';
 import {MundoEmDia} from './MundoEmDia';
-import {AZUL_PLACA, CelularEmDia, PLACA_NO_QUADRO, vidroNoQuadro} from './Produto';
+import {CelularEmDia} from './Produto';
 import {Rascunho} from './Rascunho';
 import {MOMENTO, PLANO} from './tempos';
 
 /**
- * SÓCIO EM DIA (2026-12-21/22): "a placa que apaga e reacende sozinha" (`campanhas/2026-12-21-socio-em-dia/02-direcao-de-arte.md`).
- * 1080×1920, 30 fps. Tempos PROVISÓRIOS até a voz (`tempos.ts`). Determinístico: tudo é função do quadro.
+ * SÓCIO EM DIA: "a placa que apaga e reacende sozinha" (`campanhas/2026-12-21-socio-em-dia/02-direcao-de-arte.md`).
+ * 1080×1920, 30 fps, no tempo da voz (`tempos.ts`). Quatro blocos e um gesto só, a VIRADA: a placa vira celular, o celular vira
+ * placa, e a arquibancada inteira vira a marca. Determinístico: tudo é função do quadro.
  */
+const SEMENTE = 'emdia-assina';
+const VIRADA = 12;
+const VAO = 30;
+const RAIO = 44;
+const FECHA = PLANO.assinatura + duracaoAssinatura(SEMENTE, VIRADA) - 1;
+
 export const SocioEmDia: React.FC = () => {
   const f = useCurrentFrame();
   const frases = useMemo(() => montarFrases(FRASES), []);
-  let cena: React.ReactNode = null;
-  const c = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
-  if (f < PLANO.dor) cena = <MundoEmDia />;
-  else if (f < PLANO.lembrete + 10) {
-    // a câmera chegou NA placa: a arquibancada baixa em volta (fica em silhueta) e a placa é o rascunho; no fim, a placa
-    // vira o vidro e o celular aparece por baixo
-    const celular = interpolate(f, [PLANO.lembrete - 10, PLANO.lembrete + 4], [0, 1], c);
+  let cena: React.ReactNode;
+  if (f < PLANO.lembrete)
     cena = (
       <>
-        {f < MOMENTO.morphAte ? <MundoEmDia quadro={PLANO.dor} /> : null}
-        <Rascunho />
-        {celular > 0 ? <CelularEmDia quadro={Math.max(f, PLANO.lembrete)} opacidade={celular} /> : null}
+        <MundoEmDia />
+        {f >= MOMENTO.digitaDe - 6 ? <Rascunho /> : null}
       </>
     );
-  } else if (f < MOMENTO.telaApagaDe) cena = <CelularEmDia />;
-  else if (f < MOMENTO.reacende + 4) {
-    // o celular (tela já no azul da placa) VIRA a placa: o vidro muda de proporção e de canto até o retângulo da placa
-    // herói no mundo, o aparelho some por trás dele e o mundo entra por baixo; a placa reacende em 606 (mesa r2: sem
-    // dissolver, a mesma forma do começo ao fim)
-    const fundo = 1 - interpolate(f, [MOMENTO.telaApagaDe, MOMENTO.viraPlaca], [0, 1], c);
-    const corpo = 1 - interpolate(f, [MOMENTO.telaApagaAte, MOMENTO.viraPlaca], [0, 1], c);
+  else if (f < PLANO.parceira) cena = <CelularEmDia />;
+  else if (f < PLANO.assinatura) cena = <MundoEmDia />;
+  else if (f < FECHA)
     cena = (
-      <>
-        <MundoEmDia quadro={Math.max(f, PLANO.parceira)} />
-        <CelularEmDia quadro={Math.min(f, MOMENTO.viraPlaca)} opacidade={corpo} fundo={fundo} />
-        <VidroViraPlaca />
-      </>
+      <AssinaturaA
+        inicio={PLANO.assinatura}
+        semente={SEMENTE}
+        virada={VIRADA}
+        vao={VAO}
+        raio={RAIO}
+        vaoFinal
+        frente={(q) => <MundoEmDia recorte={q} />}
+        verso={(_, i) => <AbsoluteFill style={{backgroundColor: MARCA.grade[i]}} />}
+      />
     );
-  } else if (f < PLANO.assinatura) cena = <MundoEmDia />;
+  else cena = <Fechamento inicio={FECHA} vao={VAO} raio={RAIO} linkEntra={796} pouso={862} />;
   return (
     <AbsoluteFill style={{backgroundColor: COR.fundo}}>
+      <Audio src={staticFile('audio/socio-em-dia/voz.wav')} />
       {cena}
       <LegendaFrase frases={frases} />
     </AbsoluteFill>
-  );
-};
-
-/** o vidro (no azul da placa) vira o retângulo da placa herói: proporção, canto e lugar; some quando a placa está embaixo */
-const VidroViraPlaca: React.FC = () => {
-  const f = useCurrentFrame();
-  const c = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
-  const de = MOMENTO.telaApagaAte - 2;
-  if (f < de) return null;
-  const v = vidroNoQuadro(Math.min(f, MOMENTO.viraPlaca));
-  const P = PLACA_NO_QUADRO;
-  const placa = {x: P.x - P.largura / 2, y: P.y - P.altura / 2, w: P.largura, h: P.altura, raio: 17};
-  const t = interpolate(f, [de, MOMENTO.viraPlaca + 2], [0, 1], c);
-  const m = t * t * (3 - 2 * t);
-  const r = (k: 'x' | 'y' | 'w' | 'h' | 'raio') => v[k] + (placa[k] - v[k]) * m;
-  const some = 1 - interpolate(f, [MOMENTO.viraPlaca + 2, MOMENTO.reacende + 2], [0, 1], c);
-  const [cr, cg, cb] = AZUL_PLACA.map((x) => Math.round(x * 255));
-  return (
-    <div
-      style={{
-        position: 'absolute',
-        left: r('x'),
-        top: r('y'),
-        width: r('w'),
-        height: r('h'),
-        borderRadius: r('raio'),
-        opacity: some,
-        backgroundColor: `rgb(${cr},${cg},${cb})`,
-      }}
-    />
   );
 };

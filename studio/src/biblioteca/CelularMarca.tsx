@@ -114,6 +114,11 @@ function materialTela() {
       opacidadeC: {value: 0},
       giroC: {value: 0},
       deslocC: {value: new THREE.Vector2(0, 0)},
+      sombraC: {value: new THREE.Vector4(0, 0, 0, 0)},
+      paralaxe: {value: 1},
+      varreY: {value: -1},
+      manchaR: {value: -1},
+      manchaC: {value: new THREE.Vector2(0.5, 0.5)},
       revelaR: {value: -1},
       revelaC: {value: new THREE.Vector2(0.5, 0.5)},
     },
@@ -124,14 +129,26 @@ function materialTela() {
       ' uniform float mistura; uniform float deslize; uniform float clarao; uniform vec3 corClarao; varying vec2 vUv;' +
       ' uniform sampler2D mapaC; uniform float temMapaC; uniform float rolagemC; uniform float fixoC;' +
       ' uniform vec2 centroC; uniform float escalaC; uniform float opacidadeC; uniform float revelaR; uniform vec2 revelaC;' +
-      ' uniform float giroC; uniform vec2 deslocC;' +
+      ' uniform float giroC; uniform vec2 deslocC; uniform vec4 sombraC; uniform float paralaxe; uniform float varreY; uniform float manchaR; uniform vec2 manchaC;' +
       // rolagem da página por baixo do cabeçalho fixo (fração da altura, a partir do topo); além do fim da captura: o fundo
-      ' vec3 amostra(sampler2D m, float y, float rol, float fx, float fi){ if (y > fx) y += rol; y = min(y, fi);' +
-      '  vec2 uv = y > 1.0 ? vec2(0.01, 0.0005) : vec2(vUv.x, 1.0 - y); return texture2D(m, uv).rgb; }' +
+      ' vec3 amostra(sampler2D m, float y, float rol, float fx, float fi){ if (y > fx) y += rol; float alem = y - fi; y = min(y, fi);' +
+      '  vec2 uv = y > 1.0 ? vec2(0.01, 0.0005) : vec2(vUv.x, 1.0 - y); vec3 a = texture2D(m, uv).rgb;' +
+      // depois do fim da página, a última linha se desfaz na cor da margem dela (sem listras esticadas)
+      '  return alem > 0.0 ? mix(a, texture2D(m, vec2(0.004, 1.0 - y)).rgb, smoothstep(0.0, 0.035, alem)) : a; }' +
       ' void main(){ float y = 1.0 - vUv.y; vec3 vazio = vec3(0.02, 0.03, 0.05);' +
-      '  vec3 c = temMapa > 0.5 ? amostra(mapa, y + deslize, rolagem, fixo, fim) : vazio;' +
+      '  vec3 c = temMapa > 0.5 ? amostra(mapa, y + deslize * paralaxe, rolagem, fixo, fim) : vazio; float luzB = 0.0;' +
       '  if (temMapaB > 0.5) {' +
-      '   if (deslize > 0.0) { if (y > 1.0 - deslize) c = amostra(mapaB, y - (1.0 - deslize), rolagemB, fixoB, fimB); }' +
+      '   if (deslize > 0.0) { float bordaB = 1.0 - deslize;' +
+      '    if (y > bordaB) { c = amostra(mapaB, y - bordaB, rolagemB, fixoB, fimB); if (paralaxe < 0.999) c += vec3(0.10, 0.14, 0.24) * exp(-(y - bordaB) / 0.0016) * (1.0 - deslize); }' +
+      // com paralaxe, a página de baixo recua devagar, escurece e recebe a sombra da que sobe
+      '    else if (paralaxe < 0.999) c *= (1.0 - 0.55 * deslize) * (1.0 - 0.6 * exp(-(bordaB - y) / 0.035)); }' +
+      // a faixa de luz que sobe pela tela: abaixo dela já é a tela B
+      '   else if (varreY > -0.5) { if (y > varreY) c = amostra(mapaB, y, rolagemB, fixoB, fimB);' +
+      '    float dv = y - varreY; luzB = (dv > 0.0 ? 0.42 * exp(-dv / 0.05) : 0.5 * exp(dv / 0.012)) + 0.75 * exp(-(dv / 0.0022) * (dv / 0.0022)); }' +
+      // a mancha: a tela B se espalha a partir de um ponto (a batida do carimbo), com a borda macia
+      '   else if (manchaR > -0.5) { vec2 pm = vec2(vUv.x - manchaC.x, (y - manchaC.y) * 2.1641); float dm = length(pm);' +
+      '    float dentroM = smoothstep(manchaR, manchaR - 0.22, dm); c = mix(c, amostra(mapaB, y, rolagemB, fixoB, fimB), dentroM);' +
+      '    float ma = (dm - manchaR + 0.11) / 0.05; c *= 1.0 - 0.28 * exp(-ma * ma) * smoothstep(1.7, 0.5, manchaR); }' +
       '   else if (mistura > 0.0) c = mix(c, amostra(mapaB, y, rolagemB, fixoB, fimB), mistura); }' +
       // a revelação NA FORMA DA PLACA (retângulo 0,38 × 0,56 de canto curto, `revelaR` = meia altura em larguras de
       // tela): a tela B aparece por dentro; a borda é um fio de luz nítido com brilho por fora (mesa visual r3: o círculo
@@ -153,10 +170,17 @@ function materialTela() {
       '  if (temMapaC > 0.5 && opacidadeC > 0.0 && dentro > 0.5) { vec2 v = vec2(vUv.x, y) - centroC - deslocC; v.y *= 2.1641;' +
       '   float cs = cos(giroC); float sn = sin(giroC); v = vec2(cs * v.x + sn * v.y, -sn * v.x + cs * v.y); v.y /= 2.1641;' +
       '   vec2 q2 = centroC + v / escalaC;' +
+      // a sombra do carimbo no cartão: o próprio alfa, deslocado e borrado pelo mipmap
+      '   if (sombraC.w > 0.0) { vec2 vs = vec2(vUv.x, y) - centroC - sombraC.xy; vs.y *= 2.1641;' +
+      '    vs = vec2(cs * vs.x + sn * vs.y, -sn * vs.x + cs * vs.y); vs.y /= 2.1641; vec2 qs = centroC + vs / escalaC;' +
+      '    float ys = qs.y > fixoC ? qs.y + rolagemC : qs.y;' +
+      '    if (qs.x > 0.0 && qs.x < 1.0 && ys > 0.0 && ys < 1.0) { vec2 us = vec2(qs.x, 1.0 - ys); float sa = 0.0;' +
+      '     for (int i = 0; i < 4; i++) { float a = 0.785 + 1.571 * float(i); sa += 0.25 * texture2D(mapaC, us + vec2(cos(a), sin(a) / 2.1641) * 0.0016 * pow(2.0, sombraC.z - 2.0), sombraC.z).a; }' +
+      '     c *= 1.0 - sombraC.w * sa; } }' +
       '   float yc = q2.y > fixoC ? q2.y + rolagemC : q2.y;' +
       '   if (q2.x >= 0.0 && q2.x <= 1.0 && yc >= 0.0 && yc <= 1.0) { vec4 s = texture2D(mapaC, vec2(q2.x, 1.0 - yc));' +
       '    c = mix(c, s.rgb, s.a * opacidadeC); } }' +
-      '  c = mix(c, corClarao, k); gl_FragColor = vec4(c * brilho, 1.0); }',
+      '  c += corClarao * luzB * (1.0 - c * 0.5); c = mix(c, corClarao, k); gl_FragColor = vec4(c * brilho, 1.0); }',
     toneMapped: false,
   });
 }
@@ -260,7 +284,13 @@ export type CelularMarcaProps = {
    * TELA (já rolada), `escala` em torno dele, `opacidade`, `giro` (graus) e `desloc` (px da tela). Ex.: o carimbo VENCIDA
    * que chega e descola.
    */
-  camada?: {src: string; rolagem?: number; fixo?: number; centro: {x: number; y: number}; escala?: number; opacidade?: number; giro?: number; desloc?: {x: number; y: number}};
+  camada?: {src: string; rolagem?: number; fixo?: number; centro: {x: number; y: number}; escala?: number; opacidade?: number; giro?: number; desloc?: {x: number; y: number}; /** sombra no cartão: desloc. (px da tela), `borra` (nível de mipmap 0–6) e força */ sombra?: {x: number; y: number; borra: number; forca: number}};
+  /** quanto a página A anda quando a B sobe (`deslize`): 1 = as duas juntas (padrão); < 1 = a de baixo recua e escurece */
+  paralaxe?: number;
+  /** a faixa de luz (cor `corClarao`) na altura `varre` (px da tela): abaixo dela a tela já é a B */
+  varre?: number;
+  /** a tela B se espalha em mancha de raio `raio` (larguras de tela) a partir de `centro` (px da tela) */
+  mancha?: {centro: {x: number; y: number}; raio: number};
   /**
    * Revelação na forma da placa: a tela B (`fonteB`) aparece dentro de um retângulo 0,38 × 0,56 de meia altura `raio`
    * (fração da LARGURA da tela) em torno de `centro` (px da tela), com um fio de luz `clarao` na borda (com raio 0: um
@@ -270,7 +300,7 @@ export type CelularMarcaProps = {
 };
 
 /** O aparelho (objeto da cena). Use dentro de <PalcoMarca>. */
-export const CelularMarca: React.FC<CelularMarcaProps> = ({fonte, posicao = [0, 0, 0], rotacao = [0, 0, 0], brilhoTela = 1, vidro = 0.07, rolagem = 0, fixo = 0, fim, fonteB, mistura = 0, deslize = 0, clarao = 0, corClarao = [1, 1, 1], camada, revela}) => {
+export const CelularMarca: React.FC<CelularMarcaProps> = ({fonte, posicao = [0, 0, 0], rotacao = [0, 0, 0], brilhoTela = 1, vidro = 0.07, rolagem = 0, fixo = 0, fim, fonteB, mistura = 0, deslize = 0, clarao = 0, corClarao = [1, 1, 1], camada, revela, paralaxe = 1, varre, mancha}) => {
   const {corpoL, corpoA, corpoP, telaL, telaA} = CELULAR;
   const geo = useMemo(() => {
     const bisel = 0.045;
@@ -311,6 +341,12 @@ export const CelularMarca: React.FC<CelularMarcaProps> = ({fonte, posicao = [0, 
   mat.uniforms.opacidadeC.value = camada?.opacidade ?? 0;
   mat.uniforms.giroC.value = ((camada?.giro ?? 0) * Math.PI) / 180;
   mat.uniforms.deslocC.value.set((camada?.desloc?.x ?? 0) / TELA_LARGURA_PX, (camada?.desloc?.y ?? 0) / TELA_ALTURA_PX);
+  const so = camada?.sombra;
+  mat.uniforms.sombraC.value.set((so?.x ?? 0) / TELA_LARGURA_PX, (so?.y ?? 0) / TELA_ALTURA_PX, so?.borra ?? 0, so?.forca ?? 0);
+  mat.uniforms.paralaxe.value = paralaxe;
+  mat.uniforms.varreY.value = varre === undefined ? -1 : Math.max(-0.4, varre / TELA_ALTURA_PX);
+  mat.uniforms.manchaR.value = mancha ? mancha.raio : -1;
+  if (mancha) mat.uniforms.manchaC.value.set(mancha.centro.x / TELA_LARGURA_PX, mancha.centro.y / TELA_ALTURA_PX);
   mat.uniforms.revelaR.value = revela ? revela.raio : -1;
   if (revela) mat.uniforms.revelaC.value.set(revela.centro.x / TELA_LARGURA_PX, revela.centro.y / TELA_ALTURA_PX);
 

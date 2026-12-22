@@ -28,10 +28,11 @@ export const PAGINA = {
   vencidaLimpa: {src: T('carteirinha-vencida-sem-carimbo.png'), rolagem: 585, fixo: 195},
   /** a mesma carteirinha depois do Pix: sem carimbo, ATIVO, válida até 21/01/2027 */
   voltou: {src: T('carteirinha-voltou.png'), rolagem: 585, fixo: 195},
-  /** a compra da Caravana para a Final com o sócio vencido: "Sua associação não está em dia" (já rolada na captura) */
-  compraPausada: {src: T('ingresso-nao-esta-em-dia.png'), rolagem: 0, fixo: 0, fim: 2080},
+  /** (as duas compras acabam depois de "Quantidade": é onde a cena termina de ler; o resumo do pedido fica fora do quadro)
+   * a compra da Caravana para a Final com o sócio vencido: "Sua associação não está em dia" (já rolada na captura) */
+  compraPausada: {src: T('ingresso-nao-esta-em-dia.png'), rolagem: 0, fixo: 0, fim: 1336},
   /** a mesma compra depois do Pix: "Preço de sócio liberado" */
-  compraLiberada: {src: T('ingresso-preco-liberado.png'), rolagem: 0, fixo: 0, fim: 2040},
+  compraLiberada: {src: T('ingresso-preco-liberado.png'), rolagem: 0, fixo: 0, fim: 1300},
   /**
    * a aba Mensalidade vencida: "Mensalidade vencida · Pague R$ 33,00 pelo Pix…" e o botão "Pagar no Pix · R$ 33,00",
    * logo abaixo das abas (rolada no aparelho). Acaba no fim do card (mesa r2): o histórico e o selo "Pago" nunca entram. (O aviso da carteirinha tem o mesmo botão, mas embaixo dele vem a lista de benefícios com ✓:
