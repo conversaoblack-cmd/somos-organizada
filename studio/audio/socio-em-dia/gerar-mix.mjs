@@ -34,7 +34,7 @@ som('pagina3', M.pixDe, -12, 'o Pix sobe');
 som('rele', M.claraoDe, -11, 'a luz nasce no QR');
 som('varre', M.varreDe, -9, 'a faixa de luz sobe');
 som('descola', M.descolaDe, -13, 'o carimbo descola');
-som('encaixe', M.varreAte, -8, 'ATIVO: encaixou');
+som('encaixe', M.ativoDe, -8, 'ATIVO: encaixou');
 som('pagina4', M.compraVoltaDe, -13, 'a página sobe: o preço liberado');
 som('encaixe', M.avisoVoltaDe + 2, -15, 'preço de sócio liberado');
 som('gira', P.parceira - 9, -9, 'a virada: o celular vira a placa');

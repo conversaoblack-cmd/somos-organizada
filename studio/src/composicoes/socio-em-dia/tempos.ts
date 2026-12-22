@@ -70,7 +70,9 @@ export const MOMENTO = {
   varreDe: 489,
   varreAte: 508,
   /** o carimbo descola ANTES de a luz chegar ao selo: VENCIDA e ATIVO nunca aparecem juntos (mesa r6) */
-  descolaDe: 488,
+  descolaDe: 485,
+  /** o selo vira ATIVO aqui (a luz passa por ele); o som do encaixe toca junto. Mudou `varreDe`/`varreAte`: confira o quadro */
+  ativoDe: 498,
   /** a compra sobe em "na hora." (523–542): a prova do desconto chega com a fala; ATIVO limpo fica ~0,7 s */
   compraVoltaDe: 528,
   compraVoltaAte: 540,

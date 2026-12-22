@@ -296,7 +296,7 @@
     },
     {
       "arquivo": "audio/sfx/descola.wav",
-      "frame": 488,
+      "frame": 485,
       "ganhoDb": -13,
       "_quando": "o carimbo descola"
     },
@@ -308,7 +308,7 @@
     },
     {
       "arquivo": "audio/sfx/encaixe.wav",
-      "frame": 508,
+      "frame": 498,
       "ganhoDb": -8,
       "_quando": "ATIVO: encaixou"
     },

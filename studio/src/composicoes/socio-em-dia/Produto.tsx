@@ -93,7 +93,7 @@ export function telaNoQuadro(f: number): Estado {
   if (f < M.compraVoltaDe) return {a: PAGINA.voltou};
   if (f < M.compraVoltaAte) return {a: PAGINA.voltou, b: PAGINA.compraLiberada, deslize: p01(f, M.compraVoltaDe, M.compraVoltaAte, SOBE)};
   // no recuo a página inteira aparece (o total e "Continuar"); na virada a tela acende no azul da placa: é a mesma luz
-  const inteira = {...PAGINA.compraLiberada, fim: 1300 + 850 * p01(f, M.recuoDe + 2, M.recuoDe + 14, suave)};
+  const inteira = {...PAGINA.compraLiberada, fim: 1300 + 850 * p01(f, M.recuoDe, M.recuoDe + 10, suave)};
   return {a: inteira, clarao: 0.96 * p01(f, M.viraPlacaDe + 1, M.viraPlacaDe + 10, suave), cor: AZUL};
 }
 
@@ -219,8 +219,10 @@ const CHAVES: Chave[] = [
   {f: MOMENTO.compraVoltaDe, e: CARTEIRINHA(0.9), ease: (t) => t},
   {f: MOMENTO.compraVoltaAte, e: NA_COMPRA(PONTO.avisoLiberado, 0.97), ease: SOBE},
   {f: MOMENTO.recuoDe, e: NA_COMPRA(PONTO.avisoLiberado, 1.02), ease: ASSENTA},
-  // sistema: recua e, de perfil, tem o tamanho e o lugar da placa herói
-  {f: PLANO.parceira, e: e(PONTO.centro, PLACA_PARCEIRA.y, K_PLACA), ease: (t) => t * t * (2.4 - 1.4 * t)},
+  // sistema: recua para BAIXO da frase (o aparelho nunca passa atrás de "sistema."), inteiro e legível, e só então vira;
+  // de perfil, tem o tamanho e o lugar da placa herói
+  {f: MOMENTO.recuoDe + 15, e: topo(566, 0.6), ease: FIRME},
+  {f: PLANO.parceira, e: topo(PLACA_PARCEIRA.y - PONTO.centro.y * K_PLACA, K_PLACA), ease: (t) => t * t * (2.4 - 1.4 * t)},
 ];
 
 /**
@@ -347,6 +349,7 @@ export const CelularEmDia: React.FC = () => {
           rastro={rastro}
           paralaxe={0.22}
           clarao={s.clarao ?? 0}
+          maciezFim={f > M.recuoDe && f < PLANO.parceira ? 0.1 : 0}
           corClarao={s.cor ?? LUZ}
           revela={
             s.revela !== undefined

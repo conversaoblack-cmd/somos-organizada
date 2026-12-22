@@ -122,6 +122,7 @@ function materialTela() {
       manchaC: {value: new THREE.Vector2(0.5, 0.5)},
       revelaR: {value: -1},
       revelaC: {value: new THREE.Vector2(0.5, 0.5)},
+      maciez: {value: 0},
       baixa: {value: new THREE.Vector2(0, 0)},
       baixaCaixa: {value: new THREE.Vector4(-1, -1, 0, 0)},
     },
@@ -132,12 +133,12 @@ function materialTela() {
       ' uniform float mistura; uniform float deslize; uniform float clarao; uniform vec3 corClarao; varying vec2 vUv;' +
       ' uniform sampler2D mapaC; uniform float temMapaC; uniform float rolagemC; uniform float fixoC;' +
       ' uniform vec2 centroC; uniform float escalaC; uniform float opacidadeC; uniform float revelaR; uniform vec2 revelaC;' +
-      ' uniform float giroC; uniform vec2 deslocC; uniform vec4 sombraC; uniform float paralaxe; uniform float varreY; uniform float manchaR; uniform vec2 manchaC; uniform float rastro; uniform vec2 baixa; uniform vec4 baixaCaixa;' +
+      ' uniform float giroC; uniform vec2 deslocC; uniform vec4 sombraC; uniform float paralaxe; uniform float varreY; uniform float manchaR; uniform vec2 manchaC; uniform float rastro; uniform float maciez; uniform vec2 baixa; uniform vec4 baixaCaixa;' +
       // rolagem da página por baixo do cabeçalho fixo (fração da altura, a partir do topo); além do fim da captura: o fundo
       ' vec3 amostra(sampler2D m, float y, float rol, float fx, float fi){ if (y > fx) y += rol; float alem = y - fi; y = min(y, fi);' +
       '  vec2 uv = y > 1.0 ? vec2(0.01, 0.0005) : vec2(vUv.x, 1.0 - y); vec3 a = texture2D(m, uv).rgb;' +
       // depois do fim da página, a última linha se desfaz na cor da margem dela (sem listras esticadas)
-      '  return alem > 0.0 ? mix(a, texture2D(m, vec2(0.004, 1.0 - y)).rgb, smoothstep(0.0, 0.035, alem)) : a; }' +
+      '  return alem > 0.0 ? mix(a, texture2D(m, vec2(0.004, 1.0 - y)).rgb, smoothstep(-maciez, max(0.0, 0.035 - maciez), alem)) : maciez > 0.0 ? mix(a, texture2D(m, vec2(0.004, 1.0 - y)).rgb, smoothstep(-maciez, 0.0, alem)) : a; }' +
       // a troca de página no instante `d` do deslize; com paralaxe, a de baixo recua devagar, escurece e recebe a sombra da que sobe
       ' vec3 paginas(float y, float d){ float bordaB = 1.0 - d;' +
       '  if (y > bordaB) { vec3 b = amostra(mapaB, y - bordaB, rolagemB, fixoB, fimB); if (paralaxe < 0.999) b += vec3(0.10, 0.14, 0.24) * exp(-(y - bordaB) / 0.0016) * (1.0 - d); return b; }' +
@@ -310,11 +311,13 @@ export type CelularMarcaProps = {
    * (fração da LARGURA da tela) em torno de `centro` (px da tela), com um fio de luz `clarao` na borda (com raio 0: um
    * brilho no ponto). Sem branquear a tela. A `camada`, com a revelação ligada, só aparece por dentro dela.
    */
+  /** a página se desfaz ANTES do `fim` (fração da tela): para `fim` que anda por cima do conteúdo */
+  maciezFim?: number;
   revela?: {centro: {x: number; y: number}; raio: number; /** quanto a página A apaga (0..1) fora e dentro da `caixa` (px da tela) */ baixa?: {fora: number; dentro: number; caixa: {x0: number; y0: number; x1: number; y1: number}}};
 };
 
 /** O aparelho (objeto da cena). Use dentro de <PalcoMarca>. */
-export const CelularMarca: React.FC<CelularMarcaProps> = ({fonte, posicao = [0, 0, 0], rotacao = [0, 0, 0], brilhoTela = 1, vidro = 0.07, rolagem = 0, fixo = 0, fim, fonteB, mistura = 0, deslize = 0, rastro = 0, clarao = 0, corClarao = [1, 1, 1], camada, revela, paralaxe = 1, varre, mancha}) => {
+export const CelularMarca: React.FC<CelularMarcaProps> = ({fonte, posicao = [0, 0, 0], rotacao = [0, 0, 0], brilhoTela = 1, vidro = 0.07, rolagem = 0, fixo = 0, fim, fonteB, mistura = 0, deslize = 0, rastro = 0, clarao = 0, corClarao = [1, 1, 1], camada, revela, maciezFim = 0, paralaxe = 1, varre, mancha}) => {
   const {corpoL, corpoA, corpoP, telaL, telaA} = CELULAR;
   const geo = useMemo(() => {
     const bisel = 0.045;
@@ -365,6 +368,7 @@ export const CelularMarca: React.FC<CelularMarcaProps> = ({fonte, posicao = [0, 
   mat.uniforms.revelaR.value = revela ? revela.raio : -1;
   if (revela) mat.uniforms.revelaC.value.set(revela.centro.x / TELA_LARGURA_PX, revela.centro.y / TELA_ALTURA_PX);
 
+  mat.uniforms.maciez.value = maciezFim;
   const bx = revela?.baixa;
   mat.uniforms.baixa.value.set(bx?.fora ?? 0, bx?.dentro ?? 0);
   if (bx) mat.uniforms.baixaCaixa.value.set((bx.caixa.x0 + bx.caixa.x1) / 2 / TELA_LARGURA_PX, (bx.caixa.y0 + bx.caixa.y1) / 2 / TELA_ALTURA_PX, (bx.caixa.x1 - bx.caixa.x0) / 2 / TELA_LARGURA_PX, (bx.caixa.y1 - bx.caixa.y0) / 2 / TELA_ALTURA_PX);
