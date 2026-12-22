@@ -112,7 +112,8 @@ export const AssinaturaA: React.FC<AssinaturaAProps> = ({inicio, frente, verso, 
             }}
           >
             <div style={face}>
-              {conteudo(frente(q, i))}
+              {/* de costas (90° + a folga da perspectiva, ~23°) a frente não aparece: não desenha a cena 3D à toa */}
+              {theta < 2.1 ? conteudo(frente(q, i)) : null}
               <Luz fator={luzDaFace(theta, false)} />
               <Borda rr={rr} forca={forma} />
             </div>

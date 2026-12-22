@@ -10,7 +10,7 @@ import {DURACAO, FPS, MOMENTO as M, PLANO as P} from '../../src/composicoes/soci
 
 const FIM_GOLPE = 846;
 const sfx = [];
-const som = (nome, frame, ganhoDb, quando) => sfx.push({arquivo: `audio/sfx/${nome}.wav`, frame, ganhoDb, ...(quando ? {_quando: quando} : {})});
+const som = (nome, frame, ganhoDb, quando, pan) => sfx.push({arquivo: `audio/sfx/${nome}.wav`, frame, ganhoDb, ...(pan ? {pan} : {}), ...(quando ? {_quando: quando} : {})});
 
 som('falha', M.apaga, -13, 'a placa falha');
 som('falha', M.apaga + 3, -15);
@@ -27,22 +27,22 @@ for (let k = 0; k < 9; k++) som('tecla', Math.round((M.apagaDe + (M.apagaAte - M
 som('gira', P.lembrete - 9, -9, 'a virada: a placa vira o celular (o pico do som é o perfil)');
 som('pagina', P.vence, -12, 'a página sobe: a carteirinha');
 som('carimbo', M.carimboBate, -8, 'VENCIDA (a bateria para aqui)');
-som('pagina', M.compraVenceDe, -13, 'a página sobe: a compra');
+som('pagina2', M.compraVenceDe, -13, 'a página sobe: a compra');
 som('barrado', M.avisoVenceDe + 2, -24, 'não está em dia');
 som('toque', M.toquePix, -7, 'o toque no Pagar no Pix');
-som('pagina', M.pixDe, -12, 'o Pix sobe');
-som('luz', M.claraoDe, -16, 'a luz nasce no QR');
+som('pagina3', M.pixDe, -12, 'o Pix sobe');
+som('rele', M.claraoDe, -11, 'a luz nasce no QR');
 som('varre', M.varreDe, -9, 'a faixa de luz sobe');
 som('descola', M.varreDe + 9, -13, 'o carimbo descola');
-som('entra', M.varreAte, -14, 'ATIVO');
-som('pagina', M.compraVoltaDe, -13, 'a página sobe: o preço liberado');
-som('acende', M.avisoVoltaDe + 2, -17, 'preço de sócio liberado');
+som('encaixe', M.varreAte, -8, 'ATIVO: encaixou');
+som('pagina4', M.compraVoltaDe, -13, 'a página sobe: o preço liberado');
+som('encaixe', M.avisoVoltaDe + 2, -15, 'preço de sócio liberado');
 som('gira', P.parceira - 9, -9, 'a virada: o celular vira a placa');
-som('luz', M.reacende, -8, 'a placa reacende');
+som('refletor', M.reacende, -7, 'a placa reacende: o refletor liga');
 // a onda: dezenas de cartões subindo, cada vez mais longe
 for (let k = 0; k < 18; k++) {
   const p = k / 17;
-  som('virada', Math.round((M.ondaDe + 3 + 38 * Math.pow(p, 0.8) + 2 * random(`onda-${k}`)) * 10) / 10, -19 - 7 * p + 3 * random(`forca-${k}`), k ? undefined : 'a onda de placas');
+  som('virada', Math.round((M.ondaDe + 3 + 38 * Math.pow(p, 0.8) + 2 * random(`onda-${k}`)) * 10) / 10, -19 - 7 * p + 3 * random(`forca-${k}`), k ? undefined : 'a onda de placas (abre para os dois lados)', (k % 2 ? 1 : -1) * 0.75 * p);
 }
 [0, 2, 5, 8].forEach((d, k) => som('virada', P.assinatura + 1 + d, -8 + 0.5 * k, k ? undefined : 'as 4 placas viram a marca'));
 som('impacto', P.assinatura + 27, -13, 'a marca pousa');

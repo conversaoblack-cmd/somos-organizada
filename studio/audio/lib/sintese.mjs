@@ -110,6 +110,13 @@ export const INSTRUMENTOS = {
 };
 
 /** Efeitos sonoros da peça (todos sintetizados). */
+function pagina(rnd, dur, centro, pico) {
+  const n = amostras(dur);
+  const x = biquad(biquad(ruido(n, rnd), 'bp', centro, 0.6), 'lp', 4200);
+  for (let i = 0; i < n; i++) x[i] *= Math.pow(Math.sin(Math.PI * Math.pow(i / n, pico)), 2) * 0.6;
+  return x;
+}
+
 export const SFX = {
   // virada de placa: estalo seco de cartão + "flap" curto
   virada: (rnd) => {
@@ -193,7 +200,7 @@ export const SFX = {
   falha: (rnd) => {
     const n = amostras(0.13);
     const x = new Float32Array(n);
-    for (let i = 0; i < n; i++) x[i] = Math.sign(Math.sin((2 * Math.PI * 118 * i) / TAXA)) * (Math.sin((2 * Math.PI * 23 * i) / TAXA) > -0.2 ? 0.5 : 0.05);
+    for (let i = 0; i < n; i++) x[i] = Math.sign(Math.sin((2 * Math.PI * 120 * i) / TAXA)) * (Math.sin((2 * Math.PI * 23 * i) / TAXA) > -0.2 ? 0.5 : 0.05);
     return soma([env(biquad(x, 'bp', 900, 0.6), 0.001, 0.05), 0.6], [env(biquad(ruido(n, rnd), 'hp', 3200), 0.0003, 0.006), 0.35]);
   },
   // a placa apagando: o tom cai e morre abafado
@@ -226,13 +233,11 @@ export const SFX = {
     for (let i = 0; i < estalo.length && off + i < n; i++) y[off + i] += estalo[i] * 0.55;
     return y;
   },
-  // página que sobe no vidro: sopro curto e macio
-  pagina: (rnd) => {
-    const n = amostras(0.34);
-    const x = biquad(biquad(ruido(n, rnd), 'bp', 1500, 0.6), 'lp', 4200);
-    for (let i = 0; i < n; i++) x[i] *= Math.pow(Math.sin(Math.PI * Math.pow(i / n, 0.6)), 2) * 0.6;
-    return x;
-  },
+  // página que sobe no vidro: sopro curto e macio; quatro tomadas diferentes (o mesmo sopro repetido cansa e denuncia)
+  pagina: (rnd) => pagina(rnd, 0.34, 1500, 0.6),
+  pagina2: (rnd) => pagina(rnd, 0.3, 1750, 0.52),
+  pagina3: (rnd) => pagina(rnd, 0.38, 1320, 0.66),
+  pagina4: (rnd) => pagina(rnd, 0.32, 1620, 0.56),
   // o carimbo batendo: madeira na mesa, o tapa da borracha e o peso embaixo
   carimbo: (rnd) => {
     const n = amostras(0.55);
@@ -255,32 +260,53 @@ export const SFX = {
     }
     return y;
   },
-  // a faixa de luz subindo (0,67 s): ar que clareia, com um brilho afinado por dentro
+  // a faixa de luz subindo (0,67 s): só ar, que clareia e aperta até a chegada (sem nota: som físico, não melodia)
   varre: (rnd) => {
-    const n = amostras(0.95);
+    const n = amostras(0.82);
     const x = ruido(n, rnd);
     const y = new Float32Array(n);
     let lp = 0;
+    let hp = 0;
     for (let i = 0; i < n; i++) {
       const t = i / TAXA;
-      const k = t < 0.67 ? Math.pow(t / 0.67, 1.5) : Math.exp(-(t - 0.67) / 0.08);
-      const a = Math.exp((-2 * Math.PI * (500 + 6500 * Math.min(1, t / 0.67))) / TAXA);
+      const k = t < 0.66 ? Math.pow(t / 0.66, 2.2) : Math.exp(-(t - 0.66) / 0.022);
+      const a = Math.exp((-2 * Math.PI * (350 + 6800 * Math.pow(Math.min(1, t / 0.66), 1.6))) / TAXA);
       lp = (1 - a) * x[i] + a * lp;
-      const nota = Math.sin(2 * Math.PI * (392 * t + 146 * t * t)) + 0.5 * Math.sin(2 * Math.PI * (588 * t + 219 * t * t));
-      y[i] = (0.42 * lp + 0.12 * nota) * k;
+      hp += (0.01 + 0.03 * Math.min(1, t / 0.66)) * (lp - hp);
+      y[i] = (lp - hp) * k * (0.85 + 0.15 * Math.sin(2 * Math.PI * 31 * t)) * 1.1;
     }
     return y;
   },
-  // a luz que nasce: um acorde aberto e quente que incha e fica
-  luz: (rnd) => {
-    const n = amostras(1.3);
-    const y = new Float32Array(n);
+  // o refletor do estádio ligando: o disjuntor bate, a carcaça responde e o reator zumbe (120 Hz = 2 × a rede de 60 Hz) e some
+  refletor: (rnd) => {
+    const n = amostras(1.2);
+    const bate = env(biquad(ruido(n, rnd), 'bp', 2100, 0.8), 0.0003, 0.009);
+    const segundo = new Float32Array(n);
+    segundo.set(env(biquad(ruido(amostras(0.08), rnd), 'bp', 1300, 1.1), 0.0003, 0.012), amostras(0.021));
+    const caixa = soma([tom(n, 164, 148, 0.02, 0.07), 0.8], [tom(n, 391, 380, 0.01, 0.028), 0.25]);
+    const peso = tom(n, 84, 44, 0.05, 0.2);
+    const reator = new Float32Array(n);
     for (let i = 0; i < n; i++) {
       const t = i / TAXA;
-      const e = Math.min(1, t / 0.09) * Math.exp(-Math.max(0, t - 0.09) / 0.36);
-      y[i] = e * [196, 294, 392, 587].reduce((a, f, j) => a + Math.sin(2 * Math.PI * f * (1 + 0.0012 * j) * t) * [0.2, 0.15, 0.13, 0.06][j], 0);
+      const e = Math.min(1, t / 0.12) * Math.exp(-Math.max(0, t - 0.12) / 0.3);
+      for (const [h, g] of [[1, 0.5], [2, 0.3], [3, 0.16], [5, 0.08]]) reator[i] += Math.sin(2 * Math.PI * 120 * h * t) * g * e;
     }
-    return soma([y, 1], [tom(n, 98, 52, 0.05, 0.28), 0.45], [env(biquad(ruido(n, rnd), 'hp', 5000), 0.002, 0.03), 0.08]);
+    return soma([bate, 0.75], [segundo, 0.4], [caixa, 0.6], [peso, 0.8], [reator, 0.11]);
+  },
+  // a mesma lâmpada, pequena e perto: o QR que vira luz (relé leve e um fio de ar)
+  rele: (rnd) => {
+    const n = amostras(0.4);
+    const ar = biquad(biquad(ruido(n, rnd), 'hp', 1800), 'lp', 7000);
+    for (let i = 0; i < n; i++) ar[i] *= Math.pow(Math.sin(Math.PI * Math.pow(i / n, 0.55)), 2);
+    return soma([env(biquad(ruido(n, rnd), 'bp', 3100, 1.3), 0.0003, 0.004), 0.5], [tom(n, 300, 262, 0.008, 0.016), 0.3], [ar, 0.22]);
+  },
+  // encaixe: a peça assenta no lugar (dois contatos quase juntos e um corpo curto)
+  encaixe: (rnd) => {
+    const n = amostras(0.2);
+    const a = env(biquad(ruido(n, rnd), 'bp', 2600, 1.2), 0.0003, 0.005);
+    const b = new Float32Array(n);
+    b.set(env(biquad(ruido(amostras(0.06), rnd), 'bp', 1500, 1.2), 0.0003, 0.009), amostras(0.034));
+    return soma([a, 0.45], [b, 0.6], [tom(n, 205, 172, 0.012, 0.04), 0.5]);
   },
 };
 

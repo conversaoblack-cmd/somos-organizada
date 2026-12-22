@@ -7,7 +7,7 @@
  * {
  *   "trilha": {"arquivo": "audio/biblioteca/<faixa>.wav", "ganhoDb": -8, "inicioS": 0, "fadeInS": 0.2, "fadeOutS": 1.2,
  *              "automacao": [{"frame": 0, "db": -6}, {"frame": 160, "db": 0}]} | null,   // automacao: opcional
- *   "sfx": [{"arquivo": "audio/sfx/<som>.wav", "frame": 42, "ganhoDb": -6}],
+ *   "sfx": [{"arquivo": "audio/sfx/<som>.wav", "frame": 42, "ganhoDb": -6, "pan": 0}],
  *   "ducking": {"profundidadeDb": -12, "ataqueMs": 80, "preRolagemMs": 120, "releaseMs": 350, "vaoMinimoS": 0.7,
  *               "regioes": [{"deFrame": 0, "ateFrame": 45, "profundidadeDb": -6}]},
  *   "alvo": {"lufs": -14, "truePeakDbtp": -1}
@@ -148,9 +148,11 @@ export function montarTrilha(peca, arquivoMix = 'mix.json') {
     const x = decodificar(arq, 2);
     const off = Math.round((c.frame / fps) * TAXA) * 2;
     const g = dbParaLin(c.ganhoDb ?? 0);
+    // pan opcional (-1..1), potência constante; sem ele, nada muda
+    const lados = c.pan ? [Math.SQRT2 * Math.cos(((c.pan + 1) * Math.PI) / 4), Math.SQRT2 * Math.sin(((c.pan + 1) * Math.PI) / 4)] : [1, 1];
     for (let i = 0; i < x.length && off + i < soma.length; i++) {
-      soma[off + i] += x[i] * g;
-      busSfx[off + i] += x[i] * g;
+      soma[off + i] += x[i] * g * lados[i % 2];
+      busSfx[off + i] += x[i] * g * lados[i % 2];
     }
   }
 

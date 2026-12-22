@@ -324,8 +324,8 @@ export const CelularEmDia: React.FC = () => {
   const toque = projetarNaTela(PONTO.botaoPix, [0, 0, 0], cam);
   // o fundo nasce e morre no escuro do mundo: a virada acontece no mesmo preto
   const fundo = p01(f, PLANO.lembrete, M.viraAte + 6) * (1 - p01(f, M.viraPlacaDe - 12, PLANO.parceira - 2));
-  // o céu opaco onde mora a frase (só com o aparelho parado atrás dela)
-  const ceu = p01(f, M.emailDe, M.emailDe + 14) * (1 - p01(f, M.recuoDe, M.recuoDe + 14));
+  // o céu opaco onde mora a frase: só abre quando o aparelho, recuando, já desceu para baixo dela (o cabeçalho nunca passa atrás)
+  const ceu = p01(f, M.emailDe, M.emailDe + 14) * (1 - p01(f, M.recuoDe + 15, M.recuoDe + 23));
   const qr = p01(f, M.pixAte + 3, M.claraoDe, FIRME) * (1 - p01(f, M.claraoDe - 1, M.revelaDe + 1));
   const botao = p01(f, M.toquePix - 2, M.toquePix) * (1 - p01(f, M.toquePix + 2, M.toquePix + 5));
   const saiAviso = 1 - p01(f, M.recuoDe - 6, M.recuoDe + 6);
