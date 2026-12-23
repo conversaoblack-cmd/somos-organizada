@@ -573,3 +573,6 @@ embaixo, arquibancada de quadradinhos chamando atenção atrás, legenda): preci
   toque em "Enviar convite" na faixa do Reels, mão do celular parecia de outra pessoa e lugar. Corrigido na rodada 4. **Lição:** limitar
   a alta luz canal por canal muda a cor (dourado vira oliva); limite pelo canal mais alto. **Teto sem material do dono:** três cadeiras
   dizem que direção de arte não chega a 9 sem festa de torcida filmada e comprovantes reais.
+- **Festa, mesa visual, rodada 4 (23/12):** 8,69, sem veto (7,32 → 8,20 → 8,44 → 8,69); animação e tipografia em 9. Consenso: público acabava em
+  linha reta (telão), fundo das telas genérico, QR chapado no leitor, celular da mão com borda quebrada. **Lição:** conferir gesto de
+  mão em todos os quadros e em tamanho real; eu tinha dito ao dono que a mão quase não aparecia e ela ficava ~1,1 s.

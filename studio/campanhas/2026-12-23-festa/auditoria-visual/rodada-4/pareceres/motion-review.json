@@ -1,0 +1,200 @@
+{
+  "avaliador": "motion-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Antes de ir ao dono: (1) limpar o batente direito espelhado e a junção plateia/piso na porta (0-118 e 535-566); (2) consertar o celular vazado do plano da mão (119-206); (3) tirar o tom oliva da festa que vira marca (637-640); (4) dar margem interna igual aos recortes 'Salve o link' e LIBERADO. Sem isso, direção de arte, composição, motion, matéria/profundidade, efeitos, mockups e técnica ficam abaixo de 9.",
+  "evidencias_usadas": [
+    "auditoria-visual/rodada-4/pacote.md",
+    "evidencias/sf-0, 45, 105, 130, 200, 225, 255, 285, 325, 376, 393, 412, 435, 465, 485, 550, 565, 580, 615, 638, 650, 690, 790 (.jpg)",
+    "evidencias/folha-peca.jpg",
+    "evidencias/folha-gancho.jpg",
+    "evidencias/folha-sistema.jpg",
+    "evidencias/folha-trocas.jpg",
+    "evidencias/folha-trocas-2.jpg",
+    "evidencias/folha-portaria.jpg",
+    "evidencias/folha-virada.jpg",
+    "evidencias/folha-fechamento.jpg",
+    "evidencias/onda.png",
+    "sincronia.md",
+    "qc.json",
+    "studio/auditoria/rubrica.md, rubrica-visual.md, criterios-visual.json",
+    "02-direcao-de-arte.md (v3), 03-copy.md",
+    "studio/docs/jurisprudencia-do-dono.md, studio/marca/marca.md, studio/.claude/skills/somos-direcao-reels/SKILL.md",
+    "src/composicoes/festa/Festa.tsx, scripts/compor-porta-festa.py, public/festa/LICENCAS.md (só para achar a causa dos defeitos e dar valores)"
+  ],
+  "notas": {
+    "direcao_de_arte": 8.4,
+    "composicao": 8.7,
+    "motion": 8.8,
+    "tres_d": 8.0,
+    "animacao": 9.0,
+    "efeitos": 8.4,
+    "tipografia": 9.0,
+    "mockups": 8.7,
+    "ritmo": 9.0,
+    "fidelidade_visual": 9.0,
+    "tecnica": 8.7
+  },
+  "justificativa": {
+    "direcao_de_arte": {
+      "natureza": "execucao",
+      "texto": "Há uma imagem-conceito de verdade: a festa acesa do outro lado da porta, o homem preso nela (sf-0) e a mesma porta atravessada na virada (529-576), com uma luz âmbar só e o fecho em que a festa vira o quadrado do logo. Isso é linguagem própria, não vídeo de banco solto. Por isso não aplico o teto de 8.",
+      "por_que_nao_e_10": "O conceito é nosso, mas a matéria filmada é um show qualquer: nenhum sinal de torcida em 576-631, e o plano da mão (119-206) não mostra lista nem comprovante. Coberto o logo, a virada serviria a um app de ingresso de show. Os comprovantes verdadeiros do dono valem, na minha leitura, cerca de 0,3 a 0,5 ponto aqui; uma tomada real de festa de torcida valeria mais."
+    },
+    "composicao": {
+      "natureza": "execucao",
+      "texto": "Um herói por quadro, frase sempre em y 290, fundo do produto quieto e escuro, janela com 950-980 px de largura. O gancho se lê em um olhar.",
+      "por_que_nao_e_10": "Na portaria a frase acaba em y 457 e a janela começa em y 493 (36 px): os dois blocos se espremem enquanto sobram 260 px abaixo da janela. Em sf-550 a verga da porta corre exatamente na linha de base de 'e curte a festa.' (y 527). O toque em 'Enviar convite' (y 1393) e o aviso 'Código Pix copiado' (y 1440) ficam abaixo do limite conservador de y 1250."
+    },
+    "motion": {
+      "natureza": "execucao",
+      "texto": "A travessia em tomada única é o melhor movimento da peça: aceleração com paralaxe entre parede e festa, foco que chega junto (547-576) e impacto no quadro certo. No produto há um avanço contínuo só, e cada troca tem causa (rola, sobe folha, troca de aparelho).",
+      "por_que_nao_e_10": "Movimento entre quadros é inferido. No fecho, a festa encolhe de tela cheia a 41 px em 13 quadros mudando de proporção (9:16 para quadrado) e, em 641-642, o retângulo amarelo tapa o quadrado branco e a letra S do nome antes de assentar. Em 388-398 dois movimentos se somam: o aparelho entra de lado e o QR já sobe."
+    },
+    "tres_d": {
+      "natureza": "execucao",
+      "texto": "Aplicado à filmagem composta: três planos (piso, homem, festa), contraluz coerente, borda do vão pegando a luz, silhueta com recorte limpo.",
+      "por_que_nao_e_10": "A plateia ainda lê como um painel pendurado no vão. Em sf-550 o público é cortado na altura do peito por uma reta em y 1285, com o piso começando logo abaixo; em sf-565 a reta continua em y 1820. No gancho, sob o batente direito (sf-0, x 975-1060, y 1085-1255) há um poste espelhado em caleidoscópio, e os batentes terminam em y 1080 sem tocar o chão."
+    },
+    "animacao": {
+      "natureza": "execucao",
+      "texto": "Ações reais com causa e efeito: toque em Copiar, botão escurece, aviso entra; pagamento sobe sozinho; QR entra na mira e LIBERADO bate em 'porta' (418); o verde sai e o mesmo QR volta; JÁ UTILIZADO bate em 'uma vez' (473). Quem vê no mudo entende a regra.",
+      "por_que_nao_e_10": "'Enviar convite' fica apertado de 374 a 388 e o aparelho sai sem retorno de que o convite foi enviado. O cronômetro do Pix congela em 29:55 de 240 a 264."
+    },
+    "efeitos": {
+      "natureza": "execucao",
+      "texto": "Luz âmbar única do gancho à virada, desfoque com função (fora da festa = fora de foco), clarão curto em 576, sem partículas nem enfeite.",
+      "por_que_nao_e_10": "O amarelo por cima da filmagem escura vira oliva nos quadros 637-640 (sf-638, base perto de rgb 100,82,8), numa marca que proíbe verde. A tintura de uma cor só em 576-600 achata pele, cabelo e camiseta no mesmo laranja (sf-580)."
+    },
+    "tipografia": {
+      "natureza": "execucao",
+      "texto": "Archivo 800 em corpo 78 e 92, frase inteira desde o corte, um destaque amarelo por frase, palavra acende com a voz (1 quadro antes). No quadro 0 o gancho já se lê inteiro.",
+      "por_que_nao_e_10": "As palavras à espera (45%) sobre o marrom do produto ficam em contraste próximo de 3:1 (sf-225): passam para corpo grande, mas apagam num celular ao sol. No fecho, 'próxima festa.' chega a x 857 abaixo de y 840 (limite x 780)."
+    },
+    "mockups": {
+      "natureza": "execucao",
+      "texto": "Tela real sem moldura, grande e nítida; LIBERADO e JÁ UTILIZADO se leem a um metro; dados coerentes do Pix à recusa (mesma pessoa, mesmo código EWGR-8FPX).",
+      "por_que_nao_e_10": "Recortes com margens desiguais: a faixa 'Salve o link' vai de borda a borda com o ícone a 15 px do limite (sf-285); o cartão interno do LIBERADO fica a 11 px da borda (sf-435) e o do JÁ UTILIZADO a 50 px (sf-485), embora sejam a mesma tela em dois estados. O aviso do Pix e o texto do convite têm corpo perto de 36-38 px, abaixo dos 40 da casa. O e-mail 'rafael@example.com' denuncia dado de teste."
+    },
+    "ritmo": {
+      "natureza": "hipotese",
+      "texto": "Cortes na fala, respiro antes da virada, planos de no mínimo 2 s fora da sequência do produto, LIBERADO com 1,1 s e recusa com 1,8 s. A onda mostra a queda antes da porta e a abertura em 19,2 s.",
+      "por_que_nao_e_10": "28,2 s passa da faixa de 15 a 25 s, e o produto ocupa 10,7 s sobre o mesmo fundo; de 490 a 528 a recusa fica parada depois de lida.",
+      "metrica_que_confirma": "retenção nos 3 s e retenção média; queda acentuada entre 8 e 17 s derruba a nota"
+    },
+    "fidelidade_visual": {
+      "natureza": "execucao",
+      "texto": "Logo 2×2 correto (azul, amarelo, amarelo, branco), azul só em ação, amarelo no destaque, verde e laranja só dentro do leitor. Marca só no fechamento. Nada na tela desmente a fala: convite, leitura e recusa são do produto.",
+      "por_que_nao_e_10": "O tom oliva de 637-640 encosta na proibição do verde por 4 quadros, e a imagem do problema não prova 'lista do grupo e comprovante'."
+    },
+    "tecnica": {
+      "natureza": "execucao",
+      "texto": "QC sem problema: 1080×1920, 30 q/s, bt709, −14,1 LUFS, −1,3 dBTP, deriva 0,003 s, sem preto nem congelamento.",
+      "por_que_nao_e_10": "O QC não vê os defeitos de composição: borda do celular quebrada em fragmentos (sf-130, x 890-1080, y 595-740), poste espelhado (sf-0) e blocos de compressão nas sombras da festa (sf-615, y 1150-1500)."
+    }
+  },
+  "pontos_fortes": [
+    "A porta abre e fecha a história: mesmo vão no gancho e na virada, com a travessia em tomada única (529-576).",
+    "Quadro 0 já funciona no mudo: silhueta, festa ao fundo e a frase inteira com 'sempre perde' em amarelo.",
+    "LIBERADO, o mesmo QR de volta e JÁ UTILIZADO contam a regra sem precisar da voz (418-528).",
+    "Som preso à imagem: bateria abafada fora e aberta no quadro do impacto (576), com cues em cada toque e resultado.",
+    "A festa que se fecha no quadrado amarelo do logo é um gesto que só esta marca pode fazer."
+  ],
+  "problemas": [
+    {
+      "descricao": "A plateia termina numa reta horizontal na altura do peito e o piso começa logo abaixo: lê como telão atrás de uma mureta, não como gente do outro lado da porta.",
+      "gravidade": "media",
+      "criterio": "tres_d",
+      "evidencia": "sf-550 (y 1285), sf-565 (y 1820), folha-virada 18,03-18,87 s",
+      "correcao": "Quadros 540-566: esconder a junção no escuro em vez de iluminá-la. Em compor-porta-festa.py, na travessia, escurecer o piso para 25% da luz atual nos 220 px abaixo da soleira e subir a sombra de contato de 0,8 para 1,0 com alcance 160*z**.5 (hoje 75*z**.5). Se a reta ainda aparecer, antecipar a passagem: expoente de z de 1,75 para 1,4, para a soleira sair do quadro até o quadro 558."
+    },
+    {
+      "descricao": "Sob o batente direito aparece um poste espelhado, com padrão de caleidoscópio, e os batentes acabam no ar.",
+      "gravidade": "media",
+      "criterio": "tres_d",
+      "evidencia": "sf-0 (x 975-1060, y 1085-1255), sf-45 (x 1005-1080, y 1095-1285)",
+      "correcao": "A causa é o np.pad 'reflect' do piso em alarga(), que espelha o poste que existe no canto direito. Antes de montar, apagar o poste do piso: piso=remenda(1000,1079,560,760,900,26), como já se faz à esquerda; e descer os dois batentes até a linha do piso (HOR 688) com 12 px de sombra de contato. Conferir nos quadros 0, 45 e 105."
+    },
+    {
+      "descricao": "O celular da mão está vazado: a tela deixa passar o fundo e a borda de cima se desfaz em riscos soltos. O aparelho ainda sai pela direita do quadro durante parte do plano.",
+      "gravidade": "media",
+      "criterio": "tecnica",
+      "evidencia": "sf-130 (x 890-1080, y 595-740), sf-200 (x 380-1010, y 935-1240), folha-gancho 4,27-6,13 s",
+      "correcao": "Quadros 119-206: no modo 'grade' a tela clara do celular é tratada como contraluz (luz=(l-.13)/.5). Mascarar o polígono do aparelho por quadro e, dentro dele, manter a imagem original em luz fria e fraca (rgb 150,170,205 a 35%), com borda contínua de 3 px. Deslocar o recorte 90 px para a direita no clipe para o aparelho inteiro caber no quadro."
+    },
+    {
+      "descricao": "A festa vira oliva no caminho para o amarelo da marca.",
+      "gravidade": "media",
+      "criterio": "efeitos",
+      "evidencia": "sf-638, folha-trocas-2 21,233-21,333 s",
+      "correcao": "Quadros 635-641, em PortaViraMarca: clarear a filmagem antes de tingir (filter brightness de 1 a 2,2 entre p 0,30 e 0,60) e só então entrar com o amarelo, opacidade de 0 a 1 entre p 0,60 e 0,80 (hoje 0,45 a 0,92). A sombra passa por âmbar claro e nunca por verde."
+    },
+    {
+      "descricao": "O retângulo amarelo chega ao logo ainda comprido e tapa o quadrado branco e o começo do nome.",
+      "gravidade": "baixa",
+      "criterio": "motion",
+      "evidencia": "folha-trocas-2 21,367 e 21,400 s (quadros 641-642)",
+      "correcao": "Levar a altura ao quadrado antes da posição: proporção 1:1 até p 0,75. O nome e os outros três quadrados só aparecem a partir do quadro 644 (logo de [8,15] para [12,18])."
+    },
+    {
+      "descricao": "Margens internas desiguais nos recortes: faixa 'Salve o link' cortada de borda a borda e cartão do LIBERADO quase encostado na janela, enquanto o do JÁ UTILIZADO tem folga.",
+      "gravidade": "media",
+      "criterio": "mockups",
+      "evidencia": "sf-285 (ícone a 15 px da borda), sf-435 (11 px) contra sf-485 (50 px)",
+      "correcao": "Quadros 418-460: dar ao LIBERADO o mesmo scale(0.92) com fundo verde da própria tela, para os dois resultados terem a mesma margem de 50 px. Quadros 265-298: reduzir o ZOOM de 1,08 para 1,0 em 'Pagamento confirmado' ou terminar a janela antes da faixa (altura 480 px), que não serve à frase 'confere o Pix'."
+    },
+    {
+      "descricao": "Frase e janela espremidas na portaria, com o vão sobrando embaixo.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-376, sf-412, sf-435 e sf-485 (36 px entre a frase e a janela)",
+      "correcao": "Quadros 354-528: subir a janela 100 px em vez de 120 (y 520), o que dá cerca de 56 px de respiro, e cortar 40 px da altura do leitor (H_LEITOR 1109)."
+    },
+    {
+      "descricao": "A verga da porta passa por trás da última linha da frase, exatamente na linha de base.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-550 (y 527), folha-virada 18,37-18,70 s",
+      "correcao": "Quadros 546-562: escurecer a faixa da frase (y 270 a 560) com a mesma sombra marrom a 0,9 enquanto a verga cruza, voltando a 0,72 no quadro 566."
+    },
+    {
+      "descricao": "O problema dito pela voz ('lista do grupo e comprovante') não aparece em imagem: só se vê um celular de perfil.",
+      "gravidade": "media",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-130, sf-200 (119-206)",
+      "correcao": "Depende do dono: 2 ou 3 comprovantes de Pix verdadeiros, com nome, CPF e chave cobertos. Entrariam em 166-206 ('comprovante'), em tela cheia de celular, 1,3 s, no mesmo âmbar escuro. Não montar comprovante falso."
+    },
+    {
+      "descricao": "A festa da recompensa é um show genérico, sem nada que diga torcida.",
+      "gravidade": "media",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-580, sf-615",
+      "correcao": "Não alcançável com o banco disponível. Pedir ao dono 5 s de festa real de torcida em celular, na vertical, sem escudo de clube (bateria, bandeira lisa, gente cantando), para os quadros 576-631."
+    },
+    {
+      "descricao": "O toque em Enviar convite não tem resposta na tela antes de o aparelho sair.",
+      "gravidade": "baixa",
+      "criterio": "animacao",
+      "evidencia": "folha-trocas 12,533-13,033 s (376-391)",
+      "correcao": "Quadros 380-387: mostrar o aviso real do produto depois do envio, gravado como o de 'Código Pix copiado'. Se o tempo não der, soltar o botão em 380 para o gesto terminar."
+    },
+    {
+      "descricao": "E-mail de teste legível no convite.",
+      "gravidade": "cosmetica",
+      "criterio": "mockups",
+      "evidencia": "sf-376 (rafael@example.com)",
+      "correcao": "Regravar o convite com um endereço verossímil num domínio que seja do dono."
+    }
+  ],
+  "riscos": [
+    "Movimento, cadência da travessia e balanço da recusa foram inferidos por quadros parados: ver o vídeo num celular antes de aprovar.",
+    "O ingresso mostra 'Qua., 23 de dez.': a peça envelhece se for publicada ou impulsionada depois dessa data.",
+    "Copy: 'lista do grupo e comprovante' promete uma imagem que a filmagem não entrega sem o material do dono.",
+    "Na interface do Reels, com a legenda aberta, a parte de baixo da janela (código, documento com foto, botão Câmera) fica coberta; o essencial (LIBERADO, JÁ UTILIZADO) fica livre.",
+    "As pessoas do show são reconhecíveis em 576-631: não escrever no post que são torcedores ou clientes."
+  ],
+  "pergunta_do_portao": "Tem linguagem própria (a porta, a travessia, a festa que vira o logo) e não é interface sobre vídeo de banco. O padrão ainda não é de publicidade profissional em três pontos visíveis: junção plateia/piso, celular vazado e passagem oliva. Com a filmagem atual, a cena da festa sozinha poderia ser de outra marca; a peça inteira, não.",
+  "alcancavel_com_o_material": "Composição, motion, efeitos, mockups e técnica podem chegar a 9 com as correções acima. A nota de tres_d depende de a junção sumir no escuro. Para direcao_de_arte chegar a 9 com segurança, é preciso material do dono: comprovantes reais e, de preferência, 5 s de festa de torcida.",
+  "argumento_contra_o_meu_veredito": "Quem rola o Reels vê o vão da porta por 3 s e a junção plateia/piso por menos de 1 s, em tela pequena e com a frase acendendo por cima; os defeitos que aponto apareceram em quadro parado de 1080 px. Pela régua do público, a peça já estaria pronta. No sentido oposto, um avaliador mais duro diria que, sem comprovante e sem torcida na imagem, a direção de arte não passa de 8 e a peça deveria ser vetada até o dono mandar o material.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

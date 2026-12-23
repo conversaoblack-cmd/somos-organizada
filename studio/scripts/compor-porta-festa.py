@@ -10,7 +10,7 @@ Uso: python3 scripts/compor-porta-festa.py porta <homem.mp4> <show.mp4> <saida.m
 Precisa de numpy e Pillow. Saída sem .mp4 = alguns quadros em PNG, para conferir.
 """
 import subprocess,sys,numpy as np
-from PIL import Image,ImageFilter
+from PIL import Image,ImageDraw,ImageFilter
 MODO,HOMEM,SHOW,saida=sys.argv[1:5];n=int(sys.argv[5]) if len(sys.argv)>5 else 120
 VIDEO=saida.endswith('.mp4')
 W,H=1080,1920;L=1080;Y0=440                       # a tomada (1080×1080) começa em y=440: a frase fica livre em cima
@@ -31,13 +31,24 @@ def esquenta(b,mistura=.96):
 def contraste(b): b=np.clip((b-.05)/.95,0,1);return b*.55+.45*(b*b*(3-2*b))       # a festa perto da câmera perde o véu
 def grava(): return subprocess.Popen(['ffmpeg','-nostdin','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r','30','-i','-','-an','-c:v','libx264','-crf','15','-preset','fast','-pix_fmt','yuv420p','-movflags','+faststart','-g','15',saida],stdin=subprocess.PIPE)
 if MODO=='grade':
-    C=le(HOMEM,0,n,608,1080,'crop=608:1080:665:0');S=le(SHOW,.3,n,608,1080,'crop=608:1080:560:0');q=grava() if VIDEO else None
+    C=le(HOMEM,0,n,1920,1080,'null');S=le(SHOW,.3,n,608,1080,'crop=608:1080:560:0');q=grava() if VIDEO else None
+    # medido a cada 6 quadros: ponta esquerda, canto de cima e canto direito da tela do celular
+    K=np.array([[885,520,1160,412,1180,425],[945,508,1240,381,1255,392],[980,500,1265,345,1290,355],[990,477,1260,335,1285,345],[950,452,1250,322,1262,330],[940,462,1240,343,1252,352],[930,515,1235,390,1250,397],[1010,570,1290,446,1300,455],[1035,583,1350,478,1365,485],[1050,575,1360,453,1372,462],[1000,575,1310,455,1322,463],[930,572,1225,453,1237,462],[860,585,1165,468,1178,478],[930,612,1160,504,1175,520],[1020,640,1190,555,1235,580],[1050,625,1255,546,1300,565]],float)
+    def tela(i):
+        u=min(i/6,len(K)-1);a=min(int(u),len(K)-2);u-=a;g=lambda j:K[min(max(j,0),len(K)-1)]
+        return .5*(2*g(a)+(g(a+1)-g(a-1))*u+(2*g(a-1)-5*g(a)+4*g(a+1)-g(a+2))*u*u+(3*g(a)-g(a-1)-3*g(a+1)+g(a+2))*u**3)
+    AL=900;LA=AL*W/H;E=H/AL
+    pos=np.array([tela(i) for i in range(n)]);lisa=lambda v:np.convolve(np.pad(v,7,'edge'),np.hanning(17)[1:-1]/np.hanning(17).sum(),'valid')
+    cx=np.clip(lisa(pos[:,4])-452,0,1920-LA);cy=np.clip(lisa(pos[:,5])-400,0,1080-AL)
     for i in range(0,n,1 if VIDEO else 30):
-        c=np.asarray(Image.fromarray(C[i]).resize((W,H),Image.LANCZOS)).astype(np.float32)/255;l=(c@LUM)[...,None]
+        c=np.asarray(Image.fromarray(C[i]).transform((W,H),Image.AFFINE,(1/E,0,cx[i],0,1/E,cy[i]),Image.BICUBIC)).astype(np.float32)/255;l=(c@LUM)[...,None]
+        mk=Image.new('L',(W,H));P=[((pos[i,j]-cx[i])*E,(pos[i,j+1]-cy[i])*E) for j in (0,2,4)];ImageDraw.Draw(mk).polygon(P,fill=255)
+        mk=np.asarray(mk.filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.GaussianBlur(2.5))).astype(np.float32)[...,None]/255
         s=esquenta(np.asarray(Image.fromarray(S[i]).filter(ImageFilter.GaussianBlur(9)).resize((W,H),Image.BICUBIC)).astype(np.float32)/255)
         luz=np.clip((l-.13)/.5,0,1)**1.3                  # a grade continua sendo a grade; só a luz que passa por ela muda
         baixo=1-.75*suave(np.arange(H,dtype=np.float32),1150,1750)[:,None,None]
         o=teto(s*luz*1.2)*baixo+np.minimum(l,.13)*np.array([1.7,1.1,.7],np.float32)
+        o=o*(1-mk)+mk*l*np.array([.86,.74,.60],np.float32)*.85      # a tela acesa, inteira
         f=(np.clip(o+np.random.default_rng(i).normal(0,.0035,(H,W,1)),0,1)*255+.5).astype(np.uint8)
         if q: q.stdin.write(f.tobytes())
         else: Image.fromarray(f).save(f'{saida}_{i:03d}.png')
@@ -58,7 +69,8 @@ def remenda(x0,x1,y0,y1,origem,s):
     """cobre a caixa com o piso da coluna `origem`, com borda suave (nunca retângulo colado)"""
     m=suave(X,x0-s,x0)*(1-suave(X,x1,x1+s))*suave(Y,y0-s,y0)*(1-suave(Y,y1,y1+s))
     fonte=np.roll(piso,x0-origem,axis=1);return piso*(1-m[...,None])+fonte*m[...,None]
-piso=remenda(20,120,560,735,150,26)               # caixa e poste à esquerda
+piso=remenda(0,120,560,860,150,26)               # caixa e poste à esquerda
+piso=remenda(960,1079,560,900,850,30)             # poste à direita (espelhado na borda, virava caleidoscópio)
 piso=remenda(385,560,660,1080,190,30)             # as pernas: metade do piso da esquerda…
 piso=remenda(560,700,660,1080,740,30)             # …metade do da direita
 chao=suave(Y,HOR-70,HOR+40)                       # a festa some no piso, sem linha
@@ -132,23 +144,25 @@ else:
     ENTRA=48
     alvo=lm[ENTRA-8:ENTRA].mean()
     BASE=suave(np.arange(H,dtype=np.float32),1250,1920)[:,None,None]
-    # a câmera deriva para a esquerda: tira do quadro uma mão com o dedo erguido
-    pan=np.convolve(np.pad(np.interp(np.arange(n),[0,22,46,55,79,91,103,118],[0,0,85,125,150,190,240,280]),4,'edge'),np.ones(9)/9,'valid')
+    # o público fica perto da porta (não lê como telão). LIM = onde começa, no clipe, uma mão de dedo erguido: ela nunca entra no quadro
+    LIM=np.interp(np.arange(n),[0,8,16,24,32,40,48,56,64,72,80,88,96,105],[1200,1195,1182,1180,1150,1146,1136,1146,1160,1160,1148,1122,1108,1080])
+    ZS=2.42+.2*(1-np.exp(-np.arange(n)/60));xs=LIM-540/ZS
+    xs=np.minimum.reduce([np.roll(np.pad(xs,9,'edge'),k)[9:-9] for k in range(-6,7)]);xs=np.convolve(np.pad(xs,6,'edge'),np.ones(13)/13,'valid')
     CX,CY=507.,462.                                # ponto de fuga dentro do vão
     for i in range(0,n,1 if VIDEO else max(1,n//5)):
-        dentro_=i>=ENTRA;t=min(1.,i/(ENTRA-1));z=.93*(9/.93)**(t**1.75);zs=(.95+1.15*t**.8)*(1+.10*(1-np.exp(-max(0,i-ENTRA+1)/16)));foco=float(7*(1-suave(t,.3,.95)))
+        dentro_=i>=ENTRA;t=min(1.,i/(ENTRA-1));z=.93*(9/.93)**(t**1.75);zs=ZS[i];foco=float(7*(1-suave(t,.3,.95)))
         dy=(960-(Y0+CY))*suave(t,.1,1.)            # o centro sobe até o meio da tela
         yc=Y0+CY+dy;xc=CX+(540-CX)*suave(t,0,1.)
         im=Image.fromarray(S[i])                       # o mesmo clarão do gancho
         # festa na tela inteira, em torno do mesmo ponto de fuga
-        sh=im.transform((W,H),Image.AFFINE,(1/zs,0,960-(xc+pan[i])/zs,0,1/zs,540-yc/zs),Image.BICUBIC)
+        sh=im.transform((W,H),Image.AFFINE,(1/zs,0,xs[i]-540/zs,0,1/zs,500-yc/zs),Image.BICUBIC)
         if foco>.3: sh=sh.filter(ImageFilter.GaussianBlur(foco))
-        sh=esquenta(np.asarray(sh).astype(np.float32)/255);w=float(suave(t,.55,1.));sh=teto(sh*float(np.clip(alvo/lm[i],.85,1.6)));sh=sh*(1-w)+contraste(sh*1.12)*w;fl=.2*np.exp(-max(0,i-ENTRA)/8)*(i>=ENTRA-3);sh=teto(sh*(1+fl))*(1-.5*w*BASE)
+        sh=esquenta(np.asarray(sh).astype(np.float32)/255);w=float(suave(t,.55,1.));sh=teto(sh*float(np.clip(alvo/lm[i],.85,1.6)));sh=teto(sh*1.45)*(1-w)+contraste(sh*1.12)*w;fl=.2*np.exp(-max(0,i-ENTRA)/8)*(i>=ENTRA-3);sh=teto(sh*(1+fl))*(1-.5*w*BASE)
         if dentro_: sai(sh,i);continue
         luz=sh[int(yc-150*zs):int(yc+150*zs)].mean((0,1))
         # parede, piso e o recorte do vão, ampliados em torno do ponto de fuga
         # o piso acaba numa soleira (a faixa não cresce com a câmera) e sai por baixo do quadro: ninguém se dissolve nele
-        cz=suave(Y,HOR-(70*(1-suave(t,.05,.3))+9)/z,HOR+(40*(1-suave(t,.05,.3))+5)/z)
+        cz=suave(Y,HOR-(70*(1-suave(t,.05,.3))+34)/z,HOR+(40*(1-suave(t,.05,.3))+26)/z)
         cenario=monta(np.broadcast_to(luz,(L,L,3)).astype(np.float32),1.,chao=cz)
         abre=VAO*(1-cz)
         af=(1/z,0,CX+LADO-xc/z,0,1/z,CY-yc/z)
@@ -156,7 +170,9 @@ else:
         k=np.asarray(Image.fromarray((np.pad(abre,((0,0),(LADO,LADO)))*255).astype(np.uint8)).transform((W,H),Image.AFFINE,af,Image.BICUBIC)).astype(np.float32)/255
         g=np.asarray(Image.fromarray((np.broadcast_to(grade[:,None],(L,L+2*LADO))*255).astype(np.uint8)).transform((W,H),Image.AFFINE,af,Image.BICUBIC)).astype(np.float32)[...,None]/255
         q=FUNDOV*(1-g)+rgb*g
-        ys=yc+(HOR-CY)*z;som=np.exp(-np.clip(ys-np.arange(H,dtype=np.float32),0,None)/(75*z**.5))[:,None,None]*.8*float(suave(t,.05,.3))
+        ys=yc+(HOR-CY)*z;som=np.exp(-np.clip(ys-np.arange(H,dtype=np.float32),0,None)/(150*z**.5))[:,None,None]*.95
+        # a luz não passa da soleira: o piso junto dela fica escuro
+        q=q*(1-.8*np.exp(-np.clip(np.arange(H,dtype=np.float32)-ys,0,None)/(190*z**.5))*suave(np.arange(H,dtype=np.float32),ys-75,ys-30))[:,None,None]
         sh=sh*(1-som)                              # sombra de contato na soleira
         sai(q*(1-k[...,None])+sh*k[...,None],i)
 if p: p.stdin.close();p.wait()

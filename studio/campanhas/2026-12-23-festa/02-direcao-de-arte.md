@@ -102,3 +102,8 @@ fecho, a festa encolhe e vira o quadrado amarelo da marca. A mão no celular é 
 celular fica em contraluz numa grade, com a festa atrás; o convite e o leitor são dois celulares (sai um, entra o outro); frase da portaria em
 duas linhas e janela mais alta (o toque sai da faixa do Reels); LIBERADO fica 1,1 s; a festa vira a marca no respiro antes de "Cadastre"
 (21,07 s), que já nasce no escuro; a câmera deriva para a esquerda e tira do quadro uma mão que lembrava gesto ofensivo.
+
+**Depois da rodada 4 (23/12):** na travessia o público fica logo atrás da porta (não lê como telão), o piso escurece na soleira e a mão que lembrava
+gesto ofensivo fica fora do quadro desde o primeiro quadro (na versão anterior ainda aparecia por ~1 s); a câmera acompanha o celular da mão, inteiro e com a tela acesa; o
+fundo das telas é a própria porta, sem o homem, desfocada; o convite mostra o envio e o aviso reais; no leitor, o QR chega na tela de outro
+celular, torto e fora de foco, e assenta; a festa clareia antes de virar o amarelo da marca.

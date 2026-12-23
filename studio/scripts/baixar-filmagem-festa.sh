@@ -17,9 +17,10 @@ cortar() { # arquivo início(s) quadros x saída [filtro]
 }
 python3 scripts/compor-porta-festa.py porta "$TMP/pessoa.mp4" "$TMP/show.mp4" "$SAIDA/homem-na-porta.mp4" 122 &
 python3 scripts/compor-porta-festa.py travessia "$TMP/pessoa.mp4" "$TMP/show.mp4" "$SAIDA/travessia.mp4" 106 &
-(python3 scripts/compor-porta-festa.py grade "$TMP/mao.mp4" "$TMP/show.mp4" "$SAIDA/mao-grade.mp4" 91
-ffmpeg -nostdin -v error -y -ss 1.9 -i "$SAIDA/mao-grade.mp4" -vf "gblur=sigma=70,hue=s=0.7" -frames:v 1 -q:v 3 public/festa/fundo-telas.jpg) &
+(python3 scripts/compor-porta-festa.py grade "$TMP/mao.mp4" "$TMP/show.mp4" "$SAIDA/mao-grade.mp4" 91) &
 wait
 cortar show 0.3 218 656 show-fundo "$QUENTE,gblur=sigma=6" &
 wait
+# o fundo das telas é a própria porta, sem o homem, bem desfocada
+ffmpeg -nostdin -v error -y -i "$SAIDA/travessia.mp4" -vf "select='eq(n,27)',gblur=sigma=26" -frames:v 1 -q:v 3 public/festa/fundo-telas.jpg
 echo "Filmagem pronta em $SAIDA"

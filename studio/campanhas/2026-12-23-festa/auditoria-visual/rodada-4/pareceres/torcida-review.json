@@ -1,0 +1,132 @@
+{
+  "avaliador": "torcida-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "evidencias_usadas": [
+    "auditoria-visual/rodada-4/pacote.md",
+    "auditoria/rubrica-visual.md",
+    "auditoria/rubrica.md",
+    "auditoria/criterios-visual.json",
+    "02-direcao-de-arte.md (v3)",
+    "03-copy.md",
+    "docs/jurisprudencia-do-dono.md",
+    "marca/marca.md",
+    "public/festa/LICENCAS.md",
+    "audio/LICENCAS.md",
+    "src/composicoes/festa/Festa.tsx",
+    "scripts/compor-porta-festa.py",
+    "sincronia.md",
+    "qc.json",
+    "evidencias/folha-peca.jpg",
+    "evidencias/folha-gancho.jpg",
+    "evidencias/folha-sistema.jpg",
+    "evidencias/folha-trocas.jpg",
+    "evidencias/folha-trocas-2.jpg",
+    "evidencias/folha-portaria.jpg",
+    "evidencias/folha-virada.jpg",
+    "evidencias/folha-fechamento.jpg",
+    "evidencias/onda.png",
+    "evidencias/sf-0.jpg",
+    "evidencias/sf-45.jpg",
+    "evidencias/sf-105.jpg",
+    "evidencias/sf-130.jpg",
+    "evidencias/sf-200.jpg",
+    "evidencias/sf-255.jpg",
+    "evidencias/sf-325.jpg",
+    "evidencias/sf-376.jpg",
+    "evidencias/sf-435.jpg",
+    "evidencias/sf-485.jpg",
+    "evidencias/sf-550.jpg",
+    "evidencias/sf-565.jpg",
+    "evidencias/sf-580.jpg",
+    "evidencias/sf-615.jpg",
+    "evidencias/sf-638.jpg",
+    "evidencias/sf-650.jpg",
+    "evidencias/sf-690.jpg",
+    "evidencias/sf-790.jpg"
+  ],
+  "notas": {"direcao_de_arte": 8.0, "fidelidade_visual": 8.5, "efeitos": 8.5},
+  "justificativa": {
+    "direcao_de_arte": {
+      "natureza": "execucao",
+      "texto": "A ideia da porta é própria da peça e fecha a história: ele parado diante da festa no quadro 0, a mesma porta vazia em 17,7 s, a câmera entra, a festa vira o quadrado amarelo do logo. Uma luz âmbar só, sem balada, sem fumaça de sinalizador, sem estereótipo; a diretoria é a protagonista. Mas a festa mostrada é plateia de show olhando para um palco. Sem ler a frase, nada na imagem diz torcida: não há bandeira, faixa, instrumento nem gente voltada uns para os outros.",
+      "por_que_nao_e_10": "Trocando o logo e a palavra 'torcida', as cenas filmadas serviriam a qualquer aplicativo de ingresso de show. Pela Q2 isso limita a nota a 8. Falta um sinal de torcida filmado na virada (19,2 a 21,0 s). Com o material de banco disponível, não vejo como chegar a 9."
+    },
+    "fidelidade_visual": {
+      "natureza": "execucao",
+      "texto": "Telas do produto coerentes entre si (mesma Camila, mesmo código EWGR-8FPX, Liberado e depois Já utilizado), CPF mascarado, torcida fictícia, nenhum clube, escudo ou cor de clube real. O verde fica dentro das telas. A marca só aparece no fecho.",
+      "por_que_nao_e_10": "A fala diz 'conferindo lista do grupo e comprovante' e nenhum dos dois aparece; o homem da porta está de manga curta e a mão do corte seguinte tem manga comprida escura; a 'festa da torcida' é um show. A falta do comprovante verdadeiro pesa cerca de 0,3 aqui e não impede publicar."
+    },
+    "efeitos": {
+      "natureza": "execucao",
+      "texto": "O desfoque da festa que entra em foco quando a câmera passa pela porta tem função narrativa, e o clarão de 19,2 s cai com a bateria. Sem efeito de enfeite. O contraluz esconde o rosto do homem sem parecer truque.",
+      "por_que_nao_e_10": "Sobra tom oliva na cena da mão, no fundo das telas e no meio da transformação em logo; a soleira aparece como faixa reta que corta as pessoas entre 18,3 e 18,9 s; o pé do batente direito tem textura espelhada visível no quadro 0."
+    }
+  },
+  "pontos_fortes": [
+    "A diretoria é tratada como quem trabalha e merece a festa, não como problema. Nada de tumulto, capuz, provocação ou pirotecnia.",
+    "A mesma porta no gancho e na virada: a perda e a recompensa se entendem sem som.",
+    "A travessia numa tomada só, com a festa ganhando foco, é o melhor momento da peça.",
+    "Quem fica na porta é alguém convidado pela diretoria (tela real 'Convidar porteiro'), o que respeita como a torcida se organiza.",
+    "Cores de clube não aparecem: a festa inteira está em âmbar."
+  ],
+  "problemas": [
+    {
+      "descricao": "A festa se lê como show de banda: plateia de costas, virada para um palco. Quem é de torcida não reconhece a própria festa.",
+      "gravidade": "media",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-580, sf-615; folha-virada 19,0 a 21,0 s",
+      "correcao": "Pedir ao dono 5 s filmados no celular, na vertical e em contraluz: bandeira lisa azul ou amarela tremulando, ou mãos em surdo e caixa, sem escudo, nome nem rosto. Compor no trecho da travessia do quadro 576 ao 631, com a função esquenta() do script, ocupando a faixa y 600 a 1100 atrás das cabeças. Sem esse material, o critério fica em 8."
+    },
+    {
+      "descricao": "A mão com um dedo erguido, que a direção v3 diz ter tirado do quadro, ainda aparece à direita durante a travessia e vai ficando nítida. Não dá para afirmar qual dedo é, mas em torcida pode ser lido como gesto ofensivo. Do lado esquerdo há outra mão com dedo apontado.",
+      "gravidade": "media",
+      "criterio": "fidelidade_visual",
+      "evidencia": "sf-550 (x 930, y 760 e x 20 a 160, y 760); sf-565 (x 1025, y 795); sf-580 na borda direita (x 1075, y 740)",
+      "correcao": "Só aumentar a deriva para a esquerda traz a outra mão para dentro. Trocar o trecho do show: em compor-porta-festa.py, testar outros valores no lugar do recuo de 0,42 s de SHOW_DE no modo travessia e conferir os quadros 541 a 580 um a um. Se nenhum trecho servir, cobrir a mão direita com máscara suave de cerca de 140 x 340 px seguindo os pontos (930,760) no 550, (1025,795) no 565 e (1075,740) no 580, preenchida com o fundo vizinho do mesmo clipe."
+    },
+    {
+      "descricao": "O homem da porta está de camiseta e a mão que confere o celular veste manga comprida escura. São duas pessoas, e a frase fala da mesma diretoria.",
+      "gravidade": "baixa",
+      "criterio": "fidelidade_visual",
+      "evidencia": "sf-105 contra sf-130",
+      "correcao": "Quadros 119 a 207: fechar o enquadramento na mão e no aparelho, com Filme de={1.35} ate={1.48} e origem perto de '75% 48%', conferindo se a manga sai do quadro sem cortar o celular."
+    },
+    {
+      "descricao": "A fala cita lista do grupo e comprovante, e a tela do celular filmado só mostra reflexo.",
+      "gravidade": "baixa",
+      "criterio": "fidelidade_visual",
+      "evidencia": "sf-130, sf-200 (3,95 a 6,9 s)",
+      "correcao": "Quando o dono enviar comprovantes verdadeiros, com nome, CPF, banco e chave cobertos, colocar um deles em corte cheio do quadro 166 ao 207, na palavra 'comprovante'. Não montar comprovante falso."
+    },
+    {
+      "descricao": "Tom oliva, vizinho do verde que a marca evita, em três lugares: alto da cena da mão, fundo de todas as telas e a festa virando o quadrado amarelo.",
+      "gravidade": "baixa",
+      "criterio": "efeitos",
+      "evidencia": "sf-130 e sf-200 no canto superior esquerdo; sf-255, sf-376 e sf-435 no fundo; sf-638 na metade de baixo do cartão",
+      "correcao": "Quadros 119 a 207: usar em SombraDaFrase cor=\"60,28,10\" com multiplica, como já é feito na virada. Regerar fundo-telas.jpg puxando o matiz para cerca de 28 graus. Quadros 636 a 641: subir o brilho da filmagem de 1 para 2,2 antes de o amarelo cobrir, para o escuro não virar oliva."
+    },
+    {
+      "descricao": "A soleira vira uma faixa clara e reta que corta as pessoas na cintura; parece um balcão ou um telão, não o chão da festa.",
+      "gravidade": "baixa",
+      "criterio": "efeitos",
+      "evidencia": "sf-550 (y 1285), sf-565 (y 1820); folha-virada 18,2 a 18,87 s",
+      "correcao": "Quadros 541 a 566: escurecer o piso em 45% nos 160 px abaixo da soleira e suavizar a borda para 40 a 60 px na tela, mantendo a sombra de contato."
+    },
+    {
+      "descricao": "Textura espelhada no pé do batente direito denuncia a montagem no quadro que vira capa.",
+      "gravidade": "cosmetica",
+      "criterio": "efeitos",
+      "evidencia": "sf-0 (x 975 a 1060, y 1090 a 1250)",
+      "correcao": "Na função alarga(), escurecer em 70% os 70 px espelhados do piso à direita, com borda suave."
+    }
+  ],
+  "riscos": [
+    "Pessoas reconhecíveis na virada (sf-565, sf-615) sob a frase 'Sua diretoria': o registro diz que a Coverr declara ter autorização de imagem, mas associar rostos a torcida organizada é sensível. Preferir trecho de nucas e mãos e levar a decisão ao dono.",
+    "Licença do som: a linha da bateria de Felix Blume em audio/LICENCAS.md não lista a peça Festa. Acrescentar antes do render de entrega.",
+    "O ingresso mostra 'Qua., 23 de dez. · 19:00': a peça envelhece depois dessa data, embora não desminta nada.",
+    "O verde do Liberado ocupa quase toda a tela por cerca de 1,1 s. É do produto e está correto, mas uma torcida rival do verde pode estranhar.",
+    "Argumento mais forte contra o meu veredito: o dono já aprovou esta direção com filmagem de banco, a frase e a bateria dizem 'torcida' o tempo todo, e um símbolo genérico de torcida poderia soar mais falso que a festa neutra. Por essa leitura, a direção de arte mereceria 8,5 ou mais. No sentido oposto, se a mão da travessia for mesmo gesto ofensivo, a condição deveria ser veto."
+  ],
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

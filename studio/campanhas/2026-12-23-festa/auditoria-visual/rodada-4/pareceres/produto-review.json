@@ -1,0 +1,116 @@
+{
+  "avaliador": "produto-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Acabamento do leitor e do ingresso: dar matéria de câmera à subida do QR (quadros 391-409 e 452-467) e mostrar o ingresso com a borda e o picote do produto (quadros 315-342). Nenhum veto: o caminho, os estados e os textos existem no produto.",
+  "evidencias_usadas": [
+    "rodada-4/pacote.md", "rodada-4/sincronia.md", "rodada-4/qc.json",
+    "evidencias/folha-peca.jpg", "evidencias/folha-gancho.jpg", "evidencias/folha-sistema.jpg", "evidencias/folha-trocas.jpg", "evidencias/folha-trocas-2.jpg", "evidencias/folha-portaria.jpg", "evidencias/folha-virada.jpg", "evidencias/folha-fechamento.jpg", "evidencias/onda.png",
+    "evidencias/sf-0.jpg", "sf-45.jpg", "sf-105.jpg", "sf-130.jpg", "sf-200.jpg", "sf-225.jpg", "sf-255.jpg", "sf-285.jpg", "sf-325.jpg", "sf-376.jpg", "sf-393.jpg", "sf-412.jpg", "sf-435.jpg", "sf-465.jpg", "sf-485.jpg", "sf-550.jpg", "sf-565.jpg", "sf-580.jpg", "sf-615.jpg", "sf-638.jpg", "sf-650.jpg", "sf-690.jpg", "sf-790.jpg",
+    "studio/auditoria/rubrica-visual.md", "studio/auditoria/rubrica.md", "studio/auditoria/criterios-visual.json",
+    "02-direcao-de-arte.md", "03-copy.md", "studio/docs/jurisprudencia-do-dono.md", "studio/conhecimento/verdade-do-produto.md", "studio/marca/marca.md", "studio/.claude/skills/somos-direcao-reels/SKILL.md",
+    "studio/src/composicoes/festa/Festa.tsx", "studio/public/festa/LICENCAS.md",
+    "captura/festa-compra.json", "captura/festa-convite.json", "captura/festa-portaria.json", "captura/festa-portaria-2.json",
+    "studio/public/festa/telas/liberado.png", "ja-utilizado.png", "leitor-1.png", "pix-copiado.png", "pix-confirmado.png", "convite.png",
+    "web/src/modulos/portaria/Portaria.tsx:292-402", "web/src/modulos/admin/ConviteUsuario.tsx:95-168", "buscas de texto em web/src/modulos/portaria/Leitor.tsx, web/src/modulos/admin/PortariaEquipe.tsx e web/src/modulos/publico/PaginaPedido.tsx"
+  ],
+  "notas": {"mockups": 8.7, "animacao": 9.0, "fidelidade_visual": 9.1},
+  "justificativa": {
+    "mockups": {
+      "natureza": "execucao",
+      "texto": "Telas reais, sem moldura, com 960 px de largura e nítidas; valores, avisos e resultados se leem no celular. Comparei os prints com o vídeo e com o código: Pix, aviso de copiado, confirmação, convite, leitor, LIBERADO e JÁ UTILIZADO existem com esses textos. Fica abaixo de 9 por um problema médio: na hora da prova, a câmera do leitor mostra um QR chapado, branco puro, sem perspectiva, foco nem ambiente. Parece figura colada. O ingresso também perde a borda e o picote.",
+      "por_que_nao_e_10": "QR sem matéria de câmera; ingresso cortado nas laterais; margens diferentes entre LIBERADO e JÁ UTILIZADO; emenda visível sob o aviso do Pix; textos de apoio abaixo de 40 px (estimado pelo código e pelos styleframes); falta o origem.json das telas."
+    },
+    "animacao": {
+      "natureza": "execucao",
+      "texto": "O produto age em todos os planos: o contador do Pix anda, o toque escurece o botão, o aviso sobe, a confirmação chega sozinha, a tela rola até o ingresso, o convite é enviado, o QR entra na mira e o resultado bate na palavra certa. Há cerca de 0,3 s de respiro antes de LIBERADO. A frase acende com a voz. Movimento entre quadros é inferido das folhas.",
+      "por_que_nao_e_10": "O envio do convite não mostra resultado; o quadrado amarelo cobre parte do logo por 2 quadros; a recusa balança a janela, e o produto não treme em 'Já utilizado'; as duas subidas do QR são iguais."
+    },
+    "fidelidade_visual": {
+      "natureza": "execucao",
+      "texto": "Nada na tela desmente a fala nem o produto. A compra segue a ordem real, a mesma Camila (código EWGR-8FPX) compra, entra e é barrada na segunda leitura, e a entrada às 18:03 combina com a festa às 19:00. Sem faixa de teste, preço de plano, portaria sem internet nem clube real. Verde e laranja só dentro do produto. 'Link na bio' leva a um caminho que existe.",
+      "por_que_nao_e_10": "'Comprovante' é dito e não é visto (pesa cerca de 0,3 neste critério); o nome da torcida fictícia aparece no ingresso, contra a letra da H4; o show é genérico, sem sinal de torcida."
+    }
+  },
+  "pontos_fortes": [
+    "História de produto completa e verdadeira com um ingresso só: Pix, confirmação, QR, LIBERADO e JÁ UTILIZADO, com o mesmo nome e código.",
+    "LIBERADO e JÁ UTILIZADO se entendem no mudo, em menos de 1 s.",
+    "O convite do porteiro mostra que quem lê o QR é uma pessoa escalada, o que torna verdadeira a frase 'sai da porta'.",
+    "A mesma porta abre e fecha a história, e a virada não nasce da tela LIBERADO."
+  ],
+  "problemas": [
+    {
+      "descricao": "A leitura do QR parece figura colada: cartão branco puro, chapado e perfeitamente reto sobre preto, sem celular, foco nem luz. As duas leituras repetem o mesmo movimento.",
+      "gravidade": "media",
+      "criterio": "mockups",
+      "evidencia": "sf-412, sf-465; folha-portaria 13,2-13,8 s e 15,2-15,6 s",
+      "correcao": "Ideal: filmar 3 s de um celular real mostrando o ingresso de demonstração e pôr essa imagem dentro da mira do leitor; não depende do dono. Alternativa no código (Festa.tsx, Leitor, img qr-ingresso.png): transform 'perspective(900px) rotateY(7deg) rotate(' + (-2 - 6*(1-p)) + 'deg)', filter 'brightness(0.9) blur(' + 5*(1-p) + 'px)', deriva de mão de 3 px até a leitura e o fundo da câmera com o show desfocado a 25% de luz. Na segunda leitura, entrar pela direita com rotação de +4 graus."
+    },
+    {
+      "descricao": "O ingresso perde a forma de ingresso: o zoom de 1,08 corta as bordas laterais e os dois recortes do picote que o produto tem.",
+      "gravidade": "baixa",
+      "criterio": "mockups",
+      "evidencia": "sf-325 comparado com telas/pix-confirmado.png",
+      "correcao": "Na página pix-confirmado, trocar o zoom fixo por 1.08 - 0.08*desce (termina em 1,0). Em h, trocar 37*desce por -20*desce e 122*folha por 179*folha, para o convite manter a altura atual de 975 px."
+    },
+    {
+      "descricao": "Margens diferentes nos dois resultados: em LIBERADO o cartão do nome fica a cerca de 11 px da borda da janela; em JÁ UTILIZADO, a cerca de 50 px.",
+      "gravidade": "baixa",
+      "criterio": "mockups",
+      "evidencia": "sf-435 e sf-485",
+      "correcao": "Aplicar em liberado.png a mesma escala de 0.92 com origem '50% 0' usada em ja-utilizado.png, sobre fundo rgb(34,197,94)."
+    },
+    {
+      "descricao": "O aviso 'Código Pix copiado' fica colado sob o cartão, com uma emenda reta e mudança de tom. No produto ele flutua no rodapé da tela.",
+      "gravidade": "baixa",
+      "criterio": "mockups",
+      "evidencia": "sf-255, y de cerca de 1350",
+      "correcao": "Quadros 235-264: deixar o aviso 24 px abaixo do cartão, solto, com sombra '0 20px 50px rgba(0,0,0,.6)', em vez de esticar a janela em 190 px."
+    },
+    {
+      "descricao": "O convite não mostra resultado: o botão escurece e a tela sai. No produto o botão carrega e aparece o aviso 'Usuário convidado.'. No mudo, parece que tocar em enviar já abre o leitor.",
+      "gravidade": "baixa",
+      "criterio": "animacao",
+      "evidencia": "folha-trocas 12,43-13,03 s; ConviteUsuario.tsx:132-136; captura/festa-convite.json ('o envio não é gravado')",
+      "correcao": "Gravar o envio no ambiente de demonstração e mostrar o aviso real 'Usuário convidado.' entre os quadros 380 e 389, adiantando o toque para o quadro 368 (12,27 s) junto com o som."
+    },
+    {
+      "descricao": "Na chegada da marca, o retângulo amarelo ainda é mais alto que o quadrado do logo e cobre os vizinhos e o começo de 'SOMOS'.",
+      "gravidade": "baixa",
+      "criterio": "animacao",
+      "evidencia": "folha-trocas-2, 21,367 e 21,400 s",
+      "correcao": "Em Fecho, atrasar o logo: interpolate(f, [12, 17], [0, 1]) no lugar de [8, 15]. O quadrado assenta sozinho e o resto da marca nasce em volta."
+    },
+    {
+      "descricao": "A recusa balança a janela inteira. No produto, 'Já utilizado' não treme; o tremor é só de inválido, cancelado, outro evento e não encontrado.",
+      "gravidade": "baixa",
+      "criterio": "animacao",
+      "evidencia": "Festa.tsx NEGA (22 px); Portaria.tsx:334",
+      "correcao": "Reduzir a amplitude de NEGA de 22 para 8 px ou retirar, deixando só a batida de escala e o som de recusa."
+    },
+    {
+      "descricao": "Falta o registro de origem das telas no formato exigido pela H7. Hoje a origem está só em LICENCAS.md, e a tela vazia do leitor vem de gravação com outra data.",
+      "gravidade": "baixa",
+      "criterio": "mockups",
+      "evidencia": "busca por *origem*.json não encontra nada em public/festa; leitor-1.png mostra '13 de jan. · 21:00' fora do recorte",
+      "correcao": "Criar public/festa/telas/festa-origem.json com roteiro, data e ambiente de cada print, e regravar leitor-1.png e leitor-2.png no dia da festa de demonstração."
+    },
+    {
+      "descricao": "O nome da torcida fictícia 'GUARDA ANIL' aparece no ingresso. É tela real e discreta, mas a H4 pede nenhum nome antes do fechamento.",
+      "gravidade": "baixa",
+      "criterio": "fidelidade_visual",
+      "evidencia": "sf-325, y de cerca de 750; 10,4-11,5 s",
+      "correcao": "Levar ao dono como exceção explícita, porque o ingresso real traz o nome da torcida. Se ele negar, começar o recorte do ingresso abaixo dessa linha."
+    }
+  ],
+  "riscos": [
+    "Cor das evidências: o verde de LIBERADO aparece perto de rgb(50,222,96) e o print é #22C55E; o laranja também muda. A diferença, estimada a olho, bate com vídeo bt709 convertido para JPG com matriz bt601. Provavelmente o defeito é da extração das evidências, não do vídeo. Conferir um quadro do MP4 e extrair com scale=in_color_matrix=bt709:out_color_matrix=bt601. Isso também pode explicar tons oliva apontados nas imagens. Não descontei nota.",
+    "Comprovantes reais do dono ainda não chegaram. A ausência não mente e não bloqueia a peça, mas a cena da mão mostra só um celular genérico. Com um comprovante verdadeiro coberto, fidelidade visual subiria cerca de 0,3.",
+    "O toque em 'Enviar convite' (y 1393) fica abaixo do limite conservador de y 1250, e 'Confira o documento com foto' (y 1545) pode ficar sob a interface do Reels.",
+    "O ingresso mostra 23 de dezembro: publicado depois, a data já passou. Não é erro, mas pode chamar atenção.",
+    "O texto do post precisa manter que o celular de quem lê o QR precisa de internet e que as telas usam dados fictícios."
+  ],
+  "contra_o_proprio_veredito": "O QR chapado pode ser preciosismo: o público vê um QR na mira, ouve o bipe e lê LIBERADO, e a clareza ganha com a imagem limpa. Um celular filmado traria reflexo e ruído a um plano de menos de 1 s. Por essa leitura, mockups já seria 9.",
+  "portao": "É publicidade com ideia própria, a porta que prende e depois libera a diretoria, e o meio só pode ser deste produto. A filmagem isolada, porém, serviria a outra marca de eventos: o que a prende à Somos é a copy e a prova na tela.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

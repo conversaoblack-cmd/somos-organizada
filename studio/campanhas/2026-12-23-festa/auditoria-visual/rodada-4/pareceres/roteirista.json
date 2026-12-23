@@ -1,0 +1,107 @@
+{
+  "avaliador": "roteirista",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Corrigir a linha reta da soleira na travessia (q 541 a 565) e juntar a entrada do convite com a troca da frase em 11,42 s. As duas mudanças não mexem na voz nem na copy.",
+  "evidencias_usadas": [
+    "auditoria-visual/rodada-4/pacote.md",
+    "auditoria-visual/rodada-4/evidencias/sf-*.jpg (os 23 styleframes)",
+    "evidencias/folha-peca.jpg", "evidencias/folha-gancho.jpg", "evidencias/folha-sistema.jpg", "evidencias/folha-trocas.jpg", "evidencias/folha-trocas-2.jpg",
+    "evidencias/folha-portaria.jpg", "evidencias/folha-virada.jpg", "evidencias/folha-fechamento.jpg", "evidencias/onda.png",
+    "auditoria-visual/rodada-4/sincronia.md", "auditoria-visual/rodada-4/qc.json",
+    "auditoria/rubrica.md", "auditoria/rubrica-visual.md", "auditoria/criterios-visual.json",
+    "02-direcao-de-arte.md", "03-copy.md", "docs/jurisprudencia-do-dono.md", "marca/marca.md", ".claude/skills/somos-direcao-reels/SKILL.md",
+    "src/composicoes/festa/Festa.tsx (para dar valores nas correções)", "scripts/compor-porta-festa.py (idem)"
+  ],
+  "notas": {"composicao": 8.6, "tipografia": 9.0, "ritmo": 8.7, "animacao": 9.0},
+  "justificativa": {
+    "composicao": {
+      "natureza": "execucao",
+      "texto": "Um herói por quadro em quase toda a peça: homem no vão, tela única, resultado em cor cheia, marca com um botão. A frase fica sempre em y 290 até o fecho, e o fundo das telas é escuro e quieto. O gancho se lê em 1 s.",
+      "por_que_nao_e_10": "Na travessia, o público é cortado por uma linha reta sobre um piso mais claro e parece imagem num telão (sf-550, sf-565). O celular, que é o herói da cena 2, sai pela direita durante boa parte do plano. O toque em Enviar convite e o aviso de Pix copiado caem abaixo de y 1250."
+    },
+    "tipografia": {
+      "natureza": "execucao",
+      "texto": "Archivo 800, corpo 78 (92 no fecho), frase inteira no corte, um destaque amarelo por frase e palavra acesa junto com a voz. As palavras em espera continuam legíveis sobre todos os fundos vistos. Só há detalhes de baixa gravidade.",
+      "por_que_nao_e_10": "A quebra separa 'lista do / grupo'. Na portaria a frase fica a cerca de 40 px da janela, contra cerca de 80 px nas outras telas. A borda da verga passa por trás da última linha em 18,2 a 18,5 s."
+    },
+    "ritmo": {
+      "natureza": "hipotese",
+      "texto": "O plano casa com a fala, há respiro antes de LIBERADO, JÁ UTILIZADO fica 1,85 s e a festa tem 1,9 s antes do fecho. O tempo de leitura das frases passa do mínimo (palavras x 0,3 + 0,5 s) em todas, menos em uma.",
+      "por_que_nao_e_10": "De 11,42 a 15,78 s passam cinco estados de tela. O convite, prova de que a diretoria pode sair da porta, só fica parado de 12,1 a 12,95 s, com o toque no meio. A frase dessa cena dura 2,96 s para 9 palavras (mínimo de 3,2 s). O QR da segunda leitura para só 0,2 s antes da recusa.",
+      "metrica_que_confirma": "Curva de retenção do post: queda entre 11 e 16 s derruba a nota; curva estável nesse trecho confirma. No gancho, taxa de pulo e retenção nos 3 s."
+    },
+    "animacao": {
+      "natureza": "execucao",
+      "texto": "As ações são do produto e têm causa: toque, botão apagado, aviso de copiado, confirmação que sobe, rolagem até o ingresso, QR entrando na mira, liberado, o mesmo QR recusado. O convite e o leitor em dois celulares deixam claro que quem lê é outra pessoa. Movimento entre quadros foi inferido pelas folhas.",
+      "por_que_nao_e_10": "A passagem da festa para a marca escurece num amarelo-oliva por cerca de 4 quadros e o cartão cobre o começo do nome ao pousar. O toque em Enviar convite não mostra retorno além do botão apagado."
+    }
+  },
+  "pontos_fortes": [
+    "Quadro 0 já é o gancho: silhueta presa na porta, festa atrás e a frase inteira legível no mudo.",
+    "A mesma porta abre e resolve a história: homem parado no começo, vão livre e câmera entrando em 'sai da porta'.",
+    "LIBERADO e JÁ UTILIZADO, em cor cheia e com o mesmo nome e código, provam 'uma vez só' sem precisar da voz.",
+    "LIBERADO cai em 'porta' e JÁ UTILIZADO cai em 'uma': imagem e fala dizem a mesma coisa no mesmo instante.",
+    "Fecho com uma ação só, botão dentro da zona segura e visível por 5,8 s."
+  ],
+  "problemas": [
+    {
+      "descricao": "Na travessia, o público termina numa linha horizontal dura e o piso abaixo dela é mais claro que a base das pessoas. Sem os batentes no quadro, a festa parece projetada num telão, bem no pagamento do gancho.",
+      "gravidade": "media",
+      "criterio": "composicao",
+      "evidencia": "folha-virada 18,03 a 18,87 s; sf-550 (linha em y 1285); sf-565 (faixa de piso em y 1820)",
+      "correcao": "Em scripts/compor-porta-festa.py, modo travessia, escurecer o piso até o tom da base do público: depois da linha 155, multiplicar rgb, só abaixo de ys, por (1 - 0.75*suave(t,.05,.35)). Na linha 151, trocar as constantes +9 e +5 por +34 e +26, para a soleira ter cerca de 60 px de transição. Conferir q 541, 550, 558 e 565: não pode haver borda clara sob as pessoas."
+    },
+    {
+      "descricao": "O convite do porteiro tem pouco tempo parado: a folha sobe em 11,42 s, a janela sobe de novo com a frase em 11,8 s e o toque já vem em 12,45 s. São dois movimentos seguidos sobre a tela que sustenta 'você escala alguém'.",
+      "gravidade": "media",
+      "criterio": "ritmo",
+      "evidencia": "folha-trocas 11,73 a 12,53 s; sincronia.md (folha 11,42, escala 11,8, envia 12,45)",
+      "correcao": "Em Festa.tsx, T.escala: 11.8 -> 11.42, igual a T.folha, e passa(escala, 9) -> passa(escala, 11). A frase e a janela mudam num movimento só, o convite para em 11,79 s em vez de 12,1 s e a frase fica 3,34 s na tela. A frase anterior ainda dura 4,49 s. As palavras seguem acendendo nos mesmos quadros."
+    },
+    {
+      "descricao": "O celular, herói da cena 2, tem a ponta cortada pela borda direita em boa parte do plano, e o pilar escuro cruza atrás da mão e da frase ao mesmo tempo. A tela nunca aparece: no mudo, só a frase diz que é lista e comprovante.",
+      "gravidade": "media",
+      "criterio": "composicao",
+      "evidencia": "folha-gancho 4,27 a 6,13 s; sf-130; comparar com sf-200, onde o aparelho aparece inteiro",
+      "correcao": "Refazer o mao-grade.mp4 com o recorte da mão deslocado para a direita na fonte (scripts/compor-porta-festa.py, linha 34, só o crop de HOMEM: 665 -> cerca de 725), para o aparelho ficar uns 100 px mais à esquerda. Conferir q 128, 150 e 176 com a ponta do celular em x <= 1000. Se a fonte não tiver margem, usar um trecho em que o aparelho esteja inteiro, como o do fim do plano (a partir de 6,4 s), desde que cubra 89 quadros."
+    },
+    {
+      "descricao": "A segunda leitura é curta: o verde sai em 0,3 s e o QR fica parado só 0,2 s antes da recusa. Quem vê no mudo pode não perceber que é o mesmo ingresso voltando.",
+      "gravidade": "baixa",
+      "criterio": "ritmo",
+      "evidencia": "folha-portaria 15,0 a 15,8 s; Festa.tsx linha 190",
+      "correcao": "T.volta: 15.05 -> 14.92, e no Leitor da segunda leitura ate={jaUsado - 6} -> {jaUsado - 9}. LIBERADO ainda fica 0,97 s e o QR para 0,3 s. Mover junto o efeito 'pagina4'."
+    },
+    {
+      "descricao": "Ao virar marca, a festa passa por um amarelo-oliva escuro na metade de baixo e o cartão cobre o começo de 'SOMOS' ao pousar.",
+      "gravidade": "baixa",
+      "criterio": "animacao",
+      "evidencia": "sf-638; folha-trocas-2 21,267 a 21,400 s",
+      "correcao": "Em PortaViraMarca, clarear a imagem antes do amarelo: filter brightness de 1 a 2.2 entre p 0.3 e 0.6, e a camada COR.amarelo de [0.45, 0.92] para [0.35, 0.7]. Atrasar a entrada do logo de [8, 15] para [11, 16], para o nome surgir com o quadrado quase no lugar."
+    },
+    {
+      "descricao": "O toque em Enviar convite (y 1392) e o aviso 'Código Pix copiado' (y 1355 a 1523) ficam abaixo de y 1250, faixa que o texto do post cobre quando está aberto. Com o post fechado, os dois aparecem.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-376 e sf-255",
+      "correcao": "Não mexer nesta rodada: subir o botão exigiria cortar o título 'Convidar porteiro' ou regravar a tela. Se houver nova captura, gravar o convite sem o parágrafo de ajuda não é possível (é do produto); preferir janela de captura mais baixa, com o rodapé fixo mais perto do campo de e-mail."
+    },
+    {
+      "descricao": "A quebra de linha separa 'lista do' de 'grupo', que é uma expressão só.",
+      "gravidade": "baixa",
+      "criterio": "tipografia",
+      "evidencia": "sf-105, sf-130, sf-200",
+      "correcao": "Só nessa frase, corpo 70 em quatro linhas: 'Fica na porta,' / 'conferindo' / 'lista do grupo' / 'e comprovante.'. O bloco termina perto de y 592, acima da verga (y 605 a 620 em 3,1 a 3,95 s). Conferir q 105; se encostar na verga, manter a quebra atual."
+    }
+  ],
+  "riscos": [
+    "Comprovantes verdadeiros ainda não enviados pelo dono: pesam cerca de 0,3 ponto na composição da cena 2 e não travam a peça, porque a frase carrega a informação. Com um comprovante real, com dados cobertos, na tela do celular, a cena passaria a provar o que a voz diz.",
+    "O público da virada é de show, sem sinal de torcida (faixa, camisa, bateria). A cena funciona, mas filmagem de torcida real só viria do dono.",
+    "Há mãos com dedos erguidos no público desfocado (q 0, x 250 a 340; q 550, canto esquerdo). Vale conferir em tela cheia para não lembrar gesto de torcida.",
+    "Movimento, som e sensação de velocidade foram inferidos por quadros e tempos; não assisti ao vídeo. As correções em código não foram testadas."
+  ],
+  "portao": "Tem linguagem própria: a porta que prende a diretoria no começo e que a câmera atravessa no fim é ideia desta peça, não enfeite de banco. A parte menos própria é a festa em si, que serviria a qualquer show.",
+  "argumento_contra_o_veredito": "A soleira dura menos de 1 s, em movimento, e quase ninguém para o quadro ali; o convite é entendido pelo título e pelo toque. Por esse lado as duas condições seriam preciosismo e a peça já estaria em 9. Mantenho a condição porque os dois pontos caem nos momentos que sustentam a história: a prova de que alguém assume a porta e a entrada na festa.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

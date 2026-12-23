@@ -1,5 +1,5 @@
 {
- "_comentario": "Festa: 'Você escala alguém' = a diretoria convida o porteiro na página Portaria do painel. Só preenche; o envio não é gravado. Rodar com ALTURA_JANELA=480: o rodapé do modal é fixo e o botão Enviar convite cabe junto do formulário.",
+ "_comentario": "Festa: 'Você escala alguém' = a diretoria convida o porteiro na página Portaria do painel, envia e o sistema avisa. No ambiente local não há provedor de e-mail: nada é enviado. Rodar com ALTURA_JANELA=480: o rodapé do modal é fixo e o botão Enviar convite cabe junto do formulário.",
  "base": "http://127.0.0.1:4173",
  "conta": "diretoria@brasil.test",
  "entrarEm": "/brasil/admin",
@@ -69,6 +69,28 @@
   {
    "acao": "print",
    "nome": "convite"
+  },
+  {
+   "acao": "tocar",
+   "nome": "enviar",
+   "depoisMs": 150,
+   "seletor": "[role=dialog] button:has-text('Enviar convite'), dialog button:has-text('Enviar convite')"
+  },
+  {
+   "acao": "print",
+   "nome": "convite-enviando"
+  },
+  {
+   "acao": "esperar",
+   "texto": "Usuário convidado."
+  },
+  {
+   "acao": "pausa",
+   "ms": 350
+  },
+  {
+   "acao": "print",
+   "nome": "convite-enviado"
   }
  ]
 }

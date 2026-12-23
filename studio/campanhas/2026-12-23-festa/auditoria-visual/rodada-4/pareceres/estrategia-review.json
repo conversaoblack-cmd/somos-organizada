@@ -1,0 +1,138 @@
+{
+  "avaliador": "estrategia-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Corrigir o corte reto entre a festa e o piso na travessia (529-568) e tirar o meio da peça do fundo marrom genérico (208-529). Sem isso, direção de arte e composição ficam abaixo de 9.",
+  "evidencias_usadas": [
+    "auditoria-visual/rodada-4/pacote.md",
+    "studio/auditoria/criterios-visual.json",
+    "studio/auditoria/rubrica-visual.md",
+    "studio/auditoria/rubrica.md",
+    "01-briefing.md",
+    "02-direcao-de-arte.md",
+    "03-copy.md",
+    "studio/docs/jurisprudencia-do-dono.md",
+    "studio/marca/marca.md",
+    "studio/.claude/skills/somos-direcao-reels/SKILL.md",
+    "rodada-4/sincronia.md",
+    "rodada-4/qc.json",
+    "evidencias/folha-peca.jpg",
+    "evidencias/folha-gancho.jpg",
+    "evidencias/folha-sistema.jpg",
+    "evidencias/folha-trocas.jpg",
+    "evidencias/folha-trocas-2.jpg",
+    "evidencias/folha-portaria.jpg",
+    "evidencias/folha-virada.jpg",
+    "evidencias/folha-fechamento.jpg",
+    "evidencias/sf-0.jpg",
+    "evidencias/sf-105.jpg",
+    "evidencias/sf-130.jpg",
+    "evidencias/sf-200.jpg",
+    "evidencias/sf-255.jpg",
+    "evidencias/sf-285.jpg",
+    "evidencias/sf-325.jpg",
+    "evidencias/sf-376.jpg",
+    "evidencias/sf-435.jpg",
+    "evidencias/sf-485.jpg",
+    "evidencias/sf-550.jpg",
+    "evidencias/sf-565.jpg",
+    "evidencias/sf-580.jpg",
+    "evidencias/sf-615.jpg",
+    "evidencias/sf-638.jpg",
+    "evidencias/sf-690.jpg",
+    "evidencias/sf-790.jpg",
+    "src/composicoes/festa/Festa.tsx (busca por constantes de posição, sem leitura integral)"
+  ],
+  "notas": {
+    "direcao_de_arte": 8.5,
+    "composicao": 8.5
+  },
+  "justificativa": {
+    "direcao_de_arte": {
+      "natureza": "execucao",
+      "texto": "Há uma imagem-conceito clara e que serve à venda: a diretoria do lado de fora, a festa acesa do outro lado, a mesma porta atravessada no fim. Abertura, virada e a festa que encolhe até virar o quadrado amarelo da marca formam uma história própria. Q2: a peça inteira não é intercambiável, porque a história da porta é da diretoria. O trecho de 7 a 17,6 s é: tela em cartão sobre desfoque marrom serviria a qualquer aplicativo de ingresso, e nada na imagem (fora do texto) diz torcida.",
+      "por_que_nao_e_10": "O mundo da porta some por 10,7 s (38% da peça); na travessia a multidão termina numa linha reta sobre o piso e parece um telão; a cena da conferência não mostra lista nem comprovante; o público é de show, sem sinal de torcida.",
+      "metrica_que_confirma": "Apoio à leitura, não nota de hipótese: queda na curva de retenção entre 7 e 17 s confirma que o meio ficou genérico; toques no link da bio por alcance (meta do briefing, 1%) mostram se a virada vende."
+    },
+    "composicao": {
+      "natureza": "execucao",
+      "texto": "Um herói por quadro em quase toda a peça, frase sempre no mesmo lugar (y 290), telas com 950-980 px de largura e resultado do leitor legível em um segundo. No fechamento, marca, frase e botão ficam acima de y 1250 e a hierarquia é imediata.",
+      "por_que_nao_e_10": "No quadro 550 a verga da porta encosta na base da última linha da frase; nas telas de duas linhas o cartão fica a cerca de 36 px do texto, contra cerca de 78 px nas de três; o toque em Enviar convite e metade do QR do ingresso ficam abaixo de y 1250; no gancho, o quarto inferior é preto vazio.",
+      "metrica_que_confirma": "Retenção nos 3 s (meta do briefing, 60%) para o quadro do gancho; retenção média (meta, 50%) para a leitura das telas."
+    }
+  },
+  "pontos_fortes": [
+    "A mesma porta abre e resolve a história: quem assiste entende a perda e a recompensa sem explicação (sf-0, folha-virada).",
+    "O gancho tem leitura imediata: silhueta única, contraluz âmbar e frase fora da figura (sf-0).",
+    "LIBERADO e JÁ UTILIZADO ocupam o quadro e provam a promessa de 'uma vez só' com a tela real (sf-435, sf-485).",
+    "A festa encolhe e vira o quadrado amarelo do logo: a marca chega por causa da cena, não como cartão colado (folha-trocas-2).",
+    "O fechamento pede uma ação só, com o botão visível de cerca de 22,5 s até o fim (folha-fechamento)."
+  ],
+  "problemas": [
+    {
+      "descricao": "Na travessia, a multidão termina numa linha horizontal reta e dura sobre o piso. Lê-se como telão apoiado no chão, não como gente dentro do salão, justo no momento que paga a promessa da peça.",
+      "gravidade": "media",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-550 (linha em y ~1283), sf-565 (linha em y ~1820), folha-virada 18,03-18,87 s",
+      "correcao": "Quadros 529-568, em compor-porta-festa.py: trocar o corte por máscara com degradê de 140-180 px na base da festa, escurecer o piso nos primeiros 120 px depois da soleira (multiplicar a ~50%) e pôr no piso um reflexo âmbar da festa, desfocado (~40 px, 25-30% de opacidade). Se a linha ainda aparecer, acelerar a aproximação para a soleira sair do quadro até o 556."
+    },
+    {
+      "descricao": "O bloco do produto abandona o mundo da porta: cartão sobre desfoque marrom, com tom oliva no alto à esquerda. É o trecho que poderia ser de outra marca, e dura 10,7 s.",
+      "gravidade": "media",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-255, sf-285, sf-325, sf-376, sf-435, sf-485; folha-peca 7,2-17,6 s",
+      "correcao": "Quadros 208-529: trocar fundo-telas.jpg por um quadro da própria porta do gancho sem o homem, com desfoque de 30-40 px e brilho ~0,3, deixando reconhecíveis a verga e a luz âmbar atrás do cartão. Aplicar a multiplicação quente já usada na festa (60,28,10) para tirar o oliva. Nos quadros 388-529 (leitor), subir a luz da porta para ~0,4: a leitura do QR acontece na porta. Fundo parado, para não competir (H2)."
+    },
+    {
+      "descricao": "A fala diz lista do grupo e comprovante, e a imagem mostra só uma mão com o celular de perfil, sem conteúdo. A dor específica da diretoria fica por conta do texto.",
+      "gravidade": "media",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-130, sf-200, folha-gancho 4,0-6,7 s",
+      "correcao": "Depende do dono: 2 ou 3 comprovantes de Pix verdadeiros, com nome, CPF, chave e banco cobertos. Ao chegarem, usar em 166-207 ('comprovante'), um por vez, com ~900 px de largura, e manter a mão em 119-165. Sem o material, manter como está e não montar comprovante. Pesa cerca de 0,3 ponto neste critério e não impede publicar."
+    },
+    {
+      "descricao": "A verga da porta passa por trás da última linha da frase durante a aproximação; no 550 a borda clara encosta na base de 'e curte a festa.'.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-550 (borda em y ~527, base do texto em y ~525), folha-virada 18,2-18,7 s",
+      "correcao": "Quadros 541-562: estender a sombra da frase (SombraDaFrase quente, multiplicada) até y ~620 com força ~0,75 para apagar a borda atrás do texto, ou segurar a verga abaixo de y 580 até o 548 e cruzar a faixa do texto em no máximo 6 quadros."
+    },
+    {
+      "descricao": "Nas frases de duas linhas o cartão quase encosta no texto: cerca de 36 px, contra cerca de 78 px nas de três linhas. Com o verde e o laranja, o bloco fica apertado em cima e sobra vazio embaixo.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-376, sf-435, sf-485 (texto até y ~457, cartão a partir de y ~490-497)",
+      "correcao": "Quadros 363-529: recortar ~24 px do topo da janela, mantendo o conteúdo na mesma posição, para o vão chegar a ~60 px. Não descer o cartão, para não empurrar o botão ainda mais para baixo."
+    },
+    {
+      "descricao": "Duas provas ficam abaixo do limite conservador de y 1250: o toque em Enviar convite e a metade de baixo do QR do ingresso. Não chegam à faixa sempre coberta (y 1536), mas perdem força com o texto do post aberto.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-376 (botão em y 1333-1452), sf-325 (QR em y 1077-1446)",
+      "correcao": "Convite: entre 360 e 370, rolar o conteúdo ~200 px para cima dentro da janela, deixando Nome, E-mail e o botão; o toque cai em y ~1190. Ingresso: reduzir em ~90 px o vão entre a data e o picotado só se houver captura real assim; caso contrário, manter."
+    },
+    {
+      "descricao": "Na passagem da festa para a marca, o amarelo sobre a imagem escura vira verde-oliva por alguns quadros. A marca não usa verde.",
+      "gravidade": "baixa",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-638 (metade de baixo do retângulo), folha-trocas-2 21,27-21,30 s",
+      "correcao": "Quadros 636-641, em PortaViraMarca: antes do amarelo, passar por âmbar (#FFB020) com 60% de opacidade entre p 0,30 e 0,55 e só então entrar #FFCC00 de p 0,55 a 0,85; ou clarear a imagem (brightness 1,6) enquanto o amarelo entra."
+    },
+    {
+      "descricao": "O quarto inferior do gancho é preto vazio e o homem perde as pernas no escuro: a figura ocupa pouco do quadro no segundo que decide a retenção.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-0 (preto a partir de y ~1400; homem com ~240 px de largura)",
+      "correcao": "Quadros 0-93: começar com a câmera ~12% mais perto (perto da escala do quadro 105), manter a verga abaixo de y 600 e levar o reflexo âmbar no piso até y ~1550, com queda gradual."
+    }
+  ],
+  "riscos": [
+    "Argumento mais forte contra o meu veredito: a peça já é clara, honesta e completa, e o que falta é acabamento que o público talvez não note no celular. Mais uma rodada pode atrasar o único dado que resolve a dúvida, o do post publicado.",
+    "Sem sinal visual de torcida, a peça pode atrair quem faz festa em geral, e não diretoria. O texto segura o público certo, mas quem vê sem ler vê um show. Filmagem de torcida real só viria do dono.",
+    "Funil fora da peça: depois do link na bio ainda há cadastro, vídeo de verificação e conta de recebimento. 'Antes da próxima festa' só se cumpre com folga; o texto do post já avisa e não deve ser cortado.",
+    "Peça para Reels orgânico. Nada aqui justifica verba paga antes de medir retenção e cadastros.",
+    "Movimento entre quadros foi inferido pelas folhas de contato; não assisti ao vídeo nem ouvi o som."
+  ],
+  "resposta_do_portao": "Publicidade com ideia própria na abertura, na virada e no fechamento; interface sobre fundo genérico no meio. A peça inteira não serviria a outra marca, mas o trecho de 7 a 17,6 s serviria.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

@@ -5,9 +5,9 @@ Todos os clipes foram conferidos um a um em 23/12/2026: filmagem real (sem selo 
 | Arquivo | Clipe | Licença | Trecho e tratamento |
 |---|---|---|---|
 | `filmagem/homem-na-porta.mp4` | Coverr, https://coverr.co/videos/the-silhouette-of-a-man-who-is-standing-in-a-tunnel-my36yvtg8f, com o show https://coverr.co/videos/live-music-concert-fhbyqqs1vm ao fundo | Coverr License (https://coverr.co/license): uso comercial livre, sem crédito obrigatório; a Coverr declara ter autorização de imagem das pessoas | a partir de 0,1 s; o dia lá fora vira o show desfocado em luz quente (`scripts/compor-porta-festa.py`); homem em silhueta, sem alteração |
-| `filmagem/mao-grade.mp4` | Coverr, https://coverr.co/videos/typing-on-a-smartphone-my6immja7t, com o mesmo show ao fundo | idem | a partir do começo; mão em contraluz numa grade; o dia atrás da grade vira o show desfocado (`scripts/compor-porta-festa.py grade`); a pessoa não é alterada. Um quadro bem desfocado vira o fundo das telas (`fundo-telas.jpg`) |
+| `filmagem/mao-grade.mp4` | Coverr, https://coverr.co/videos/typing-on-a-smartphone-my6immja7t, com o mesmo show ao fundo | idem | a partir do começo; mão em contraluz numa grade; o dia atrás da grade vira o show desfocado (`scripts/compor-porta-festa.py grade`); a pessoa não é alterada. |
 | `filmagem/show-fundo.mp4` | Coverr, https://coverr.co/videos/live-music-concert-fhbyqqs1vm | idem | a partir de 0,3 s, luz quente, desfocado e escurecido |
-| `filmagem/travessia.mp4` | os mesmos dois clipes de `homem-na-porta.mp4` | idem | a mesma porta sem o homem; a câmera atravessa o vão e segue dentro do show, sem corte (`scripts/compor-porta-festa.py travessia`) |
+| `filmagem/travessia.mp4` | os mesmos dois clipes de `homem-na-porta.mp4` | idem | a mesma porta sem o homem; a câmera atravessa o vão e segue dentro do show, sem corte (`scripts/compor-porta-festa.py travessia`). Um quadro bem desfocado vira o fundo das telas (`fundo-telas.jpg`) |
 
 Todos em corte vertical, um quadro da câmera por quadro do vídeo (24/25 → 30 q/s).
 
@@ -16,7 +16,7 @@ Todos em corte vertical, um quadro da câmera por quadro do vídeo (24/25 → 30
 - Não escrever nem insinuar que as pessoas filmadas são clientes, diretores ou torcedores reais.
 - `telas/`: produto real no ambiente local de demonstração (torcida fictícia Guarda Anil, pessoa e CPF fictícios), módulo
   de sócios desligado; roteiros em `campanhas/2026-12-23-festa/captura/`. No leitor, tela, resultado e ingresso são
-  prints reais (a tela vazia do leitor vem de uma gravação anterior do mesmo dia; a data dela fica fora do recorte); só a subida do ingresso diante da câmera é refeita a 30 q/s (a gravação saía a ~7). O Pix confirma pelo aviso (webhook), sem "Já paguei".
+  prints reais (a tela vazia do leitor vem de uma gravação anterior do mesmo dia; a data dela fica fora do recorte); a chegada do ingresso diante da câmera é refeita a 30 q/s (a gravação saía a ~7): o QR é o print real; o corpo do celular em volta dele, o foco e a luz são compostos. O convite é enviado de verdade no ambiente local, que não tem provedor de e-mail (nada sai). O Pix confirma pelo aviso (webhook), sem "Já paguei".
 - `mix-previa.m4a`: voz (Lucas Z, take 1) + bateria CC0 de Felix Blume + efeitos sintetizados no estúdio (`audio/LICENCAS.md`).
 - Termos gerais do Mixkit (https://mixkit.co/terms/) lidos em 23/12/2026: uso pessoal e comercial; proibido revender o arquivo e
   baixar em massa por robô. **Marca ou logotipo de terceiro que apareça no clipe não está liberado**: conferir o telão do palco.
