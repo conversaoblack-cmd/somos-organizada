@@ -1,0 +1,115 @@
+{
+  "avaliador": "roteirista",
+  "veredito": "APROVA",
+  "evidencias_usadas": [
+    "studio/campanhas/2026-12-23-festa/auditoria-copy/rodada-4/pacote.md",
+    "studio/auditoria/rubrica-copy.md",
+    "studio/auditoria/rubrica.md",
+    "studio/auditoria/criterios-copy.json",
+    "studio/campanhas/2026-12-23-festa/01-briefing.md",
+    "studio/campanhas/2026-12-23-festa/03-copy.md",
+    "studio/campanhas/2026-12-23-festa/contagem.txt",
+    "studio/marca/marca.md",
+    "studio/conhecimento/publico.md",
+    "studio/conhecimento/verdade-do-produto.md",
+    "studio/docs/jurisprudencia-do-dono.md",
+    "studio/campanhas/2026-12-20-socios/03-copy.md",
+    "studio/campanhas/2026-12-21-socio-em-dia/03-copy.md",
+    "studio/campanhas/2026-12-21-caravana/03-copy.md",
+    "web/src/modulos/publico/PaginaPedido.tsx (55-354)",
+    "web/src/modulos/portaria/Portaria.tsx (288-382)",
+    "web/src/modulos/admin/PortariaEquipe.tsx (30-99)",
+    "functions/src/api/ingressos.ts (430-510)",
+    "functions/src/dominio/processamento.ts (50-164)",
+    "functions/src/api/saas.ts (268-315)"
+  ],
+  "notas": {
+    "gancho": 9.1,
+    "clareza": 9.1,
+    "argumento": 9.1,
+    "linguagem": 9.2,
+    "extensao": 9.1
+  },
+  "justificativa": {
+    "gancho": {
+      "natureza": "hipotese",
+      "texto": "Perda na 2ª palavra, cena concreta (porta, comprovante) e público escolhido pela própria cena: só quem trabalha na festa confere comprovante na porta. Voz e tela dizem o mesmo, a frase se lê igual sem a vírgula e a batida 5 paga a promessa (perdeu -> curte).",
+      "por_que_nao_e_10": "A 2,4 palavras/s, 'na porta' só chega a ~3 s. Até lá a voz diz 'Você perdeu a festa da torcida', que também serve para o torcedor que faltou. No mudo o problema é menor, porque a frase entra inteira. Também não há número. Frase para 9,5: 'Você ficou na porta conferindo comprovante e perdeu a festa da torcida.' (12 palavras): quem trabalha se reconhece no 1º segundo e a perda fecha a frase. O preço é adiar 'perdeu'.",
+      "metrica_que_confirma": "taxa de pulo e retenção nos 3 s (meta do briefing: >= 60%)"
+    },
+    "clareza": {
+      "natureza": "execucao",
+      "texto": "Dez frases curtas, uma ideia em cada, todas com sujeito. Lidas só na tela, contam a história na ordem da noite: porta, lista, Pix, ingresso, QR, festa, cadastro.",
+      "por_que_nao_e_10": "'O porteiro lê o QR.' não diz QR de quê: a cena anterior fala de Pix, que também tem QR, e em nenhum momento a peça diz que o ingresso tem QR. Frase para 9,5: 'O porteiro lê o QR do ingresso. Cada ingresso entra uma vez só.'"
+    },
+    "argumento": {
+      "natureza": "execucao",
+      "texto": "A cadeia fecha: a lista quebra na porta, o pagamento libera o ingresso, o porteiro lê, ninguém confere comprovante. A batida 3 responde ao 'eu já vendo no Pix' ao ligar pagamento e ingresso, e o código sustenta (o pedido pago gera os ingressos na mesma transação).",
+      "por_que_nao_e_10": "A resposta da batida 3 é parcial: quem já vende no Pix pode dizer 'eu também mando na hora'. O que muda, o Pix confirmado sem ninguém conferir, só aparece na batida 5. Frase para 9,5: 'Agora o Pix se confirma e o ingresso sai na hora. O dinheiro cai na conta da torcida.'"
+    },
+    "linguagem": {
+      "natureza": "execucao",
+      "texto": "Fala de quem faz festa: 'lista no grupo', 'até a porta abrir', 'curte a festa'. Sem jargão, sem estereótipo, sem rir da diretoria. Frases de 4 a 10 palavras, fáceis de falar.",
+      "por_que_nao_e_10": "'Ninguém precisa conferir comprovante' é explicativa justo na virada, onde a voz deveria subir. Frase para 9,5: 'Ninguém confere comprovante. Você também curte a festa.'"
+    },
+    "extensao": {
+      "natureza": "execucao",
+      "texto": "Recontei: 10 + 9 + 17 + 11 + 9 + 14 = 70, igual ao contagem.txt e abaixo de 72. Pela referência real (Sócio em dia, 69 palavras em 29,2 s com pausas e também 10 frases), a fala termina em ~29,6 s, sem acelerar.",
+      "por_que_nao_e_10": "Sobram ~0,4 s até os 30 s para o respiro antes da virada e para segurar o CTA. Para 9,5, a mesma copy com ~68 palavras; o corte mais barato é 'Ninguém confere comprovante.' (-1)."
+    }
+  },
+  "pontos_fortes": [
+    "O gancho é dor pessoal, não de controle: diferencia a peça da Caravana e das duas de sócio.",
+    "Fecho do loop com as mesmas palavras do gancho: 'comprovante', 'você', 'festa', de perdeu para curte.",
+    "'Lista no grupo só funciona até a porta abrir' dá razão ao jeito de hoje e mostra onde ele quebra, sem culpado e sem reticências.",
+    "'Quem paga no Pix recebe o ingresso' deixa claro que é o pagamento que libera o ingresso.",
+    "A palavra 'sócio' não aparece na voz, na tela nem no post; sem preço de plano e sem 'lucro'."
+  ],
+  "problemas": [
+    {
+      "descricao": "'O porteiro lê o QR.' não diz QR de quê. Logo depois de uma cena de Pix, pode ser lido como o QR do Pix, e a regra do dono pede que cada frase se entenda sozinha.",
+      "gravidade": "baixa",
+      "criterio": "clareza",
+      "evidencia": "03-copy.md, batida 4; a palavra QR não aparece ligada a 'ingresso' em nenhuma batida",
+      "correcao": "O porteiro lê o QR do ingresso. Cada ingresso entra uma vez só. (13 palavras, +2)"
+    },
+    {
+      "descricao": "A batida 3 não diz o que muda para quem já vende no Pix: a confirmação sem ninguém conferir. 'Na hora' sozinho pode ser respondido com 'eu também mando na hora'.",
+      "gravidade": "baixa",
+      "criterio": "argumento",
+      "evidencia": "03-copy.md, batida 3; PaginaPedido.tsx:278 ('Esta tela atualiza sozinha'); processamento.ts:93-152",
+      "correcao": "Agora o Pix se confirma e o ingresso sai na hora. O dinheiro cai na conta da torcida. (18 palavras, +1)"
+    },
+    {
+      "descricao": "Na voz, o 1º segundo e meio ('Você perdeu a festa...') ainda não separa a diretoria do torcedor que faltou.",
+      "gravidade": "baixa",
+      "criterio": "gancho",
+      "evidencia": "03-copy.md, batida 1; 'na porta' são a 7ª e a 8ª palavras, ~3 s a 2,4 palavras/s",
+      "correcao": "Você ficou na porta conferindo comprovante e perdeu a festa da torcida. (12 palavras, +2; alternativa para teste, não somar às outras correções sem cortar)"
+    },
+    {
+      "descricao": "A primeira frase da virada é explicativa e gasta uma palavra num roteiro que está no limite do tempo.",
+      "gravidade": "baixa",
+      "criterio": "linguagem",
+      "evidencia": "03-copy.md, batida 5; contagem.txt",
+      "correcao": "Ninguém confere comprovante. Você também curte a festa. (8 palavras, -1)"
+    },
+    {
+      "descricao": "Três frases ficam muito perto da Caravana guardada: 'Funciona... até a porta do ônibus', 'O dinheiro cai na conta da torcida' e 'Cada QR entra uma vez só'. Hoje o público não percebe, porque a Caravana não foi publicada.",
+      "gravidade": "baixa",
+      "criterio": "argumento",
+      "evidencia": "2026-12-21-caravana/03-copy.md, batidas 2, 4 e 5, contra 2026-12-23-festa/03-copy.md, batidas 2, 3 e 4",
+      "correcao": "Manter na Festa e reescrever na Caravana antes de publicá-la, por exemplo a batida 2: 'Lista no grupo não segura lugar no ônibus.'"
+    }
+  ],
+  "riscos": [
+    "As correções das batidas 3, 4 e 5 juntas dão 72 palavras, ~30,5 s pela referência real. Para ficar em ~30 s, aplicar só as batidas 4 e 5 (71 palavras).",
+    "'Você só paga quando estiver no ar' não diz o que estará no ar. É frase da série aprovada pelo dono, por isso não descontei; a imagem do CTA precisa mostrar a página da torcida.",
+    "'Ninguém precisa conferir comprovante' não pode entrar sobre a tela 'Liberado', que pede 'Confira o documento com foto'. A condição já está no 03-copy.md.",
+    "O gancho no passado supõe que a pessoa já viveu a cena; quem reveza a porta ou faz festa pequena pode não se reconhecer.",
+    "O tempo de ~29,6 s é projeção a partir de outra peça; só o take confirma."
+  ],
+  "contra_o_proprio_veredito": "O argumento mais forte contra aprovar: a regra do dono é que cada frase se entenda sozinha, e 'O porteiro lê o QR' não cumpre isso ao pé da letra, logo depois de uma cena de Pix. Lida com rigor, seria um problema médio e clareza cairia para 8 e pouco. Mantive como baixa porque a frase anterior termina a entrega do ingresso, a seguinte começa com 'Cada ingresso' e porteiro lendo QR na entrada é cena comum.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

@@ -500,3 +500,11 @@ embaixo, arquibancada de quadradinhos chamando atenção atrás, legenda): preci
 
 - "Não vamos insistir. Eu vou usar a prévia 4." Entregue em Full HD (`campanhas/2026-12-21-socio-em-dia/entrega.md`). O código atual da
   composição é o da prévia 5; o vídeo publicado sai do commit `61757ce` + guarda do clarão. O 3D das pessoas não foi adotado.
+
+## 23/12/2026 · Festa: nova pauta sem "sócio", copy aprovada pela mesa
+
+- Dono: "trabalha em outra coisa, para não ficar citando o sócio novamente". Pauta escolhida pelo diretor dentro do limite que ele deu em
+  21/12 ("no máximo festas/eventos"): quem organiza a festa passa a noite na porta conferindo comprovante (`campanhas/2026-12-23-festa/`).
+- Mesa de copy: r1 8,85 · r2 9,05 (clareza 8,8) · r3 9,08 (argumento 8,8) · **r4 9,15, todos ≥ 9**, cinco APROVA sem condição. Vai ao dono.
+- **Lições:** "Ninguém confere X" sozinho soa a descontrole (use "ninguém precisa"); a prova diz a causa (o pagamento libera o ingresso), não
+  só o efeito; "Agora o dinheiro cai na conta da torcida" insinua que antes não caía. A Caravana guardada usa frases parecidas: reescrever.

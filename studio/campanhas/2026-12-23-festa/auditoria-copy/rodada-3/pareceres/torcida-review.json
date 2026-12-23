@@ -1,0 +1,99 @@
+{
+  "avaliador": "torcida-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Devolver a palavra \"torcida\" ao gancho e tirar a dependência da vírgula: \"Você organizou a festa da torcida e ficou na porta conferindo comprovante.\"",
+  "evidencias_usadas": [
+    "studio/campanhas/2026-12-23-festa/auditoria-copy/rodada-3/pacote.md",
+    "studio/auditoria/rubrica-copy.md",
+    "studio/auditoria/rubrica.md",
+    "studio/campanhas/2026-12-23-festa/01-briefing.md",
+    "studio/campanhas/2026-12-23-festa/03-copy.md",
+    "studio/campanhas/2026-12-23-festa/contagem.txt",
+    "studio/marca/marca.md",
+    "studio/conhecimento/publico.md",
+    "studio/conhecimento/verdade-do-produto.md",
+    "studio/docs/jurisprudencia-do-dono.md",
+    "studio/campanhas/2026-12-20-socios/03-copy.md",
+    "studio/campanhas/2026-12-21-socio-em-dia/03-copy.md",
+    "studio/campanhas/2026-12-21-caravana/03-copy.md",
+    "web/src/modulos/publico/PaginaPedido.tsx (linhas 55-354)",
+    "web/src/modulos/admin/PortariaEquipe.tsx (linhas 1-140)",
+    "web/src/modulos/portaria/Portaria.tsx (linhas 285-379 e busca)",
+    "functions/src/api/ingressos.ts (linhas 140-510)",
+    "functions/src/dominio/processamento.ts (linhas 70-169 e busca)",
+    "functions/src/dominio/split.ts",
+    "functions/src/email/avisos.ts (busca: notificarPedidoPago)",
+    "functions/src/api/saas.ts (busca)",
+    "web/src (busca: festa, tarifas, dia útil, modo demonstração)"
+  ],
+  "notas": {
+    "objetivo": 9.1,
+    "linguagem": 8.8,
+    "fidelidade": 9.2
+  },
+  "justificativa": {
+    "objetivo": {
+      "natureza": "hipotese",
+      "texto": "Fala com quem trabalha de graça pela torcida e não aproveita o que fez. A diretoria é a protagonista, a objeção (lista no grupo) é nomeada sem culpado e a virada devolve a festa a quem organizou. A dor é diferente da Caravana (controle) e das duas peças de sócio.",
+      "por_que_nao_e_10": "Sem \"torcida\" no gancho, a diretoria só se reconhece na batida 3; até lá a peça serve a qualquer produtor de festa. E a batida 3 não diz que o Pix se confirma sozinho, que é o que responde a \"eu já vendo no Pix\" e sustenta \"Ninguém precisa conferir comprovante\". Para 9,5: \"Agora o Pix confirma sozinho e cai na conta da torcida.\"",
+      "metrica_que_confirma": "retenção nos 3 s (>= 60%) para o reconhecimento; toques no link da bio e cadastros de torcida em 7 dias para o objetivo"
+    },
+    "linguagem": {
+      "natureza": "execucao",
+      "texto": "Frases curtas e faláveis, vocabulário de quem organiza (lista no grupo, comprovante, porta, curte a festa). Sem startup, sem banco, sem caricatura, sem violência, sem tratar a torcida como bagunça.",
+      "por_que_nao_e_10": "O gancho trocou \"festa da torcida\" por \"festa que organizou\": perdeu a única palavra de arquibancada das duas primeiras batidas, e sem a vírgula vira \"organizou conferindo comprovante\". Para 9,5: \"Você organizou a festa da torcida e ficou na porta conferindo comprovante.\""
+    },
+    "fidelidade": {
+      "natureza": "execucao",
+      "texto": "As frases da voz conferem no código. \"O torcedor recebe o ingresso na hora\" é verdade no Pix: o ingresso é criado na mesma transação que confirma o pagamento e aparece na tela do pedido, que muda sozinha. \"Cada ingresso entra uma vez só\" é garantido por transação na portaria. Sem \"sócio\", sem lucro, sem preço, sem clube ou torcida real, sem promessa de portaria sem internet.",
+      "por_que_nao_e_10": "No post, \"cobre as tarifas\" vem logo depois da subsede, e no evento de subsede quem paga as tarifas é a subsede. Na voz, \"Agora o Pix cai na conta da torcida\" sugere que antes caía na conta de alguém. Para 9,5: aplicar as correções do post e da batida 3."
+    }
+  },
+  "pontos_fortes": [
+    "A dor é de quem carrega a festa nas costas; a diretoria é tratada com respeito, não como problema.",
+    "\"Lista no grupo só funciona até a porta abrir\" é reconhecível, sem apontar cargo nem culpado.",
+    "\"Você também curte a festa\" é desejo de gente da torcida, não de cliente de software, e fecha o gancho.",
+    "Cada ingresso \"entra uma vez só\" sem falar em golpe, print falso ou desconfiança do torcedor.",
+    "Nenhum estereótipo: sem bebida, briga, sinalizador, rival, clube ou cântico real."
+  ],
+  "problemas": [
+    {
+      "descricao": "O gancho não diz que a festa é da torcida. Nas batidas 1 e 2 nada identifica o público; \"torcida\" só aparece na batida 3. Fica perto do \"app genérico de ingresso\" que afasta a diretoria (publico.md).",
+      "gravidade": "media",
+      "criterio": "linguagem",
+      "evidencia": "03-copy.md, batidas 1 e 2 (voz e tela)",
+      "correcao": "\"Você organizou a festa da torcida e ficou na porta conferindo comprovante.\" (12 palavras; total vai a 70). Tela: destaque em \"porta\". Custo: sai o verbo \"perdeu\"; a perda fica na cena."
+    },
+    {
+      "descricao": "A frase do gancho depende da vírgula: sem ela, lê-se \"organizou conferindo comprovante\". O dono não aceita sentido que dependa de pontuação.",
+      "gravidade": "baixa",
+      "criterio": "linguagem",
+      "evidencia": "03-copy.md, batida 1: \"a festa que organizou, conferindo comprovante na porta\"",
+      "correcao": "Mesma frase acima: \"Você organizou a festa da torcida e ficou na porta conferindo comprovante.\""
+    },
+    {
+      "descricao": "\"Agora o Pix cai na conta da torcida\" põe a novidade no lugar errado: para quem já recebe na conta da torcida não há novidade, e para os outros soa como indireta sobre para onde ia o dinheiro (o briefing proíbe insinuar desvio). O que muda de fato é ninguém ter de confirmar o Pix.",
+      "gravidade": "baixa",
+      "criterio": "objetivo",
+      "evidencia": "03-copy.md, batida 3; 01-briefing.md, seção \"Nunca\"; PaginaPedido.tsx:278,335",
+      "correcao": "Batida 3: \"Agora o Pix confirma sozinho e cai na conta da torcida. O torcedor recebe o ingresso na hora.\" (18 palavras). Para caber, batida 5: \"Ninguém confere comprovante. Você também curte a festa.\" (8). Com o gancho novo, o total fica em 72."
+    },
+    {
+      "descricao": "O post diz que a taxa \"cobre as tarifas\" logo depois de falar da festa de subsede. No evento de subsede, as tarifas são pagas pela subsede e a taxa vai inteira para a torcida. Diretor de subsede vai notar.",
+      "gravidade": "baixa",
+      "criterio": "fidelidade",
+      "evidencia": "03-copy.md, texto do post, 4º parágrafo; functions/src/dominio/split.ts:4-5,31,39; Recebimentos.tsx:223",
+      "correcao": "\"A taxa de serviço de 10% é paga por quem compra, aparece antes de pagar e fica com a torcida: ajuda a cobrir as tarifas, e o que sobra vira caixa. Na festa de subsede, as tarifas saem da parte da subsede.\""
+    }
+  ],
+  "riscos": [
+    "O comentário fixado (\"quem ficou na porta?\") pode atrair nome de torcida real, de pessoas e provocação a rival: precisa de moderação.",
+    "A tela \"Liberado\" da portaria é verde e ocupa o celular inteiro (Portaria.tsx:293,325). É tela real do produto, mas verde é a cor do rival de muitas torcidas: plano curto e nunca como fundo da frase.",
+    "Se a gravação mostrar rostos na festa ou na porta, é preciso autorização de imagem; a definir com o dono.",
+    "72 palavras é o teto: a 2,4 palavras/s já dá 30 s sem contar pausas. Se o take passar, aplicar só a correção do gancho (70 palavras).",
+    "\"Na hora\" vale para o Pix confirmado; no cartão o banco pode levar alguns minutos (PaginaPedido.tsx:129). A frase precisa continuar colada ao Pix."
+  ],
+  "contra_o_proprio_veredito": "O gancho atual começa pela perda (\"Você perdeu a festa\"), que pode segurar mais o polegar do que \"Você organizou a festa da torcida\", e a imagem da portaria ou o perfil da marca já podem dizer que é torcida. Se for assim, a condição troca força de gancho por uma palavra de identificação, e a v3 deveria passar como está.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

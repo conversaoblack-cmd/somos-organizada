@@ -1,0 +1,121 @@
+{
+  "avaliador": "produto-review",
+  "veredito": "APROVA",
+  "evidencias_usadas": [
+    "studio/campanhas/2026-12-23-festa/auditoria-copy/rodada-4/pacote.md",
+    "studio/auditoria/rubrica-copy.md",
+    "studio/auditoria/rubrica.md",
+    "studio/campanhas/2026-12-23-festa/01-briefing.md",
+    "studio/campanhas/2026-12-23-festa/03-copy.md",
+    "studio/campanhas/2026-12-23-festa/contagem.txt",
+    "studio/marca/marca.md",
+    "studio/conhecimento/publico.md",
+    "studio/conhecimento/verdade-do-produto.md",
+    "studio/docs/jurisprudencia-do-dono.md",
+    "studio/campanhas/2026-12-20-socios/03-copy.md",
+    "studio/campanhas/2026-12-21-socio-em-dia/03-copy.md",
+    "studio/campanhas/2026-12-21-caravana/03-copy.md",
+    "web/src/modulos/publico/PaginaPedido.tsx",
+    "web/src/modulos/publico/PaginaEvento.tsx (linhas 172-286 e busca)",
+    "web/src/modulos/publico/CheckoutIngresso.tsx (linhas 320-414, 505-569 e busca)",
+    "web/src/modulos/publico/CartaoEvento.tsx (busca)",
+    "web/src/modulos/admin/PortariaEquipe.tsx",
+    "web/src/modulos/admin/Eventos.tsx (busca)",
+    "web/src/modulos/admin/Pagamentos.tsx (busca)",
+    "web/src/modulos/portaria/Portaria.tsx (linhas 200-679)",
+    "web/src/modulos/inicio/Cadastro.tsx (busca)",
+    "web/src/landing/Landing.tsx (busca)",
+    "web/src/App.tsx (rotas)",
+    "functions/src/api/ingressos.ts",
+    "functions/src/api/saas.ts",
+    "functions/src/api/recebedores.ts",
+    "functions/src/api/webhook.ts (busca)",
+    "functions/src/api/demo.ts (busca)",
+    "functions/src/api/verificacaoVideo.ts (linhas 1-40 e busca)",
+    "functions/src/dominio/split.ts",
+    "functions/src/dominio/processamento.ts (linhas 1-240)",
+    "functions/src/config.ts (busca)"
+  ],
+  "notas": {
+    "promessa": 9.3,
+    "clareza": 9.1,
+    "fidelidade": 9.5,
+    "cta": 9.2
+  },
+  "justificativa": {
+    "promessa": {
+      "natureza": "hipotese",
+      "texto": "\"Ninguém precisa conferir comprovante. Você também curte a festa.\" é concreta e o produto sustenta: o Pix confirmado emite o ingresso sem ação da diretoria (processamento.ts:71-153) e a entrada pode ficar com um porteiro convidado, que só vê o leitor (PortariaEquipe.tsx:59). A copy não promete fim de fila nem porta sem ninguém.",
+      "por_que_nao_e_10": "A virada só vale se a diretoria convidar alguém para a porta, e na voz \"o porteiro\" aparece sem dizer que é ela quem convida; isso só está no post. Para 9,5: \"O porteiro que você convida lê o QR do ingresso.\" (4 palavras a mais que a v4; só cabe cortando outra batida.)",
+      "metrica_que_confirma": "retenção média (≥ 50%) e cadastros de torcida em 7 dias"
+    },
+    "clareza": {
+      "natureza": "execucao",
+      "texto": "Uma ideia por frase, ordem igual à da noite (paga, recebe, entra) e sem jargão. Um diretor que não entende de tecnologia segue as seis batidas no mudo. Contagem refeita à mão: 10 + 9 + 17 + 11 + 9 + 14 = 70 palavras.",
+      "por_que_nao_e_10": "Dois tropeços pequenos. No gancho, sem a vírgula, \"a festa da torcida na porta\" pode ser lido como uma festa que acontece na porta. Na batida 4, \"o QR\" aparece sem dizer de quê, porque a batida 3 fala em ingresso e não cita QR. Para 9,5: \"Você perdeu a festa da torcida conferindo comprovante na porta.\" e \"O porteiro lê o QR do ingresso.\""
+    },
+    "fidelidade": {
+      "natureza": "execucao",
+      "texto": "Todas as frases de voz e tela sobre o produto conferem no código. Ingresso na hora depois do Pix: webhook.ts:97, processamento.ts:93-153, \"Aprovação na hora\" (CheckoutIngresso.tsx:526). Dinheiro na conta da torcida: sem split, tudo cai na conta dela (split.ts:24-25). Uso único: transação em ingressos.ts:480-509 e \"Já utilizado\" (Portaria.tsx:294). Só paga no ar: a 1ª fatura nasce em publicarSite (saas.ts:271-302). O post também confere: capacidade, ingresso nominal, taxa de 10%, subsede com tarifas descontadas (split.ts:26-41), conta da subsede ativa para vender (split.ts:46-49), modo demonstração antes da Pagar.me. Não há \"sócio\", \"lucro\", preço de plano, portaria sem internet nem nome real.",
+      "por_que_nao_e_10": "O post diz que o cadastro termina com um vídeo gravado na sede, mas omite que ele exige pelo menos 2 testemunhas da diretoria ou do conselho com documento (verificacaoVideo.ts:33). Além disso, \"O dinheiro cai na conta da torcida\" é a regra da sede principal; a exceção da subsede fica só no post, o que é aceitável."
+    },
+    "cta": {
+      "natureza": "hipotese",
+      "texto": "Um passo só (cadastrar a torcida), com prazo do assunto (\"antes da próxima festa\") e garantia verdadeira. O destino /cadastro existe (App.tsx:198) e é o mesmo do botão \"Cadastrar minha torcida\" da página inicial (Landing.tsx:165-168).",
+      "por_que_nao_e_10": "Nesta peça \"quem paga no Pix\" (batida 3) é o torcedor e \"você só paga\" (batida 6) é a diretoria, e a frase não diz o que fica \"no ar\". Para 9,5: \"A torcida só paga quando estiver no ar.\" (8 palavras, 1 a mais). O dono pediu para manter o CTA da série em 21/12, então a troca é decisão dele.",
+      "metrica_que_confirma": "toques no link da bio (≥ 1% do alcance) e cadastros de torcida em 7 dias"
+    }
+  },
+  "pontos_fortes": [
+    "\"Agora quem paga no Pix recebe o ingresso na hora\" descreve exatamente o que o sistema faz: é o pagamento confirmado que emite o ingresso, sem ninguém conferir comprovante. Responde ao \"eu já vendo no Pix\".",
+    "\"Cada ingresso entra uma vez só\" é a formulação segura: não promete que print é barrado nem que a portaria funciona sem internet.",
+    "\"O porteiro lê o QR\" deixa claro que alguém fica na porta; a promessa não vira \"porta sem ninguém\".",
+    "O post trata às claras a taxa de 10%, as tarifas, a subsede, a aprovação do cadastro e o modo demonstração, na ordem que o produto permite.",
+    "As condições de gravação estão certas: com o módulo de sócios desligado, o cartão \"Sócio\" continua na página do evento (PaginaEvento.tsx:217-221) e o quadro \"Como funciona\" da Portaria cita sócios (PortariaEquipe.tsx:59)."
+  ],
+  "problemas": [
+    {
+      "descricao": "O gancho ainda depende um pouco da vírgula: \"a festa da torcida na porta\" pode ser lido como festa que acontece na porta.",
+      "gravidade": "baixa",
+      "criterio": "clareza",
+      "evidencia": "03-copy.md, batida 1 (voz, tela e 1ª linha do post)",
+      "correcao": "Voz e tela: \"Você perdeu a festa da torcida conferindo comprovante na porta.\" (10 palavras, mesma contagem, sem vírgula). Post: \"Você perdeu a festa da torcida conferindo comprovante na porta?\""
+    },
+    {
+      "descricao": "\"O QR\" aparece pela primeira vez sem dizer de quê. A batida 3 fala em ingresso e não diz que ele vem com QR.",
+      "gravidade": "baixa",
+      "criterio": "clareza",
+      "evidencia": "03-copy.md, batida 4",
+      "correcao": "\"O porteiro lê o QR do ingresso. Cada ingresso entra uma vez só.\" (13 palavras; o total vai a 72, no limite)"
+    },
+    {
+      "descricao": "\"Você só paga quando estiver no ar\" não diz o que fica no ar, e nesta peça o verbo pagar já foi usado para o torcedor na batida 3.",
+      "gravidade": "baixa",
+      "criterio": "cta",
+      "evidencia": "03-copy.md, batidas 3 e 6; saas.ts:271-302 (a cobrança nasce ao publicar)",
+      "correcao": "\"A torcida só paga quando estiver no ar.\" Opcional, porque o dono pediu para manter o CTA da série. Somada à correção da batida 4, a voz vai a 73 palavras: escolher uma das duas ou cortar uma palavra."
+    },
+    {
+      "descricao": "O post avisa do vídeo na sede, mas omite as 2 testemunhas com documento, que o cadastro exige. Quem gravar sozinho vai ter de gravar de novo.",
+      "gravidade": "baixa",
+      "criterio": "fidelidade",
+      "evidencia": "03-copy.md, texto do post, parágrafo do cadastro; functions/src/api/verificacaoVideo.ts:29-37",
+      "correcao": "\"O cadastro termina com um vídeo de verificação gravado na sede, com documento e pelo menos duas testemunhas da diretoria ou do conselho. A equipe confere, normalmente em até 1 dia útil.\""
+    },
+    {
+      "descricao": "O briefing cita CheckoutIngresso.tsx:517 como prova de que o ingresso aparece na conta, mas esse aviso é do ingresso grátis de sócio, não do Pix pago.",
+      "gravidade": "cosmética",
+      "criterio": "fidelidade",
+      "evidencia": "01-briefing.md, linha 32; CheckoutIngresso.tsx:515-518",
+      "correcao": "Trocar a prova por CheckoutIngresso.tsx:526 (\"Aprovação na hora\") e PaginaPedido.tsx:335 (\"Pagamento confirmado!\"). Não gravar a tela da linha 517."
+    }
+  ],
+  "riscos": [
+    "Argumento mais forte contra este veredito: a promessa \"você também curte a festa\" depende de outra pessoa ficar na porta. Em torcida pequena, o porteiro é alguém da própria diretoria (o painel permite), e o espectador pode responder que só trocou o comprovante pelo leitor. Se os comentários forem nessa linha, a promessa vale menos que 9.",
+    "\"Na hora\" depende da confirmação da Pagar.me, normalmente em segundos. Se o aviso atrasar, o torcedor usa \"Já paguei\". A frase é a mesma que o produto mostra, mas a gravação precisa do Pix confirmado de verdade, sem corte que esconda espera.",
+    "Na gravação, o modo demonstração mostra o aviso \"Este QR Code não é real\" e o botão \"Simular pagamento do Pix\" (PaginaPedido.tsx:221-233), e o ambiente de teste mostra \"Ambiente de teste\" (CheckoutIngresso.tsx:566-568). Nada disso pode aparecer no quadro.",
+    "Cadastro, vídeo, aprovação e conta na Pagar.me levam dias. \"Antes da próxima festa\" é verdade para quem tem prazo, não para a festa do fim de semana; o post já explica os passos."
+  ],
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

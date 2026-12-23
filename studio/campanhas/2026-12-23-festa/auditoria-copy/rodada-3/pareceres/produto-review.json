@@ -1,0 +1,113 @@
+{
+  "avaliador": "produto-review",
+  "veredito": "APROVA",
+  "evidencias_usadas": [
+    "studio/campanhas/2026-12-23-festa/auditoria-copy/rodada-3/pacote.md",
+    "studio/auditoria/rubrica.md",
+    "studio/auditoria/rubrica-copy.md",
+    "studio/auditoria/criterios-copy.json",
+    "studio/campanhas/2026-12-23-festa/01-briefing.md",
+    "studio/campanhas/2026-12-23-festa/03-copy.md",
+    "studio/campanhas/2026-12-23-festa/contagem.txt",
+    "studio/campanhas/2026-12-20-socios/03-copy.md",
+    "studio/campanhas/2026-12-21-socio-em-dia/03-copy.md",
+    "studio/campanhas/2026-12-21-caravana/03-copy.md",
+    "studio/marca/marca.md",
+    "studio/conhecimento/publico.md",
+    "studio/conhecimento/verdade-do-produto.md",
+    "studio/docs/jurisprudencia-do-dono.md",
+    "functions/src/api/ingressos.ts",
+    "functions/src/api/saas.ts",
+    "functions/src/dominio/processamento.ts",
+    "functions/src/dominio/split.ts",
+    "functions/src/api/demo.ts (busca)",
+    "functions/src/email/avisos.ts (busca)",
+    "web/src/modulos/publico/PaginaPedido.tsx",
+    "web/src/modulos/publico/PaginaEvento.tsx (trecho 95-294)",
+    "web/src/modulos/publico/CheckoutIngresso.tsx (trecho 240-574 e linha 121)",
+    "web/src/modulos/admin/PortariaEquipe.tsx",
+    "web/src/modulos/admin/Pagamentos.tsx (trecho 262-297)",
+    "web/src/modulos/portaria/Portaria.tsx",
+    "web/src/modulos/inicio/Cadastro.tsx (trecho 1135-1174)",
+    "web/src/landing/Landing.tsx (trecho 14-88 e buscas)",
+    "web/src/App.tsx (busca da rota /cadastro)",
+    "web/src/modulos/admin/Eventos.tsx e tours.ts (buscas)"
+  ],
+  "notas": {
+    "fidelidade": 9.2,
+    "promessa": 9.1,
+    "clareza": 9.0,
+    "cta": 9.2
+  },
+  "justificativa": {
+    "fidelidade": {
+      "natureza": "execucao",
+      "texto": "Todas as frases da voz e da tela têm lastro no código. 'O torcedor recebe o ingresso na hora' é verdade no Pix: o pagamento confirmado cria o ingresso com QR na mesma transação (processamento.ts:93-152) e a tela do pedido muda sozinha para 'Pagamento confirmado!' com o ingresso (PaginaPedido.tsx:71,278,335,380). 'Cada ingresso entra uma vez só' é garantido em transação (ingressos.ts:480-509). O leitor é o do porteiro convidado (PortariaEquipe.tsx:59-61). 'Só paga quando estiver no ar': a assinatura nasce ao publicar e a 1ª fatura vence 7 dias depois (saas.ts:284-300). Sem preço, sem 'lucro', sem portaria sem internet.",
+      "por_que_nao_e_10": "Duas ressalvas pequenas: no post, a taxa 'cobre as tarifas' vem logo depois da venda de subsede, e nesse caso quem paga as tarifas é a subsede (split.ts:4-5,31,39); e 'na hora' depende do aviso automático da Pagar.me ligado (Pagamentos.tsx:264-265) e, no cartão, da análise do banco (PaginaPedido.tsx:128-130). Para 9,5: corrigir a frase da taxa no post."
+    },
+    "promessa": {
+      "natureza": "hipotese",
+      "texto": "'Ninguém precisa conferir comprovante. Você também curte a festa.' é desejável, cabe numa frase e o produto cumpre: o Pix se confirma sem conferência manual e quem lê o QR é o porteiro. A copy não diz que a porta fica sem ninguém nem que acaba a fila.",
+      "por_que_nao_e_10": "'Você também curte a festa' depende de a diretoria convidar outra pessoa para a portaria; o vídeo só sugere isso com 'O porteiro lê o QR'. Para 9,5: 'Agora o Pix da festa cai na conta da torcida. O torcedor recebe o ingresso na hora.', que amarra a troca do jeito antigo à venda da festa.",
+      "metrica_que_confirma": "retenção média (≥ 50%) e cadastros de torcida em 7 dias"
+    },
+    "clareza": {
+      "natureza": "execucao",
+      "texto": "Uma ideia por frase, na ordem da noite (paga, recebe, entra), sem jargão. Cada entrada de tela é uma frase completa, com sujeito, e se entende no mudo.",
+      "por_que_nao_e_10": "Três detalhes: o gancho se apoia na vírgula ('a festa que organizou, conferindo comprovante' pode soar como organizar conferindo); 'Agora o Pix', logo depois de 'até a porta abrir', não diz que é a venda da festa; e 'o QR' não diz que é o do ingresso. Para 9,5: 'Você organizou a festa e perdeu ela na porta, conferindo comprovante.' e 'Agora o Pix da festa cai na conta da torcida.'"
+    },
+    "cta": {
+      "natureza": "hipotese",
+      "texto": "Um passo (cadastrar a torcida), prazo ligado ao assunto, garantia verdadeira e caminho que existe (/cadastro em App.tsx:198). 'Link na bio' fica fixo na tela. O post avisa do vídeo na sede, da conferência em até 1 dia útil e da conta na Pagar.me, sem surpresa depois do clique.",
+      "por_que_nao_e_10": "A voz não diz onde clicar, só a tela; e 'antes da próxima festa' não avisa que há aprovação e conta de recebimento no caminho (o post avisa). Para 9,5, na voz: 'Cadastre sua torcida no link da bio antes da próxima festa.' (+4 palavras, exige corte em outra batida).",
+      "metrica_que_confirma": "toques no link da bio (≥ 1% do alcance) e cadastros de torcida em 7 dias"
+    }
+  },
+  "pontos_fortes": [
+    "Nenhuma frase da voz ou da tela promete algo que o produto não faz.",
+    "'O porteiro lê o QR' deixa claro que alguém fica na porta: não promete entrada sem gente nem portaria sem internet.",
+    "'Cada ingresso entra uma vez só' é a formulação correta, sem dizer que print é barrado.",
+    "O post explica subsede, vídeo de verificação, prazo de aprovação e conta na Pagar.me: quem clica sabe o que vem.",
+    "A palavra 'sócio' não aparece na voz, na tela nem no texto do post."
+  ],
+  "problemas": [
+    {
+      "descricao": "O gancho se apoia na vírgula: 'a festa que organizou, conferindo comprovante' pode ser ouvido como 'organizou conferindo comprovante'. O contexto resolve, mas a regra do dono é não depender de pontuação.",
+      "gravidade": "baixa",
+      "criterio": "clareza",
+      "evidencia": "03-copy.md, batida 1 (voz e tela)",
+      "correcao": "Você organizou a festa e perdeu ela na porta, conferindo comprovante. (11 palavras, +1; 'perdeu' chega um pouco depois, e roteirista e marketing decidem se vale a troca)"
+    },
+    {
+      "descricao": "'Agora o Pix cai na conta da torcida' vem logo depois de 'até a porta abrir' e não diz que é a venda da festa. No mudo, 'Agora' pode parecer o momento da porta.",
+      "gravidade": "baixa",
+      "criterio": "clareza",
+      "evidencia": "03-copy.md, batidas 2 e 3",
+      "correcao": "Agora o Pix da festa cai na conta da torcida. O torcedor recebe o ingresso na hora. (17 palavras, +2)"
+    },
+    {
+      "descricao": "No post, 'A taxa de serviço de 10% [...] cobre as tarifas' vem depois da explicação da subsede. Na venda de subsede, a subsede paga as tarifas e a taxa vai inteira para a torcida. Além disso, 'que precisa estar ativa' pode ser lido como a subsede ou como a conta.",
+      "gravidade": "baixa",
+      "criterio": "fidelidade",
+      "evidencia": "03-copy.md, linhas 63-65; functions/src/dominio/split.ts:4-5,26-40,46-49",
+      "correcao": "O dinheiro cai direto na conta da torcida. A taxa de serviço de 10% é paga por quem compra, aparece antes de pagar e fica com a torcida: ajuda a cobrir as tarifas, e o que sobra vira caixa. Quando a festa é de uma subsede, o valor do ingresso cai na conta dela, já com as tarifas descontadas, e a taxa vai inteira para a torcida. A venda abre quando a conta de recebimento da subsede estiver ativa. A Somos não fica com porcentagem das vendas."
+    },
+    {
+      "descricao": "'O porteiro lê o QR' não diz de quê. Com a tela do ingresso ao fundo se resolve; só no texto, falta o objeto.",
+      "gravidade": "cosmetica",
+      "criterio": "clareza",
+      "evidencia": "03-copy.md, batida 4",
+      "correcao": "O porteiro lê o QR do ingresso. Cada ingresso entra uma vez só. (+2 palavras; junto com as trocas das batidas 1 e 3 daria 73 e passaria do limite, então só entra se uma delas ficar de fora)"
+    }
+  ],
+  "riscos": [
+    "Tempo: 68 palavras dão 27,2 a 29,6 s só de fala, sem contar pausas. Com as pausas entre 10 frases, só cabe em 30 s perto de 2,5 palavras/s. As trocas das batidas 1 e 3 levam a 71. A nota de extensão é de outras cadeiras.",
+    "'Na hora' vale para o Pix com o aviso automático (webhook) da Pagar.me ligado; sem ele, a confirmação espera o botão 'Já paguei' ou a rotina de conferência. No cartão, o banco pode levar alguns minutos.",
+    "Em festa de subsede, o valor do ingresso cai na conta da subsede, não na da torcida. A voz fala do caso geral e o post explica a exceção: não cortar essa explicação do post.",
+    "Gravação: em modo demonstração, a tela do Pix mostra a faixa 'Demonstração' e o botão 'Simular pagamento do Pix' (PaginaPedido.tsx:221-233). Precisam ficar fora do quadro.",
+    "Gravação: o cartão 'Sócio' aparece na página do evento mesmo com o módulo desligado (PaginaEvento.tsx:219). A condição já escrita na copy, de começar no quadro 'Comprar ingresso', está certa."
+  ],
+  "argumento_contra_o_veredito": "A copy nunca diz, antes do CTA, que existe um sistema: 'Agora o Pix cai na conta da torcida' pode soar como algo que a torcida já tem, porque muitas já recebem Pix em conta própria. Se o diretor não perceber o que mudou, a prova 1 não derruba a objeção e a clareza seria 8,5, abaixo do mínimo do dono. Não segui por aí porque a frase seguinte (o torcedor recebe o ingresso na hora) e as batidas 4 e 5 mostram a diferença.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

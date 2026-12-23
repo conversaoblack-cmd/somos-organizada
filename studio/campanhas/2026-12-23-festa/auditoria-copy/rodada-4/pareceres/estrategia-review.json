@@ -1,0 +1,101 @@
+{
+  "avaliador": "estrategia-review",
+  "veredito": "APROVA",
+  "evidencias_usadas": [
+    "studio/campanhas/2026-12-23-festa/auditoria-copy/rodada-4/pacote.md",
+    "studio/auditoria/rubrica-copy.md",
+    "studio/auditoria/rubrica.md",
+    "studio/campanhas/2026-12-23-festa/01-briefing.md",
+    "studio/campanhas/2026-12-23-festa/03-copy.md",
+    "studio/campanhas/2026-12-23-festa/contagem.txt",
+    "studio/marca/marca.md",
+    "studio/conhecimento/publico.md",
+    "studio/conhecimento/verdade-do-produto.md",
+    "studio/docs/jurisprudencia-do-dono.md",
+    "studio/campanhas/2026-12-20-socios/03-copy.md",
+    "studio/campanhas/2026-12-21-socio-em-dia/03-copy.md",
+    "studio/campanhas/2026-12-21-caravana/03-copy.md",
+    "web/src/modulos/publico/PaginaPedido.tsx (busca: confirmação do Pix)",
+    "web/src/modulos/admin/PortariaEquipe.tsx (linhas 1-130)",
+    "web/src/landing/Landing.tsx (busca: demonstração, prazo de aprovação, cobrança)",
+    "functions/src/api/ingressos.ts (linhas 430-510)",
+    "functions/src/dominio/processamento.ts (linhas 85-159)",
+    "functions/src/api/saas.ts (busca: publicação e cobrança)"
+  ],
+  "notas": {
+    "objetivo": 9.1,
+    "argumento": 9.0,
+    "promessa": 9.1,
+    "cta": 9.1
+  },
+  "justificativa": {
+    "objetivo": {
+      "natureza": "hipotese",
+      "texto": "Peça do tipo F com D, coerente com o briefing: uma dor de quem organiza, uma ação (cadastrar) e um público (diretoria). A cena 'na porta, conferindo comprovante' seleciona quem trabalha na festa. É pauta que não depende de jogo e abre uma segunda porta de entrada (evento), sem repetir a mensalidade das duas peças publicadas.",
+      "por_que_nao_e_10": "'Você perdeu a festa da torcida' é a primeira metade do gancho e, ouvida sozinha, também serve ao torcedor que faltou à festa. Quem decide só se reconhece em 'na porta, conferindo comprovante'. Para 9,5: 'Sua diretoria perdeu a festa conferindo comprovante na porta.' (9 palavras).",
+      "metrica_que_confirma": "Cadastros de torcida em 7 dias e toques no link da bio >= 1% do alcance. Alcance alto com bio abaixo de 0,5% derruba a nota: a peça falou com torcedor, não com diretoria."
+    },
+    "argumento": {
+      "natureza": "execucao",
+      "texto": "Ordem lógica (como é hoje, onde quebra, pagou e recebeu, entrada, virada). A batida 3 responde a 'eu já vendo no Pix': o pagamento passa a liberar o ingresso, o que o Pix solto não faz. Confere no código: a tela atualiza sozinha e o ingresso é criado no processamento do pagamento. A trava de entrada única também confere (transação em validarEntrada).",
+      "por_que_nao_e_10": "Dois pontos fracos de baixa gravidade. 'Recebe na hora' não diz que ninguém da diretoria precisa enviar o ingresso; isso só fica claro na batida 5. E 'O porteiro' supõe alguém que muita festa de torcida não tem: hoje o porteiro é o próprio diretor. Para 9,5: 'Agora o ingresso sai sozinho para quem paga no Pix.' (10 palavras) e 'Quem você escalar lê o QR.' (6 palavras)."
+    },
+    "promessa": {
+      "natureza": "execucao",
+      "texto": "'Ninguém precisa conferir comprovante. Você também curte a festa.' é desejo, não função; cabe numa frase e devolve o que o gancho tirou. É verdadeira no limite certo: não diz que a porta fica sem gente.",
+      "por_que_nao_e_10": "Curtir a festa depende de outra pessoa ler o QR, e a copy não diz que é o diretor quem escolhe essa pessoa. Para 9,5, a batida 4 entrega a condição: 'Quem você escalar lê o QR.' e a virada fecha com 'Sua diretoria também curte a festa.'"
+    },
+    "cta": {
+      "natureza": "hipotese",
+      "texto": "Um passo, prazo do assunto ('antes da próxima festa') e garantia verdadeira: a cobrança só começa ao publicar, e a primeira fatura vence 7 dias depois. O post explica o vídeo de verificação e o prazo de aprovação, que são os pontos onde o funil trava fora da peça.",
+      "por_que_nao_e_10": "A voz não diz onde se cadastrar; só o botão fixo na tela mostra 'Link na bio'. Para 9,5: 'Cadastre sua torcida no link da bio antes da próxima festa.' Custa 4 palavras e só cabe com corte em outra batida.",
+      "metrica_que_confirma": "Toques no link da bio >= 1% do alcance e cadastros iniciados em 7 dias. Retenção boa até o fim com poucos toques na bio derruba a nota."
+    }
+  },
+  "pontos_fortes": [
+    "Dor pessoal e específica: quem trabalha de graça na festa não aproveita a festa.",
+    "'Lista no grupo só funciona até a porta abrir' dá razão parcial ao jeito de hoje e mostra onde ele quebra, sem apontar culpado.",
+    "Gancho e virada se fecham com as mesmas palavras (perdeu/curte, comprovante, festa).",
+    "Assunto novo na série publicada e sem dependência do calendário de jogos.",
+    "O post antecipa os atritos reais do funil: vídeo na sede, aprovação, conta de recebimento."
+  ],
+  "problemas": [
+    {
+      "descricao": "A primeira metade do gancho também descreve o torcedor que faltou à festa, público que não decide o cadastro. A frase completa corrige, por isso não compromete o objetivo.",
+      "gravidade": "baixa",
+      "criterio": "objetivo",
+      "evidencia": "Batida 1: 'Você perdeu a festa da torcida na porta, conferindo comprovante.'",
+      "correcao": "Batida 1: 'Sua diretoria perdeu a festa conferindo comprovante na porta.' (9 palavras, sem vírgula). Batida 5: 'Ninguém precisa conferir comprovante. Sua diretoria também curte a festa.' (10 palavras). O total das duas não muda."
+    },
+    {
+      "descricao": "'O porteiro' supõe uma pessoa que muitas festas de torcida não têm. O diretor pode pensar 'o porteiro sou eu', e a promessa de curtir a festa enfraquece.",
+      "gravidade": "baixa",
+      "criterio": "argumento",
+      "evidencia": "Batida 4: 'O porteiro lê o QR.' No produto, a diretoria convida por e-mail quem vai ler (PortariaEquipe.tsx:59-60).",
+      "correcao": "Batida 4: 'Quem você escalar lê o QR. Cada ingresso entra uma vez só.' (12 palavras, 1 a mais)."
+    },
+    {
+      "descricao": "'Recebe o ingresso na hora' não exclui alguém da diretoria enviando o ingresso. O trabalho que some só é dito na batida 5.",
+      "gravidade": "baixa",
+      "criterio": "argumento",
+      "evidencia": "Batida 3: 'Agora quem paga no Pix recebe o ingresso na hora.'",
+      "correcao": "Batida 3: 'Agora o ingresso sai sozinho para quem paga no Pix. O dinheiro cai na conta da torcida.' (17 palavras, igual a hoje)."
+    },
+    {
+      "descricao": "O caminho até o cadastro não é falado; depende do botão na tela.",
+      "gravidade": "baixa",
+      "criterio": "cta",
+      "evidencia": "Batida 6: 'Link na bio' só aparece fixo no botão.",
+      "correcao": "Batida 6: 'Cadastre sua torcida no link da bio antes da próxima festa. Você só paga quando estiver no ar.' (18 palavras, 4 a mais). Se não houver corte em outra batida, manter a voz atual e o botão visível durante toda a batida."
+    }
+  ],
+  "riscos": [
+    "Duração no limite: no ritmo real da Sócio em dia (69 palavras em 29,2 s), 70 palavras dão cerca de 29,6 s. As correções das batidas 1, 3, 4 e 5 juntas somam 71 palavras, cerca de 30,0 s. A do CTA não cabe junto sem corte.",
+    "Publicada na semana do Natal, a peça pode pegar a diretoria dispersa e a aprovação mais lenta. Vale comparar com a primeira semana de janeiro.",
+    "O funil trava fora da peça no vídeo de verificação na sede e na conta de recebimento. Cadastro iniciado não é torcida publicada; acompanhar os dois números.",
+    "'Sua diretoria' já aparece no gancho da Sócio em dia. É repetição de endereço, não de assunto, mas o dono pode preferir manter 'você'.",
+    "Verba paga não está em avaliação: a peça segue como Reels orgânico."
+  ],
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

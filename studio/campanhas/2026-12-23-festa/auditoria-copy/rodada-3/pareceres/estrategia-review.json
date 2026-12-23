@@ -1,0 +1,114 @@
+{
+  "avaliador": "estrategia-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Batida 3 passa a dizer que o pagamento é o que libera o ingresso: \"Agora quem paga no Pix recebe o ingresso na hora. O dinheiro cai na conta da torcida.\"",
+  "evidencias_usadas": [
+    "studio/campanhas/2026-12-23-festa/auditoria-copy/rodada-3/pacote.md",
+    "studio/auditoria/rubrica-copy.md",
+    "studio/auditoria/rubrica.md",
+    "studio/campanhas/2026-12-23-festa/01-briefing.md",
+    "studio/campanhas/2026-12-23-festa/03-copy.md",
+    "studio/campanhas/2026-12-23-festa/contagem.txt",
+    "studio/marca/marca.md",
+    "studio/conhecimento/publico.md",
+    "studio/conhecimento/verdade-do-produto.md",
+    "studio/docs/jurisprudencia-do-dono.md",
+    "studio/campanhas/2026-12-20-socios/03-copy.md",
+    "studio/campanhas/2026-12-21-socio-em-dia/03-copy.md",
+    "studio/campanhas/2026-12-21-caravana/03-copy.md",
+    "web/src/modulos/publico/PaginaPedido.tsx:50-359",
+    "web/src/modulos/admin/PortariaEquipe.tsx",
+    "web/src/modulos/portaria/Portaria.tsx (busca de rótulos)",
+    "web/src/landing/Landing.tsx (busca de frases)",
+    "web/src/modulos/admin (busca por festa/churrasco)",
+    "functions/src/api/ingressos.ts:170-510",
+    "functions/src/dominio/processamento.ts:85-168",
+    "functions/src/api/saas.ts:1-260",
+    "functions/src/api (busca de publicarSite)"
+  ],
+  "notas": {
+    "objetivo": 9.1,
+    "argumento": 8.8,
+    "promessa": 9.2,
+    "cta": 9.2
+  },
+  "justificativa": {
+    "objetivo": {
+      "natureza": "hipotese",
+      "texto": "Peça de aquisição (F com D) coerente com o briefing: fala com quem organiza a festa, usa a dor pessoal da hipótese e pede uma ação só, o cadastro. Não puxa o torcedor comum.",
+      "por_que_nao_e_10": "Sem imagem, nada diz que é festa de torcida até a 27ª palavra (cerca de 11 s): as batidas 1 e 2 servem a qualquer organizador de festa. Para 9,5: \"Lista no grupo da torcida só funciona até a porta abrir.\"",
+      "metrica_que_confirma": "Cadastros de torcida em 7 dias e toques no link da bio (>= 1% do alcance). Alcance alto com poucos toques na bio derruba a nota."
+    },
+    "argumento": {
+      "natureza": "execucao",
+      "texto": "A objeção é nomeada e as provas seguem a ordem da noite. Mas a objeção é o comprovante, e nenhuma frase diz o que o substitui: que o ingresso só sai com o pagamento confirmado.",
+      "por_que_nao_e_10": "\"Agora o Pix cai na conta da torcida\" não é novidade para quem já recebe em chave da torcida, e a frase do ingresso não cita o pagamento. A batida 5 conclui \"ninguém precisa conferir comprovante\" sem a causa dita. Para 9,5: \"Agora quem paga no Pix recebe o ingresso na hora. O dinheiro cai na conta da torcida.\"",
+      "metrica_que_confirma": "Retenção entre 8 e 18 s (batidas 3 e 4) e comentários do tipo \"já faço isso no Pix\"."
+    },
+    "promessa": {
+      "natureza": "execucao",
+      "texto": "\"Você também curte a festa\" é desejável, concreta, cabe numa frase e responde ao gancho. O produto sustenta: Pix confirmado emite o ingresso e o porteiro convidado lê o QR.",
+      "por_que_nao_e_10": "Depende de a torcida ter outra pessoa para a entrada; numa torcida pequena, quem organizou pode continuar na porta, agora com o leitor. Para 9,5: \"O porteiro lê o QR no próprio celular.\", que mostra que qualquer pessoa convidada faz isso sem equipamento.",
+      "metrica_que_confirma": "Retenção média >= 50% e queda pequena na batida 5."
+    },
+    "cta": {
+      "natureza": "hipotese",
+      "texto": "Um passo, com prazo do assunto e garantia verdadeira: a cobrança da plataforma só começa ao publicar o site. \"Link na bio\" fica fixo na tela durante a batida.",
+      "por_que_nao_e_10": "Quem só ouve não sabe onde cadastrar. Para 9,5: \"Cadastre sua torcida no link da bio antes da próxima festa.\" São 4 palavras a mais; com a correção da batida 3 a voz iria a 74 e passaria do limite. Por isso é opção, não condição.",
+      "metrica_que_confirma": "Toques no link da bio sobre o alcance e a passagem de /cadastro aberto para cadastro enviado."
+    }
+  },
+  "pontos_fortes": [
+    "O gancho fala com quem organiza a festa, que é quem decide, e não com o torcedor que faltou.",
+    "A virada devolve o gancho com o sinal trocado: perdeu a festa, também curte a festa.",
+    "A garantia do CTA é verdadeira no código e tira o risco de quem decide.",
+    "\"O torcedor recebe o ingresso na hora\" se sustenta: a confirmação do pagamento emite o ingresso com QR na mesma transação e a tela do pedido muda sozinha.",
+    "O post explica o vídeo de verificação, o prazo da equipe, o modo demonstração e a conta de recebimento, que são os pontos onde o funil trava fora da peça."
+  ],
+  "problemas": [
+    {
+      "descricao": "A prova central não liga pagamento a ingresso. A objeção é conferir comprovante, e a copy não diz que o ingresso só sai com o Pix confirmado; abre com o destino do dinheiro, que não derruba essa objeção.",
+      "gravidade": "media",
+      "criterio": "argumento",
+      "evidencia": "Batida 3; functions/src/dominio/processamento.ts:85-152; web/src/modulos/publico/PaginaPedido.tsx:71,335",
+      "correcao": "Voz e tela: \"Agora quem paga no Pix recebe o ingresso na hora. O dinheiro cai na conta da torcida.\" Destaques: \"na hora\" e \"torcida\". 17 palavras no lugar de 15; total 70."
+    },
+    {
+      "descricao": "A palavra \"torcida\" só chega na 27ª palavra da voz, cerca de 11 s. Até lá a copy serve a qualquer organizador de festa. A correção da batida 3 empurra a palavra ainda mais para a frente, então as duas devem andar juntas.",
+      "gravidade": "baixa",
+      "criterio": "objetivo",
+      "evidencia": "Batidas 1 e 2; contagem.txt",
+      "correcao": "Batida 2: \"Lista no grupo da torcida só funciona até a porta abrir.\" 11 palavras; total 72 com a correção da batida 3. Se o take passar de 30 s, manter a batida 2 atual e mostrar a torcida na imagem desde o 1º segundo."
+    },
+    {
+      "descricao": "\"O porteiro lê o QR\" pode soar como contratar alguém ou comprar leitor, e a promessa de curtir a festa depende de outra pessoa na entrada.",
+      "gravidade": "baixa",
+      "criterio": "promessa",
+      "evidencia": "Batidas 4 e 5; web/src/modulos/admin/PortariaEquipe.tsx:59-61,108",
+      "correcao": "\"O porteiro lê o QR no próprio celular.\" São 3 palavras a mais; se não couber na voz, a imagem mostra o porteiro com o celular na mão."
+    },
+    {
+      "descricao": "Quem só ouve não sabe onde cadastrar.",
+      "gravidade": "baixa",
+      "criterio": "cta",
+      "evidencia": "Batida 6: \"Link na bio\" só no botão",
+      "correcao": "Opção, se houver folga no take: \"Cadastre sua torcida no link da bio antes da próxima festa.\""
+    },
+    {
+      "descricao": "A Festa gasta a estrutura da Caravana guardada: lista no grupo que funciona até a porta, dinheiro na conta da torcida e entrada uma vez só. Quando a Caravana voltar, vai soar repetida.",
+      "gravidade": "baixa",
+      "criterio": "argumento",
+      "evidencia": "campanhas/2026-12-21-caravana/03-copy.md, batidas 2, 4 e 5",
+      "correcao": "Não muda a Festa. Ao retomar a Caravana, reescrever a batida 2 em torno dos lugares: \"Ônibus de quarenta e quatro não leva cinquenta e dois.\""
+    }
+  ],
+  "riscos": [
+    "Festa é evento avulso e a mensalidade da plataforma é fixa: a peça pode atrair torcida que publica para uma festa e sai do ar depois. Acompanhar se quem veio desta peça cria um segundo evento.",
+    "\"Antes da próxima festa\" cria pressa, mas o caminho inclui vídeo na sede, conferência da equipe (normalmente em até 1 dia útil) e conta de recebimento na Pagar.me. Na virada do ano, a aprovação pode demorar mais.",
+    "Com 68 palavras a fala vai de 27,2 a 29,6 s sem contar pausas; com 72, de 28,8 a 31,3 s. Medir no take, sem acelerar a voz.",
+    "Verba paga: não recomendada agora. O canal decidido é Reels orgânico."
+  ],
+  "argumento_contra_o_proprio_veredito": "O espectador já conhece compra de ingresso on-line e pode ligar sozinho Pix, ingresso e fim do comprovante, com a tela de \"Pagamento confirmado!\" fazendo essa prova. Nesse caso a condição custa 2 palavras e mais uma volta na mesa por um ganho pequeno. Mantenho porque o texto precisa se sustentar sem o vídeo e a frase que falta é justamente a que derruba a objeção.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}
