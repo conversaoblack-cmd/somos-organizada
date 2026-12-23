@@ -55,7 +55,7 @@ som('golpe', FIM_GOLPE, -7, 'acento final, depois de "no ar."');
 
 const auto = [
   [0, -6], [110, -3], [204, -2], [211, 1], [222, 1], [230, -7], [M.carimboBate - 4, -6], [M.carimboBate - 1, -8], [M.carimboBate, -60],
-  [P.volta + 18, -60], [M.varreDe - 6, -40], [M.varreAte - 2, -5.5], [M.compraVoltaDe + 6, -6], [P.sistema, -8], [601, -7], [M.reacende, -1], [P.parceira + 20, -2], [632, -6.5], [P.assinatura - 6, -5], [P.assinatura + 4, 0], [731, 0], [737, -6.5], [FIM_GOLPE, -6],
+  [444, -60], [M.varreDe - 6, -40], [M.varreAte - 2, -5.5], [M.compraVoltaDe + 6, -6], [P.sistema, -8], [601, -7], [M.reacende, -1], [P.parceira + 20, -2], [632, -6.5], [P.assinatura - 6, -5], [P.assinatura + 4, 0], [731, 0], [737, -6.5], [FIM_GOLPE, -6],
 ];
 gravarJson(join(RAIZ, 'audio/socio-em-dia/mix.json'), {
   _comentario: 'Gerado por audio/socio-em-dia/gerar-mix.mjs: não edite à mão.',

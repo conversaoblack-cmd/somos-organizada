@@ -18,8 +18,8 @@ import legendaJson from './legenda.json';
  */
 type Estilo = 'normal' | 'azul' | 'amarelo' | 'branco' | 'caixa';
 type Palavra = {texto: string; de: number; estilo: Estilo; riscaEm?: number};
-export type Frase = {bloco: string; linhas: string[]; y: number; ate: number; de?: number};
-type FraseMontada = {de: number; ate: number; y: number; linhas: Palavra[][]};
+export type Frase = {bloco: string; linhas: string[]; y: number; ate: number; de?: number; /** teto da palavra grande (px), quando ela não pode vencer o botão */ grande?: number};
+type FraseMontada = {de: number; ate: number; y: number; grande?: number; semHalo: boolean; linhas: Palavra[][]};
 
 const LEAD = 2;
 const CHEGA = 5;
@@ -38,6 +38,8 @@ function palavrasDoBloco(id: string) {
   return b.palavras.filter((p) => !/^[.,;:!?]+$/.test(p.text)).map((p) => q(p.startMs) - LEAD);
 }
 
+/** no produto o fundo já é o preto da marca: o halo virava uma mancha mais escura em volta da frase (mesa r9) */
+const SEM_HALO = new Set(['lembrete', 'vence', 'volta']);
 const cursores: Record<string, number> = {};
 
 export function montarFrases(frases: Frase[]): FraseMontada[] {
@@ -70,7 +72,7 @@ export function montarFrases(frases: Frase[]): FraseMontada[] {
     // frase com início marcado: nenhuma palavra já nasce acesa antes dela
     if (fr.de !== undefined) for (const p of todas) p.de = Math.max(p.de, fr.de);
     const de = fr.de ?? Math.min(...todas.map((p) => p.de));
-    return {de, ate: fr.ate, y: fr.y, linhas};
+    return {de, ate: fr.ate, y: fr.y, grande: fr.grande, semHalo: SEM_HALO.has(fr.bloco), linhas};
   });
 }
 
@@ -82,8 +84,8 @@ const HALO =
  * frase montando palavra por palavra, as linhas ficavam tortas e pela metade). Sem blur animado (`limitacoes.md`).
  */
 const FANTASMA = 0.24;
-/** a palavra grande que ainda não foi dita fica quase apagada: não compete com o que está aceso; sobe perto da hora */
-const FANTASMA_DESTAQUE = 0.08;
+/** a palavra grande que ainda não foi dita fica mais apagada que as vizinhas (0,16: a frase inteira ainda se lê sem som) e sobe perto da hora */
+const FANTASMA_DESTAQUE = 0.16;
 /** na 1ª frase, "atrasou" já se lê no quadro 0 (a dor não pode esperar a voz) */
 const FANTASMA_ABERTURA = 0.35;
 /** mistura de duas cores #RRGGBB (o fantasma é sempre neutro; a cor do destaque só entra quando a palavra acende) */
@@ -91,7 +93,7 @@ const misturaCor = (a: string, b: string, t: number) => {
   const c = (h: string, i: number) => parseInt(h.slice(1 + 2 * i, 3 + 2 * i), 16);
   return `rgb(${[0, 1, 2].map((i) => Math.round(c(a, i) + (c(b, i) - c(a, i)) * t)).join(',')})`;
 };
-const PalavraCena: React.FC<{p: Palavra; f: number; grandePx: number; fantasma: number; abertura: boolean}> = ({p, f, grandePx, fantasma, abertura}) => {
+const PalavraCena: React.FC<{p: Palavra; f: number; grandePx: number; fantasma: number; abertura: boolean; semHalo: boolean}> = ({p, f, grandePx, fantasma, abertura, semHalo}) => {
   // a 1ª palavra da peça já acesa no quadro 0 (a capa do Reels não pode abrir só com fantasma; mesa r4)
   const k = p.de <= 6 ? 1 : interpolate(f, [p.de, p.de + (p.estilo === 'normal' ? CHEGA : CHEGA_DESTAQUE)], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   const grande = p.estilo !== 'normal';
@@ -116,7 +118,7 @@ const PalavraCena: React.FC<{p: Palavra; f: number; grandePx: number; fantasma: 
         backgroundColor: caixa ? `rgba(255,204,0,${k})` : undefined,
         borderRadius: caixa ? 10 : undefined,
         // o halo escuro só com a palavra acesa (no fantasma ele sujaria o céu)
-        textShadow: caixa || k <= 0 ? undefined : HALO,
+        textShadow: caixa || semHalo || k <= 0 ? undefined : HALO,
       }}
     >
       {p.texto}
@@ -161,11 +163,11 @@ export const LegendaFrase: React.FC<{frases: FraseMontada[]}> = ({frases}) => {
         // a linha cabe em 940 px: Archivo Black ≈ 0,66 em por caractere, Archivo 700 ≈ 0,54
         const curtos = linha.filter((p) => p.estilo === 'normal').reduce((a, p) => a + p.texto.length + 1, 0);
         const longos = linha.filter((p) => p.estilo !== 'normal').reduce((a, p) => a + p.texto.length + 0.6, 0);
-        const grandePx = longos ? Math.min(GRANDE_PX, (940 - curtos * NORMAL_PX * 0.54) / (longos * 0.66)) : GRANDE_PX;
+        const grandePx = longos ? Math.min(fr.grande ?? GRANDE_PX, (940 - curtos * NORMAL_PX * 0.54) / (longos * 0.66)) : (fr.grande ?? GRANDE_PX);
         return (
           <div key={i} style={{lineHeight: grande ? 1.02 : 1.12, whiteSpace: 'nowrap'}}>
             {linha.map((p, j) => (
-              <PalavraCena key={j} p={p} f={f} grandePx={grandePx} fantasma={fantasma} abertura={fr.de <= 6} />
+              <PalavraCena key={j} p={p} f={f} grandePx={grandePx} fantasma={fantasma} abertura={fr.de <= 6} semHalo={fr.semHalo} />
             ))}
           </div>
         );

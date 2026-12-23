@@ -161,7 +161,7 @@ function materialTela() {
       // a mancha: a tela B se espalha a partir de um ponto (a batida do carimbo), com a borda macia
       '   else if (manchaR > -0.5) { vec2 pm = vec2(vUv.x - manchaC.x, (y - manchaC.y) * 2.1641); float dm = length(pm);' +
       '    float dentroM = smoothstep(manchaR, manchaR - 0.22, dm); c = mix(c, amostra(mapaB, y, rolagemB, fixoB, fimB), dentroM);' +
-      '    float ma = (dm - manchaR + 0.11) / 0.05; c *= 1.0 - 0.28 * exp(-ma * ma) * smoothstep(1.7, 0.5, manchaR); }' +
+      '    float ma = (dm - manchaR + 0.11) / 0.05; c *= 1.0 - 0.09 * exp(-ma * ma) * smoothstep(1.7, 0.5, manchaR); }' +
       '   else if (mistura > 0.0) c = mix(c, amostra(mapaB, y, rolagemB, fixoB, fimB), mistura); }' +
       // a revelação NA FORMA DA PLACA (retângulo 0,38 × 0,56 de canto curto, `revelaR` = meia altura em larguras de
       // tela): a tela B aparece por dentro; a borda é um fio de luz nítido com brilho por fora (mesa visual r3: o círculo

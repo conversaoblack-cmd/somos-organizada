@@ -19,6 +19,8 @@ export const SEMENTE = 'emdia';
 const rh = (k: string) => random(`${SEMENTE}-${k}-${HEROI.c}-${HEROI.l}`) * 2 - 1;
 export const CENTRO_HEROI = centroDoCartao(HEROI.c, HEROI.l).add({x: rh('x') * 0.05, y: rh('y') * 0.08, z: rh('z') * 0.06} as never);
 
+/** o trio do close: três peles brasileiras diferentes, lado a lado (sorteadas, saíam iguais) */
+export const peleDoTrio = (c: number, l: number) => (l === HEROI.l ? {[HEROI.c - 1]: '#5A3826', [HEROI.c]: '#8A5A3C', [HEROI.c + 1]: '#6B432C'}[c] : undefined);
 const ehHeroi = (c: number, l: number) => c === HEROI.c && l === HEROI.l;
 
 /** tons do azul da marca (±4% de luz), sorteados: torcida de verdade não segura placas idênticas sob a mesma luz */
@@ -55,7 +57,8 @@ export function linhaDoTempo(c: number, l: number): EstadoPlaca[] {
   if (l === HEROI.l + 1) estados.push({cor: tom, brilho: 0.26, de: 78, virada: 28, acende: true});
   estados.push({cor: tom, brilho: ANTES_DA_ONDA * luz, de: PLANO.parceira - 6, virada: 1, acende: true});
   const t = cristaDe(c, l)!;
-  estados.push({cor: tom, brilho: CRISTA_BRILHO * luz, de: t, virada: 5, acende: true});
+  // perto do herói a crista é mais baixa: na palavra "parceira" a placa que voltou continua sendo a mais acesa (mesa r9)
+  estados.push({cor: tom, brilho: (raio <= 2.6 ? 1.2 : CRISTA_BRILHO) * luz, de: t, virada: 5, acende: true});
   estados.push({cor: tom, brilho: DEPOIS_DA_ONDA * luz, de: t + 9, virada: 12, acende: true});
   const u = cristaFinal(c, l)!;
   estados.push({cor: tom, brilho: 1.6 * luz, de: u, virada: 5, acende: true});
@@ -123,7 +126,7 @@ export function heroiNoQuadro(f: number) {
     ...base,
     giro: (Math.PI / 2) * (1 - GIRO_CHEGA(interpolate(f, [PLANO.parceira, MOMENTO.viraPlacaAte], [0, 1], clamp))),
     aprumo: 1 - 0.75 * p01(f, 627, 665),
-    luz: luz * (1 - p01(f, PLANO.assinatura + 7, PLANO.assinatura + 13)) * (1 + 0.06 * Math.sin((f - MOMENTO.reacende) / 9)),
+    luz: luz * (1 - p01(f, PLANO.assinatura + 7, PLANO.assinatura + 13)) * (1 + 0.06 * Math.sin((f - MOMENTO.reacende) / 9) + 0.25 * p01(f, 655, 666) * (1 - p01(f, 688, 699))),
     visivel: f >= PLANO.parceira,
   };
 }
@@ -150,7 +153,7 @@ function naPlaca(d: number, acima: number, eleva: number, giro: number): Camera 
 const FOV_K = 1920 / (2 * Math.tan((22 * Math.PI) / 180));
 /** a distância da câmera à placa no rascunho: continua entrando devagar enquanto alguém escreve */
 const dRascunho = (f: number) => interpolate(f, [PLANO.dor, PLANO.lembrete], [1.32, 1.22], clamp);
-export const PLACA_ACIMA = -150;
+export const PLACA_ACIMA = -172;
 /** a entrada do gancho: a distância (em log), a altura da placa e o quanto do arco já andou */
 function aproxima(f: number) {
   const t = suave(interpolate(f, [-14, PLANO.dor + 4], [0, 1], clamp));

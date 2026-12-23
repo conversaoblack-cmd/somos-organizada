@@ -44,15 +44,15 @@
         "db": -60
       },
       {
-        "frame": 437,
+        "frame": 444,
         "db": -60
       },
       {
-        "frame": 488,
+        "frame": 484,
         "db": -40
       },
       {
-        "frame": 511,
+        "frame": 507,
         "db": -5.5
       },
       {
@@ -80,11 +80,11 @@
         "db": -6.5
       },
       {
-        "frame": 693,
+        "frame": 696,
         "db": -5
       },
       {
-        "frame": 703,
+        "frame": 706,
         "db": 0
       },
       {
@@ -266,13 +266,13 @@
     },
     {
       "arquivo": "audio/sfx/pagina2.wav",
-      "frame": 363,
+      "frame": 368,
       "ganhoDb": -13,
       "_quando": "a página sobe: a compra"
     },
     {
       "arquivo": "audio/sfx/barrado.wav",
-      "frame": 376,
+      "frame": 381,
       "ganhoDb": -24,
       "_quando": "não está em dia"
     },
@@ -290,25 +290,25 @@
     },
     {
       "arquivo": "audio/sfx/rele.wav",
-      "frame": 470,
+      "frame": 466,
       "ganhoDb": -11,
       "_quando": "a luz nasce no QR"
     },
     {
       "arquivo": "audio/sfx/descola.wav",
-      "frame": 490,
+      "frame": 486,
       "ganhoDb": -13,
       "_quando": "o carimbo descola"
     },
     {
       "arquivo": "audio/sfx/varre.wav",
-      "frame": 494,
+      "frame": 490,
       "ganhoDb": -9,
       "_quando": "a faixa de luz sobe"
     },
     {
       "arquivo": "audio/sfx/encaixe.wav",
-      "frame": 503,
+      "frame": 499,
       "ganhoDb": -8,
       "_quando": "ATIVO: encaixou"
     },
@@ -446,34 +446,34 @@
     },
     {
       "arquivo": "audio/sfx/pagina.wav",
-      "frame": 698,
+      "frame": 701,
       "ganhoDb": -17,
       "_quando": "quatro placas da arquibancada crescem"
     },
     {
       "arquivo": "audio/sfx/virada.wav",
-      "frame": 706,
+      "frame": 709,
       "ganhoDb": -8,
       "_quando": "as 4 placas viram a marca"
     },
     {
       "arquivo": "audio/sfx/virada.wav",
-      "frame": 708,
+      "frame": 711,
       "ganhoDb": -7.5
     },
     {
       "arquivo": "audio/sfx/virada.wav",
-      "frame": 711,
+      "frame": 714,
       "ganhoDb": -7
     },
     {
       "arquivo": "audio/sfx/virada.wav",
-      "frame": 714,
+      "frame": 717,
       "ganhoDb": -6.5
     },
     {
       "arquivo": "audio/sfx/impacto.wav",
-      "frame": 733,
+      "frame": 736,
       "ganhoDb": -13,
       "_quando": "a marca pousa"
     },

@@ -13,7 +13,7 @@ import {MOMENTO} from './tempos';
  * onde tocar. Mesma gramática da "Sócios" (a marca fecha sempre igual).
  */
 /** tudo dentro da zona essencial de cima (y 270–840, x 120–960): embaixo ficam os botões do Reels e a arquibancada acesa */
-const LOGO = {x: 149, y: 276, tamanho: 156};
+const LOGO = {x: 239, y: 276, tamanho: 120};
 const c = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 /** quem está em cima e à esquerda (mais perto do logo) parte primeiro: o vão só abre, nenhuma placa passa por cima da outra */
 const ATRASO = [0, 0.5, 1, 1.5];
@@ -50,7 +50,7 @@ const Linha: React.FC<{texto: string; de: number}> = ({texto, de}) => {
 /** uma placa encolhendo até o seu lugar no logo */
 const Placa: React.FC<{i: number; inicio: number; vao: number; raio: number; luz?: number}> = ({i, inicio, vao, raio, luz}) => {
   const q = QUARTOS[i];
-  const t = FIRME(interpolate(useCurrentFrame(), [inicio + ATRASO[i], inicio + ATRASO[i] + 13], [0, 1], c));
+  const t = FIRME(interpolate(useCurrentFrame(), [inicio + ATRASO[i], inicio + ATRASO[i] + 12], [0, 1], c));
   const de = {x: q.x + vao / 2, y: q.y + vao / 2, w: q.w - vao, h: q.h - vao, r: raio};
   const ate = quadradoDoLogo(i);
   const v = (k: keyof typeof de) => de[k] + (ate[k] - de[k]) * t;
@@ -108,7 +108,7 @@ export const Fechamento: React.FC<{inicio: number; vao: number; raio: number; li
       <AbsoluteFill style={{opacity: fundo, backgroundImage: 'linear-gradient(180deg, rgba(7,10,18,0.9) 0px, rgba(7,10,18,0.86) 820px, rgba(7,10,18,0.3) 1120px, rgba(7,10,18,0) 1360px)'}} />
       <AbsoluteFill>
         <Grade inicio={inicio} vao={vao} raio={raio} />
-        <div style={{position: 'absolute', left: LOGO.x + LOGO.tamanho * 1.26, top: LOGO.y + LOGO.tamanho / 2, transform: 'translateY(-50%)', fontFamily: FONTE.titulo, fontSize: 80, lineHeight: 0.92, letterSpacing: '-0.01em', color: COR.texto}}>
+        <div style={{position: 'absolute', left: LOGO.x + LOGO.tamanho * 1.26, top: LOGO.y + LOGO.tamanho / 2, transform: 'translateY(-50%)', fontFamily: FONTE.titulo, fontSize: 62, lineHeight: 0.92, letterSpacing: '-0.01em', color: COR.texto}}>
           <Linha texto={nome1} de={inicio + 14} />
           <Linha texto={nome2} de={inicio + 17} />
         </div>
@@ -116,7 +116,7 @@ export const Fechamento: React.FC<{inicio: number; vao: number; raio: number; li
           style={{
             position: 'absolute',
             left: 540,
-            top: 782,
+            top: 788,
             transform: `translate(-50%, -50%) translateY(${(1 - b) * 18}px)`,
             opacity: b,
             padding: '22px 40px',

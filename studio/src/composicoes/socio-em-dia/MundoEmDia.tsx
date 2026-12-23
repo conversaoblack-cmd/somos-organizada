@@ -6,7 +6,7 @@ import * as THREE from 'three';
 import {AmbienteNoite, ArquibancadaViva} from '../../biblioteca/ArquibancadaViva';
 import {Acabamento, Nevoa} from '../../biblioteca/Atmosfera3D';
 import {COR} from '../../marca/tokens';
-import {afastaEm, juntaAtras, cameraNoQuadro, casaNoQuadro, CENTRO_HEROI, cristaDe, cristaFinal, heroiNoQuadro, linhaDoTempo, PLACA_APAGADA, SEMENTE, visivel, type Camera} from './mundo';
+import {afastaEm, juntaAtras, cameraNoQuadro, casaNoQuadro, CENTRO_HEROI, cristaDe, cristaFinal, heroiNoQuadro, linhaDoTempo, peleDoTrio, PLACA_APAGADA, SEMENTE, visivel, type Camera} from './mundo';
 import {MOMENTO, PLANO} from './tempos';
 
 export type Recorte = {x: number; y: number; w: number; h: number};
@@ -76,7 +76,7 @@ export const MundoEmDia: React.FC<{recorte?: Recorte}> = ({recorte}) => {
         <pointLight position={[FOCO[0], FOCO[1] - 0.05, FOCO[2] + 0.45]} intensity={3.4 * luzHeroi} distance={3.4} decay={1.6} color={COR.azul} />
         {/* a pele de quem segura a placa reacesa volta a ter cor (só o azul deixava a mão preta) */}
         {fim ? <pointLight position={[FOCO[0], FOCO[1] - 0.16, FOCO[2] + 0.5]} intensity={0.55 * Math.min(1, heroi.luz)} distance={0.95} decay={1.4} color="#FFE3CC" /> : null}
-        <ArquibancadaViva placas={linhaDoTempo} semente={SEMENTE} apagada={PLACA_APAGADA} emissao={0.52} halo={0.16} heroi={heroi} crista={frame < PLANO.assinatura + 40 ? cristaDe : cristaFinal} casa={casa} visivel={visivel} afasta={afasta} />
+        <ArquibancadaViva placas={linhaDoTempo} semente={SEMENTE} apagada={PLACA_APAGADA} emissao={0.52} halo={0.16} heroi={heroi} crista={frame < PLANO.assinatura + 40 ? cristaDe : cristaFinal} casa={casa} visivel={visivel} afasta={afasta} pele={peleDoTrio} />
         {atmosfera > 0 ? <Nevoa camadas={CAMADAS_NEVOA} forca={0.2 * atmosfera} quadro={frame} cor="#5F86E6" /> : null}
         <Acabamento foco={FOCO} faixa={0.5} bokeh={bokeh} bloom={0.5} />
       </ThreeCanvas>

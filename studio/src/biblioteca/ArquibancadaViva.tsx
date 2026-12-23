@@ -44,6 +44,8 @@ export type ArquibancadaVivaProps = {
   geometria?: GeometriaTorcida;
   /** desloca um torcedor (m): ex. o vizinho que atrapalha o close */
   afasta?: (c: number, l: number) => [number, number, number];
+  /** a pele de um torcedor escolhida à mão (o trio do close); sem ela, sorteia */
+  pele?: (c: number, l: number) => string | undefined;
 };
 
 /** quadros do pulo quando a crista passa */
@@ -205,7 +207,7 @@ function materialPlaca(uEmissao: {value: number}, uCasa: Casa) {
         float nucleo = exp(-dot(vLocal.xy, vLocal.xy) / 0.05);
         vec3 luzPropria = vec3(0.036, 0.172, 1.0) * mix(0.92, 1.22, alto) * (0.94 + 0.16 * nucleo) + vec3(0.24, 0.32, 0.5) * bordaLuz * (0.55 + 0.45 * alto);`,
       )
-      .replace('#include <opaque_fragment>', '// só o herói brilha acima de 1: o reflexo das outras placas não vira estrela no bloom\noutgoingLight = mix(min(outgoingLight, vec3(0.55, 0.72, 1.0)), outgoingLight, vHeroi);\n// o reflexo frio somava vermelho no azul escuro e a placa puxava para o lilás\noutgoingLight.r = mix(min(outgoingLight.r, 0.3 * outgoingLight.g), outgoingLight.r, vHeroi);\noutgoingLight *= mix(uCasa, 1.0, vHeroi);\noutgoingLight = mix(outgoingLight, luzPropria * (0.9 + 0.12 * max(0.0, vLuz - 1.0)) + 0.03 * min(outgoingLight, vec3(1.0)), 0.94 * clamp(vLuz, 0.0, 1.0));\n#include <opaque_fragment>');
+      .replace('#include <opaque_fragment>', '// só o herói brilha acima de 1: o reflexo das outras placas não vira estrela no bloom\noutgoingLight = mix(min(outgoingLight, vec3(0.55, 0.72, 1.0)), outgoingLight, vHeroi);\n// o reflexo frio somava vermelho no azul escuro e a placa puxava para o lilás\noutgoingLight.r = mix(min(outgoingLight.r, 0.3 * outgoingLight.g), outgoingLight.r, vHeroi);\noutgoingLight.g = mix(min(outgoingLight.g, 0.42 * outgoingLight.b), outgoingLight.g, vHeroi);\noutgoingLight *= mix(uCasa, 1.0, vHeroi);\noutgoingLight = mix(outgoingLight, luzPropria * (0.9 + 0.12 * max(0.0, vLuz - 1.0)) + 0.03 * min(outgoingLight, vec3(1.0)), 0.94 * clamp(vLuz, 0.0, 1.0));\n#include <opaque_fragment>');
   };
   return m;
 }
@@ -294,7 +296,7 @@ const CAMISAS = ['#131A2B', '#1A2236', '#10141F', '#20263A', '#161B28', '#0E1626
 /** peles brasileiras, de clara a retinta */
 const PELES = ['#8A5A3C', '#6B432C', '#4A2D1E', '#A87552', '#5A3826', '#3A2318'];
 
-export const ArquibancadaViva: React.FC<ArquibancadaVivaProps> = ({placas, semente, apagada, emissao, halo, heroi, crista, casa, visivel, afasta, geometria = GEOMETRIA_TORCIDA}) => {
+export const ArquibancadaViva: React.FC<ArquibancadaVivaProps> = ({placas, semente, apagada, emissao, halo, heroi, crista, casa, visivel, afasta, pele: peleDe, geometria = GEOMETRIA_TORCIDA}) => {
   const g = geometria;
   const frame = useCurrentFrame();
   const {invalidate} = useThree();
@@ -354,12 +356,12 @@ export const ArquibancadaViva: React.FC<ArquibancadaVivaProps> = ({placas, semen
     dados.forEach((d, i) => {
       const {k: q, i: j} = malha.onde[i];
       rCamisa[q].current!.setColorAt(j, new THREE.Color(CAMISAS[Math.floor(random(`${semente}-camisa-${d.c}-${d.l}`) * CAMISAS.length)]));
-      const pele = new THREE.Color(PELES[Math.floor(random(`${semente}-pele-${d.c}-${d.l}`) * PELES.length)]).multiplyScalar(0.42);
+      const pele = new THREE.Color(peleDe?.(d.c, d.l) ?? PELES[Math.floor(random(`${semente}-pele-${d.c}-${d.l}`) * PELES.length)]).multiplyScalar(0.42);
       rPele[q].current!.setColorAt(j, pele);
       rMaos[q].current!.setColorAt(j, pele);
     });
     for (const r of [...rCamisa, ...rPele, ...rMaos]) if (r.current!.instanceColor) r.current!.instanceColor.needsUpdate = true;
-  }, [dados, semente, malha]);
+  }, [dados, semente, malha, peleDe]);
 
   useLayoutEffect(() => {
     uCasa.value = casa;

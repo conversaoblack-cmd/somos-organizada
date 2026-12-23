@@ -142,7 +142,9 @@ function pose(f: number) {
   const viraSai = GIRO_SAI(p01(f, M.viraPlacaDe, PLANO.parceira));
   const viraChega = 1 - GIRO_CHEGA(p01(f, PLANO.lembrete, M.viraAte));
   const giro = (Math.PI / 2) * viraChega - (Math.PI / 2) * viraSai;
-  const yaw = mix(-7, 6, suave(p01(f, PLANO.lembrete, PLANO.parceira))) * (1 - p01(f, M.recuoDe, M.viraPlacaDe + 6, FIRME)) * p01(f, PLANO.lembrete, M.viraAte + 14, FIRME);
+  const yaw = mix(-7, 6, suave(p01(f, PLANO.lembrete, PLANO.parceira))) * (1 - p01(f, M.recuoDe, M.viraPlacaDe + 6, FIRME)) * p01(f, PLANO.lembrete, M.viraAte + 14, FIRME)
+    // de frente enquanto um aviso está contornado: o contorno (2D) casa com a caixa da tela
+    * (1 - p01(f, M.compraVenceDe, M.compraVenceAte, FIRME) * (f < PLANO.volta ? 1 : 0)) * (1 - p01(f, M.compraVoltaDe, M.compraVoltaAte, FIRME));
   return {
     rotacao: [grau(1.2) * (1 - Math.min(1, Math.abs(giro))) + giro + grau(3.4) * golpe + grau(0.9) * toque, grau(yaw) + grau(1.1) * golpe, grau(-0.9) * golpe] as [number, number, number],
     recua: -0.09 * golpe - 0.02 * toque,
@@ -191,12 +193,10 @@ const K_PLACA = kDoCorpo(PLACA_PARCEIRA.largura);
  */
 const CARTEIRINHA = (k: number) => e(PONTO.carimbo, 652 + 620 * k, k);
 /** a prova da volta: o nome e o selo ATIVO, grandes, acima da faixa coberta pelos botões do Reels */
-const NO_ATIVO = (k: number) => e({x: 585, y: 1212}, 985, k);
+const NO_ATIVO = (k: number) => e({x: 585, y: 1212}, 868, k);
 const NO_PIX = (k: number) => e(PONTO.qr, 650 + 492 * k, k);
 const NO_AVISO = (k: number) => e(PONTO.botaoPix, 648 + 398 * k, k);
 const NA_COMPRA = (ponto: {x: number; y: number}, k: number) => e({x: 585, y: ponto.y}, 646 + 430 * k, k);
-/** o rótulo "VENCE HOJE" do e-mail (y 460 da tela) logo abaixo do céu; título, data e valor à vista */
-const NO_EMAIL = (k: number) => e({x: 570, y: 460}, 700, k);
 
 /** Chaves da câmera (quadro global). Entre as chaves: FIRME, salvo quando indicado. */
 const ASSENTA = Easing.bezier(0.22, 0.9, 0.3, 1);
@@ -205,8 +205,9 @@ const CHAVES: Chave[] = [
   {f: PLANO.lembrete, e: e(PONTO.centro, placaNoQuadro(PLANO.lembrete).y, K_SAI)},
   {f: MOMENTO.viraAte, e: topo(560, 0.66), ease: ENTRADA},
   {f: MOMENTO.emailDe, e: topo(552, 0.67)},
-  {f: MOMENTO.emailAte - 14, e: NO_EMAIL(1.0)},
-  {f: MOMENTO.emailAte + 5, e: NO_EMAIL(1.05), ease: (t) => t},
+  // o aparelho inteiro abaixo da frase, com a borda dele no lugar de uma máscara (mesa r9: a faixa preta cortava a página)
+  {f: MOMENTO.emailAte - 14, e: topo(586, 0.79)},
+  {f: MOMENTO.emailAte + 5, e: topo(586, 0.81), ease: (t) => t},
   // a página sobe e a câmera abre junto (uma ação só), já no tamanho final quando a página chega
   {f: MOMENTO.venceAte, e: CARTEIRINHA(0.93), ease: SOBE},
   {f: MOMENTO.carimboDe, e: CARTEIRINHA(0.94), ease: (t) => t},
@@ -222,8 +223,8 @@ const CHAVES: Chave[] = [
   {f: MOMENTO.claraoAte, e: CARTEIRINHA(0.93), ease: suave},
   // a câmera entra JUNTO com o carimbo que sai: quando o selo vira ATIVO ela já assentou, e a faixa de dados cabe inteira (mesa r8)
   {f: MOMENTO.descolaDe, e: CARTEIRINHA(0.94), ease: (t) => t},
-  {f: MOMENTO.ativoDe + 4, e: NO_ATIVO(1.09), ease: suave},
-  {f: MOMENTO.compraVoltaDe, e: NO_ATIVO(1.12), ease: (t) => t},
+  {f: MOMENTO.ativoDe + 4, e: NO_ATIVO(1.0), ease: suave},
+  {f: MOMENTO.compraVoltaDe, e: NO_ATIVO(1.02), ease: (t) => t},
   {f: MOMENTO.compraVoltaAte, e: NA_COMPRA(PONTO.avisoLiberado, 0.97), ease: SOBE},
   {f: MOMENTO.recuoDe, e: NA_COMPRA(PONTO.avisoLiberado, 1.02), ease: ASSENTA},
   // sistema: recua para BAIXO da frase (o aparelho nunca passa atrás de "sistema."), inteiro e legível, e só então vira;
@@ -250,13 +251,14 @@ const FundoProduto: React.FC<{abre: number; opacidade: number; azul: number; apo
 const ToqueDedo: React.FC<{x: number; y: number; chega: number; toque: number; raio: number}> = ({x, y, chega, toque, raio}) => {
   const f = useCurrentFrame();
   if (f < chega || f > toque + 6) return null;
-  const entra = p01(f, chega, chega + 6, ENTRADA);
+  const entra = p01(f, chega, chega + 9, ENTRADA);
   const afunda = p01(f, toque - 3, toque) * (1 - 0.7 * p01(f, toque + 2, toque + 5));
   const some = 1 - p01(f, toque + 2, toque + 4);
   const r = raio * (0.6 + 0.4 * entra) * (1 - 0.2 * afunda);
   const anel = p01(f, toque, toque + 6, ENTRADA);
   const R = raio * (0.8 + 1.5 * anel);
-  const chegaY = 46 * (1 - entra);
+  const chegaY = 150 * (1 - entra);
+  const chegaX = 64 * (1 - entra);
   return (
     <>
       {f >= toque ? (
@@ -265,12 +267,12 @@ const ToqueDedo: React.FC<{x: number; y: number; chega: number; toque: number; r
       <div
         style={{
           position: 'absolute',
-          left: x - r,
+          left: x - r + chegaX,
           top: y - r + chegaY,
           width: 2 * r,
           height: 2 * r,
           borderRadius: '50%',
-          backgroundColor: `rgba(241,244,250,${(0.34 + 0.2 * afunda) * entra * some})`,
+          backgroundColor: `rgba(241,244,250,${(0.34 + 0.2 * afunda) * Math.min(1, 1.8 * entra) * some})`,
           border: `3px solid rgba(241,244,250,${0.85 * entra * some})`,
           boxShadow: `0 ${14 - 10 * afunda}px ${30 - 18 * afunda}px rgba(0,0,0,${0.4 * entra * some})`,
           boxSizing: 'border-box',
@@ -328,8 +330,8 @@ export const CelularEmDia: React.FC = () => {
   const cam = camera(enquadreNoQuadro(f, CHAVES));
   const s = telaNoQuadro(f);
   const po = pose(f);
-  // obturador curto (~110°): o texto da página não vira barra (mesa r8)
-  const rastro = s.deslize === undefined ? 0 : Math.abs((telaNoQuadro(f + 0.15).deslize ?? 1) - (telaNoQuadro(f - 0.15).deslize ?? 0));
+  // obturador curto (~70°): o texto da página não vira barra (mesa r8)
+  const rastro = s.deslize === undefined ? 0 : Math.abs((telaNoQuadro(f + 0.1).deslize ?? 1) - (telaNoQuadro(f - 0.1).deslize ?? 0));
   const clara = 1 - p01(f, PLANO.vence, M.venceAte);
   const toque = projetarNaTela(PONTO.toquePix, [0, 0, 0], cam);
   // o fundo nasce e morre no escuro do mundo: a virada acontece no mesmo preto
@@ -337,12 +339,12 @@ export const CelularEmDia: React.FC = () => {
   // "Quem cobra é o sistema": a luz atrás do aparelho cresce, para ele ser o herói da frase
   const apoio = p01(f, M.recuoDe + 4, M.recuoDe + 20, suave);
   // o céu opaco onde mora a frase: só abre quando o aparelho, recuando, já desceu para baixo dela (o cabeçalho nunca passa atrás)
-  const ceu = p01(f, M.emailDe, M.emailDe + 14) * (1 - p01(f, M.recuoDe + 9, M.recuoDe + 17));
+  const ceu = p01(f, PLANO.vence - 5, PLANO.vence) * (1 - p01(f, M.recuoDe + 9, M.recuoDe + 17));
   const qr = p01(f, M.pixAte + 3, M.claraoDe, FIRME) * (f < M.claraoDe ? 1 : 0); // dali em diante quem apaga a página é o próprio vidro (`baixa`)
   const botao = p01(f, M.toquePix - 2, M.toquePix) * (1 - p01(f, M.toquePix + 2, M.toquePix + 5));
   const saiAviso = 1 - p01(f, M.recuoDe - 6, M.recuoDe + 6);
   // no recuo o aviso continua marcado: a tela chega à frase dizendo "resolvido"
-  const marcaAviso = (0.45 + 0.55 * saiAviso) * (1 - p01(f, M.viraPlacaDe - 5, M.viraPlacaDe));
+  const marcaAviso = (0.8 + 0.2 * saiAviso) * (1 - p01(f, M.viraPlacaDe - 5, M.viraPlacaDe));
   return (
     <AbsoluteFill style={{backgroundColor: COR.fundo}}>
       <FundoProduto abre={clara} opacidade={fundo} azul={azulAtras(f)} apoio={apoio} />
@@ -362,7 +364,7 @@ export const CelularEmDia: React.FC = () => {
           corClarao={s.cor ?? LUZ}
           revela={
             s.revela !== undefined
-              ? {centro: PONTO.qr, raio: s.revela, nasce: p01(f, M.claraoDe - 1, M.claraoDe + 3, suave), aspecto: mix(1, 0.6786, p01(f, M.revelaDe - 2, M.revelaDe + 4, suave)), cheio: 1 - p01(f, M.revelaDe, M.revelaDe + 5, suave), baixa: {fora: mix(0.68, 0.9, p01(f, M.claraoDe, M.revelaDe)), dentro: 0.9 * p01(f, M.claraoDe + 1, M.revelaDe + 2), caixa: CAIXA_QR}}
+              ? {centro: PONTO.qr, raio: s.revela, nasce: p01(f, M.claraoDe - 1, M.claraoDe + 3, suave), aspecto: mix(1, 0.6786, p01(f, M.revelaDe - 2, M.revelaDe + 4, suave)), cheio: 1 - p01(f, M.revelaDe, M.revelaDe + 5, suave), baixa: {fora: mix(0.68, 0.97, p01(f, M.claraoDe, M.claraoDe + 3)), dentro: 0.9 * p01(f, M.claraoDe + 1, M.revelaDe + 2), caixa: CAIXA_QR}}
               : undefined
           }
           mancha={s.mancha !== undefined ? {centro: PONTO.carimbo, raio: s.mancha} : undefined}
@@ -388,10 +390,7 @@ export const CelularEmDia: React.FC = () => {
           style={{
             pointerEvents: 'none',
             backgroundColor: 'rgba(0,0,0,0)',
-            // no e-mail (tela branca) o céu se desfaz devagar: a faixa dura lia como cortina
-            backgroundImage: f < PLANO.vence
-              ? `linear-gradient(180deg, rgba(7,10,18,${ceu}) 0px, rgba(7,10,18,${ceu}) 612px, rgba(7,10,18,${0.6 * ceu}) 636px, rgba(7,10,18,${0.22 * ceu}) 662px, rgba(7,10,18,0) 692px)`
-              : `linear-gradient(180deg, rgba(7,10,18,${ceu}) 0px, rgba(7,10,18,${ceu}) 612px, rgba(7,10,18,${0.5 * ceu}) 640px, rgba(7,10,18,0) 672px)`,
+            backgroundImage: `linear-gradient(180deg, rgba(7,10,18,${ceu}) 0px, rgba(7,10,18,${ceu}) 612px, rgba(7,10,18,${0.5 * ceu}) 640px, rgba(7,10,18,0) 672px)`,
           }}
         />
       ) : null}

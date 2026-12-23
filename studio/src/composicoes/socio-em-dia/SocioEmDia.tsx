@@ -19,7 +19,7 @@ import {MOMENTO, PLANO} from './tempos';
  * placa, e a arquibancada inteira vira a marca. Determinístico: tudo é função do quadro.
  */
 const SEMENTE = 'emdia-assina';
-const VIRADA = 9;
+const VIRADA = 8;
 const VAO = 30;
 const RAIO = 44;
 /** quatro placas DA ARQUIBANCADA (a reacesa e três vizinhas) crescem até a grade 2×2 e só então giram: a marca nasce da torcida */
