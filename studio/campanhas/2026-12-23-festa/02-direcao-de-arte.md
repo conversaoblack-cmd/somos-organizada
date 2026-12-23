@@ -1,0 +1,68 @@
+# Direção de arte · Festa (2026-12-23) · v1, para o portão visual
+
+Feita sobre a copy v10 aprovada pelo dono e o take 1 da voz (`audio/festa/take/take-1-lucas-z.mp3`). Lei: `docs/jurisprudencia-do-dono.md`.
+**Ainda sem nota:** a mesa visual não viu esta direção.
+
+## A imagem em uma frase
+
+**A festa é a luz que vaza pela porta, e quem assiste está do lado de fora com os comprovantes na mão.**
+
+A câmera É a diretoria. No gancho ela está parada na calçada fria e os comprovantes tapam a fresta. Na virada, a mesma porta, do mesmo
+ponto, abre inteira e a câmera entra. Ninguém precisa explicar "sai da porta": quem assiste sai.
+
+**Só desta peça (Q2):** a porta que abre e fecha a história; o som da festa abafado pela porta até a virada; a luz do Pix confirmado com o
+mesmo dourado da festa.
+
+## Direção em 5 linhas
+
+- **Produto:** comprar o ingresso, o Pix confirmado, o QR, o leitor na mão de quem foi escalado. Tela real de cada passo (H7).
+- **Caráter:** perder a própria festa por trabalho. Sem drama, sem culpa, sem insinuar golpe nem desvio.
+- **Mundo:** a porta da sede à noite. Fora: azul frio e quieto. Dentro: dourado, varal de lâmpadas, bandeirinhas, bandeira, gente em contraluz.
+- **Momentos:** porta no gancho e na objeção (1–2), produto no meio (3–5), porta na virada (6), marca no fim (7–8).
+- **Som é metade da ideia:** batucada abafada (grave, atrás da porta) do quadro 0 até a virada; na virada ela abre junto com a porta.
+
+## Luz e cor
+
+| Uso | Cor | Regra |
+|---|---|---|
+| Fora | `#070A12` + luz `#8DB0FF` | calmo, quase parado |
+| Dentro | `#FFC569` | é a recompensa: só aparece inteira na virada; no gancho, só pela fresta |
+| Comprovante | papel `#F4F6FB` na luz fria | genérico: sem banco, sem aplicativo de terceiro |
+| Destaque de texto | "perde" branco; `sistema` azul; `sai da porta` e o fechamento amarelos `#FFCC00` | uma palavra por frase |
+
+Nunca: verde como cor da marca, luz de balada (magenta, estrobo), bebida, fumaça, sinalizador, rosto, capuz, tumulto, fila.
+
+## Planos, no tempo da voz
+
+Tempos do take medidos pelos silêncios reais. A voz não muda de velocidade (V1); entram só silêncios: +0,3 s depois da objeção, +0,2 s antes
+da portaria, +0,5 s antes da virada, +0,7 s depois dela (a festa respira) e 1,0 s no fim. **Total ≈ 29,4 s.**
+
+| # | Vídeo (s) | Fala | Herói (um só) | Movimento | Tela real |
+|---|---|---|---|---|---|
+| 1 | 0,0–4,7 | Sua diretoria **perde** a festa da torcida conferindo comprovante na porta. | a fresta | quadro 0 já com a porta e 1 comprovante; os outros 3 chegam em "conferindo", "comprovante" e "porta" e tapam a luz | — |
+| 2 | 4,7–8,4 | Lista no grupo **não confere** o Pix. | o comprovante da frente | a câmera baixa até ele; a festa vira só um fio de luz | — |
+| 3 | 8,4–12,9 | Agora o **sistema** vende, confere o Pix e libera o ingresso. | o celular | o comprovante vira o vidro do celular (mesmo retângulo); compra → Pix confirmado → ingresso com QR | compra do ingresso, "Pagamento confirmado!", ingresso |
+| 4 | 12,9–16,1 | Você **escala** alguém pra ler o QR na porta. | o leitor | o QR do ingresso entra no leitor; antes, o convite da portaria | Portaria (convite) → leitor |
+| 5 | 16,1–18,4 | Cada ingresso entra **uma vez só**. | o resultado da leitura | mesmo celular: Liberado → segunda leitura → "Já utilizado" | leitor |
+| 6 | 18,4–22,7 | Sua diretoria **sai da porta** e curte a festa. | a porta | o celular sai para baixo; a porta do gancho abre em "sai"; a câmera atravessa em "curte" | — |
+| 7 | 22,7–25,9 | Cadastre sua **torcida** antes da próxima festa. | a marca | a luz dourada fecha no preto da marca e o logo fica | — |
+| 8 | 25,9–29,4 | Você só paga quando a torcida estiver **no ar**. | botão "Link na bio" | parado | — |
+
+A virada não nasce da tela "Liberado" (condição da copy): entre as duas há corte e 0,5 s de silêncio.
+
+## Costuras
+
+1→2 mesma câmera, desce · 2→3 comprovante vira celular (a troca que a copy conta) · 3→4→5 mesmo celular, só a página muda · 5→6 corte seco no
+silêncio, com a batucada abafada de volta · 6→7 a luz da festa vira o fundo do fechamento. Um único corte seco na peça.
+
+## Portão visual
+
+1. Styleframes no código: `FestaPortaGancho` e `FestaPortaVirada` (`src/composicoes/festa/PortaFesta.tsx`).
+2. Falta: gravar as telas, o quadro "comprovante vira celular" e a prévia de 3 a 4 s da porta abrindo com o som.
+3. Mesa visual com todos os critérios ≥ 9, depois o dono.
+
+## Pontos fracos conhecidos
+
+- **Pessoas:** silhueta desenhada em código. Funciona pela fresta; com a porta aberta ainda parece recorte. Saídas: modelos de biblioteca só
+  como sombra (Rocketbox, MIT; depende do dono) ou a câmera subir para as luzes e a bandeira.
+- **Comprovantes:** 4 papéis ocupam metade do quadro; no quadro 0 só pode haver 1, senão somem a porta e a frase.

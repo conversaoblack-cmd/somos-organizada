@@ -533,3 +533,6 @@ embaixo, arquibancada de quadradinhos chamando atenção atrás, legenda): preci
   pra ler o QR na porta" e "quando a torcida estiver no ar"), **sem nova nota**. Aguarda o dono.
 - **Copy v10 da Festa APROVADA pelo dono (23/12/2026).** Texto da voz em `audio/festa/take/PARA-ELEVENLABS.md` (Lucas Z, Speed 1,0).
   Próximo: o dono gera o take; depois, direção visual começando pela cena da porta.
+- **Voz da Festa recebida (23/12):** Lucas Z, 27,1 s (fala até 26,7 s); transcrição local bate nas 8 frases. A frase mais corrida é a última
+  (~7,4 sílabas/s; média 5,9). Direção de arte v1 em `02-direcao-de-arte.md`: a porta que abre e fecha a história, câmera = diretoria.
+  Dois styleframes prontos, sem nota da mesa. **Aguarda o dono dizer se a ideia da porta segue.**
