@@ -1,0 +1,87 @@
+{
+  "avaliador": "torcida-review",
+  "veredito": "APROVA",
+  "evidencias_usadas": [
+    "studio/campanhas/2026-12-23-festa/auditoria-copy/rodada-6/pacote.md",
+    "studio/auditoria/rubrica-copy.md",
+    "studio/auditoria/rubrica.md",
+    "studio/campanhas/2026-12-23-festa/01-briefing.md",
+    "studio/campanhas/2026-12-23-festa/03-copy.md",
+    "studio/campanhas/2026-12-23-festa/contagem.txt",
+    "studio/marca/marca.md",
+    "studio/conhecimento/publico.md",
+    "studio/conhecimento/verdade-do-produto.md",
+    "studio/docs/jurisprudencia-do-dono.md",
+    "studio/campanhas/2026-12-20-socios/03-copy.md",
+    "studio/campanhas/2026-12-21-socio-em-dia/03-copy.md",
+    "studio/campanhas/2026-12-21-caravana/03-copy.md",
+    "web/src/modulos/publico/PaginaPedido.tsx (linhas 55-354)",
+    "web/src/modulos/admin/PortariaEquipe.tsx (linhas 40-114)",
+    "web/src/modulos/portaria/Portaria.tsx (busca por rótulos)",
+    "functions/src/api/ingressos.ts (linhas 90-239 e 425-510)",
+    "functions/src/api/saas.ts (linhas 1-170)",
+    "functions/src/dominio/split.ts",
+    "functions/src/dominio/processamento.ts (busca)",
+    "functions/src/api/webhook.ts (busca)",
+    "web/src (buscas: festa; dia útil e testemunhas)"
+  ],
+  "notas": {
+    "objetivo": 9.4,
+    "linguagem": 9.3,
+    "fidelidade": 9.5
+  },
+  "justificativa": {
+    "objetivo": {
+      "natureza": "hipotese",
+      "texto": "Fala com quem organiza a festa desde as duas primeiras palavras, dá razão ao jeito de hoje até a porta abrir e mostra o que muda. A diretoria é quem escala e quem ganha a noite; ninguém é acusado de desvio nem de desorganização. O pedido final é um só: cadastrar a torcida.",
+      "por_que_nao_e_10": "Não depende do texto. O que segura é a aposta do briefing de que a dor pessoal (perder a festa) converte mais que a dor de controle, e só o post publicado mostra isso. Testei 'Agora o sistema vende o ingresso e confere o Pix.' para trazer a venda à voz e não recomendo: quem vende é a torcida, e perde-se o 'libera o ingresso'. Nada no texto melhora esta nota.",
+      "metrica_que_confirma": "cadastros de torcida em 7 dias e cliques no link da bio (>= 1% do alcance); retenção nos 3 s >= 60% confirma que a diretoria se reconheceu no gancho"
+    },
+    "linguagem": {
+      "natureza": "execucao",
+      "texto": "'Lista no grupo', 'escalar pra porta', 'sua diretoria' e 'festa da torcida' são fala de quem organiza, sem gíria forçada, sem startup e sem estereótipo. As frases são curtas e faláveis.",
+      "por_que_nao_e_10": "Resolve-se no texto: a virada é a frase mais importante para a arquibancada e termina em tarefa ('sem conferir comprovante'), repetindo o fim do gancho. Falta a torcida junto, que é o motivo de fazer a festa. Frase: 'Sua diretoria curte a festa com a torcida.' (8 palavras, total continua 70)."
+    },
+    "fidelidade": {
+      "natureza": "execucao",
+      "texto": "Conferi as frases de produto no código: o Pix confirmado emite o ingresso sem ação da diretoria (webhook.ts:97, processamento.ts:81-152, PaginaPedido.tsx:71,335); a diretoria convida quem lê o QR, e essa pessoa só vê o leitor (PortariaEquipe.tsx:59-61); cada ingresso dá uma entrada, em transação (ingressos.ts:480-509); a cobrança começa ao publicar (saas.ts:12). No post, capacidade, taxa e festa de subsede batem com ingressos.ts:213-219 e split.ts:24-49. Sem 'lucro', preço de plano, clube ou torcida real, bebida ou sinalizador, e sem promessa de portaria sem internet.",
+      "por_que_nao_e_10": "Não depende do texto. O que falta é a gravação sustentar as frases: Pix confirmado pelo aviso de verdade e a mesma compra lida na portaria, como já está nas condições da copy."
+    }
+  },
+  "pontos_fortes": [
+    "A diretoria é protagonista: ela escala quem fica na porta e ganha a festa de volta. A torcida não aparece como problema a ser consertado.",
+    "'Quem você escalar pra porta' é o verbo certo e deixa claro que a porta continua com gente da torcida.",
+    "'Lista no grupo só funciona até a porta abrir' reconhece o jeito de hoje sem apontar culpado nem insinuar golpe do torcedor.",
+    "Nenhuma provocação, tumulto, bebida, pirotecnia, clube ou torcida real; a palavra 'sócio' não aparece na voz, na tela nem no post.",
+    "O post abre a taxa de 10% e a regra da subsede às claras, o que evita a leitura de taxa escondida."
+  ],
+  "problemas": [
+    {
+      "descricao": "A virada fecha em tarefa e repete 'conferir comprovante' do gancho; falta o que a diretoria ganha na linguagem da arquibancada, que é estar com a torcida.",
+      "gravidade": "baixa",
+      "criterio": "linguagem",
+      "evidencia": "03-copy.md, batidas 1 e 5",
+      "correcao": "Batida 5, voz e tela: 'Sua diretoria curte a festa com a torcida.' (8 palavras, total 70; destaque em 'curte'). Custo: perde o espelho literal com o gancho e promete um pouco mais que 'sem conferir comprovante'. Se a mesa preferir a promessa mais estreita, manter a v6; a nota de linguagem fica em 9,3."
+    },
+    {
+      "descricao": "'Só funciona até a porta abrir' é quase a frase da Caravana guardada ('Funciona… até a porta do ônibus'), e 'entra uma vez só' também está nas duas. Hoje não pesa, porque a Caravana não foi publicada.",
+      "gravidade": "cosmética",
+      "criterio": "linguagem",
+      "evidencia": "03-copy.md, batidas 2 e 4; 2026-12-21-caravana/03-copy.md, batidas 2 e 4",
+      "correcao": "Manter na Festa: 'Lista no grupo só funciona até a porta abrir.' Quando a Caravana voltar, trocar a objeção dela, por exemplo: 'Lista no grupo não segura lugar no ônibus.'"
+    }
+  ],
+  "escolhas": {
+    "cta": "A",
+    "motivo": "A) 'Você só paga quando estiver no ar.': é a garantia que o dono já aprovou na série e soa natural; em B, 'a torcida no ar' soa estranho para quem é da arquibancada, porque a torcida já existe e o que entra no ar é a página, e ainda leva o total a 71 palavras. Ressalva: em A o sujeito fica subentendido."
+  },
+  "riscos": [
+    "O comentário fixado pode atrair nome de torcida real e provocação a rival: moderar.",
+    "Se a cena da porta mostrar empurra-empurra ou fila tensa, a copy passa a tratar a torcida como problema. A porta deve ser de festa, com gente da casa.",
+    "'Sistema' também é gíria de arquibancada para polícia e Estado; o contexto do Pix resolve, desde que a imagem não seja fria.",
+    "Pessoas filmadas exigem autorização de imagem (a definir com o dono); música só com licença registrada."
+  ],
+  "argumento_contra_o_proprio_veredito": "Em muita torcida, ficar na porta é posto de confiança, não castigo: quem é da diretoria pode ter orgulho de receber a torcida e não se reconhecer em 'perde a festa'. Se for assim, o gancho erra a dor, e a dor de controle (número que não bate) teria servido melhor ao objetivo.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

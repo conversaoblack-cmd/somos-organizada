@@ -1,0 +1,93 @@
+{
+  "avaliador": "estrategia-review",
+  "veredito": "APROVA",
+  "evidencias_usadas": [
+    "studio/campanhas/2026-12-23-festa/auditoria-copy/rodada-6/pacote.md",
+    "studio/auditoria/rubrica-copy.md",
+    "studio/auditoria/rubrica.md",
+    "studio/auditoria/criterios-copy.json",
+    "studio/campanhas/2026-12-23-festa/01-briefing.md",
+    "studio/campanhas/2026-12-23-festa/03-copy.md",
+    "studio/campanhas/2026-12-23-festa/contagem.txt",
+    "studio/marca/marca.md",
+    "studio/conhecimento/publico.md",
+    "studio/conhecimento/verdade-do-produto.md",
+    "studio/docs/jurisprudencia-do-dono.md",
+    "studio/campanhas/2026-12-20-socios/03-copy.md",
+    "studio/campanhas/2026-12-21-socio-em-dia/03-copy.md",
+    "studio/campanhas/2026-12-21-caravana/03-copy.md",
+    "functions/src/api/saas.ts (trechos: 268-315 e busca)",
+    "functions/src/api/ingressos.ts (430-511)",
+    "functions/src/api/webhook.ts (busca)",
+    "functions/src/dominio/processamento.ts (60-159)",
+    "web/src/modulos/publico/PaginaPedido.tsx (55-354)",
+    "web/src/modulos/admin/PortariaEquipe.tsx (1-130)",
+    "web/src/modulos/portaria/Portaria.tsx (busca)",
+    "web/src/landing/Landing.tsx (516-610 e busca)"
+  ],
+  "notas": {
+    "objetivo": 9.3,
+    "argumento": 9.3,
+    "promessa": 9.4,
+    "cta": 9.3
+  },
+  "justificativa": {
+    "objetivo": {
+      "natureza": "hipotese",
+      "texto": "Tipo F com D bate com o objetivo (cadastro). 'Sua diretoria' escolhe quem decide na primeira palavra, há uma dor só e ela é recorrente. A peça não puxa torcedor comum nem pede verba.",
+      "por_que_nao_e_10": "O que segura: a hipótese do briefing (perder a festa converte mais que a dor de controle do dinheiro) ainda não foi testada. NÃO depende do texto; nenhuma troca de frase na voz melhora esta nota.",
+      "metrica_que_confirma": "toques no link da bio >= 1% do alcance e cadastros de torcida em 7 dias, comparados com a Sócios e a Sócio em dia; derruba se a retenção for boa e os toques ficarem abaixo de 1%"
+    },
+    "argumento": {
+      "natureza": "execucao",
+      "texto": "Ordem lógica: perda, onde o jeito de hoje quebra, venda conferida pelo sistema, porta, virada. As duas provas existem no código (pedido pago gera o ingresso com QR; segunda leitura devolve 'ja_usado').",
+      "por_que_nao_e_10": "O que segura: a batida 2 nomeia a lista do grupo como o que quebra e nenhuma prova diz que ela deixa de existir; só o Pix e o comprovante são respondidos com todas as letras. Resolve-se no TEXTO, na batida 4: 'Quem você escalar pra porta lê o QR sem lista. Cada ingresso entra uma vez só.' (16 palavras, total segue em 70). Previsão de 9,5, a confirmar na releitura."
+    },
+    "promessa": {
+      "natureza": "hipotese",
+      "texto": "'Sua diretoria curte a festa sem conferir comprovante' é concreta, cabe numa frase e tem o tamanho do produto: some o comprovante, não a pessoa na porta.",
+      "por_que_nao_e_10": "O que segura: o ganho é o fim de um incômodo, e só o público diz se isso basta para quem assina o cadastro (presidente), que pode não ser quem fica na porta. NÃO depende do texto; prometer mais ('ninguém na porta', 'acaba a fila') seria falso.",
+      "metrica_que_confirma": "retenção média >= 50% e retenção no trecho da virada; compartilhamentos e salvamentos como sinal de que circulou dentro da diretoria"
+    },
+    "cta": {
+      "natureza": "hipotese",
+      "texto": "Um passo, lugar do toque dito na voz, prazo que vale para qualquer torcida e garantia verdadeira (a assinatura e a primeira fatura só nascem em publicarSite, com vencimento em 7 dias).",
+      "por_que_nao_e_10": "O que segura: o funil depois do toque (vídeo de verificação na sede, aprovação, conta na Pagar.me, publicar), que o vídeo não encurta e o post já explica. NÃO depende do texto; trocar A por B não muda a nota.",
+      "metrica_que_confirma": "toques na bio / alcance; cadastros iniciados e cadastros com vídeo enviado em 7 dias; torcidas publicadas em 30 dias"
+    }
+  },
+  "escolhas": {
+    "cta_final": "A",
+    "por_que": "É a garantia da série, já aprovada pelo dono, e mantê-la igual deixa comparar gancho e tema entre as peças; B ganha sujeito, mas 'com a torcida no ar' soa estranho e gasta uma palavra a mais."
+  },
+  "pontos_fortes": [
+    "Dor que se repete em toda festa e não depende do calendário de jogos: a peça continua útil depois de janeiro.",
+    "'Conferindo comprovante' no gancho, 'confere o Pix' na prova e 'sem conferir comprovante' na virada formam um só fio.",
+    "Não repete a dor da Sócio em dia (cobrar) nem a conta que não fecha da Caravana.",
+    "70 palavras, sem verba paga e sem promessa que o produto não sustente."
+  ],
+  "problemas": [
+    {
+      "descricao": "A lista do grupo é nomeada como o que quebra, mas nenhuma prova diz que ela sai de cena.",
+      "gravidade": "baixa",
+      "criterio": "argumento",
+      "evidencia": "03-copy.md, batidas 2 e 4",
+      "correcao": "Voz e tela da batida 4: 'Quem você escalar pra porta lê o QR sem lista. Cada ingresso entra uma vez só.' (mesmas 16 palavras; destaque em 'sem lista' e em 'uma vez só')."
+    },
+    {
+      "descricao": "O post cita 'festa de fim de ano' em 23/12: entre voz, visual, publicação e aprovação do cadastro, essa festa já passou e o exemplo envelhece a peça.",
+      "gravidade": "baixa",
+      "criterio": "objetivo",
+      "evidencia": "03-copy.md, 2º parágrafo do post; 01-briefing.md, 'Momento'",
+      "correcao": "No post: 'Aniversário da torcida, feijoada, festa de pré-temporada: lista no grupo só funciona até a porta abrir.' A voz não muda e a nota do objetivo também não."
+    }
+  ],
+  "riscos": [
+    "Diretoria que já escala gente para a porta pode não se reconhecer no gancho.",
+    "Custo de oportunidade: a peça usa mais uma rodada de voz e gravação antes de haver, no pacote, dado de retenção ou cadastro das duas peças anteriores; o próximo ganho de nota nos critérios de hipótese vem desse dado, não de mais revisão de texto.",
+    "Sem 'do ingresso', a batida 4 sugerida depende de a imagem mostrar o QR do ingresso, para não ser confundido com o QR do Pix."
+  ],
+  "argumento_contra_o_proprio_veredito": "Quem tem dor forte com festa talvez sinta mais a falta de dinheiro no fechamento do que a noite perdida na porta. Se for assim, a peça agrada, é compartilhada e não gera cadastro, e a Caravana guardada (dor de controle) teria sido melhor uso do mesmo custo.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

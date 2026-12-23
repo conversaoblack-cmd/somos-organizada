@@ -1,0 +1,116 @@
+{
+  "avaliador": "roteirista",
+  "veredito": "APROVA",
+  "evidencias_usadas": [
+    "campanhas/2026-12-23-festa/auditoria-copy/rodada-6/pacote.md",
+    "auditoria/rubrica-copy.md",
+    "auditoria/rubrica.md",
+    "auditoria/criterios-copy.json",
+    "campanhas/2026-12-23-festa/01-briefing.md",
+    "campanhas/2026-12-23-festa/03-copy.md",
+    "campanhas/2026-12-23-festa/contagem.txt",
+    "marca/marca.md",
+    "conhecimento/publico.md",
+    "conhecimento/verdade-do-produto.md",
+    "docs/jurisprudencia-do-dono.md",
+    "campanhas/2026-12-20-socios/03-copy.md",
+    "campanhas/2026-12-21-socio-em-dia/03-copy.md",
+    "campanhas/2026-12-21-caravana/03-copy.md",
+    "../web/src/modulos/publico/PaginaPedido.tsx (trechos)",
+    "../web/src/modulos/admin/PortariaEquipe.tsx (trecho)",
+    "../web/src/modulos/portaria/Portaria.tsx (busca)",
+    "../functions/src/api/ingressos.ts (430-510)",
+    "../functions/src/api/webhook.ts (60-109)",
+    "../functions/src/dominio/processamento.ts (75-164)",
+    "../functions/src/api/saas.ts (cabeçalho e busca)"
+  ],
+  "notas": {
+    "gancho": 9.2,
+    "argumento": 9.2,
+    "clareza": 9.3,
+    "linguagem": 9.3,
+    "extensao": 9.4
+  },
+  "justificativa": {
+    "gancho": {
+      "natureza": "hipotese",
+      "texto": "'Sua diretoria perde' escolhe o público e entrega a perda nas três primeiras palavras; voz e tela dizem o mesmo; a virada paga o que o gancho abre.",
+      "por_que_nao_e_10": "Falta o lugar da cena: 'da torcida' repete o que 'sua diretoria' já diz e ocupa o espaço de 'na porta', que é onde a festa se perde.",
+      "o_que_segura": "Resolve em parte no texto: 'Sua diretoria perde a festa na porta conferindo comprovante.' (9 palavras, mesma extensão). Estimo 9,4; o resto só a retenção real mostra.",
+      "metrica_que_confirma": "taxa de pulo e retenção nos 3 s (meta do briefing: 60%)"
+    },
+    "argumento": {
+      "natureza": "execucao",
+      "texto": "A ordem funciona: jeito de hoje, Pix conferido, QR na porta, uso único, virada. As provas existem no código e a virada promete só o que elas mostram.",
+      "por_que_nao_e_10": "A batida 2 diz quando a lista falha, mas não por quê; a ligação entre lista e comprovante fica por conta de quem assiste. A construção também repete a batida 2 da Caravana ('Lista no grupo... Funciona... até a porta do ônibus').",
+      "o_que_segura": "Resolve no texto: 'Lista no grupo não mostra quem pagou.' (7 palavras). Dá a causa do comprovante e prepara 'Agora o sistema confere o Pix'. Custo: perde a concessão 'funciona' e encosta no 'Quem pagou?' da Caravana, que é eco menor que o atual."
+    },
+    "clareza": {
+      "natureza": "execucao",
+      "texto": "As oito frases têm sentido no mudo, sem depender de pontuação, e o caminho Pix, ingresso, QR, entrada é seguível.",
+      "por_que_nao_e_10": "Na batida 4 o sujeito é uma oração inteira ('Quem você escalar pra porta') e o verbo só chega na sexta palavra; é a frase que mais pede releitura.",
+      "o_que_segura": "Resolve no texto: 'Você escala quem lê o QR do ingresso na porta.' (10 palavras, mesma extensão)."
+    },
+    "linguagem": {
+      "natureza": "execucao",
+      "texto": "'Lista no grupo', 'conferindo comprovante', 'escalar' e 'curte a festa' são fala de diretoria; nada de banco ou startup.",
+      "por_que_nao_e_10": "'O sistema' é a palavra mais fria da peça e já fez o mesmo papel na Sócio em dia ('Quem cobra é o sistema').",
+      "o_que_segura": "Não recomendo resolver no texto. A alternativa 'Agora o Pix se confirma sozinho e libera o ingresso.' é mais solta, mas tira quem faz a ação, quebra o fio do verbo 'conferir' e repete o 'sozinho' da série. Depende da voz: tom de conversa nesta frase."
+    },
+    "extensao": {
+      "natureza": "execucao",
+      "texto": "Recontei: 9 + 9 + 10 + 16 + 8 + 18 = 70 palavras, dentro do limite de 72. Pela referência real (69 palavras em 29,2 s com pausas), dá cerca de 29,6 s, ou 2,4 palavras/s.",
+      "por_que_nao_e_10": "Sobra menos de meio segundo até os 30 s; uma pausa maior antes da virada já estoura.",
+      "o_que_segura": "Resolve no texto: com a batida 2 em 7 palavras ('Lista no grupo não mostra quem pagou.'), o total cai para 68, cerca de 28,8 s."
+    }
+  },
+  "pontos_fortes": [
+    "A perda chega na terceira palavra e a virada devolve a mesma frase com o sinal trocado (perde / curte).",
+    "O verbo 'conferir' costura gancho, prova e virada.",
+    "'Escalar' é vocabulário do público e mantém a diretoria no comando da porta.",
+    "Promessa do tamanho do produto: some o comprovante, não a pessoa na porta.",
+    "Não usa a palavra 'sócio' na voz, na tela nem no texto do post."
+  ],
+  "problemas": [
+    {
+      "descricao": "O gancho não diz onde a festa se perde; 'da torcida' é redundante com 'sua diretoria'.",
+      "gravidade": "baixa",
+      "criterio": "gancho",
+      "evidencia": "03-copy.md, batida 1",
+      "correcao": "Sua diretoria perde a festa na porta conferindo comprovante."
+    },
+    {
+      "descricao": "A objeção mostra quando a lista falha, sem dizer por quê, e repete a construção da batida 2 da Caravana guardada.",
+      "gravidade": "baixa",
+      "criterio": "argumento",
+      "evidencia": "03-copy.md, batida 2; 2026-12-21-caravana/03-copy.md, batida 2",
+      "correcao": "Lista no grupo não mostra quem pagou."
+    },
+    {
+      "descricao": "Sujeito longo antes do verbo na frase da portaria.",
+      "gravidade": "baixa",
+      "criterio": "clareza",
+      "evidencia": "03-copy.md, batida 4, 1ª frase",
+      "correcao": "Você escala quem lê o QR do ingresso na porta."
+    },
+    {
+      "descricao": "Margem curta até os 30 s.",
+      "gravidade": "baixa",
+      "criterio": "extensao",
+      "evidencia": "contagem.txt: 70 palavras; referência de 69 palavras em 29,2 s",
+      "correcao": "Lista no grupo não mostra quem pagou. (total da peça: 68 palavras)"
+    }
+  ],
+  "escolhas": {
+    "cta": "A",
+    "motivo": "A) 'Você só paga quando estiver no ar.' é a garantia que a série já usa, soa natural e tem uma palavra a menos; em B, 'com a torcida no ar' dá sujeito à frase, mas é expressão estranha na fala."
+  },
+  "riscos": [
+    "Comentário possível: 'e quem lê o QR perde a festa?'. A peça responde só com 'quem você escalar'.",
+    "O gancho não tem número; se a retenção nos 3 s ficar abaixo de 60%, é a primeira hipótese a testar.",
+    "Se as correções entrarem, o texto do post precisa acompanhar as batidas 1 e 2."
+  ],
+  "argumento_contra_o_proprio_veredito": "Se a Caravana for publicada depois, a batida 2 quase igual ('Lista no grupo... funciona até a porta') pode fazer as duas peças parecerem a mesma, e isso justificaria aprovar só com a condição de trocar essa frase.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

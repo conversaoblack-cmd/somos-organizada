@@ -1,0 +1,120 @@
+{
+  "avaliador": "marketing-review",
+  "veredito": "APROVA",
+  "evidencias_usadas": [
+    "campanhas/2026-12-23-festa/auditoria-copy/rodada-6/pacote.md",
+    "auditoria/rubrica-copy.md",
+    "auditoria/rubrica.md",
+    "campanhas/2026-12-23-festa/01-briefing.md",
+    "campanhas/2026-12-23-festa/03-copy.md",
+    "campanhas/2026-12-23-festa/contagem.txt",
+    "marca/marca.md",
+    "conhecimento/publico.md",
+    "conhecimento/verdade-do-produto.md",
+    "docs/jurisprudencia-do-dono.md",
+    "campanhas/2026-12-20-socios/03-copy.md",
+    "campanhas/2026-12-21-socio-em-dia/03-copy.md",
+    "campanhas/2026-12-21-caravana/03-copy.md",
+    "../web/src/modulos/publico/PaginaPedido.tsx (linhas 60-134 e busca)",
+    "../web/src/modulos/admin/PortariaEquipe.tsx",
+    "../web/src/modulos/portaria/Portaria.tsx (busca)",
+    "../web/src/landing/Landing.tsx (busca)",
+    "../web/src/modulos/admin (busca por festa)",
+    "../functions/src/api/ingressos.ts (linhas 170-219 e 430-510)",
+    "../functions/src/api/saas.ts (linhas 268-315 e busca)",
+    "../functions/src/api/verificacaoVideo.ts (busca)",
+    "../functions/src/dominio/processamento.ts (linhas 60-189)",
+    "../functions/src/dominio/split.ts"
+  ],
+  "notas": {
+    "objetivo": 9.4,
+    "gancho": 9.3,
+    "argumento": 9.4,
+    "promessa": 9.3,
+    "clareza": 9.4,
+    "extensao": 9.4,
+    "cta": 9.3
+  },
+  "justificativa": {
+    "objetivo": {
+      "natureza": "hipotese",
+      "texto": "Fala com a diretoria da primeira à última frase, ataca a objeção do briefing (lista e Pix no grupo funcionam) e termina na ação pedida.",
+      "por_que_nao_e_10": "A aposta do briefing, de que a dor pessoal converte mais que a dor de controle, ainda não tem dado. Não depende do texto.",
+      "o_que_segura_9_5": "nao_texto: resultado real da hipótese",
+      "metrica_que_confirma": "cadastros de torcida em 7 dias e toques no link da bio (meta do briefing: pelo menos 1% do alcance)"
+    },
+    "gancho": {
+      "natureza": "hipotese",
+      "texto": "'Sua diretoria' escolhe o público e 'perde' chega na terceira palavra. Voz e tela dizem o mesmo e a frase se entende sozinha.",
+      "por_que_nao_e_10": "A causa ('conferindo comprovante') só fecha no fim de uma frase de 9 palavras, perto de 3,5 s. Testei pôr a porta na frase ('perde a festa na porta, conferindo comprovante'): depende da vírgula e pode soar como festa na porta. Nada no texto melhora; a cena da porta tem de vir da imagem no primeiro quadro.",
+      "o_que_segura_9_5": "nao_texto: imagem de abertura e retenção real",
+      "metrica_que_confirma": "taxa de pulo e retenção nos 3 s (meta do briefing: pelo menos 60%)"
+    },
+    "argumento": {
+      "natureza": "execucao",
+      "texto": "Ordem lógica: o jeito de hoje quebra na porta, o Pix se confere antes, a porta só lê o QR, o ingresso não entra duas vezes, a diretoria curte. Nenhuma batida sobra.",
+      "por_que_nao_e_10": "'O sistema confere o Pix' é afirmação até a tela mostrar o pagamento virando ingresso sem ninguém tocar. Nada no texto melhora.",
+      "o_que_segura_9_5": "nao_texto: prova na imagem"
+    },
+    "promessa": {
+      "natureza": "execucao",
+      "texto": "Desejo concreto (curtir a própria festa), numa frase, do tamanho do produto: some o comprovante, não a pessoa da porta.",
+      "por_que_nao_e_10": "Alguém da torcida continua na entrada, lendo o QR e conferindo o documento. Em torcida pequena pode ser a própria diretoria, e aí o 'curte' vale menos. É limite do produto; prometer mais seria falso.",
+      "o_que_segura_9_5": "nao_texto: limite real do produto"
+    },
+    "clareza": {
+      "natureza": "execucao",
+      "texto": "Uma ideia por frase, sem jargão; as frases de tela contam a história no mudo.",
+      "por_que_nao_e_10": "'Você só paga quando estiver no ar' tem sujeito oculto: sozinha, não diz o que estará no ar.",
+      "o_que_segura_9_5": "texto, com decisão do dono: 'Você só paga quando a torcida estiver no ar.' Para ficar em 70 palavras, a batida 4 vira 'Quem você escalar lê o QR na porta. Cada ingresso entra uma vez só.'"
+    },
+    "extensao": {
+      "natureza": "execucao",
+      "texto": "70 palavras (contagem refeita à mão, igual ao contagem.txt), abaixo do limite de cerca de 72.",
+      "por_que_nao_e_10": "A referência da casa, com 69 palavras, terminou em 29,2 s: sobra menos de 1 s até os 30 s. Só o take confirma, e cortar mais tiraria prova.",
+      "o_que_segura_9_5": "nao_texto: duração do take"
+    },
+    "cta": {
+      "natureza": "hipotese",
+      "texto": "Uma ação, o lugar do toque também na voz, prazo ligado ao assunto e garantia verdadeira: a primeira fatura só nasce quando a torcida publica (saas.ts, publicarSite).",
+      "por_que_nao_e_10": "Entre o toque e a primeira festa vendida há vídeo na sede, aprovação e conta de recebimento. O post avisa; a voz não tem espaço. Nada no texto da peça resolve esse esforço.",
+      "o_que_segura_9_5": "nao_texto: esforço real do cadastro e clique real",
+      "metrica_que_confirma": "cliques no link da bio e cadastros de torcida no período"
+    }
+  },
+  "escolhas": {
+    "cta_final": "A",
+    "por_que": "A é a garantia que o dono já aprovou na série; B faz o ouvido parar em 'você só paga com a torcida', como se a torcida fosse o meio de pagamento."
+  },
+  "pontos_fortes": [
+    "A virada devolve o gancho com o sinal trocado: perde / curte, conferindo / sem conferir.",
+    "'Quem você escalar pra porta' é honesto: não promete porta sem ninguém.",
+    "A objeção é nomeada sem culpar cargo e sem falar mal do Pix.",
+    "Sem preço, sem 'lucro' e sem a palavra 'sócio' na voz, na tela ou no post.",
+    "O post explica taxa de 10%, verificação em vídeo e conta de recebimento sem esconder nada."
+  ],
+  "problemas": [
+    {
+      "descricao": "A garantia tem sujeito oculto: sozinha, não diz o que estará no ar.",
+      "gravidade": "baixa",
+      "criterio": "clareza",
+      "evidencia": "03-copy.md, batida 6, segunda frase",
+      "correcao": "'Você só paga quando a torcida estiver no ar.' (+2 palavras), compensada na batida 4 por 'Quem você escalar lê o QR na porta. Cada ingresso entra uma vez só.' (-2). Total: 70. Custo: a frase do QR perde 'do ingresso'. Como o dono já aprovou a garantia da série, a troca é decisão dele."
+    },
+    {
+      "descricao": "O comentário fixado puxa conversa, mas não repete a ação.",
+      "gravidade": "cosmética",
+      "criterio": "cta",
+      "evidencia": "03-copy.md, comentário fixado",
+      "correcao": "'Na festa da sua torcida, a entrada hoje é na lista, no comprovante ou no QR? Conta aqui. Para cadastrar a torcida: link na bio.'"
+    }
+  ],
+  "riscos": [
+    "'Lista no grupo só funciona até a porta abrir' e 'uma vez só' são parentes de 'Funciona… até a porta do ônibus' e 'Cada QR entra uma vez só', da Caravana guardada. Não há repetição no ar hoje; quando a Caravana voltar, ela precisa mudar essas frases.",
+    "'O sistema confere' lembra 'Quem cobra é o sistema', da Sócio em dia. É coerência de série, mas uma terceira peça com a mesma solução cansaria.",
+    "Se a gravação não mostrar o Pix confirmando sozinho, o argumento perde a prova principal."
+  ],
+  "contra_o_proprio_veredito": "A peça pode ser correta e pouco urgente: quem faz festa pequena confere 80 nomes em meia hora e não sente que perdeu a festa. Para essa diretoria, falta um número ou um prejuízo que doa, e a dor de controle da Caravana talvez convertesse mais.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}
