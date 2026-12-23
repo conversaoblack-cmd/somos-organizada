@@ -36,3 +36,4 @@ campanhas/**/revisao/**/q/
 campanhas/**/revisao/**/yavg.txt
 # filmagem de banco (licença não permite redistribuir): scripts/baixar-filmagem-festa.sh
 public/festa/filmagem/*.mp4
+entrega/festa-*.mp4

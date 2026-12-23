@@ -544,3 +544,5 @@ embaixo, arquibancada de quadradinhos chamando atenção atrás, legenda): preci
 - **Festa, direção v2 (23/12):** o dono escolheu banco de vídeos. Três clipes do Coverr e um do Mixkit (licenças em
   `public/festa/LICENCAS.md`); telas da festa gravadas de novo com o módulo de sócios desligado e o Pix confirmado pelo aviso
   da Pagar.me (`pagarPix` com `"aviso": true`). A cena 3D saiu do código (fica no histórico do Git).
+- **Festa, prévia 1 (23/12):** 29,7 s, −14,2 LUFS, transcrição bate nas 8 frases. Enviada ao dono, **sem nota da mesa**. Pendente:
+  comprovantes de Pix verdadeiros (gancho e bloco 2), termos gerais do Mixkit, e a mesa visual depois do ok do dono.
