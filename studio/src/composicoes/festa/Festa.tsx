@@ -14,8 +14,11 @@ const s = (seg: number) => Math.round(seg * 30);
 const c = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 const arq = (n: string) => staticFile(`festa/${n}`);
 
-/** Cortes (s) nos tempos da voz já com as pausas. */
-const T = {grupo: 4.68, sistema: 8.4, confere: 10.2, libera: 11.62, escala: 13.17, umaVez: 16.2, sai: 19.08, curte: 20.85, cadastre: 23.0, noAr: 26.25} as const;
+/**
+ * Cortes (s) e tempos das palavras: INÍCIO de cada palavra medido na voz já com as pausas (whisper com alinhamento DTW, dois
+ * passes que concordam, preso ao começo real da fala). O tempo comum do whisper errava até 0,8 s dentro da frase.
+ */
+const T = {conferindo: 2.4, grupo: 4.74, sistema: 8.4, confere: 10.3, libera: 11.39, escala: 13.27, liberado: 15.08, umaVez: 16.23, jaUsado: 17.25, sai: 19.1, curte: 20.67, cadastre: 22.98, noAr: 26.2} as const;
 
 const Filme: React.FC<{nome: string; dur: number; de?: number; ate?: number; apagado?: number; /** baixa a luz da própria filmagem (fixo), sem véu cinza */ luz?: number; origem?: string}> = ({nome, dur, de = 1, ate = 1.05, apagado = 0, luz = 1, origem = '50% 50%'}) => {
   const f = useCurrentFrame();
@@ -43,8 +46,8 @@ const Frase: React.FC<{linhas: P[][]; inicio: number; y?: number; corpo?: number
       {linhas.map((l, i) => (
         <div key={i} style={{whiteSpace: 'nowrap'}}>
           {l.map(([t, seg, d], j) => {
-            const de = Math.max(-4, s(seg - inicio) - 2);
-            const p = progresso(f, de, de + 5);
+            const de = Math.max(-4, s(seg - inicio) - 1);
+            const p = progresso(f, de, de + 4);
             return (
               <span key={j} style={{display: 'inline-block', marginRight: j < l.length - 1 ? '0.24em' : 0, opacity: p, transform: `translateY(${(1 - p) * 14}px)`, color: d ? COR[d] : undefined}}>
                 {t}
@@ -71,9 +74,26 @@ const Janela: React.FC<{children: React.ReactNode}> = ({children}) => {
 const Tela: React.FC<{src: string; topo: number}> = ({src, topo}) => (
   <Img src={arq(`telas/${src}`)} style={{position: 'absolute', left: 0, top: -topo * ESC, width: JANELA.w}} />
 );
-const TelaVideo: React.FC<{src: string; topo: number}> = ({src, topo}) => (
-  <OffthreadVideo muted src={arq(`telas/${src}`)} style={{position: 'absolute', left: 0, top: -topo * ESC, width: JANELA.w}} />
-);
+/**
+ * O leitor real da portaria. A gravação da câmera saía a ~7 quadros por segundo (tranco); aqui a tela, o resultado e o ingresso
+ * são os prints reais e só a subida do ingresso diante da câmera é refeita a 30 q/s. `resultado` = quadro em que ele aparece.
+ */
+const CAMERA = {x: 48, y: 893, w: 1074, h: 1347};
+const INGRESSO = {w: 546 * 1.83, h: 630 * 1.83, x: 586 - 273 * 1.83, y: 1567 - 334 * 1.83};
+const Leitor: React.FC<{tela: string; final: string; sobe: number; resultado: number}> = ({tela, final, sobe, resultado}) => {
+  const f = useCurrentFrame();
+  if (f >= resultado) return <Tela src={final} topo={505} />;
+  const p = FIRME(interpolate(f, [sobe, resultado - 5], [0, 1], c));
+  const topo = 640;
+  return (
+    <>
+      <Tela src={tela} topo={topo} />
+      <div style={{position: 'absolute', left: CAMERA.x * ESC, top: (CAMERA.y - topo) * ESC, width: CAMERA.w * ESC, height: CAMERA.h * ESC, borderRadius: 64, overflow: 'hidden', mixBlendMode: 'lighten'}}>
+        <Img src={arq('telas/camera-ingresso.png')} style={{position: 'absolute', left: (INGRESSO.x - CAMERA.x) * ESC, top: (INGRESSO.y - CAMERA.y + (1 - p) * 1250) * ESC, width: INGRESSO.w * ESC, height: INGRESSO.h * ESC}} />
+      </div>
+    </>
+  );
+};
 
 /** Agora o sistema vende (Pix na tela) → confere o Pix (confirmado sozinho) → libera o ingresso (QR). */
 const Sistema: React.FC = () => {
@@ -87,16 +107,16 @@ const Sistema: React.FC = () => {
       <Janela>
         {f < confere ? <Tela src="pix.png" topo={262} /> : <Tela src="pix-confirmado.png" topo={262 + desce * 850} />}
       </Janela>
-      <Frase inicio={T.sistema} linhas={[[['Agora', 8.48], ['o', 8.89], ['sistema', 9.0, 'amarelo']], [['vende,', 9.55], ['confere', 10.24], ['o', 10.99], ['Pix', 11.16]], [['e', 11.42], ['libera', 11.56], ['o', 12.17], ['ingresso.', 12.29]]]} />
+      <Frase inicio={T.sistema} linhas={[[['Agora', 8.45], ['o', 8.98], ['sistema', 9.2, 'amarelo']], [['vende,', 9.61], ['confere', 10.3], ['o', 10.69], ['Pix', 10.84]], [['e', 11.39], ['libera', 11.52], ['o', 11.81], ['ingresso.', 11.96]]]} />
     </>
   );
 };
 
-const Portaria: React.FC<{tela: string; inicio: number; linhas: P[][]}> = ({tela, inicio, linhas}) => (
+const Portaria: React.FC<{tela: string; final: string; sobe: number; resultado: number; inicio: number; linhas: P[][]}> = ({tela, final, sobe, resultado, inicio, linhas}) => (
   <>
     <Filme nome="mao-luzes" dur={100} de={1.3} ate={1.33} apagado={0.72} origem="50% 20%" />
     <Janela>
-      <TelaVideo src={tela} topo={505} />
+      <Leitor tela={tela} final={final} sobe={s(sobe - inicio)} resultado={s(resultado - inicio)} />
     </Janela>
     <Frase inicio={inicio} linhas={linhas} y={350} />
   </>
@@ -117,16 +137,16 @@ const Fecho: React.FC = () => {
   const logo = interpolate(f, [2, 14], [0, 1], {...c, easing: ENTRADA});
   return (
     <>
-      <Filme nome="lampadas" dur={200} luz={0.3} />
+      <Filme nome="show-fundo" dur={205} luz={0.42} />
       <SombraDaFrase forca={0.55} />
       <div style={{position: 'absolute', left: 0, right: 0, top: 250, display: 'flex', justifyContent: 'center', opacity: logo}}>
         <Logo altura={92} />
       </div>
       {f < troca ? (
-        <Frase inicio={T.cadastre} y={560} corpo={92} linhas={[[['Cadastre', 22.98]], [['sua', 23.59], ['torcida', 23.88, 'amarelo']], [['antes', 24.38], ['da', 24.78]], [['próxima', 24.94], ['festa.', 25.53]]]} />
+        <Frase inicio={T.cadastre} y={560} corpo={92} linhas={[[['Cadastre', 23.04]], [['sua', 23.65], ['torcida', 23.86, 'amarelo']], [['antes', 24.41], ['da', 24.59]], [['próxima', 24.84], ['festa.', 25.33]]]} />
       ) : (
         <Sequence from={troca} layout="none">
-          <Frase inicio={T.noAr} y={560} corpo={92} linhas={[[['Você', 26.27], ['só', 26.44], ['paga', 26.58]], [['quando', 26.86], ['a', 27.28], ['torcida', 27.35]], [['estiver', 27.84], ['no', 28.33, 'amarelo'], ['ar.', 28.45, 'amarelo']]]} />
+          <Frase inicio={T.noAr} y={560} corpo={92} linhas={[[['Você', 26.23], ['só', 26.44], ['paga', 26.64]], [['quando', 27.07], ['a', 27.22], ['torcida', 27.35]], [['estiver', 27.86], ['no', 28.1, 'amarelo'], ['ar.', 28.3, 'amarelo']]]} />
         </Sequence>
       )}
       <Botao de={s(25.5 - T.cadastre)} y={1080} />
@@ -141,30 +161,36 @@ const Bloco: React.FC<{de: number; ate: number; children: React.ReactNode}> = ({
 export const Festa: React.FC = () => (
   <AbsoluteFill style={{backgroundColor: COR.fundo}}>
     <Bloco de={0} ate={T.grupo}>
-      <Filme nome="mao-luzes" dur={s(T.grupo)} de={1.02} ate={1.12} origem="40% 45%" />
-      <SombraDaFrase />
-      <Frase inicio={0} linhas={[[['Sua', -1], ['diretoria', -1], ['perde', 0.81, 'amarelo']], [['a', 1.15], ['festa', 1.32], ['da', 1.57], ['torcida', 1.7]], [['conferindo', 2.24]], [['comprovante', 2.84], ['na', 3.58], ['porta.', 3.87]]]} />
+      <Sequence durationInFrames={s(T.conferindo)}>
+        <Filme nome="pessoa-celular" dur={s(T.conferindo)} de={1.0} ate={1.05} origem="50% 55%" />
+      </Sequence>
+      <Sequence from={s(T.conferindo)}>
+        <Filme nome="mao-luzes" dur={s(T.grupo - T.conferindo)} de={1.04} ate={1.12} origem="40% 45%" />
+      </Sequence>
+      <SombraDaFrase embaixo forca={0.86} />
+      <Frase inicio={0} y={1200} linhas={[[['Sua', -1], ['diretoria', -1], ['perde', 0.92, 'amarelo']], [['a', 1.1], ['festa', 1.38], ['da', 1.57], ['torcida', 1.77]], [['conferindo', 2.4]], [['comprovante', 2.96], ['na', 3.59], ['porta.', 3.92]]]} />
     </Bloco>
     <Bloco de={T.grupo} ate={T.sistema}>
       <Filme nome="mao-tela" dur={s(T.sistema - T.grupo)} de={1.05} ate={1.16} origem="35% 42%" />
       <SombraDaFrase />
-      <Frase inicio={T.grupo} linhas={[[['Lista', 4.72], ['no', 5.39], ['grupo', 5.67]], [['não', 6.39, 'amarelo'], ['confere', 6.82, 'amarelo']], [['o', 7.82], ['Pix.', 7.99]]]} />
+      <Frase inicio={T.grupo} linhas={[[['Lista', 4.78], ['no', 5.14], ['grupo', 5.47]], [['não', 5.97, 'amarelo'], ['confere', 6.36, 'amarelo']], [['o', 6.83], ['Pix.', 7.06]]]} />
     </Bloco>
     <Bloco de={T.sistema} ate={T.escala}><Sistema /></Bloco>
     <Bloco de={T.escala} ate={T.umaVez}>
-      <Portaria tela="leitor-liberado.mp4" inicio={T.escala} linhas={[[['Você', 13.24], ['escala', 13.57, 'amarelo'], ['alguém', 14.06]], [['pra', 14.56], ['ler', 14.88], ['o', 15.13], ['QR', 15.21], ['na', 15.37], ['porta.', 15.53]]]} />
+      <Portaria tela="leitor-1.png" final="liberado.png" sobe={12.95} resultado={T.liberado} inicio={T.escala} linhas={[[['Você', 13.32], ['escala', 13.62, 'amarelo'], ['alguém', 14.1]], [['pra', 14.32], ['ler', 14.5], ['o', 14.64], ['QR', 14.87], ['na', 15.12], ['porta.', 15.42]]]} />
     </Bloco>
     <Bloco de={T.umaVez} ate={T.sai}>
-      <Portaria tela="leitor-ja-utilizado.mp4" inicio={T.umaVez} linhas={[[['Cada', 16.24], ['ingresso', 16.65], ['entra', 17.56]], [['uma', 18.01, 'amarelo'], ['vez', 18.27, 'amarelo'], ['só.', 18.6, 'amarelo']]]} />
+      <Portaria tela="leitor-2.png" final="ja-utilizado.png" sobe={16.0} resultado={T.jaUsado} inicio={T.umaVez} linhas={[[['Cada', 16.28], ['ingresso', 16.49], ['entra', 17.02]], [['uma', 17.25, 'amarelo'], ['vez', 17.45, 'amarelo'], ['só.', 17.73, 'amarelo']]]} />
     </Bloco>
     <Bloco de={T.sai} ate={T.curte}>
-      <Filme nome="publico-bandeiras" dur={s(T.curte - T.sai)} de={1.02} ate={1.16} origem="50% 40%" />
-      <Frase inicio={T.sai} y={1090} corpo={104} linhas={[[['Sua', 19.12], ['diretoria', 19.43]], [['sai', 20.35, 'amarelo'], ['da', 20.5, 'amarelo'], ['porta', 20.6, 'amarelo']]]} />
+      <Filme nome="chegando-na-festa" dur={s(T.curte - T.sai)} de={1.02} ate={1.14} origem="60% 40%" />
+      <SombraDaFrase forca={0.7} embaixo />
+      <Frase inicio={T.sai} y={1160} corpo={104} linhas={[[['Sua', 19.15], ['diretoria', 19.36]], [['sai', 19.9, 'amarelo'], ['da', 20.04, 'amarelo'], ['porta', 20.34, 'amarelo']]]} />
     </Bloco>
     <Bloco de={T.curte} ate={T.cadastre}>
-      <Filme nome="lampadas-maos" dur={s(T.cadastre - T.curte)} de={1.0} ate={1.08} />
+      <Filme nome="bracos-pra-cima" dur={s(T.cadastre - T.curte)} de={1.0} ate={1.08} />
       <SombraDaFrase forca={0.86} embaixo />
-      <Frase inicio={T.curte} y={1090} corpo={112} linhas={[[['e', 21.36], ['curte', 21.48]], [['a', 21.97], ['festa.', 22.07]]]} />
+      <Frase inicio={T.curte} y={1160} corpo={112} linhas={[[['e', 20.67], ['curte', 20.84]], [['a', 21.05], ['festa.', 21.28]]]} />
     </Bloco>
     <Bloco de={T.cadastre} ate={DURACAO_FESTA / 30}><Fecho /></Bloco>
     <Html5Audio src={arq('mix-previa.m4a')} />

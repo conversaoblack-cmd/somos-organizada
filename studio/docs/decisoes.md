@@ -546,3 +546,10 @@ embaixo, arquibancada de quadradinhos chamando atenção atrás, legenda): preci
   da Pagar.me (`pagarPix` com `"aviso": true`). A cena 3D saiu do código (fica no histórico do Git).
 - **Festa, prévia 1 (23/12):** 29,7 s, −14,2 LUFS, transcrição bate nas 8 frases. Enviada ao dono, **sem nota da mesa**. Pendente:
   comprovantes de Pix verdadeiros (gancho e bloco 2), termos gerais do Mixkit, e a mesa visual depois do ok do dono.
+- **Festa, resposta do dono à prévia 1 (23/12):** direção com filmagem real **aprovada**; pediu para tirar as lâmpadas do fim, trocar
+  algumas cenas, resolver a lentidão e acertar textos fora da voz e da cena. O que mudou na prévia 2:
+  - **Sincronia:** o tempo por palavra do whisper (`-ml 1`) errava até 0,8 s dentro da frase. Agora `-dtw small -nfa`, em dois passes que
+    concordam, preso ao começo real da fala. O resultado na tela (LIBERADO, JÁ UTILIZADO) cai na palavra que o explica.
+  - **Tranco:** clipe de 24/25 q/s vira 30 q/s casando quadro com quadro (`setpts=N/30/TB`), nunca repetindo quadro. A subida do
+    ingresso no leitor é refeita a 30 q/s sobre os prints reais (a gravação saía a ~7).
+  - **Prévia leve:** prévia para o dono vai em 720p e poucos MB; Full HD só na entrega final.
