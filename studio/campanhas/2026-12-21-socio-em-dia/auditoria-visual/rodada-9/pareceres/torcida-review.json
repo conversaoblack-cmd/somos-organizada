@@ -1,0 +1,134 @@
+{
+  "avaliador": "torcida-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Dar corpo de gente à torcida nos dois planos abertos (gancho, quadros 0-60; parceira, quadros 645-697): tronco que não termina em ponta e pelo menos 3 tipos de cabeça. Nada na peça pede veto.",
+  "evidencias_usadas": [
+    "rodada-9/pacote.md",
+    "rodada-9/sincronia.md",
+    "evidencias/sf-0.jpg",
+    "evidencias/sf-106.jpg",
+    "evidencias/sf-172.jpg",
+    "evidencias/sf-262.jpg",
+    "evidencias/sf-348.jpg",
+    "evidencias/sf-380.jpg",
+    "evidencias/sf-443.jpg",
+    "evidencias/sf-474.jpg",
+    "evidencias/sf-521.jpg",
+    "evidencias/sf-553.jpg",
+    "evidencias/sf-593.jpg",
+    "evidencias/sf-617.jpg",
+    "evidencias/sf-667.jpg",
+    "evidencias/sf-703.jpg",
+    "evidencias/sf-785.jpg",
+    "evidencias/sf-865.jpg",
+    "evidencias/folha-peca.jpg",
+    "evidencias/folha-gancho.jpg",
+    "evidencias/folha-virada-celular.jpg",
+    "evidencias/folha-email-carimbo-compra.jpg",
+    "evidencias/folha-pix-ativo.jpg",
+    "evidencias/folha-volta-onda.jpg",
+    "evidencias/folha-fechamento.jpg",
+    "studio/auditoria/criterios-visual.json",
+    "studio/auditoria/rubrica-visual.md",
+    "studio/auditoria/rubrica.md",
+    "studio/campanhas/2026-12-21-socio-em-dia/02-direcao-de-arte.md (traz as seções 'Rodada 2' e 'Rodada 3', com notas antigas; não usei as notas)",
+    "studio/campanhas/2026-12-21-socio-em-dia/03-copy.md",
+    "studio/docs/jurisprudencia-do-dono.md",
+    "studio/campanhas/2026-12-20-socios/referencia-editorial.md",
+    "studio/marca/marca.md",
+    "studio/.claude/skills/somos-luz-e-acabamento/SKILL.md",
+    "studio/public/socio-em-dia/telas/LEIA.md",
+    "studio/conhecimento/verdade-do-produto.md (só busca por termo)",
+    "studio/src/biblioteca/ArquibancadaViva.tsx (para achar a causa do corpo, da pele e da borda ciano)",
+    "studio/src/composicoes/socio-em-dia/MundoEmDia.tsx",
+    "studio/src/composicoes/socio-em-dia/mundo.ts"
+  ],
+  "notas": {
+    "direcao_de_arte": 8.7,
+    "fidelidade_visual": 9.2,
+    "efeitos": 9.0
+  },
+  "justificativa": {
+    "direcao_de_arte": {
+      "natureza": "execucao",
+      "texto": "A ideia é de arquibancada e é só da Somos: o mosaico de placas é o sócio em dia, uma placa apaga, vira o lugar da mensagem que a diretoria não quer mandar, vira o celular e volta acesa no meio das outras. O sócio que atrasou não é humilhado e a diretoria sai como parceira. Não poderia ser de outra marca. O que segura a nota é a gente: nos planos abertos a torcida é uma fila de bonecos iguais, de cabeça lisa e redonda e corpo em forma de ovo que termina em ponta, sem quadril nem pernas.",
+      "por_que_nao_e_10": "Um problema médio, visível no 1º quadro e no plano que fecha o argumento ('parceira'): quem é de torcida olha e vê pino, não torcedor. Corrigido isso, o critério passa de 9."
+    },
+    "fidelidade_visual": {
+      "natureza": "execucao",
+      "texto": "Nenhum clube, escudo, uniforme ou torcida real no quadro; a Guarda Anil é fictícia, com busca registrada no LEIA.md. Sem pirotecnia, briga ou provocação. Azul e amarelo com a semântica certa; o único verde de status é o ponto do 'ATIVO', dentro da tela do produto. As telas confirmam a fala: VENCIDA, 'Sua associação não está em dia', ATIVO até 21/01/2027, 'Preço de sócio liberado'. A marca só aparece no fechamento.",
+      "por_que_nao_e_10": "A quina de algumas placas puxa para o ciano-esverdeado (quadros 617 e 667) e, nesses dois quadros de volta, quem estava em atraso tem a pele mais escura que a dos vizinhos em foco. São detalhes baixos, mas são justamente os que uma diretoria comenta."
+    },
+    "efeitos": {
+      "natureza": "execucao",
+      "texto": "A luz conta a história: a placa falha antes de apagar, a luz nasce no QR e abre a carteirinha, a placa reacende e a onda corre a partir dela. Sem flash branco, sem cor de balada, sem fumaça que lembre sinalizador.",
+      "por_que_nao_e_10": "Restos pequenos: franja rosada nas mãos fora de foco (quadros 0 e 667), manga serrilhada e com 'contas' de luz no close (106), rastro do texto em listras (443) e um anel escuro na batida do carimbo (343-344) que lê como sujeira."
+    }
+  },
+  "pontos_fortes": [
+    "Placa levantada com as duas mãos, em mosaico: gesto reconhecível de arquibancada, sem caricatura (quadros 0, 617, 667).",
+    "O rascunho 'Fala, parceiro… e a mensalidade?' escrito e apagado mostra o constrangimento da diretoria com respeito (quadros 120-200).",
+    "O sócio que atrasou volta como a placa mais acesa e a onda nasce dele: ele é acolhido, não exposto (quadros 609-697).",
+    "Peles variadas e roupa escura neutra: não aponta para nenhum clube ou torcida real.",
+    "Quatro placas da própria arquibancada viram a marca (quadros 699-735): a marca sai da torcida."
+  ],
+  "problemas": [
+    {
+      "descricao": "A torcida parece boneco repetido: todas as cabeças são a mesma cúpula lisa e o corpo é um ovo que termina em ponta acima do degrau, sem quadril nem pernas. Aparece no 1º quadro e no plano da 'parceira'.",
+      "gravidade": "media",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-0 (cabeças em x 175 y 1385 e x 365 y 1470; corpo em x 440 y 1400); sf-667 (corpos que afinam em x 515 y 1330 e x 745 y 1300; cabeças em x 390 y 1370 e x 95 y 1440)",
+      "correcao": "Em ArquibancadaViva.tsx, montarTorcedor: (1) trocar o tronco elipsoide([0,-0.62,-0.28],[0.205,0.44,0.13]) por capsula([0,-0.36,-0.28],[0,-0.80,-0.28],0.165,0.145) e somar duas pernas capsula([±0.075,-0.85,-0.28],[±0.085,-1.45,-0.28],0.085,0.065), baixando o limite inferior da malha de -1.1 para -1.5; (2) gerar 3 cabeças sorteadas pela semente: cabelo curto (a atual, com o volume do cabelo 15% menor), boné liso sem escudo (aba de ~0,07 m para a frente) e cabelo cheio ou preso (volume 25% maior ou coque atrás). Conferir nos quadros 0, 48, 667 e 689."
+    },
+    {
+      "descricao": "Quem estava em atraso tem a pele mais escura que a dos dois vizinhos em foco no plano da volta. É sorteio da semente, mas numa peça sobre inadimplência pode ser lido como escolha.",
+      "gravidade": "baixa",
+      "criterio": "fidelidade_visual",
+      "evidencia": "sf-617: mãos da placa central em x 340 y 1220 e x 740 y 1220, contra as vizinhas em x 250 y 1290 e x 880 y 1170; folha-gancho, quadros 60-92",
+      "correcao": "Fixar as peles do trio do close em vez de sortear: herói (c 20, l 6) em '#8A5A3C', vizinho da esquerda (c 19) em '#5A3826', vizinho da direita (c 21) em '#6B432C'. O resto da arquibancada continua sorteado."
+    },
+    {
+      "descricao": "A quina de cima de algumas placas fica ciano-esverdeada. Verde é a cor do rival de muitas torcidas; aqui é só um fio, mas destoa do azul da marca.",
+      "gravidade": "baixa",
+      "criterio": "fidelidade_visual",
+      "evidencia": "sf-617 (quina da placa da frente, x 400-760 y 1575); sf-667 (quina em x 610-700 y 1355)",
+      "correcao": "Causa provável no materialPlaca: o corte do vermelho (r até 0,3 de g) deixa o reflexo branco-frio virar ciano. Limitar também o verde nas placas que não são o herói, logo depois da linha do vermelho: outgoingLight.g = mix(min(outgoingLight.g, 0.42 * outgoingLight.b), outgoingLight.g, vHeroi)."
+    },
+    {
+      "descricao": "Franja rosada em volta das mãos fora de foco, contra o azul das placas: parece defeito de lente.",
+      "gravidade": "baixa",
+      "criterio": "efeitos",
+      "evidencia": "sf-0 (x 115 y 885; x 910 y 1810); sf-667 (x 275 y 1735; x 45 y 1815)",
+      "correcao": "Baixar o bokeh de 7 para 5 nos quadros 0-60 e de 6 para 4,5 a partir do quadro 645 (MundoEmDia.tsx). Se a franja continuar, escurecer em 25% a pele de quem está fora da faixa de foco."
+    },
+    {
+      "descricao": "No close, o punho da manga sai serrilhado e o braço de trás vira uma fileira de pontos de luz.",
+      "gravidade": "baixa",
+      "criterio": "efeitos",
+      "evidencia": "sf-106 (punho em x 1040 y 1470; pontos em x 860-920 y 980-1190); sf-617 (punho em x 305 y 1320)",
+      "correcao": "Em mangaDireita: malha fina com passo 0.0042 (hoje 0.0062), canelado do punho com amplitude 0.0003 (hoje 0.0007) e dobras com metade da amplitude (0.0018 e 0.0011). Conferir nos quadros 84-116 e 612-625."
+    },
+    {
+      "descricao": "Um anel escuro sai do carimbo por 2 quadros e lê como mancha sobre a carteirinha.",
+      "gravidade": "cosmetica",
+      "criterio": "efeitos",
+      "evidencia": "folha-email-carimbo-compra, quadros 343 e 344",
+      "correcao": "Baixar a opacidade do anel para no máximo 30% da atual ou tirar: a batida do carimbo e a cor que cai já marcam a mudança."
+    },
+    {
+      "descricao": "O rastro do texto na subida da página sai em listras em vez de borrão contínuo.",
+      "gravidade": "cosmetica",
+      "criterio": "efeitos",
+      "evidencia": "sf-443 (textos em y 640-770 e y 1070)",
+      "correcao": "Dobrar as amostras do rastro nos quadros 441-449 ou reduzir o ângulo do obturador em 30% nesse trecho."
+    }
+  ],
+  "riscos": [
+    "'Sistema' é gíria de arquibancada para polícia ou Estado; o celular com a tela da torcida resolve a leitura, e a copy já está aprovada.",
+    "A Guarda Anil usa azul e branco, combinação comum a clubes reais. O nome e o escudo são fictícios; vale moderar os comentários do post.",
+    "A arquibancada é quieta, sem bandeirão, faixa ou bateria. Não é erro nesta peça, mas a série pode ficar com cara de plateia se isso se repetir."
+  ],
+  "contra_o_proprio_veredito": "As pessoas são silhueta escura de propósito: a direção de arte diz que elas apoiam e não disputam com as placas. No celular, em 1 a 2 segundos, o olho vai para a placa que apaga e para a frase, e quase ninguém repara em cabeça redonda ou corpo sem perna. Por esse argumento o critério já seria 9 e a condição, só refinamento.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

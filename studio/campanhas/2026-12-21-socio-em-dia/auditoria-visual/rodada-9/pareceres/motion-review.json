@@ -1,0 +1,217 @@
+{
+  "avaliador": "motion-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Levar tres_d, composicao e ritmo a 9: acabamento de mãos/punhos e recorte da placa no close (96–210), fechamento com um foco por vez (816–898) e tempo de leitura do aviso 'não está em dia' (375–418). Nenhum veto: texto essencial legível e dentro da zona, logo correto, sem verde de marca.",
+  "evidencias_usadas": [
+    "rodada-9/pacote.md",
+    "rodada-9/sincronia.md",
+    "rodada-9/som.json",
+    "rodada-9/qc-previa.json",
+    "rodada-9/evidencias/folha-peca.jpg",
+    "rodada-9/evidencias/folha-gancho.jpg",
+    "rodada-9/evidencias/folha-virada-celular.jpg",
+    "rodada-9/evidencias/folha-email-carimbo-compra.jpg",
+    "rodada-9/evidencias/folha-pix-ativo.jpg",
+    "rodada-9/evidencias/folha-volta-onda.jpg",
+    "rodada-9/evidencias/folha-fechamento.jpg",
+    "rodada-9/evidencias/onda.png",
+    "rodada-9/evidencias/sf-0.jpg",
+    "rodada-9/evidencias/sf-106.jpg",
+    "rodada-9/evidencias/sf-172.jpg",
+    "rodada-9/evidencias/sf-262.jpg",
+    "rodada-9/evidencias/sf-348.jpg",
+    "rodada-9/evidencias/sf-380.jpg",
+    "rodada-9/evidencias/sf-443.jpg",
+    "rodada-9/evidencias/sf-474.jpg",
+    "rodada-9/evidencias/sf-521.jpg",
+    "rodada-9/evidencias/sf-553.jpg",
+    "rodada-9/evidencias/sf-593.jpg",
+    "rodada-9/evidencias/sf-617.jpg",
+    "rodada-9/evidencias/sf-667.jpg",
+    "rodada-9/evidencias/sf-703.jpg",
+    "rodada-9/evidencias/sf-785.jpg",
+    "rodada-9/evidencias/sf-865.jpg",
+    "studio/auditoria/rubrica-visual.md",
+    "studio/auditoria/rubrica.md",
+    "studio/auditoria/criterios-visual.json",
+    "02-direcao-de-arte.md (contém resumo de mudanças e médias das rodadas 1 e 2; lido por estar na lista do pacote, não usado na nota)",
+    "03-copy.md",
+    "studio/docs/jurisprudencia-do-dono.md",
+    "campanhas/2026-12-20-socios/referencia-editorial.md",
+    "studio/marca/marca.md",
+    "studio/.claude/skills/somos-direcao-reels/SKILL.md",
+    "studio/.claude/skills/somos-luz-e-acabamento/SKILL.md",
+    "studio/public/socio-em-dia/telas/LEIA.md",
+    "src/composicoes/socio-em-dia/Fechamento.tsx",
+    "src/composicoes/socio-em-dia/Produto.tsx",
+    "src/composicoes/socio-em-dia/SocioEmDia.tsx",
+    "src/composicoes/socio-em-dia/MundoEmDia.tsx",
+    "src/composicoes/socio-em-dia/LegendaFrase.tsx (trecho)",
+    "src/composicoes/socio-em-dia/tempos.ts",
+    "src/composicoes/socio-em-dia/frases.ts",
+    "src/composicoes/socio-em-dia/mundo.ts (busca)",
+    "src/biblioteca/Atmosfera3D.tsx",
+    "src/biblioteca/ArquibancadaViva.tsx (busca)",
+    "src/biblioteca/CelularMarca.tsx (busca)"
+  ],
+  "notas": {
+    "direcao_de_arte": 9.1,
+    "composicao": 8.7,
+    "motion": 9.1,
+    "tres_d": 8.6,
+    "animacao": 9.1,
+    "efeitos": 9.0,
+    "tipografia": 9.0,
+    "mockups": 9.0,
+    "ritmo": 8.7,
+    "fidelidade_visual": 9.1,
+    "tecnica": 9.0
+  },
+  "justificativa": {
+    "direcao_de_arte": {
+      "natureza": "execucao",
+      "texto": "Uma imagem só sustenta a peça: a placa que apaga, vira lugar de escrever a cobrança, vira celular, volta acesa e termina na marca. É da Somos: tirando o logo, não serve para outro app.",
+      "por_que_nao_e_10": "Entre 287 e 575 o mundo some e a peça é céu preto + página de app; é o trecho mais próximo de demonstração de interface."
+    },
+    "composicao": {
+      "natureza": "execucao",
+      "texto": "Um herói claro em quase todo quadro (0, 106, 172, 553, 617), frase sempre em cima e herói embaixo, prova dentro da zona essencial.",
+      "por_que_nao_e_10": "No fechamento (816–898) logo, nome, garantia e botão disputam a mesma faixa de 560 px, colados, contra a regra de um foco por vez da marca; em 170–206 a 3ª linha da frase fica a ~45 px do topo da placa."
+    },
+    "motion": {
+      "natureza": "execucao",
+      "texto": "A virada placa→celular (206–216) e a volta (600–612) têm eixo, sentido e rastro coerentes; cada cena nasce da anterior; o carimbo cai, bate e a cor escorre a partir da batida; o único corte seco é pontuação.",
+      "por_que_nao_e_10": "A mesma subida de página aparece 4 vezes (287, 363, 441, 530) e, em 699–703, as 4 placas saem do lugar deixando as originais paradas atrás."
+    },
+    "tres_d": {
+      "natureza": "execucao",
+      "texto": "Profundidade real (três planos, foco no herói), luz da placa nas mãos, placa com espessura e quina.",
+      "por_que_nao_e_10": "No close, que dura ~3,5 s em tela quase cheia, as mãos leem como cápsulas lisas, os punhos têm borda serrilhada e o braço desfocado atrás vira uma fileira de contas; o recorte da placa herói serrilha nos planos abertos."
+    },
+    "animacao": {
+      "natureza": "execucao",
+      "texto": "Anima-se o caminho: rascunho digitado e apagado, toque que afunda o botão, QR que vira placa de luz, VENCIDA que descola antes de ATIVO entrar, preço liberado.",
+      "por_que_nao_e_10": "A onda (655–680) se lê mais como clarear geral do que como frente que corre; a placa herói perde o brilho próprio num quadro ao virar parte da grade (698→699)."
+    },
+    "efeitos": {
+      "natureza": "execucao",
+      "texto": "Luz com função (acende = em dia), sem clarão branco, rastro só nos gestos rápidos, degradês limpos nos quadros em resolução cheia.",
+      "por_que_nao_e_10": "O contorno aceso dos avisos não segue a inclinação do aparelho e deixa uma segunda borda; halo duplo do desfoque na placa vizinha."
+    },
+    "tipografia": {
+      "natureza": "execucao",
+      "texto": "Frase inteira, uma palavra destacada, 64 px e ~136 px, Archivo, acende com a voz, sem caixa e sempre no mesmo lugar.",
+      "por_que_nao_e_10": "Palavra destacada ainda não dita fica quase invisível em alguns cartões ('voltam' em 443/474, 'pausa.' em 380), enquanto as vizinhas estão mais claras: a hierarquia se inverte até a palavra acender."
+    },
+    "mockups": {
+      "natureza": "execucao",
+      "texto": "Telas reais grandes e nítidas; título do e-mail ~75 px, avisos ~42 px, tudo legível sem moldura; aparelho inteiro só quando é o assunto.",
+      "por_que_nao_e_10": "Em 593 o corpo do celular é quase só contorno preto, sem volume de metal; em 521 a carteirinha sangra dos dois lados e a faixa branca vira uma lasca na borda direita."
+    },
+    "ritmo": {
+      "natureza": "hipotese",
+      "texto": "Imagem e palavra batem (atrasou/apaga, vence/carimbo em 343, ATIVO em 503) e há respiro antes de 'Pagou'.",
+      "por_que_nao_e_10": "De 287 a 555 passam 8 estados de tela em 8,9 s; 'Sua associação não está em dia' (6 palavras, pede 2,3 s) fica parado de 375 a 418 (1,4 s), dividindo o olho com a frase.",
+      "metrica_que_confirma": "retenção média e queda de retenção entre 10 e 18 s; replays nesse trecho"
+    },
+    "fidelidade_visual": {
+      "natureza": "execucao",
+      "texto": "Azul e amarelo da marca, verde só no ponto do ATIVO, logo 2×2 correto, amarelo só no fechamento, estados reais e datas coerentes.",
+      "por_que_nao_e_10": "A quina de cima das placas da frente puxa para verde-água (617, 667)."
+    },
+    "tecnica": {
+      "natureza": "execucao",
+      "texto": "30 fps, bt709, −14,1 LUFS, −1,5 dBTP, sem quadro preto nem congelado. A resolução acusada no QC é da prévia, como o pacote explica, e não foi descontada.",
+      "por_que_nao_e_10": "Serrilha na placa herói e no pé da carteirinha em quadros de resolução cheia; o render final em 1080×1920 ainda não existe para conferir."
+    }
+  },
+  "pontos_fortes": [
+    "202–225: a placa vira e o verso é o celular; eixo contínuo, passa de perfil em 211 e abre já com o e-mail. É a melhor transição da peça.",
+    "119–200: o rascunho 'Fala, parceiro… e a mensalidade?' digitado e apagado na placa apagada transforma a objeção em ação.",
+    "469–477: o QR vira uma placa de luz e abre a carteirinha, sem clarão branco.",
+    "490–505: o carimbo sai antes de ATIVO e da validade nova; nenhum quadro mostra os dois estados juntos.",
+    "606–617: a placa reacende no preto e a luz chega às mãos e às vizinhas; a virada 'sistema' tem peso."
+  ],
+  "problemas": [
+    {
+      "descricao": "Mãos e punhos não aguentam o close: dedos em cápsula lisa quase sem junta visível, borda do punho serrilhada e braço desfocado atrás da placa lido como fileira de contas.",
+      "gravidade": "media",
+      "criterio": "tres_d",
+      "evidencia": "sf-106 (mãos y 1370–1580; punho esquerdo x 160–240, y 1600–1700; contas x 850–925, y 960–1190); sf-172; sf-617 (punho x 290–350, y 1310)",
+      "correcao": "Em ArquibancadaViva.tsx: (1) na malha 'perto', dobrar a resolução da malha do punho e das mangas e suavizar as normais; (2) em maoDireita, engrossar as juntas em ~12% e afinar as pontas em ~15%, com um vinco leve em cada junta; (3) nas pessoas da fileira de trás (HEROI.l+1), usar a manga sem dobras; (4) em MundoEmDia.tsx, acender também no gancho a luz quente das mãos (hoje só existe com fim=true): pointLight #FFE3CC, intensidade ~0,3, entre 96 e 206."
+    },
+    {
+      "descricao": "O fechamento empilha marca, nome, garantia e botão em 560 px, com peso parecido; o olho não sabe se lê o logo, 'no ar.' ou o botão.",
+      "gravidade": "media",
+      "criterio": "composicao",
+      "evidencia": "sf-865 e folha-fechamento 825–897: logo y 276–432, frase 490–680, botão 735–830 (vãos de ~55 px)",
+      "correcao": "Em Fechamento.tsx, de 809 a 825 (FIRME), passar o foco da marca para a ação: LOGO.tamanho 156→108 e nome 80→55 px, topo em y 276 e centrado no quadro. A 2ª frase fica em y 590 e o botão em 782: o vão logo→frase passa de ~60 para ~105 px. Na entrada, segurar a 1ª frase até o nome assentar (de: 736→742)."
+    },
+    {
+      "descricao": "O aviso que prova 'o desconto pausa' não tem tempo de leitura.",
+      "gravidade": "media",
+      "criterio": "ritmo",
+      "evidencia": "folha-email 373–376 e folha-peca 384–408: assenta em 375 e o corte seco vem em 419 (1,4 s para 6 palavras; a regra pede 2,3 s)",
+      "correcao": "Acrescentar 18 quadros de silêncio depois de 'pausa.' no montar-voz-em-dia.py (sem esticar fala) e levar PLANO.volta de 419 para 437, deslocando o que vem depois em +18: o aviso fica ~2,1 s. Duração final ~30,6 s. Se a peça não puder crescer, cortar em 427 (aviso 1,7 s) com dedoChega em 429."
+    },
+    {
+      "descricao": "O contorno aceso dos avisos é projetado sem a rotação do aparelho e não casa com a caixa: aparece uma segunda borda.",
+      "gravidade": "baixa",
+      "criterio": "efeitos",
+      "evidencia": "sf-380, canto inferior direito (x ~1010, y ~1220); sf-553, canto inferior esquerdo (x ~70, y ~1225)",
+      "correcao": "Em Produto.tsx, Destaque chama projetarNaTela com aparelho [0,0,0] e ignora po.rotacao. Projetar os 4 cantos com a matriz do aparelho e desenhar o contorno em SVG sobre esse quadrilátero; ou zerar a inclinação de pose() entre 374–418 e 541–577."
+    },
+    {
+      "descricao": "Recorte serrilhado na placa herói e borda dupla na vizinha (provável desfoque compondo sobre a borda nítida).",
+      "gravidade": "baixa",
+      "criterio": "tecnica",
+      "evidencia": "sf-0 (borda x ~450 e ~620, y 1030–1300); sf-667 (pé da placa herói y ~1200; borda dupla x ~915, y 760–1050); sf-106 (pontos claros no canto x ~820, y 668)",
+      "correcao": "Renderizar o ThreeCanvas do mundo com dpr 1,5 no render final, ou somar SMAA depois do DepthOfField em Atmosfera3D.tsx; e abrir faixa de 0,5 para ~0,8 nos planos abertos (0–60 e 645–698), para a vizinha não cair na borda do foco."
+    },
+    {
+      "descricao": "As quatro placas que viram a marca saem por cima das originais, que continuam no lugar; e a placa herói perde o brilho de um quadro para o outro.",
+      "gravidade": "baixa",
+      "criterio": "motion",
+      "evidencia": "folha-fechamento 698→701; sf-703 (a placa herói escurecida aparece no vão central, x 450–610, y 920–1180)",
+      "correcao": "Em SocioEmDia.tsx, esconder da arquibancada as 4 células de DE_ONDE a partir de PLANO.assinatura e fazer a placa 0 partir da cor acesa (~#3A7BFF com halo) e chegar a #2E6BFF em GIRA: o espectador vê que a placa que ele seguiu virou o quadrado azul do logo."
+    },
+    {
+      "descricao": "A mesma subida de página liga quatro cenas do produto; no conjunto, é o trecho com cara de navegação de app.",
+      "gravidade": "baixa",
+      "criterio": "motion",
+      "evidencia": "287–299, 363–375, 441–453, 530–542",
+      "correcao": "Trocar a de 441: em vez de rolar, o botão 'Pagar no Pix' tocado abre no próprio lugar e vira o cartão da tela do Pix (mesmo recorte de luz de 471–477, 10 quadros). As outras três ficam."
+    },
+    {
+      "descricao": "A palavra destacada, antes de ser dita, é mais apagada que as vizinhas e quase some.",
+      "gravidade": "baixa",
+      "criterio": "tipografia",
+      "evidencia": "sf-443 e sf-474 ('voltam' mais escuro que 'na hora.'); sf-380 ('pausa.')",
+      "correcao": "Em LegendaFrase.tsx, subir FANTASMA_DESTAQUE de 0,08 para ~0,18 (as vizinhas esperam em 0,24): a frase se lê inteira e o destaque continua entrando por luz e cor."
+    },
+    {
+      "descricao": "A 3ª linha da frase encosta na placa do rascunho.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-172: texto termina em y ~540, placa começa em y ~583",
+      "correcao": "Descer o enquadre da placa ~40 px em 132–206 (topo em y ~625); o rascunho fica em y ~1080–1220, ainda dentro da zona."
+    },
+    {
+      "descricao": "A quina de cima das placas da frente reflete em verde-água, perto da cor proibida.",
+      "gravidade": "baixa",
+      "criterio": "fidelidade_visual",
+      "evidencia": "sf-617 (x 420–620, y ~1575); sf-667 (x 620–700, y ~1355)",
+      "correcao": "Trocar a cor da luz de trás em MundoEmDia.tsx de #A9C6FF para ~#9DB4FF ou reduzir o reflexo de borda do material da placa em ~40%; conferir no still que a quina lê como azul."
+    }
+  ],
+  "riscos": [
+    "Movimento entre quadros foi inferido das folhas; suavidade real e cintilação do desfoque só se confirmam no vídeo.",
+    "Trilha muito baixa: 33 dB abaixo da voz no gancho e 28 dB no bloco 2 (som.json), longe da batucada 'cheia no gancho' da direção de arte. Não pontua nesta mesa, mas entra no critério de som do render final.",
+    "'Quem cobra é o sistema' é dito sobre a tela de compra de ingresso (593), não sobre uma cobrança: parte do público pode ler como 'comprar ingresso'.",
+    "Escuro predominante: em tela com brilho baixo, a placa apagada e as mãos (96–206) perdem a leitura."
+  ],
+  "argumento_contra": "O contra mais forte é que eu deveria aprovar sem condição: as três notas abaixo de 9 vêm de detalhes que quase ninguém percebe em movimento no celular (mãos escuras fora do foco de atenção, fechamento que se lê inteiro porque fica parado, aviso reforçado pela própria fala). Mantenho a condição porque o close da placa ocupa quase o quadro inteiro por ~3,5 s logo no começo, e porque a pilha do fechamento contraria uma regra escrita da marca.",
+  "alcancavel_com_o_codigo_atual": "Sim, todas as correções. Mão com acabamento de filme (pele, unhas, tecido) pediria um modelo esculpido com texturas e render em GPU, mas não é necessário para 9.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

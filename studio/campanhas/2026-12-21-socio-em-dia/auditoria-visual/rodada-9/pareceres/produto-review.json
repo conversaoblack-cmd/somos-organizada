@@ -1,0 +1,94 @@
+{
+  "avaliador": "produto-review",
+  "veredito": "APROVA",
+  "evidencias_usadas": [
+    "auditoria-visual/rodada-9/pacote.md",
+    "auditoria-visual/rodada-9/sincronia.md",
+    "auditoria-visual/rodada-9/qc-previa.json",
+    "evidencias/sf-0.jpg", "evidencias/sf-106.jpg", "evidencias/sf-172.jpg", "evidencias/sf-262.jpg", "evidencias/sf-348.jpg", "evidencias/sf-380.jpg", "evidencias/sf-443.jpg", "evidencias/sf-474.jpg", "evidencias/sf-521.jpg", "evidencias/sf-553.jpg", "evidencias/sf-593.jpg", "evidencias/sf-617.jpg", "evidencias/sf-667.jpg", "evidencias/sf-703.jpg", "evidencias/sf-785.jpg", "evidencias/sf-865.jpg",
+    "evidencias/folha-peca.jpg", "evidencias/folha-gancho.jpg", "evidencias/folha-virada-celular.jpg", "evidencias/folha-email-carimbo-compra.jpg", "evidencias/folha-pix-ativo.jpg", "evidencias/folha-volta-onda.jpg", "evidencias/folha-fechamento.jpg",
+    "public/socio-em-dia/telas/LEIA.md",
+    "public/socio-em-dia/telas/carteirinha-em-dia-vespera.png", "public/socio-em-dia/telas/carteirinha-vencida.png", "public/socio-em-dia/telas/carteirinha-voltou.png", "public/socio-em-dia/telas/ingresso-nao-esta-em-dia.png", "public/socio-em-dia/telas/ingresso-preco-liberado.png", "public/socio-em-dia/telas/mensalidade-vencida.png", "public/socio-em-dia/telas/pix-mensalidade.png", "public/socio-em-dia/telas/email-renovacao-hoje.png",
+    "src/composicoes/socio-em-dia/tempos.ts", "src/composicoes/socio-em-dia/telas.ts", "src/composicoes/socio-em-dia/Produto.tsx",
+    "web/src/modulos (busca dos textos: conta/Assinatura.tsx:233, publico/CheckoutIngresso.tsx:347 e 354)",
+    "auditoria/criterios-visual.json", "auditoria/rubrica-visual.md", "auditoria/rubrica.md", "02-direcao-de-arte.md", "03-copy.md", "docs/jurisprudencia-do-dono.md", "referencia-editorial.md", "marca/marca.md", "conhecimento/verdade-do-produto.md"
+  ],
+  "notas": {"mockups": 9.0, "animacao": 9.1, "fidelidade_visual": 9.5},
+  "justificativa": {
+    "mockups": {
+      "natureza": "execucao",
+      "texto": "As telas dos styleframes conferem com as capturas reais em texto, valores, datas, selos e disposição (e-mail, carteirinha nos dois estados, aba Mensalidade, Pix e as duas compras). As provas entram grandes e nítidas: 'Sua associação não está em dia' e 'Preço de sócio liberado' com cerca de 42 px, título do e-mail com cerca de 75 px, carimbo com cerca de 480 px de largura. Sem moldura nos planos fechados e com aparelho de borda e botões nos abertos.",
+      "por_que_nao_e_10": "No plano do ATIVO sobra um pedaço do avatar cortado sob a frase e um filete branco da faixa do cartão na borda direita; o aparelho não tem barra de status nem recorte de câmera e o escudo encosta no canto arredondado; o e-mail em plano fechado fica levemente torto."
+    },
+    "animacao": {
+      "natureza": "execucao",
+      "texto": "Anima o caminho do produto na ordem que ele permite: e-mail no vencimento, carteirinha em dia, carimbo VENCIDA, preço de sócio negado, toque em 'Pagar no Pix', QR, carteirinha ATIVO com validade nova, preço liberado. O toque é no botão real e o carimbo sai antes de o selo virar ATIVO (quadros 499 a 503). Movimento entre quadros inferido das folhas.",
+      "por_que_nao_e_10": "O 'pagou' não tem um sinal próprio: o QR vira luz e abre a carteirinha ainda VENCIDA por cerca de 0,5 s, sem a confirmação que o produto mostra. O texto da página que sobe vira listras no quadro 443. O e-mail já chega pronto: nada mostra que foi enviado sozinho."
+    },
+    "fidelidade_visual": {
+      "natureza": "execucao",
+      "texto": "Nada na tela desmente a fala nem o produto. Datas coerentes (vencimento 19/12/2026, nova validade 21/01/2027, sócio desde nov/2026), valores coerentes (R$ 33,00; R$ 120,00 e R$ 150,00; total R$ 132,00). Sem lista de benefícios, sem faixa de teste, sem 'Bem-vindo!', sem marca antes do fechamento, sem clube real, sem preço da plataforma. Verde só no ponto do selo ATIVO, dentro da tela. Garantia do fechamento verdadeira.",
+      "por_que_nao_e_10": "Em 'Quem cobra é o sistema' o celular mostra a compra de um ingresso com total de R$ 132,00, e não a cobrança da mensalidade; a carteirinha vencida sem carimbo (quadros 499 a 501) é uma derivada que o produto não mostra, embora só por instantes."
+    }
+  },
+  "pontos_fortes": [
+    "Telas reais conferidas contra as capturas, sem texto, número ou selo inventado",
+    "Os dois estados da carteirinha no mesmo enquadre: quem assiste vê só o que o produto muda",
+    "Ordem do fluxo correta e seguível por quem não entende de tecnologia",
+    "Aviso real da compra isolado como único foco (quadros 380 e 553), legível no celular",
+    "VENCIDA e ATIVO não convivem na volta"
+  ],
+  "problemas": [
+    {
+      "descricao": "O pagamento não tem confirmação visível: depois do QR a carteirinha reabre ainda VENCIDA, e o elo 'o Pix caiu' depende só da voz e da luz. O produto mostra 'Pagamento confirmado!' nesse ponto.",
+      "gravidade": "baixa",
+      "criterio": "animacao",
+      "evidencia": "folha-pix-ativo.jpg, quadros 470 a 497",
+      "correcao": "Encurtar a espera em VENCIDA: em tempos.ts, descolaDe 490 -> 486, varreDe 494 -> 490, ativoDe 503 -> 499, varreAte 513 -> 509 (e o som do descola, da faixa e do encaixe 4 quadros antes). Alternativa, se houver folga: mostrar só o título real 'Pagamento confirmado!' de pix-pagamento-confirmado.png dentro da luz por 10 a 12 quadros, nunca a linha 'Bem-vindo!'."
+    },
+    {
+      "descricao": "No plano da prova ATIVO sobra a base do avatar cortada logo abaixo da frase e um filete branco da faixa do cartão colado na borda direita.",
+      "gravidade": "baixa",
+      "criterio": "mockups",
+      "evidencia": "sf-521.jpg, y 612 a 695 e x 1068 a 1080; folha-pix-ativo.jpg, quadros 505 a 531",
+      "correcao": "Em Produto.tsx, NO_ATIVO: y do quadro 985 -> 896 com k 1,09 (a base do avatar cai em y 612, dentro do céu opaco, e o nome começa em y 662). Para eliminar também o filete, usar k 0,98 e y 868, com o cartão inteiro no quadro, aceitando o selo cerca de 10% menor."
+    },
+    {
+      "descricao": "Em 'Quem cobra é o sistema' o aparelho mostra a compra do ingresso com 'Total R$ 132,00': quem lê ao pé da letra pode achar que o sistema cobra o ingresso.",
+      "gravidade": "baixa",
+      "criterio": "fidelidade_visual",
+      "evidencia": "sf-593.jpg; folha-volta-onda.jpg, quadros 580 a 599",
+      "correcao": "No recuo, manter a página terminando em 'Quantidade' (o `fim` animado de 1300 a 2150 em telaNoQuadro fica fixo em 1300) e o contorno de 'Preço de sócio liberado' em força total até o quadro 589 (marcaAviso 0,45 -> 0,8 no piso), para o aparelho dizer 'resolvido', não 'total a pagar'."
+    },
+    {
+      "descricao": "O aparelho aberto não tem barra de status nem recorte de câmera, e o cabeçalho da página começa colado no canto arredondado (o escudo quase toca a borda).",
+      "gravidade": "baixa",
+      "criterio": "mockups",
+      "evidencia": "sf-593.jpg, x 235 a 290 e y 590 a 655; folha-virada-celular.jpg, quadros 215 a 225",
+      "correcao": "Em CelularMarca, reservar uma faixa preta de cerca de 140 px da captura acima do print com o recorte da câmera (peça do aparelho, sem hora nem ícones inventados) e descer a página por essa altura nos planos abertos (quadros 211 a 250 e 586 a 604)."
+    },
+    {
+      "descricao": "O texto da página que sobe vira listras verticais, parecidas com código de barras, no pico do movimento.",
+      "gravidade": "baixa",
+      "criterio": "animacao",
+      "evidencia": "sf-443.jpg; folha-pix-ativo.jpg, quadros 445 e 535; folha-email-carimbo-compra.jpg, quadro 367",
+      "correcao": "Reduzir a janela do rastro de ±0,15 para ±0,08 quadro em Produto.tsx (cálculo de `rastro`) ou dobrar as amostras do desfoque no shader."
+    },
+    {
+      "descricao": "O e-mail em plano fechado fica torto: a tabela e o botão descem para a direita e aparece uma tira cinza só na borda esquerda.",
+      "gravidade": "cosmetica",
+      "criterio": "mockups",
+      "evidencia": "sf-262.jpg, linhas da tabela em y 1278 a 1555 e tira em x 0 a 16",
+      "correcao": "Zerar o giro lateral enquanto o plano está sem moldura: multiplicar `yaw` por (1 - p01(f, emailDe, emailAte - 14)) e devolvê-lo a partir de `vence`."
+    }
+  ],
+  "riscos": [
+    "O QR do Pix fica cerca de 0,5 s parado: basta para reconhecer, não para ler os passos da tela",
+    "'Na hora' depende do banco: o texto do post precisa manter 'normalmente em segundos'",
+    "O texto do post precisa manter 'Telas reais do sistema com dados fictícios', já que a tela não traz rótulo",
+    "Folhas em meia resolução: a nitidez do texto em movimento só se confirma no render final em 1080x1920"
+  ],
+  "argumento_contra_o_veredito": "O ponto de virada do produto é o pagamento, e é justamente ele que a peça não mostra: o QR se transforma em luz e a carteirinha volta ainda VENCIDA. Um diretor sem familiaridade pode não entender se foi o sistema que reconheceu o Pix ou se alguém liberou. Com isso, mais o recorte com sobras no plano do ATIVO, mockups e animação poderiam ficar em 8,8. Mantenho a aprovação porque a fala diz 'Pagou no Pix' sobre o toque e o QR, e a troca de selo e validade chega em menos de 1 s.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

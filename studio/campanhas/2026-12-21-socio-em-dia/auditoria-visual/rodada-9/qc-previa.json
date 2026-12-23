@@ -1,0 +1,43 @@
+{
+  "gerado": "2026-12-23T05:22:11.546Z",
+  "alvo": {
+    "lufs": -14,
+    "toleranciaLufs": 1,
+    "truePeakMax": -1,
+    "fps": 30,
+    "toleranciaDuracao": 0.1,
+    "derivaMax": 0.1
+  },
+  "formato": "vertical",
+  "medidas": {
+    "arquivo": "/tmp/claude-0/s/191308205529/scratchpad/socio-em-dia-previa4.mp4",
+    "bytes": 6690820,
+    "duracao": 29.966667,
+    "largura": 540,
+    "altura": 960,
+    "fps": 30,
+    "codec": "h264",
+    "pixFmt": "yuv420p",
+    "espacoDeCor": "bt709",
+    "primarias": "bt709",
+    "transferencia": "bt709",
+    "bitrateVideo": 1582012,
+    "deriva": -0.001,
+    "integradoLufs": -14.1,
+    "faixaLu": 2.2,
+    "truePeakDbtp": -1.5,
+    "volumeMedioDb": -17.1,
+    "segmentosPretos": [],
+    "congelados": []
+  },
+  "problemas": [
+    {
+      "gravidade": "critica",
+      "criterio": "tecnica",
+      "descricao": "resolução 540×960, esperado 1080×1920 (vertical)",
+      "evidencia": "ffprobe"
+    }
+  ],
+  "nota": 0,
+  "falhaCritica": true
+}

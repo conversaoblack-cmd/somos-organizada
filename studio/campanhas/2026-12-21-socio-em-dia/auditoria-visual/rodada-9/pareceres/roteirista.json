@@ -1,0 +1,115 @@
+{
+  "avaliador": "roteirista",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "A frase 'A diretoria continua parceira do sócio.' só pode começar a sair depois de a voz terminar 'sócio.' (hoje sai no 694; a palavra vai de 686 a 698).",
+  "evidencias_usadas": [
+    "auditoria-visual/rodada-9/pacote.md",
+    "auditoria-visual/rodada-9/sincronia.md",
+    "auditoria-visual/rodada-9/som.json",
+    "auditoria-visual/rodada-9/qc-previa.json",
+    "evidencias/folha-peca.jpg",
+    "evidencias/folha-gancho.jpg",
+    "evidencias/folha-virada-celular.jpg",
+    "evidencias/folha-email-carimbo-compra.jpg",
+    "evidencias/folha-pix-ativo.jpg",
+    "evidencias/folha-volta-onda.jpg",
+    "evidencias/folha-fechamento.jpg",
+    "evidencias/onda.png",
+    "evidencias/sf-0.jpg", "evidencias/sf-106.jpg", "evidencias/sf-172.jpg", "evidencias/sf-262.jpg",
+    "evidencias/sf-348.jpg", "evidencias/sf-380.jpg", "evidencias/sf-443.jpg", "evidencias/sf-474.jpg",
+    "evidencias/sf-521.jpg", "evidencias/sf-553.jpg", "evidencias/sf-593.jpg", "evidencias/sf-617.jpg",
+    "evidencias/sf-667.jpg", "evidencias/sf-703.jpg", "evidencias/sf-785.jpg", "evidencias/sf-865.jpg",
+    "studio/auditoria/rubrica-visual.md", "studio/auditoria/rubrica.md", "studio/auditoria/criterios-visual.json",
+    "02-direcao-de-arte.md", "03-copy.md", "studio/docs/jurisprudencia-do-dono.md",
+    "campanhas/2026-12-20-socios/referencia-editorial.md", "studio/marca/marca.md",
+    "studio/.claude/skills/somos-direcao-reels/SKILL.md", "studio/public/socio-em-dia/telas/LEIA.md",
+    "src/composicoes/socio-em-dia/tempos.ts", "src/composicoes/socio-em-dia/frases.ts",
+    "src/composicoes/socio-em-dia/LegendaFrase.tsx", "src/composicoes/socio-em-dia/Fechamento.tsx",
+    "src/composicoes/socio-em-dia/Produto.tsx (só busca por toque e enquadres)",
+    "src/composicoes/socio-em-dia/legenda.json (só busca por palavras)"
+  ],
+  "notas": {"composicao": 9.1, "tipografia": 9.1, "ritmo": 8.8, "animacao": 9.1},
+  "justificativa": {
+    "composicao": {
+      "natureza": "execucao",
+      "texto": "Um herói por quadro do início ao fim: a placa que apaga (28-116), a placa com o rascunho (172), o aviso aceso com o resto da tela apagado (380 e 553), a placa reacesa (617). A frase fica sempre em cima e nunca cobre o que se lê; as provas centrais (VENCIDA, ATIVO, avisos) ficam acima de y 1420, no centro do quadro.",
+      "por_que_nao_e_10": "Na carteirinha ATIVO (505-531) a faixa branca do cartão vira uma lasca cortada na borda direita, diferente do enquadre da VENCIDA; no bloco 2 a terceira linha da frase fica a ~48 px da placa; no e-mail o degradê cinza sobre a página branca denuncia a máscara."
+    },
+    "tipografia": {
+      "natureza": "execucao",
+      "texto": "Frase inteira com uma palavra destacada, Archivo, 64 px e até 136 px, acendendo com a voz. A cor tem lógica: branco na dor, azul na solução, amarelo no fechamento. 'atrasou' já se lê no quadro 0. O contraste das palavras acesas é forte em todos os styleframes.",
+      "por_que_nao_e_10": "'parceira' e 'sozinho' saem menores que os outros destaques, e 'parceira' é azul sobre uma arquibancada azul; a palavra-chave ainda não dita fica quase invisível e abre um buraco na frase (380 'pausa.', 443 'voltam')."
+    },
+    "ritmo": {
+      "natureza": "hipotese",
+      "texto": "A imagem anda com a fala: a placa apaga em 'atrasou' (14-28), o carimbo bate em 'vence' (343 para voz 342), o QR vira luz em 'Pix' e a carteirinha volta antes de 'voltam' (503 para voz 520). Há respiro antes de 'Pagou' (402-431). VENCIDA fica ~0,7 s, ATIVO ~0,9 s, 'Preço de sócio liberado' mais de 1 s, e o convite fica 2,9 s na tela.",
+      "por_que_nao_e_10": "Duas frases saem em cima da última palavra. 'A diretoria continua parceira do sócio.' começa a sumir no 694 com a voz em 'sócio.' até 698: a frase completa fica acesa só ~5 quadros, e é a recompensa do gancho. 'trabalho da diretoria.' fica inteira acesa ~8 quadros antes de sair no 206.",
+      "metrica_que_confirma": "Retenção média e a curva entre 20 e 24 s; taxa de pulo e retenção nos 3 s para o gancho. Queda acentuada por volta de 23 s, antes da marca, confirma a nota."
+    },
+    "animacao": {
+      "natureza": "execucao",
+      "texto": "Anima o caminho, não a palavra: a placa falha e apaga, o rascunho é escrito e apagado, o carimbo cai e a cor escorre dele, o QR vira a placa de luz que abre a carteirinha, o carimbo descola antes de o ATIVO acender. O toque no Pix tem estado pressionado e não cobre o texto do botão.",
+      "por_que_nao_e_10": "O dedo surge parado sobre o botão, sem chegar de lugar nenhum (423-425); as mãos se dissolvem em ~2 quadros na virada (207-208); o e-mail já está na tela quando o celular vira, então 'vai sozinho' é contado só pela virada e pela câmera."
+    }
+  },
+  "pontos_fortes": [
+    "O gancho funciona no mudo: 'Sócio atrasou' legível no quadro 0 e uma única placa apagando no meio do azul.",
+    "O rascunho 'Fala, parceiro… e a mensalidade?' fica inteiro na tela ~1,1 s (150-184) e some em cima de 'pior trabalho': a objeção vira ação.",
+    "O espelho VENCIDA / ATIVO e 'não está em dia' / 'Preço de sócio liberado' se entende sem som.",
+    "A peça responde ao gancho com o mesmo objeto: a placa que apagou reacende em 'sistema.' (608-621).",
+    "Fechamento com tempo de leitura: 'no ar.' aceso ~1,3 s e o convite 2,9 s."
+  ],
+  "problemas": [
+    {
+      "descricao": "A frase da virada ('A diretoria continua parceira do sócio.') começa a sair antes de a voz terminar e fica completa por ~5 quadros.",
+      "gravidade": "media",
+      "criterio": "ritmo",
+      "evidencia": "folha-volta-onda 689-697 e folha-fechamento 697-699; sincronia.md: 'sócio.' 686→698; frases.ts: ate 694",
+      "correcao": "frases.ts: `ate: 694` → `ate: 702`. tempos.ts: `assinatura: 699` → `703`. Recuperar os 4 quadros encurtando as seguras da grade (703-705 e 719-722), para o logo continuar pousando em 733 e 'Cadastre' em 734. A duração total não muda."
+    },
+    {
+      "descricao": "'Cobrar parceiro é o pior trabalho da diretoria.' fica completa e acesa só ~8 quadros antes de começar a sair.",
+      "gravidade": "baixa",
+      "criterio": "ritmo",
+      "evidencia": "folha-gancho 196-204; folha-virada-celular 206-211; sincronia.md: 'diretoria.' 195→207",
+      "correcao": "frases.ts, bloco dor: `ate: 206` → `ate: 213` (some até 219, antes de a frase seguinte nascer em ~224). A placa já desceu para longe do texto a partir do 209, então não há choque."
+    },
+    {
+      "descricao": "Na carteirinha ATIVO, a faixa branca do cartão vira uma lasca de ~10 px na borda direita, e o enquadre não casa com o da VENCIDA.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-521 (x ≈ 1067-1080) contra sf-348 (faixa inteira em x ≈ 996-1040); folha-pix-ativo 505-531",
+      "correcao": "Produto.tsx, enquadre NO_ATIVO: reduzir o k final em ~6% (faixa em x ≈ 1035, como na VENCIDA), mantendo a âncora em y 985."
+    },
+    {
+      "descricao": "Terceira linha da frase colada na borda de cima da placa.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-172: base do texto em y ≈ 535, topo da placa em y ≈ 583",
+      "correcao": "frases.ts, bloco dor: `y: 400` → `y: 388` e parar a câmera com o topo da placa em y ≈ 605 (vão de ~80 px). A primeira linha continua abaixo de y 250."
+    },
+    {
+      "descricao": "'parceira' é o menor destaque da peça e é azul sobre a arquibancada azul, na frase que fecha o argumento.",
+      "gravidade": "baixa",
+      "criterio": "tipografia",
+      "evidencia": "sf-667 e folha-volta-onda 669-693, contra 'sistema.' em sf-617",
+      "correcao": "frases.ts: quebrar em 'A diretoria continua' / '{parceira|azul}' / 'do sócio.' com `y: 400`, para o destaque chegar a 136 px; escurecer o céu atrás do texto até y ≈ 560 entre 655 e 702."
+    },
+    {
+      "descricao": "O dedo aparece já parado sobre o botão, sem gesto de chegada.",
+      "gravidade": "baixa",
+      "criterio": "animacao",
+      "evidencia": "folha-pix-ativo 423 (sem dedo) → 425 (dedo no lugar final) → 437 (pressiona)",
+      "correcao": "Produto.tsx, ToqueDedo: entrar de ~140 px abaixo e 60 px à direita do ponto do toque, de 421 a 432, com desaceleração, e segurar 432-437 antes de pressionar no 437."
+    }
+  ],
+  "riscos": [
+    "Movimento entre quadros foi inferido das folhas; não assisti ao vídeo.",
+    "Os comentários de tempos.ts trazem quadros da voz diferentes dos de sincronia.md no fim da peça; usei sincronia.md e legenda.json, que concordam entre si.",
+    "O bloco 'Pagou no Pix…' concentra toque, QR, luz, carimbo, ATIVO e compra em ~4 s (427-554): é o trecho mais denso para quem vê pela primeira vez.",
+    "Na sf-521 a borda de baixo da carteirinha aparece em degraus (y ≈ 1790-1805); vale conferir na entrega em resolução cheia."
+  ],
+  "contra_o_meu_veredito": "A frase inteira já está na tela, apagada, desde ~631, e a voz a diz completa: quem assiste pode ler antes de acender, e a saída no 694 pode passar despercebida. Nesse caso o ritmo já mereceria 9.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

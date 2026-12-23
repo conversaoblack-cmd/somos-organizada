@@ -1,0 +1,160 @@
+{
+  "avaliador": "marketing-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Dar mais tempo às duas provas do argumento: VENCIDA parada por cerca de 0,83 s (hoje 0,67 s) e ATIVO por cerca de 1,03 s (hoje 0,9 s), só redistribuindo quadros. A voz e os 29,97 s não mudam.",
+  "evidencias_usadas": [
+    "pacote.md",
+    "sincronia.md",
+    "som.json",
+    "qc-previa.json",
+    "evidencias/folha-peca.jpg",
+    "evidencias/folha-gancho.jpg",
+    "evidencias/folha-virada-celular.jpg",
+    "evidencias/folha-email-carimbo-compra.jpg",
+    "evidencias/folha-pix-ativo.jpg",
+    "evidencias/folha-volta-onda.jpg",
+    "evidencias/folha-fechamento.jpg",
+    "evidencias/onda.png",
+    "evidencias/sf-0.jpg",
+    "evidencias/sf-106.jpg",
+    "evidencias/sf-172.jpg",
+    "evidencias/sf-262.jpg",
+    "evidencias/sf-348.jpg",
+    "evidencias/sf-380.jpg",
+    "evidencias/sf-443.jpg",
+    "evidencias/sf-474.jpg",
+    "evidencias/sf-521.jpg",
+    "evidencias/sf-553.jpg",
+    "evidencias/sf-593.jpg",
+    "evidencias/sf-617.jpg",
+    "evidencias/sf-667.jpg",
+    "evidencias/sf-703.jpg",
+    "evidencias/sf-785.jpg",
+    "evidencias/sf-865.jpg",
+    "studio/auditoria/rubrica-visual.md",
+    "studio/auditoria/rubrica.md",
+    "studio/auditoria/criterios-visual.json",
+    "02-direcao-de-arte.md",
+    "03-copy.md",
+    "studio/docs/jurisprudencia-do-dono.md",
+    "campanhas/2026-12-20-socios/referencia-editorial.md",
+    "studio/marca/marca.md",
+    "studio/conhecimento/verdade-do-produto.md",
+    "studio/public/socio-em-dia/telas/LEIA.md",
+    "studio/.claude/skills/somos-direcao-reels/SKILL.md",
+    "studio/.claude/skills/somos-luz-e-acabamento/SKILL.md",
+    "src/composicoes/socio-em-dia/tempos.ts (valores das correções)",
+    "src/composicoes/socio-em-dia/frases.ts (valores das correções)",
+    "src/composicoes/socio-em-dia/LegendaFrase.tsx (valores das correções)",
+    "src/composicoes/socio-em-dia/Fechamento.tsx",
+    "src/composicoes/socio-em-dia/Produto.tsx (só busca pelos enquadres)"
+  ],
+  "notas": {
+    "direcao_de_arte": 9.2,
+    "composicao": 9.0,
+    "tipografia": 9.1,
+    "ritmo": 8.9,
+    "mockups": 9.0
+  },
+  "justificativa": {
+    "direcao_de_arte": {
+      "natureza": "execucao",
+      "texto": "Há uma imagem-conceito própria que carrega o argumento: a placa do sócio apaga, vira o lugar da cobrança que ninguém quer mandar, vira o celular e volta acesa. A luz do QR abre na forma da placa e as quatro placas da arquibancada viram o logo. Com o logo coberto, continua sendo peça de torcida organizada; não serve a outra marca.",
+      "por_que_nao_e_10": "As mãos e mangas em primeiro plano (quadros 106 a 204) e os corpos ovais da onda (667) têm acabamento abaixo do das placas e do celular."
+    },
+    "composicao": {
+      "natureza": "execucao",
+      "texto": "Um herói por quadro, frase sempre em cima e prova embaixo. Os avisos do checkout ficam isolados pela queda de luz do resto da tela. No fechamento, marca, garantia e botão ficam inteiros entre y 276 e y 830, dentro da zona segura do Reels.",
+      "por_que_nao_e_10": "Na carteirinha ATIVO sobra uma fatia do avatar cortada pela faixa escura, e no macro do e-mail a borda da página aparece como uma tira cinza à esquerda."
+    },
+    "tipografia": {
+      "natureza": "execucao",
+      "texto": "Frase inteira com uma palavra destacada, Archivo e Archivo Black, 64 px contra até 136 px, sempre na mesma faixa e acendendo com a voz. A cor tem sentido: branco na dor, azul no sistema, amarelo só no fechamento.",
+      "por_que_nao_e_10": "O verbo destacado fica quase invisível até ser dito ('voltam' por cerca de 2,5 s) e o halo escuro das letras mancha o fundo nas cenas de produto."
+    },
+    "ritmo": {
+      "natureza": "hipotese",
+      "texto": "A dor está no quadro 0, a placa apaga com 'atrasou', há respiro antes de 'Pagou' (402 a 431) e o CTA fica cerca de 2,8 s na tela. O que falta para 9: as duas provas centrais são as que menos seguram. VENCIDA assenta em 343 e a página já sobe em 363 (0,67 s), depois de a carteirinha ATIVO ficar parada de 300 a 337 (1,2 s). ATIVO vai de 503 a 530 (0,9 s), no trecho mais denso da peça: botão, QR, vencida, ativo e compra entre 419 e 577.",
+      "por_que_nao_e_10": "Estados de prova abaixo de 1 s e cinco estados de tela em 5,3 s sob uma única frase; quem vê sem som divide a leitura entre a frase e a tela.",
+      "metrica_que_confirma": "Curva de retenção do Reels entre 11 e 19 s: queda mais forte que a média da peça derruba a nota; retenção estável ou replays nesse trecho confirmam. No gancho, a taxa de pulo e a retenção nos 3 s."
+    },
+    "mockups": {
+      "natureza": "execucao",
+      "texto": "Telas reais do produto, com origem registrada, grandes e nítidas: carimbo VENCIDA legível num relance, título do e-mail enorme, avisos do checkout com cerca de 950 px de largura. O celular com moldura (593) tem volume, botões e borda de luz críveis; no macro a moldura sai, como pede a H6.",
+      "por_que_nao_e_10": "Os títulos dos avisos ficam no limite do mínimo (corpo de cerca de 42 px), e há serrilhado na borda de baixo da carteirinha inclinada (521)."
+    }
+  },
+  "pontos_fortes": [
+    "Uma metáfora só, do primeiro ao último quadro: placa apagada, celular, placa reacesa, logo. A marca chega por causa da história.",
+    "O rascunho 'Fala, parceiro... e a mensalidade?' digitado e apagado na placa mostra o constrangimento da diretoria sem humilhar o sócio.",
+    "O mesmo checkout em âmbar ('não está em dia') e depois em azul ('Preço de sócio liberado') prova consequência e volta sem explicação.",
+    "Fechamento com uma ação clara, garantia verdadeira, sem preço de plano e tudo dentro da zona segura."
+  ],
+  "problemas": [
+    {
+      "descricao": "VENCIDA, a prova da consequência, fica parada só 0,67 s, enquanto a carteirinha em dia espera 1,2 s antes dela.",
+      "gravidade": "media",
+      "criterio": "ritmo",
+      "evidencia": "folha-email-carimbo-compra.jpg, quadros 300 a 337 e 343 a 367",
+      "correcao": "Em tempos.ts: compraVenceDe 363 -> 368, compraVenceAte 375 -> 380, avisoVenceDe 374 -> 379. Sons: pagina2 363 -> 368 e barrado 376 -> 381. VENCIDA passa a 25 quadros (0,83 s) e o aviso ainda pousa antes de 'pausa' (390). Duração igual."
+    },
+    {
+      "descricao": "ATIVO, o resultado prometido, segura 0,9 s no trecho mais denso da peça.",
+      "gravidade": "baixa",
+      "criterio": "ritmo",
+      "evidencia": "folha-pix-ativo.jpg, quadros 453 a 531",
+      "correcao": "Adiantar o bloco 4 quadros em tempos.ts: claraoDe 470 -> 466, revelaDe 474 -> 470, claraoAte 486 -> 482, descolaDe 490 -> 486, varreDe 494 -> 490, varreAte 513 -> 509, ativoDe 503 -> 499. Sons: rele 466, descola 486, varre 490, encaixe 499. Manter compraVoltaDe em 530: ATIVO passa a 31 quadros (1,03 s) e o carimbo descola em cima de 'carteirinha' (485). O QR ainda fica parado 13 quadros."
+    },
+    {
+      "descricao": "Sobra uma fatia do avatar cortada pela faixa escura, logo abaixo da frase: uma forma sem sentido que disputa com o nome e o selo.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-521.jpg, y 620 a 690",
+      "correcao": "Em Produto.tsx, NO_ATIVO: quadro y 985 -> 920. O avatar sai inteiro atrás do céu, o nome sobe para y de cerca de 710, ATIVO para cerca de 920 e a validade nova para cerca de 1480. Conferir no still que o nome não entra no degradê."
+    },
+    {
+      "descricao": "No macro do e-mail, a borda da página aparece como uma tira cinza de cerca de 15 px à esquerda e parece falha de recorte.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-262.jpg, x 0 a 18, de y 620 até o pé do quadro",
+      "correcao": "Em Produto.tsx, NO_EMAIL: passar qx = 520 (hoje 540, o padrão), o que leva a tira para fora do quadro. O texto continua com cerca de 76 px de margem. Conferir a borda direita no still 262."
+    },
+    {
+      "descricao": "A palavra destacada fica quase invisível até ser dita; sem som, a frase passa boa parte do tempo sem o verbo.",
+      "gravidade": "baixa",
+      "criterio": "tipografia",
+      "evidencia": "sf-474.jpg e sf-443.jpg ('voltam'); folha-gancho.jpg, quadros 136 a 164 ('pior')",
+      "correcao": "Em LegendaFrase.tsx: FANTASMA_DESTAQUE 0.08 -> 0.15, mantendo FANTASMA em 0.24."
+    },
+    {
+      "descricao": "O halo das letras é mais escuro que o fundo e forma uma mancha em volta da frase nas cenas de produto.",
+      "gravidade": "baixa",
+      "criterio": "tipografia",
+      "evidencia": "sf-262.jpg, sf-380.jpg e sf-521.jpg, em volta das palavras acesas",
+      "correcao": "Em LegendaFrase.tsx: nas frases dos blocos lembrete, vence e volta, usar textShadow 'none' (o céu já é opaco ali). Manter o HALO só sobre a arquibancada e em 'sistema'."
+    },
+    {
+      "descricao": "A borda de baixo da carteirinha inclinada sai em degraus.",
+      "gravidade": "baixa",
+      "criterio": "mockups",
+      "evidencia": "sf-521.jpg, y de cerca de 1770 a 1805",
+      "correcao": "Entre os quadros 499 e 533, zerar a inclinação da câmera nesse enquadre ou escurecer a página com um degradê para o fundo a partir de y 1720. Está fora da zona essencial, então o degradê não esconde prova."
+    },
+    {
+      "descricao": "As mãos e mangas em primeiro plano parecem de boneco: dedos cilíndricos iguais e punho serrilhado.",
+      "gravidade": "baixa",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-106.jpg e sf-172.jpg, y 1370 a 1800",
+      "correcao": "Entre os quadros 90 e 206, baixar a luz das mãos e mangas em cerca de 35%, deixando só um recorte azul na borda, e suavizar a malha do punho. A placa continua o herói e a mão vira silhueta."
+    }
+  ],
+  "riscos": [
+    "Trecho de 14 a 19 s: cinco estados de tela sob uma frase de três linhas. É onde a retenção pode cair.",
+    "Valores na tela (R$ 33,00, R$ 120,00, R$ 150,00) são da torcida fictícia, não preço da plataforma. O texto do post precisa manter 'Telas reais do sistema com dados fictícios'.",
+    "A compressão do Instagram pode criar faixas nos degradês azul-escuros; conferir na entrega em 1080×1920.",
+    "O movimento foi inferido por quadros; não assisti ao vídeo."
+  ],
+  "argumento_contra_o_proprio_veredito": "A condição pode ser excesso de zelo: VENCIDA é uma palavra só, grande, batida com som, repetida no selo, na frase e na voz, e volta a aparecer entre 479 e 490. Quem vê entende em menos de meio segundo, e o ritmo já mereceria 9 sem mexer em nada.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

@@ -1,0 +1,87 @@
+{
+  "saida": "public/audio/socio-em-dia/final.wav",
+  "comVoz": true,
+  "alvo": {
+    "lufs": -14,
+    "truePeakDbtp": -1
+  },
+  "medida": {
+    "lufs": -14,
+    "truePeak": -1.5
+  },
+  "ok": true,
+  "margemMinimaDb": 8,
+  "margemOk": true,
+  "margem": [
+    {
+      "id": "gancho",
+      "frames": "1–110",
+      "vozLufs": -13.4,
+      "musicaLufs": -46.2,
+      "musicaSfxLufs": -25.6,
+      "margemDb": 32.8,
+      "margemComSfxDb": 12.2
+    },
+    {
+      "id": "dor",
+      "frames": "134–207",
+      "vozLufs": -13.9,
+      "musicaLufs": -42.2,
+      "musicaSfxLufs": -41.8,
+      "margemDb": 28.3,
+      "margemComSfxDb": 27.9
+    },
+    {
+      "id": "lembrete",
+      "frames": "226–278",
+      "vozLufs": -13.9,
+      "musicaLufs": -35.6,
+      "musicaSfxLufs": -35.6,
+      "margemDb": 21.7,
+      "margemComSfxDb": 21.7
+    },
+    {
+      "id": "vence",
+      "frames": "299–402",
+      "vozLufs": -14,
+      "musicaLufs": -35.4,
+      "musicaSfxLufs": -26.8,
+      "margemDb": 21.4,
+      "margemComSfxDb": 12.8
+    },
+    {
+      "id": "volta",
+      "frames": "431–547",
+      "vozLufs": -14.2,
+      "musicaLufs": -29.9,
+      "musicaSfxLufs": -24.3,
+      "margemDb": 15.7,
+      "margemComSfxDb": 10.1
+    },
+    {
+      "id": "sistema",
+      "frames": "560–698",
+      "vozLufs": -14.8,
+      "musicaLufs": -29.9,
+      "musicaSfxLufs": -24.2,
+      "margemDb": 15.1,
+      "margemComSfxDb": 9.4
+    },
+    {
+      "id": "cta",
+      "frames": "734–875",
+      "vozLufs": -14.7,
+      "musicaLufs": -30.5,
+      "musicaSfxLufs": -27.8,
+      "margemDb": 15.8,
+      "margemComSfxDb": 13.1
+    }
+  ],
+  "tentativas": [
+    {
+      "ganhoDb": 0.5,
+      "lufs": -14,
+      "truePeak": -1.5
+    }
+  ]
+}

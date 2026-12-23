@@ -466,3 +466,11 @@ embaixo, arquibancada de quadradinhos chamando atenção atrás, legenda): preci
 - **Modelos 3D prontos (pesquisa; NADA instalado, depende do dono):** mãos do Godot XR Tools (CC0) e pessoas do Microsoft
   Rocketbox (MIT, guardar o aviso junto). Os rostos do Rocketbox partiram de fotos reais alteradas: nunca em close. Fora:
   capuz na cabeça, estampa, logotipo. Descartados por licença ou conta: Mixamo, Renderpeople, Ready Player Me, Sketchfab.
+- **Mesa r9 (prévia 4, 29,97 s): 8,98, sem veto; ainda ABAIXO DA META por 3 critérios.** Direção de arte 9,0, composição 8,88,
+  motion 9,1, 3D 8,6, animação 9,1, efeitos 9,0, tipografia 9,07, mockups 9,0, ritmo 8,8, fidelidade 9,27, técnica 9,0. Oito dos onze
+  chegam a 9 (na r8 eram dois). Nenhum critério abaixo da r5; só tipografia caiu contra a r8 (9,10 → 9,07). Motion, 3D e
+  técnica têm uma cadeira só: o número delas oscila mais. Cinco das seis cadeiras aprovam com condição; produto aprova sem.
+- **O que falta para 9 em tudo:** composição (fechamento apertado: logo, frase e botão com peso parecido; céu preto corta o
+  e-mail; fatia do avatar no ATIVO), ritmo ("sócio." some antes de a voz acabar, erro da prévia 4; VENCIDA, aviso e ATIVO pedem
+  mais tempo parado) e 3D (mãos, punhos e corpos em close). Cuidado apontado: fixar a pele do trio do close, para a de quem
+  atrasou não ser a mais escura por sorteio.

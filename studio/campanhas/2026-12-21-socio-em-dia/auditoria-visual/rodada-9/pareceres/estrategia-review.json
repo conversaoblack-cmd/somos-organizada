@@ -1,0 +1,99 @@
+{
+  "avaliador": "estrategia-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Levar composição a 9: tirar a cortina preta de cima do e-mail (252-290) e dar respiro e hierarquia ao bloco do fechamento (813-898).",
+  "evidencias_usadas": [
+    "auditoria-visual/rodada-9/pacote.md",
+    "auditoria-visual/rodada-9/sincronia.md",
+    "evidencias/sf-0.jpg", "evidencias/sf-106.jpg", "evidencias/sf-172.jpg", "evidencias/sf-262.jpg",
+    "evidencias/sf-348.jpg", "evidencias/sf-380.jpg", "evidencias/sf-443.jpg", "evidencias/sf-474.jpg",
+    "evidencias/sf-521.jpg", "evidencias/sf-553.jpg", "evidencias/sf-593.jpg", "evidencias/sf-617.jpg",
+    "evidencias/sf-667.jpg", "evidencias/sf-703.jpg", "evidencias/sf-785.jpg", "evidencias/sf-865.jpg",
+    "evidencias/folha-peca.jpg", "evidencias/folha-gancho.jpg", "evidencias/folha-virada-celular.jpg",
+    "evidencias/folha-email-carimbo-compra.jpg", "evidencias/folha-pix-ativo.jpg",
+    "evidencias/folha-volta-onda.jpg", "evidencias/folha-fechamento.jpg",
+    "auditoria/criterios-visual.json", "auditoria/rubrica-visual.md", "auditoria/rubrica.md",
+    "01-briefing.md", "02-direcao-de-arte.md", "03-copy.md",
+    "docs/jurisprudencia-do-dono.md", "campanhas/2026-12-20-socios/referencia-editorial.md", "marca/marca.md",
+    "public/socio-em-dia/telas/LEIA.md",
+    ".claude/skills/somos-direcao-reels/SKILL.md", ".claude/skills/somos-luz-e-acabamento/SKILL.md",
+    "src/composicoes/socio-em-dia/Produto.tsx (linhas 185-404)", "src/composicoes/socio-em-dia/Fechamento.tsx", "src/composicoes/socio-em-dia/mundo.ts"
+  ],
+  "observacao_de_independencia": "Nenhum parecer, resultado.json ou pasta de rodada anterior foi aberto. O 02-direcao-de-arte.md, leitura obrigatória do pacote, traz no fim o histórico das rodadas 1 e 2 com notas, e comentários do código citam pedidos de mesas anteriores: foram vistos e não pesaram na nota. onda.png, som.json, qc-previa.json e docs/decisoes.md não foram abertos (fora da competência desta cadeira).",
+  "notas": {"direcao_de_arte": 9.0, "composicao": 8.7},
+  "justificativa": {
+    "direcao_de_arte": {
+      "natureza": "execucao",
+      "texto": "Há uma imagem-conceito própria que conta a tese sem som: uma placa apaga no meio da torcida acesa, vira o rascunho que ninguém quer mandar, vira o celular que cobra, volta a ser placa e reacende; as placas formam o logo. Com o logo coberto, o mundo, o rascunho e a carteirinha carimbada continuam sendo de torcida organizada. O azul significa sempre 'em dia' e o amarelo só chega no fechamento.",
+      "por_que_nao_e_10": "Nas telas de compra (372-416 e 540-580) o quadro é interface escura em fundo escuro e, isolado, serviria a outro app de ingresso. De perto, os corpos lisos e os dedos cilíndricos (106-206, 612-633) têm cara de boneco, abaixo do acabamento das placas e da luz."
+    },
+    "composicao": {
+      "natureza": "execucao",
+      "texto": "Um herói por quadro em quase toda a peça, frase sempre no mesmo lugar e nunca sobre o que se lê, e as provas (VENCIDA, aviso âmbar, ATIVO, Preço de sócio liberado) grandes e acima de y 1250. O fundo cede quando o produto fala.",
+      "por_que_nao_e_10": "No e-mail, uma faixa preta de borda a borda corta a página branca e lê como cortina, não como enquadramento. No fechamento, logo, frase e botão têm larguras parecidas e cerca de 60 px entre si, e o botão, que é a ação, é o mais fraco dos três. No pico da onda, a placa herói empata com as vizinhas."
+    }
+  },
+  "pontos_fortes": [
+    "Quadros 0-44: a placa já se destaca no quadro 0, falha e apaga junto com 'atrasou'; a dor da diretoria se entende no mudo em 1 s.",
+    "Quadros 120-200: o rascunho digitado e apagado na própria placa mostra o constrangimento de cobrar parceiro, a dor que o briefing aposta que converte.",
+    "Quadros 202-217 e 597-612: placa vira celular e celular vira placa no mesmo eixo; o produto nasce do conceito e volta para ele.",
+    "Quadros 380 e 553: mesmo enquadre para o aviso âmbar e o azul; o antes e depois se lê sem explicação.",
+    "Quadro 593: aparelho inteiro, com luz atrás e respiro, é o quadro mais bem composto do produto.",
+    "Quadros 699-733: quatro placas da arquibancada viram a marca; a chegada do logo tem causa."
+  ],
+  "problemas": [
+    {
+      "descricao": "A faixa preta opaca atravessa os 1080 px e corta a página branca do e-mail em y 612-692. O degradê de preto para branco vira uma banda cinza e o quadro lê como duas peças empilhadas. É a única cena clara e a primeira aparição do produto, então o corte pesa mais ali.",
+      "gravidade": "media",
+      "criterio": "composicao",
+      "evidencia": "sf-262.jpg; folha-peca.jpg 252-288; folha-email-carimbo-compra.jpg 284-288",
+      "correcao": "Produto.tsx, CHAVES: trocar NO_EMAIL(1.0) em emailAte-14 por topo(586, 0.78) e NO_EMAIL(1.05) em emailAte+5 por topo(586, 0.80). O aparelho fica com cerca de 940 px de largura (estimado pela escala da folha), inteiro abaixo da frase, com a borda real no lugar da máscara; o título do e-mail fica perto de 57 px. Atrasar o céu para a troca de página: ceu = p01(f, PLANO.vence - 4, MOMENTO.venceAte) * (1 - p01(f, M.recuoDe + 9, M.recuoDe + 17)). Conferir em still nos quadros 262, 280 e 292 que nada passa atrás da frase."
+    },
+    {
+      "descricao": "Fechamento apertado: logo (783 px de largura), frase (cerca de 650 px) e botão (822 px) empilhados entre y 276 e 830, com 65 px e 63 px de intervalo. O olho recebe três blocos de peso parecido e 'no ar.' em amarelo vence o botão, que é o passo que leva ao cadastro.",
+      "gravidade": "media",
+      "criterio": "composicao",
+      "evidencia": "sf-865.jpg; folha-fechamento.jpg 825-897",
+      "correcao": "Fechamento.tsx: LOGO = {x: 239, y: 276, tamanho: 120} e fontSize do nome 80 -> 62 (o conjunto cai para cerca de 602 px e termina em y 396). Manter a frase onde está: o intervalo logo-frase sobe para cerca de 100 px. Na segunda frase, baixar 'no ar.' de cerca de 136 para 112 px e subir a linha 12 px; botão em top 788, para abrir cerca de 85 px até a frase e continuar acima de y 840. Conferir nos quadros 785 e 865."
+    },
+    {
+      "descricao": "No pico da onda a placa que voltou deixa de ser o herói: as vizinhas da crista têm o mesmo azul e o mesmo brilho, e a da direita é maior e está mais alta. Só o fio de borda diferencia a placa central, bem na palavra 'parceira'.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-667.jpg; folha-volta-onda.jpg 661-673",
+      "correcao": "mundo.ts, linhaDoTempo: usar a crista por distância, const crista = raio <= 2.6 ? 1.25 : CRISTA_BRILHO, no estado que começa em t (o anel continua a 1,7 longe da placa). Em heroiNoQuadro, somar +0,25 de luz ao herói entre 655 e 690, sem clarear a cor da placa."
+    },
+    {
+      "descricao": "As telas de compra são o trecho menos próprio da peça: cartões escuros em fundo quase preto, sem nada do mundo das placas por cerca de 1,5 s em cada passagem.",
+      "gravidade": "baixa",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-380.jpg; sf-553.jpg",
+      "correcao": "Em Produto.tsx, levar a luz da placa para trás do aviso, só abaixo de y 640: halo radial de cerca de 900x420 px centrado na caixa, azul rgba(46,107,255,0.16) subindo de avisoVoltaDe a avisoVoltaDe+10; no aviso âmbar, manter apagado. Assim 'voltou' acende o quadro como a placa e 'pausou' fica sem luz."
+    },
+    {
+      "descricao": "Mãos e corpos de perto parecem boneco: dedos cilíndricos iguais, sem polegar visível, e troncos ovais lisos.",
+      "gravidade": "baixa",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-106.jpg; sf-172.jpg; sf-617.jpg",
+      "correcao": "Sem remodelar: nos closes (96-206 e 608-633), baixar em 30-40% a luz que chega aos troncos e antebraços e manter só um fio de contorno azul nas mãos, para lerem como silhueta. Remodelar a mão com polegar e falanges desiguais fica para a próxima peça da série."
+    },
+    {
+      "descricao": "A placa de luz que nasce do QR cresce por cima da metade de baixo do botão 'Copiar código Pix', ainda visível.",
+      "gravidade": "cosmetica",
+      "criterio": "composicao",
+      "evidencia": "sf-474.jpg; folha-pix-ativo.jpg 471-475",
+      "correcao": "No `revela` de Produto.tsx, levar baixa.fora de 0.68 a 0.97 até claraoDe + 3 (hoje chega a 0.9 só em revelaDe), para o botão sumir antes de a luz encostar nele."
+    }
+  ],
+  "riscos": [
+    "O funil trava fora da peça: depois do link na bio ainda há cadastro, vídeo de verificação, aprovação, modo demonstração e publicação. Visualização alta não prova torcida publicada.",
+    "A ação escrita só aparece no quadro 813, cerca de 2,8 s antes do fim; quem sai entre 24 e 27 s ouve 'Cadastre' mas não vê onde tocar.",
+    "A peça mostra bastante a tela do sócio e pode atrair torcedor comum; o gancho 'da sua diretoria' e o texto do post precisam segurar o público.",
+    "Publicar só como Reels orgânico; verba paga continua dependendo do aval de todas as cadeiras e do dono."
+  ],
+  "metricas_que_confirmam": "Direção de arte: retenção nos 3 s >= 60% (a placa que apaga prende). Composição do e-mail: ausência de degrau na curva de retenção entre 8 e 10 s. Fechamento: toques no link da bio >= 1% do alcance e cadastros de torcida em 7 dias, comparados com a Sócios.",
+  "argumento_contra_o_veredito": "A peça já conta a história com linguagem própria e os dois problemas médios são de enquadre: quem vê no celular, em movimento, talvez não note a faixa do e-mail, que dura pouco mais de 1 s, nem o aperto do fechamento. Mais uma rodada custa render e adia a publicação antes da temporada, e uma publicação orgânica agora ensinaria mais do que 0,3 ponto de composição.",
+  "alcancavel_com_o_codigo_atual": "Sim. As duas correções médias são de câmera, máscara e medidas no layout; nenhuma pede recurso novo. Só as mãos realistas pediriam modelo 3D novo.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}
