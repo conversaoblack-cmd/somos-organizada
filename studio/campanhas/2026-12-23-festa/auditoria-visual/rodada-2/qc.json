@@ -1,5 +1,5 @@
 {
-  "gerado": "2026-12-23T21:15:56.992Z",
+  "gerado": "2026-12-23T21:20:16.782Z",
   "alvo": {
     "lufs": -14,
     "toleranciaLufs": 1,
@@ -11,7 +11,7 @@
   "formato": "vertical",
   "medidas": {
     "arquivo": "/tmp/claude-0/s/191308205529/scratchpad/festa-r2.mp4",
-    "bytes": 36987583,
+    "bytes": 36595673,
     "duracao": 28.203,
     "largura": 1080,
     "altura": 1920,
@@ -21,28 +21,16 @@
     "espacoDeCor": "bt709",
     "primarias": "bt709",
     "transferencia": "bt709",
-    "bitrateVideo": 10165905,
+    "bitrateVideo": 10054718,
     "deriva": 0.003,
     "integradoLufs": -14.1,
     "faixaLu": 2.8,
     "truePeakDbtp": -1.3,
     "volumeMedioDb": -16.5,
     "segmentosPretos": [],
-    "congelados": [
-      {
-        "inicio": 16.5333,
-        "fim": 17.6333
-      }
-    ]
+    "congelados": []
   },
-  "problemas": [
-    {
-      "gravidade": "media",
-      "criterio": "visual",
-      "descricao": "quadro parado de 16.53 a 17.63 s (≥ 1 s sem movimento; tem motivo?)",
-      "evidencia": "freezedetect"
-    }
-  ],
-  "nota": 9,
+  "problemas": [],
+  "nota": 10,
   "falhaCritica": false
 }
