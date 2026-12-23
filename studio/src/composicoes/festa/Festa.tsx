@@ -163,7 +163,7 @@ export const Festa: React.FC = () => (
     </Bloco>
     <Bloco de={T.curte} ate={T.cadastre}>
       <Filme nome="lampadas-maos" dur={s(T.cadastre - T.curte)} de={1.0} ate={1.08} />
-      <SombraDaFrase forca={0.72} embaixo />
+      <SombraDaFrase forca={0.86} embaixo />
       <Frase inicio={T.curte} y={1090} corpo={112} linhas={[[['e', 21.36], ['curte', 21.48]], [['a', 21.97], ['festa.', 22.07]]]} />
     </Bloco>
     <Bloco de={T.cadastre} ate={DURACAO_FESTA / 30}><Fecho /></Bloco>
