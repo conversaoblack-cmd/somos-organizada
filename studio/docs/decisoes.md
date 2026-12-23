@@ -508,3 +508,10 @@ embaixo, arquibancada de quadradinhos chamando atenção atrás, legenda): preci
 - Mesa de copy: r1 8,85 · r2 9,05 (clareza 8,8) · r3 9,08 (argumento 8,8) · **r4 9,15, todos ≥ 9**, cinco APROVA sem condição. Vai ao dono.
 - **Lições:** "Ninguém confere X" sozinho soa a descontrole (use "ninguém precisa"); a prova diz a causa (o pagamento libera o ingresso), não
   só o efeito; "Agora o dinheiro cai na conta da torcida" insinua que antes não caía. A Caravana guardada usa frases parecidas: reescrever.
+
+### Festa: o dono pediu 9,5 em tudo (23/12)
+
+- Mais quatro rodadas: r5 9,02 (gancho em pergunta repetia a Sócio em dia e a virada prometia demais) · r6 9,34 · r7 9,32 · r8 ver
+  `auditoria-copy/rodada-8`. Da r6 à r8 a nota estabilizou: cada troca de frase resolve um ponto e abre outro do mesmo tamanho.
+- Extensão e fidelidade chegam a 9,5. Objetivo, gancho, promessa e CTA: as cadeiras dizem que texto não move mais (imagem, retenção e
+  cadastros reais). **Lição:** perguntar "resolve no texto?" a cada nota abaixo da meta, já na 1ª rodada, para saber quando parar.

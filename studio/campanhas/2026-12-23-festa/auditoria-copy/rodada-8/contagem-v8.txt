@@ -1,0 +1,7 @@
+1: 9 · Sua diretoria perde a festa da torcida conferindo comprovante.
+2: 7 · Lista no grupo não prova quem pagou.
+3: 10 · O sistema vende, confere o Pix e libera o ingresso.
+4: 16 · Você escala quem lê o QR do ingresso na porta. Cada ingresso entra uma vez só.
+5: 8 · Sua diretoria curte a festa sem conferir comprovante.
+6: 20 · Cadastre sua torcida no link da bio antes da próxima festa. Você só paga quando sua torcida estiver no ar.
+TOTAL 70 palavras (referência real: Sócio em dia, 69 palavras, terminou a fala em 29,2 s com as pausas)

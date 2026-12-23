@@ -1,4 +1,4 @@
-# Copy · Festa (2026-12-23) · v8 · na mesa de copy (rodada 8)
+# Copy · Festa (2026-12-23) · v8 · aprovada pelas cinco cadeiras (r8) · aguarda o dono
 
 Objeção: **"A festa a gente vende no Pix e na lista do grupo, e funciona."** Briefing em `01-briefing.md`.
 
@@ -66,8 +66,9 @@ Dinheiro na conta da torcida, capacidade e "Esgotado", ingresso no nome, cartão
 > quando a conta da subsede estiver ativa.
 >
 > Para começar: somosorganizada.com.br/cadastro, no link da bio. O cadastro termina com um vídeo de
-> verificação gravado na sede, com documento e pelo menos duas testemunhas, e a equipe confere, normalmente em até 1 dia útil. Aprovado, você monta tudo em
-> modo demonstração, de graça, antes de ligar a conta de recebimento da torcida na Pagar.me. Mensalidade fixa, e você só paga quando
+> verificação gravado na sede, com documento e pelo menos duas testemunhas da diretoria ou do conselho, e a equipe confere, normalmente em até 1 dia útil. Aprovado, você monta tudo em
+> modo demonstração, de graça, antes de ligar a conta de recebimento da torcida na Pagar.me. A Pagar.me também confere a conta, de algumas
+> horas a alguns dias: cadastre com folga antes da festa. Mensalidade fixa, e você só paga quando
 > sua torcida estiver no ar.
 >
 > Telas reais do sistema com dados fictícios.
@@ -82,3 +83,11 @@ Comentário fixado: "Na festa da sua torcida, a entrada hoje é na lista, no com
 - A virada não fica sobre a tela "Liberado" (ela pede "Confira o documento com foto").
 - Nenhum quadro mostra a faixa "Demonstração", o botão de simular o Pix nem "Ambiente de teste"; não abrir "Entrar" na compra (a janela cita
   sócios). O gancho mostra a porta do salão ou da sede, não a arquibancada.
+- Conferir o aviso automático da Pagar.me antes de gravar (sem ele a tela do Pix não muda sozinha). Quem lê o QR em cena é alguém escalado,
+  nunca da diretoria.
+
+## Um ajuste sugerido na r8 (decisão do dono; sem nota própria)
+
+| Batida | v8 (avaliada) | Ajuste | Quem sugeriu |
+|---|---|---|---|
+| 4 | "Você escala quem lê o QR do ingresso na porta." | "Na porta, quem você escalar lê o QR do ingresso." | roteirista e marketing: "ingresso na porta" também quer dizer ingresso vendido na hora. Mesmas 10 palavras, total 70 |
