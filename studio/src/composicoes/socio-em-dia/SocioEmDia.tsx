@@ -127,7 +127,7 @@ export const SocioEmDia: React.FC = () => {
         vao={VAO}
         raio={RAIO}
         vaoFinal
-        luzMinimaVerso={0.92}
+        luzMinimaVerso={0.98}
         frente={() => (
           <AbsoluteFill style={{backgroundColor: COR.azul}}>
             <LuzDaPlaca raio={RAIO} folga={VAO / 2} />

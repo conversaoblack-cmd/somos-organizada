@@ -452,3 +452,17 @@ embaixo, arquibancada de quadradinhos chamando atenção atrás, legenda): preci
 - **O que a mesa pediu em comum:** "PLANO / Mensal" cortado no macro do ATIVO (5 das 6 cadeiras); o QR vira um
   retângulo azul liso (466–474; 5 das 6); as placas azuis entram por opacidade e se sobrepõem na queda para o logo (699–731); rascunho e
   frase disputam leitura (128–196); mãos e corpos em close.
+
+### 23/12/2026 · Sócio em dia: prévia 4 (depois da mesa r8, ainda sem nota nova)
+
+- **O que mudou:** selo ATIVO sem corte (a câmera assenta 4 quadros depois do selo, k 1,09); a luz do Pix nasce no contorno
+  exato do QR; a assinatura nasce de quatro placas da arquibancada que crescem (6 quadros) e só então giram; rascunho
+  inteiro legível do 151 ao 182; 5 quadros a mais de silêncio antes de "Pagou". Total 899 quadros (29,97 s; limite do dono: 30 s).
+- **Causa do "amarelo mostarda" e do escurecimento na entrada do borrão:** a pilha de opacidades 1, 1/2, 1/3… arredonda para
+  baixo a cada camada (~6 níveis com 15 amostras). O `Borrao` agora tira a média em árvore (medido: 1 a 3 níveis). Na soma
+  (`transparente`), some só a FORMA com 51 amostras (255/51 exato) e aplique a cor depois.
+- **Conferência que achou isso:** diferença média entre quadros vizinhos na prévia inteira, procurando picos isolados. Vale
+  rodar em toda prévia: folha de contato não mostra salto de brilho.
+- **Modelos 3D prontos (pesquisa; NADA instalado, depende do dono):** mãos do Godot XR Tools (CC0) e pessoas do Microsoft
+  Rocketbox (MIT, guardar o aviso junto). Os rostos do Rocketbox partiram de fotos reais alteradas: nunca em close. Fora:
+  capuz na cabeça, estampa, logotipo. Descartados por licença ou conta: Mixamo, Renderpeople, Ready Player Me, Sketchfab.
