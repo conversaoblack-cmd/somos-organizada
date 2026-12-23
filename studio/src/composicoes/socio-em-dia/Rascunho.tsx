@@ -28,7 +28,7 @@ function escritos(f: number) {
   for (let i = 0; i < n; i++) {
     em.push(t);
     t += 0.68 + random(`rascunho-${i}`) * 0.42; // ~34 caracteres/s: inteiro ~0,85 s antes de "pior" (roteirista r7)
-    if (TEXTO[i] === '…') t += 5;
+    if (TEXTO[i] === '…') t += 3;
   }
   let k = em.filter((q) => f >= q).length;
   if (f >= MOMENTO.apagaDe) {

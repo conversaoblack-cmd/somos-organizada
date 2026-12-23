@@ -1,7 +1,7 @@
 /**
  * Tempos da "Sócio em dia" (30 fps) NO TEMPO DA VOZ (V1): take 1 do Lucas Z, sem acelerar nem esticar fala; só quatro silêncios
- * cresceram (`audio/montar-voz-em-dia.py`: +6 antes de "Atrasou", +6 antes de "Pagou", +12 depois de "Pix,", +16 depois de
- * "sistema."). Palavra@quadro (o script imprime esta tabela; a `legenda.json` sai dele):
+ * cresceram (`audio/montar-voz-em-dia.py`: +6 antes de "Atrasou", +11 antes de "Pagou", +12 depois de "Pix,", +16 depois de
+ * "sistema.", +22 depois de "sócio."). Palavra@quadro (o script imprime esta tabela; a `legenda.json` sai dele):
  *   gancho  Sócio@1 atrasou@15 a@24 mensalidade.@27–45 | Quem@64 da@68 sua@73 diretoria@79 vai@93 cobrar?@98–110
  *   dor     Cobrar@134 parceiro@149 é@164 o@166 pior@170 trabalho@184 da@189 diretoria.@195–211
  *   lembrete O@226 lembrete@229 vai@243 sozinho@247 pro@259 sócio.@266–275
@@ -21,14 +21,14 @@ export const PLANO = {
   /** a página sobe: a carteirinha, na pausa antes de "Atrasou" (299) */
   vence: 287,
   /** corte seco (o único), na pausa antes de "Pagou" (426) */
-  volta: 416,
+  volta: 419,
   /** o celular recua em "é o sistema" */
-  sistema: 572,
+  sistema: 577,
   /** o celular VIRA e o verso é a placa: de perfil neste quadro, no silêncio depois de "sistema." (594–624) */
-  parceira: 601,
+  parceira: 606,
   /** assinatura A, na pausa antes de "Cadastre" (721) */
-  assinatura: 698,
-  fim: 894,
+  assinatura: 699,
+  fim: 899,
 } as const;
 
 export const DURACAO = PLANO.fim;
@@ -37,9 +37,9 @@ export const MOMENTO = {
   /** a placa falha e apaga em "atrasou" (15) */
   apaga: 14,
   /** o rascunho NA PLACA: digita em "Cobrar parceiro", segura inteiro, apaga tudo depois de "pior" (170) */
-  digitaDe: 125,
-  apagaDe: 178,
-  apagaAte: 196,
+  digitaDe: 119,
+  apagaDe: 182,
+  apagaAte: 198,
   /** a virada da placa para o celular: metade antes de `lembrete`, metade depois */
   viraDe: 202,
   viraAte: 224,
@@ -57,34 +57,34 @@ export const MOMENTO = {
   compraVenceAte: 375,
   avisoVenceDe: 374,
   /** toque em "Pagar no Pix": o dedo chega em "Pagou" (426), pressiona em "no" (436) */
-  dedoChega: 418,
-  toquePix: 431,
+  dedoChega: 423,
+  toquePix: 437,
   /** o Pix sobe em "Pix" (442) e o QR fica parado 0,5 s */
-  pixDe: 435,
-  pixAte: 447,
+  pixDe: 441,
+  pixAte: 453,
   /** o QR vira LUZ e abre, na forma da placa, a carteirinha ainda VENCIDA, em "a carteirinha" (475–480) */
-  claraoDe: 465,
-  revelaDe: 469,
-  claraoAte: 481,
+  claraoDe: 470,
+  revelaDe: 474,
+  claraoAte: 486,
   /** uma faixa de luz sobe pela carteirinha: atrás dela já está ATIVO; o carimbo descola quando ela passa. "voltam" = 515 */
-  varreDe: 489,
-  varreAte: 508,
+  varreDe: 494,
+  varreAte: 513,
   /** o carimbo descola ANTES de a luz chegar ao selo: VENCIDA e ATIVO nunca aparecem juntos (mesa r6) */
-  descolaDe: 485,
+  descolaDe: 490,
   /** o selo vira ATIVO aqui (a luz passa por ele); o som do encaixe toca junto. Mudou `varreDe`/`varreAte`: confira o quadro */
-  ativoDe: 498,
+  ativoDe: 503,
   /** a compra sobe em "na hora." (523–542): a prova do desconto chega com a fala; ATIVO limpo fica ~0,7 s */
-  compraVoltaDe: 528,
-  compraVoltaAte: 540,
-  avisoVoltaDe: 539,
+  compraVoltaDe: 530,
+  compraVoltaAte: 542,
+  avisoVoltaDe: 541,
   /** o celular recua e vira; a placa abre de frente e reacende */
-  recuoDe: 570,
-  viraPlacaDe: 589,
-  viraPlacaAte: 616,
-  reacende: 603,
+  recuoDe: 575,
+  viraPlacaDe: 594,
+  viraPlacaAte: 621,
+  reacende: 608,
   /** a onda nasce da placa reacesa em "continua" (652) */
-  ondaDe: 650,
-  abreDe: 626,
+  ondaDe: 655,
+  abreDe: 631,
   /** fechamento: em "no ar." a arquibancada acende de novo, em onda, atrás do texto */
-  noArDe: 844,
+  noArDe: 849,
 } as const;

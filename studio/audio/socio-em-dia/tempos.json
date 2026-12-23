@@ -1,6 +1,6 @@
 {
   "fps": 30,
-  "duracaoFrames": 894,
+  "duracaoFrames": 899,
   "falas": [
     {
       "id": "gancho",
@@ -40,30 +40,30 @@
     },
     {
       "id": "volta",
-      "frame": 426,
-      "inicioMs": 14200,
-      "fimMs": 18080,
+      "frame": 431,
+      "inicioMs": 14367,
+      "fimMs": 18247,
       "duracaoMs": 3880,
       "palavrasFaladas": 11,
-      "fimFrame": 542
+      "fimFrame": 547
     },
     {
       "id": "sistema",
-      "frame": 555,
-      "inicioMs": 18500,
-      "fimMs": 23093,
+      "frame": 560,
+      "inicioMs": 18667,
+      "fimMs": 23260,
       "duracaoMs": 4593,
       "palavrasFaladas": 11,
-      "fimFrame": 693
+      "fimFrame": 698
     },
     {
       "id": "cta",
-      "frame": 729,
-      "inicioMs": 24287,
-      "fimMs": 29007,
+      "frame": 734,
+      "inicioMs": 24453,
+      "fimMs": 29173,
       "duracaoMs": 4720,
       "palavrasFaladas": 13,
-      "fimFrame": 870
+      "fimFrame": 875
     }
   ]
 }

@@ -13,10 +13,10 @@ import {MOMENTO} from './tempos';
  * onde tocar. Mesma gramática da "Sócios" (a marca fecha sempre igual).
  */
 /** tudo dentro da zona essencial de cima (y 270–840, x 120–960): embaixo ficam os botões do Reels e a arquibancada acesa */
-const LOGO = {x: 132, y: 276, tamanho: 156};
+const LOGO = {x: 149, y: 276, tamanho: 156};
 const c = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
-/** a ordem em que as placas chegam: de baixo para cima, como a virada */
-const ATRASO = [1, 1.5, 0, 0.5];
+/** quem está em cima e à esquerda (mais perto do logo) parte primeiro: o vão só abre, nenhuma placa passa por cima da outra */
+const ATRASO = [0, 0.5, 1, 1.5];
 
 function quadradoDoLogo(i: number) {
   const vao = LOGO.tamanho * (4 / 40);
@@ -96,12 +96,12 @@ export const Fechamento: React.FC<{inicio: number; vao: number; raio: number; li
   // "no ar.": a casa acende atrás do texto (a onda do `mundo.ts`) e fica
   const acesa = interpolate(f, [MOMENTO.noArDe, MOMENTO.noArDe + 16, MOMENTO.noArDe + 40], [0, 1, 0.7], c);
   // em "torcida" a arquibancada aparece; em "no ar." ela acende inteira
-  const torcida = interpolate(f, [752, 772], [0, 0.18], c);
+  const torcida = interpolate(f, [757, 777], [0, 0.18], c);
   // o botão clareia uma vez, na palavra "ar": o convite, não um pisca
-  const acende = interpolate(f, [pouso - 24, pouso - 14, pouso], [0, 1, 0.4], c);
+  const acende = interpolate(f, [pouso - 24, pouso - 14, pouso], [0, 1, 0.7], c);
   return (
     <AbsoluteFill style={{backgroundColor: COR.fundo}}>
-      <AbsoluteFill style={{opacity: fundo, filter: `blur(9px) brightness(${0.46 + torcida + 0.4 * acesa})`}}>
+      <AbsoluteFill style={{opacity: fundo, filter: `blur(9px) brightness(${0.46 + torcida + 0.3 * acesa})`}}>
         <MundoEmDia />
       </AbsoluteFill>
       {/* o véu atrás do texto: a arquibancada acende embaixo, nunca atrás do que se lê (H2) */}

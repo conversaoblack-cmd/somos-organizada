@@ -124,6 +124,8 @@ function materialTela() {
       revelaC: {value: new THREE.Vector2(0.5, 0.5)},
       maciez: {value: 0},
       cheio: {value: 0},
+      nasce: {value: 1},
+      aspecto: {value: 0.6786},
       baixa: {value: new THREE.Vector2(0, 0)},
       baixaCaixa: {value: new THREE.Vector4(-1, -1, 0, 0)},
     },
@@ -134,7 +136,7 @@ function materialTela() {
       ' uniform float mistura; uniform float deslize; uniform float clarao; uniform vec3 corClarao; varying vec2 vUv;' +
       ' uniform sampler2D mapaC; uniform float temMapaC; uniform float rolagemC; uniform float fixoC;' +
       ' uniform vec2 centroC; uniform float escalaC; uniform float opacidadeC; uniform float revelaR; uniform vec2 revelaC;' +
-      ' uniform float giroC; uniform vec2 deslocC; uniform vec4 sombraC; uniform float paralaxe; uniform float varreY; uniform float manchaR; uniform vec2 manchaC; uniform float rastro; uniform float maciez; uniform float cheio; uniform vec2 baixa; uniform vec4 baixaCaixa;' +
+      ' uniform float giroC; uniform vec2 deslocC; uniform vec4 sombraC; uniform float paralaxe; uniform float varreY; uniform float manchaR; uniform vec2 manchaC; uniform float rastro; uniform float maciez; uniform float cheio; uniform float nasce; uniform float aspecto; uniform vec2 baixa; uniform vec4 baixaCaixa;' +
       // rolagem da página por baixo do cabeçalho fixo (fração da altura, a partir do topo); além do fim da captura: o fundo
       ' vec3 amostra(sampler2D m, float y, float rol, float fx, float fi){ if (y > fx) y += rol; float alem = y - fi; y = min(y, fi);' +
       '  vec2 uv = y > 1.0 ? vec2(0.01, 0.0005) : vec2(vUv.x, 1.0 - y); vec3 a = texture2D(m, uv).rgb;' +
@@ -166,15 +168,16 @@ function materialTela() {
       // leitoso lia genérico). Antes de abrir (raio 0), `clarao` é um brilho no ponto.
       '  float k = clarao; float dentro = 1.0;' +
       '  if (revelaR > -0.5) { vec2 p = vec2(vUv.x - revelaC.x, (y - revelaC.y) * 2.1641);' +
-      '   vec2 b = vec2(revelaR * 0.6786, revelaR); float rr = 0.07 * revelaR;' +
+      '   vec2 b = vec2(revelaR * aspecto, revelaR); float rr = 0.07 * revelaR;' +
       '   vec2 q = abs(p) - b + rr; float dist = length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - rr;' +
       '   dentro = step(dist, 0.0) * step(0.001, revelaR);' +
-      '   if (temMapaB > 0.5 && dentro > 0.5) c = mix(amostra(mapaB, y, rolagemB, fixoB, fimB), corClarao * 0.8, cheio);' +
+      '   if (temMapaB > 0.5 && dentro > 0.5) { float alto = 0.5 - 0.5 * p.y / b.y; vec3 papel = vec3(0.18, 0.42, 1.0) * mix(0.74, 1.0, smoothstep(0.0, 0.6, alto)) + 0.16 * smoothstep(0.55, 1.0, alto) + vec3(0.30, 0.28, 0.0) * exp(dist / 0.004);' +
+      '    c = mix(c, mix(amostra(mapaB, y, rolagemB, fixoB, fimB), papel, cheio), nasce); }' +
       // a página de baixo fica apagada enquanto a placa de luz abre (nunca duas telas legíveis no mesmo lugar); a caixa apaga depois
       '   else { vec2 qb = abs(vec2(vUv.x, y) - baixaCaixa.xy) - baixaCaixa.zw; float naCaixa = step(max(qb.x, qb.y), 0.0);' +
       '    c = mix(c, vec3(0.027, 0.039, 0.071), mix(baixa.x, baixa.y, naCaixa)); }' +
       '   float fio = exp(-(dist / 0.006) * (dist / 0.006));' +
-      '   float fora = exp(-max(dist, 0.0) / 0.035) * (1.0 - dentro) * 0.36;' +
+      '   float fora = exp(-max(dist, 0.0) / 0.035) * (1.0 - dentro) * 0.2;' +
       // mesa r4: a luz cresce de um ponto, sem banho no QR inteiro antes (lia "piscar"): pequena, a placa de luz é quase
       // toda brilho; ao crescer, o brilho de dentro some e fica o fio na borda
       '   float dentroLuz = dentro * exp(-revelaR / 0.09) * 0.8;' +
@@ -314,7 +317,7 @@ export type CelularMarcaProps = {
    */
   /** a página se desfaz ANTES do `fim` (fração da tela): para `fim` que anda por cima do conteúdo */
   maciezFim?: number;
-  revela?: {centro: {x: number; y: number}; raio: number; /** quanto o lado de dentro ainda é placa de luz lisa (1) em vez da tela B (0): o texto nunca aparece cortado pela borda */ cheio?: number; /** quanto a página A apaga (0..1) fora e dentro da `caixa` (px da tela) */ baixa?: {fora: number; dentro: number; caixa: {x0: number; y0: number; x1: number; y1: number}}};
+  revela?: {centro: {x: number; y: number}; raio: number; /** quanto o lado de dentro ainda é placa de luz lisa (1) em vez da tela B (0): o texto nunca aparece cortado pela borda */ cheio?: number; /** 0..1: a forma nascendo por cima da página A */ nasce?: number; /** largura ÷ altura da forma (padrão: a da placa) */ aspecto?: number; /** quanto a página A apaga (0..1) fora e dentro da `caixa` (px da tela) */ baixa?: {fora: number; dentro: number; caixa: {x0: number; y0: number; x1: number; y1: number}}};
 };
 
 /** O aparelho (objeto da cena). Use dentro de <PalcoMarca>. */
@@ -371,6 +374,8 @@ export const CelularMarca: React.FC<CelularMarcaProps> = ({fonte, posicao = [0, 
 
   mat.uniforms.maciez.value = maciezFim;
   mat.uniforms.cheio.value = revela?.cheio ?? 0;
+  mat.uniforms.nasce.value = revela?.nasce ?? 1;
+  mat.uniforms.aspecto.value = revela?.aspecto ?? 0.6786;
   const bx = revela?.baixa;
   mat.uniforms.baixa.value.set(bx?.fora ?? 0, bx?.dentro ?? 0);
   if (bx) mat.uniforms.baixaCaixa.value.set((bx.caixa.x0 + bx.caixa.x1) / 2 / TELA_LARGURA_PX, (bx.caixa.y0 + bx.caixa.y1) / 2 / TELA_ALTURA_PX, (bx.caixa.x1 - bx.caixa.x0) / 2 / TELA_LARGURA_PX, (bx.caixa.y1 - bx.caixa.y0) / 2 / TELA_ALTURA_PX);

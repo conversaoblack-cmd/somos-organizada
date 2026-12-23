@@ -18,9 +18,9 @@ import numpy as np
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TAKE = os.path.join(RAIZ, 'audio/socio-em-dia/take/take-1-lucas-z.mp3')
-SR, FPS, FIM = 48000, 30, 894
+SR, FPS, FIM = 48000, 30, 899
 
-PAUSAS = [(9.30, 6), (13.52, 6), (14.88, 12), (19.24, 16), (22.0, 22)]
+PAUSAS = [(9.30, 6), (13.52, 11), (14.88, 12), (19.24, 16), (22.0, 22)]
 PALAVRAS = {
     'gancho': 'Sócio 0.03 atrasou 0.50 a 0.80 mensalidade. 0.90 Quem 2.12 da 2.25 sua 2.43 diretoria 2.63 vai 3.10 cobrar? 3.25',
     'dor': 'Cobrar 4.45 parceiro 4.98 é 5.45 o 5.52 pior 5.68 trabalho 6.15 da 6.31 diretoria. 6.49',

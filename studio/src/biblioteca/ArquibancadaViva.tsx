@@ -410,7 +410,7 @@ export const ArquibancadaViva: React.FC<ArquibancadaVivaProps> = ({placas, semen
       // as mãos andam com o cartão; na virada do herói elas soltam (o cartão gira entre os dedos)
       o.rotation.x -= giro;
       o.scale.setScalar(1);
-      if (giro !== 0) o.position.z -= 0.05 * Math.min(1, Math.abs(giro));
+      if (giro !== 0) o.position.z -= 0.05 * Math.min(1, Math.max(0, (Math.abs(giro) - 0.12) / 0.38)); // assentada, a mão volta inteira para a frente do cartão
       o.updateMatrix();
       const {k: q, i: j} = malha.onde[i];
       rMaos[q].current!.setMatrixAt(j, o.matrix);

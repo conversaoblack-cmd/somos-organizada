@@ -97,15 +97,15 @@ export function telaNoQuadro(f: number): Estado {
   return {a: inteira, clarao: 0.96 * p01(f, M.viraPlacaDe + 1, M.viraPlacaDe + 10, suave), cor: AZUL};
 }
 
-/** o carimbo descola como adesivo: levanta, gira e SAI por cima (a sombra abre); sai inteiro, por trás do céu da frase */
+/** o carimbo descola como adesivo: levanta, gira e SAI por cima (a sombra abre); some no alto, antes de encostar no céu da frase */
 function carimboDescola(t: number): Camada {
   const m = DESCOLA(t);
   return {
-    escala: 1 + 0.16 * m,
-    opacidade: 1 - interpolate(t, [0.85, 1], [0, 1], clamp),
-    giro: 14 * m,
-    desloc: {x: 46 * m, y: -640 * m},
-    sombra: {x: 46 * m, y: 5 - 640 * m + 74 * m, borra: 3 + 2.4 * m, forca: 0.34 * (1 - interpolate(t, [0.2, 0.7], [0, 1], clamp))},
+    escala: 1 + 0.26 * m,
+    opacidade: 1 - interpolate(t, [0.58, 0.88], [0, 1], clamp),
+    giro: 20 * m,
+    desloc: {x: 46 * m, y: -350 * m},
+    sombra: {x: 46 * m, y: 5 - 350 * m + 74 * m, borra: 3 + 2.4 * m, forca: 0.34 * (1 - interpolate(t, [0.2, 0.7], [0, 1], clamp))},
   };
 }
 const DESCOLA = Easing.bezier(0.45, 0.05, 0.5, 1);
@@ -116,12 +116,13 @@ function alturaVarre(f: number) {
   return interpolate(f, [MOMENTO.varreDe, MOMENTO.ativoDe - 2, MOMENTO.ativoDe, MOMENTO.varreAte], [2080, 1770, 1190, 0], clamp) - 60 * Math.max(0, f - MOMENTO.varreAte);
 }
 
-/** a meia altura da luz em forma de placa (larguras de tela): cobre o QR em `revelaDe`, depois abre até a tela inteira */
+/** a meia altura da luz em forma de placa (larguras de tela): nasce no contorno do QR e abre até a tela inteira */
 const RAIO_REVELA = 1.6;
+/** o contorno exato do cartão do QR: é ele que vira a placa de luz (nada aparece por cima) */
+const RAIO_QR = 261 / TELA_LARGURA_PX;
 function raioRevela(f: number) {
   const M = MOMENTO;
-  if (f < M.revelaDe) return 0.3 * p01(f, M.claraoDe - 1, M.revelaDe, (t) => 1 - (1 - t) * (1 - t));
-  return 0.3 + (RAIO_REVELA - 0.3) * p01(f, M.revelaDe, M.claraoAte - 1, suave);
+  return RAIO_QR + (RAIO_REVELA - RAIO_QR) * p01(f, M.revelaDe - 2, M.claraoAte - 1, suave);
 }
 
 /** a força da luz azul atrás do aparelho: acesa com o sócio em dia, apaga quando o carimbo bate, volta com o QR e a faixa */
@@ -190,7 +191,7 @@ const K_PLACA = kDoCorpo(PLACA_PARCEIRA.largura);
  */
 const CARTEIRINHA = (k: number) => e(PONTO.carimbo, 652 + 620 * k, k);
 /** a prova da volta: o nome e o selo ATIVO, grandes, acima da faixa coberta pelos botões do Reels */
-const NO_ATIVO = (k: number) => e({x: 585, y: 1212}, 1035, k);
+const NO_ATIVO = (k: number) => e({x: 585, y: 1212}, 985, k);
 const NO_PIX = (k: number) => e(PONTO.qr, 650 + 492 * k, k);
 const NO_AVISO = (k: number) => e(PONTO.botaoPix, 648 + 398 * k, k);
 const NA_COMPRA = (ponto: {x: number; y: number}, k: number) => e({x: 585, y: ponto.y}, 646 + 430 * k, k);
@@ -219,9 +220,10 @@ const CHAVES: Chave[] = [
   {f: MOMENTO.pixAte, e: NO_PIX(0.88), ease: SOBE},
   {f: MOMENTO.claraoDe, e: NO_PIX(0.92), ease: (t) => t},
   {f: MOMENTO.claraoAte, e: CARTEIRINHA(0.93), ease: suave},
-  {f: MOMENTO.ativoDe, e: CARTEIRINHA(0.95), ease: (t) => t},
-  {f: MOMENTO.ativoDe + 16, e: NO_ATIVO(1.3), ease: FIRME},
-  {f: MOMENTO.compraVoltaDe, e: NO_ATIVO(1.33), ease: (t) => t},
+  // a câmera entra JUNTO com o carimbo que sai: quando o selo vira ATIVO ela já assentou, e a faixa de dados cabe inteira (mesa r8)
+  {f: MOMENTO.descolaDe, e: CARTEIRINHA(0.94), ease: (t) => t},
+  {f: MOMENTO.ativoDe + 4, e: NO_ATIVO(1.09), ease: suave},
+  {f: MOMENTO.compraVoltaDe, e: NO_ATIVO(1.12), ease: (t) => t},
   {f: MOMENTO.compraVoltaAte, e: NA_COMPRA(PONTO.avisoLiberado, 0.97), ease: SOBE},
   {f: MOMENTO.recuoDe, e: NA_COMPRA(PONTO.avisoLiberado, 1.02), ease: ASSENTA},
   // sistema: recua para BAIXO da frase (o aparelho nunca passa atrás de "sistema."), inteiro e legível, e só então vira;
@@ -326,8 +328,8 @@ export const CelularEmDia: React.FC = () => {
   const cam = camera(enquadreNoQuadro(f, CHAVES));
   const s = telaNoQuadro(f);
   const po = pose(f);
-  // obturador de 180°: quanto a página anda em meio quadro
-  const rastro = s.deslize === undefined ? 0 : Math.abs((telaNoQuadro(f + 0.25).deslize ?? 1) - (telaNoQuadro(f - 0.25).deslize ?? 0));
+  // obturador curto (~110°): o texto da página não vira barra (mesa r8)
+  const rastro = s.deslize === undefined ? 0 : Math.abs((telaNoQuadro(f + 0.15).deslize ?? 1) - (telaNoQuadro(f - 0.15).deslize ?? 0));
   const clara = 1 - p01(f, PLANO.vence, M.venceAte);
   const toque = projetarNaTela(PONTO.toquePix, [0, 0, 0], cam);
   // o fundo nasce e morre no escuro do mundo: a virada acontece no mesmo preto
@@ -339,6 +341,8 @@ export const CelularEmDia: React.FC = () => {
   const qr = p01(f, M.pixAte + 3, M.claraoDe, FIRME) * (f < M.claraoDe ? 1 : 0); // dali em diante quem apaga a página é o próprio vidro (`baixa`)
   const botao = p01(f, M.toquePix - 2, M.toquePix) * (1 - p01(f, M.toquePix + 2, M.toquePix + 5));
   const saiAviso = 1 - p01(f, M.recuoDe - 6, M.recuoDe + 6);
+  // no recuo o aviso continua marcado: a tela chega à frase dizendo "resolvido"
+  const marcaAviso = (0.45 + 0.55 * saiAviso) * (1 - p01(f, M.viraPlacaDe - 5, M.viraPlacaDe));
   return (
     <AbsoluteFill style={{backgroundColor: COR.fundo}}>
       <FundoProduto abre={clara} opacidade={fundo} azul={azulAtras(f)} apoio={apoio} />
@@ -358,7 +362,7 @@ export const CelularEmDia: React.FC = () => {
           corClarao={s.cor ?? LUZ}
           revela={
             s.revela !== undefined
-              ? {centro: PONTO.qr, raio: s.revela, cheio: 1 - p01(f, 472, 476, suave), baixa: {fora: mix(0.68, 0.9, p01(f, M.claraoDe, M.revelaDe)), dentro: 0.9 * p01(f, M.claraoDe + 1, M.revelaDe + 2), caixa: CAIXA_QR}}
+              ? {centro: PONTO.qr, raio: s.revela, nasce: p01(f, M.claraoDe - 1, M.claraoDe + 3, suave), aspecto: mix(1, 0.6786, p01(f, M.revelaDe - 2, M.revelaDe + 4, suave)), cheio: 1 - p01(f, M.revelaDe, M.revelaDe + 5, suave), baixa: {fora: mix(0.68, 0.9, p01(f, M.claraoDe, M.revelaDe)), dentro: 0.9 * p01(f, M.claraoDe + 1, M.revelaDe + 2), caixa: CAIXA_QR}}
               : undefined
           }
           mancha={s.mancha !== undefined ? {centro: PONTO.carimbo, raio: s.mancha} : undefined}
@@ -374,8 +378,8 @@ export const CelularEmDia: React.FC = () => {
       {f >= M.avisoVenceDe && f < PLANO.volta ? (
         <Destaque caixa={CAIXA_PAUSADA} cam={cam} cor={AMBAR} baixa={0.52 * p01(f, M.avisoVenceDe, M.avisoVenceDe + 10, FIRME)} contorno={0.85 * p01(f, M.avisoVenceDe + 2, M.avisoVenceDe + 10, ENTRADA)} />
       ) : null}
-      {f >= M.avisoVoltaDe && saiAviso > 0 ? (
-        <Destaque caixa={CAIXA_LIBERADA} cam={cam} baixa={0.52 * p01(f, M.avisoVoltaDe, M.avisoVoltaDe + 10, FIRME) * saiAviso} contorno={p01(f, M.avisoVoltaDe + 2, M.avisoVoltaDe + 10, ENTRADA) * saiAviso} />
+      {f >= M.avisoVoltaDe && marcaAviso > 0 ? (
+        <Destaque caixa={CAIXA_LIBERADA} cam={cam} baixa={0.52 * p01(f, M.avisoVoltaDe, M.avisoVoltaDe + 10, FIRME) * saiAviso} contorno={p01(f, M.avisoVoltaDe + 2, M.avisoVoltaDe + 10, ENTRADA) * marcaAviso} />
       ) : null}
       {/* na tela do Pix só o QR fica aceso: é dele que a luz nasce */}
       {qr > 0 ? <Destaque caixa={CAIXA_QR} cam={cam} raio={44} folga={6} baixa={0.68 * qr} contorno={0} /> : null}

@@ -194,58 +194,58 @@
   "palavras": [
    {
     "text": "Pagou",
-    "startMs": 14200,
-    "endMs": 14550
+    "startMs": 14367,
+    "endMs": 14717
    },
    {
     "text": "no",
-    "startMs": 14550,
-    "endMs": 14750
+    "startMs": 14717,
+    "endMs": 14917
    },
    {
     "text": "Pix,",
-    "startMs": 14750,
-    "endMs": 15830
+    "startMs": 14917,
+    "endMs": 15997
    },
    {
     "text": "a",
-    "startMs": 15830,
-    "endMs": 16010
+    "startMs": 15997,
+    "endMs": 16177
    },
    {
     "text": "carteirinha",
-    "startMs": 16010,
-    "endMs": 16530
+    "startMs": 16177,
+    "endMs": 16697
    },
    {
     "text": "e",
-    "startMs": 16530,
-    "endMs": 16580
+    "startMs": 16697,
+    "endMs": 16747
    },
    {
     "text": "o",
-    "startMs": 16580,
-    "endMs": 16750
+    "startMs": 16747,
+    "endMs": 16917
    },
    {
     "text": "desconto",
-    "startMs": 16750,
-    "endMs": 17170
+    "startMs": 16917,
+    "endMs": 17337
    },
    {
     "text": "voltam",
-    "startMs": 17170,
-    "endMs": 17430
+    "startMs": 17337,
+    "endMs": 17597
    },
    {
     "text": "na",
-    "startMs": 17430,
-    "endMs": 17680
+    "startMs": 17597,
+    "endMs": 17847
    },
    {
     "text": "hora.",
-    "startMs": 17680,
-    "endMs": 18080
+    "startMs": 17847,
+    "endMs": 18247
    }
   ]
  },
@@ -254,58 +254,58 @@
   "palavras": [
    {
     "text": "Quem",
-    "startMs": 18500,
-    "endMs": 18840
+    "startMs": 18667,
+    "endMs": 19007
    },
    {
     "text": "cobra",
-    "startMs": 18840,
-    "endMs": 19130
+    "startMs": 19007,
+    "endMs": 19297
    },
    {
     "text": "é",
-    "startMs": 19130,
-    "endMs": 19200
+    "startMs": 19297,
+    "endMs": 19367
    },
    {
     "text": "o",
-    "startMs": 19200,
-    "endMs": 19500
+    "startMs": 19367,
+    "endMs": 19667
    },
    {
     "text": "sistema.",
-    "startMs": 19500,
-    "endMs": 20803
+    "startMs": 19667,
+    "endMs": 20970
    },
    {
     "text": "A",
-    "startMs": 20803,
-    "endMs": 21003
+    "startMs": 20970,
+    "endMs": 21170
    },
    {
     "text": "diretoria",
-    "startMs": 21003,
-    "endMs": 21733
+    "startMs": 21170,
+    "endMs": 21900
    },
    {
     "text": "continua",
-    "startMs": 21733,
-    "endMs": 22083
+    "startMs": 21900,
+    "endMs": 22250
    },
    {
     "text": "parceira",
-    "startMs": 22083,
-    "endMs": 22443
+    "startMs": 22250,
+    "endMs": 22610
    },
    {
     "text": "do",
-    "startMs": 22443,
-    "endMs": 22693
+    "startMs": 22610,
+    "endMs": 22860
    },
    {
     "text": "sócio.",
-    "startMs": 22693,
-    "endMs": 23093
+    "startMs": 22860,
+    "endMs": 23260
    }
   ]
  },
@@ -314,68 +314,68 @@
   "palavras": [
    {
     "text": "Cadastre",
-    "startMs": 24287,
-    "endMs": 24867
+    "startMs": 24453,
+    "endMs": 25033
    },
    {
     "text": "sua",
-    "startMs": 24867,
-    "endMs": 25097
+    "startMs": 25033,
+    "endMs": 25263
    },
    {
     "text": "torcida",
-    "startMs": 25097,
-    "endMs": 25687
+    "startMs": 25263,
+    "endMs": 25853
    },
    {
     "text": "antes",
-    "startMs": 25687,
-    "endMs": 25867
+    "startMs": 25853,
+    "endMs": 26033
    },
    {
     "text": "da",
-    "startMs": 25867,
-    "endMs": 26187
+    "startMs": 26033,
+    "endMs": 26353
    },
    {
     "text": "temporada.",
-    "startMs": 26187,
-    "endMs": 27027
+    "startMs": 26353,
+    "endMs": 27193
    },
    {
     "text": "Você",
-    "startMs": 27027,
-    "endMs": 27267
+    "startMs": 27193,
+    "endMs": 27433
    },
    {
     "text": "só",
-    "startMs": 27267,
-    "endMs": 27467
+    "startMs": 27433,
+    "endMs": 27633
    },
    {
     "text": "paga",
-    "startMs": 27467,
-    "endMs": 27847
+    "startMs": 27633,
+    "endMs": 28013
    },
    {
     "text": "quando",
-    "startMs": 27847,
-    "endMs": 28147
+    "startMs": 28013,
+    "endMs": 28313
    },
    {
     "text": "estiver",
-    "startMs": 28147,
-    "endMs": 28417
+    "startMs": 28313,
+    "endMs": 28583
    },
    {
     "text": "no",
-    "startMs": 28417,
-    "endMs": 28607
+    "startMs": 28583,
+    "endMs": 28773
    },
    {
     "text": "ar.",
-    "startMs": 28607,
-    "endMs": 29007
+    "startMs": 28773,
+    "endMs": 29173
    }
   ]
  }

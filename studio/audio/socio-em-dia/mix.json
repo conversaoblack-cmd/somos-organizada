@@ -44,59 +44,59 @@
         "db": -60
       },
       {
-        "frame": 434,
+        "frame": 437,
         "db": -60
       },
       {
-        "frame": 483,
+        "frame": 488,
         "db": -40
       },
       {
-        "frame": 506,
+        "frame": 511,
         "db": -5.5
       },
       {
-        "frame": 534,
+        "frame": 536,
         "db": -6
       },
       {
-        "frame": 572,
+        "frame": 577,
         "db": -8
       },
       {
-        "frame": 596,
+        "frame": 601,
         "db": -7
       },
       {
-        "frame": 603,
+        "frame": 608,
         "db": -1
       },
       {
-        "frame": 621,
+        "frame": 626,
         "db": -2
       },
       {
-        "frame": 627,
+        "frame": 632,
         "db": -6.5
       },
       {
-        "frame": 692,
+        "frame": 693,
         "db": -5
       },
       {
-        "frame": 702,
+        "frame": 703,
         "db": 0
       },
       {
-        "frame": 724,
+        "frame": 731,
         "db": 0
       },
       {
-        "frame": 730,
+        "frame": 737,
         "db": -6.5
       },
       {
-        "frame": 868,
+        "frame": 873,
         "db": -6
       }
     ]
@@ -121,129 +121,129 @@
     },
     {
       "arquivo": "audio/sfx/tecla.wav",
-      "frame": 125,
+      "frame": 119,
       "ganhoDb": -23.58073286782019,
       "_quando": "alguém escreve na placa"
     },
     {
       "arquivo": "audio/sfx/tecla.wav",
-      "frame": 127.2,
+      "frame": 120.8,
       "ganhoDb": -22.628016842063516
     },
     {
       "arquivo": "audio/sfx/tecla.wav",
-      "frame": 129.2,
+      "frame": 122.4,
       "ganhoDb": -23.269134738715366
     },
     {
       "arquivo": "audio/sfx/tecla.wav",
-      "frame": 131,
+      "frame": 123.8,
       "ganhoDb": -22.355358228553087
     },
     {
       "arquivo": "audio/sfx/tecla.wav",
-      "frame": 132.7,
+      "frame": 125.2,
       "ganhoDb": -23.14121370250359
     },
     {
       "arquivo": "audio/sfx/tecla.wav",
-      "frame": 135,
+      "frame": 127.1,
       "ganhoDb": -23.331050074193627
     },
     {
       "arquivo": "audio/sfx/tecla.wav",
-      "frame": 137.3,
+      "frame": 128.9,
       "ganhoDb": -21.101932253222913
     },
     {
       "arquivo": "audio/sfx/tecla.wav",
-      "frame": 139.5,
+      "frame": 130.7,
       "ganhoDb": -21.07406639121473
     },
     {
       "arquivo": "audio/sfx/tecla.wav",
-      "frame": 146.6,
+      "frame": 135.4,
       "ganhoDb": -22.384294704068452
     },
     {
       "arquivo": "audio/sfx/tecla.wav",
-      "frame": 148.9,
+      "frame": 137.3,
       "ganhoDb": -21.894333612173796
     },
     {
       "arquivo": "audio/sfx/tecla.wav",
-      "frame": 151.1,
+      "frame": 139.1,
       "ganhoDb": -21.33472391520627
     },
     {
       "arquivo": "audio/sfx/tecla.wav",
-      "frame": 153.4,
+      "frame": 140.9,
       "ganhoDb": -22.430979734519497
     },
     {
       "arquivo": "audio/sfx/tecla.wav",
-      "frame": 155.7,
+      "frame": 142.8,
       "ganhoDb": -23.53558784793131
     },
     {
       "arquivo": "audio/sfx/tecla.wav",
-      "frame": 158,
+      "frame": 144.6,
       "ganhoDb": -23.20959402434528
     },
     {
       "arquivo": "audio/sfx/tecla.wav",
-      "frame": 160.3,
+      "frame": 146.5,
       "ganhoDb": -23.584176055854186
     },
     {
       "arquivo": "audio/sfx/tecla.wav",
-      "frame": 162.2,
+      "frame": 148.1,
       "ganhoDb": -22.274444587295875
     },
     {
       "arquivo": "audio/sfx/tecla.wav",
-      "frame": 184,
+      "frame": 187.3,
       "ganhoDb": -19,
       "_quando": "e apaga tudo"
     },
     {
       "arquivo": "audio/sfx/tecla.wav",
-      "frame": 186.5,
+      "frame": 189.5,
       "ganhoDb": -19.4
     },
     {
       "arquivo": "audio/sfx/tecla.wav",
-      "frame": 188.4,
+      "frame": 191.2,
       "ganhoDb": -19.8
     },
     {
       "arquivo": "audio/sfx/tecla.wav",
-      "frame": 190,
+      "frame": 192.7,
       "ganhoDb": -20.2
     },
     {
       "arquivo": "audio/sfx/tecla.wav",
-      "frame": 191.4,
+      "frame": 193.9,
       "ganhoDb": -20.6
     },
     {
       "arquivo": "audio/sfx/tecla.wav",
-      "frame": 192.7,
+      "frame": 195.1,
       "ganhoDb": -21
     },
     {
       "arquivo": "audio/sfx/tecla.wav",
-      "frame": 193.9,
+      "frame": 196.1,
       "ganhoDb": -21.4
     },
     {
       "arquivo": "audio/sfx/tecla.wav",
-      "frame": 195,
+      "frame": 197.1,
       "ganhoDb": -21.8
     },
     {
       "arquivo": "audio/sfx/tecla.wav",
-      "frame": 196,
+      "frame": 198,
       "ganhoDb": -22.2
     },
     {
@@ -278,262 +278,268 @@
     },
     {
       "arquivo": "audio/sfx/toque.wav",
-      "frame": 431,
+      "frame": 437,
       "ganhoDb": -7,
       "_quando": "o toque no Pagar no Pix"
     },
     {
       "arquivo": "audio/sfx/pagina3.wav",
-      "frame": 435,
+      "frame": 441,
       "ganhoDb": -12,
       "_quando": "o Pix sobe"
     },
     {
       "arquivo": "audio/sfx/rele.wav",
-      "frame": 465,
+      "frame": 470,
       "ganhoDb": -11,
       "_quando": "a luz nasce no QR"
     },
     {
       "arquivo": "audio/sfx/descola.wav",
-      "frame": 485,
+      "frame": 490,
       "ganhoDb": -13,
       "_quando": "o carimbo descola"
     },
     {
       "arquivo": "audio/sfx/varre.wav",
-      "frame": 489,
+      "frame": 494,
       "ganhoDb": -9,
       "_quando": "a faixa de luz sobe"
     },
     {
       "arquivo": "audio/sfx/encaixe.wav",
-      "frame": 498,
+      "frame": 503,
       "ganhoDb": -8,
       "_quando": "ATIVO: encaixou"
     },
     {
       "arquivo": "audio/sfx/pagina4.wav",
-      "frame": 528,
+      "frame": 530,
       "ganhoDb": -13,
       "_quando": "a página sobe: o preço liberado"
     },
     {
       "arquivo": "audio/sfx/encaixe.wav",
-      "frame": 541,
+      "frame": 543,
       "ganhoDb": -15,
       "_quando": "preço de sócio liberado"
     },
     {
       "arquivo": "audio/sfx/gira.wav",
-      "frame": 592,
+      "frame": 597,
       "ganhoDb": -9,
       "_quando": "a virada: o celular vira a placa"
     },
     {
       "arquivo": "audio/sfx/refletor.wav",
-      "frame": 603,
+      "frame": 608,
       "ganhoDb": -7,
       "_quando": "a placa reacende: o refletor liga"
     },
     {
       "arquivo": "audio/sfx/virada.wav",
-      "frame": 654,
+      "frame": 659,
       "ganhoDb": -16.97587214037776,
       "_quando": "a onda de placas"
     },
     {
       "arquivo": "audio/sfx/virada.wav",
-      "frame": 658.9,
+      "frame": 663.9,
       "ganhoDb": -18.557261317831408,
       "pan": 0.044117647058823525
     },
     {
       "arquivo": "audio/sfx/virada.wav",
-      "frame": 661.5,
+      "frame": 666.5,
       "ganhoDb": -18.068561212118606,
       "pan": -0.08823529411764705
     },
     {
       "arquivo": "audio/sfx/virada.wav",
-      "frame": 662.7,
+      "frame": 667.7,
       "ganhoDb": -17.522486139609313,
       "pan": 0.1323529411764706
     },
     {
       "arquivo": "audio/sfx/virada.wav",
-      "frame": 666.1,
+      "frame": 671.1,
       "ganhoDb": -19.229914701927235,
       "pan": -0.1764705882352941
     },
     {
       "arquivo": "audio/sfx/virada.wav",
-      "frame": 668.1,
+      "frame": 673.1,
       "ganhoDb": -20.64713048191248,
       "pan": 0.22058823529411764
     },
     {
       "arquivo": "audio/sfx/virada.wav",
-      "frame": 670.9,
+      "frame": 675.9,
       "ganhoDb": -20.24655589006622,
       "pan": -0.2647058823529412
     },
     {
       "arquivo": "audio/sfx/virada.wav",
-      "frame": 671.8,
+      "frame": 676.8,
       "ganhoDb": -19.922887336435345,
       "pan": 0.3088235294117647
     },
     {
       "arquivo": "audio/sfx/virada.wav",
-      "frame": 674.6,
+      "frame": 679.6,
       "ganhoDb": -20.46955155006007,
       "pan": -0.3529411764705882
     },
     {
       "arquivo": "audio/sfx/virada.wav",
-      "frame": 676.2,
+      "frame": 681.2,
       "ganhoDb": -21.73636315802715,
       "pan": 0.3970588235294118
     },
     {
       "arquivo": "audio/sfx/virada.wav",
-      "frame": 678.4,
+      "frame": 683.4,
       "ganhoDb": -23.095172199448022,
       "pan": -0.4411764705882353
     },
     {
       "arquivo": "audio/sfx/virada.wav",
-      "frame": 681.3,
+      "frame": 686.3,
       "ganhoDb": -23.022545149440276,
       "pan": 0.4852941176470589
     },
     {
       "arquivo": "audio/sfx/virada.wav",
-      "frame": 681.8,
+      "frame": 686.8,
       "ganhoDb": -23.028737705187215,
       "pan": -0.5294117647058824
     },
     {
       "arquivo": "audio/sfx/virada.wav",
-      "frame": 683.9,
+      "frame": 688.9,
       "ganhoDb": -22.684425529174725,
       "pan": 0.5735294117647058
     },
     {
       "arquivo": "audio/sfx/virada.wav",
-      "frame": 685.7,
+      "frame": 690.7,
       "ganhoDb": -21.959212438847103,
       "pan": -0.6176470588235294
     },
     {
       "arquivo": "audio/sfx/virada.wav",
-      "frame": 688,
+      "frame": 693,
       "ganhoDb": -23.951779607724507,
       "pan": 0.6617647058823529
     },
     {
       "arquivo": "audio/sfx/virada.wav",
-      "frame": 689.8,
+      "frame": 694.8,
       "ganhoDb": -23.551550328635663,
       "pan": -0.7058823529411764
     },
     {
       "arquivo": "audio/sfx/virada.wav",
-      "frame": 691.1,
+      "frame": 696.1,
       "ganhoDb": -23.752487276680768,
       "pan": 0.75
     },
     {
+      "arquivo": "audio/sfx/pagina.wav",
+      "frame": 698,
+      "ganhoDb": -17,
+      "_quando": "quatro placas da arquibancada crescem"
+    },
+    {
       "arquivo": "audio/sfx/virada.wav",
-      "frame": 699,
+      "frame": 706,
       "ganhoDb": -8,
       "_quando": "as 4 placas viram a marca"
     },
     {
       "arquivo": "audio/sfx/virada.wav",
-      "frame": 701,
+      "frame": 708,
       "ganhoDb": -7.5
     },
     {
       "arquivo": "audio/sfx/virada.wav",
-      "frame": 704,
+      "frame": 711,
       "ganhoDb": -7
     },
     {
       "arquivo": "audio/sfx/virada.wav",
-      "frame": 707,
+      "frame": 714,
       "ganhoDb": -6.5
     },
     {
       "arquivo": "audio/sfx/impacto.wav",
-      "frame": 725,
+      "frame": 733,
       "ganhoDb": -13,
       "_quando": "a marca pousa"
     },
     {
       "arquivo": "audio/sfx/virada.wav",
-      "frame": 848.4,
+      "frame": 853.4,
       "ganhoDb": -21.24694970762357,
       "_quando": "\"no ar.\": a arquibancada acende de novo, atrás do texto"
     },
     {
       "arquivo": "audio/sfx/virada.wav",
-      "frame": 853.9,
+      "frame": 858.9,
       "ganhoDb": -21.646376511573585,
       "pan": 0.08333333333333333
     },
     {
       "arquivo": "audio/sfx/virada.wav",
-      "frame": 860.2,
+      "frame": 865.2,
       "ganhoDb": -23.413239149894153,
       "pan": -0.16666666666666666
     },
     {
       "arquivo": "audio/sfx/virada.wav",
-      "frame": 863.7,
+      "frame": 868.7,
       "ganhoDb": -22.722797859304894,
       "pan": 0.25
     },
     {
       "arquivo": "audio/sfx/virada.wav",
-      "frame": 867.4,
+      "frame": 872.4,
       "ganhoDb": -23.321524987333557,
       "pan": -0.3333333333333333
     },
     {
       "arquivo": "audio/sfx/golpe.wav",
-      "frame": 868,
+      "frame": 873,
       "ganhoDb": -7,
       "_quando": "acento final, depois de \"no ar.\""
     },
     {
       "arquivo": "audio/sfx/virada.wav",
-      "frame": 871.1,
+      "frame": 876.1,
       "ganhoDb": -23.987466882577994,
       "pan": 0.4166666666666667
     },
     {
       "arquivo": "audio/sfx/virada.wav",
-      "frame": 876.4,
+      "frame": 881.4,
       "ganhoDb": -26.752824352976553,
       "pan": -0.5
     },
     {
       "arquivo": "audio/sfx/virada.wav",
-      "frame": 879.6,
+      "frame": 884.6,
       "ganhoDb": -26.11240820930753,
       "pan": 0.5833333333333334
     },
     {
       "arquivo": "audio/sfx/virada.wav",
-      "frame": 882.3,
+      "frame": 887.3,
       "ganhoDb": -27.631041052725372,
       "pan": -0.6666666666666666
     },
     {
       "arquivo": "audio/sfx/virada.wav",
-      "frame": 885.1,
+      "frame": 890.1,
       "ganhoDb": -28.24151690932922,
       "pan": 0.75
     }
