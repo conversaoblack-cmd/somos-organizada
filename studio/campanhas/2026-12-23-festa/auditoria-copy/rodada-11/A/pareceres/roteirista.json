@@ -1,0 +1,87 @@
+{
+  "avaliador": "roteirista",
+  "veredito": "APROVA",
+  "evidencias_usadas": [
+    "auditoria-copy/rodada-11/pacote.md",
+    "auditoria-copy/rodada-11/roteiros.md",
+    "01-briefing.md",
+    "auditoria/rubrica-copy.md",
+    "auditoria/rubrica.md",
+    "marca/marca.md",
+    "conhecimento/publico.md",
+    "conhecimento/verdade-do-produto.md",
+    "docs/jurisprudencia-do-dono.md",
+    "2026-12-20-socios/03-copy.md",
+    "2026-12-21-socio-em-dia/03-copy.md"
+  ],
+  "notas": {
+    "gancho": 9.2,
+    "argumento": 9.0,
+    "clareza": 9.2,
+    "linguagem": 9.2,
+    "extensao": 9.5
+  },
+  "justificativa": {
+    "gancho": {
+      "natureza": "hipotese",
+      "texto": "Autorrelevância (\"Sua diretoria\") e aversão à perda (\"perde a festa\") chegam nas primeiras palavras, e a cena (comprovante na porta) é reconhecível. Voz e tela dizem o mesmo; o destaque em \"perde\" mostra a dor no mudo.",
+      "por_que_nao_e_10": "São 11 palavras (cerca de 4,6 s): o motivo da perda só se completa bem depois dos 2 s, e não há número. A retenção real ainda não foi medida.",
+      "metrica_que_confirma": "taxa de pulo e retenção nos 3 s (meta do briefing: 60% ou mais)"
+    },
+    "argumento": {
+      "natureza": "execucao",
+      "texto": "Ordem lógica: dor, objeção, venda e conferência, porta, virada. As provas são do produto.",
+      "por_que_nao_e_10": "\"Sua diretoria também curte\" não diz que ela saiu da porta, e a prova 2 também não cita a porta: a cena aberta no gancho fica sem fechamento explícito. A objeção fala de lista e o gancho fala de comprovante, sem ligação dita."
+    },
+    "clareza": {
+      "natureza": "execucao",
+      "texto": "Frases curtas, com sujeito, compreensíveis isoladas e no mudo. \"Lê o QR do ingresso\" diz de que QR se trata.",
+      "por_que_nao_e_10": "A prova 1 junta três ações e \"vende\" só ganha objeto no fim da frase; \"também curte\" fica elíptico."
+    },
+    "linguagem": {
+      "natureza": "execucao",
+      "texto": "\"Escalar\" e \"curte\" são fala de arquibancada, sem jargão de startup nem de banco.",
+      "por_que_nao_e_10": "\"Quem você escalar lê o QR\" encosta dois verbos e pede cuidado na locução."
+    },
+    "extensao": {
+      "natureza": "execucao",
+      "texto": "66 palavras, cerca de 27,9 s pela referência de 69 palavras em 29,2 s com pausas.",
+      "por_que_nao_e_10": "As provas 1 e 2 somam 25 palavras seguidas (cerca de 10,6 s) antes da virada."
+    }
+  },
+  "pontos_fortes": [
+    "Gancho com perda pessoal da diretoria e destaque na palavra certa (\"perde\")",
+    "Folga de tempo: 66 palavras",
+    "\"QR do ingresso\" se entende sozinho",
+    "Não insinua golpe do torcedor nem desvio da diretoria: quem falha é a lista"
+  ],
+  "problemas": [
+    {
+      "descricao": "A virada não fecha a cena da porta aberta no gancho",
+      "gravidade": "baixa",
+      "criterio": "argumento",
+      "evidencia": "Batida 5: \"Na próxima festa sua diretoria também curte.\"",
+      "correcao": "Trocar por \"Sua diretoria sai da porta e curte a festa.\" (9 palavras; total 68)"
+    },
+    {
+      "descricao": "Três ações numa frase, com \"vende\" sem objeto até o fim",
+      "gravidade": "baixa",
+      "criterio": "clareza",
+      "evidencia": "Batida 3: \"Agora o sistema vende, confere o Pix e libera o ingresso.\"",
+      "correcao": "Trocar por \"Agora o sistema vende o ingresso e confere o Pix.\" (9 palavras)"
+    },
+    {
+      "descricao": "Dois verbos encostados travam a fala",
+      "gravidade": "baixa",
+      "criterio": "linguagem",
+      "evidencia": "Batida 4: \"Quem você escalar lê o QR do ingresso.\"",
+      "correcao": "Trocar por \"Quem você escalar pra porta lê o QR do ingresso.\" (10 palavras)"
+    }
+  ],
+  "riscos": [
+    "Vieses: usados aversão à perda, autorrelevância, contraste, payoff do gancho (parcial), baixo atrito; falta especificidade por número; falsa urgência e falsa escassez ausentes",
+    "Argumento mais forte contra este veredito: sem a porta na virada, a peça pode soar como promessa genérica de aproveitar a festa, e o argumento mereceria menos de 9"
+  ],
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

@@ -1,0 +1,95 @@
+{
+  "avaliador": "produto-review",
+  "veredito": "APROVA",
+  "evidencias_usadas": [
+    "auditoria-copy/rodada-11/pacote.md",
+    "auditoria-copy/rodada-11/roteiros.md",
+    "01-briefing.md",
+    "auditoria/rubrica.md",
+    "auditoria/rubrica-copy.md",
+    "marca/marca.md",
+    "conhecimento/publico.md",
+    "conhecimento/verdade-do-produto.md",
+    "docs/jurisprudencia-do-dono.md",
+    "campanhas/2026-12-20-socios/03-copy.md",
+    "campanhas/2026-12-21-socio-em-dia/03-copy.md",
+    "functions/src/api/ingressos.ts:90-510",
+    "functions/src/dominio/processamento.ts:65-153",
+    "functions/src/api/webhook.ts:72-99",
+    "functions/src/api/saas.ts:271-313",
+    "web/src/modulos/admin/PortariaEquipe.tsx",
+    "web/src/modulos/portaria/Portaria.tsx",
+    "web/src/modulos/publico/PaginaPedido.tsx",
+    "busca por 'festa' em web/src (admin/tours.ts:34, admin/Eventos.tsx:233)",
+    "busca por 'paga depois' em web/src (landing/Landing.tsx:184,604; admin/Publicar.tsx:98)"
+  ],
+  "notas": {
+    "promessa": 9.3,
+    "clareza": 9.4,
+    "fidelidade": 9.3,
+    "cta": 9.2
+  },
+  "justificativa": {
+    "promessa": {
+      "natureza": "hipotese",
+      "texto": "'Sai da porta e curte a festa' é concreta, dá para ver a cena e responde ao gancho ('perde a festa... na porta').",
+      "por_que_nao_e_10": "O ganho depende de escalar alguém de fora da diretoria. Se um diretor for o escalado, ele continua na porta. O que o produto entrega sempre é não precisar conferir comprovante.",
+      "metrica_que_confirma": "retenção média e cadastros de torcida em 7 dias"
+    },
+    "clareza": {
+      "natureza": "execucao",
+      "texto": "Cada verbo tem objeto (vende o ingresso, confere o Pix, libera o QR), na ordem real do produto. Quem não entende de tecnologia sabe o que cada um faz.",
+      "por_que_nao_e_10": "O QR e o ingresso aparecem como duas coisas ('libera o QR', 'lê o QR', 'cada ingresso entra'), e nenhuma frase diz que o QR é o do ingresso."
+    },
+    "fidelidade": {
+      "natureza": "execucao",
+      "texto": "Todas as frases conferem no código. Pix confirmado na Pagar.me com valor integral antes de emitir (processamento.ts:87); QR gerado só depois do pagamento (processamento.ts:109-130); porteiro convidado só vê o leitor (PortariaEquipe.tsx:59); baixa única em transação, inclusive com dois leitores (ingressos.ts:480-509); cobrança nasce ao publicar (saas.ts:271-302). 'Sua diretoria sai da porta' é verdade condicionada: existe o papel portaria, separado da diretoria (torcida.ts:157, ingressos.ts:446), e a frase anterior diz a condição.",
+      "por_que_nao_e_10": "Lida sozinha, 'Sua diretoria sai da porta' soa automática. O sistema permite, não garante: alguém ainda lê o QR, e o próprio painel avisa que 'A diretoria também pode usar o leitor' (PortariaEquipe.tsx:108)."
+    },
+    "cta": {
+      "natureza": "hipotese",
+      "texto": "Um passo, com motivo ligado à pauta ('antes da próxima festa') e garantia verdadeira.",
+      "por_que_nao_e_10": "A voz não diz onde se cadastra. O caminho fica só no botão da tela, que num Reels não é clicável.",
+      "metrica_que_confirma": "toques no link da bio (>= 1% do alcance) e cadastros em 7 dias"
+    }
+  },
+  "pontos_fortes": [
+    "Prova 1 completa e na ordem do produto: vende o ingresso, confere o Pix, libera o QR.",
+    "A virada responde ao gancho com a mesma palavra ('porta').",
+    "CTA com motivo para agir ligado à festa, sem prazo inventado.",
+    "Nenhuma frase cita recurso não comunicável, preço, limite de plano ou portaria sem internet.",
+    "Não insinua golpe do torcedor nem desvio da diretoria."
+  ],
+  "problemas": [
+    {
+      "descricao": "'Sua diretoria sai da porta', lida sozinha, promete como automático o que depende de escalar outra pessoa.",
+      "gravidade": "baixa",
+      "criterio": "fidelidade",
+      "evidencia": "batida 5; PortariaEquipe.tsx:108; ingressos.ts:446",
+      "correcao": "Trocar por 'Sua diretoria curte a festa sem precisar conferir comprovante.' (9 palavras; total 70)"
+    },
+    {
+      "descricao": "QR e ingresso parecem duas coisas diferentes.",
+      "gravidade": "baixa",
+      "criterio": "clareza",
+      "evidencia": "batidas 3 e 4",
+      "correcao": "Trocar 'Quem você escalar lê o QR na porta.' por 'Quem você escalar lê o QR do ingresso.' (8 palavras; total 70)"
+    },
+    {
+      "descricao": "O caminho do cadastro não é dito na voz.",
+      "gravidade": "baixa",
+      "criterio": "cta",
+      "evidencia": "batida 6",
+      "correcao": "Usar 'Cadastre sua torcida no link da bio antes da próxima festa. Você só paga quando estiver no ar.' (18 palavras, +2). Para ficar em 70, tirar 'Agora' da batida 3 e usar a virada 'Sua diretoria curte a festa sem conferir comprovante.' (8 palavras)"
+    }
+  ],
+  "riscos": [
+    "'Confere o Pix' vale só para a compra feita pela página da torcida. Pix solto na chave da diretoria não é conferido; a tela gravada deve mostrar a compra pela página.",
+    "'Antes da próxima festa' é convite, não prazo: cadastro, vídeo de verificação, aprovação e conta de recebimento vêm antes de vender. Quem tem festa amanhã não consegue; o post deve dizer isso.",
+    "Na virada, a imagem precisa mostrar outra pessoa lendo o QR; porta vazia faria a peça prometer entrada sem ninguém.",
+    "As telas de compra e de leitura exibem preço de sócio e a etiqueta 'Sócio': recortar ou usar ingresso 'Público', porque a palavra não pode aparecer."
+  ],
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false,
+  "argumento_contra_o_proprio_veredito": "Em muita torcida pequena, quem fica na porta é a própria diretoria. Para ela, 'Sua diretoria sai da porta' não acontece: só troca o comprovante pelo leitor de QR. Lida assim, a virada promete mais do que o produto entrega e o problema seria médio."
+}

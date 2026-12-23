@@ -1,0 +1,110 @@
+{
+  "avaliador": "marketing-review",
+  "veredito": "APROVA",
+  "evidencias_usadas": [
+    "auditoria-copy/rodada-11/pacote.md",
+    "auditoria-copy/rodada-11/roteiros.md",
+    "auditoria/rubrica-copy.md",
+    "auditoria/rubrica.md",
+    "campanhas/2026-12-23-festa/01-briefing.md",
+    "marca/marca.md",
+    "conhecimento/publico.md",
+    "conhecimento/verdade-do-produto.md",
+    "docs/jurisprudencia-do-dono.md",
+    "campanhas/2026-12-20-socios/03-copy.md",
+    "campanhas/2026-12-21-socio-em-dia/03-copy.md",
+    "campanhas/2026-12-21-caravana/03-copy.md"
+  ],
+  "notas": {
+    "objetivo": 9.3,
+    "gancho": 9.2,
+    "argumento": 9.3,
+    "promessa": 9.3,
+    "clareza": 9.2,
+    "extensao": 9.2,
+    "cta": 9.3
+  },
+  "justificativa": {
+    "objetivo": {
+      "natureza": "hipotese",
+      "texto": "A virada diz o objetivo do briefing quase ao pé da letra: a diretoria sai da porta. A dor pessoal abre e fecha a peça.",
+      "por_que_nao_e_10": "Que a dor pessoal converta mais que a de controle é hipótese do briefing; só o post publicado confirma.",
+      "metrica_que_confirma": "cadastros de torcida em 7 dias e toques no link da bio (meta do briefing: 1% do alcance)"
+    },
+    "gancho": {
+      "natureza": "hipotese",
+      "texto": "'Sua diretoria perde a festa' entrega dono e perda em cerca de 2 s, com cena concreta logo depois.",
+      "por_que_nao_e_10": "O destaque da tela em 'festa' põe a força na palavra alegre, não na perda: no mudo, o olho bate primeiro no convite, não na dor.",
+      "metrica_que_confirma": "taxa de pulo e retenção nos 3 s (meta: 60%)"
+    },
+    "argumento": {
+      "natureza": "execucao",
+      "texto": "A porta aparece no gancho, na prova 2 e na virada: a peça abre um problema e o resolve com as mesmas palavras. Nenhuma batida sobra.",
+      "por_que_nao_e_10": "O gancho fala de comprovante e a objeção fala de lista; falta dizer que a lista não faz a conferência que prende a diretoria na porta."
+    },
+    "promessa": {
+      "natureza": "execucao",
+      "texto": "Concreta, desejável e visual: sai da porta e curte a festa. 'Quem você escalar lê o QR na porta', logo antes, evita prometer porta sem ninguém.",
+      "por_que_nao_e_10": "Vale se a diretoria escalar outra pessoa. A imagem precisa mostrar o convite de quem vai para a portaria."
+    },
+    "clareza": {
+      "natureza": "execucao",
+      "texto": "Uma ideia por frase e sujeito em todas; as frases de tela contam a história no mudo.",
+      "por_que_nao_e_10": "'Libera o QR' troca o benefício (ingresso) pela peça técnica, e a frase seguinte repete QR antes de voltar para ingresso."
+    },
+    "extensao": {
+      "natureza": "execucao",
+      "texto": "70 palavras, conferidas uma a uma (11+7+13+14+9+16): no limite pedido.",
+      "por_que_nao_e_10": "Pela referência de 69 palavras em 29,2 s, fica perto de 29,6 s, sem folga para a pausa antes da virada."
+    },
+    "cta": {
+      "natureza": "hipotese",
+      "texto": "Um passo, com motivo para agir agora ligado à pauta ('antes da próxima festa'), garantia verdadeira e destino no botão da tela.",
+      "por_que_nao_e_10": "A voz não diz onde se cadastrar; o destino depende só do botão.",
+      "metrica_que_confirma": "cliques no link da bio e cadastros de torcida no período"
+    }
+  },
+  "pontos_fortes": [
+    "Virada que inverte o gancho com as mesmas palavras: perde a festa na porta, sai da porta e curte a festa",
+    "'Lê o QR na porta' prepara a virada e mantém a promessa honesta",
+    "CTA com urgência própria da pauta, sem data que envelheça",
+    "Não insinua golpe do torcedor nem desvio da diretoria: a falha é da lista"
+  ],
+  "problemas": [
+    {
+      "descricao": "Destaque da tela do gancho em 'festa', que não é a dor.",
+      "gravidade": "baixa",
+      "criterio": "gancho",
+      "evidencia": "batida 1, tela",
+      "correcao": "Destacar 'perde': Sua diretoria **perde** a festa da torcida conferindo comprovante na porta."
+    },
+    {
+      "descricao": "'Libera o QR' no lugar do ingresso, com QR repetido na frase seguinte e duas palavras a mais.",
+      "gravidade": "baixa",
+      "criterio": "clareza",
+      "evidencia": "batidas 3 e 4",
+      "correcao": "'Agora o sistema vende, confere o Pix e libera o ingresso.' (11 palavras; total 68)"
+    },
+    {
+      "descricao": "Comprovante no gancho e lista na objeção ficam sem ligação dita.",
+      "gravidade": "baixa",
+      "criterio": "argumento",
+      "evidencia": "batidas 1 e 2",
+      "correcao": "'Lista no grupo não confere o Pix.' (7 palavras; total igual)"
+    },
+    {
+      "descricao": "A voz do CTA não diz onde se cadastrar.",
+      "gravidade": "baixa",
+      "criterio": "cta",
+      "evidencia": "batida 6",
+      "correcao": "'Cadastre sua torcida na bio antes da próxima festa.' (9 palavras; total 70 junto com a troca da batida 3)"
+    }
+  ],
+  "riscos": [
+    "Com 70 palavras, uma gravação mais lenta passa de 30 s",
+    "Sem o botão 'Link na bio' na tela, o CTA perde o destino",
+    "Argumento mais forte contra o meu veredito: em torcida pequena, quem lê o QR é a própria diretoria, e 'sai da porta' pode soar como promessa maior que a realidade dela"
+  ],
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

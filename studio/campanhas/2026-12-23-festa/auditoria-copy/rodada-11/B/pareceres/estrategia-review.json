@@ -1,0 +1,73 @@
+{
+  "avaliador": "estrategia-review",
+  "veredito": "APROVA",
+  "evidencias_usadas": [
+    "auditoria-copy/rodada-11/pacote.md",
+    "auditoria-copy/rodada-11/roteiros.md",
+    "01-briefing.md",
+    "auditoria/rubrica-copy.md",
+    "auditoria/rubrica.md",
+    "marca/marca.md",
+    "conhecimento/publico.md",
+    "conhecimento/verdade-do-produto.md",
+    "docs/jurisprudencia-do-dono.md",
+    "campanhas/2026-12-20-socios/03-copy.md",
+    "campanhas/2026-12-21-socio-em-dia/03-copy.md",
+    "campanhas/2026-12-21-caravana/03-copy.md"
+  ],
+  "notas": { "objetivo": 9.4, "argumento": 9.3, "promessa": 9.3, "cta": 9.2 },
+  "justificativa": {
+    "objetivo": {
+      "natureza": "hipotese",
+      "texto": "Diz quase com as palavras do briefing o que a diretoria precisa entender: a festa se vende e se confere pelo sistema e ela sai da porta. Público certo, tipo F com D coerente.",
+      "por_que_nao_e_10": "Se a dor pessoal converte mais que a dor de controle é hipótese do briefing; só o post publicado responde.",
+      "metrica_que_confirma": "cadastros de torcida em 7 dias e toques na bio sobre o alcance (meta de 1%)"
+    },
+    "argumento": {
+      "natureza": "execucao",
+      "texto": "A porta abre o problema no gancho, o escalado assume a porta na prova 2 e a diretoria sai dela na virada. Cada batida prepara a seguinte.",
+      "por_que_nao_e_10": "'Libera o QR' aparece sem dizer que o QR é do ingresso; quem nunca vendeu com QR liga os pontos só na frase seguinte."
+    },
+    "promessa": {
+      "natureza": "hipotese",
+      "texto": "Concreta, visual e curta: sai da porta e curte a festa. Verdadeira porque a frase anterior diz que outra pessoa lê o QR.",
+      "por_que_nao_e_10": "Em torcida pequena, o escalado pode ser alguém da própria diretoria; a promessa depende de a imagem mostrar outra pessoa no leitor.",
+      "metrica_que_confirma": "retenção média (meta de 50%) e permanência no trecho da virada"
+    },
+    "cta": {
+      "natureza": "hipotese",
+      "texto": "Um passo, com motivo de momento que não envelhece ('antes da próxima festa') e garantia verdadeira.",
+      "por_que_nao_e_10": "O caminho (link na bio) está só no botão da tela; quem ouve sem olhar não sabe onde tocar.",
+      "metrica_que_confirma": "toques no link da bio e cadastros iniciados em /cadastro no período"
+    }
+  },
+  "pontos_fortes": [
+    "A virada desfaz a cena do gancho: a mesma porta, agora sem a diretoria.",
+    "'Quem você escalar lê o QR na porta' é honesto: alguém continua na entrada.",
+    "'Antes da próxima festa' serve para qualquer torcida e qualquer mês, então a peça rende por mais tempo."
+  ],
+  "problemas": [
+    {
+      "descricao": "'Libera o QR' não diz de que é o QR.",
+      "gravidade": "baixa",
+      "criterio": "argumento",
+      "evidencia": "batida 3: 'Agora o sistema vende o ingresso, confere o Pix e libera o QR.'",
+      "correcao": "'Agora o sistema vende, confere o Pix e libera o ingresso com QR.' (13 palavras, total continua 70)"
+    },
+    {
+      "descricao": "O caminho do CTA depende só do botão.",
+      "gravidade": "baixa",
+      "criterio": "cta",
+      "evidencia": "batida 6: botão 'Link na bio' fora da voz",
+      "correcao": "Manter a voz (incluir o caminho passaria de 70 palavras); o botão 'Link na bio' entra junto com 'Cadastre sua torcida' e fica até o fim"
+    }
+  ],
+  "riscos": [
+    "70 palavras está no limite do dono; um take lento encosta nos 30 s.",
+    "Se a gravação mostrar alguém da diretoria lendo QR, a imagem desmente a virada.",
+    "Funil fora da peça: o cadastro exige vídeo de verificação na sede e aprovação, onde parte dos interessados pode parar."
+  ],
+  "argumento_contra_o_proprio_veredito": "A diretoria que decide pode se importar mais com dinheiro e controle do que com curtir a festa; nesse caso a peça gera identificação e poucos cadastros, e uma peça sobre o caixa da festa faria mais pelo mesmo custo.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

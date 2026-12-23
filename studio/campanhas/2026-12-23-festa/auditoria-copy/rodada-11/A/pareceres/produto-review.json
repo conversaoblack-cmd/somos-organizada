@@ -1,0 +1,93 @@
+{
+  "avaliador": "produto-review",
+  "veredito": "APROVA",
+  "evidencias_usadas": [
+    "auditoria-copy/rodada-11/pacote.md",
+    "auditoria-copy/rodada-11/roteiros.md",
+    "01-briefing.md",
+    "auditoria/rubrica.md",
+    "auditoria/rubrica-copy.md",
+    "marca/marca.md",
+    "conhecimento/publico.md",
+    "conhecimento/verdade-do-produto.md",
+    "docs/jurisprudencia-do-dono.md",
+    "campanhas/2026-12-20-socios/03-copy.md",
+    "campanhas/2026-12-21-socio-em-dia/03-copy.md",
+    "functions/src/api/ingressos.ts:90-510",
+    "functions/src/dominio/processamento.ts:65-153",
+    "functions/src/api/webhook.ts:72-99",
+    "functions/src/api/saas.ts:271-313",
+    "web/src/modulos/admin/PortariaEquipe.tsx",
+    "web/src/modulos/portaria/Portaria.tsx",
+    "web/src/modulos/publico/PaginaPedido.tsx",
+    "busca por 'festa' em web/src (admin/tours.ts:34, admin/Eventos.tsx:233)",
+    "busca por 'paga depois' em web/src (landing/Landing.tsx:184,604; admin/Publicar.tsx:98)"
+  ],
+  "notas": {
+    "promessa": 9.1,
+    "clareza": 9.2,
+    "fidelidade": 9.4,
+    "cta": 9.1
+  },
+  "justificativa": {
+    "promessa": {
+      "natureza": "hipotese",
+      "texto": "A diretoria aproveitar a própria festa é desejável e cabe numa frase, e as duas provas anteriores a sustentam.",
+      "por_que_nao_e_10": "'Também curte' não diz o que mudou para ela: nem a porta nem o comprovante do gancho voltam. Vira um desejo, sem a parte que o produto entrega.",
+      "metrica_que_confirma": "retenção média e cadastros de torcida em 7 dias"
+    },
+    "clareza": {
+      "natureza": "execucao",
+      "texto": "Uma ideia por frase, sem jargão, ordem igual à do produto: venda, confirmação do Pix, ingresso, leitura, baixa única. 'QR do ingresso' diz exatamente qual QR se lê.",
+      "por_que_nao_e_10": "'O sistema vende' fica sem objeto (vende o quê?) e 'libera o ingresso' pode ser ouvido como liberar a entrada, que é outra etapa: na portaria a tela diz 'Liberado'. 'Também', sozinho no mudo, pede o contexto anterior."
+    },
+    "fidelidade": {
+      "natureza": "execucao",
+      "texto": "Todas as frases conferem no código. Pix confirmado na Pagar.me com valor integral antes de emitir (processamento.ts:87); ingresso criado válido e com QR só depois do pagamento (processamento.ts:109-130); porteiro convidado só vê o leitor (PortariaEquipe.tsx:59); baixa única em transação, inclusive com dois leitores (ingressos.ts:480-509); cobrança nasce ao publicar e a 1ª fatura vence em 7 dias (saas.ts:271-302).",
+      "por_que_nao_e_10": "'Na próxima festa sua diretoria também curte' é um resultado com data, que depende de a torcida estar aprovada e publicada e de escalar alguém de fora da diretoria. É uma promessa leve, não uma falsidade."
+    },
+    "cta": {
+      "natureza": "hipotese",
+      "texto": "Um passo, com o caminho dito na voz e na tela, e garantia verdadeira.",
+      "por_que_nao_e_10": "Falta motivo para fazer agora: 'no link da bio' informa onde, mas nada liga o cadastro à próxima festa.",
+      "metrica_que_confirma": "toques no link da bio (>= 1% do alcance) e cadastros em 7 dias"
+    }
+  },
+  "pontos_fortes": [
+    "Nenhuma frase cita recurso não comunicável: sem portaria sem internet, sem preço, sem limite de plano, sem fim da fila.",
+    "'Quem você escalar lê o QR do ingresso' deixa claro que alguém fica na porta e qual QR é lido.",
+    "O caminho do cadastro é dito na voz.",
+    "Não insinua golpe do torcedor nem desvio da diretoria: o defeito é da lista, não das pessoas."
+  ],
+  "problemas": [
+    {
+      "descricao": "'Também curte' não retoma nem a porta nem o comprovante: a virada não mostra o que o produto mudou.",
+      "gravidade": "baixa",
+      "criterio": "promessa",
+      "evidencia": "batida 5",
+      "correcao": "Trocar por 'Sua diretoria curte a festa sem precisar conferir comprovante.' (9 palavras; total 68)"
+    },
+    {
+      "descricao": "'Vende' sem objeto e 'libera o ingresso' próximo de liberar a entrada.",
+      "gravidade": "baixa",
+      "criterio": "clareza",
+      "evidencia": "batida 3; Portaria.tsx:293 usa 'Liberado' para a entrada",
+      "correcao": "Trocar por 'Agora o sistema vende o ingresso, confere o Pix e libera o QR.' (13 palavras; total 68 só com esta troca, 70 com a da virada)"
+    },
+    {
+      "descricao": "CTA sem motivo para agir agora.",
+      "gravidade": "baixa",
+      "criterio": "cta",
+      "evidencia": "batida 6",
+      "correcao": "Trocar 'Cadastre sua torcida no link da bio.' por 'Cadastre sua torcida no link da bio antes da próxima festa.' (11 palavras; total 70)"
+    }
+  ],
+  "riscos": [
+    "'Confere o Pix' vale só para a compra feita pela página da torcida. Pix solto na chave da diretoria não é conferido; a tela gravada deve mostrar a compra pela página.",
+    "Na tela da portaria, cada leitura consulta o servidor: não mostrar nem sugerir leitura sem internet.",
+    "As telas de compra e de leitura exibem preço de sócio e a etiqueta 'Sócio': recortar ou usar ingresso 'Público', porque a palavra não pode aparecer."
+  ],
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false,
+  "argumento_contra_o_proprio_veredito": "O gancho promete resolver a noite perdida na porta e a virada responde só 'também curte'. Um diretor cético pode concluir que a peça não explicou como ele sai de lá, e isso seria um problema médio, não baixo."
+}

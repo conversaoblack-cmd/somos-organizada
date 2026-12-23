@@ -525,3 +525,5 @@ embaixo, arquibancada de quadradinhos chamando atenção atrás, legenda): preci
 - A v8 ganha em argumento e fidelidade; a "surpresa" ganha em linguagem, gancho e extensão. A r10 testa três fusões.
 - r10 (três fusões): "perda direta" vence por 5 a 0. "Só a sua diretoria não curtiu" caiu porque soa "não gostou"; "conferiu trezentos
   comprovantes" caiu por afirmar número hipotético como fato. A r11 testa a vencedora contra a mesma com as trocas que a mesa pediu.
+- r11: a versão com as trocas vence por 5 a 0 (virada "sai da porta e curte a festa" em 1º para três cadeiras). A v9 aplica o que convergiu:
+  "Lista no grupo não confere o Pix" (duas cadeiras escreveram a mesma frase) e "libera o ingresso". Vai à r12 para nota na régua normal.

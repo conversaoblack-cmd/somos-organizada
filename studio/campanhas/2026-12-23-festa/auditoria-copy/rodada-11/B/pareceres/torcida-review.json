@@ -1,0 +1,73 @@
+{
+  "avaliador": "torcida-review",
+  "veredito": "APROVA",
+  "evidencias_usadas": [
+    "auditoria-copy/rodada-11/pacote.md",
+    "auditoria-copy/rodada-11/roteiros.md",
+    "01-briefing.md",
+    "auditoria/rubrica-copy.md",
+    "auditoria/rubrica.md",
+    "marca/marca.md",
+    "conhecimento/publico.md",
+    "conhecimento/verdade-do-produto.md",
+    "docs/jurisprudencia-do-dono.md",
+    "campanhas/2026-12-20-socios/03-copy.md",
+    "campanhas/2026-12-21-socio-em-dia/03-copy.md"
+  ],
+  "notas": { "objetivo": 9.3, "linguagem": 9.2, "fidelidade": 9.2 },
+  "justificativa": {
+    "objetivo": {
+      "natureza": "hipotese",
+      "texto": "A virada entrega o objetivo do briefing (a diretoria não passa a noite na porta) e responde ao gancho com a mesma imagem. 'Antes da próxima festa' dá um prazo do calendário da torcida.",
+      "por_que_nao_e_10": "A voz não diz onde cadastrar; o link da bio fica só no botão da tela.",
+      "metrica_que_confirma": "toques no link da bio (meta de 1% do alcance) e cadastros de torcida em 7 dias"
+    },
+    "linguagem": {
+      "natureza": "execucao",
+      "texto": "'Escalar', 'sai da porta' e 'curte a festa' são fala natural de quem organiza, sem caricatura; toda frase tem complemento.",
+      "por_que_nao_e_10": "A prova 1 lista três tarefas do sistema e soa a software; o torcedor não aparece. 'Porta' se repete em três batidas."
+    },
+    "fidelidade": {
+      "natureza": "execucao",
+      "texto": "Pix confirmado pelo sistema, QR, portaria por convite, entrada única e pagamento só depois de publicar têm prova no briefing. Sem clube, cântico, rival, bebida ou pirotecnia.",
+      "por_que_nao_e_10": "'Sai da porta' é absoluto: só vale se houver outra pessoa escalada. Em torcida pequena, quem lê o QR pode ser a própria diretoria."
+    }
+  },
+  "pontos_fortes": [
+    "Gancho e virada fecham o mesmo quadro: a diretoria presa na porta e depois dentro da festa.",
+    "A diretoria é protagonista que organiza, não problema a ser consertado.",
+    "Não insinua golpe do torcedor nem desvio da diretoria: quem falha é a lista.",
+    "A próxima festa é um prazo que a torcida reconhece."
+  ],
+  "problemas": [
+    {
+      "descricao": "'Sai da porta' promete mais do que o sistema garante e, logo depois de 'quem você escalar', pode soar como diretoria que deixa o serviço para outro e vai curtir.",
+      "gravidade": "baixa",
+      "criterio": "fidelidade",
+      "evidencia": "Roteiro B, batidas 4 e 5",
+      "correcao": "Trocar por 'Na próxima festa sua diretoria curte com a torcida.' (continua em 70 palavras)"
+    },
+    {
+      "descricao": "A ação não está na voz: o link da bio só aparece no botão.",
+      "gravidade": "baixa",
+      "criterio": "objetivo",
+      "evidencia": "Roteiro B, batida 6",
+      "correcao": "Trocar por 'Cadastre sua torcida no link da bio.' (continua em 70 palavras; evita repetir 'próxima festa' se a virada mudar)"
+    },
+    {
+      "descricao": "A prova 1 é uma lista de tarefas do sistema, sem gente da torcida na frase.",
+      "gravidade": "baixa",
+      "criterio": "linguagem",
+      "evidencia": "Roteiro B, batida 3",
+      "correcao": "Trocar por 'Agora o torcedor paga no Pix, o sistema confere e libera o ingresso.' (continua em 70 palavras)"
+    }
+  ],
+  "riscos": [
+    "Se a imagem mostrar a porta vazia na virada, a peça passa a dizer que não precisa de ninguém na entrada, o que o briefing proíbe.",
+    "'Sistema' também é gíria de arquibancada para polícia e Estado; o contexto resolve, mas a imagem não pode ser fria.",
+    "Na direção visual: nada de bebida como atrativo, sinalizador ou torcida real; pessoas filmadas exigem autorização de imagem."
+  ],
+  "argumento_contra_o_veredito": "Na cultura da torcida, diretoria que larga a porta para curtir pode pegar mal com quem ficou trabalhando; nesse caso a frase mais forte do roteiro vira a que mais afasta.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

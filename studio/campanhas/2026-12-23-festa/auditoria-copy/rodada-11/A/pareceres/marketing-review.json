@@ -1,0 +1,95 @@
+{
+  "avaliador": "marketing-review",
+  "veredito": "APROVA",
+  "evidencias_usadas": [
+    "auditoria-copy/rodada-11/pacote.md",
+    "auditoria-copy/rodada-11/roteiros.md",
+    "auditoria/rubrica-copy.md",
+    "auditoria/rubrica.md",
+    "campanhas/2026-12-23-festa/01-briefing.md",
+    "marca/marca.md",
+    "conhecimento/publico.md",
+    "conhecimento/verdade-do-produto.md",
+    "docs/jurisprudencia-do-dono.md",
+    "campanhas/2026-12-20-socios/03-copy.md",
+    "campanhas/2026-12-21-socio-em-dia/03-copy.md",
+    "campanhas/2026-12-21-caravana/03-copy.md"
+  ],
+  "notas": {
+    "objetivo": 9.1,
+    "gancho": 9.3,
+    "argumento": 9.1,
+    "promessa": 9.0,
+    "clareza": 9.2,
+    "extensao": 9.5,
+    "cta": 9.2
+  },
+  "justificativa": {
+    "objetivo": {
+      "natureza": "hipotese",
+      "texto": "Fala com a diretoria do começo ao fim e ataca a dor pessoal escolhida no briefing (perder a festa na porta).",
+      "por_que_nao_e_10": "O objetivo é a diretoria entender que não passa a noite na porta, e a virada não diz isso: 'também curte' deixa a saída da porta por conta de quem assiste.",
+      "metrica_que_confirma": "cadastros de torcida em 7 dias e toques no link da bio (meta do briefing: 1% do alcance)"
+    },
+    "gancho": {
+      "natureza": "hipotese",
+      "texto": "'Sua diretoria perde a festa' entrega dono e perda em cerca de 2 s. O destaque da tela em 'perde' marca a mesma dor que a voz.",
+      "por_que_nao_e_10": "A causa ('conferindo comprovante na porta') só fecha no fim de uma frase de 11 palavras, e não há número. O resto depende da retenção real.",
+      "metrica_que_confirma": "taxa de pulo e retenção nos 3 s (meta: 60%)"
+    },
+    "argumento": {
+      "natureza": "execucao",
+      "texto": "Dor, objeção, sistema que vende e confere, leitura do QR, uso único: ordem lógica e sem batida sobrando.",
+      "por_que_nao_e_10": "A porta do gancho some das provas e da virada, então a conclusão não responde com as mesmas palavras. O gancho fala de comprovante e a objeção fala de lista, sem ligação dita."
+    },
+    "promessa": {
+      "natureza": "execucao",
+      "texto": "Desejo verdadeiro (tempo e festa para quem organiza), do tamanho do produto e sem exagero.",
+      "por_que_nao_e_10": "'Também curte' é a versão mais fraca da promessa: não diz do que a diretoria se livra."
+    },
+    "clareza": {
+      "natureza": "execucao",
+      "texto": "Ingresso, QR do ingresso, cada ingresso: a cadeia de termos é a mais limpa dos dois roteiros e se segue no mudo.",
+      "por_que_nao_e_10": "'Também curte' pede completar com quem já curte (a torcida), que a frase não cita."
+    },
+    "extensao": {
+      "natureza": "execucao",
+      "texto": "66 palavras, conferidas uma a uma (11+7+11+14+7+16). Pela referência de 69 palavras em 29,2 s, fica perto de 28 s, com folga para pausa.",
+      "por_que_nao_e_10": "O tempo real depende da gravação."
+    },
+    "cta": {
+      "natureza": "hipotese",
+      "texto": "Um passo, o destino dito na voz e na tela ('no link da bio') e garantia verdadeira com sujeito claro.",
+      "por_que_nao_e_10": "O pedido não dá motivo para agir agora; o prazo fica só na virada.",
+      "metrica_que_confirma": "cliques no link da bio e cadastros de torcida no período"
+    }
+  },
+  "pontos_fortes": [
+    "Destaque da tela do gancho em 'perde', a palavra que carrega a dor",
+    "CTA diz na voz onde tocar",
+    "Quatro palavras a menos, com folga real para as pausas",
+    "Não insinua golpe do torcedor nem desvio da diretoria: a falha é da lista"
+  ],
+  "problemas": [
+    {
+      "descricao": "A virada não responde ao gancho: não fala da porta nem do comprovante, e 'também' depende de um complemento que não é dito.",
+      "gravidade": "baixa",
+      "criterio": "promessa",
+      "evidencia": "batida 5",
+      "correcao": "Trocar por 'Sua diretoria sai da porta e curte a festa.' (9 palavras; total 68)"
+    },
+    {
+      "descricao": "CTA sem motivo para agir agora.",
+      "gravidade": "baixa",
+      "criterio": "cta",
+      "evidencia": "batida 6",
+      "correcao": "'Cadastre sua torcida na bio antes da próxima festa.' (9 palavras; total 68)"
+    }
+  ],
+  "riscos": [
+    "A virada morna pode passar sem ser lembrada nem compartilhada",
+    "Argumento mais forte contra o meu veredito: a peça passa por explicação de venda de ingresso, e a promessa pessoal só aparece no gancho"
+  ],
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}
