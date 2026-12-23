@@ -1,0 +1,134 @@
+{
+  "avaliador": "estrategia-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "A batida da porta precisa dizer quem fica no lugar da diretoria (o porteiro lê o QR) e ficar colada na virada; o dinheiro passa para logo depois da compra. 'Ninguém confere comprovante' ganha 'mais'.",
+  "evidencias_usadas": [
+    "campanhas/2026-12-23-festa/auditoria-copy/rodada-1/pacote.md",
+    "campanhas/2026-12-23-festa/01-briefing.md",
+    "campanhas/2026-12-23-festa/03-copy.md",
+    "campanhas/2026-12-23-festa/contagem.txt",
+    "auditoria/rubrica.md",
+    "auditoria/rubrica-copy.md",
+    "auditoria/criterios-copy.json",
+    "marca/marca.md",
+    "conhecimento/publico.md",
+    "conhecimento/verdade-do-produto.md",
+    "docs/jurisprudencia-do-dono.md",
+    "docs/decisoes.md (a partir da linha 300)",
+    "campanhas/2026-12-20-socios/03-copy.md",
+    "campanhas/2026-12-21-socio-em-dia/03-copy.md",
+    "campanhas/2026-12-21-caravana/03-copy.md",
+    "../web/src/modulos/publico/PaginaPedido.tsx (80-359)",
+    "../web/src/modulos/admin/PortariaEquipe.tsx",
+    "../web/src/modulos/portaria/Portaria.tsx (busca por trechos)",
+    "../web/src/modulos/inicio/Cadastro.tsx (busca por trechos)",
+    "../web/src/landing/Landing.tsx (busca por trechos)",
+    "../functions/src/api/ingressos.ts (165-510)",
+    "../functions/src/api/saas.ts"
+  ],
+  "notas": {
+    "objetivo": 8.8,
+    "argumento": 8.4,
+    "promessa": 8.7,
+    "cta": 9.0
+  },
+  "justificativa": {
+    "objetivo": {
+      "natureza": "hipotese",
+      "texto": "Fala com quem organiza a festa, nomeia o jeito de hoje sem culpar ninguém e pede uma ação só, o cadastro. A pauta é a certa: foi pedida pelo dono, sai do tema da mensalidade, não depende de jogo e abre a porta para a torcida que só quer vender evento (publicarSite aceita só o módulo Eventos).",
+      "por_que_nao_e_10": "O objetivo do briefing é a diretoria entender que 'não passa a noite na porta', e a copy não mostra quem fica lá. Além disso, a hipótese do briefing se compara com a Caravana, que nunca foi publicada, então não dá para confirmar nem derrubar. Para 9,5: 'O porteiro lê o QR, e cada ingresso entra uma vez só.' imediatamente antes da virada.",
+      "metrica_que_confirma": "Toques no link da bio ≥ 1% do alcance e cadastros de torcida em 7 dias, comparados com Sócio em dia. Confirmação mais forte: das torcidas cadastradas no período, quantas criam um evento e publicam em 30 dias. Muito alcance com poucos toques na bio derruba a nota (público de torcedor comum)."
+    },
+    "argumento": {
+      "natureza": "execucao",
+      "texto": "Objeção bem nomeada ('Pix e lista funcionam até a porta abrir') e provas verdadeiras no código: Pix confirmado na tela, uso único em transação, dinheiro na conta da torcida.",
+      "por_que_nao_e_10": "Falta o elo entre a prova e a virada: 'entra uma vez só' prova controle, não prova que a diretoria saiu da porta. A batida do dinheiro ainda fica entre a porta e a virada e corta o raciocínio. Para 9,5, nesta ordem: 'O torcedor compra pelo celular e o Pix se confirma sozinho. O dinheiro cai na conta da torcida. O porteiro lê o QR, e cada ingresso entra uma vez só. Ninguém mais confere comprovante.'",
+      "metrica_que_confirma": "Retenção média ≥ 50%, sem queda na batida do dinheiro."
+    },
+    "promessa": {
+      "natureza": "hipotese",
+      "texto": "'A diretoria também curte a festa' é desejo, não recurso, cabe numa frase e nenhuma peça da série usou. É o maior trunfo da copy.",
+      "por_que_nao_e_10": "Sem dizer quem lê o QR, a promessa parece maior que o produto, porque alguém continua na entrada. E 'Ninguém confere comprovante', lida sozinha no mudo, pode soar como descuido (ninguém está conferindo). Para 9,5: 'Ninguém mais confere comprovante. A diretoria também curte a festa.', com o porteiro na batida anterior.",
+      "metrica_que_confirma": "Compartilhamentos e salvamentos por alcance (diretor mandando para diretor) e retenção até a virada."
+    },
+    "cta": {
+      "natureza": "hipotese",
+      "texto": "Um passo, garantia verdadeira (a assinatura nasce ao publicar, saas.ts), prazo ligado ao assunto e 'Link na bio' na tela.",
+      "por_que_nao_e_10": "Nesta peça, 'quando estiver no ar' vem logo depois de 'próxima festa' e fica sem sujeito: o que fica no ar, a festa? Para 9,5: 'Cadastre sua torcida antes da próxima festa. Você só paga quando a torcida estiver no ar.'",
+      "metrica_que_confirma": "Toques no link da bio e a proporção deles que termina o cadastro."
+    }
+  },
+  "pontos_fortes": [
+    "Pauta certa para o momento: pedida pelo dono, não cita mensalidade, não depende de rodada e apresenta o módulo de eventos, que as duas peças publicadas não venderam.",
+    "Atrai um cliente novo: a torcida que não tem programa de associação, mas faz festa, e pode publicar só com o módulo Eventos.",
+    "A virada promete tempo e prazer à diretoria, não um recurso.",
+    "A objeção dá razão a quem usa Pix e lista antes de mostrar onde quebra.",
+    "As telas do Pix confirmado e da portaria podem ser reaproveitadas na Caravana, o que divide o custo de gravação."
+  ],
+  "problemas": [
+    {
+      "descricao": "A copy tira a diretoria da porta sem dizer quem fica no lugar dela. O diretor responde: 'mas alguém tem que ficar lá'. A resposta existe no produto (porteiro convidado que lê o QR no celular), mas só aparece no post.",
+      "gravidade": "media",
+      "criterio": "argumento",
+      "evidencia": "Batidas 4 e 6 de 03-copy.md; PortariaEquipe.tsx:59-61",
+      "correcao": "Batida da porta: 'O porteiro lê o QR, e cada ingresso entra uma vez só.' (12 palavras). Tela: 'O **porteiro** lê o QR · e cada ingresso entra uma vez só.'"
+    },
+    {
+      "descricao": "O dinheiro interrompe a história entre a porta e a virada. A ordem também não é a real: o dinheiro entra na compra, não depois da porta.",
+      "gravidade": "media",
+      "criterio": "argumento",
+      "evidencia": "Batida 5, entre as batidas 4 e 6; 'Provas na ordem da noite: compra → porta → dinheiro'",
+      "correcao": "Mover para logo depois da compra e encurtar: 'O dinheiro cai na conta da torcida.' (7 palavras). Ordem: compra, dinheiro, porta, virada."
+    },
+    {
+      "descricao": "'Ninguém confere comprovante.' lida sozinha pode ser entendida como falha de controle, o contrário da promessa. Fere a regra de cada frase se entender sozinha.",
+      "gravidade": "media",
+      "criterio": "promessa",
+      "evidencia": "Batida 6, 1ª frase",
+      "correcao": "'Ninguém mais confere comprovante. A diretoria também curte a festa.' (10 palavras)"
+    },
+    {
+      "descricao": "A hipótese do briefing (dor pessoal converte mais que dor de controle) usa como comparação a Caravana, que está guardada e não tem número nenhum. O post publicado não vai ensinar nada.",
+      "gravidade": "baixa",
+      "criterio": "objetivo",
+      "evidencia": "01-briefing.md, 'Hipótese (1)'",
+      "correcao": "Reescrever: 'A dor pessoal (você na porta) traz mais toques na bio por alcance que Sócio em dia, publicada antes.' Registrar os números das duas publicadas antes de lançar esta."
+    },
+    {
+      "descricao": "'Você só paga quando estiver no ar' fica sem sujeito logo depois de 'próxima festa'.",
+      "gravidade": "baixa",
+      "criterio": "cta",
+      "evidencia": "Batida 7",
+      "correcao": "'Você só paga quando a torcida estiver no ar.' (+2 palavras). Se passar do limite ou o dono quiser manter a frase da série na voz, usar o sujeito só na tela."
+    },
+    {
+      "descricao": "Festa é ocasional e a plataforma cobra por mês. O post não diz que o custo é uma mensalidade fixa nem que ela serve para mais do que uma festa; o diretor descobre depois do clique.",
+      "gravidade": "baixa",
+      "criterio": "objetivo",
+      "evidencia": "Texto do post, 3º e 4º parágrafos; saas.ts:12",
+      "correcao": "No post: 'A mesma estrutura vende a festa, a feijoada e a próxima caravana. Mensalidade fixa, e você só paga quando estiver no ar.'"
+    }
+  ],
+  "riscos": [
+    "Semelhança com a Caravana guardada: 'funciona até a porta', compra pelo celular, 'uma vez só', dinheiro na conta e o mesmo CTA. Publicar a Festa gasta esse argumento; a Caravana terá de voltar reescrita em torno de lotação e conta que fecha.",
+    "Data: publicar entre 24/12 e a virada do ano pega diretoria dispersa e aprovação mais lenta (normalmente até 1 dia útil, mais o vídeo gravado na sede). Melhor nos primeiros dias úteis de janeiro.",
+    "O funil trava fora da peça: vídeo de verificação na sede, conta de recebimento e escudo antes de publicar. Quem tem festa em poucos dias pode não conseguir a tempo.",
+    "A cena de festa pode atrair torcedor comum, que não cadastra torcida. 'Sua torcida' e 'diretoria' seguram parte disso.",
+    "Custo: Sócio em dia consumiu dez rodadas visuais. Sem reaproveitar telas e cenário, a Festa custa mais do que uma terceira peça sem números das anteriores justifica.",
+    "Não encontrei os números das peças publicadas no material aberto: a previsão de objetivo e CTA segue sem base de comparação."
+  ],
+  "pauta": {
+    "e_a_certa_agora": true,
+    "motivo": "Atende ao pedido do dono, cabe na pausa do calendário e apresenta o módulo de eventos a quem ainda não viu.",
+    "alternativa_pelo_mesmo_custo": "Nenhuma melhor para esta vez. Como quarta peça, 'do cadastro à primeira venda em 4 passos', com o modo demonstração, atacaria o trecho do funil entre o cadastro e a publicação, que é onde a receita começa.",
+    "verba_paga": "Não. Só Reels orgânico."
+  },
+  "narracao_sugerida": {
+    "texto": "Festa da sua torcida, e você na porta conferindo comprovante. Pix e lista funcionam até a porta abrir. O torcedor compra pelo celular e o Pix se confirma sozinho. O dinheiro cai na conta da torcida. O porteiro lê o QR, e cada ingresso entra uma vez só. Ninguém mais confere comprovante. A diretoria também curte a festa. Cadastre sua torcida antes da próxima festa. Você só paga quando estiver no ar.",
+    "palavras": 72,
+    "contagem": "10 + 8 + 11 + 7 + 12 + 10 + 14, contada à mão; conferir com o script"
+  },
+  "argumento_contra_o_proprio_veredito": "A condição pode ser zelo demais. No Reels, 'você na porta' contra 'a diretoria também curte a festa' já faz o trabalho emocional, e a tela do porteiro lendo o QR mostraria quem ficou na entrada sem gastar voz. Pelo outro lado, dava para ser mais duro: sem números das duas peças publicadas, uma terceira peça do mesmo formato, com argumento quase igual ao da Caravana, é produzir sem aprender.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

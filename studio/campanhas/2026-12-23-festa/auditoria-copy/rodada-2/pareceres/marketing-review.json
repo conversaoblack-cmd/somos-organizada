@@ -1,0 +1,129 @@
+{
+  "avaliador": "marketing-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Marcar a troca do jeito antigo para o novo na batida 3, juntando 3 e 4: \"Agora o torcedor paga no Pix direto na conta da torcida. O ingresso sai sozinho.\"",
+  "evidencias_usadas": [
+    "studio/campanhas/2026-12-23-festa/auditoria-copy/rodada-2/pacote.md",
+    "studio/auditoria/rubrica-copy.md",
+    "studio/auditoria/rubrica.md",
+    "studio/campanhas/2026-12-23-festa/01-briefing.md",
+    "studio/campanhas/2026-12-23-festa/03-copy.md",
+    "studio/campanhas/2026-12-23-festa/contagem.txt",
+    "studio/marca/marca.md",
+    "studio/conhecimento/publico.md",
+    "studio/conhecimento/verdade-do-produto.md",
+    "studio/docs/jurisprudencia-do-dono.md",
+    "studio/campanhas/2026-12-20-socios/03-copy.md",
+    "studio/campanhas/2026-12-21-socio-em-dia/03-copy.md",
+    "studio/campanhas/2026-12-21-caravana/03-copy.md",
+    "web/src/modulos/publico/PaginaPedido.tsx",
+    "web/src/modulos/portaria/Portaria.tsx (linhas 270-669)",
+    "web/src/modulos/admin/PortariaEquipe.tsx",
+    "functions/src/api/ingressos.ts (linhas 150-510)",
+    "functions/src/api/saas.ts (busca por termos)",
+    "web/src/landing/Landing.tsx (busca por termos)",
+    "web/src/modulos/publico/CheckoutIngresso.tsx (busca por termos)"
+  ],
+  "notas": {
+    "objetivo": 9.2,
+    "gancho": 9.0,
+    "argumento": 9.0,
+    "promessa": 9.2,
+    "clareza": 8.8,
+    "extensao": 9.0,
+    "cta": 9.1
+  },
+  "justificativa": {
+    "objetivo": {
+      "natureza": "hipotese",
+      "texto": "Vende o desejo (a diretoria curtir a festa que fez), não a ferramenta, e ataca a objeção do briefing sem culpar ninguém.",
+      "por_que_nao_e_10": "Quem organiza não é nomeado: 'você' também serve para o torcedor comum. Para 9,5: 'Você perdeu a festa que organizou: ficou na porta conferindo comprovante.'",
+      "metrica_que_confirma": "cadastros de torcida em 7 dias e toques no link da bio (meta do briefing: 1% do alcance)"
+    },
+    "gancho": {
+      "natureza": "hipotese",
+      "texto": "A perda chega na segunda palavra e a cena do comprovante é reconhecível. Voz e tela dizem o mesmo.",
+      "por_que_nao_e_10": "Afirma um fato que pode não ser verdade para quem assiste, e a primeira entrada de tela, sozinha ('Você perdeu a festa da torcida'), parece recado para quem faltou. Afasta em parte quem não ficou na porta. Para 9,5: 'Você perdeu a festa que organizou: ficou na porta conferindo comprovante.'",
+      "metrica_que_confirma": "taxa de pulo e retenção nos 3 s (meta do briefing: 60%)"
+    },
+    "argumento": {
+      "natureza": "execucao",
+      "texto": "Objeção nomeada, prova da venda, prova da entrada e virada que responde ao gancho com as mesmas palavras.",
+      "por_que_nao_e_10": "O dinheiro (batida 4) separa o ingresso do porteiro que lê o ingresso, e não ajuda a provar que a diretoria sai da porta. Para 9,5: 'Agora o torcedor paga no Pix direto na conta da torcida. O ingresso sai sozinho. O porteiro lê o QR, e cada ingresso entra uma vez só.'"
+    },
+    "promessa": {
+      "natureza": "execucao",
+      "texto": "'Você também curte a festa' é desejável, cabe numa frase e é sustentada pelo Pix confirmado sozinho e pelo leitor do porteiro. Não promete fim da fila nem porta sem ninguém.",
+      "por_que_nao_e_10": "Depende de a torcida ter outra pessoa para a portaria, e a voz não diz que é a diretoria quem escolhe essa pessoa. Para 9,5: 'O porteiro que você convidar lê o QR, e cada ingresso entra uma vez só.' (+3 palavras; só cabe com a junção das batidas 3 e 4)"
+    },
+    "clareza": {
+      "natureza": "execucao",
+      "texto": "Frases curtas, com sujeito, entendidas sem depender de pontuação. 'O ingresso sai sozinho' se entende no mudo como emissão automática, porque vem depois de 'paga no Pix'.",
+      "por_que_nao_e_10": "Nada marca a passagem do jeito antigo para o novo. No mudo, 'O torcedor paga no Pix' logo depois da lista no grupo ainda descreve o que a torcida já faz hoje. Para 9,5: 'Agora o torcedor paga no Pix direto na conta da torcida. O ingresso sai sozinho.'"
+    },
+    "extensao": {
+      "natureza": "execucao",
+      "texto": "Recontei as 71 palavras e o total confere com contagem.txt. Está dentro do limite de cerca de 72.",
+      "por_que_nao_e_10": "São 28,4 a 30,9 s só de fala, sem as pausas; no ritmo mais calmo passa de 30 s. Para 9,5: juntar as batidas 3 e 4 em 'Agora o torcedor paga no Pix direto na conta da torcida. O ingresso sai sozinho.' (15 palavras no lugar de 17, total 69)."
+    },
+    "cta": {
+      "natureza": "hipotese",
+      "texto": "Um passo, prazo do assunto e garantia verdadeira: a cobrança só começa ao publicar (saas.ts). 'Link na bio' está na tela e o post traz o endereço de cadastro certo.",
+      "por_que_nao_e_10": "A voz não diz onde cadastrar. Para 9,5: 'Cadastre sua torcida no link da bio antes da próxima festa. Você só paga quando estiver no ar.' (+4 palavras; com a junção das batidas 3 e 4 o total vai a 73, então pede mais um corte)",
+      "metrica_que_confirma": "cliques no link da bio e cadastros de torcida no período"
+    }
+  },
+  "pontos_fortes": [
+    "Gancho e virada fecham o mesmo arco: perdeu a festa, curte a festa.",
+    "'Lista no grupo só funciona até a porta abrir' dá razão à diretoria e mostra onde quebra, sem apontar culpado.",
+    "O porteiro responde quem fica na porta e evita a promessa falsa de entrada sem ninguém.",
+    "Sem preço, sem 'lucro' e sem a palavra 'sócio' na voz, na tela e no post.",
+    "O post explica a taxa de 10% como o dono aprovou, e o comentário fixado puxa conversa sobre a mesma dor."
+  ],
+  "problemas": [
+    {
+      "descricao": "Falta a marca de virada entre o jeito antigo e o novo. O torcedor já paga no Pix hoje, então a primeira entrada de tela da batida 3 parece continuar descrevendo o problema.",
+      "gravidade": "media",
+      "criterio": "clareza",
+      "evidencia": "03-copy.md, batidas 2 e 3",
+      "correcao": "Voz: 'Agora o torcedor paga no Pix direto na conta da torcida. O ingresso sai sozinho.' Tela: 'Agora o torcedor paga no Pix · direto na conta da **torcida**. · O ingresso sai **sozinho**.' Substitui as batidas 3 e 4."
+    },
+    {
+      "descricao": "O gancho afirma que a pessoa perdeu a festa sem dizer que fala com quem organizou. Quem não ficou na porta, ou é só torcedor, pode achar que não é com ele.",
+      "gravidade": "baixa",
+      "criterio": "gancho",
+      "evidencia": "03-copy.md, batida 1 e o risco assumido em 'Por que cada escolha'",
+      "correcao": "Voz: 'Você perdeu a festa que organizou: ficou na porta conferindo comprovante.' (11 palavras). Tela: 'Você **perdeu** a festa que organizou · ficou na porta conferindo comprovante.'"
+    },
+    {
+      "descricao": "O dinheiro interrompe a sequência entre o ingresso que sai e o porteiro que lê o ingresso.",
+      "gravidade": "baixa",
+      "criterio": "argumento",
+      "evidencia": "03-copy.md, batida 4",
+      "correcao": "'Agora o torcedor paga no Pix direto na conta da torcida. O ingresso sai sozinho. O porteiro lê o QR, e cada ingresso entra uma vez só.'"
+    },
+    {
+      "descricao": "A fala ocupa de 28,4 a 30,9 s antes das pausas e pode passar de 30 s sem acelerar a voz.",
+      "gravidade": "baixa",
+      "criterio": "extensao",
+      "evidencia": "contagem.txt",
+      "correcao": "Com 'Agora o torcedor paga no Pix direto na conta da torcida. O ingresso sai sozinho.' o total cai para 69 palavras, ou 70 com o gancho novo."
+    },
+    {
+      "descricao": "O lugar do cadastro só aparece na tela; quem ouve sem olhar não sabe onde clicar.",
+      "gravidade": "baixa",
+      "criterio": "cta",
+      "evidencia": "03-copy.md, batida 7",
+      "correcao": "Manter 'Link na bio.' na tela durante toda a batida 7. Se sobrar tempo no take: 'Cadastre sua torcida no link da bio antes da próxima festa. Você só paga quando estiver no ar.'"
+    }
+  ],
+  "riscos": [
+    "A Caravana guardada usa 'O dinheiro cai na conta da torcida', 'entra uma vez só' e 'Funciona… até a porta do ônibus'. Quando ela sair, vai soar repetida e precisará de ajuste.",
+    "A página Portaria do painel mostra a palavra 'sócios' no passo 1 (PortariaEquipe.tsx:59). Se for gravada, a palavra aparece na tela mesmo com o módulo desligado, porque o texto é fixo.",
+    "Em torcida pequena, o porteiro pode ser alguém da própria diretoria, e o comentário 'continuo na porta' é provável.",
+    "'Antes da próxima festa' não promete prazo, mas o cadastro passa por aprovação e as vendas reais exigem a conta na Pagar.me; quem tem festa em poucos dias pode se frustrar."
+  ],
+  "argumento_contra_o_veredito": "A condição pode ser excesso de zelo. A Sócio em dia passou da dor para a prova sem 'Agora' e fechou com clareza 9,37, e a imagem do Pix confirmando na tela do sistema pode marcar a troca sozinha. Além disso, juntar as batidas 3 e 4 tira do dinheiro uma frase só dele, que é um argumento forte para a tesouraria.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

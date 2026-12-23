@@ -1,0 +1,8 @@
+1: 10 · Você perdeu a festa da torcida conferindo comprovante na porta.
+2: 9 · Lista no grupo só funciona até a porta abrir.
+3: 10 · O torcedor paga no Pix e o ingresso sai sozinho.
+4: 7 · O dinheiro cai na conta da torcida.
+5: 12 · O porteiro lê o QR, e cada ingresso entra uma vez só.
+6: 9 · Ninguém precisa conferir comprovante. Você também curte a festa.
+7: 14 · Cadastre sua torcida antes da próxima festa. Você só paga quando estiver no ar.
+TOTAL 71 palavras · 28.4-30.9 s de fala a 2,3-2,5 palavras/s

@@ -1,0 +1,98 @@
+{
+  "avaliador": "torcida-review",
+  "veredito": "APROVA",
+  "evidencias_usadas": [
+    "studio/campanhas/2026-12-23-festa/auditoria-copy/rodada-2/pacote.md",
+    "studio/auditoria/rubrica-copy.md",
+    "studio/auditoria/rubrica.md",
+    "studio/campanhas/2026-12-23-festa/01-briefing.md",
+    "studio/campanhas/2026-12-23-festa/03-copy.md",
+    "studio/campanhas/2026-12-23-festa/contagem.txt",
+    "studio/marca/marca.md",
+    "studio/conhecimento/publico.md",
+    "studio/conhecimento/verdade-do-produto.md",
+    "studio/docs/jurisprudencia-do-dono.md",
+    "studio/campanhas/2026-12-20-socios/03-copy.md",
+    "studio/campanhas/2026-12-21-socio-em-dia/03-copy.md",
+    "studio/campanhas/2026-12-21-caravana/03-copy.md",
+    "web/src/modulos/publico/PaginaPedido.tsx (linhas 1-418)",
+    "web/src/modulos/admin/PortariaEquipe.tsx",
+    "web/src/modulos/portaria/Portaria.tsx (linhas 288-377 e busca)",
+    "functions/src/api/ingressos.ts (linhas 150-510)",
+    "functions/src/dominio/split.ts (linhas 14-49)",
+    "functions/src/api/saas.ts (linhas 262-316)",
+    "functions/src/dominio/processamento.ts (só busca)",
+    "web/src/landing/Landing.tsx (só busca)",
+    "web/src/modulos/admin/Eventos.tsx e tours.ts (só busca)"
+  ],
+  "notas": {
+    "objetivo": 9.1,
+    "linguagem": 9.0,
+    "fidelidade": 9.3
+  },
+  "justificativa": {
+    "objetivo": {
+      "natureza": "hipotese",
+      "texto": "A objeção (Pix e lista no grupo funcionam) é nomeada sem culpar ninguém e respondida na ordem da noite: paga, cai na conta, entra. A torcida não é tratada como problema: o que falha é a lista, e quem organiza ganha a festa de volta. O 'porteiro' responde quem fica na porta.",
+      "por_que_nao_e_10": "O gancho afirma um fato sobre quem assiste ('Você perdeu a festa'). Presidente ou tesoureiro que não ficou na porta pode achar que não é com ele; a batida 2 (lista no grupo) recupera parte. Frase que levaria a 9,5: 'Quem faz a festa da torcida perde a festa conferindo comprovante.' (11 palavras, total 72). Ela inclui a diretoria inteira e reconhece quem trabalha, mas perde o 'você' que a virada retoma; por isso é opção, não condição.",
+      "metrica_que_confirma": "Retenção nos 3 s (o gancho afasta ou não quem não ficou na porta), toques no link da bio e cadastros de torcida em 7 dias."
+    },
+    "linguagem": {
+      "natureza": "execucao",
+      "texto": "Fala de quem já organizou festa: 'lista no grupo', 'até a porta abrir', 'curte a festa', 'na conta da torcida'. Sem gíria forçada, sem startup, sem banco, sem estereótipo, sem violência, bebida ou sinalizador. Frases curtas e faláveis.",
+      "por_que_nao_e_10": "Duas palavras destoam: 'o ingresso sai sozinho' tem leitura dupla no mudo ('sai' pode ser ir embora) e 'o porteiro' soa a condomínio, porque na torcida quem fica na entrada é gente da casa e o lugar se chama portaria. Levariam a 9,5: 'O torcedor paga no Pix e o ingresso chega sozinho.' e 'A portaria lê o QR, e cada ingresso entra uma vez só.'"
+    },
+    "fidelidade": {
+      "natureza": "execucao",
+      "texto": "Conferido no código: a tela do Pix atualiza sozinha e mostra 'Pagamento confirmado!' com os ingressos (PaginaPedido.tsx:71,278,335), então 'o ingresso sai sozinho' é verdade; leitura com baixa em transação e 'ja_usado' na segunda (ingressos.ts:480-509); porteiro convidado que só vê o leitor (PortariaEquipe.tsx:59); 1ª fatura só ao publicar, vencendo em 7 dias (saas.ts:271-301). Sem 'lucro', sem preço, sem clube ou torcida real, sem 'sócio' na voz, na tela e no post. Aviso de dados fictícios no post, não na tela.",
+      "por_que_nao_e_10": "'O dinheiro cai na conta da torcida' é a regra geral: em festa de subsede, o valor do ingresso vai para a conta da subsede (split.ts:24-43), o que só o post diz. E o post diz 'quando a festa é dela e a conta está ligada', dando a entender que sem a conta o dinheiro iria para a torcida; na verdade a venda nem abre (subsedePodeVender, split.ts:46). Levaria a 9,5 no post: 'O dinheiro cai direto na conta da torcida. Festa de subsede cai na conta da subsede.'"
+    }
+  },
+  "pontos_fortes": [
+    "'Lista no grupo só funciona até a porta abrir' é frase de quem já viveu a situação: aponta onde quebra sem culpar a diretoria nem insinuar golpe do torcedor.",
+    "A virada devolve a festa a quem organiza ('Você também curte a festa'); a diretoria é protagonista, não problema a ser consertado.",
+    "'Ninguém precisa conferir comprovante' não promete porta sem gente nem fim da fila, e o porteiro aparece antes.",
+    "Nenhum risco de cultura: sem rival, briga, sinalizador, bebida, cântico, clube ou torcida real.",
+    "71 palavras conferidas uma a uma; cabe na faixa do limite do dono (28,4 a 30,9 s), sem folga para acrescentar."
+  ],
+  "problemas": [
+    {
+      "descricao": "'O ingresso sai sozinho' é verdade, mas no mudo a segunda entrada ('e o ingresso sai sozinho') tem leitura dupla: 'sai' pode ser entendido como ir embora.",
+      "gravidade": "baixa",
+      "criterio": "linguagem",
+      "evidencia": "03-copy.md, batida 3; PaginaPedido.tsx:335",
+      "correcao": "Voz: 'O torcedor paga no Pix e o ingresso chega sozinho.' Tela: 'O torcedor paga no Pix · e o ingresso chega **sozinho**.' (10 palavras, mesma contagem)"
+    },
+    {
+      "descricao": "'O porteiro' é o nome do papel no sistema, mas na fala lembra condomínio ou segurança contratado. Na torcida, quem fica na entrada é gente da casa, e o lugar é 'a portaria'.",
+      "gravidade": "baixa",
+      "criterio": "linguagem",
+      "evidencia": "03-copy.md, batida 5; PortariaEquipe.tsx ('Equipe da portaria')",
+      "correcao": "Voz: 'A portaria lê o QR, e cada ingresso entra uma vez só.' Tela: 'A portaria lê o QR, · e cada ingresso entra **uma vez só**.' (12 palavras, mesma contagem). Se a mesa preferir uma pessoa explícita, manter 'O porteiro'."
+    },
+    {
+      "descricao": "O gancho afirma que quem assiste perdeu a festa; parte da diretoria que decide (presidente, tesouraria) pode não ter ficado na porta e não se reconhecer.",
+      "gravidade": "baixa",
+      "criterio": "objetivo",
+      "evidencia": "03-copy.md, batida 1 e 'Risco assumido'",
+      "correcao": "Opção: 'Quem faz a festa da torcida perde a festa conferindo comprovante.' (11 palavras, total 72). Só trocar se roteirista e marketing não perderem força no gancho."
+    },
+    {
+      "descricao": "O post sugere que, sem a conta da subsede ligada, o dinheiro da festa dela iria para a torcida. No produto, a venda da subsede não abre sem a conta ativa.",
+      "gravidade": "baixa",
+      "criterio": "fidelidade",
+      "evidencia": "03-copy.md, texto do post; functions/src/dominio/split.ts:46-49; functions/src/api/ingressos.ts:217-219",
+      "correcao": "Post: 'O dinheiro cai direto na conta da torcida. Festa de subsede cai na conta da subsede, que precisa estar ativa para vender.'"
+    }
+  ],
+  "riscos": [
+    "A tela 'Liberado' ocupa o quadro inteiro em verde (Portaria.tsx:293, bg-sucesso). É tela real e permitida, mas verde é a cor do rival de muitas torcidas: na direção visual, mostrar em recorte ou dentro do aparelho, por pouco tempo, nunca como fundo da frase.",
+    "'Festa' na arquibancada também é bandeirão, mosaico e sinalizador. A imagem do gancho deve mostrar festa de sede ou salão, sem pirotecnia nem bebida.",
+    "O comentário fixado ('quem ficou na porta?') pode atrair nome de torcida real, apelido de diretor ou provocação a rival: precisa de moderação.",
+    "As batidas 4 e 5 repetem quase as mesmas frases da Caravana guardada ('O dinheiro cai na conta da torcida', 'entra uma vez só'). Hoje não incomoda porque ela não foi ao ar; ao publicá-la, essas frases precisam mudar.",
+    "Se houver pessoas filmadas, é preciso autorização de imagem; trilha de torcida só com licença registrada em studio/audio/LICENCAS.md."
+  ],
+  "argumento_contra_o_proprio_veredito": "A peça pode só trocar a vítima: na torcida, quem fica na portaria também é companheiro e também perde a festa. Um diretor pode responder 'então agora quem perde é o porteiro', e a promessa 'Você também curte a festa' soaria como diretoria se livrando do trabalho. Se essa leitura aparecer nos comentários, o objetivo está superavaliado. Mantenho a aprovação porque ler QR é trabalho leve, a diretoria pode convidar mais de uma pessoa e a copy não promete porta sem ninguém.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

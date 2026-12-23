@@ -1,0 +1,132 @@
+{
+  "avaliador": "roteirista",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Trocar o gancho para a perda chegar no primeiro 1,5 s; trocar 'Ninguém confere comprovante.' por 'Ninguém precisa conferir comprovante.'; e pôr o QR na batida da porta, com o dinheiro antes dela.",
+  "evidencias_usadas": [
+    "studio/campanhas/2026-12-23-festa/auditoria-copy/rodada-1/pacote.md",
+    "studio/auditoria/rubrica-copy.md",
+    "studio/auditoria/criterios-copy.json",
+    "studio/auditoria/rubrica.md",
+    "studio/campanhas/2026-12-23-festa/01-briefing.md",
+    "studio/campanhas/2026-12-23-festa/03-copy.md",
+    "studio/campanhas/2026-12-23-festa/contagem.txt",
+    "studio/marca/marca.md",
+    "studio/conhecimento/publico.md",
+    "studio/conhecimento/verdade-do-produto.md",
+    "studio/docs/jurisprudencia-do-dono.md",
+    "studio/campanhas/2026-12-20-socios/03-copy.md",
+    "studio/campanhas/2026-12-21-socio-em-dia/03-copy.md",
+    "studio/campanhas/2026-12-21-caravana/03-copy.md",
+    "web/src/modulos/publico/PaginaPedido.tsx (busca: linhas 278, 335, 401)",
+    "web/src/modulos/portaria/Portaria.tsx (busca: linhas 293, 294, 341, 776)",
+    "functions/src/api/ingressos.ts:430-510",
+    "web/src/modulos/admin/PortariaEquipe.tsx:40-84",
+    "web/src/modulos/admin (busca por 'festa')"
+  ],
+  "notas": {
+    "gancho": 8.6,
+    "argumento": 8.7,
+    "clareza": 8.6,
+    "linguagem": 9.1,
+    "extensao": 9.3
+  },
+  "justificativa": {
+    "gancho": {
+      "natureza": "hipotese",
+      "texto": "Cena concreta, pessoal ('você na porta') e reconhecível por quem organiza festa. Voz e tela dizem o mesmo. O assunto e a autorrelevância ('sua torcida') chegam cedo.",
+      "por_que_nao_e_10": "A 2,4 palavras/s, o primeiro 1,5 s é só 'Festa da sua torcida': soa como convite de festa, sem perda. 'Porta' chega por volta de 3,3 s e 'comprovante' por volta de 4,2 s. É o mesmo defeito que travou a Sócio em dia nas rodadas 2 a 4 (primeiro 1,5 s neutro). A frase também não tem verbo principal: a perda (não aproveitar a festa) fica para o público deduzir. Frase que levaria a 9,5: 'Você perdeu a festa da torcida pra conferir comprovante na porta.'",
+      "metrica_que_confirma": "Taxa de pulo e retenção nos 3 s (meta do briefing: 60% ou mais). Se a queda se concentrar antes de 2 s, o início neutro é o culpado."
+    },
+    "argumento": {
+      "natureza": "execucao",
+      "texto": "A objeção é nomeada com respeito ('Pix e lista funcionam até a porta abrir') e as provas são reais. A virada retoma 'comprovante' e 'festa' do gancho.",
+      "por_que_nao_e_10": "1) O mecanismo da porta não é dito: a copy afirma que o ingresso entra uma vez só, mas não diz como; sem QR nem celular, a diretoria pode supor outra lista. 2) O dinheiro entra entre a porta e a virada e corta a linha 'porta, comprovante, curtir a festa'; o lugar dele é junto da compra. Sequência que levaria a 9,5: 'O torcedor compra pelo celular e o Pix se confirma sozinho.' / 'O dinheiro cai direto na conta da torcida.' / 'Na porta, o QR do ingresso vale uma vez só.' / 'Ninguém precisa conferir comprovante. A diretoria também curte a festa.'"
+    },
+    "clareza": {
+      "natureza": "execucao",
+      "texto": "Frases curtas, vocabulário simples e uma ideia por batida na maior parte. O fio (festa, porta, compra, entrada, festa) é seguível no mudo.",
+      "por_que_nao_e_10": "'Ninguém confere comprovante.' sozinha tem leitura contrária: parece desleixo ou denúncia, não alívio. Isso fere a regra do dono de cada frase se entender sozinha. 'O torcedor compra pelo celular' não diz o que ele compra. Frases que levariam a 9,5: 'Ninguém precisa conferir comprovante.' e, na tela, 'O torcedor compra o ingresso pelo celular'."
+    },
+    "linguagem": {
+      "natureza": "execucao",
+      "texto": "Falável, sem jargão, sem tom de banco e sem culpado. 'Até a porta abrir' e 'curte a festa' soam como gente da diretoria falando.",
+      "por_que_nao_e_10": "As batidas 3 e 5 têm som de texto de site, e 'porta' aparece em três das quatro primeiras batidas. Abrir com 'Você perdeu a festa da torcida pra conferir comprovante na porta.' põe fala de verdade no começo e levaria a 9,5."
+    },
+    "extensao": {
+      "natureza": "execucao",
+      "texto": "Recontei 68 palavras (10 + 8 + 11 + 8 + 8 + 9 + 14), igual ao contagem.txt. São 27,2 a 29,6 s de fala, sem acelerar. Nenhuma frase passa de 12 palavras.",
+      "por_que_nao_e_10": "São nove frases, e as pausas entre elas encostam o total em 30 s no ritmo mais lento. A versão que proponho soma 72, no limite. Para 9,5 com folga, a batida do dinheiro pode virar 'O dinheiro cai na conta da torcida.' (7 palavras, total de 71)."
+    }
+  },
+  "pontos_fortes": [
+    "'Pix e lista funcionam até a porta abrir.' é a melhor frase da peça: concorda com a objeção e mostra onde ela quebra, sem culpar ninguém.",
+    "A dor é pessoal (perder a própria festa), diferente da conta que não fecha da Caravana e da cobrança da Sócio em dia.",
+    "A virada paga o gancho com as mesmas palavras e termina em emoção, não em recurso.",
+    "'Entra uma vez só' é o que o servidor garante, em transação (ingressos.ts:438-509), sem prometer que print é barrado.",
+    "A palavra 'sócio' não aparece na voz, na tela nem no texto do post."
+  ],
+  "problemas": [
+    {
+      "descricao": "O primeiro 1,5 s do gancho é neutro e até positivo ('Festa da sua torcida'); a dor só chega depois de 3 s.",
+      "gravidade": "media",
+      "criterio": "gancho",
+      "evidencia": "Batida 1, voz e tela: 10 palavras; 'porta' é a 8ª e 'comprovante' a 10ª. Tempo estimado a 2,4 palavras/s, sem take gravado.",
+      "correcao": "Voz: 'Você perdeu a festa da torcida pra conferir comprovante na porta.' (11 palavras). Tela: 'Você **perdeu** a festa da torcida · pra conferir comprovante na porta.' A perda chega na 2ª palavra."
+    },
+    {
+      "descricao": "'Ninguém confere comprovante.' lida sozinha, no mudo, pode significar descontrole em vez de alívio.",
+      "gravidade": "media",
+      "criterio": "clareza",
+      "evidencia": "Batida 6, primeira frase de tela, separada da segunda por '·'. Regra do dono no pacote: cada frase se entende sozinha.",
+      "correcao": "Voz: 'Ninguém precisa conferir comprovante. A diretoria também curte a festa.' (10 palavras). Tela: 'Ninguém **precisa** conferir comprovante. · A diretoria também **curte** a festa.'"
+    },
+    {
+      "descricao": "A batida da porta não diz como a entrada é conferida; falta o QR, que é o que substitui a lista e o comprovante.",
+      "gravidade": "media",
+      "criterio": "argumento",
+      "evidencia": "Batida 4: 'Na porta, cada ingresso entra uma vez só.' O leitor por QR só aparece na coluna de prova e no post (PortariaEquipe.tsx:59-61).",
+      "correcao": "Voz: 'Na porta, o QR do ingresso vale uma vez só.' (10 palavras). Tela: 'Na porta, o QR do ingresso · vale **uma vez só**.'"
+    },
+    {
+      "descricao": "O dinheiro interrompe a passagem da porta para a virada.",
+      "gravidade": "baixa",
+      "criterio": "argumento",
+      "evidencia": "Ordem atual: batida 4 (porta), batida 5 (dinheiro), batida 6 (comprovante e festa).",
+      "correcao": "Trocar a ordem: 'O dinheiro cai direto na conta da torcida.' logo depois de 'o Pix se confirma sozinho.', e a porta por último, colada na virada."
+    },
+    {
+      "descricao": "'O torcedor compra pelo celular' não diz o que ele compra.",
+      "gravidade": "baixa",
+      "criterio": "clareza",
+      "evidencia": "Batida 3, voz e tela; a palavra 'ingresso' só aparece na batida 4.",
+      "correcao": "Só na tela, sem custo na voz: 'O torcedor compra o ingresso pelo celular · e o Pix se confirma **sozinho**.'"
+    },
+    {
+      "descricao": "A batida 2 repete a construção da Caravana guardada ('Funciona… até a porta do ônibus').",
+      "gravidade": "baixa",
+      "criterio": "linguagem",
+      "evidencia": "2026-12-21-caravana/03-copy.md, batida 2. A Caravana ainda não foi publicada.",
+      "correcao": "Manter aqui 'Pix e lista funcionam até a porta abrir.' e registrar na Caravana que a batida 2 dela precisa mudar antes de sair."
+    }
+  ],
+  "versao_sugerida": {
+    "palavras": 72,
+    "narracao": [
+      "Você perdeu a festa da torcida pra conferir comprovante na porta.",
+      "Pix e lista funcionam até a porta abrir.",
+      "O torcedor compra pelo celular e o Pix se confirma sozinho.",
+      "O dinheiro cai direto na conta da torcida.",
+      "Na porta, o QR do ingresso vale uma vez só.",
+      "Ninguém precisa conferir comprovante. A diretoria também curte a festa.",
+      "Cadastre sua torcida antes da próxima festa. Você só paga quando estiver no ar."
+    ]
+  },
+  "riscos": [
+    "'A diretoria também curte a festa' pode render comentário de que alguém ainda fica na porta. O post já responde (quem você convidar lê o QR); a imagem precisa mostrar o porteiro.",
+    "Quem não faz festa com ingresso pode não se reconhecer. O gancho pessoal ajuda, mas o recorte é menor que o da mensalidade.",
+    "A peça não traz um insight útil além do produto. O post poderia trazer um, por exemplo: combine antes quem fica na portaria e em que horário."
+  ],
+  "contra_o_meu_veredito": "O gancho atual pode funcionar melhor do que a nota diz: na tela, a frase inteira pode ser lida antes de a voz terminar, e o contraste entre 'festa' e 'você na porta' é a própria tensão. 'Você perdeu a festa' afirma algo que talvez não tenha acontecido com quem assiste e pode afastar quem não ficou na porta. E, no contexto, quase ninguém leria 'Ninguém confere comprovante' como desleixo.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

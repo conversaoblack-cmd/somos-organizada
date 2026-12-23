@@ -1,0 +1,125 @@
+{
+  "avaliador": "produto-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Trocar a batida 3 por uma frase que se entende sozinha no mudo ('O torcedor paga no Pix e recebe o ingresso na hora.') e corrigir a condição de gravação: desligar o módulo de sócios NÃO tira o preço de sócio da página do evento.",
+  "evidencias_usadas": [
+    "studio/campanhas/2026-12-23-festa/auditoria-copy/rodada-2/pacote.md",
+    "studio/campanhas/2026-12-23-festa/01-briefing.md",
+    "studio/campanhas/2026-12-23-festa/03-copy.md",
+    "studio/campanhas/2026-12-23-festa/contagem.txt",
+    "studio/campanhas/2026-12-20-socios/03-copy.md",
+    "studio/campanhas/2026-12-21-socio-em-dia/03-copy.md",
+    "studio/campanhas/2026-12-21-caravana/03-copy.md",
+    "studio/auditoria/rubrica.md",
+    "studio/auditoria/rubrica-copy.md",
+    "studio/auditoria/criterios-copy.json",
+    "studio/marca/marca.md",
+    "studio/conhecimento/publico.md",
+    "studio/conhecimento/verdade-do-produto.md",
+    "studio/docs/jurisprudencia-do-dono.md",
+    "web/src/modulos/publico/PaginaPedido.tsx",
+    "web/src/modulos/publico/PaginaEvento.tsx (linhas 95-299)",
+    "web/src/modulos/publico/CartaoEvento.tsx",
+    "web/src/modulos/publico/CheckoutIngresso.tsx",
+    "web/src/modulos/publico/Portao.tsx",
+    "web/src/modulos/portaria/Portaria.tsx",
+    "web/src/modulos/admin/PortariaEquipe.tsx",
+    "functions/src/api/ingressos.ts",
+    "functions/src/api/saas.ts",
+    "functions/src/api/recebedores.ts",
+    "functions/src/dominio/split.ts",
+    "functions/src/dominio/processamento.ts",
+    "buscas por trecho (sem abrir inteiro): web/src/landing/Landing.tsx, web/src/modulos/inicio/Cadastro.tsx, web/src/modulos/publico/Bilhete.tsx, web/src/modulos/admin/*.tsx, web/src/App.tsx, functions/src/email/avisos.ts"
+  ],
+  "notas": {
+    "clareza": 8.8,
+    "fidelidade": 9.2,
+    "promessa": 9.1,
+    "cta": 9.2
+  },
+  "justificativa": {
+    "clareza": {
+      "natureza": "execucao",
+      "texto": "Seis das sete batidas se entendem sozinhas por quem não é de tecnologia, e a ordem (paga, cai na conta, entra) é a ordem real do produto. A exceção é a batida 3, justamente a prova da venda: 'o ingresso sai sozinho' não diz para onde nem para quem, e 'sair' também quer dizer 'vender bem'. No mudo, a segunda entrada ('e o ingresso sai sozinho') pode virar 'o ingresso se vende sozinho'.",
+      "por_que_nao_e_10": "Batida 3 ambígua no mudo; na batida 5, a segunda entrada da tela começa com 'e' e depende da anterior. Com 'O torcedor paga no Pix e recebe o ingresso na hora.' e 'O porteiro lê o QR. Cada ingresso entra uma vez só.', vai a 9,5, com os mesmos 71 palavras."
+    },
+    "fidelidade": {
+      "natureza": "execucao",
+      "texto": "Toda frase da voz e da tela tem lastro no código. Pagamento confirmado emite o ingresso com QR sem ação da diretoria (processamento.ts:93-153; PaginaPedido.tsx:71,299-383). O dinheiro vai para a conta Pagar.me da torcida (split.ts:24-25). Cada ingresso dá baixa uma vez, em transação (ingressos.ts:480-509). O porteiro convidado só vê o leitor (PortariaEquipe.tsx:59-61). A cobrança só começa ao publicar (saas.ts:12,271-302). Sem 'lucro', sem preço, sem 'sócio', sem promessa de portaria sem internet.",
+      "por_que_nao_e_10": "Dois erros fora da voz. O post dá a entender que festa de subsede sem conta ligada cairia na conta da torcida, mas ela nem vende (ingressos.ts:216-219). E a condição de gravação 'módulo de sócios desligado (nenhum preço de sócio na tela)' é falsa (PaginaEvento.tsx:217-222; CartaoEvento.tsx:70-73). Frase do post que leva a 9,5: 'O dinheiro cai direto na conta da torcida. Quando a festa é de uma subsede, o valor do ingresso cai na conta da subsede, que precisa estar ativa para a venda abrir.'"
+    },
+    "promessa": {
+      "natureza": "hipotese",
+      "texto": "'Ninguém precisa conferir comprovante. Você também curte a festa.' é desejável, concreta e cabe no produto: o Pix é confirmado pela Pagar.me, e quem lê o QR pode ser um porteiro convidado. A batida 5 mostra que a porta continua com alguém, então não promete porta sem controle.",
+      "por_que_nao_e_10": "'Curte a festa' depende de a diretoria convidar alguém para a porta (o sistema não dispensa gente), e a prova que sustenta a promessa (batida 3) é a frase menos concreta da peça. Frase que leva a 9,5: batida 3 'O torcedor paga no Pix e recebe o ingresso na hora.'",
+      "metrica_que_confirma": "retenção média (até a virada, perto dos 22 s) e cadastros de torcida em 7 dias"
+    },
+    "cta": {
+      "natureza": "hipotese",
+      "texto": "Um passo só, garantia verdadeira (1ª fatura só depois de publicar, saas.ts:271-302) e destino que existe (/cadastro, App.tsx:198). 'Antes da próxima festa' dá prazo do assunto sem inventar oferta, e 'Link na bio' está na tela para quem vê no mudo.",
+      "por_que_nao_e_10": "A voz não diz onde clicar, e o post não avisa que o cadastro termina com um vídeo gravado na sede e passa por conferência (normalmente até 1 dia útil, Cadastro.tsx:1159): quem tem festa no sábado pode travar aí. Frase que leva a 9,5, com as mesmas 14 palavras: 'Cadastre sua torcida no link da bio. Você só paga quando estiver no ar.', com 'antes da próxima festa' só na tela e no post.",
+      "metrica_que_confirma": "cliques no link da bio (meta do briefing: 1% do alcance) e cadastros de torcida em 7 dias"
+    }
+  },
+  "pontos_fortes": [
+    "As provas seguem a ordem real do produto (pagar, dinheiro na conta, leitura na porta): nenhum passo impossível.",
+    "'O porteiro lê o QR' diz quem fica na porta, e isso existe: convite por e-mail, acesso só ao leitor.",
+    "'Cada ingresso entra uma vez só' é a formulação segura: não promete barrar print nem portaria sem internet.",
+    "A voz fala de 'comprovante', que o produto elimina, e não de 'conferência', que continua (documento com foto).",
+    "O post explica a taxa de 10% sem esconder e sem prometer dinheiro."
+  ],
+  "problemas": [
+    {
+      "descricao": "'O ingresso sai sozinho' é verdade no código, mas é ambíguo: não diz para onde o ingresso vai, e 'sair sozinho' também se lê como 'vender sozinho', uma promessa de venda que o produto não faz. Na tela, a segunda entrada fica ainda mais solta.",
+      "gravidade": "media",
+      "criterio": "clareza",
+      "evidencia": "03-copy.md, batida 3 (voz e tela '· e o ingresso sai **sozinho**.')",
+      "correcao": "Voz e tela: 'O torcedor paga no Pix e recebe o ingresso **na hora**.' (11 palavras, uma entrada só). O próprio checkout diz 'Pix: Aprovação na hora' (CheckoutIngresso.tsx:526). Com o corte do 'e' na batida 5, o total continua 71."
+    },
+    {
+      "descricao": "A condição de gravação está errada: com o módulo de sócios desligado, a página do evento ainda mostra o cartão 'Sócio' com preço, e o cartão do evento na página da torcida também. Quem seguir a condição grava a palavra que o dono proibiu nesta peça. A página Portaria do painel também tem 'sócios' no texto.",
+      "gravidade": "media",
+      "criterio": "fidelidade",
+      "evidencia": "PaginaEvento.tsx:217-222 (cartao('socio') é desenhado sempre; o módulo só tira a escolha); CartaoEvento.tsx:70-73; PortariaEquipe.tsx:59 ('nada de dinheiro, sócios ou configurações')",
+      "correcao": "Trocar a condição por: 'Módulo de sócios desligado E gravação começando no quadro Comprar ingresso (o cartão Sócio da página do evento e do cartão do evento aparece mesmo com o módulo desligado). Não mostrar o quadro Como funciona da página Portaria.' Diretor: anotar em studio/docs/dividas-do-produto.md que o preço de sócio aparece com o módulo desligado."
+    },
+    {
+      "descricao": "O post diz que o dinheiro vai para a subsede 'quando a festa é dela e a conta está ligada'. Lido ao contrário, sem conta ligada cairia na torcida; na verdade a venda do evento nem abre.",
+      "gravidade": "baixa",
+      "criterio": "fidelidade",
+      "evidencia": "03-copy.md, texto do post, 4º parágrafo; ingressos.ts:216-219; split.ts:46-49",
+      "correcao": "'O dinheiro cai direto na conta da torcida. Quando a festa é de uma subsede, o valor do ingresso cai na conta da subsede, que precisa estar ativa para a venda abrir.'"
+    },
+    {
+      "descricao": "O post pede cadastro 'antes da próxima festa', mas não avisa do vídeo de verificação na sede nem do prazo de conferência. Um diretor com festa marcada descobre isso no meio do caminho.",
+      "gravidade": "baixa",
+      "criterio": "cta",
+      "evidencia": "03-copy.md, texto do post, 5º parágrafo; Cadastro.tsx:204, 330, 1159",
+      "correcao": "'O cadastro leva uns 5 minutos e termina com um vídeo de verificação gravado na sede. A equipe confere, normalmente em até 1 dia útil, e você monta tudo em modo demonstração, de graça, antes de ligar a conta de recebimento da torcida na Pagar.me.'"
+    },
+    {
+      "descricao": "Na tela da batida 5, a segunda entrada começa com 'e' e não se sustenta sozinha.",
+      "gravidade": "baixa",
+      "criterio": "clareza",
+      "evidencia": "03-copy.md, batida 5 ('· e cada ingresso entra **uma vez só**.')",
+      "correcao": "Voz e tela: 'O porteiro lê o QR. · Cada ingresso entra **uma vez só**.' (11 palavras)"
+    },
+    {
+      "descricao": "O briefing cita CheckoutIngresso.tsx:517 como prova do ingresso com QR no nome do titular, mas essa linha é do aviso 'Sócio em dia não paga este evento'.",
+      "gravidade": "cosmetica",
+      "criterio": "fidelidade",
+      "evidencia": "01-briefing.md, tabela 'O que é verdade', 3ª linha",
+      "correcao": "Citar PaginaPedido.tsx:299-383 e processamento.ts:109-130."
+    }
+  ],
+  "riscos": [
+    "A confirmação sem ninguém tocar em nada depende do aviso automático da Pagar.me ligado (Pagamentos, passo 5). Sem ele, a tela do Pix espera o 'Já paguei' ou a rotina do servidor. É configuração, não mentira, mas a gravação precisa do aviso funcionando.",
+    "Em demonstração ou teste, a página mostra faixa no topo (Portao.tsx:52-56) e, no Pix em demonstração, o aviso com 'Simular pagamento do Pix' (PaginaPedido.tsx:221-233): têm de ficar fora do quadro.",
+    "Gancho: quem não ficou na porta pode não se reconhecer. Fora da minha nota; a retenção nos 3 s decide.",
+    "A portaria precisa de internet: se perguntarem nos comentários, a resposta é 'o QR aparece no celular do torcedor mesmo sem internet'; a leitura na porta usa a rede.",
+    "71 palavras dão de 28,4 a 30,9 s só de fala, sem contar pausas: na voz mais lenta passa de 30 s. Conferi a contagem e ela está certa."
+  ],
+  "argumento_contra_o_veredito": "No contexto da frase inteira, quase todo diretor entende 'o ingresso sai sozinho' como 'é emitido sem ninguém mexer', e 'sozinho' diz a automação melhor do que 'na hora'. Se as duas entradas ficarem juntas na tela, a ambiguidade quase some, a clareza seria 9 e a copy poderia passar sem condição na voz.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

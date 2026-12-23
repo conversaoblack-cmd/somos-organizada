@@ -1,0 +1,109 @@
+{
+  "avaliador": "torcida-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Dizer na batida 4 quem fica na porta e o que faz (a portaria lê o QR) e trocar 'Ninguém confere comprovante', que sozinha soa como falha. Nada disso é veto: não há violência, rival, pirotecnia, clube real nem acusação à diretoria.",
+  "evidencias_usadas": [
+    "studio/campanhas/2026-12-23-festa/auditoria-copy/rodada-1/pacote.md",
+    "studio/auditoria/rubrica-copy.md",
+    "studio/auditoria/rubrica.md",
+    "studio/campanhas/2026-12-23-festa/01-briefing.md",
+    "studio/campanhas/2026-12-23-festa/03-copy.md",
+    "studio/campanhas/2026-12-23-festa/contagem.txt",
+    "studio/marca/marca.md",
+    "studio/conhecimento/publico.md",
+    "studio/conhecimento/verdade-do-produto.md",
+    "studio/docs/jurisprudencia-do-dono.md",
+    "studio/campanhas/2026-12-20-socios/03-copy.md",
+    "studio/campanhas/2026-12-21-socio-em-dia/03-copy.md",
+    "studio/campanhas/2026-12-21-caravana/03-copy.md",
+    "web/src/modulos/publico/PaginaPedido.tsx (linhas 80-349)",
+    "web/src/modulos/portaria/Portaria.tsx (linhas 288-387 e busca)",
+    "web/src/modulos/admin/PortariaEquipe.tsx (busca)",
+    "web/src/landing/Landing.tsx (busca)",
+    "functions/src/api/ingressos.ts (linhas 150-511)",
+    "functions/src/api/recebedores.ts (linhas 1-50)",
+    "functions/src/api/saas.ts (busca)",
+    "functions/src/dominio/split.ts (busca)"
+  ],
+  "notas": {
+    "objetivo": 8.8,
+    "linguagem": 8.7,
+    "fidelidade": 9.2
+  },
+  "justificativa": {
+    "objetivo": {
+      "natureza": "hipotese",
+      "texto": "A cena é da diretoria e a objeção é tratada com respeito: dá razão ao jeito de hoje antes de mostrar onde ele quebra. O ganho ('a diretoria também curte a festa') é desejo, não recurso.",
+      "por_que_nao_e_10": "A promessa é sair da porta, mas nenhuma frase diz quem fica nela nem o que faz. O diretor pensa 'alguém tem que ficar lá, e sou eu'. A objeção fica respondida pela metade.",
+      "frase_que_leva_a_9_5": "A portaria lê o QR, e cada ingresso entra uma vez só.",
+      "metrica_que_confirma": "Retenção média (≥ 50%) e cadastros de torcida em 7 dias; toques no link da bio (≥ 1% do alcance)."
+    },
+    "linguagem": {
+      "natureza": "execucao",
+      "texto": "Fala simples, sem startup, sem banco e sem caricatura. 'Você na porta conferindo comprovante' é cena que a diretoria reconhece. A torcida não aparece como bagunça.",
+      "por_que_nao_e_10": "'Ninguém confere comprovante.' sozinha soa como reclamação de descuido e fere a regra do dono (cada frase se entende sozinha). 'Pix e lista' critica o Pix e a frase seguinte o elogia. Fora 'torcida', 'torcedor' e 'diretoria', o texto serviria a qualquer app de ingresso.",
+      "frase_que_leva_a_9_5": "Sem comprovante na porta, a diretoria também curte a festa."
+    },
+    "fidelidade": {
+      "natureza": "execucao",
+      "texto": "As afirmações conferem no código: a tela do Pix atualiza sozinha e mostra 'Pagamento confirmado!', a baixa do ingresso é feita em transação, a capacidade trava a venda quando definida, e a assinatura só nasce ao publicar. Sem 'sócio', sem 'lucro', sem preço, sem marca real, sem validação sem internet.",
+      "por_que_nao_e_10": "'Na conta da torcida' não cobre a festa de subsede, que cai na conta dela, e o post não faz a ressalva. A tela 'Liberado' pede 'Confira o documento com foto', o que limita o 'ninguém confere'.",
+      "frase_que_leva_a_9_5": "No post: 'O dinheiro cai direto na conta da torcida, e o da festa de subsede, na conta da subsede.'"
+    }
+  },
+  "pontos_fortes": [
+    "O gancho é a cena de quem trabalha de graça pela torcida e perde a própria festa: respeita a diretoria e não acusa ninguém.",
+    "'Até a porta abrir' dá razão ao jeito de hoje e mostra onde ele quebra, sem apontar cargo.",
+    "A virada promete tempo e festa, não dinheiro, e coloca a diretoria como protagonista.",
+    "Sem álcool, tumulto, golpe do torcedor, rival ou sinalizador.",
+    "A palavra 'sócio' não aparece na voz, na tela nem no post, como o dono pediu."
+  ],
+  "problemas": [
+    {
+      "descricao": "A copy promete tirar a diretoria da porta, mas não diz quem fica nela nem como confere. A batida 4 fala só do ingresso.",
+      "gravidade": "media",
+      "criterio": "objetivo",
+      "evidencia": "03-copy.md, batidas 4 e 6; o produto tem a resposta: PortariaEquipe.tsx:59-60 (convite do porteiro, que só vê o leitor)",
+      "correcao": "Batida 4, voz e tela: 'A portaria lê o QR, e cada ingresso entra uma vez só.' (destaque em 'uma vez só')"
+    },
+    {
+      "descricao": "'Ninguém confere comprovante.' lida ou ouvida sozinha parece dizer que a porta está sem controle, o contrário do pretendido.",
+      "gravidade": "media",
+      "criterio": "linguagem",
+      "evidencia": "03-copy.md, batida 6; regra do dono: cada frase se entende sozinha, falada e no mudo",
+      "correcao": "Batida 6, voz e tela: 'Sem comprovante na porta, a diretoria também curte a festa.' (destaque em 'curte')"
+    },
+    {
+      "descricao": "'Pix e lista funcionam até a porta abrir' coloca o Pix como o que quebra, e a frase seguinte apresenta o Pix como solução. O problema é vender no grupo, não o Pix.",
+      "gravidade": "baixa",
+      "criterio": "linguagem",
+      "evidencia": "03-copy.md, batidas 2 e 3",
+      "correcao": "Batida 2, voz e tela: 'Vender no grupo funciona até a porta abrir.' (8 palavras, igual à atual; destaque em 'porta')"
+    },
+    {
+      "descricao": "Falta um sinal de que é festa de torcida organizada: poderia ser festa de qualquer grupo. Em arquibancada, 'festa' também é bandeirão e mosaico no estádio.",
+      "gravidade": "baixa",
+      "criterio": "linguagem",
+      "evidencia": "03-copy.md, narração e post; publico.md ('app genérico de ingresso' afasta)",
+      "correcao": "Post, logo depois da pergunta de abertura: 'Aniversário da torcida, feijoada na sede, ensaio da bateria: Pix no grupo e lista no papel funcionam até a porta abrir.'"
+    },
+    {
+      "descricao": "A festa de subsede cai na conta da subsede, e o post só fala da conta da torcida.",
+      "gravidade": "baixa",
+      "criterio": "fidelidade",
+      "evidencia": "functions/src/dominio/split.ts:4 e 45-48; 01-briefing.md, tabela do que é verdade",
+      "correcao": "Post: 'O dinheiro cai direto na conta da torcida, e o da festa de subsede, na conta da subsede; a Somos não fica com porcentagem das vendas.'"
+    }
+  ],
+  "extensao_das_correcoes": "Aplicar as batidas 2, 4 e 6 dá 73 palavras (10+8+11+12+8+10+14). Para ficar em 72, a batida 5 vira 'O dinheiro cai na conta da torcida.' (7). Contagem feita à mão: confirmar no script.",
+  "riscos": [
+    "Gravação: a tela 'Liberado' mostra 'Confira o documento com foto' (Portaria.tsx:370). Se aparecer junto da batida 6, parece desmentir a fala. Usar a batida 6 sobre a festa ou sobre o Pix confirmado.",
+    "Repetição futura: 'até a porta', 'uma vez só' e 'na conta da torcida' também estão na Caravana guardada. Quando ela sair, vai soar parecida.",
+    "Quem paga em dinheiro na porta: não encontrei venda em espécie no sistema (busca no código, não teste). Pode virar pergunta nos comentários; ter resposta pronta e não prometer.",
+    "O comentário fixado pode atrair nome de torcida real ou provocação a rival: moderar.",
+    "Na direção visual, festa sem sinalizador, sem bebida como atrativo, sem escudo ou cântico real; pessoas filmadas só com autorização de imagem."
+  ],
+  "argumento_contra_o_meu_veredito": "Na sequência falada, 'Ninguém confere comprovante' vem depois do gancho com a mesma palavra e o sentido fica claro; a imagem do porteiro lendo o QR responderia quem fica na porta. Por esse lado, a copy já passaria sem mudança e as minhas trocas só gastariam a folga de tempo (68 para 72 palavras). Mantenho a condição porque o dono exige que cada frase se entenda sozinha e porque aqui se julga o texto, sem contar com a imagem.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

@@ -1,0 +1,129 @@
+{
+  "avaliador": "roteirista",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Nenhuma entrada de tela pode depender da anterior: o gancho entra inteiro de uma vez, e as entradas que começam com 'e' (batidas 3 e 5) viram frase com sujeito próprio.",
+  "evidencias_usadas": [
+    "studio/campanhas/2026-12-23-festa/auditoria-copy/rodada-2/pacote.md",
+    "studio/auditoria/rubrica-copy.md",
+    "studio/auditoria/rubrica.md",
+    "studio/campanhas/2026-12-23-festa/01-briefing.md",
+    "studio/campanhas/2026-12-23-festa/03-copy.md",
+    "studio/campanhas/2026-12-23-festa/contagem.txt",
+    "studio/marca/marca.md",
+    "studio/conhecimento/publico.md",
+    "studio/conhecimento/verdade-do-produto.md",
+    "studio/docs/jurisprudencia-do-dono.md",
+    "studio/campanhas/2026-12-20-socios/03-copy.md",
+    "studio/campanhas/2026-12-21-socio-em-dia/03-copy.md",
+    "studio/campanhas/2026-12-21-caravana/03-copy.md",
+    "studio/audio/socio-em-dia/tempos.json",
+    "studio/audio/socios/tempos.json",
+    "web/src/modulos/publico/PaginaPedido.tsx (linhas 88-137 e busca)",
+    "web/src/modulos/admin/PortariaEquipe.tsx (busca)",
+    "web/src/modulos/portaria/Portaria.tsx (busca)",
+    "functions/src/api/ingressos.ts (linhas 430-510)",
+    "functions/src/dominio/processamento.ts (linhas 85-159)",
+    "functions/src/email/avisos.ts (linhas 30-89)"
+  ],
+  "notas": {
+    "gancho": 9.0,
+    "argumento": 9.1,
+    "clareza": 8.8,
+    "linguagem": 9.1,
+    "extensao": 9.0
+  },
+  "justificativa": {
+    "gancho": {
+      "natureza": "hipotese",
+      "texto": "'Você perdeu' põe a perda na 2ª palavra, a cena é concreta (comprovante, porta) e a virada paga a promessa com as mesmas palavras.",
+      "por_que_nao_e_10": "Quem organiza só se reconhece em 'conferindo comprovante', no fim da frase. Até ali, 'Você perdeu a festa da torcida' também serve para o torcedor que faltou. A afirmação em 'você' ainda deixa de fora o presidente ou o tesoureiro que não ficou na porta. Para 9,5: 'Sua diretoria perdeu a festa da torcida conferindo comprovante na porta.' (11 palavras; diz com quem fala na 2ª palavra, perda na 3ª, vale para quem não estava na porta).",
+      "metrica_que_confirma": "Retenção nos 3 s (meta do briefing: 60% ou mais) e taxa de pulo. Se a retenção cair entre 0 e 2 s, a leitura 'faltou à festa' ou 'não é comigo' pesou."
+    },
+    "argumento": {
+      "natureza": "hipotese",
+      "texto": "A objeção é nomeada sem culpado e quebrada no ponto certo (a porta). As provas seguem a ordem da noite e a virada responde ao gancho.",
+      "por_que_nao_e_10": "A frase do dinheiro responde a outra dúvida e separa a venda da entrada. E fica uma réplica aberta: 'o porteiro continua na porta, e o porteiro sou eu'. Para 9,5, juntar dinheiro e venda: 'O Pix cai na conta da torcida. O torcedor recebe o ingresso na hora.' e seguir direto para 'O porteiro lê o QR.'",
+      "metrica_que_confirma": "Retenção média (meta: 50% ou mais) e queda no trecho das batidas 3 a 5."
+    },
+    "clareza": {
+      "natureza": "execucao",
+      "texto": "Falada, a peça se entende de ponta a ponta. As batidas 2, 4, 6 e 7 se sustentam sozinhas no mudo.",
+      "por_que_nao_e_10": "Três telas são partidas em pedaços que dependem do anterior, contra a regra do dono: 'conferindo comprovante na porta.', 'e o ingresso sai sozinho.' e 'e cada ingresso entra uma vez só.' Além disso, 'sai sozinho' não diz para onde o ingresso vai. Para 9,5: gancho inteiro numa entrada; 'O Pix cai na conta da torcida. · O torcedor recebe o ingresso na hora.'; 'O porteiro lê o QR. · Cada ingresso entra uma vez só.'"
+    },
+    "linguagem": {
+      "natureza": "execucao",
+      "texto": "Fala de diretoria, sem jargão de startup nem estereótipo; frases curtas e falável. A palavra 'sócio' não aparece na voz, na tela nem no post.",
+      "por_que_nao_e_10": "As batidas 3, 4 e 5 abrem igual ('O torcedor', 'O dinheiro', 'O porteiro') e soam como lista. 'O dinheiro cai na conta da torcida' é idêntica à da Caravana guardada. Para 9,5: 'O Pix cai na conta da torcida. O torcedor recebe o ingresso na hora. O porteiro lê o QR. Cada ingresso entra uma vez só.'"
+    },
+    "extensao": {
+      "natureza": "execucao",
+      "texto": "Contagem refeita: 10+9+10+7+12+9+14 = 71, dentro do limite de ~72. Cabe em 30 s só a partir de ~2,4 palavras/s, contando as pausas.",
+      "por_que_nao_e_10": "Não sobra respiro. A 2,3 palavras/s são 30,9 s, e 'QR' se fala em duas sílabas soltas ('quê-erre'). Na peça anterior, 69 palavras terminaram em 29,2 s com ~2,8 palavras/s dentro das falas (tempos.json). No mesmo ritmo, 71 terminam em ~30,0 s, sem contar o fechamento. Para 9,5: a versão proposta neste parecer soma 68 palavras."
+    }
+  },
+  "checklist_vieses": {
+    "lacuna_de_curiosidade": "usado (batida 2: o que acontece quando a porta abre)",
+    "aversao_a_perda": "usado (batida 1)",
+    "especificidade": "usado (comprovante, porta, QR); sem número",
+    "autorrelevancia": "usado em parte (falta 'sua' ou 'diretoria' no começo do gancho)",
+    "interrupcao_de_padrao": "não se aplica (depende do visual)",
+    "contraste": "usado (perdeu x curte)",
+    "loop_aberto_e_payoff": "usado (batida 1 fecha na 6)",
+    "uma_ideia_por_cena": "usado",
+    "reciprocidade_insight_util": "falta na voz; o post explica capacidade, taxa e portaria",
+    "baixo_atrito": "usado (link na bio; só paga quando estiver no ar)",
+    "proibidos": "nenhum (sem falsa escassez, depoimento ou número inventado)"
+  },
+  "pontos_fortes": [
+    "O gancho abre na perda e a virada devolve 'comprovante', 'você' e 'festa' com o sinal trocado.",
+    "'Lista no grupo só funciona até a porta abrir' derruba a objeção numa frase, sem culpado e sem depender de pontuação.",
+    "O porteiro responde quem fica na porta, sem prometer porta vazia nem fim da fila.",
+    "'O ingresso sai sozinho' é verdade: a confirmação do pagamento cria o ingresso com QR sem ação da diretoria (processamento.ts:108-152).",
+    "O prazo do CTA ('antes da próxima festa') é do assunto e não inventa urgência."
+  ],
+  "problemas": [
+    {
+      "descricao": "Telas partidas em entradas que não se entendem sozinhas. No gancho, a 1ª entrada isolada ('Você perdeu a festa da torcida') parece recado para o torcedor que faltou.",
+      "gravidade": "media",
+      "criterio": "clareza",
+      "evidencia": "03-copy.md, tabela de narração, coluna 'Frase de tela', batidas 1, 3 e 5; regra do dono no pacote ('cada frase se entende sozinha, falada e no mudo')",
+      "correcao": "Batida 1 numa entrada só: 'Sua diretoria **perdeu** a festa da torcida conferindo comprovante na porta.' Batida 5: 'O porteiro lê o QR. · Cada ingresso entra **uma vez só**.' (voz igual, sem o 'e'). Se a voz do gancho não mudar, ao menos: 'Você **perdeu** a festa da torcida conferindo comprovante na porta.' inteira de uma vez."
+    },
+    {
+      "descricao": "O gancho só identifica a diretoria no fim da frase e afirma algo que não aconteceu com quem não ficou na porta.",
+      "gravidade": "baixa",
+      "criterio": "gancho",
+      "evidencia": "03-copy.md, batida 1; risco admitido em 'Por que cada escolha'. No ritmo da peça anterior (10 palavras em 3,6 s), 'comprovante' chega depois dos 2 s",
+      "correcao": "'Sua diretoria perdeu a festa da torcida conferindo comprovante na porta.' (11 palavras). A virada pode continuar 'Você também curte a festa.'"
+    },
+    {
+      "descricao": "'O ingresso sai sozinho' é verdadeiro, mas vago no mudo: não diz quem recebe nem onde, e 'sai' ao lado de uma porta pode ser lido como saída.",
+      "gravidade": "baixa",
+      "criterio": "clareza",
+      "evidencia": "03-copy.md, batida 3; processamento.ts:108-152; PaginaPedido.tsx:71,335",
+      "correcao": "Batidas 3 e 4 juntas: 'O Pix cai na conta da torcida. O torcedor recebe o ingresso na hora.' (14 palavras no lugar de 17). Se preferir manter as duas batidas: 'O torcedor paga no Pix e o ingresso chega no celular.'"
+    },
+    {
+      "descricao": "A frase do dinheiro interrompe a passagem da venda para a entrada, e três frases seguidas têm a mesma abertura.",
+      "gravidade": "baixa",
+      "criterio": "argumento",
+      "evidencia": "03-copy.md, batidas 3, 4 e 5; mesma frase em 2026-12-21-caravana/03-copy.md, batida 5",
+      "correcao": "'O Pix cai na conta da torcida. O torcedor recebe o ingresso na hora. O porteiro lê o QR. Cada ingresso entra uma vez só.'"
+    },
+    {
+      "descricao": "71 palavras cabem no limite sem folga para as pausas e o fechamento.",
+      "gravidade": "baixa",
+      "criterio": "extensao",
+      "evidencia": "contagem.txt (28,4 a 30,9 s); audio/socio-em-dia/tempos.json (69 palavras, última fala termina em 29.173 ms)",
+      "correcao": "Versão de 68 palavras: 'Sua diretoria perdeu a festa da torcida conferindo comprovante na porta. Lista no grupo só funciona até a porta abrir. O Pix cai na conta da torcida. O torcedor recebe o ingresso na hora. O porteiro lê o QR. Cada ingresso entra uma vez só. Ninguém precisa conferir comprovante. Você também curte a festa. Cadastre sua torcida antes da próxima festa. Você só paga quando estiver no ar.'"
+    }
+  ],
+  "riscos": [
+    "Em torcida pequena, o porteiro é alguém da própria diretoria; o comentário 'e quem fica lendo o QR?' é provável.",
+    "'Só funciona até a porta abrir' é prima de 'Funciona… até a porta do ônibus' (Caravana guardada). Quando a Caravana sair, uma das duas terá de mudar.",
+    "'Na hora', se adotado, depende da confirmação do Pix: normalmente segundos, mas o aviso da Pagar.me pode atrasar (PaginaPedido.tsx:110). A peça anterior já usou 'na hora' com a mesma base.",
+    "Argumento mais forte contra o meu veredito: a condição é só de divisão de tela, e na montagem as entradas podem se acumular e formar a frase inteira. Nesse caso a clareza já estaria em 9 e a copy passaria como está. Além disso, trocar 'Você' por 'Sua diretoria' pode esfriar a dor pessoal, que é a hipótese do briefing."
+  ],
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

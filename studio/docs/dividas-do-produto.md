@@ -44,3 +44,7 @@ Avisado ao dono em 15/10/2026. A sessão do produto decide se muda o texto ou o 
 - 22/12/2026 (mesa visual r4 da "Sócio em dia"): na compra de ingresso, ao rolar, o cabeçalho fixo deixa o título
   "Comprar ingresso" aparecer fantasma atrás do nome da torcida ("GUARDA ANIL"). Sugestão ao produto: fundo opaco no
   cabeçalho fixo da compra. Na peça, a página entra já rolada (cabeçalho fora do quadro).
+- 23/12/2026 (mesa de copy da "Festa"): com o módulo de sócios **desligado**, a página do evento e o cartão do evento continuam mostrando o
+  preço "Sócio" ao lado de "Público" (`web/src/modulos/publico/PaginaEvento.tsx:217-222`, `CartaoEvento.tsx:70-73`), embora a escolha já
+  respeite o módulo. Sugestão ao produto: esconder o preço de sócio quando o módulo estiver desligado. Na peça, a gravação começa em
+  "Comprar ingresso".
