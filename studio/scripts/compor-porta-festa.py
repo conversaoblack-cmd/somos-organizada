@@ -136,7 +136,7 @@ def sai(q,i):
     else: Image.fromarray(f).save(f'{saida}_{i:03d}.png')
 LIMPA='deblock=filter=strong:block=8,hqdn3d=3:2:5:4'   # tira os blocos do clipe antes de ampliar
 S=le(SHOW,(104 if MODO=='porta' else SHOW_DE)/23.976,n,1920,1080,'null' if MODO=='porta' else LIMPA)
-if MODO!='porta': S=S[[round(147-11*np.cos(np.pi*i/42))-SHOW_DE for i in range(n)]]   # vai e volta entre 136 e 158: luz acesa, mão aberta no alto, ninguém com dedo erguido
+if MODO!='porta': S=S[[round(154.5-5.5*np.cos(np.pi*i/24))-SHOW_DE for i in range(n)]]   # vai e volta entre 149 e 160: luz acesa e mão sempre aberta (de 130 a 140 ela fecha um "OK", que ofende)
 B=le(sys.argv[6],186/23.976,64,1920,1080,LIMPA) if len(sys.argv)>6 else None   # travessia: a festa do gancho ao fundo
 if B is not None: B=B[[i if i<36 else round(47-11*np.cos(np.pi*(i-36)/26)) for i in range(n)]]   # do impacto em diante a bandeira aberta balança, vai e volta
 lm=np.array([(x[200:760:9,40:XMAX:9].astype(np.float32)/255@LUM).mean() for x in S]);lm=np.convolve(np.pad(lm,4,'edge'),np.ones(9)/9,'valid')   # o refletor do clipe acende e apaga: compensa
@@ -150,10 +150,20 @@ if MODO=='porta':
 else:
     # 2,5D: a parede cresce muito mais que a festa (está mais perto); a festa entra em foco enquanto a câmera passa
     ENTRA=48
+    # alguém escondido atrás do cabelo fica fora do recorte: só sobravam um pedaço de mão solto e um risco de óculos; vira o céu do próprio clipe
+    CABELO=np.interp(np.arange(149,161),[149,152,153,154,155,157,158,160],[464,463,459,456,452,449,444,438])
+    xx,yy=np.meshgrid(np.arange(1920,dtype=np.float32),np.arange(1080,dtype=np.float32));S=S.copy()
+    for i in range(n):
+        h=CABELO[round(154.5-5.5*np.cos(np.pi*i/24))-149]+.2*np.maximum(0,xx-735)
+        m=suave(xx,703,712)*(1-suave(xx,755,763))*suave(yy,398,408)*(1-suave(yy,h-1,h+3))
+        o=(suave(xx,644,656)*(1-suave(xx,692,704))*suave(yy,452,464)*(1-suave(yy,502,514)))[430:540,620:730,None]
+        z=S[i][430:540,620:730];fecha=np.asarray(Image.fromarray(z).filter(ImageFilter.MaxFilter(11)).filter(ImageFilter.MinFilter(11)))   # apaga só o risco fino; o cabelo fica
+        S[i][430:540,620:730]=(z*(1-o)+fecha*o).astype(np.uint8);m=m[...,None]
+        ceu_=S[i][385:400,690:775].mean((0,1));S[i]=(S[i]*(1-m)+ceu_*m).astype(np.uint8)
     ceu=np.array([np.percentile(x[60:420:9,300:XMAX:9]@LUM,80) for x in S])/255;ceu=np.convolve(np.pad(ceu,4,'edge'),np.ones(9)/9,'valid')
     luzB=np.array([np.percentile(x[250:520:9,500:1300:9]@LUM,85) for x in B])/255;luzB=np.convolve(np.pad(luzB,4,'edge'),np.ones(9)/9,'valid')
     BASE=suave(np.arange(H,dtype=np.float32),1250,1920)[:,None,None]
-    QB=2.1;LINHA=950.;AX=([0,24,48,106],[1130,1120,985,965])     # zoom, linha do público e caminho da bandeira no clipe de fundo
+    QB=2.6;LINHA=1010.;AX=([0,24,48,106],[1130,1120,970,955])     # zoom, linha do público e caminho da bandeira no clipe de fundo
     # no fundo, uma nuca muito perto da câmera tapava a bandeira: vira luz do palco
     _x,_y=np.meshgrid(np.arange(1920.),np.arange(1080.));NUCA=(1-suave(np.hypot((_x-1172)/152,np.minimum(_y-500,0)/166),.86,1.14))[...,None].astype(np.float32)
     CX,CY=507.,462.                                # ponto de fuga dentro do vão
@@ -163,7 +173,7 @@ else:
         yc=Y0+CY+dy;xc=CX+(540-CX)*suave(t,0,1.)
         # começa no tamanho em que se via do gancho e chega perto junto com a câmera: a borda direita segue parada antes de XMAX
         zs=1.02*(1.85/1.02)**float(suave(t,.12,1.))+.07*(1-np.exp(-max(0,i-ENTRA)/40))
-        xs=XMAX-min(540.,(VR+2-CX)*z)/zs;yv=470+(521-470)*float(suave(t,.1,1.))
+        xs=XMAX-min(540.,(VR+2-CX)*z)/zs;yv=470+(494-470)*float(suave(t,.1,1.))
         im=Image.fromarray(np.pad(S[i],((160,0),(400,0),(0,0)),'reflect'));xs+=400;yv+=160       # a porta mostra mais do que o clipe tem à esquerda
         w=float(suave(t,.55,1.))
         sh=im.transform((W,H),Image.AFFINE,(1/zs,0,xs-xc/zs,0,1/zs,yv-(yc+(CENTRO-CY)*min(z,1.))/zs),Image.BICUBIC)
@@ -171,9 +181,9 @@ else:
         sh=np.asarray(sh).astype(np.float32)/255
         # ao fundo, a mesma festa do gancho: luz do palco e bandeira, mais longe (cresce menos) e fora de foco
         qs=.8*(QB/.8)**float(suave(t,.12,1.))+.05*(1-np.exp(-max(0,i-ENTRA)/40));xa=740+(640-740)*float(suave(t,0,1.));ax=float(np.interp(i,*AX))
-        bg=np.asarray(Image.fromarray((B[i]*(1-NUCA)+NUCA*255*luzB[i]*.97).astype(np.uint8)).transform((W,H),Image.AFFINE,(1/qs,0,ax-xa/qs,0,1/qs,533-LINHA/qs),Image.BICUBIC).filter(ImageFilter.GaussianBlur(1.5))).astype(np.float32)/255/luzB[i]
+        bg=np.asarray(Image.fromarray((B[i]*(1-NUCA)+NUCA*255*luzB[i]*.97).astype(np.uint8)).transform((W,H),Image.AFFINE,(1/qs,0,ax-xa/qs,0,1/qs,533-LINHA/qs),Image.BICUBIC).filter(ImageFilter.GaussianBlur(.6))).astype(np.float32)/255/luzB[i]
         # o público é recortado pela própria contraluz: quanto do céu do clipe passa em cada ponto
-        k=np.clip(((sh@LUM)/ceu[i]-.16)/.62,0,1)[...,None];k=k*k*(3-2*k)
+        k=np.clip(((sh@LUM)/ceu[i]-.16)/.62,0,1)[...,None];k=k*k*(3-2*k)*(1-w*suave(np.arange(H,dtype=np.float32),880,980)[:,None,None])      # embaixo só gente: nenhuma cabeça translúcida
         alto=(1-suave(np.arange(H,dtype=np.float32),450,540))[:,None,None]*w*.85;bg=.12+.88*np.clip(bg,0,1.08)**2.1;bg=bg*(1-alto)+.86*alto      # a treliça do palco não disputa com a frase
         fundo=esquenta(bg*1.02);pele=esquenta(np.clip((sh/ceu[i]-.10)/.9,0,1)*.62)
         fl=.3*np.exp(-max(0,i-ENTRA)/18)*(i>=ENTRA-3)
@@ -190,9 +200,9 @@ else:
         k=np.asarray(Image.fromarray((np.pad(abre,((0,0),(LADO,LADO)))*255).astype(np.uint8)).transform((W,H),Image.AFFINE,af,Image.BICUBIC)).astype(np.float32)/255
         g=np.asarray(Image.fromarray((np.broadcast_to(grade[:,None],(L,L+2*LADO))*255).astype(np.uint8)).transform((W,H),Image.AFFINE,af,Image.BICUBIC)).astype(np.float32)[...,None]/255
         q=FUNDOV*(1-g)+rgb*g
-        ys=yc+(HOR-CY)*z;som=np.exp(-np.clip(ys-np.arange(H,dtype=np.float32),0,None)/(230*z**.5))[:,None,None]*.9
+        ys=yc+(HOR-CY)*z;som=np.exp(-np.clip(ys-np.arange(H,dtype=np.float32),0,None)/(230*z**.5))[:,None,None]*(.62+.28*float(suave(t,.1,.5)))
         # a luz não passa da soleira: o piso junto dela fica escuro
-        q=q*(1-.93*np.exp(-np.clip(np.arange(H,dtype=np.float32)-ys,0,None)/(520*z**.5))*suave(np.arange(H,dtype=np.float32),ys-75,ys-30))[:,None,None]
-        sh=sh*(1-som)                              # sombra de contato na soleira
+        q=q*(1-(.68+.25*float(suave(t,.1,.5)))*np.exp(-np.clip(np.arange(H,dtype=np.float32)-ys,0,None)/(520*z**.5))*suave(np.arange(H,dtype=np.float32),ys-75,ys-30))[:,None,None]
+        sh=teto(sh*(1+.28*(1-float(suave(t,.15,.55)))))*(1-som)                              # sombra de contato na soleira
         sai(q*(1-k[...,None])+sh*k[...,None],i)
 if p: p.stdin.close();p.wait()

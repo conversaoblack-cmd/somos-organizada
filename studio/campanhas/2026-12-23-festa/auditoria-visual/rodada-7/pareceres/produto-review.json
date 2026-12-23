@@ -1,0 +1,94 @@
+{
+  "avaliador": "produto-review",
+  "veredito": "APROVA",
+  "evidencias_usadas": [
+    "pacote.md", "sincronia.md", "qc.json",
+    "evidencias/folha-peca.jpg", "evidencias/folha-gancho.jpg", "evidencias/folha-sistema.jpg", "evidencias/folha-trocas.jpg", "evidencias/folha-trocas-2.jpg", "evidencias/folha-portaria.jpg", "evidencias/folha-virada.jpg", "evidencias/folha-fechamento.jpg",
+    "evidencias/sf-0.jpg", "evidencias/sf-130.jpg", "evidencias/sf-200.jpg", "evidencias/sf-225.jpg", "evidencias/sf-255.jpg", "evidencias/sf-285.jpg", "evidencias/sf-325.jpg", "evidencias/sf-350.jpg", "evidencias/sf-370.jpg", "evidencias/sf-393.jpg", "evidencias/sf-412.jpg", "evidencias/sf-435.jpg", "evidencias/sf-465.jpg", "evidencias/sf-485.jpg", "evidencias/sf-535.jpg", "evidencias/sf-550.jpg", "evidencias/sf-565.jpg", "evidencias/sf-580.jpg", "evidencias/sf-615.jpg", "evidencias/sf-637.jpg", "evidencias/sf-690.jpg", "evidencias/sf-790.jpg",
+    "studio/auditoria/rubrica.md", "studio/auditoria/rubrica-visual.md", "studio/auditoria/criterios-visual.json",
+    "02-direcao-de-arte.md", "03-copy.md", "studio/docs/jurisprudencia-do-dono.md", "studio/marca/marca.md",
+    "studio/conhecimento/verdade-do-produto.md (busca por portaria, ingresso, QR e convite)",
+    "studio/docs/dividas-do-produto.md (busca por convite: nada registrado)",
+    "studio/src/composicoes/festa/Festa.tsx",
+    "studio/public/festa/telas/festa-origem.json", "studio/public/festa/telas/pix-c.png", "studio/public/festa/telas/pix-copiado.png", "studio/public/festa/telas/pix-confirmado.png", "studio/public/festa/telas/convite.png", "studio/public/festa/telas/convite-enviado.png", "studio/public/festa/telas/leitor-1.png", "studio/public/festa/telas/liberado.png", "studio/public/festa/telas/ja-utilizado.png",
+    "web/src/modulos/portaria/Portaria.tsx (contestar estados do leitor)", "web/src/modulos/portaria/Leitor.tsx (contestar contorno tracejado)", "web/src/modulos/admin/ConviteUsuario.tsx (contestar textos do convite)"
+  ],
+  "notas": {"mockups": 9.0, "animacao": 9.0, "fidelidade_visual": 9.2},
+  "justificativa": {
+    "mockups": {
+      "natureza": "execucao",
+      "texto": "Telas reais, grandes (cerca de 88% da largura) e nítidas, com origem registrada. Valor do Pix, 'Pagamento confirmado!', QR, LIBERADO e JÁ UTILIZADO se leem de relance. Sem moldura desenhada, e no leitor o ingresso se lê como outro celular diante da câmera (sf-412, sf-465).",
+      "por_que_nao_e_10": "O texto de apoio fica abaixo dos 40 px da H3: cerca de 36 px no aviso do pagamento (sf-285), 37 px no convite (sf-350, sf-370) e 29 px nos rótulos do ingresso (sf-325). A borda arredondada do print do leitor aparece por dentro do canto da janela (sf-412)."
+    },
+    "animacao": {
+      "natureza": "execucao",
+      "texto": "Cada estado nasce de uma ação que o produto permite, na ordem certa: toque em Copiar, aviso, confirmação que chega sozinha, ingresso, convite, 'enviando', 'Convite enviado', leitura, LIBERADO, segunda leitura, JÁ UTILIZADO. O contorno tracejado existe no produto (highlightCodeOutline em Leitor.tsx) e aparece antes do resultado. Movimento entre quadros inferido pelas folhas.",
+      "por_que_nao_e_10": "O contador do Pix para em 29:56 por cerca de 1,5 s, com o aviso já na tela. O passo 'Conferindo…' da portaria é pulado e a recusa ganha um balanço que o produto não faz."
+    },
+    "fidelidade_visual": {
+      "natureza": "execucao",
+      "texto": "Mesmo ingresso do começo ao fim: Camila, código JDL8-QTCB e mesmo QR na compra e nas duas leituras. Festa às 19:00 e entrada às 19:19 combinam. Textos conferidos no código do produto. Nenhuma faixa de demonstração ou de ambiente de teste, nenhuma promessa de portaria sem internet. Verde só dentro das telas do produto; Archivo e azul no botão.",
+      "por_que_nao_e_10": "A tela do convite diz 'já tem acesso ao painel' ao lado de 'convite para criar a senha' (texto do próprio produto). O logo pousa sobre marrom, e a marca pede fundo #070A12. O comprovante citado na fala não aparece."
+    }
+  },
+  "pontos_fortes": [
+    "Cadeia de prova coerente: o ingresso comprado é o mesmo que entra e o mesmo que é barrado na segunda leitura (sf-325, sf-435, sf-485).",
+    "'Pagamento confirmado!' chega em 'confere', LIBERADO cai em 'porta' e JÁ UTILIZADO cai em 'uma vez': a tela prova a palavra dita.",
+    "O convite mostra toque, envio e confirmação reais, e depois entra outro celular: dá para entender que quem lê o QR é outra pessoa.",
+    "O leitor mostra um celular real diante da câmera, com foco, inclinação e o contorno tracejado do produto.",
+    "A virada não fica sobre a tela LIBERADO, como a copy exigia."
+  ],
+  "problemas": [
+    {
+      "descricao": "O contador do Pix fica parado em 29:56 por cerca de 1,5 s; o print do aviso, gravado junto, já marca 29:55.",
+      "gravidade": "baixa",
+      "criterio": "animacao",
+      "evidencia": "folha-sistema 7,4 s a 8,8 s; sf-225 e sf-255; pix-copiado.png",
+      "correcao": "Festa.tsx, Produto: a partir do quadro 248 (8,27 s) trocar a fonte da janela de pix-c.png para pix-copiado.png, com o mesmo topo 262. O layout é igual, o aviso do print fica fora do recorte e o contador passa a 29:55."
+    },
+    {
+      "descricao": "Em 'Pagamento confirmado!' o aviso 'Salve o link dos seus ingressos' tem corpo de cerca de 36 px (a página está reduzida a 0,955) e disputa atenção com a confirmação.",
+      "gravidade": "baixa",
+      "criterio": "mockups",
+      "evidencia": "sf-285; folha-sistema 9,2 s a 10,0 s",
+      "correcao": "Quadros 264 a 298: fechar a janela acima do aviso e ampliar a confirmação. Trocar h para PIX - 265 * pago + 326 * desce (470 px na confirmação, os mesmos 796 px no ingresso) e a escala da página para 1.08 - 0.08 * desce."
+    },
+    {
+      "descricao": "A tela do convite diz 'Rafael Souza Lima já tem acesso ao painel' junto de 'convite com o botão para criar a senha'. É texto real do produto (ConviteUsuario.tsx, linha 55), mas se contradiz para quem lê.",
+      "gravidade": "baixa",
+      "criterio": "fidelidade_visual",
+      "evidencia": "sf-370; folha-trocas 12,13 s a 12,93 s",
+      "correcao": "Quadros 358 a 388: recortar só o cartão 'E-mail enviado', com TOPO_ENVIADO = 600 e, em h, trocar 290 * convidado por 496 * convidado (janela de cerca de 479 px). Não editar o texto do print. O diretor anota a frase em studio/docs/dividas-do-produto.md."
+    },
+    {
+      "descricao": "O logo e o fecho ficam sobre marrom com refletores e bandeira ao fundo; marca.md só permite fundo escuro #070A12 para o logo.",
+      "gravidade": "baixa",
+      "criterio": "fidelidade_visual",
+      "evidencia": "sf-690, sf-790",
+      "correcao": "Do quadro 643 ao 846, no degradê do Fecho, trocar os dois primeiros pontos por rgba(7,10,18,0.82) em 0% e em 24%, mantendo rgba(20,11,6,0.55) em 50%: o logo pousa quase no fundo da marca e a festa continua atrás da frase."
+    },
+    {
+      "descricao": "A linha arredondada da moldura do leitor, que vem no print, aparece por dentro do canto da janela e forma canto duplo.",
+      "gravidade": "cosmetica",
+      "criterio": "mockups",
+      "evidencia": "sf-412 e sf-465, cantos superiores e inferiores da janela",
+      "correcao": "No Leitor, aplicar clipPath 'inset(24px)' na camada com mixBlendMode 'lighten'. As cantoneiras e a instrução ficam dentro dessa área."
+    },
+    {
+      "descricao": "A janela balança para os lados em JÁ UTILIZADO; no produto o tremor exclui esse resultado (Portaria.tsx, linha 334).",
+      "gravidade": "cosmetica",
+      "criterio": "animacao",
+      "evidencia": "Festa.tsx, função NEGA; folha-portaria 15,8 s",
+      "correcao": "Quadro 473: tirar o nega da janela e manter só a batida de entrada (BATE), que já marca a recusa junto com o som."
+    }
+  ],
+  "riscos": [
+    "Comprovantes reais do dono: a fala cita 'comprovante' e a imagem só mostra o celular de perfil, sem conteúdo. Não desmente nada nem impede 9 nos meus critérios, mas limita a fidelidade visual a pouco mais de 9. Depende de o dono enviar; não montar comprovante falso.",
+    "'GUARDA ANIL' aparece no ingresso (sf-325) e desfocado no leitor. É o ingresso real, mas a H4 pede tela sem nome da torcida de exemplo: vale o dono confirmar que aceita.",
+    "O tempo é comprimido: o pagamento no banco não aparece entre copiar o código e a confirmação, o 'Conferindo…' da portaria é pulado e a segunda leitura diz 'há 1 minuto' menos de 2 s depois.",
+    "O texto do post precisa manter 'O celular de quem lê precisa de internet' e o aviso de dados fictícios, porque o vídeo não diz nenhum dos dois."
+  ],
+  "argumento_contra_o_proprio_veredito": "A H3 manda texto do app com 40 px ou mais, e três telas trazem texto de apoio entre 29 e 37 px. Uma delas, 'Convite enviado', fica menos de 1 s com cinco linhas e uma frase contraditória. Lida ao pé da letra, a regra do dono foi descumprida e mockups cairia para 8,5. Mantive 9 porque os títulos, os botões e os resultados que contam a história passam de 40 px e se leem sem o texto de apoio.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

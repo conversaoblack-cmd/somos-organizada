@@ -18,7 +18,7 @@ const arq = (n: string) => staticFile(`festa/${n}`);
  * Cortes (s) e tempos das palavras: INÍCIO de cada palavra medido na voz já com as pausas (whisper com alinhamento DTW, dois
  * passes que concordam, preso ao começo real da fala). O tempo comum do whisper errava até 0,8 s dentro da frase.
  */
-const T = {fica: 3.1, conferindo: 3.95, sistema: 6.93, copia: 7.73, confere: 8.83, libera: 9.92, folha: 11, escala: 11.12, leitor: 12.95, liberado: 13.95, envia: 11.72, enviado: 11.95, umaVez: 14.76, volta: 14.95, jaUsado: 15.78, sai: 17.63, curte: 19.2, fecha: 21.07, cadastre: 21.51, noAr: 24.73} as const;
+const T = {fica: 3.1, conferindo: 3.95, sistema: 6.93, copia: 7.73, confere: 8.83, libera: 9.6, folha: 11, escala: 11.12, leitor: 12.95, liberado: 13.95, envia: 11.95, enviado: 12.18, umaVez: 14.76, volta: 14.95, jaUsado: 15.78, sai: 17.63, curte: 19.2, fecha: 21.07, cadastre: 21.51, noAr: 24.73} as const;
 
 const Filme: React.FC<{nome: string; dur: number; de?: number; ate?: number; apagado?: number; /** baixa a luz da própria filmagem, sem véu cinza */ luz?: number; origem?: string}> = ({nome, dur, de = 1, ate = 1.05, apagado = 0, luz = 1, origem = '50% 50%'}) => {
   const f = useCurrentFrame();
@@ -187,7 +187,7 @@ const Produto: React.FC = () => {
           {pago < 1 && (
               <div style={{position: 'absolute', left: 0, top: 0, width: '100%', height: PIX, overflow: 'hidden'}}>
                 <Aproxima>
-                  <Tela src={f < copia - 14 ? 'pix.png' : f < copia + 3 ? 'pix-b.png' : 'pix-c.png'} topo={262} />
+                  <Tela src={f < copia - 14 ? 'pix.png' : f < copia + 3 ? 'pix-b.png' : f < copia + 18 ? 'pix-c.png' : 'pix-copiado.png'} topo={262} />
                   {f >= copia && f < copia + 4 && <div style={{position: 'absolute', left: 123 * ESC - MARGEM, top: (822 - 262) * ESC, width: 924 * ESC, height: 168 * ESC, borderRadius: 40, backgroundColor: 'rgba(7,10,18,0.28)'}} />}
                   <Toque de={copia} x={480} y={(905 - 262) * ESC} />
                 </Aproxima>
@@ -255,7 +255,7 @@ const PortaViraMarca: React.FC = () => {
         <OffthreadVideo muted src={arq('filmagem/travessia.mp4')} trimBefore={103} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
       </Freeze>
       </AbsoluteFill>
-      <AbsoluteFill style={{opacity: interpolate(p, [0, 0.4], [1, 0], c)}}><SombraDaFrase forca={0.66} fim={39} cor="60,28,10" multiplica /></AbsoluteFill>
+      <AbsoluteFill style={{opacity: interpolate(p, [0, 0.4], [1, 0], c)}}><SombraDaFrase forca={0.52} fim={58} cor="60,28,10" multiplica /></AbsoluteFill>
       <AbsoluteFill style={{backgroundColor: COR.amarelo, opacity: interpolate(p, [0.4, 0.7], [0, 1], c)}} />
     </div>
   );
@@ -302,7 +302,7 @@ const Bloco: React.FC<{de: number; ate: number; children: React.ReactNode}> = ({
 const Virada: React.FC = () => <OffthreadVideo muted src={arq('filmagem/travessia.mp4')} style={{width: '100%', height: '100%'}} />;
 
 /** enquanto a verga da porta passa por trás da frase (~18,2 a 18,8 s) a sombra pesa mais, para a borda não cortar as letras */
-const SombraDaVirada: React.FC = () => <SombraDaFrase forca={interpolate(useCurrentFrame(), [8, 15, 32, 44], [0.68, 0.9, 0.9, 0.66], c)} fim={39} cor="60,28,10" multiplica />;
+const SombraDaVirada: React.FC = () => <SombraDaFrase forca={interpolate(useCurrentFrame(), [8, 15, 32, 44], [0.68, 0.9, 0.9, 0.52], c)} fim={interpolate(useCurrentFrame(), [15, 44], [44, 58], c)} cor="60,28,10" multiplica />;
 
 export const Festa: React.FC = () => (
   <AbsoluteFill style={{backgroundColor: COR.fundo}}>
@@ -313,7 +313,7 @@ export const Festa: React.FC = () => (
     <Bloco de={T.conferindo} ate={T.sistema}>
       <Filme nome="mao-grade" dur={s(T.sistema - T.conferindo)} de={1} ate={1.13} origem="60% 48%" />
       <LuzDaTela />
-      <SombraDaFrase forca={0.85} cor="60,28,10" multiplica />
+      <SombraDaFrase forca={0.76} fim={56} cor="60,28,10" multiplica />
     </Bloco>
     <Bloco de={0} ate={T.fica}>
       <Frase inicio={0} repouso={0.62} gancho linhas={[[['Sua', -1], ['diretoria', -1]], [['sempre', 0.94, 'amarelo'], ['perde', 1.3, 'amarelo']], [['a', 1.44], ['festa', 1.71], ['da', 1.89], ['torcida.', 2.05]]]} />

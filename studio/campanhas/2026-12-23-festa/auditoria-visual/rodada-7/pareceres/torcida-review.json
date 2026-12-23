@@ -1,0 +1,111 @@
+{
+  "avaliador": "torcida-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Tirar do auge da festa (quadros ~601 a 626) a mão que passa por um gesto de três dedos com anel ('OK') e o dedo solto ao lado dela.",
+  "evidencias_usadas": [
+    "auditoria-visual/rodada-7/pacote.md",
+    "auditoria/rubrica-visual.md",
+    "auditoria/rubrica.md",
+    "auditoria/criterios-visual.json",
+    "02-direcao-de-arte.md",
+    "03-copy.md",
+    "docs/jurisprudencia-do-dono.md",
+    "marca/marca.md",
+    ".claude/skills/somos-direcao-reels/SKILL.md",
+    "public/festa/LICENCAS.md",
+    "sincronia.md",
+    "qc.json",
+    "scripts/compor-porta-festa.py",
+    "src/composicoes/festa/Festa.tsx",
+    "folha-peca.jpg",
+    "folha-gancho.jpg",
+    "folha-sistema.jpg",
+    "folha-trocas.jpg",
+    "folha-trocas-2.jpg",
+    "folha-portaria.jpg",
+    "folha-virada.jpg",
+    "folha-fechamento.jpg",
+    "sf-0, sf-45, sf-105, sf-130, sf-200, sf-325, sf-370, sf-412, sf-485, sf-535, sf-550, sf-565, sf-580, sf-615, sf-637, sf-690, sf-790"
+  ],
+  "notas": {
+    "direcao_de_arte": 8.4,
+    "efeitos": 8.3,
+    "fidelidade_visual": 8.6
+  },
+  "justificativa": {
+    "direcao_de_arte": {
+      "natureza": "execucao",
+      "texto": "A ideia é própria e respeita a diretoria: ela está do lado de fora da própria festa, a mesma porta volta e a câmera entra. Uma luz só do começo ao fim, e a festa vira o quadrado amarelo da marca. O que se vê lá dentro, porém, é plateia de show: público de costas, treliça de palco e um pano desfocado. Sem as palavras 'diretoria' e 'torcida', a virada serviria a um aplicativo de ingresso de show.",
+      "por_que_nao_e_10": "O auge não tem sinal legível de torcida. A bandeira, único elemento de arquibancada, aparece borrada e cortada pela faixa marrom da frase (sf-580, sf-615). 'Lista do grupo e comprovante' também não aparecem: só um celular de perfil."
+    },
+    "efeitos": {
+      "natureza": "execucao",
+      "texto": "A luz âmbar tem função (a festa que vaza pela porta), não há fumaça, estrobo nem nada que lembre sinalizador, e o desfoque do leitor convence. No auge a composição aparece: cabeças translúcidas, traços escuros finos que parecem desenho e uma faixa clara horizontal sob a chapa marrom.",
+      "por_que_nao_e_10": "Os defeitos de recorte caem no plano mais importante, com ~2 s de tela (sf-580, sf-615), e há manchas no céu quando a imagem clareia (sf-637)."
+    },
+    "fidelidade_visual": {
+      "natureza": "execucao",
+      "texto": "Sem verde nem cor de clube como marca, sem escudo, uniforme ou torcida real; Archivo e a marca só no fecho. Telas coerentes entre si: mesmo nome, mesmo código JDL8-QTCB, festa às 19:00 e entrada às 19:19. Quem lê o QR é alguém escalado, como diz a fala. O verde e o laranja são do produto.",
+      "por_que_nao_e_10": "Entre ~20,0 e 20,9 s a mão erguida se lê como três dedos com anel, e um dedo solto aparece ao lado. Em peça de torcida, gesto de mão ambíguo vira assunto e a diretoria não quer isso associado a ela."
+    }
+  },
+  "pontos_fortes": [
+    "O gancho é digno: homem sozinho em contraluz diante da festa, sem capuz, sem tumulto e sem culpar a diretoria (sf-0, sf-45).",
+    "A mesma porta abre e fecha a história; a diretoria é quem decide ('Você escala') e quem ganha a festa de volta.",
+    "'Convidar porteiro' com nome de pessoa mostra que a porta continua com gente escolhida pela diretoria (sf-370).",
+    "Nenhuma pirotecnia, provocação, bebida em destaque, clube ou torcida real.",
+    "LIBERADO e JÁ UTILIZADO se entendem no mudo, como na portaria de verdade (sf-485)."
+  ],
+  "problemas": [
+    {
+      "descricao": "No auge da festa, a mão erguida encosta na cabeça da frente e passa a se ler como três dedos com um anel ('OK', ofensivo para parte do público; sinal de dedos também pode ser lido como código de grupo). Ao lado dela aparece um dedo solto e curvo. É leitura de quadro parado, mas o trecho dura cerca de 0,9 s.",
+      "gravidade": "media",
+      "criterio": "fidelidade_visual",
+      "evidencia": "sf-615; folha-virada 20,033 a 20,867 s; dedo solto em sf-550, sf-637 e folha-trocas-2 (21,067 a 21,233 s)",
+      "correcao": "compor-porta-festa.py, linha 139: manter a fórmula até i=42 e, depois, usar o quadro 153+5*cos(pi*(i-42)/34) do clipe (148 a 158, mão aberta), misturando os dois quadros vizinhos para não dar tranco. Cobrir o dedo solto com a luz do palco por máscara suave que o acompanhe, como já se faz com NUCA. Conferir quadro a quadro de 571 a 640."
+    },
+    {
+      "descricao": "O recorte do público falha no plano principal: cabeça e ombros do fundo ficam translúcidos sobre a festa e surgem traços finos escuros, com cara de desenho.",
+      "gravidade": "media",
+      "criterio": "efeitos",
+      "evidencia": "sf-580 (x 380-640, y 880-1180, e um quadradinho em x 660, y 875); sf-615 (x 420-640, y 1000-1200)",
+      "correcao": "compor-porta-festa.py, linha 176: depois de calcular k, multiplicar por 1-w*suave(y,860,960), para o público ficar opaco abaixo da linha das cabeças, e suavizar k com desfoque de 1,5 px antes de compor. Conferir nos quadros 580, 600 e 615."
+    },
+    {
+      "descricao": "A bandeira não se lê como bandeira no momento em que a festa abre: fica borrada, entre as cabeças, e a chapa marrom da frase corta a parte de cima. Sobra plateia de show.",
+      "gravidade": "media",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-580 (x 390-670, y 540-900), sf-615 (x 660-750, y 530-720), folha-virada 19,2 a 21,0 s",
+      "correcao": "Na travessia, de i=48 em diante: desfoque do fundo de 1,5 para 0,6 px, bandeira centrada em x ~640 e y ~720 com 350 px ou mais de altura aberta entre 19,2 e 20,2 s, e contraste do pano maior (expoente 2,1 para 2,6). Para passar disso é preciso filmagem de festa de torcida cedida pelo dono (bateria, bandeirão liso), com autorização de imagem."
+    },
+    {
+      "descricao": "A chapa marrom termina numa faixa clara horizontal que atravessa o quadro inteiro e parece emenda, não luz de palco.",
+      "gravidade": "baixa",
+      "criterio": "efeitos",
+      "evidencia": "sf-565, sf-580 e sf-615, y 560 a 740",
+      "correcao": "SombraDaVirada: fim de 39 para 50 e força final de 0,66 para 0,55; na linha 177 do script, abrir o degradê 'alto' de 450-540 para 380-760."
+    },
+    {
+      "descricao": "A fala cita lista do grupo e comprovante, e a imagem mostra só um celular de perfil com a tela ilegível. Pesa cerca de 0,3 em direção de arte; não justifica montar comprovante falso.",
+      "gravidade": "baixa",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-130, sf-200, folha-gancho 4,0 a 6,7 s",
+      "correcao": "Quando o dono enviar os comprovantes, mostrar um deles de 5,5 a 6,9 s, com nome, CPF, chave e banco cobertos. Até lá, manter como está."
+    },
+    {
+      "descricao": "Manchas de cor no céu quando a festa clareia para virar a marca.",
+      "gravidade": "cosmetica",
+      "criterio": "efeitos",
+      "evidencia": "sf-637 (x 560-680, y 150-270)",
+      "correcao": "PortaViraMarca: brilho máximo de 1,25 para 1,12 e desfoque de 2 px na imagem congelada a partir de p=0,2."
+    }
+  ],
+  "riscos": [
+    "Argumento mais forte contra o meu veredito: o gesto dura menos de 1 s, em contraluz, e em movimento pode parecer só alguém dançando; as cabeças e a bandeira também passam rápido. Quem vê uma vez no celular talvez não note nada, e a peça já poderia estar em 9. Mantive a condição porque o trecho é o auge e vídeo de torcida é pausado, printado e comentado.",
+    "Diretoria exigente pode dizer que isso é show, não festa de torcida. Só filmagem cedida resolve.",
+    "As pessoas são de banco de vídeo: o post não pode insinuar que são clientes, diretores ou torcedores reais.",
+    "Movimento e som foram inferidos por quadros e pela tabela de sincronia; não assisti nem ouvi. Não abri onda.png nem os styleframes 225, 255, 285, 350, 393, 435, 465 e 650 em tamanho cheio (vi esses trechos nas folhas)."
+  ],
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

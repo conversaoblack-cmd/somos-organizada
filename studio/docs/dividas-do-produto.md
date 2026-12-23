@@ -48,3 +48,5 @@ Avisado ao dono em 15/10/2026. A sessão do produto decide se muda o texto ou o 
   preço "Sócio" ao lado de "Público" (`web/src/modulos/publico/PaginaEvento.tsx:217-222`, `CartaoEvento.tsx:70-73`), embora a escolha já
   respeite o módulo. Sugestão ao produto: esconder o preço de sócio quando o módulo estiver desligado. Na peça, a gravação começa em
   "Comprar ingresso".
+- 23/12/2026 (mesa visual r7 da "Festa"): depois de convidar um porteiro, a janela "Convite enviado" diz "{nome} já tem acesso ao painel" e, logo
+  abaixo, que a pessoa ainda vai criar a senha pelo e-mail. As duas frases se contradizem. Sugestão ao produto: "{nome} recebeu o convite".

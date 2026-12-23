@@ -1,0 +1,125 @@
+{
+  "avaliador": "roteirista",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Dar tempo de tela ao ingresso e ao toque em Enviar convite (10,2 a 12,5 s) e desfazer a faixa marrom dura atrás da frase na virada. São ajustes de tempo e de degradê, sem material novo.",
+  "evidencias_usadas": [
+    "rodada-7/pacote.md",
+    "auditoria/rubrica.md",
+    "auditoria/rubrica-visual.md",
+    "auditoria/criterios-visual.json",
+    "02-direcao-de-arte.md",
+    "03-copy.md",
+    "docs/jurisprudencia-do-dono.md",
+    "marca/marca.md",
+    ".claude/skills/somos-direcao-reels/SKILL.md",
+    "rodada-7/sincronia.md",
+    "rodada-7/qc.json",
+    "evidencias/folha-peca.jpg",
+    "evidencias/folha-gancho.jpg",
+    "evidencias/folha-sistema.jpg",
+    "evidencias/folha-trocas.jpg",
+    "evidencias/folha-trocas-2.jpg",
+    "evidencias/folha-portaria.jpg",
+    "evidencias/folha-virada.jpg",
+    "evidencias/folha-fechamento.jpg",
+    "evidencias/onda.png",
+    "evidencias/sf-*.jpg (os 25 styleframes)",
+    "src/composicoes/festa/Festa.tsx (só para conferir tempos e valores das correções)"
+  ],
+  "notas": {
+    "composicao": 8.7,
+    "tipografia": 9.1,
+    "ritmo": 8.7,
+    "animacao": 9.0
+  },
+  "justificativa": {
+    "composicao": {
+      "natureza": "execucao",
+      "texto": "Um herói por quadro em quase toda a peça: a silhueta no vão (sf-0), o celular na mão (sf-130), a janela do sistema com 950 a 980 px de largura (sf-225 a sf-485). A frase mora sempre no mesmo lugar e nunca cobre a tela do produto. O fundo das telas é escuro e quieto, e o quadro 0 já conta a situação.",
+      "por_que_nao_e_10": "No clímax, a sombra da frase vira uma laje marrom lisa no terço de cima, com borda horizontal visível, e a luz da festa fica reduzida a uma faixa (sf-580, sf-615; também sf-130). A cabeça da frente encosta na última linha da frase por volta de 19,5 s. O toque em Enviar convite e o aviso de Pix copiado ficam abaixo de y 1250, o limite conservador do estúdio."
+    },
+    "tipografia": {
+      "natureza": "execucao",
+      "texto": "Archivo 800 em corpo 78 (92 no fecho), frase inteira na tela desde o corte, um destaque amarelo por frase, posição constante e palavra acendendo 1 quadro antes da voz, conforme sincronia.md. As palavras apagadas continuam legíveis nos styleframes sobre preto e sobre marrom. No gancho, 'sempre perde' já nasce amarelo e se lê no mudo no quadro 0.",
+      "por_que_nao_e_10": "Entre 11,12 e 11,85 s a frase 'Você escala alguém' fica toda apagada enquanto a tela já age, então nada guia o olho no mudo. O fecho quebra em quatro linhas, com 'antes da' sozinha."
+    },
+    "ritmo": {
+      "natureza": "hipotese",
+      "texto": "Gancho completo em 2,1 s, uma ideia por cena, LIBERADO em cima de 'porta' e JÁ UTILIZADO em cima de 'uma vez só'. A virada em tomada única dá a recompensa em 'curte', com som e luz juntos. A última frase fica cerca de 1 s parada depois de lida.",
+      "por_que_nao_e_10": "Entre 10,5 e 14,0 s passam cinco estados: ingresso, convite, convite enviado, leitor e LIBERADO. O ingresso, que é o resultado de 'libera o ingresso', fica parado só cerca de 0,5 s, e o formulário do convite cerca de 0,4 s antes do toque. Logo depois, JÁ UTILIZADO fica 1,85 s quase imóvel. O plano da mão (3 s) fala de lista e comprovante e não mostra nenhum dos dois.",
+      "metrica_que_confirma": "Curva de retenção do post: queda entre 10 e 14 s derruba a nota; retenção estável nesse trecho e nos 3 s iniciais confirma. Retenção média e taxa de pulo completam a leitura."
+    },
+    "animacao": {
+      "natureza": "execucao",
+      "texto": "O movimento mostra o caminho e não enfeita: toque em copiar com aviso real, confirmação que sobe sozinha, rolagem até o ingresso, envio com carregamento, QR que chega torto e fora de foco, assenta e ganha o tracejado, verde que sai por cima e recusa que balança. A festa que encolhe e pousa no quadrado amarelo da marca é a melhor ideia de transição da peça (632 a 645). Movimento entre quadros inferido pelas folhas.",
+      "por_que_nao_e_10": "O contador do Pix para em 29:56 por cerca de 1,6 s. O toque em Enviar (11,72 s) acontece antes de a voz dizer 'Você' (11,85) e 'escala' (12,15). No plano da mão, os toques que se ouvem não se distinguem nas folhas como gesto do polegar."
+    }
+  },
+  "pontos_fortes": [
+    "Quadro 0 resolve o gancho no mudo: homem parado do lado de fora, festa acesa à frente e 'sempre perde' já em amarelo.",
+    "A mesma porta abre e fecha a história: presa no gancho, atravessada na virada. A imagem cumpre o que a copy promete.",
+    "O mesmo ingresso (JDL8-QTCB, Camila Ferreira Nunes) aparece na compra, no LIBERADO e no JÁ UTILIZADO. A prova se segue sem explicação.",
+    "Os resultados do leitor caem na palavra certa: LIBERADO em 'porta' (13,95 s) e JÁ UTILIZADO em 'uma' (15,78 s).",
+    "A festa vira o quadrado amarelo do logo no respiro antes de 'Cadastre': a marca chega por causa da cena."
+  ],
+  "problemas": [
+    {
+      "descricao": "O ingresso com QR, resultado da frase 'libera o ingresso', fica parado só cerca de 0,5 s antes de o convite subir por cima.",
+      "gravidade": "media",
+      "criterio": "ritmo",
+      "evidencia": "folha-sistema 10,4 a 11,2 s; sf-325. Em Festa.tsx a rolagem vai do quadro 300 ao 315 e a folha do convite sobe no 330.",
+      "correcao": "Festa.tsx, T.libera: 9.92 para 9.60 (só a imagem; os tempos da Frase não mudam). A rolagem passa a 290 a 305 e o ingresso fica parado 25 quadros (0,83 s), já assentado quando a voz diz 'ingresso' (10,49 s). 'Pagamento confirmado' ainda fica 18 quadros parado (272 a 290). Mover junto os sons pagina2 de 9,90 para 9,58 e encaixe de 10,47 para 10,15."
+    },
+    {
+      "descricao": "O formulário do convite aparece e já recebe o toque: cerca de 0,4 s de leitura, e a ação vem antes da fala 'Você escala'.",
+      "gravidade": "media",
+      "criterio": "ritmo",
+      "evidencia": "folha-trocas 11,333 a 11,867 s; sf-350 (toque começando com a frase inteira apagada); sincronia.md: 'Você' em 11,85 e 'escala' em 12,15.",
+      "correcao": "Festa.tsx: T.envia de 11.72 para 11.95 e T.enviado de 11.95 para 12.15. O formulário fica 18 quadros parado (341 a 359), o toque cai entre 'Você' e 'escala', e 'Convite enviado' ainda fica cerca de 16 quadros parado (371 a 387). Mover o som toque para 11,95 e o encaixe do aviso de 12,00 para 12,20. Se ainda parecer corrido, somar 0,2 s de silêncio antes de 'pra ler' (V1 permite pausa, não esticar a voz)."
+    },
+    {
+      "descricao": "A sombra atrás da frase termina numa borda horizontal visível: o terço de cima vira uma laje marrom lisa, a luz da festa fica reduzida a uma faixa e o topo da bandeira some justo quando a festa abre.",
+      "gravidade": "media",
+      "criterio": "composicao",
+      "evidencia": "sf-565, sf-580 e sf-615, transição entre y 560 e 750; o mesmo efeito em sf-130, entre y 560 e 700.",
+      "correcao": "Festa.tsx, SombraDaVirada: fim de 39 para 52 e último valor de forca de 0.66 para 0.50 (manter 0.9 entre os quadros 15 e 32, quando a verga passa atrás do texto). No bloco da mão: SombraDaFrase forca de 0.85 para 0.72 e fim de 46 para 56. Se o branco perder contraste, reforçar só o textShadow da frase (0 2px 26px rgba(20,11,6,0.9)), sem escurecer o quadro. Conferir os quadros 130, 580 e 615."
+    },
+    {
+      "descricao": "Na virada, a cabeça do homem da frente sobe até encostar na linha 'e curte a festa'.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "folha-virada 19,533 e 19,700 s (leitura aproximada pela folha: topo da cabeça perto de y 530, base do texto em y 525); em sf-580 a folga é de cerca de 30 px.",
+      "correcao": "scripts/compor-porta-festa.py: descer só a camada do público da frente 70 px entre os quadros 565 e 600 da peça, com entrada suave, mantendo o palco e a bandeira onde estão. Meta: folga mínima de 60 px entre cabeça e texto em todos os quadros de 576 a 631."
+    },
+    {
+      "descricao": "O toque em Enviar convite e o aviso 'Código Pix copiado' ficam na faixa que o texto do post pode cobrir no Reels.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-350: botão entre y 1352 e 1470; sf-255: aviso entre y 1376 e 1550. Limite conservador do estúdio: y 1250.",
+      "correcao": "Convite: TOPO_CONVITE de 148 para 200, o que sobe o conteúdo cerca de 46 px, desde que o título 'Convidar porteiro' continue inteiro no recorte. Aviso: sobrepor à base da janela do Pix, trocando top PIX + 24 por PIX - 40, sem tapar o botão. Depois conferir com um print atual do Reels."
+    },
+    {
+      "descricao": "O contador do Pix muda para 29:56 e para ali por cerca de 1,6 s.",
+      "gravidade": "baixa",
+      "criterio": "animacao",
+      "evidencia": "folha-sistema 7,4 a 8,8 s: 29:56 em todos os quadros.",
+      "correcao": "Capturar no produto o mesmo estado com 29:55 e o aviso visível (pix-d.png) e trocar no quadro 248 (8,27 s), 1 s depois da troca anterior. Não redesenhar o número (H7)."
+    },
+    {
+      "descricao": "No fecho, 'antes da' fica sozinha numa linha e a frase ocupa quatro linhas.",
+      "gravidade": "cosmetica",
+      "criterio": "tipografia",
+      "evidencia": "sf-650 e sf-690.",
+      "correcao": "Quebrar em três linhas, como a frase seguinte: 'Cadastre sua / torcida antes da / próxima festa.', corpo 92, y 560. Conferir se a segunda linha cabe em x 120 a 960."
+    }
+  ],
+  "riscos": [
+    "Comprovante real ausente: o plano da mão (3,95 a 6,9 s) diz 'lista do grupo e comprovante' e mostra só um celular em contraluz. A frase escrita segura o sentido no mudo, e não montar comprovante falso foi a decisão certa (H8). Pesa cerca de 0,2 no ritmo e não bloqueia. Com 1 ou 2 comprovantes do dono, de dados cobertos, o trecho de 5,5 a 6,9 s ganharia a prova da dor.",
+    "A festa da virada se lê mais como show do que como festa de torcida; a bandeira lisa desfocada é a única pista. Só filmagem de torcida cedida pelo dono resolve.",
+    "Copy (fora de julgamento): a tela de convite enviado diz 'já tem acesso ao painel', e quem é da diretoria pode estranhar porteiro com acesso ao painel. É texto real do produto e passa rápido.",
+    "Não assisti ao vídeo: suavidade dos movimentos e gesto do polegar foram inferidos das folhas."
+  ],
+  "contra_o_meu_veredito": "O argumento mais forte contra a condição: os quatro critérios estão a até 0,3 da meta, a voz carrega o sentido e ninguém precisa ler o formulário nem o ingresso inteiro para entender 'escala alguém' e 'libera o ingresso'. O QR grande se reconhece em meio segundo, e a velocidade pode segurar mais do que a leitura completa. Do outro lado, um avaliador mais duro diria que a virada parece show genérico de banco e que a composição não passa de 8.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

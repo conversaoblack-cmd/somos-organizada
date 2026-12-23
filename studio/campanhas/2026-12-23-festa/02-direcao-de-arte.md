@@ -115,3 +115,6 @@ mais tempo; a tela do celular da mão responde a cada toque; o fundo das telas �
 **Depois da rodada 6 (23/12):** a câmera entra na mesma festa que se via pela porta: palco e bandeira ao fundo, fora de foco, e o público de costas,
 nítido, na frente; a bandeira abre no impacto da música. Pretos limpos, sem tarja no vão. No leitor, o ingresso se lê como outro celular e o QR
 reconhecido ganha o contorno tracejado do produto. O fundo do fecho é marrom quente, sem oliva.
+
+**Depois da rodada 7 (23/12):** na virada, uma só mão erguida, sempre aberta; a sombra atrás da frase se dissolve na luz da festa, sem linha; a bandeira
+aparece maior. O ingresso fica parado mais tempo e o toque em "Enviar convite" vem depois de a voz começar "Você escala".

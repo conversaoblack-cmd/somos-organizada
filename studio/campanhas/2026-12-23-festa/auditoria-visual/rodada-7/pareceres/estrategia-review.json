@@ -1,0 +1,113 @@
+{
+  "avaliador": "estrategia-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Tirar da virada o trecho em que a mão erguida fecha indicador e polegar em anel (aprox. quadros 601 a 625) antes de mostrar a peça ao dono.",
+  "evidencias_usadas": [
+    "auditoria-visual/rodada-7/pacote.md",
+    "auditoria-visual/rodada-7/sincronia.md",
+    "auditoria-visual/rodada-7/qc.json",
+    "auditoria/rubrica.md",
+    "auditoria/rubrica-visual.md",
+    "auditoria/criterios-visual.json",
+    "01-briefing.md",
+    "02-direcao-de-arte.md",
+    "03-copy.md",
+    "docs/jurisprudencia-do-dono.md",
+    "marca/marca.md",
+    ".claude/skills/somos-direcao-reels/SKILL.md",
+    "evidencias/folha-peca.jpg",
+    "evidencias/folha-gancho.jpg",
+    "evidencias/folha-sistema.jpg",
+    "evidencias/folha-trocas.jpg",
+    "evidencias/folha-trocas-2.jpg",
+    "evidencias/folha-portaria.jpg",
+    "evidencias/folha-virada.jpg",
+    "evidencias/folha-fechamento.jpg",
+    "evidencias/sf-0, 45, 105, 130, 200, 225, 255, 285, 325, 350, 370, 393, 412, 435, 465, 485, 535, 550, 565, 580, 615, 637, 650, 690, 790 (.jpg)",
+    "src/composicoes/festa/Festa.tsx",
+    "scripts/compor-porta-festa.py"
+  ],
+  "notas": {"direcao_de_arte": 8.7, "composicao": 9.0},
+  "justificativa": {
+    "direcao_de_arte": {
+      "natureza": "execucao",
+      "texto": "Há uma imagem-conceito que conta a venda: a porta que prende no gancho (sf-0) é a mesma que a câmera atravessa na virada (sf-535 a sf-580), e a luz da festa vira o quadrado amarelo da marca (21,07 a 21,47 s). Uma luz âmbar só, a bandeira em contraluz e a prova na portaria real (LIBERADO, depois JÁ UTILIZADO) ligam a peça à diretoria. Não é interface sobre vídeo de banco: a filmagem carrega o argumento. Poderia ser de outra marca? O conjunto não; os planos da mão no celular e do público, isolados, sim.",
+      "por_que_nao_e_10": "Fica abaixo de 9 por um problema médio no clímax: entre ~20,0 e 20,8 s a mão erguida fecha em anel, gesto que no Brasil pode ser lido como ofensivo, justo no plano da recompensa. Além disso, a sombra da frase corta o céu da festa numa faixa e o público ainda se lê mais como show do que como festa de torcida.",
+      "metrica_que_confirma": "Retenção entre 17,6 e 21,5 s sem queda maior que a do trecho do produto; comentários sobre o gesto ou sobre 'isso é show, não torcida' derrubam a nota."
+    },
+    "composicao": {
+      "natureza": "execucao",
+      "texto": "Um herói por quadro em quase toda a peça: o homem no vão, o celular, a janela do sistema, o resultado da leitura, o botão. A frase fica sempre no mesmo lugar, dentro da zona segura, e nunca cobre o conteúdo lido. A janela ocupa cerca de 960 px, com fundo quieto. No fecho, marca, frase e botão têm hierarquia clara e o botão termina em y 1209, acima da faixa do Reels.",
+      "por_que_nao_e_10": "Só detalhes de baixa gravidade: na virada a cabeça da frente encosta na última linha da frase (~quadros 584 a 593); o toque em Enviar convite (y ~1410) e o aviso do Pix copiado (y 1375 a 1550) ficam abaixo do limite conservador de y 1250; no fecho há uma nuca escura atrás da frase.",
+      "metrica_que_confirma": "Toques no link da bio ≥ 1% do alcance e retenção nos 3 s ≥ 60% (metas do briefing)."
+    }
+  },
+  "pontos_fortes": [
+    "O quadro 0 já conta a perda sem som: homem parado do lado de fora, festa acesa atrás, 'sempre perde' em amarelo.",
+    "A mesma porta abre e fecha a história; a virada numa tomada só entrega visualmente o que a copy promete.",
+    "O produto ocupa cerca de 10,7 s de 28,2 s, com telas reais e grandes, do Pix à recusa: é o trecho que convence quem decide.",
+    "A festa que vira o quadrado amarelo do logo faz a marca chegar por causa da história, não como cartela.",
+    "O fecho pede um passo só, com o botão visível de 22,4 s até o fim (cerca de 5,8 s)."
+  ],
+  "problemas": [
+    {
+      "descricao": "A mão erguida do público fecha indicador e polegar em anel, com os outros dedos em pé. No Brasil o gesto pode ser lido como ofensivo e o estúdio já tirou outra mão por esse motivo. Está no plano da recompensa, com a frase toda acesa.",
+      "gravidade": "media",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-615 (x ~760 a 860, y ~710 a 870); folha-virada de 20,033 a 20,700 s",
+      "correcao": "compor-porta-festa.py, linha 139: o vaivém do clipe volta ao quadro 136, onde a mão fecha. Manter 147-11*cos(pi*i/42) até i=42 e, depois, usar 152+6*cos(pi*(i-42)/42), que oscila entre 146 e 158 com a mão aberta e sem tranco. Recompor travessia.mp4 e conferir os quadros 595 a 631 um a um."
+    },
+    {
+      "descricao": "A sombra da frase forma uma laje marrom lisa no terço de cima e espreme a luz da festa numa faixa horizontal. A festa deveria abrir no impacto e parece ter um teto.",
+      "gravidade": "baixa",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-565, sf-580 e sf-615, transição entre y ~560 e 750",
+      "correcao": "Festa.tsx, SombraDaVirada: do quadro local 44 em diante (global 573), baixar a força de 0,66 para 0,52 e levar fim de 39 para 52, para o degradê se diluir atrás do público. Manter 0,9 enquanto a verga passa. Usar os mesmos valores finais em PortaViraMarca (linha 258) para não haver salto em 21,07 s e conferir o contraste de 'sai da porta'."
+    },
+    {
+      "descricao": "O público da virada se lê como plateia de show; a bandeira, única pista de torcida, aparece desfocada e em parte atrás da frase.",
+      "gravidade": "baixa",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-580 e sf-615",
+      "correcao": "Com o material atual: descer a bandeira cerca de 60 px no fundo (LINHA de 950 para 1010 na travessia) e reduzir o desfoque dela de 1,5 para 0,8 a partir de i=48. Para resolver de vez: 3 a 5 s de festa de torcida filmados pelo dono, de costas, sem rosto nem escudo de clube."
+    },
+    {
+      "descricao": "A luz da tela do celular cobre só a parte de cima do vidro; embaixo sobra um triângulo do fundo e o aparelho parece remendado.",
+      "gravidade": "baixa",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-200 (x ~250 a 720, y ~950 a 1160)",
+      "correcao": "compor-porta-festa.py, matriz K: levar a ponta esquerda da tela nas linhas 13 e 14 para perto de (861, 662) e (951, 690), hoje (930, 612) e (1020, 640). Valores estimados pelo quadro 200: conferir os quadros 190 a 207 e ajustar."
+    },
+    {
+      "descricao": "Na subida do público, a cabeça da frente encosta na linha 'e curte a festa.' e disputa com ela.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "folha-virada de 19,367 a 19,700 s; sf-580 (topo da cabeça em y ~557, base da frase em y ~530)",
+      "correcao": "Na travessia, descer o público 50 px quando a câmera entra: somar 50*suave(t,.55,1.) à posição vertical usada em sh, deixando ao menos 60 px entre a cabeça e a frase nos quadros 580 a 600."
+    },
+    {
+      "descricao": "O toque em Enviar convite e o aviso 'Código Pix copiado' ficam abaixo do limite conservador do estúdio (y 1250) e podem ser cobertos quando o texto do post abre.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-350 (botão em y 1352 a 1470); sf-255 (aviso em y 1375 a 1550)",
+      "correcao": "Convite: subir a janela mais 40 px (JANELA.y - 140 em vez de - 100, de 11,12 s até a entrada do leitor) e recortar o parágrafo de ajuda do print, se der sem falsear a tela. Aviso do Pix: sobrepor à borda de baixo da janela (top PIX - 60 em vez de PIX + 24), sem tapar o botão."
+    },
+    {
+      "descricao": "Uma nuca escura desfocada fica bem atrás da frase do CTA e cria uma mancha no centro do quadro.",
+      "gravidade": "cosmetica",
+      "criterio": "composicao",
+      "evidencia": "sf-650, sf-690 e sf-790 (x ~240 a 720, y ~640 a 950)",
+      "correcao": "Fecho: baixar luz de show-fundo de 0,5 para 0,42 ou aplicar nele a mesma máscara NUCA já usada na travessia."
+    }
+  ],
+  "riscos": [
+    "Comprovantes verdadeiros ainda não enviados pelo dono: pesam cerca de 0,2 em direção de arte. A voz diz 'comprovante' e a imagem mostra um celular de lado, sem conteúdo legível. Não trava a peça e não deve ser resolvido com comprovante montado.",
+    "A tela do convite diz 'já tem acesso ao painel', enquanto a promessa é que o porteiro só vê o leitor. É texto real do produto, mas uma diretoria atenta pode estranhar.",
+    "Custo de oportunidade: esta é a sétima rodada visual. Depois da correção do gesto, mais polimento com o mesmo material tende a render menos do que publicar e medir, ou do que conseguir uma filmagem real de torcida.",
+    "O funil trava fora da peça: o cadastro termina com vídeo de verificação gravado na sede e a conta de recebimento passa por análise. O texto do post já avisa; manter o aviso.",
+    "Peça para Reels orgânico; nada aqui autoriza verba paga."
+  ],
+  "argumento_contra_o_veredito": "O gesto dura menos de um segundo, em contraluz e no canto do quadro, e quase ninguém o verá num celular em movimento. Segurar por isso uma peça que já comunica bem atrasa o teste que importa, o cadastro de torcidas. No sentido oposto, quem for mais duro dirá que público de show e mão com celular são banco genérico e que a direção de arte não passa de 8.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

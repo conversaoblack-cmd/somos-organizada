@@ -585,3 +585,7 @@ embaixo, arquibancada de quadradinhos chamando atenção atrás, legenda): preci
   no vão, blocos de compressão e festa escurecendo depois do impacto. **Lição:** `Image.transform` pinta de preto o que está fora do clipe (estender a borda antes);
   compensar luz de clipe escuro levanta sombra e blocos (melhor ir e voltar no trecho aceso); recortar o público pela própria contraluz
   e pôr atrás a festa do gancho resolve continuidade e bandeira de uma vez.
+- **Festa, mesa visual, rodada 7 (23/12):** 8,75, sem veto (8,65 na 6). Passam de 9 só tipografia e técnica. Consenso: sombra da frase com fim visível na virada e,
+  de novo, gesto de mão (entre 20,0 e 20,9 s a mão erguida fechava um "OK"), embora eu tivesse dito ao dono que só havia mãos abertas (prévia 10). Corrigido
+  na prévia 11, junto com os tempos do ingresso e do convite. **Lição:** a conferência de mão é ampliada, a cada 3 quadros e no clipe de origem; folha
+  pequena não serve. As cadeiras estimam em 0,2 a 0,4 o peso, em direção de arte, da falta de torcida filmada e de comprovantes reais.

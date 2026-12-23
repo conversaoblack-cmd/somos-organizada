@@ -1,0 +1,102 @@
+{
+  "avaliador": "marketing-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Tirar a faixa horizontal escura que corta a festa na virada (quadros 565 a 631) e deixar a bandeira aparecer inteira. É o quadro da recompensa e hoje é o que mais denuncia montagem.",
+  "evidencias_usadas": [
+    "auditoria-visual/rodada-7/pacote.md",
+    "evidencias/sf-0, 45, 105, 130, 200, 225, 255, 285, 325, 350, 370, 393, 412, 435, 465, 485, 535, 550, 565, 580, 615, 637, 650, 690, 790 (.jpg)",
+    "evidencias/folha-peca.jpg", "evidencias/folha-gancho.jpg", "evidencias/folha-sistema.jpg", "evidencias/folha-trocas.jpg", "evidencias/folha-trocas-2.jpg", "evidencias/folha-portaria.jpg", "evidencias/folha-virada.jpg", "evidencias/folha-fechamento.jpg",
+    "evidencias/onda.png", "sincronia.md", "qc.json",
+    "studio/auditoria/rubrica-visual.md", "studio/auditoria/rubrica.md", "studio/auditoria/criterios-visual.json",
+    "02-direcao-de-arte.md", "03-copy.md", "studio/docs/jurisprudencia-do-dono.md", "studio/marca/marca.md", "studio/.claude/skills/somos-direcao-reels/SKILL.md",
+    "studio/src/composicoes/festa/Festa.tsx (para achar a causa da faixa e dar valores nas correções)"
+  ],
+  "notas": {"direcao_de_arte": 8.6, "composicao": 8.6, "tipografia": 9.1, "ritmo": 8.8, "mockups": 9.0},
+  "justificativa": {
+    "direcao_de_arte": {
+      "natureza": "execucao",
+      "texto": "A ideia é da peça: o homem preso do lado de fora da festa, a mesma porta sem ninguém na virada, a câmera que atravessa e a festa que fecha no quadrado amarelo da marca. Uma luz âmbar só costura filmagem e telas. Não é banco genérico com interface por cima.",
+      "por_que_nao_e_10": "O conceito é próprio, mas a festa ainda se lê como show qualquer: a bandeira, único sinal de torcida, aparece como mancha desfocada e cortada pela sombra. A faixa horizontal de luz na virada parece degradê aplicado. A cena do celular não mostra lista nem comprovante."
+    },
+    "composicao": {
+      "natureza": "execucao",
+      "texto": "Um herói por quadro, frase sempre no mesmo lugar (y 290), fundo das telas quieto, resultado do leitor em 960 px. LIBERADO, JÁ UTILIZADO e o botão Link na bio ficam acima de y 1250.",
+      "por_que_nao_e_10": "Na virada a sombra da frase termina numa linha visível entre y 560 e 750 e tapa a parte de cima da bandeira; a silhueta escura da esquerda pesa mais que a festa. O toque em Enviar convite (y 1410) e o aviso de Pix copiado (y 1435 a 1490) caem abaixo de y 1250, onde a interface do Reels pode cobrir."
+    },
+    "tipografia": {
+      "natureza": "execucao",
+      "texto": "Archivo 800 em 78 e 92 px, frase inteira desde o corte, um destaque amarelo por frase, palavra acendendo com a voz. O gancho se lê no mudo no quadro 0. Contraste bom, inclusive nas palavras em espera.",
+      "por_que_nao_e_10": "A frase da portaria fica 0,7 s inteira apagada (11,12 a 11,82 s) enquanto o convite já se move; e na virada a última linha encosta na borda da sombra e na bandeira."
+    },
+    "ritmo": {
+      "natureza": "hipotese",
+      "texto": "Cortes presos à fala, resultado do leitor com tempo de leitura (LIBERADO cerca de 1 s, JÁ UTILIZADO 1,8 s) e respiro de festa antes da marca.",
+      "por_que_nao_e_10": "O convite passa por formulário, toque, envio e confirmação em 1,8 s, com muito texto miúdo: o formulário fica assentado só cerca de 0,35 s antes do toque. E os primeiros 3,95 s são uma tomada só, com aproximação lenta.",
+      "metrica_que_confirma": "Taxa de pulo e retenção nos 3 s (gancho de uma tomada só); retenção média e queda entre 11 e 13 s (convite)."
+    },
+    "mockups": {
+      "natureza": "execucao",
+      "texto": "Telas reais, grandes, nítidas e sem moldura falsa. O QR agora se lê como outro celular visto pela câmera, torto, desfocado e assentando, com o contorno do leitor. O código JDL8-QTCB e o nome batem do ingresso à recusa.",
+      "por_que_nao_e_10": "O texto de apoio do convite e do aviso 'Salve o link' fica abaixo dos 40 px da regra H3, e a borda dourada do celular lido é um fio uniforme, que ainda parece traço desenhado."
+    }
+  },
+  "pontos_fortes": [
+    "Gancho legível no mudo desde o quadro 0: um homem parado diante da festa e a perda em amarelo.",
+    "A mesma porta abre e resolve a história; a virada sai do problema mostrado, não de um efeito.",
+    "Prova concreta do 'uma vez só': o mesmo ingresso, o mesmo nome e código, LIBERADO e depois JÁ UTILIZADO.",
+    "Fecho limpo: marca, uma frase e um botão, sem preço da plataforma."
+  ],
+  "problemas": [
+    {
+      "descricao": "Na virada, a sombra atrás da frase acaba numa faixa horizontal visível, de borda a borda: marrom em cima, dourado chapado embaixo. Lê-se como degradê aplicado e apaga a metade de cima da bandeira.",
+      "gravidade": "media",
+      "criterio": "composicao",
+      "evidencia": "sf-565, sf-580, sf-615 (y 560 a 750); folha-virada 18,867 a 21,033 s",
+      "correcao": "Festa.tsx, SombraDaVirada: depois do quadro 565, trocar o degradê linear de largura total por um radial atrás da frase, por exemplo radial-gradient(620px 300px at 540px 415px, rgba(60,28,10,0.62) 0%, rgba(60,28,10,0.5) 45%, rgba(60,28,10,0) 100%) em multiply, com transição de 12 quadros a partir do linear atual (que segue necessário enquanto a verga passa, 537 a 561). Repetir o mesmo radial em PortaViraMarca para não haver salto em 632."
+    },
+    {
+      "descricao": "A festa se lê como show de banco: a bandeira é o único sinal de torcida e aparece como mancha fina e desfocada atrás da frase. A recompensa fica menos 'nossa' que o problema.",
+      "gravidade": "media",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-565, sf-580, sf-615",
+      "correcao": "Em compor-porta-festa.py, de 576 a 631: reduzir o desfoque da camada da bandeira pela metade, ampliá-la cerca de 1,35x e centrá-la perto de x 600, y 700, entre a cabeça da esquerda e a mão erguida, começando abaixo de y 560. Para passar de 9 com folga, seria preciso filmagem de torcida cedida pelo dono (bandeirão, bateria), sem clube identificável."
+    },
+    {
+      "descricao": "Convite rápido demais para o texto que mostra: o formulário assenta por volta de 11,37 s e o toque já vem em 11,72 s; a confirmação traz cinco linhas em menos de 1 s, junto da frase.",
+      "gravidade": "media",
+      "criterio": "ritmo",
+      "evidencia": "folha-trocas 11,200 a 12,933 s; sf-350, sf-370",
+      "correcao": "Mudar T.envia de 11.72 para 11.90 e T.enviado de 11.95 para 12.13, com o som do toque e do aviso no mesmo quadro. O formulário ganha cerca de 0,5 s de leitura e a confirmação ainda fica cerca de 0,8 s."
+    },
+    {
+      "descricao": "A cena do celular não prova 'lista do grupo e comprovante': a tela está de perfil e só se vê brilho. A frase e o som carregam a informação sozinhos.",
+      "gravidade": "baixa",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-130, sf-200",
+      "correcao": "Quando o dono enviar os comprovantes verdadeiros (dados cobertos), inserir de 5,5 a 6,9 s um plano da tela com o comprovante na mesma luz âmbar. Até lá, manter; não montar comprovante."
+    },
+    {
+      "descricao": "O toque em Enviar convite e o aviso de Pix copiado ficam na faixa que a interface do Reels pode cobrir.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-350 (botão em y 1410), sf-255 (aviso em y 1435 a 1490)",
+      "correcao": "No convite, recortar a descrição de três linhas subindo o formulário cerca de 160 px, para o botão ficar perto de y 1250. No Pix, reduzir PIX de 735 para 700 e o vão do aviso de 24 para 12 px."
+    },
+    {
+      "descricao": "O fio dourado na lateral do celular lido tem espessura e brilho iguais de ponta a ponta e parece contorno desenhado.",
+      "gravidade": "cosmetica",
+      "criterio": "mockups",
+      "evidencia": "sf-412, sf-465",
+      "correcao": "Trocar o inset de 3 px a 0,75 por um degradê vertical: 0 no topo, 0,7 perto de 40% da altura e 0,1 na base, com 1 px de desfoque."
+    }
+  ],
+  "riscos": [
+    "Falta dos comprovantes verdadeiros: pesa cerca de 0,2 em direção de arte. Não impede a peça de funcionar, porque a frase e a prova do produto sustentam a ideia, mas o dono pediu isso e pode cobrar.",
+    "O R$ 88,00 é o preço do ingresso fictício, não da plataforma; não fere a regra de não mostrar preço. Quem vê rápido pode confundir.",
+    "Parte do público pode ler a porta do gancho como telão ou janela, porque a festa ocupa um retângulo de borda reta e o chão não continua lá dentro.",
+    "Movimento entre quadros foi inferido pelas folhas; não assisti ao vídeo nem ouvi o som."
+  ],
+  "argumento_contra_o_proprio_veredito": "A faixa de luz dura cerca de 2 s, atrás de uma frase em destaque e no pico da música: no celular, muita gente a leria como luz de palco. Se for assim, ela é detalhe de baixa gravidade, direção de arte e composição chegam a 9 e a condição é preciosismo. Do outro lado, quem aplica Q2 ao pé da letra diria que uma festa sem sinal claro de torcida poderia ser de um app de ingressos qualquer, e a direção de arte não passaria de 8.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}
