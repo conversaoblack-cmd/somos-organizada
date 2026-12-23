@@ -1,7 +1,7 @@
-# Direção de arte · Festa (2026-12-23) · v1, para o portão visual
+# Direção de arte · Festa (2026-12-23) · v1, REPROVADA pelo dono em 23/12/2026
 
 Feita sobre a copy v10 aprovada pelo dono e o take 1 da voz (`audio/festa/take/take-1-lucas-z.mp3`). Lei: `docs/jurisprudencia-do-dono.md`.
-**Ainda sem nota:** a mesa visual não viu esta direção.
+**Reprovada:** "Tudo muito ridículo. Tem que pegar imagens reais, comprovantes reais." Vale a H8. Os tempos da voz continuam valendo.
 
 ## A imagem em uma frase
 

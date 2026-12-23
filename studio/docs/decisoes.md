@@ -536,3 +536,8 @@ embaixo, arquibancada de quadradinhos chamando atenção atrás, legenda): preci
 - **Voz da Festa recebida (23/12):** Lucas Z, 27,1 s (fala até 26,7 s); transcrição local bate nas 8 frases. A frase mais corrida é a última
   (~7,4 sílabas/s; média 5,9). Direção de arte v1 em `02-direcao-de-arte.md`: a porta que abre e fecha a história, câmera = diretoria.
   Dois styleframes prontos, sem nota da mesa. **Aguarda o dono dizer se a ideia da porta segue.**
+- **O dono reprovou a porta em 3D (23/12):** "Tudo muito ridículo. Tem que pegar imagens reais, comprovantes reais." Virou a H8. Busca em
+  banco gratuito: Mixkit (licença varia por clipe; só `videoFree` serve, `videoRestricted` não) e Coverr (livre, mas mistura clipe de IA e
+  "Premium"). As festas achadas são balada estrangeira, sem cara de torcida; de útil, só `mixkit 341` (mãos sob lâmpadas, sem rosto).
+  Pexels e Pixabay recusam acesso automático daqui. Caminho: filmagem do dono + Pix de verdade com dados cobertos. O código da porta fica
+  só como histórico.

@@ -15,6 +15,7 @@ qualquer outra coisa, com data e fala. Quando uma regra daqui diverge de uma ski
 | H5 | **Legenda limpa:** sem caixa, 1 a 3 palavras por vez, grande, sempre no mesmo lugar da zona segura, uma só cor de destaque para a palavra-chave, sincronizada com a voz por palavra. | "o legendado do vídeo não tá bom" | Sem fundo/caixa; ≤ 3 palavras na tela; posição constante; tempo de cada palavra = tempo da fala (±2 quadros). |
 | H6 | **Mockup de celular bem acabado** (aparelho crível, luz de verdade) ou **sem moldura** quando a câmera entra na tela; nunca um retângulo com borda desenhada. | "O mockup do celular navegando não tá bom" | Aparelho com volume, borda e reflexo críveis; acima de ~2× de aproximação, sem moldura. |
 | H7 | **Telas reais do sistema em uso**, gravadas do produto (portaria lendo QR, diretoria no menu criando evento etc.), nunca telas redesenhadas ou inventadas. | "tem que replicar exatamente com a nossa arquitetura" (15/10/2026) | Origem de toda tela em `public/**/…-origem.json`. |
+| H8 | **Imagem real, não cena desenhada.** Pessoas, lugares, festa e objetos do mundo (comprovante, porta, salão) aparecem em filmagem ou foto reais; nada de boneco, silhueta desenhada ou papel montado. | "Não, tudo muito ridículo. Tem que pegar imagens reais, comprovantes reais." (23/12/2026, sobre a porta 3D da Festa) | Origem e licença de cada imagem em registro; comprovante verdadeiro, cedido pelo dono, com dados pessoais cobertos. |
 
 ## Voz e som
 
