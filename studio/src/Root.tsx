@@ -12,7 +12,7 @@ import {DURACAO_SOCIOS} from './composicoes/socios/tempos';
 import {SocioEmDia} from './composicoes/socio-em-dia/SocioEmDia';
 import {DURACAO as DURACAO_SOCIO_EM_DIA} from './composicoes/socio-em-dia/tempos';
 import {MundoEmDia, TesteGente} from './composicoes/socio-em-dia/MundoEmDia';
-import {EstudoPorta} from './composicoes/festa/PortaFesta';
+import {DURACAO_FESTA, Festa} from './composicoes/festa/Festa';
 import {FORMATOS, FPS} from './formatos';
 import {carregarFontes} from './marca/fontes';
 
@@ -49,8 +49,7 @@ export const Root: React.FC = () => {
         <Composition id="SocioEmDia" component={SocioEmDia} durationInFrames={DURACAO_SOCIO_EM_DIA} fps={FPS} width={v.width} height={v.height} />
       </Folder>
       <Folder name="Festa">
-        <Composition id="FestaPortaGancho" component={EstudoPorta} defaultProps={{cena: 'gancho' as const}} durationInFrames={90} fps={FPS} width={v.width} height={v.height} />
-        <Composition id="FestaPortaVirada" component={EstudoPorta} defaultProps={{cena: 'virada' as const}} durationInFrames={90} fps={FPS} width={v.width} height={v.height} />
+        <Composition id="Festa" component={Festa} durationInFrames={DURACAO_FESTA} fps={FPS} width={v.width} height={v.height} />
       </Folder>
       <Folder name="Testes">
         <Composition id="TesteGenteReal" component={() => <TesteGente.Provider value><MundoEmDia /></TesteGente.Provider>} durationInFrames={DURACAO_SOCIO_EM_DIA} fps={FPS} width={v.width} height={v.height} />

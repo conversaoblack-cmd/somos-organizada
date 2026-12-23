@@ -1,0 +1,166 @@
+{
+ "_comentario": "Festa: quem NÃO é sócio compra 1 ingresso da Festa de 36 anos no Pix; o aviso da Pagar.me confirma sozinho (sem 'Já paguei'). Módulo de sócios DESLIGADO na demonstração. O mesmo ingresso entra na portaria (festa-portaria.json).",
+ "base": "http://127.0.0.1:4173",
+ "ocultar": [
+  {
+   "seletor": "button[aria-label^='Ajuda']"
+  },
+  {
+   "texto": "Ambiente de teste da Pagar.me"
+  },
+  {
+   "texto": "Ambiente de teste: nenhuma cobrança real"
+  }
+ ],
+ "passos": [
+  {
+   "acao": "abrir",
+   "url": "/brasil",
+   "ms": 2500
+  },
+  {
+   "acao": "tocar",
+   "nome": "evento",
+   "texto": "Festa de 36 anos da Torcida",
+   "exato": true,
+   "depoisMs": 2200
+  },
+  {
+   "acao": "print",
+   "nome": "evento"
+  },
+  {
+   "acao": "tocar",
+   "nome": "comprar-ingresso",
+   "texto": "Comprar ingresso",
+   "exato": true,
+   "depoisMs": 1500,
+   "opcional": true
+  },
+  {
+   "acao": "print",
+   "nome": "comprar"
+  },
+  {
+   "acao": "tocar",
+   "nome": "continuar",
+   "papel": "button",
+   "nomeAcessivel": "Continuar",
+   "exato": true,
+   "depoisMs": 1000
+  },
+  {
+   "acao": "digitar",
+   "rotulo": "Nome completo do titular",
+   "texto": "Camila Ferreira Nunes"
+  },
+  {
+   "acao": "digitar",
+   "rotulo": "CPF do titular",
+   "texto": "11144477735"
+  },
+  {
+   "acao": "tocar",
+   "nome": "usar-dados",
+   "papel": "button",
+   "nomeAcessivel": "Usar os dados do ingresso 1",
+   "opcional": true
+  },
+  {
+   "acao": "digitar",
+   "rotulo": "E-mail",
+   "texto": "camila.nunes@exemplo.test"
+  },
+  {
+   "acao": "digitar",
+   "rotulo": "Celular (WhatsApp)",
+   "texto": "71982223344"
+  },
+  {
+   "acao": "digitar",
+   "rotulo": "Crie uma senha",
+   "texto": "senha123456"
+  },
+  {
+   "acao": "tocar",
+   "nome": "ir-pagamento",
+   "papel": "button",
+   "nomeAcessivel": "Ir para pagamento",
+   "depoisMs": 1800
+  },
+  {
+   "acao": "print",
+   "nome": "pagamento"
+  },
+  {
+   "acao": "tocar",
+   "nome": "gerar-pix",
+   "papel": "button",
+   "nomeAcessivel": "Gerar Pix",
+   "depoisMs": 500
+  },
+  {
+   "acao": "esperar",
+   "texto": "Pague com Pix",
+   "timeout": 30000
+  },
+  {
+   "acao": "pausa",
+   "ms": 2500
+  },
+  {
+   "acao": "print",
+   "nome": "pix"
+  },
+  {
+   "acao": "pausa",
+   "ms": 1200
+  },
+  {
+   "acao": "pagarPix",
+   "aviso": true,
+   "ms": 100
+  },
+  {
+   "acao": "esperar",
+   "texto": "Pagamento confirmado!",
+   "exato": true,
+   "timeout": 30000
+  },
+  {
+   "acao": "pausa",
+   "ms": 2500
+  },
+  {
+   "acao": "print",
+   "nome": "pix-confirmado"
+  },
+  {
+   "acao": "tocar",
+   "nome": "minha-conta",
+   "papel": "link",
+   "nomeAcessivel": "Minha conta",
+   "depoisMs": 2500,
+   "opcional": true
+  },
+  {
+   "acao": "print",
+   "nome": "conta"
+  },
+  {
+   "acao": "tocar",
+   "nome": "mostrar-qr",
+   "papel": "button",
+   "nomeAcessivel": "Mostrar ingresso",
+   "depoisMs": 2500
+  },
+  {
+   "acao": "print",
+   "nome": "ingresso-qr"
+  },
+  {
+   "acao": "pausa",
+   "ms": 1500
+  }
+ ]
+}

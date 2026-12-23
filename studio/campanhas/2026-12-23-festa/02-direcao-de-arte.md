@@ -66,3 +66,24 @@ silêncio, com a batucada abafada de volta · 6→7 a luz da festa vira o fundo 
 - **Pessoas:** silhueta desenhada em código. Funciona pela fresta; com a porta aberta ainda parece recorte. Saídas: modelos de biblioteca só
   como sombra (Rocketbox, MIT; depende do dono) ou a câmera subir para as luzes e a bandeira.
 - **Comprovantes:** 4 papéis ocupam metade do quadro; no quadro 0 só pode haver 1, senão somem a porta e a frase.
+
+---
+
+# Direção v2: filmagem real (23/12/2026)
+
+O dono escolheu "Usar banco de vídeos". Composição: `src/composicoes/festa/Festa.tsx` (id `Festa`).
+
+**Ideia:** a festa se ouve e se vê desfocada, do lado de fora, até a diretoria sair da porta. Aí a imagem e o som abrem.
+
+| Tempo (s) | Voz | Imagem | Som |
+|---|---|---|---|
+| 0–4,7 | Sua diretoria perde a festa… | mão no celular à noite, luzes desfocadas ao fundo | bateria abafada, como do lado de fora |
+| 4,7–8,4 | Lista no grupo não confere o Pix. | o dedo rolando a tela | abafada |
+| 8,4–13,2 | Agora o sistema vende, confere o Pix e libera | tela real: Pix → Pagamento confirmado → ingresso com QR | abafada |
+| 13,2–16,2 | Você escala alguém pra ler o QR | leitor real → LIBERADO | abafada |
+| 16,2–19,1 | Cada ingresso entra uma vez só. | o mesmo QR de novo → JÁ UTILIZADO | abafada |
+| 19,1–20,9 | Sua diretoria sai da porta | público de costas, bandeiras no ar | abafada até o corte |
+| 20,9–23,0 | e curte a festa. | lâmpadas douradas, mãos para cima | **a bateria abre inteira** |
+| 23,0–29,7 | Cadastre… / Você só paga… | mesmas lâmpadas, luz baixa; marca e botão | bateria sai |
+
+**Falta:** comprovantes de Pix verdadeiros no gancho e no bloco 2 (só do dono, com dados cobertos). Não montamos comprovante.

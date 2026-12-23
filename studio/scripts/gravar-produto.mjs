@@ -286,6 +286,18 @@ async function executar(page, passo, {base, t0, marcas, prints, pasta, ocultar, 
       if (!orderId) throw new Error(`pagarPix: pedido ${m[2]} sem orderId`);
       const r = await fetch(`http://127.0.0.1:4010/__pagar/${orderId}`, {method: 'POST'});
       if (!r.ok) throw new Error(`pagarPix: Pagar.me simulada respondeu ${r.status}`);
+      if (passo.aviso) {
+        // "aviso": true → a Pagar.me simulada AVISA o sistema (webhook real do produto), como em produção: a tela do Pix
+        // vira "Pagamento confirmado!" sozinha, sem o toque em "Já paguei". O token fica só na memória, nunca no log.
+        const token = (await ler(`torcidas/${tid}/privado/pagarme`)).fields?.webhookToken?.stringValue;
+        if (!token) throw new Error('pagarPix: torcida sem webhook configurado no ambiente local');
+        const w = await fetch(`http://127.0.0.1:5001/demo-somos/southamerica-east1/pagarmeWebhook/${tid}/${token}`, {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({id: `hook_${m[2]}`, type: 'order.paid', data: {id: orderId}}),
+        });
+        if (!w.ok) throw new Error(`pagarPix: o aviso da Pagar.me respondeu ${w.status}`);
+      }
       await page.waitForTimeout(passo.ms ?? 300);
       break;
     }

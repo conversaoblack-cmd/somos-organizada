@@ -541,3 +541,6 @@ embaixo, arquibancada de quadradinhos chamando atenção atrás, legenda): preci
   "Premium"). As festas achadas são balada estrangeira, sem cara de torcida; de útil, só `mixkit 341` (mãos sob lâmpadas, sem rosto).
   Pexels e Pixabay recusam acesso automático daqui. Caminho: filmagem do dono + Pix de verdade com dados cobertos. O código da porta fica
   só como histórico.
+- **Festa, direção v2 (23/12):** o dono escolheu banco de vídeos. Três clipes do Coverr e um do Mixkit (licenças em
+  `public/festa/LICENCAS.md`); telas da festa gravadas de novo com o módulo de sócios desligado e o Pix confirmado pelo aviso
+  da Pagar.me (`pagarPix` com `"aviso": true`). A cena 3D saiu do código (fica no histórico do Git).
