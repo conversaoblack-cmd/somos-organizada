@@ -1,0 +1,141 @@
+{
+  "avaliador": "marketing-review",
+  "veredito": "APROVA",
+  "evidencias_usadas": [
+    "studio/campanhas/2026-12-23-festa/auditoria-copy/rodada-7/pacote.md",
+    "studio/auditoria/rubrica-copy.md",
+    "studio/auditoria/rubrica.md",
+    "studio/auditoria/criterios-copy.json",
+    "studio/campanhas/2026-12-23-festa/01-briefing.md",
+    "studio/campanhas/2026-12-23-festa/03-copy.md",
+    "studio/campanhas/2026-12-23-festa/contagem.txt",
+    "studio/marca/marca.md",
+    "studio/conhecimento/publico.md",
+    "studio/conhecimento/verdade-do-produto.md",
+    "studio/docs/jurisprudencia-do-dono.md",
+    "studio/campanhas/2026-12-20-socios/03-copy.md",
+    "studio/campanhas/2026-12-21-socio-em-dia/03-copy.md",
+    "studio/campanhas/2026-12-21-caravana/03-copy.md",
+    "functions/src/api/ingressos.ts (165-510)",
+    "functions/src/api/saas.ts",
+    "functions/src/dominio/processamento.ts (busca: linhas 71, 124-126, 149)",
+    "functions/src/api/webhook.ts (busca: linha 97)",
+    "web/src/modulos/admin/PortariaEquipe.tsx",
+    "web/src/modulos/admin/Eventos.tsx e tours.ts (busca: festa)",
+    "web/src/modulos/publico/PaginaPedido.tsx (60-349)",
+    "web/src/modulos/portaria/Portaria.tsx (busca: Liberado, Já utilizado, documento)",
+    "web/src/landing/Landing.tsx (busca: cadastro, demonstração, taxa)"
+  ],
+  "notas": {
+    "objetivo": 9.3,
+    "gancho": 9.2,
+    "argumento": 9.4,
+    "promessa": 9.4,
+    "clareza": 9.3,
+    "extensao": 9.5,
+    "cta": 9.3
+  },
+  "justificativa": {
+    "objetivo": {
+      "natureza": "hipotese",
+      "texto": "Uma dor (diretoria na porta), um público (diretoria) e uma ação (cadastrar). A peça vende tempo e respeito, não a ferramenta.",
+      "por_que_nao_e_10": "Não depende do texto: falta saber se a dor pessoal de perder a festa leva a diretoria a cadastrar mais do que a dor de controle. Nada no texto melhora esta nota.",
+      "resolve_no_texto": false,
+      "metrica_que_confirma": "cadastros de torcida em 7 dias e toques no link da bio (>= 1% do alcance)"
+    },
+    "gancho": {
+      "natureza": "hipotese",
+      "texto": "'Sua diretoria' escolhe o público nas duas primeiras palavras, 'perde a festa' é perda concreta e 'conferindo comprovante' é cena reconhecível. Voz e tela dizem o mesmo.",
+      "por_que_nao_e_10": "Não depende do texto: a causa ('conferindo comprovante') só termina de ser falada por volta de 3,5 s, então o primeiro 1,5 s depende da frase inteira na tela e da imagem da porta. Testei pôr 'na porta' na frase: 'perde a festa na porta, conferindo comprovante' depende da vírgula e quebra a regra do dono. Nada no texto melhora com segurança.",
+      "resolve_no_texto": false,
+      "metrica_que_confirma": "taxa de pulo e retenção nos 3 s (>= 60%)"
+    },
+    "argumento": {
+      "natureza": "execucao",
+      "texto": "Ordem lógica: a lista não prova quem pagou, o sistema confere o Pix, a pessoa escalada lê o QR, o ingresso entra uma vez só, a diretoria curte. Nenhuma batida sobra.",
+      "por_que_nao_e_10": "Não depende do texto: a passagem de 'confere o Pix' para 'QR do ingresso' fica subentendida. É a imagem que precisa mostrar o Pix confirmado virando ingresso com QR. Dizer isso na voz passaria de 70 palavras ou obrigaria a cortar uma prova.",
+      "resolve_no_texto": false
+    },
+    "promessa": {
+      "natureza": "hipotese",
+      "texto": "'Sua diretoria curte a festa sem conferir comprovante' é desejável, cabe numa frase e é do tamanho do produto: some o comprovante, não a pessoa na porta.",
+      "por_que_nao_e_10": "Não depende do texto: a diretoria só acredita se vir a confirmação acontecer sem ninguém tocar em nada. Prometer mais (porta sem ninguém, sem fila) seria falso. Nada no texto melhora esta nota.",
+      "resolve_no_texto": false,
+      "metrica_que_confirma": "retenção média (>= 50%) e comentários ou mensagens perguntando como funciona"
+    },
+    "clareza": {
+      "natureza": "execucao",
+      "texto": "Uma ideia por frase, sem jargão; as frases de tela contam a história inteira no mudo.",
+      "por_que_nao_e_10": "Resolve no texto: em 'Você só paga quando estiver no ar' falta dizer o que estará no ar. Sozinha e no mudo, a frase não se explica (regra do dono). Correção: 'Você só paga quando sua torcida estiver no ar.' (total 70 palavras). Com ela, 9,5.",
+      "resolve_no_texto": true
+    },
+    "extensao": {
+      "natureza": "execucao",
+      "texto": "68 palavras conferidas uma a uma. Pela referência da Sócio em dia (69 palavras em 29,2 s), cabe em 30 s sem acelerar a voz.",
+      "por_que_nao_e_10": "A margem é de cerca de 1 s: uma pausa mais longa antes da virada já encosta nos 30 s."
+    },
+    "cta": {
+      "natureza": "hipotese",
+      "texto": "Um passo, com o lugar do toque na voz e na tela, prazo ligado ao assunto (próxima festa) e garantia verdadeira (a cobrança só nasce em publicarSite). O destino /cadastro existe e é o botão do site.",
+      "por_que_nao_e_10": "Resolve no texto: a garantia, que tira o risco da decisão, está sem sujeito. Correção: 'Você só paga quando sua torcida estiver no ar.' (a mesma da clareza). Com ela, 9,5. Muda a frase da série que o dono aprovou, então a decisão é dele.",
+      "resolve_no_texto": true,
+      "metrica_que_confirma": "toques no link da bio (>= 1% do alcance) e cadastros em 7 dias"
+    }
+  },
+  "escolhas": {
+    "batida_2": {
+      "preferida": "A",
+      "texto": "Lista no grupo não prova quem pagou.",
+      "motivo": "Explica por que existe comprovante na porta e liga o gancho à prova; a B quase repete 'Funciona… até a porta do ônibus', da Caravana."
+    },
+    "batida_3": {
+      "preferida": "A",
+      "texto": "Agora o sistema vende o ingresso e confere o Pix.",
+      "motivo": "Deixa claro que a compra acontece no sistema; a B pode soar como se ele conferisse o Pix que cai na conta do tesoureiro, o que o produto não faz."
+    },
+    "batida_4": {
+      "preferida": "A",
+      "texto": "Você escala quem lê o QR do ingresso na porta.",
+      "motivo": "Sujeito e verbo vêm primeiro e a diretoria fica no comando; na B o verbo principal só chega depois de cinco palavras, pior no mudo."
+    }
+  },
+  "pontos_fortes": [
+    "Gancho e virada são espelho (perde / curte; conferindo / sem conferir): a promessa responde exatamente à dor.",
+    "A objeção é derrubada por um fato, sem culpar cargo e sem falar mal do Pix.",
+    "Promessa do tamanho do produto: alguém continua na porta, escolhido pela diretoria.",
+    "CTA com prazo ligado ao assunto da peça, sem inventar urgência.",
+    "Sem preço, sem 'lucro' e sem a palavra 'sócio' na voz, na tela e no post."
+  ],
+  "problemas": [
+    {
+      "descricao": "A garantia não diz o que estará no ar; a frase não se entende sozinha no mudo.",
+      "gravidade": "baixa",
+      "criterio": "clareza",
+      "evidencia": "03-copy.md, batida 6, segunda frase",
+      "correcao": "Voz e tela: 'Você só paga quando sua torcida estiver no ar.' (total 70 palavras). Depende do dono, porque muda a frase da série."
+    },
+    {
+      "descricao": "No post, o convite para cadastrar só aparece no sexto parágrafo, depois do corte do 'mais'.",
+      "gravidade": "baixa",
+      "criterio": "cta",
+      "evidencia": "03-copy.md, Texto do post",
+      "correcao": "Logo depois da primeira linha: 'Cadastre sua torcida antes da próxima festa: link na bio.' O parágrafo final continua com os detalhes do cadastro."
+    },
+    {
+      "descricao": "O comentário fixado puxa conversa, mas não leva ao cadastro.",
+      "gravidade": "cosmetica",
+      "criterio": "cta",
+      "evidencia": "03-copy.md, Comentário fixado",
+      "correcao": "'Na festa da sua torcida, a entrada hoje é na lista, no comprovante ou no QR? Conta aqui. Para cadastrar sua torcida, o link está na bio.'"
+    }
+  ],
+  "riscos": [
+    "Se a gravação não mostrar o Pix confirmado virando ingresso com QR sem ninguém tocar em nada, o argumento perde a prova principal.",
+    "Quem tem festa em poucos dias pode ler 'antes da próxima festa' como prazo garantido: ainda há vídeo de verificação, aprovação (normalmente até 1 dia útil) e conta de recebimento. O post explica; a voz não promete prazo.",
+    "'Cada ingresso entra uma vez só' é quase a frase da Caravana ('Cada QR entra uma vez só'). A Festa sai primeiro, então quem deve mudar é a Caravana quando voltar.",
+    "Torcida que faz festa de entrada livre não se reconhece no gancho; é um limite da pauta, não da frase."
+  ],
+  "argumento_contra_o_veredito": "A peça é correta e bem amarrada, mas previsível: o gancho afirma uma dor sem número, pergunta ou surpresa. Uma diretoria que se orgulha de trabalhar na festa pode não sentir que 'perde' nada e passar direto. Nesse caso a retenção nos 3 s cai e a boa lógica das batidas seguintes não é vista.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

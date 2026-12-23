@@ -1,0 +1,159 @@
+{
+  "avaliador": "roteirista",
+  "veredito": "APROVA",
+  "evidencias_usadas": [
+    "studio/campanhas/2026-12-23-festa/auditoria-copy/rodada-7/pacote.md",
+    "studio/auditoria/rubrica-copy.md",
+    "studio/auditoria/rubrica.md",
+    "studio/campanhas/2026-12-23-festa/01-briefing.md",
+    "studio/campanhas/2026-12-23-festa/03-copy.md",
+    "studio/campanhas/2026-12-23-festa/contagem.txt",
+    "studio/marca/marca.md",
+    "studio/conhecimento/publico.md",
+    "studio/conhecimento/verdade-do-produto.md",
+    "studio/docs/jurisprudencia-do-dono.md",
+    "studio/campanhas/2026-12-20-socios/03-copy.md",
+    "studio/campanhas/2026-12-21-socio-em-dia/03-copy.md",
+    "studio/campanhas/2026-12-21-caravana/03-copy.md",
+    "web/src/modulos/admin/PortariaEquipe.tsx",
+    "web/src/modulos/publico/PaginaPedido.tsx (busca por trechos)",
+    "web/src/modulos/portaria/Portaria.tsx (busca por trechos)",
+    "functions/src/api/ingressos.ts (linhas 170-514)",
+    "functions/src/api/webhook.ts",
+    "functions/src/dominio/processamento.ts (linhas 80-164)",
+    "functions/src/api/saas.ts (busca por trechos e linhas 225-314)"
+  ],
+  "notas": {
+    "gancho": 9.2,
+    "argumento": 9.2,
+    "clareza": 9.3,
+    "linguagem": 9.2,
+    "extensao": 9.5
+  },
+  "justificativa": {
+    "gancho": {
+      "natureza": "hipotese",
+      "texto": "'Sua diretoria perde a festa' são 5 palavras, cerca de 2,1 s a 2,4 palavras/s: público e perda chegam antes do polegar. A frase é afirmada, igual na voz e na tela, e o motivo ('conferindo comprovante') é uma cena que a diretoria reconhece. O loop aberto fecha na virada.",
+      "por_que_nao_e_10": "Não tem número, e a perda só vira cena concreta no fim da frase (cerca de 3,7 s).",
+      "o_que_segura": "Retenção real e a imagem da porta no primeiro segundo.",
+      "resolve_no_texto": false,
+      "nota_sobre_o_texto": "Nada no texto melhora com segurança. Testei 'Sua diretoria perde a festa na porta conferindo comprovante.' (9 palavras): ganha a cena, mas perde 'da torcida', que identifica o público para quem vê no mudo. Troca de ganho incerto.",
+      "metrica_que_confirma": "Taxa de pulo e retenção nos 3 s (briefing: 60% ou mais)."
+    },
+    "argumento": {
+      "natureza": "execucao",
+      "texto": "A ordem é lógica: perda, motivo, venda, porta, festa de volta, cadastro. Nenhuma batida sobra e as duas provas existem no código.",
+      "por_que_nao_e_10": "A batida 2 abre a questão 'o que prova quem pagou?' e a batida 3 responde com duas tarefas em paralelo (vende e confere), sem dizer que o ingresso só sai com o pagamento confirmado, que é justamente a prova.",
+      "o_que_segura": "Falta ligar o pagamento ao ingresso na batida 3.",
+      "resolve_no_texto": true,
+      "frase": "Agora o sistema confere o Pix e libera o ingresso.",
+      "nota_estimada_com_a_frase": 9.4,
+      "nota_sobre_o_texto": "São 10 palavras, sem mudar o total. Estimo 9,4, não 9,5: o resto depende de a imagem mostrar a compra na página da torcida, para ninguém entender que o sistema confere o Pix do tesoureiro."
+    },
+    "clareza": {
+      "natureza": "execucao",
+      "texto": "Uma ideia por frase, todas com sujeito e verbo, sem jargão. Lidas só na tela, as frases contam a história inteira.",
+      "por_que_nao_e_10": "A última frase entra sozinha na tela e não diz o que fica no ar: ao pé da letra, quem estaria no ar é 'você'.",
+      "o_que_segura": "'Você só paga quando estiver no ar' não se entende sozinha.",
+      "resolve_no_texto": true,
+      "frase": "Você só paga com a torcida no ar.",
+      "nota_estimada_com_a_frase": 9.5,
+      "nota_sobre_o_texto": "São 8 palavras, uma a mais. A frase atual é a garantia da série, já aprovada pelo dono em outras peças: a troca é decisão dele."
+    },
+    "linguagem": {
+      "natureza": "execucao",
+      "texto": "'Escala', 'curte a festa' e 'lista no grupo' são fala de diretoria, sem tom de banco nem de startup e sem estereótipo.",
+      "por_que_nao_e_10": "'Lista no grupo não prova quem pagou', sem artigo, soa como manchete, não como conversa.",
+      "o_que_segura": "Falta o artigo na batida 2.",
+      "resolve_no_texto": true,
+      "frase": "A lista do grupo não prova quem pagou.",
+      "nota_estimada_com_a_frase": 9.4,
+      "nota_sobre_o_texto": "São 8 palavras, uma a mais. Na Sócio em dia o dono já preferiu a versão com artigos. Estimo 9,4: o resto é a naturalidade da voz, que só o take mostra."
+    },
+    "extensao": {
+      "natureza": "execucao",
+      "texto": "Contei 68 palavras, igual ao contagem.txt. Pela referência da Sócio em dia (69 palavras em 29,2 s com pausas), a fala termina perto de 28,8 s, sem acelerar.",
+      "por_que_nao_e_10": "A folga até 30 s é de cerca de 1,2 s, e as batidas 4 e 6 concentram 34 das 68 palavras.",
+      "o_que_segura": "Nada a corrigir no texto; o tempo final depende do take.",
+      "resolve_no_texto": false,
+      "nota_sobre_o_texto": "Com as três trocas que proponho, o total vai a 70 palavras (cerca de 29,6 s) e esta nota cairia para perto de 9,3."
+    }
+  },
+  "escolhas": {
+    "batida_2": {
+      "preferida": "A",
+      "motivo": "Dá o motivo de existir comprovante na porta; a B afirma sem explicar e repete a construção da Caravana ('Funciona… até a porta do ônibus')."
+    },
+    "batida_3": {
+      "preferida": "B",
+      "motivo": "Responde à batida 2 (o ingresso sai porque o Pix foi conferido) e termina em 'ingresso', que a batida 4 retoma. Exige mostrar a compra na tela, porque perde o 'vende'."
+    },
+    "batida_4": {
+      "preferida": "A",
+      "motivo": "Ordem direta, com 'você' decidindo logo no início; a B começa por uma oração subordinada e o verbo principal demora."
+    }
+  },
+  "pontos_fortes": [
+    "O gancho põe o público nas duas primeiras palavras e a perda na terceira.",
+    "A virada devolve a frase do gancho com o sinal trocado (perde/curte, conferindo/sem conferir) e entrega o que ele prometeu.",
+    "A copy admite que alguém lê o QR na porta, sem prometer porta vazia nem fim da fila.",
+    "CTA de um passo, com o lugar do toque na voz e na tela e prazo sem falsa urgência."
+  ],
+  "problemas": [
+    {
+      "descricao": "A batida 3 não diz que o ingresso depende do pagamento confirmado, e a pergunta aberta na batida 2 fica respondida pela metade.",
+      "gravidade": "baixa",
+      "criterio": "argumento",
+      "evidencia": "03-copy.md, batidas 2 e 3; em processamento.ts:87-152 o ingresso só é criado na confirmação do pagamento",
+      "correcao": "Agora o sistema confere o Pix e libera o ingresso."
+    },
+    {
+      "descricao": "A garantia entra sozinha na tela sem dizer o que fica no ar.",
+      "gravidade": "baixa",
+      "criterio": "clareza",
+      "evidencia": "03-copy.md, batida 6, segunda frase; saas.ts:271-300 (a 1ª fatura nasce na publicação)",
+      "correcao": "Você só paga com a torcida no ar."
+    },
+    {
+      "descricao": "A batida 2 sem artigo soa telegráfica na voz.",
+      "gravidade": "baixa",
+      "criterio": "linguagem",
+      "evidencia": "03-copy.md, batida 2",
+      "correcao": "A lista do grupo não prova quem pagou."
+    }
+  ],
+  "riscos": [
+    "Com a batida 3 na versão B, se a imagem não mostrar a compra na página da torcida, a diretoria pode entender que o sistema confere o Pix recebido pelo tesoureiro.",
+    "Parentesco com a série: 'Quem cobra é o sistema' (Sócio em dia) e 'Cada QR entra uma vez só' (Caravana, guardada). Não soa como repetição hoje, mas pesa se a Caravana sair logo depois.",
+    "A batida 4 é a mais densa das provas (16 palavras, duas frases): vigiar a retenção nesse trecho."
+  ],
+  "checklist_vieses": {
+    "atencao": {
+      "lacuna_de_curiosidade": "usado",
+      "aversao_a_perda": "usado",
+      "especificidade": "usado (comprovante, lista, QR; sem número)",
+      "autorrelevancia": "usado",
+      "interrupcao_de_padrao": "não se aplica ao texto (depende da imagem)",
+      "contraste": "usado (perde/curte)"
+    },
+    "retencao": {
+      "loops_abertos": "usado",
+      "uma_ideia_por_cena": "usado",
+      "fluencia": "usado",
+      "recompensa_a_cada_5_a_7_s": "usado",
+      "gesto_minimo_1_5_s": "não se aplica (sem vídeo)",
+      "payoff_do_gancho": "usado"
+    },
+    "acao": {
+      "reciprocidade": "não se aplica à voz (o modo demonstração grátis está no post)",
+      "baixo_atrito": "usado",
+      "compromisso_e_consistencia": "usado (verbo 'conferir' do gancho à virada)",
+      "dotacao": "usado de leve ('sua torcida', 'sua diretoria')",
+      "autoridade": "não se aplica"
+    },
+    "proibidos": "nenhum encontrado"
+  },
+  "argumento_contra_o_meu_veredito": "A dor pessoal pode não bastar: quem já vende no Pix e na lista pode achar que conferir comprovante é um incômodo pequeno, e a peça não dá número nem consequência maior (gente que entrou sem pagar, caixa que não bate). Se a retenção nos 3 s ficar abaixo de 60%, o gancho merecia menos que 9,2.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

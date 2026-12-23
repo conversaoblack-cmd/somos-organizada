@@ -1,0 +1,93 @@
+{
+  "avaliador": "estrategia-review",
+  "veredito": "APROVA",
+  "evidencias_usadas": [
+    "studio/campanhas/2026-12-23-festa/auditoria-copy/rodada-7/pacote.md",
+    "studio/auditoria/rubrica-copy.md",
+    "studio/auditoria/rubrica.md",
+    "studio/auditoria/criterios-copy.json",
+    "studio/campanhas/2026-12-23-festa/01-briefing.md",
+    "studio/campanhas/2026-12-23-festa/03-copy.md",
+    "studio/campanhas/2026-12-23-festa/contagem.txt",
+    "studio/marca/marca.md",
+    "studio/conhecimento/publico.md",
+    "studio/conhecimento/verdade-do-produto.md",
+    "studio/docs/jurisprudencia-do-dono.md",
+    "studio/campanhas/2026-12-20-socios/03-copy.md",
+    "studio/campanhas/2026-12-21-socio-em-dia/03-copy.md",
+    "studio/campanhas/2026-12-21-caravana/03-copy.md",
+    "functions/src/api/saas.ts",
+    "functions/src/api/ingressos.ts (linhas 165-510)",
+    "functions/src/api/webhook.ts",
+    "functions/src/dominio/processamento.ts (busca: confirmarPedidoPago e emissão do ingresso)",
+    "web/src/modulos/admin/PortariaEquipe.tsx",
+    "web/src/modulos/admin/Eventos.tsx e tours.ts (busca: festa)",
+    "web/src/modulos/publico/PaginaPedido.tsx (linhas 60-349)",
+    "web/src/modulos/portaria/Portaria.tsx (busca: Liberado, Já utilizado, documento)",
+    "web/src/landing/Landing.tsx (busca: aprovação, demonstração, só paga)"
+  ],
+  "notas": {"objetivo": 9.3, "argumento": 9.2, "promessa": 9.3, "cta": 9.2},
+  "justificativa": {
+    "objetivo": {
+      "natureza": "hipotese",
+      "texto": "Tipo F com D bate com a ação (cadastro) e com o público (diretoria), chamado nas duas primeiras palavras. A copy ataca a objeção do briefing e termina no único passo que leva à receita. Não puxa torcedor comum.",
+      "por_que_nao_e_10": "NÃO DEPENDE DO TEXTO. A nota se apoia na hipótese de que a dor pessoal (perder a festa) leva a diretoria a cadastrar mais do que a dor de controle, e isso só o post publicado mostra. Nenhuma troca de frase melhora esta nota.",
+      "metrica_que_confirma": "toques no link da bio >= 1% do alcance e cadastros de torcida em 7 dias; derruba se a retenção for boa e os toques ficarem abaixo de 1%"
+    },
+    "argumento": {
+      "natureza": "execucao",
+      "texto": "Ordem lógica: o jeito de hoje falha (não prova quem pagou), o sistema confere, alguém escalado lê o QR, a diretoria curte. O código confirma: o ingresso só é emitido quando o pedido é confirmado como pago, e o segundo uso é recusado.",
+      "por_que_nao_e_10": "RESOLVE NO TEXTO. A batida 2 levanta 'quem pagou', mas a batida 3 não diz que o ingresso só sai depois do Pix confirmado. Esse é o elo que torna o QR da batida 4 a prova de pagamento; hoje quem assiste precisa deduzir. Frase: 'Agora o sistema vende, confere o Pix e libera o ingresso.' (11 palavras; total 69). Com ela eu daria 9,5.",
+      "metrica_que_confirma": "retenção entre as batidas 3 e 4 e comentários do tipo 'mas e quem não pagou?'"
+    },
+    "promessa": {
+      "natureza": "hipotese",
+      "texto": "'Sua diretoria curte a festa sem conferir comprovante' é desejável, cabe numa frase, responde ao gancho e é do tamanho do produto: some o comprovante, não a pessoa na porta.",
+      "por_que_nao_e_10": "NÃO DEPENDE DO TEXTO. A promessa só fica crível se a imagem mostrar o Pix se confirmando e o mesmo ingresso entrando na portaria. Aumentar a frase viraria exagero, porque alguém da torcida ainda lê o QR e confere o documento. Nada no texto melhora a nota.",
+      "metrica_que_confirma": "retenção média >= 50% e salvamentos/compartilhamentos para outros membros da diretoria"
+    },
+    "cta": {
+      "natureza": "hipotese",
+      "texto": "Um passo, lugar do toque dito na voz, prazo que vale o ano todo e garantia verdadeira: a assinatura e a 1ª fatura só nascem ao publicar, e a fatura vence 7 dias depois (saas.ts).",
+      "por_que_nao_e_10": "RESOLVE EM PARTE NO TEXTO. 'Quando estiver no ar' não diz o que estará no ar, e a frase deve se entender sozinha. Frase: 'Você só paga quando a torcida estiver no ar.' (9 palavras; total 70 se for a única troca). Isso leva a cerca de 9,4; o resto depende do toque real no link e da decisão do dono, que aprovou a garantia da série como está.",
+      "metrica_que_confirma": "toques no link da bio e razão cadastros iniciados / toques"
+    }
+  },
+  "escolhas": {
+    "batida_2": {"preferida": "A", "motivo": "Dá o motivo da falha (não prova quem pagou) e prepara a batida 3; a B repete 'Funciona... até a porta do ônibus', da Caravana guardada, e ainda admite que a lista funciona."},
+    "batida_3": {"preferida": "A", "motivo": "Deixa claro que a venda acontece no sistema; a B pode ser lida como 'ele confere o Pix do tesoureiro', promessa que o produto não cumpre. Melhor que as duas: 'Agora o sistema vende, confere o Pix e libera o ingresso.'"},
+    "batida_4": {"preferida": "A", "motivo": "Começa por quem decide ('Você escala') e mostra que a tarefa sai da mão da diretoria; a B demora a chegar ao verbo principal."}
+  },
+  "pontos_fortes": [
+    "Público filtrado nas duas primeiras palavras: 'Sua diretoria'.",
+    "O verbo 'conferir' liga gancho, prova e virada, e a virada responde ao gancho.",
+    "Assunto novo na série, sem depender do calendário de jogos: aproveita a janela em que a Caravana está guardada.",
+    "Garantia confirmada no código, sem preço e sem prometer que a porta dispensa gente.",
+    "68 palavras, conferidas por mim na contagem."
+  ],
+  "problemas": [
+    {
+      "descricao": "Falta dizer que o ingresso só sai depois do Pix confirmado, o elo entre 'quem pagou' e o QR na porta.",
+      "gravidade": "baixa",
+      "criterio": "argumento",
+      "evidencia": "03-copy.md, batidas 2 a 4; processamento.ts:71-152 emite o ingresso na confirmação do pagamento",
+      "correcao": "Batida 3, voz e tela: 'Agora o sistema vende, confere o Pix e libera o ingresso.' (destaque: sistema)"
+    },
+    {
+      "descricao": "A garantia não diz o que estará no ar.",
+      "gravidade": "baixa",
+      "criterio": "cta",
+      "evidencia": "03-copy.md, batida 6, segunda frase",
+      "correcao": "'Você só paga quando a torcida estiver no ar.' Para usar junto com a correção da batida 3 dentro de 70 palavras, tire o 'Agora': 'O sistema vende, confere o Pix e libera o ingresso.' Se só couber uma troca, faça a da batida 3."
+    }
+  ],
+  "riscos": [
+    "O funil trava fora da peça: vídeo de verificação na sede com documento e duas testemunhas, aprovação e conta na Pagar.me. Com festa marcada para poucos dias, 'antes da próxima festa' pode não dar tempo. O post já avisa das etapas.",
+    "Publicação entre Natal e Ano-Novo: se a equipe não aprovar cadastros nesses dias, o interesse esfria.",
+    "A gravação precisa de Pix confirmado de verdade, fora do modo demonstração: é o maior custo da peça, e sem essa cena o argumento perde a prova.",
+    "Verba paga: não. Só Reels orgânico, como decidido."
+  ],
+  "argumento_contra_o_proprio_veredito": "Quem sofre na porta pode não ser quem decide. Para presidente e tesoureiro, perder a festa pode ser incômodo aceito ('sempre foi assim'), enquanto dinheiro que não bate move a decisão. Nesse caso a peça gera identificação e comentário, mas pouco cadastro, e a Caravana guardada, com a dor de controle, teria rendido mais pelo mesmo custo.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}
