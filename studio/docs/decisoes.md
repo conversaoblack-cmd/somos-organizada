@@ -527,3 +527,7 @@ embaixo, arquibancada de quadradinhos chamando atenção atrás, legenda): preci
   comprovantes" caiu por afirmar número hipotético como fato. A r11 testa a vencedora contra a mesma com as trocas que a mesa pediu.
 - r11: a versão com as trocas vence por 5 a 0 (virada "sai da porta e curte a festa" em 1º para três cadeiras). A v9 aplica o que convergiu:
   "Lista no grupo não confere o Pix" (duas cadeiras escreveram a mesma frase) e "libera o ingresso". Vai à r12 para nota na régua normal.
+- r12 (nota avulsa da v9): **9,36**, tudo ≥ 9,3; extensão e fidelidade 9,5; cinco aprovações sem condição. Contra a v8 (9,33) a diferença está
+  dentro da folga da nota avulsa, e a v9 nunca foi comparada direto com a v8. Objetivo, gancho, promessa e CTA: todas as cadeiras que os
+  pontuam dizem que **não sobem com texto** (retenção, imagem, cliques, cadastro). A v10 aplica dois ajustes da r12 ("Você escala alguém
+  pra ler o QR na porta" e "quando a torcida estiver no ar"), **sem nova nota**. Aguarda o dono.

@@ -1,4 +1,4 @@
-# Copy · Festa (2026-12-23) · v9 · nota final na mesa (rodada 12)
+# Copy · Festa (2026-12-23) · v10 · v9 avaliada na rodada 12, com dois ajustes ainda sem nota
 
 Objeção: **"A festa a gente vende no Pix e na lista do grupo, e funciona."** Briefing em `01-briefing.md`.
 
@@ -21,9 +21,9 @@ Frase de tela = a frase inteira, numa entrada só, com **UM** destaque. `·` sep
 | 1 | Gancho (perda, causa e lugar) | "isso não é comigo" | Sua diretoria perde a festa da torcida conferindo comprovante na porta. | Sua diretoria **perde** a festa da torcida conferindo comprovante na porta. | (o jeito de hoje; sem produto) |
 | 2 | Objeção nomeada | "o meu jeito funciona" | Lista no grupo não confere o Pix. | Lista no grupo **não confere** o Pix. | (o jeito de hoje) |
 | 3 | Prova 1: a venda | "eu já vendo no Pix" | Agora o sistema vende, confere o Pix e libera o ingresso. | Agora o **sistema** vende, confere o Pix e libera o ingresso. | A compra na página da torcida gera o Pix; o sistema confere o valor e emite o ingresso com QR (`ingressos.ts:270-276`, `webhook.ts:78-98`, `processamento.ts:87-152`, `PaginaPedido.tsx:71,335`) |
-| 4 | Prova 2: a porta | "e quem fica na porta?" / "e o ingresso repassado?" | Quem você escalar pra porta lê o QR do ingresso. Cada ingresso entra uma vez só. | Quem você **escalar** pra porta lê o QR do ingresso. · Cada ingresso entra **uma vez só**. | A diretoria convida quem fica na portaria; a pessoa só vê o leitor, no celular dela: "Liberado", depois "Já utilizado" (`PortariaEquipe.tsx:59-60`, `ingressos.ts:446,480-509`, `Portaria.tsx`) |
+| 4 | Prova 2: a porta | "e quem fica na porta?" / "e o ingresso repassado?" | Você escala alguém pra ler o QR na porta. Cada ingresso entra uma vez só. | Você **escala** alguém pra ler o QR na porta. · Cada ingresso entra **uma vez só**. | A diretoria convida quem fica na portaria; a pessoa só vê o leitor, no celular dela: "Liberado", depois "Já utilizado" (`PortariaEquipe.tsx:59-60`, `ingressos.ts:446,480-509`, `Portaria.tsx`) |
 | 5 | Virada (desfaz a cena do gancho) | — | Sua diretoria sai da porta e curte a festa. | Sua diretoria **sai da porta** e curte a festa. | Batidas 3 e 4: com alguém escalado na portaria, a diretoria não precisa estar lá |
-| 6 | CTA com prazo e garantia | "depois eu vejo" / "e se não der certo?" | Cadastre sua torcida antes da próxima festa. Você só paga quando sua torcida estiver no ar. | Cadastre sua **torcida** antes da próxima festa. · Você só paga quando sua torcida estiver **no ar**. ("Link na bio" fixo no botão durante toda a batida) | `saas.ts:271-302` |
+| 6 | CTA com prazo e garantia | "depois eu vejo" / "e se não der certo?" | Cadastre sua torcida antes da próxima festa. Você só paga quando a torcida estiver no ar. | Cadastre sua **torcida** antes da próxima festa. · Você só paga quando a torcida estiver **no ar**. ("Link na bio" fixo no botão durante toda a batida) | `saas.ts:271-302` |
 
 Contagem por script em `contagem.txt`.
 
@@ -31,7 +31,7 @@ Contagem por script em `contagem.txt`.
 
 - **Uma cena só, com começo e fim:** a porta. A diretoria está nela no gancho e sai dela na virada.
 - **"Não confere o Pix" → "confere o Pix":** a falha do jeito de hoje e a resposta usam as mesmas palavras, uma frase depois da outra.
-- **"Quem você escalar pra porta":** a porta continua com gente da torcida, escolhida pela diretoria. É o que torna a virada verdadeira.
+- **"Você escala alguém pra ler o QR na porta":** a decisão da diretoria vem no começo da frase. a porta continua com gente da torcida, escolhida pela diretoria. É o que torna a virada verdadeira.
 - **O dinheiro fica no post:** não derruba esta objeção e cortava a história entre a porta e a festa.
 - **CTA:** motivo para agir já na voz; o lugar do toque fica no botão, como na Sócio em dia.
 

@@ -1,0 +1,89 @@
+{
+  "avaliador": "estrategia-review",
+  "veredito": "APROVA",
+  "evidencias_usadas": [
+    "campanhas/2026-12-23-festa/auditoria-copy/rodada-12/pacote.md",
+    "auditoria/rubrica-copy.md",
+    "auditoria/rubrica.md",
+    "auditoria/criterios-copy.json",
+    "campanhas/2026-12-23-festa/01-briefing.md",
+    "campanhas/2026-12-23-festa/03-copy.md",
+    "campanhas/2026-12-23-festa/contagem.txt",
+    "marca/marca.md",
+    "conhecimento/publico.md",
+    "conhecimento/verdade-do-produto.md",
+    "docs/jurisprudencia-do-dono.md",
+    "campanhas/2026-12-20-socios/03-copy.md",
+    "campanhas/2026-12-21-socio-em-dia/03-copy.md",
+    "campanhas/2026-12-21-caravana/03-copy.md",
+    "../functions/src/api/ingressos.ts (linhas 150-510)",
+    "../functions/src/api/saas.ts (linhas 225-334 e busca por assinatura/vencimento)",
+    "../functions/src/api/webhook.ts (linhas 55-114)",
+    "../functions/src/dominio/processamento.ts (linhas 40-168)",
+    "../web/src/modulos/admin/PortariaEquipe.tsx",
+    "../web/src/modulos/publico/PaginaPedido.tsx (só busca por 'Pagamento confirmado' e 'atualiza')"
+  ],
+  "notas": {
+    "objetivo": 9.3,
+    "argumento": 9.3,
+    "promessa": 9.3,
+    "cta": 9.3
+  },
+  "justificativa": {
+    "objetivo": {
+      "natureza": "hipotese",
+      "texto": "Tipo F com D bate com o objetivo e com o indicador. 'Sua diretoria' abre a peça e a virada, e o CTA fala 'sua torcida': quem é chamado é quem decide. A festa é assunto sem dependência do calendário de jogos, e a peça é orgânica, sem verba.",
+      "por_que_nao_e_10": "NÃO DEPENDE DO TEXTO. O que segura é o funil depois do toque: vídeo gravado na sede com 2+ testemunhas, aprovação e conta na Pagar.me, tudo antes de publicar, que é quando a receita começa. No recesso de fim de ano, reunir gente na sede tende a ser mais difícil. Nenhuma frase de 70 palavras resolve isso.",
+      "metrica_que_confirma": "cadastros de torcida em 7 dias e, depois, quantos deles enviam o vídeo e publicam o site; toques na bio >= 1% do alcance"
+    },
+    "argumento": {
+      "natureza": "execucao",
+      "texto": "Ordem lógica: a falha do jeito de hoje ('não confere o Pix') é respondida com as mesmas palavras ('confere o Pix'), depois vem a porta e a saída dela. Cada prova existe no código: valor conferido antes de emitir o ingresso, portaria por convite e baixa única em transação.",
+      "por_que_nao_e_10": "RESOLVE NO TEXTO. A virada mostra o resultado e não diz a causa. Quem já põe alguém na porta hoje pode responder 'isso eu já faço'; o novo é que não há mais comprovante para conferir. Frase: 'Sem comprovante pra conferir, sua diretoria curte a festa.' (9 palavras, total continua 70). Com ela, minha nota de argumento seria 9,5."
+    },
+    "promessa": {
+      "natureza": "hipotese",
+      "texto": "Cabe numa frase, é concreta e verdadeira: com alguém escalado no leitor, a diretoria não precisa ficar na porta. Não promete fim de fila nem porta sem ninguém.",
+      "por_que_nao_e_10": "NÃO DEPENDE DO TEXTO. 'Curtir a festa' é um ganho pessoal mais leve do que controle do caixa, que publico.md põe em primeiro lugar entre os desejos da diretoria. É a hipótese escolhida no briefing; só o público confirma. Trocar de promessa seria outra peça.",
+      "metrica_que_confirma": "retenção média >= 50% e queda na virada; envios e salvamentos comparados com a Sócio em dia"
+    },
+    "cta": {
+      "natureza": "hipotese",
+      "texto": "Um passo só, motivo para agir agora e garantia verdadeira: a assinatura e a 1ª fatura só nascem em publicarSite (saas.ts:272-302). 'Link na bio' fixo no botão mostra onde tocar também no mudo.",
+      "por_que_nao_e_10": "NÃO DEPENDE DO TEXTO. O prazo 'antes da próxima festa' convida quem tem festa marcada para já, mas a verificação e a conta da Pagar.me podem levar dias. O post avisa ('cadastre com folga'); colocar o aviso na voz esfriaria o pedido. Dizer 'no link da bio' na voz também não compensa: ou passa de 70 palavras ou tira o prazo.",
+      "metrica_que_confirma": "toques no link da bio sobre o alcance e cadastros concluídos sobre cadastros iniciados"
+    }
+  },
+  "pontos_fortes": [
+    "Fala com quem decide do primeiro ao último segundo; o torcedor comum não é chamado.",
+    "Uma cena só, a porta: a diretoria começa presa nela e termina fora dela.",
+    "'Quem você escalar pra porta' responde quem fica na entrada e mantém a promessa honesta.",
+    "Garantia do CTA é verdadeira no código e tira o risco de quem decide.",
+    "70 palavras, abaixo do limite de ~72; custo de produção no padrão da série e nenhuma verba paga."
+  ],
+  "problemas": [
+    {
+      "descricao": "A virada não diz por que a diretoria agora pode sair da porta; quem já escala alguém na entrada pode não ver novidade.",
+      "gravidade": "baixa",
+      "criterio": "argumento",
+      "evidencia": "03-copy.md, batida 5: 'Sua diretoria sai da porta e curte a festa.'",
+      "correcao": "Voz e tela: 'Sem comprovante pra conferir, sua diretoria curte a festa.' (9 palavras; destaque em 'curte'). Total segue 70. Custo: perde a imagem literal de sair da porta, que passa a ser só da cena."
+    },
+    {
+      "descricao": "O funil trava fora da peça: o cadastro termina com vídeo na sede e 2+ testemunhas, e a conta de recebimento também passa por conferência.",
+      "gravidade": "baixa",
+      "criterio": "objetivo",
+      "evidencia": "03-copy.md, texto do post, parágrafo 'Para começar'; saas.ts:279 (publicar exige pagamentos configurados)",
+      "correcao": "Sem mudança na narração. Fora do texto da peça: destaque fixo no perfil mostrando o que separar para o vídeo de verificação ('Documento, sede e duas testemunhas: grave e envie pelo site.')."
+    }
+  ],
+  "riscos": [
+    "Publicar no recesso de fim de ano pode render toque na bio sem cadastro concluído; a data é decisão do dono.",
+    "Torcida com festa em poucos dias pode se cadastrar e não conseguir vender a tempo.",
+    "O comentário fixado pergunta como é a entrada da festa e pode atrair torcedor comum: comentários não servem para medir esta peça.",
+    "Se a gravação não mostrar o Pix confirmando sozinho e o ingresso saindo, a batida 3 vira afirmação sem prova."
+  ],
+  "contra_o_meu_veredito": "A dor pode ser pequena demais: numa torcida em que o porteiro já fica com a lista e o tesoureiro confere o extrato antes da festa, ninguém da diretoria perde a noite na porta. Para ela, a peça responde a um problema que não existe, e uma peça sobre o dinheiro da festa cair direto na conta da torcida poderia trazer mais cadastros pelo mesmo custo.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

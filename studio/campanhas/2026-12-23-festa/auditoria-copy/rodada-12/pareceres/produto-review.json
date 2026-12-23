@@ -1,0 +1,88 @@
+{
+  "avaliador": "produto-review",
+  "veredito": "APROVA",
+  "evidencias_usadas": [
+    "studio/campanhas/2026-12-23-festa/auditoria-copy/rodada-12/pacote.md",
+    "studio/auditoria/rubrica-copy.md",
+    "studio/auditoria/rubrica.md",
+    "studio/auditoria/criterios-copy.json",
+    "studio/campanhas/2026-12-23-festa/01-briefing.md",
+    "studio/campanhas/2026-12-23-festa/03-copy.md",
+    "studio/campanhas/2026-12-23-festa/contagem.txt",
+    "studio/marca/marca.md",
+    "studio/conhecimento/publico.md",
+    "studio/conhecimento/verdade-do-produto.md",
+    "studio/docs/jurisprudencia-do-dono.md",
+    "studio/campanhas/2026-12-20-socios/03-copy.md",
+    "studio/campanhas/2026-12-21-socio-em-dia/03-copy.md",
+    "studio/campanhas/2026-12-21-caravana/03-copy.md",
+    "functions/src/api/ingressos.ts",
+    "functions/src/api/webhook.ts",
+    "functions/src/dominio/processamento.ts",
+    "functions/src/dominio/split.ts",
+    "functions/src/api/recebedores.ts",
+    "functions/src/api/saas.ts",
+    "functions/src/api/verificacaoVideo.ts",
+    "functions/src/api/demo.ts",
+    "web/src/modulos/admin/PortariaEquipe.tsx",
+    "web/src/modulos/publico/PaginaPedido.tsx",
+    "web/src/modulos/publico/PaginaEvento.tsx (linhas 90-303)",
+    "web/src/modulos/portaria/Portaria.tsx (linhas 285-394 e busca por termos)",
+    "web/src/modulos/admin/Pagamentos.tsx (linhas 185-224)",
+    "web/src/landing/Landing.tsx (linhas 1-80 e busca por termos)",
+    "web/src/App.tsx, admin/Eventos.tsx, admin/tours.ts, inicio/Cadastro.tsx, inicio/VerificacaoVideo.tsx, legal/conteudo.tsx (só busca por termos)"
+  ],
+  "notas": {
+    "fidelidade": 9.5,
+    "promessa": 9.3,
+    "clareza": 9.3,
+    "cta": 9.3
+  },
+  "justificativa": {
+    "fidelidade": {
+      "natureza": "execucao",
+      "texto": "Cada frase de produto da voz e da tela confere no código. Vende, confere o Pix e libera o ingresso: o aviso da Pagar.me faz o servidor reler o pedido, conferir o valor e emitir o ingresso com QR. Quem você escalar: convite de porteiro, que só vê o leitor. Uma vez só: baixa em transação e tela 'Já utilizado'. Só paga no ar: a assinatura nasce em publicarSite e a 1ª fatura vence 7 dias depois. No post também conferem capacidade, taxa de 10%, subsede, vídeo de verificação, 1 dia útil, demonstração e prazo da Pagar.me. Não promete portaria sem internet, não cita preço nem 'lucro'.",
+      "por_que_nao_e_10": "'Sai da porta' é consequência de escalar outra pessoa, não um recurso do sistema. A copy diz isso na frase anterior, então é nuance, não erro."
+    },
+    "promessa": {
+      "natureza": "hipotese",
+      "texto": "'Sua diretoria sai da porta e curte a festa' é concreta, desejável e verdadeira, porque a batida 4 diz que alguém escalado fica na porta. Não promete fim da fila nem porta sem gente.",
+      "por_que_nao_e_10": "O que segura: a promessa depende de a torcida ter alguém para escalar, e isso é do produto, não da frase. Não depende do texto: prometer mais seria falso.",
+      "metrica_que_confirma": "retenção média (>= 50%) e retenção no trecho da virada"
+    },
+    "clareza": {
+      "natureza": "execucao",
+      "texto": "Uma ideia por frase, ordem igual à do produto (vende, confere, libera, lê na porta), todas com sujeito e compreensíveis no mudo.",
+      "por_que_nao_e_10": "O que segura: a batida 4 não diz com o que se lê o QR. Quem não entende de tecnologia pode imaginar que precisa comprar um leitor. Resolve no texto, com o mesmo número de palavras: 'Quem você escalar pra porta lê o QR pelo celular.' A palavra 'ingresso' continua na frase anterior e na seguinte. Com ela, clareza vai a 9,5."
+    },
+    "cta": {
+      "natureza": "hipotese",
+      "texto": "Um passo só, motivo para agir agora, garantia verdadeira e caminho que existe (/cadastro). O lugar do toque fica fixo na tela.",
+      "por_que_nao_e_10": "O que segura: 'antes da próxima festa' é verdadeiro, mas entre o cadastro e a primeira venda há vídeo na sede, análise da equipe e conta na Pagar.me, que pode levar dias. Isso só aparece no post. Não depende do texto da voz: explicar o prazo não cabe em 70 palavras, e o post já avisa 'cadastre com folga'. Trocar o prazo por 'link da bio' na voz perderia o motivo para agir. Nada no texto melhora a nota.",
+      "metrica_que_confirma": "toques no link da bio (>= 1% do alcance) e cadastros de torcida em 7 dias"
+    }
+  },
+  "pontos_fortes": [
+    "'Quem você escalar pra porta' mantém uma pessoa na entrada e torna a virada verdadeira.",
+    "'Não confere o Pix' e 'confere o Pix' mostram a troca com as mesmas palavras, e o sistema de fato confere o valor antes de emitir.",
+    "O post conta as etapas reais até vender, a internet necessária na portaria e a taxa de 10%, sem esconder nada.",
+    "As condições de gravação batem com o código: o cartão 'Sócio' aparece mesmo com o módulo desligado, e a tela do Pix só muda sozinha com o aviso da Pagar.me."
+  ],
+  "problemas": [
+    {
+      "descricao": "A frase da portaria não diz com o que se lê o QR; quem não é de tecnologia pode achar que precisa de aparelho próprio.",
+      "gravidade": "baixa",
+      "criterio": "clareza",
+      "evidencia": "Batida 4, voz e tela. No produto a leitura é pela câmera do celular (PortariaEquipe.tsx:47 e 60).",
+      "correcao": "Quem você escalar pra porta lê o QR pelo celular. Cada ingresso entra uma vez só. (16 palavras; total continua em 70)"
+    }
+  ],
+  "riscos": [
+    "Torcida com festa em poucos dias pode se cadastrar e não vender a tempo, por causa da análise do cadastro e da conta na Pagar.me. O post avisa; vale responder isso nos comentários.",
+    "Se a gravação usar o modo demonstração, a tela do Pix mostra a faixa 'Demonstração' e o botão de simular, que não podem aparecer. A condição já está na copy.",
+    "Portaria sem sinal não valida ingresso. O post avisa que o celular de quem lê precisa de internet; a voz não promete o contrário."
+  ],
+  "contra_o_proprio_veredito": "O argumento mais forte contra aprovar: a peça vende alívio imediato ('antes da próxima festa', 'curte a festa'), mas o caminho real tem vídeo com duas testemunhas, aprovação e conta na Pagar.me, e só quem lê o post inteiro descobre. Mantenho a aprovação porque nenhuma frase falada é falsa, a voz não promete prazo de ativação e o post informa cada etapa.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

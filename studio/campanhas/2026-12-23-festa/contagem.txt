@@ -1,7 +1,7 @@
 1: 11 · Sua diretoria perde a festa da torcida conferindo comprovante na porta.
 2: 7 · Lista no grupo não confere o Pix.
 3: 11 · Agora o sistema vende, confere o Pix e libera o ingresso.
-4: 16 · Quem você escalar pra porta lê o QR do ingresso. Cada ingresso entra uma vez só.
+4: 15 · Você escala alguém pra ler o QR na porta. Cada ingresso entra uma vez só.
 5: 9 · Sua diretoria sai da porta e curte a festa.
-6: 16 · Cadastre sua torcida antes da próxima festa. Você só paga quando sua torcida estiver no ar.
-TOTAL 70 palavras (referência real: Sócio em dia, 69 palavras, terminou a fala em 29,2 s com as pausas)
+6: 16 · Cadastre sua torcida antes da próxima festa. Você só paga quando a torcida estiver no ar.
+TOTAL 69 palavras (referência real: Sócio em dia, 69 palavras, terminou a fala em 29,2 s com as pausas)

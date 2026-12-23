@@ -1,0 +1,10 @@
+ATINGE A META · nota 9.36 (cobertura 100%) · execução 9.41 · previsão 9.32
+  objetivo    9.33  (estrategia 9.3, marketing 9.4, torcida 9.3)
+  gancho      9.3  (marketing 9.3, roteirista 9.3)
+  argumento   9.33  (estrategia 9.3, marketing 9.4, roteirista 9.3)
+  promessa    9.33  (estrategia 9.3, marketing 9.4, produto 9.3)
+  clareza     9.37  (marketing 9.4, produto 9.3, roteirista 9.4)
+  linguagem   9.4  (roteirista 9.4, torcida 9.4)
+  extensao    9.5  (marketing 9.5, roteirista 9.5)
+  fidelidade  9.5  (produto 9.5, torcida 9.5)
+  cta         9.3  (estrategia 9.3, marketing 9.3, produto 9.3)
