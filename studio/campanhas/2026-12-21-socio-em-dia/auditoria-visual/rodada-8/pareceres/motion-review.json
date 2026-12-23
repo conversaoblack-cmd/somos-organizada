@@ -1,0 +1,146 @@
+{
+  "avaliador": "motion-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Refazer a passagem arquibancada -> logo (quadros 698-732) e tirar o cartão azul liso e os cortes de conteúdo do bloco do Pix (466-528). Sem isso, seis ou mais critérios ficam abaixo de 9.",
+  "evidencias_usadas": [
+    "pacote.md", "sincronia.md", "som.json", "qc-previa.json", "evidencias/onda.png",
+    "evidencias/folha-peca.jpg", "evidencias/folha-gancho.jpg", "evidencias/folha-virada-celular.jpg", "evidencias/folha-email-carimbo-compra.jpg", "evidencias/folha-pix-ativo.jpg", "evidencias/folha-volta-onda.jpg", "evidencias/folha-fechamento.jpg",
+    "evidencias/sf-0.jpg", "evidencias/sf-118.jpg", "evidencias/sf-172.jpg", "evidencias/sf-262.jpg", "evidencias/sf-348.jpg", "evidencias/sf-380.jpg", "evidencias/sf-438.jpg", "evidencias/sf-472.jpg", "evidencias/sf-516.jpg", "evidencias/sf-548.jpg", "evidencias/sf-588.jpg", "evidencias/sf-612.jpg", "evidencias/sf-662.jpg", "evidencias/sf-708.jpg", "evidencias/sf-780.jpg", "evidencias/sf-860.jpg",
+    "auditoria/rubrica-visual.md", "auditoria/rubrica.md", "auditoria/criterios-visual.json", "02-direcao-de-arte.md (traz o histórico de mudanças das rodadas 1 a 3, sem pareceres)", "03-copy.md", "docs/jurisprudencia-do-dono.md", "referencia-editorial.md", "marca/marca.md", "somos-direcao-reels/SKILL.md", "somos-luz-e-acabamento/SKILL.md", "public/socio-em-dia/telas/LEIA.md", "conhecimento/verdade-do-produto.md (início)",
+    "código, só para escrever as correções: socio-em-dia/{SocioEmDia,Fechamento,Produto,MundoEmDia}.tsx, socio-em-dia/tempos.ts, socios/AssinaturaA.tsx"
+  ],
+  "notas": {
+    "direcao_de_arte": 9.0,
+    "composicao": 8.6,
+    "motion": 8.6,
+    "tres_d": 8.5,
+    "animacao": 8.8,
+    "efeitos": 8.5,
+    "tipografia": 9.1,
+    "mockups": 8.7,
+    "ritmo": 8.7,
+    "fidelidade_visual": 9.2,
+    "tecnica": 8.7
+  },
+  "justificativa": {
+    "direcao_de_arte": {"natureza": "execucao", "texto": "A placa que apaga, vira celular e volta acesa é uma imagem própria e conta a história sem som (0-28, 202-215, 591-608). Não serviria para outra marca.", "por_que_nao_e_10": "A imagem some em dois pontos: o cartão azul liso do sf-472 e os quatro painéis chapados do sf-708 parecem interface, não a arquibancada."},
+    "composicao": {"natureza": "execucao", "texto": "Um herói por quadro no mundo e nos avisos (sf-172, sf-380, sf-548), frase sempre no alto e dentro da zona.", "por_que_nao_e_10": "No sf-516 há sobra do avatar no topo e 'LANO/ensal' cortado na esquerda; no 416-434 o card fica só em y 650-1300, com o resto vazio; no fechamento logo, frase e botão ficam empilhados e apertados no alto."},
+    "motion": {"natureza": "execucao", "texto": "As duas viradas são o melhor da peça: perfil exato em 211 e 601, câmera com motivo, corrente para cima, um só corte seco no respiro (416).", "por_que_nao_e_10": "A terceira virada não nasce da cena: os painéis entram por opacidade em 699-701, e na queda para o logo (723-731) as placas de baixo passam por cima das de cima."},
+    "tres_d": {"natureza": "execucao", "texto": "Placas com quina e contraluz, desfoque de profundidade e luz do herói nas mãos; o sf-612 tem peso.", "por_que_nao_e_10": "Corpos em forma de ovo e dedos em cápsula ou pontudos aparecem de perto (sf-612, sf-662); a placa cinza do sf-118 é quase um retângulo; no 702-720 o 3D dá lugar a painéis CSS."},
+    "animacao": {"natureza": "execucao", "texto": "Ações reais com causa: falha e apaga na palavra, rascunho que digita e se apaga, carimbo que bate em 343 com a cor escorrendo, toque -> QR, luz que troca VENCIDA por ATIVO.", "por_que_nao_e_10": "O QR não se transforma: um retângulo azul aparece por cima dele (466). O carimbo sai deslizando e é cortado pela borda do céu (494-496) em vez de descolar."},
+    "efeitos": {"natureza": "execucao", "texto": "Luz com função: a placa ilumina em volta, o contorno guia a leitura do aviso, a faixa de luz traz o ATIVO.", "por_que_nao_e_10": "Degraus visíveis no borrão e faixas no degradê do sf-708, rastro em código de barras com pontilhado no sf-438, brilho de borda tipo néon no sf-472."},
+    "tipografia": {"natureza": "execucao", "texto": "Frase inteira com uma palavra em destaque, corpo de cerca de 64 px e destaque grande, cor com sentido (branco no problema, azul na solução, amarelo na torcida), entrada com a voz.", "por_que_nao_e_10": "Espaços desiguais: 'e a mensalidade' colado no sf-172, 'no  ar.' aberto demais no sf-860. No sf-172 'pior' acende antes de 'é o'."},
+    "mockups": {"natureza": "execucao", "texto": "Telas reais, grandes e nítidas; avisos com texto de cerca de 40 px ou mais (sf-380, sf-548); aparelho com volume no sf-588.", "por_que_nao_e_10": "Tela cortada na lateral e no topo no sf-516; no sf-588 há um resto de texto atrás do cabeçalho, à direita de 'GUARDA ANIL', e o passo '1' está cortado por ele; moldura preta quase sem reflexo."},
+    "ritmo": {"natureza": "hipotese", "texto": "Gestos colados na fala (carimbo 343 x 'vence' 342; ATIVO 498 antes de 'voltam' 515) e respiros certos em 110-134 e 402-426.", "por_que_nao_e_10": "Entre 435 e 540 (3,5 s) passam Pix, luz, vencida, ativo, aproximação e compra: o QR fica parado menos de 0,7 s e a vencida cerca de 0,3 s.", "metrica_que_confirma": "Retenção entre 14 e 18 s: queda acima da inclinação média da curva derruba a nota. No gancho, taxa de pulo e retenção nos 3 s."},
+    "fidelidade_visual": {"natureza": "execucao", "texto": "Paleta sem verde de marca (só o ponto do ATIVO, dentro da tela), logo 2x2 com as cores e a ordem certas, datas e valores coerentes entre as telas (19/12/2026 -> 21/01/2027; R$ 120 x R$ 150), marca só no fechamento.", "por_que_nao_e_10": "O amarelo vira mostarda no giro (706-717) e o azul da luz no sf-472 sai mais opaco que o #2E6BFF."},
+    "tecnica": {"natureza": "execucao", "texto": "-14 LUFS, pico de -1,5 dBTP, voz 9,4 dB ou mais acima de música com efeitos, 30 fps, bt709, sem tela preta nem congelamento. O crítico de resolução é da prévia e não entrou na nota.", "por_que_nao_e_10": "Nos quadros em resolução cheia há serrilhado no braço e pontos pretos soltos (sf-118), contorno dobrado na borda da placa (sf-662) e faixas no degradê (sf-708). O arquivo final em 1080x1920 ainda não foi medido."}
+  },
+  "pontos_fortes": [
+    "202-215 e 591-608: placa vira celular e celular vira placa, com o perfil exato no meio e a luz continuando de um para o outro.",
+    "14-28: a placa falha, volta e apaga na palavra 'atrasou'; o problema se entende sem som.",
+    "125-196: o rascunho que digita e se apaga mostra o constrangimento sem imitar aplicativo de terceiro.",
+    "337-348: o carimbo bate com a voz, a cor escorre da batida e a tela fica parada para leitura.",
+    "374-415 e 539-572: o mesmo aviso, na mesma posição, em âmbar e depois em azul; a comparação é imediata."
+  ],
+  "problemas": [
+    {
+      "descricao": "A passagem para a marca não nasce da arquibancada: quatro painéis azuis surgem por opacidade sobre a cena e viram uma tela chapada, sem mãos, espessura nem luz do mundo.",
+      "gravidade": "media",
+      "criterio": "motion",
+      "evidencia": "folha-fechamento 699-702; sf-708",
+      "correcao": "Em SocioEmDia.tsx, trocar a opacidade de FrentePlaca (de -> de+2,5) por crescimento: projetar no quadro 698 quatro placas reais vizinhas (a herói e três), e levar cada retângulo da posição, giro e canto dela até o quadrante em 8 quadros (698-706, curva FIRME, 1 quadro de atraso entre elas), com a cena atrás baixando a 25%. A virada começa em 706. Para caber, reduzir a parada da grade pronta (717-720) e adiantar a assinatura para 696, já depois de 'sócio.' (693)."
+    },
+    {
+      "descricao": "Na queda para o logo as placas de baixo partem antes e passam por cima das de cima; a grade se desmonta e parece falha, justo na chegada da marca.",
+      "gravidade": "media",
+      "criterio": "motion",
+      "evidencia": "folha-fechamento 722-731",
+      "correcao": "Em Fechamento.tsx, trocar ATRASO = [1, 1.5, 0, 0.5] por [0, 0.5, 1, 1.5]: com a mesma curva, quem está em cima e à esquerda parte primeiro, o vão só abre e nunca há sobreposição. Conferir a folha 720-733 quadro a quadro."
+    },
+    {
+      "descricao": "O borrão do giro mostra degraus, o degradê tem faixas diagonais e o amarelo escurece até mostarda.",
+      "gravidade": "media",
+      "criterio": "efeitos",
+      "evidencia": "sf-708; folha-fechamento 706-717",
+      "correcao": "Subir as amostras do Borrao da assinatura de 15 para 45 (faixa GIRA+1 -> FECHA-1), subir luzMinimaVerso de 0.75 para 0.92 e pôr um ruído fixo de 1 a 2 níveis em 255 sobre LuzDaPlaca para quebrar as faixas."
+    },
+    {
+      "descricao": "O QR não vira luz: um retângulo azul liso, com borda tipo néon, aparece sobre ele e ocupa o quadro sem conteúdo.",
+      "gravidade": "media",
+      "criterio": "animacao",
+      "evidencia": "folha-pix-ativo 466-474; sf-472",
+      "correcao": "Em Produto.tsx, antecipar a transparência do miolo: cheio = 1 - p01(f, 467, 471, suave) no lugar de 472-476, para a carteirinha já aparecer dentro da forma em 469-470. Começar a forma no contorno exato do QR (raio e canto da CAIXA_QR) com os módulos clareando até o azul em 3 quadros. Usar o azul da marca (46,107,255) em degradê de cima para baixo e cortar o brilho da borda pela metade."
+    },
+    {
+      "descricao": "Na prova do ATIVO a tela aparece cortada: 'LANO' e 'ensal' na esquerda e a base do avatar sobrando no alto.",
+      "gravidade": "media",
+      "criterio": "mockups",
+      "evidencia": "sf-516; folha-pix-ativo 508-528",
+      "correcao": "Em NO_ATIVO, subir o conteúdo 70 px (quadro y de 1035 para 965), o que esconde o avatar inteiro sob o céu, e pôr um véu para #070A12 de y 1400 a 1500 entre 506 e 530, que tira a faixa PLANO/SÓCIO DESDE cortada. Se a validade tiver de ficar, usar k 1.10 no lugar de 1.30: 'PLANO' cai em x de cerca de 48."
+    },
+    {
+      "descricao": "O rastro da troca de página é longo demais: o texto vira barras verticais com pontilhado, e isso se repete em quatro trocas.",
+      "gravidade": "baixa",
+      "criterio": "efeitos",
+      "evidencia": "sf-438; folha-email-carimbo-compra 292 e 367; folha-pix-ativo 438-440 e 532-534",
+      "correcao": "Em Produto.tsx, medir o rastro em f±0.12 no lugar de f±0.25 (metade do comprimento) e, no material da tela, subir as amostras ou trocar o pontilhado por peso suave nas pontas."
+    },
+    {
+      "descricao": "De perto o acabamento 3D cai: dedos em cápsula ou pontudos, corpos ovais lisos e a placa cinza com luz quase uniforme.",
+      "gravidade": "media",
+      "criterio": "tres_d",
+      "evidencia": "sf-118, sf-612, sf-662",
+      "correcao": "Na placa cinza (100-200), acender um fio de contraluz de 3 a 4 px na quina de cima e na direita e uma sombra de contato de 10 a 14 px sob os dedos. Nos corpos, baixar a luz de preenchimento atrás das placas até os ovais sumirem no #070A12, deixando só ombro e cabeça em contraluz. Nos dedos do sf-612, corrigir a ponta (raio final igual ao da base x 0.8). Mãos realmente críveis pedem um modelo esculpido com textura de pele, que não vi no projeto."
+    },
+    {
+      "descricao": "Defeitos de imagem no plano fechado: braço de trás serrilhado, pontos pretos soltos junto da placa e contorno dobrado em bordas.",
+      "gravidade": "baixa",
+      "criterio": "tecnica",
+      "evidencia": "sf-118 (x 750, y 480-620; x 718, y 1602; x 870, y 695-725); sf-662 (x 915, y 770)",
+      "correcao": "Subir o multisampling do EffectComposer (Atmosfera3D.tsx) de 4 para 8 e testar o still 118 sem o desfoque de profundidade, para confirmar a origem. Entre 90 e 200, esconder os braços da fileira de trás que passam sobre a placa herói."
+    },
+    {
+      "descricao": "O bloco do pagamento concentra seis estados em 3,5 s; o QR e a carteirinha vencida mal são lidos.",
+      "gravidade": "baixa",
+      "criterio": "ritmo",
+      "evidencia": "folha-pix-ativo 435-540; sincronia.md 'volta-0'",
+      "correcao": "Sem mexer na voz: tirar a aproximação extra de 498-514 (ficar em CARTEIRINHA 0.95 com avanço lento até 1.0), o que também resolve o corte lateral, e descolar o carimbo em 488 no lugar de 485. O ATIVO fica parado de 500 a 528."
+    },
+    {
+      "descricao": "O carimbo que sai é cortado pela borda reta do céu e desaparece no meio.",
+      "gravidade": "baixa",
+      "criterio": "animacao",
+      "evidencia": "folha-pix-ativo 494-496",
+      "correcao": "Em carimboDescola, reduzir o deslocamento y de -640 para -420, subir o giro de 14 para 24 e a escala de +0.16 para +0.30, e levar a opacidade a zero entre t 0.6 e 0.9, antes de encostar em y 672."
+    },
+    {
+      "descricao": "O fechamento empilha logo, frase e botão em 555 px no alto, com respiro de só 60 px entre o logo e a frase.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-780, sf-860",
+      "correcao": "Reduzir o logo de 156 para 132 e o nome de 80 para 68 px, mantendo o topo em y 276, o que abre o respiro para cerca de 84 px. Centralizar o conjunto do logo em x 540, no mesmo eixo da frase e do botão."
+    },
+    {
+      "descricao": "Restos de interface no recuo: texto apagado atrás do cabeçalho e o passo '1' cortado por ele.",
+      "gravidade": "baixa",
+      "criterio": "mockups",
+      "evidencia": "sf-588 (x 510-530, y 622; x 293, y 690)",
+      "correcao": "Deixar opaco o cabeçalho fixo da captura entre 570 e 600 e rolar a página 30 px para baixo, para os passos 1-2-3 aparecerem inteiros."
+    },
+    {
+      "descricao": "Espaços entre palavras desiguais.",
+      "gravidade": "cosmetica",
+      "criterio": "tipografia",
+      "evidencia": "sf-172 'e a mensalidade'; sf-860 'no ar.'",
+      "correcao": "Somar 0.08em ao espaço entre palavras do rascunho e reduzir em cerca de 0.10em o de 'no ar.'."
+    }
+  ],
+  "riscos": [
+    "O movimento foi julgado por quadros parados; a fluidez entre eles é inferida.",
+    "A nota técnica vale para a prévia e os quadros em resolução cheia. O arquivo final precisa passar pelo controle automático em 1080x1920.",
+    "Depois da recompressão do Instagram, os degradês escuros e o azul saturado podem ganhar faixas."
+  ],
+  "argumento_contra_o_meu_veredito": "Os defeitos mais graves duram pouco: o cartão azul fica cerca de 8 quadros e a sobreposição do logo outros 9. A 30 quadros por segundo, no celular, muita gente só vai sentir velocidade e chegada, e as duas viradas principais já estão em nível publicitário. Por essa leitura, a peça poderia passar sem condição.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

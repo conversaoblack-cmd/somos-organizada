@@ -1,0 +1,127 @@
+{
+  "avaliador": "marketing-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Limpar o fundo atrás da placa cinza (quadros 100–205) e tirar um movimento do trecho do Pix (485–514). As duas correções cabem nos 29,8 s, sem mexer na voz.",
+  "evidencias_usadas": [
+    "pacote.md", "sincronia.md", "som.json", "qc-previa.json",
+    "evidencias/sf-0.jpg", "evidencias/sf-118.jpg", "evidencias/sf-172.jpg", "evidencias/sf-262.jpg", "evidencias/sf-348.jpg", "evidencias/sf-380.jpg", "evidencias/sf-438.jpg", "evidencias/sf-472.jpg", "evidencias/sf-516.jpg", "evidencias/sf-548.jpg", "evidencias/sf-588.jpg", "evidencias/sf-612.jpg", "evidencias/sf-662.jpg", "evidencias/sf-708.jpg", "evidencias/sf-780.jpg", "evidencias/sf-860.jpg",
+    "evidencias/folha-peca.jpg", "evidencias/folha-gancho.jpg", "evidencias/folha-virada-celular.jpg", "evidencias/folha-email-carimbo-compra.jpg", "evidencias/folha-pix-ativo.jpg", "evidencias/folha-volta-onda.jpg", "evidencias/folha-fechamento.jpg", "evidencias/onda.png",
+    "auditoria/rubrica-visual.md", "auditoria/rubrica.md", "auditoria/criterios-visual.json", "02-direcao-de-arte.md", "03-copy.md", "docs/jurisprudencia-do-dono.md", "campanhas/2026-12-20-socios/referencia-editorial.md", "marca/marca.md", "conhecimento/verdade-do-produto.md", "public/socio-em-dia/telas/LEIA.md", "somos-direcao-reels/SKILL.md", "somos-luz-e-acabamento/SKILL.md",
+    "src/composicoes/socio-em-dia/tempos.ts", "src/composicoes/socio-em-dia/frases.ts", "src/composicoes/socio-em-dia/LegendaFrase.tsx", "src/composicoes/socio-em-dia/telas.ts", "src/composicoes/socio-em-dia/Produto.tsx", "src/composicoes/socio-em-dia/mundo.ts", "src/composicoes/socio-em-dia/MundoEmDia.tsx", "src/composicoes/socio-em-dia/Fechamento.tsx", "src/composicoes/socio-em-dia/SocioEmDia.tsx"
+  ],
+  "notas": {
+    "direcao_de_arte": 9.1,
+    "composicao": 8.8,
+    "tipografia": 9.1,
+    "ritmo": 8.8,
+    "mockups": 9.0
+  },
+  "justificativa": {
+    "direcao_de_arte": {
+      "natureza": "execucao",
+      "texto": "Uma imagem só sustenta a peça: a placa que apaga, vira celular, volta a ser placa e vira a marca. Com o logo coberto, ainda é arquibancada de torcida: não serviria a um app de cobrança qualquer. O azul quer dizer sócio em dia do começo ao fim e o amarelo só entra no fechamento.",
+      "por_que_nao_e_10": "Na passagem do QR para a carteirinha (466–473) a placa é um retângulo azul liso, sem a matéria das outras placas, e no plano mais longo do gancho a arquibancada atrás da placa cinza vira uma faixa azul sem leitura."
+    },
+    "composicao": {
+      "natureza": "execucao",
+      "texto": "Um herói por quadro, frase sempre em cima e prova embaixo, avisos acesos com o resto baixado, tudo o que é essencial dentro da zona segura. O quadro do CTA lê em um segundo.",
+      "por_que_nao_e_10": "Atrás da placa cinza há uma faixa azul com corte horizontal duro e uma tira escura serrilhada que sobe por trás da frase, por mais de 3 s do gancho. Soma-se o logo fora do eixo do texto no fechamento."
+    },
+    "tipografia": {
+      "natureza": "execucao",
+      "texto": "Frase inteira, uma palavra destacada, Archivo, 64 px no corpo e até 136 px no destaque, acendendo com a voz. As palavras grandes sozinhas contam a história no mudo: atrasou, cobrar?, pior, sozinho, vence, pausa, voltam, sistema, parceira, torcida, no ar.",
+      "por_que_nao_e_10": "No quadro 0 a palavra da dor (atrasou) está a 35% e só 'Sócio' está aceso; em 'pior' a 3ª linha fica a ~50 px da borda da placa, sobre a faixa azul."
+    },
+    "ritmo": {
+      "natureza": "hipotese",
+      "texto": "A dor acontece antes de 1 s, os gestos caem na palavra (carimbo em 'vence', placa acesa depois de 'sistema.', onda em 'parceira'), há respiro antes de 'Pagou' e o fim segura 0,8 s depois de 'no ar.'.",
+      "por_que_nao_e_10": "De 416 a 540 (4,1 s) passam botão, toque, QR, luz, VENCIDA, descolar, ATIVO, aproximação e compra. A aproximação começa logo depois de o selo virar ATIVO, então a prova principal nasce em movimento e só para em 514.",
+      "metrica_que_confirma": "Retenção entre 14 e 19 s no gráfico do Reels: queda mais forte que a do trecho 10–14 s derruba a nota; retenção média e taxa de pulo nos 3 s confirmam o gancho."
+    },
+    "mockups": {
+      "natureza": "execucao",
+      "texto": "Telas reais, grandes e nítidas: e-mail, carteirinha e avisos têm o título em 40 px ou mais, sem moldura quando a câmera entra. O par 'não está em dia' / 'Preço de sócio liberado', no mesmo enquadre, é prova que a diretoria entende sem explicação.",
+      "por_que_nao_e_10": "Com o aparelho inteiro no quadro, a tela encosta no topo do vidro sem área de status e o botão 'Carteirinha' quase toca a curva. Na carteirinha ATIVO, 'PLANO Mensal' aparece cortado ao meio."
+    }
+  },
+  "pontos_fortes": [
+    "A virada placa → celular → placa → marca: um gesto só, com função narrativa e próprio da marca.",
+    "O rascunho 'Fala, parceiro… e a mensalidade?' digitado e apagado: a objeção da diretoria virou imagem.",
+    "O espelho VENCIDA/ATIVO e 'não está em dia'/'Preço de sócio liberado', com telas reais legíveis.",
+    "Fechamento com marca, garantia e botão legíveis na zona segura, sem preço de plano e sem a marca da agência."
+  ],
+  "problemas": [
+    {
+      "descricao": "Atrás da placa cinza, as placas da fileira de trás viram uma faixa azul com corte horizontal duro (y ≈ 800) e uma tira escura serrilhada (x 700–805, y 160–600) sobe por trás de 'diretoria', 'cobrar?' e 'pior'. Parece defeito de render e disputa com a frase no plano mais longo do gancho.",
+      "gravidade": "media",
+      "criterio": "composicao",
+      "evidencia": "sf-118, sf-172; folha-gancho 96–204",
+      "correcao": "MundoEmDia.tsx: no bokeh do gancho trocar [7, 7.5, 4] por [7, 7.5, 7.5], para o fundo não voltar a ficar nítido na chegada. mundo.ts, casaNoQuadro: adiantar a baixa de p01(f, 112, 138) para p01(f, 96, 122). Céu do mundo: entre 96 e 122, levar o fim do degradê de 39% para 46% (y ≈ 885), cobrindo o corte duro sem passar na frente da placa (desenhar o céu atrás dela ou mascarar o retângulo de placaNoQuadro). Conferir os quadros 104, 118 e 172."
+    },
+    {
+      "descricao": "A volta do Pix tem um movimento a mais: o selo vira ATIVO em 498 e a câmera se aproxima logo em seguida (498–514). A prova principal nasce em movimento e fica parada só de 514 a 528 (0,5 s).",
+      "gravidade": "media",
+      "criterio": "ritmo",
+      "evidencia": "folha-pix-ativo 485–528; sincronia.md (ATIVO 498, 'voltam' 515)",
+      "correcao": "Produto.tsx, CHAVES: juntar a aproximação com o descolar do carimbo. Trocar {f: ativoDe, CARTEIRINHA(0.95)} por {f: descolaDe (485), CARTEIRINHA(0.94)} e {f: ativoDe + 16, NO_ATIVO(1.3)} por {f: ativoDe + 6 (504), NO_ATIVO(1.3)}. ATIVO fica quase parado de 504 a 528 (0,8 s) e já está quieto quando a voz diz 'voltam'. Duração total igual."
+    },
+    {
+      "descricao": "Na carteirinha ATIVO, a faixa de dados sai cortada na esquerda ('LANO / ensal') enquanto o quadro está parado.",
+      "gravidade": "baixa",
+      "criterio": "mockups",
+      "evidencia": "sf-516; folha-pix-ativo 508–528",
+      "correcao": "Manter k 1,3 (o selo precisa do tamanho) e apagar o pé da tela entre 506 e 528: degradê de rgba(7,10,18,0) em y 1440 até opaco em y 1570, entrando em 6 quadros. A faixa cortada some e o quadro termina como o da compra, que já escurece embaixo."
+    },
+    {
+      "descricao": "A luz que nasce do QR é um retângulo azul liso, cortado em cima pelo céu da frase: por ~8 quadros lê como cartão vazio, não como a placa da marca.",
+      "gravidade": "baixa",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-472; folha-pix-ativo 466–473",
+      "correcao": "Dar à luz a mesma matéria da placa do fechamento (LuzDaPlaca: clara em cima, escura no pé, fio de borda) e adiantar a transparência do miolo ('cheio') de 472–476 para 469–474, para a carteirinha aparecer dentro da placa enquanto ela ainda abre."
+    },
+    {
+      "descricao": "No quadro 0, só 'Sócio' está aceso; 'atrasou', a palavra que para o dedo, está a 35% e só acende em 13–16.",
+      "gravidade": "baixa",
+      "criterio": "tipografia",
+      "evidencia": "sf-0; folha-gancho 0–16",
+      "correcao": "LegendaFrase.tsx: FANTASMA_ABERTURA de 0.35 para 0.55 só na palavra destacada ('a mensalidade.' segue em 0.35). Usar o quadro 40 como capa do Reels (frase acesa e placa já cinza)."
+    },
+    {
+      "descricao": "Em 'Cobrar parceiro é o pior trabalho da diretoria.', a 3ª linha fica a ~50 px da placa e, apagada, some sobre a faixa azul.",
+      "gravidade": "baixa",
+      "criterio": "tipografia",
+      "evidencia": "sf-172",
+      "correcao": "Não subir a frase (a 1ª linha já está em y ≈ 270, limite da zona segura). Descer a placa: mundo.ts, PLACA_ACIMA de -150 para -180. O rascunho e o início do celular já leem placaNoQuadro e acompanham. A folga vai a ~80 px."
+    },
+    {
+      "descricao": "Fechamento: o bloco do logo ocupa x 132–915 (centro ≈ 523) e a frase e o botão estão centrados em 540. O desvio de ~16 px aparece porque os três estão empilhados.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-780, sf-860",
+      "correcao": "Fechamento.tsx: LOGO.x de 132 para 148, com o resto do bloco igual. Conferir no quadro 860 se o centro do conjunto cai em x 540."
+    },
+    {
+      "descricao": "Com o aparelho inteiro no quadro, a tela começa colada no topo do vidro: escudo e botão 'Carteirinha' encostam nos cantos curvos, sem a área de status que todo celular tem.",
+      "gravidade": "baixa",
+      "criterio": "mockups",
+      "evidencia": "sf-588; folha-virada-celular 215–225",
+      "correcao": "Reservar ~120 px da captura no topo da tela, só com a cor do cabeçalho da própria página (azul no e-mail, escuro no app), sem desenhar relógio nem ícone, em 211–240 e 576–598. Descer a página o mesmo tanto."
+    },
+    {
+      "descricao": "Em 'Quem cobra é o sistema.' o olho cai no botão 'Continuar' e no total da compra, que não falam de cobrança; o destaque do aviso já saiu.",
+      "gravidade": "baixa",
+      "criterio": "mockups",
+      "evidencia": "sf-588; folha-volta-onda 575–592",
+      "correcao": "Produto.tsx: manter o destaque de 'Preço de sócio liberado' a 40% durante o recuo (saiAviso de 1 para 0.4 em 564–576 e de 0.4 para 0 em 584–589, antes de o aparelho girar), para a tela chegar à frase ainda dizendo 'resolvido'."
+    }
+  ],
+  "riscos": [
+    "O trecho 14–18 s concentra a maior densidade de estados: é onde a retenção pode cair.",
+    "Quem vê sem som depende da frase e da tela ao mesmo tempo em 'O desconto no ingresso pausa' (~1,3 s com o aviso parado).",
+    "Valores em reais aparecem nas telas do sócio (R$ 33,00, R$ 120,00). Não é preço da plataforma, então não há veto, mas o texto do post deve dizer que são dados fictícios.",
+    "Movimento entre quadros foi inferido das folhas; não assisti ao vídeo. As correções de código não foram renderizadas."
+  ],
+  "argumento_contra_o_proprio_veredito": "Os dois problemas médios duram pouco ou ficam no fundo, e o público da diretoria vai olhar a placa, a frase e o carimbo. Dá para defender que a peça já está pronta e que mais uma rodada custa mais do que os 0,2 pontos que faltam em composição e ritmo.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

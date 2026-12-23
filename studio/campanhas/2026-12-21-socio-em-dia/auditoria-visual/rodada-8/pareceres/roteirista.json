@@ -1,0 +1,120 @@
+{
+  "avaliador": "roteirista",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "ritmo: dar tempo de leitura ao rascunho do bloco 2 e ao trecho 'pausa.' → 'Pagar no Pix' (problemas 1 e 2)",
+  "evidencias_usadas": [
+    "rodada-8/pacote.md",
+    "rodada-8/sincronia.md",
+    "rodada-8/som.json",
+    "rodada-8/qc-previa.json",
+    "evidencias/onda.png",
+    "evidencias/folha-peca.jpg",
+    "evidencias/folha-gancho.jpg",
+    "evidencias/folha-virada-celular.jpg",
+    "evidencias/folha-email-carimbo-compra.jpg",
+    "evidencias/folha-pix-ativo.jpg",
+    "evidencias/folha-volta-onda.jpg",
+    "evidencias/folha-fechamento.jpg",
+    "evidencias/sf-0, 118, 172, 262, 348, 380, 438, 472, 516, 548, 588, 612, 662, 708, 780, 860 (.jpg)",
+    "auditoria/rubrica-visual.md",
+    "auditoria/rubrica.md",
+    "auditoria/criterios-visual.json",
+    "02-direcao-de-arte.md",
+    "03-copy.md",
+    "docs/jurisprudencia-do-dono.md",
+    "campanhas/2026-12-20-socios/referencia-editorial.md",
+    "marca/marca.md",
+    ".claude/skills/somos-direcao-reels/SKILL.md",
+    "public/socio-em-dia/telas/LEIA.md",
+    "src/composicoes/socio-em-dia/{frases.ts,tempos.ts,LegendaFrase.tsx,Produto.tsx,Rascunho.tsx,Fechamento.tsx,mundo.ts} (para dar valores às correções)"
+  ],
+  "notas": {
+    "composicao": 9.0,
+    "tipografia": 9.1,
+    "ritmo": 8.8,
+    "animacao": 9.0
+  },
+  "justificativa": {
+    "composicao": {
+      "natureza": "execucao",
+      "texto": "Um herói por quadro na peça toda: a placa que apaga, a placa do rascunho, a carteirinha, a caixa do aviso acesa com o resto baixado (380, 548), a placa reacesa (612). A frase mora sempre em cima e nunca cobre o que se lê; o fechamento cabe na zona essencial.",
+      "por_que_nao_e_10": "Na prova da volta a linha do plano sai cortada na borda esquerda ('LANO', 'ensal', 508-528); em 172 a frase fica a cerca de 50 px da placa, contra cerca de 155 px em 118; no fechamento o conjunto do logo está cerca de 17 px à esquerda do eixo do texto; na onda (660-664) as vizinhas quase igualam o brilho da placa heroína."
+    },
+    "tipografia": {
+      "natureza": "execucao",
+      "texto": "Frase inteira com uma palavra destacada, Archivo, 64 px mais destaque de até 136 px, legível no celular. A cor tem sentido constante: branco na dor, azul no sistema, amarelo na torcida e no 'no ar.'. As palavras acendem com a voz (LEAD de 2 quadros), e 'atrasou' já se lê no quadro 0.",
+      "por_que_nao_e_10": "'pausa.' ainda aparece por cima da tela seguinte em 416-418; o tamanho do destaque varia com a largura da linha ('sozinho' e 'parceira' visivelmente menores que 'sistema.' e 'vence.')."
+    },
+    "ritmo": {
+      "natureza": "hipotese",
+      "texto": "A batida casa com a fala: a placa apaga em 'atrasou' (14/15), o carimbo bate em 'vence' (343/342), há respiro antes de 'Pagou' e a segura final é de 0,8 s depois de 'no ar.'. A maior parte das frases cumpre o orçamento de leitura. Faltam dois trechos: o bloco 2 e o miolo do Pix.",
+      "por_que_nao_e_10": "No bloco 2 há duas leituras ao mesmo tempo: 8 palavras da frase mais 5 do rascunho em cerca de 2,5 s (128-206), quando a regra do estúdio (0,3 s por palavra + 0,5 s) pede cerca de 4,4 s. Entre 416 e 540 (4,1 s) passam aviso, QR, luz, carteirinha vencida, ATIVO e compra, com 'Pagar no Pix' em só 0,63 s e o QR parado em 0,6 s. 'O desconto no ingresso pausa.' fica 1,67 s, contra 2,0 s do orçamento.",
+      "metrica_que_confirma": "Curva de retenção entre 4 e 7 s (rascunho) e entre 13 e 18 s (Pix), retenção média e replays. Queda acima da média da peça nesses dois trechos derruba a nota; curva reta a confirma."
+    },
+    "animacao": {
+      "natureza": "execucao",
+      "texto": "Anima o caminho, não a palavra: digita, hesita e apaga o rascunho; o carimbo cai com sombra, bate e a cor muda a partir dele; o dedo pressiona o botão real; o carimbo descola antes de o selo virar ATIVO (485-498); a placa vira celular e o celular vira placa. Cada gesto tem função e casa com a palavra. O movimento entre quadros foi inferido das folhas.",
+      "por_que_nao_e_10": "O QR vira um retângulo azul chapado por cerca de 8 quadros (466-473, sf-472): sem a borda e a luz da placa, lê como bloco vazio, justamente no instante de 'pagou'."
+    }
+  },
+  "pontos_fortes": [
+    "O gancho se entende no mudo: a placa apaga na palavra 'atrasou' e a câmera termina nela em 'cobrar?'.",
+    "O rascunho apagado mostra o constrangimento de cobrar sem humilhar o sócio.",
+    "O espelho VENCIDA / ATIVO na mesma carteirinha explica a regra sem depender da voz.",
+    "O selo VENCIDA nunca convive com a validade nova: o carimbo sai em 494-496 e ATIVO chega em 498.",
+    "'Quem cobra é o sistema' responde ao gancho com o celular virando a mesma placa, agora acesa."
+  ],
+  "problemas": [
+    {
+      "descricao": "O rascunho e a frase de cena pedem leitura ao mesmo tempo. O rascunho só fica completo em 159 e começa a ser apagado em 178 (0,63 s inteiro), enquanto a frase de 8 palavras acende acima.",
+      "gravidade": "media",
+      "criterio": "ritmo",
+      "evidencia": "folha-gancho 128-196; sf-172; sincronia dor-0 (134-207)",
+      "correcao": "Usar a pausa da voz (110-134). Em tempos.ts: digitaDe 125 → 119, apagaDe 178 → 182, apagaAte 196 → 198. Em Rascunho.tsx: hesitação depois de '…' de 5 → 3 quadros. Em frases.ts: 'Quem da sua diretoria vai cobrar?' ate 122 → 116. O rascunho fica completo por volta de 151 e segura cerca de 1 s. Conferir 119-128: placaNoQuadro usa a largura fixa de 128 e a placa ainda está cerca de 5% menor; fazer a largura seguir cameraNoQuadro nesse trecho."
+    },
+    {
+      "descricao": "O trecho mais denso da peça: a frase 'pausa.' fica abaixo do orçamento e a tela 'Mensalidade vencida / Pagar no Pix' dura 19 quadros antes de a página subir.",
+      "gravidade": "media",
+      "criterio": "ritmo",
+      "evidencia": "folha-pix-ativo 416-465; sincronia vence-0 (390-402) e volta-0 (426-475)",
+      "correcao": "Somar 8 quadros de silêncio antes de 'Pagou' em audio/montar-voz-em-dia.py (sem esticar fala, V1): 'Pagou' passa de 426 a 434 e tudo depois anda +8. Dividir o ganho: PLANO.volta 416 → 420 e frase 'pausa.' ate 413 → 414; dedoChega 426, toquePix 439, pixDe 443. 'Pagar no Pix' passa de 0,63 s para 0,77 s, a cena do aviso ganha 4 quadros e a peça fica com 30,1 s."
+    },
+    {
+      "descricao": "No único corte seco, a frase anterior ('O desconto no ingresso pausa.') ainda está visível sobre a tela nova do Pix.",
+      "gravidade": "baixa",
+      "criterio": "tipografia",
+      "evidencia": "folha-pix-ativo 416 e 418",
+      "correcao": "A frase tem de sumir até o corte: ate = PLANO.volta - 6 (410 nos tempos atuais; 414 com a correção acima)."
+    },
+    {
+      "descricao": "A linha 'PLANO / Mensal' aparece cortada na borda esquerda enquanto o olho procura ATIVO.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-516; folha-pix-ativo 508-528",
+      "correcao": "Produto.tsx, CHAVES: NO_ATIVO(1.3) → NO_ATIVO(1.1) e NO_ATIVO(1.33) → NO_ATIVO(1.12). 'PLANO' passa a começar em x ≈ 47-56 e a linha inteira cabe no quadro."
+    },
+    {
+      "descricao": "O QR se transforma num retângulo azul liso, sem matéria, que não se reconhece como a placa.",
+      "gravidade": "baixa",
+      "criterio": "animacao",
+      "evidencia": "sf-472; folha-pix-ativo 466-472",
+      "correcao": "Entre 466 e 474, dar ao retângulo a luz da placa: o degradê e o fio de borda de LuzDaPlaca (Fechamento.tsx) e o azul #2E6BFF no lugar do azul acinzentado; começar a mostrar a carteirinha por dentro 2 quadros antes (`cheio` de 472-476 para 470-474)."
+    },
+    {
+      "descricao": "O logo e o texto do fechamento têm eixos diferentes: o conjunto vai de x 132 a 915 (centro ≈ 523) e as frases e o botão estão centrados em 540.",
+      "gravidade": "cosmetica",
+      "criterio": "composicao",
+      "evidencia": "sf-780, sf-860",
+      "correcao": "Fechamento.tsx: LOGO.x 132 → 149."
+    }
+  ],
+  "riscos": [
+    "A voz corre em alguns trechos: 'Quem da sua diretoria vai cobrar?' tem cerca de 3,9 palavras/s e 'a carteirinha e o desconto voltam na hora' cerca de 3,6, embora a peça inteira fique perto de 2,4. O take não está em julgamento e a frase escrita compensa, mas é onde o espectador pode se perder.",
+    "O cartão inteiro 'Você só paga quando estiver no ar.' mais o botão somam 12 palavras em cerca de 2,8 s; quem vê uma vez só pode ler um dos dois.",
+    "A leitura do ritmo vem de quadros parados e da tabela de sincronia; não assisti ao vídeo."
+  ],
+  "contra_o_proprio_veredito": "O rascunho não precisa ser lido depois de pronto: ele é lido enquanto é digitado (128-159) e a voz carrega a frase de cima, então as duas leituras se somam menos do que a conta de palavras sugere. A sequência rápida do Pix também encena 'na hora'. Com esse argumento o ritmo já seria 9,0 e a peça passaria sem condição.",
+  "alcancavel_com_o_codigo_atual": true,
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

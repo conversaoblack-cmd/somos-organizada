@@ -1,0 +1,103 @@
+{
+  "avaliador": "estrategia-review",
+  "veredito": "APROVA",
+  "evidencias_usadas": [
+    "auditoria-visual/rodada-8/pacote.md",
+    "auditoria/criterios-visual.json",
+    "auditoria/rubrica-visual.md",
+    "auditoria/rubrica.md",
+    "01-briefing.md",
+    "02-direcao-de-arte.md (contém resumos de rodadas 1 e 2 dentro do próprio documento; não usados na nota)",
+    "03-copy.md",
+    "docs/jurisprudencia-do-dono.md",
+    "campanhas/2026-12-20-socios/referencia-editorial.md",
+    "marca/marca.md",
+    ".claude/skills/somos-direcao-reels/SKILL.md",
+    ".claude/skills/somos-luz-e-acabamento/SKILL.md",
+    "public/socio-em-dia/telas/LEIA.md",
+    "rodada-8/sincronia.md",
+    "rodada-8/som.json",
+    "rodada-8/qc-previa.json",
+    "evidencias/sf-0, 118, 172, 262, 348, 380, 438, 472, 516, 548, 588, 612, 662, 708, 780, 860 (.jpg)",
+    "evidencias/folha-peca.jpg",
+    "evidencias/folha-gancho.jpg",
+    "evidencias/folha-virada-celular.jpg",
+    "evidencias/folha-email-carimbo-compra.jpg",
+    "evidencias/folha-pix-ativo.jpg",
+    "evidencias/folha-volta-onda.jpg",
+    "evidencias/folha-fechamento.jpg",
+    "src/composicoes/socio-em-dia/Fechamento.tsx",
+    "src/composicoes/socio-em-dia/mundo.ts",
+    "src/composicoes/socio-em-dia/Produto.tsx (só busca por enquadres)"
+  ],
+  "notas": {
+    "direcao_de_arte": 9.1,
+    "composicao": 9.0
+  },
+  "justificativa": {
+    "direcao_de_arte": {
+      "natureza": "execucao",
+      "texto": "Há uma imagem-conceito própria e ela carrega o argumento de venda: a placa do sócio apaga no meio da arquibancada azul (f16-36), vira o rascunho que a diretoria não quer mandar (f128-196), vira o celular que cobra no lugar dela (f206-216), e o celular volta a ser a placa acesa (f592-606). Cobrindo o logo, o gancho, o rascunho, a volta e a onda não servem a outra marca. O amarelo fica guardado para o fechamento, e a marca só aparece ali (H4).",
+      "por_que_nao_e_10": "Entre f370 e f470 (aviso, Pix, QR) o quadro é interface escura com um cartão aceso: correto e real, mas isolado poderia ser de outro aplicativo. E a assinatura não nasce da arquibancada: as 4 placas grandes surgem por transparência sobre ela (f699-701)."
+    },
+    "composicao": {
+      "natureza": "execucao",
+      "texto": "Um herói claro em quase todos os quadros: a placa cinza cresce sozinha até o centro (f36-120), o aviso aceso com o resto da tela rebaixado (sf-380, sf-548), o carimbo no meio da carteirinha (sf-348). A frase fica sempre em cima, sem cobrir a prova, e as provas ficam acima de y 1250. No fechamento, logo, garantia e botão cabem entre y 276 e 830, livres dos botões do Reels.",
+      "por_que_nao_e_10": "Restam detalhes de baixa gravidade: no quadro final as placas do fundo sobem ao mesmo azul do botão; 'PLANO / Mensal' aparece cortado na borda na prova da volta; duas placas se fundem numa mancha logo acima da herói no quadro 0; faixas escuras irregulares atrás de 'cobrar?'."
+    }
+  },
+  "pontos_fortes": [
+    "A dor da diretoria vira objeto: o rascunho 'Fala, parceiro... e a mensalidade?' escrito e apagado na própria placa (sf-172) fala com quem decide, não com o torcedor comum.",
+    "A placa que vira celular e o celular que vira placa (f206-216 e f592-606) dizem 'quem cobra é o sistema' sem depender da fala.",
+    "sf-380 e sf-548 são um par: mesmo enquadre, mesmo cartão, âmbar contra azul. A troca se entende no mudo.",
+    "O botão 'CADASTRE PELO LINK NA BIO' fica visível de ~f820 ao fim (~2,5 s), junto da garantia: ação e risco zero no mesmo quadro."
+  ],
+  "problemas": [
+    {
+      "descricao": "No quadro que pede o clique, a arquibancada reacende no mesmo azul do botão e ocupa a metade de baixo; o botão, única ação da peça, perde exclusividade de cor e luz.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-860 (placas em y 1220-1620) contra sf-780; folha-fechamento f856-892",
+      "correcao": "Fechamento.tsx, linha 104: trocar `0.4 * acesa` por `0.18 * acesa` (brilho final ~0,77 em vez de ~0,92). Manter o halo do botão e segurar em 0,7 em vez de 0,4 no fim (linha 101: `[0, 1, 0.7]`), para o botão ser o azul mais claro do quadro de f858 a f893."
+    },
+    {
+      "descricao": "A assinatura não nasce da arquibancada: as quatro placas grandes aparecem por transparência sobre a cena, um fade cruzado de ~3 quadros, no momento em que a marca deveria chegar por causa.",
+      "gravidade": "baixa",
+      "criterio": "direcao_de_arte",
+      "evidencia": "folha-fechamento f699, f700, f701",
+      "correcao": "Em f696-704, partir de 4 retângulos já opacos na posição projetada da placa reacesa e de 3 vizinhas (herói em ~x 540, y 1050 no quadro 1080x1920) e crescer até os quartos da tela com FIRME em 8 quadros, 1 quadro de atraso entre elas, sem animar opacidade. A virada para as cores do logo segue como está."
+    },
+    {
+      "descricao": "Na prova da volta, a coluna do plano aparece cortada na borda esquerda ('LANO / ensal') por ~0,7 s; parece enquadre errado, não escolha.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-516 (x 0-140, y 1620-1735); folha-pix-ativo f510-528",
+      "correcao": "Produto.tsx, linhas 223-224: baixar NO_ATIVO de 1.3 / 1.33 para 1.13 / 1.15 (a coluna passa a começar em ~x 25-35). Se o selo ATIVO ficar pequeno, manter 1.3 e rebaixar a faixa PLANO / SÓCIO DESDE / VÁLIDA ATÉ a ~15% de luz, como já é feito em volta do aviso da compra."
+    },
+    {
+      "descricao": "No quadro 0, duas placas da fileira de trás se sobrepõem no mesmo azul e viram uma mancha irregular, maior que a placa herói e logo acima dela.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-0 (x 480-772, y 705-1035); folha-gancho f0-56",
+      "correcao": "mundo.ts, `afasta`: a causa provável é o deslocamento de 0,09 na fileira HEROI.l + 1, feito para o close (conferir num still). Aplicá-lo só a partir de ~f88, interpolado até f124, e deixar 0 no gancho; se ainda encostarem, 6% de diferença de brilho entre as duas."
+    },
+    {
+      "descricao": "Atrás de 'cobrar?' e do rascunho sobram duas faixas escuras verticais recortadas (vãos da fileira de trás em desfoque) que parecem defeito de imagem ao lado do texto.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-118 (x 310-330 e x 700-810, y 160-620); sf-172 (x 680-800)",
+      "correcao": "De f84 a f204, baixar a luz da fileira HEROI.l + 1 a ~35% ou descer o céu escuro opaco de ~y 480 para ~y 600, com degradê até y 700, para o vão sumir antes do texto."
+    }
+  ],
+  "riscos": [
+    "Hipótese a medir: a peça mostra a tela do sócio, não a da diretoria. Se a retenção for boa e os toques na bio ficarem abaixo de 1% do alcance, a imagem está atraindo torcedor comum em vez de quem decide.",
+    "O funil trava fora da peça: cadastro, vídeo de verificação e aprovação vêm antes de publicar. O vídeo entrega o clique, não a torcida publicada; acompanhar cadastros em 7 dias e quantos enviam o vídeo.",
+    "Manter orgânico: nada aqui autoriza verba paga sem o aval de todas as cadeiras e a aprovação explícita do dono.",
+    "Custo de oportunidade: os cinco ajustes são pequenos e cabem no render final. Se não couberem, publicar antes da temporada vale mais que outra rodada só por eles.",
+    "Movimento inferido de folhas de quadros; a entrega em 1080x1920 ainda precisa de QC próprio."
+  ],
+  "metrica_que_confirma": "Retenção nos 3 s >= 60% confirma a composição do gancho; toques na bio >= 1% do alcance e cadastros em 7 dias confirmam o fechamento. Queda concentrada entre 12 e 16 s derruba a nota da parte de interface.",
+  "argumento_contra_o_veredito": "Quase metade da peça é interface escura do sócio, e o diretor nunca vê a própria tela nem o próprio ganho em imagem; o quadro que pede o clique divide o azul do botão com a arquibancada. Uma leitura mais dura daria 8,5 em composição e pediria o fechamento refeito antes de aprovar. Não segui por aí porque o botão continua legível, isolado e sem nada por cima, e os detalhes apontados não mudam o entendimento.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

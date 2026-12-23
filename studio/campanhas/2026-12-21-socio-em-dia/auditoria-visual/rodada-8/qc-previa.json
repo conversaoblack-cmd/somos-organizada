@@ -1,0 +1,43 @@
+{
+  "gerado": "2026-12-23T00:34:14.826Z",
+  "alvo": {
+    "lufs": -14,
+    "toleranciaLufs": 1,
+    "truePeakMax": -1,
+    "fps": 30,
+    "toleranciaDuracao": 0.1,
+    "derivaMax": 0.1
+  },
+  "formato": "vertical",
+  "medidas": {
+    "arquivo": "/tmp/claude-0/s/191308205529/scratchpad/r6/previa3.mp4",
+    "bytes": 6752503,
+    "duracao": 29.8,
+    "largura": 540,
+    "altura": 960,
+    "fps": 30,
+    "codec": "h264",
+    "pixFmt": "yuv420p",
+    "espacoDeCor": "bt709",
+    "primarias": "bt709",
+    "transferencia": "bt709",
+    "bitrateVideo": 1608117,
+    "deriva": 0,
+    "integradoLufs": -14,
+    "faixaLu": 2.2,
+    "truePeakDbtp": -1.5,
+    "volumeMedioDb": -16.9,
+    "segmentosPretos": [],
+    "congelados": []
+  },
+  "problemas": [
+    {
+      "gravidade": "critica",
+      "criterio": "tecnica",
+      "descricao": "resolução 540×960, esperado 1080×1920 (vertical)",
+      "evidencia": "ffprobe"
+    }
+  ],
+  "nota": 0,
+  "falhaCritica": true
+}

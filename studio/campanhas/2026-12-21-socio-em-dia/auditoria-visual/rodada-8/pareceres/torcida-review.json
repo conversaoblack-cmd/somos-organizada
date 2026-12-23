@@ -1,0 +1,94 @@
+{
+  "avaliador": "torcida-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Dar corpo e cabeça de gente aos torcedores das fileiras nítidas (quadros 0-60 e 640-696) e refazer os dedos de quem segura a placa reacesa (603-636). Não há veto: nenhuma violência, provocação, pirotecnia, clube ou torcida real no quadro.",
+  "evidencias_usadas": [
+    "pacote.md", "sincronia.md", "som.json",
+    "evidencias/folha-peca.jpg", "evidencias/folha-gancho.jpg", "evidencias/folha-virada-celular.jpg",
+    "evidencias/folha-email-carimbo-compra.jpg", "evidencias/folha-pix-ativo.jpg", "evidencias/folha-volta-onda.jpg", "evidencias/folha-fechamento.jpg",
+    "evidencias/sf-0.jpg", "evidencias/sf-118.jpg", "evidencias/sf-172.jpg", "evidencias/sf-262.jpg", "evidencias/sf-348.jpg", "evidencias/sf-380.jpg",
+    "evidencias/sf-438.jpg", "evidencias/sf-472.jpg", "evidencias/sf-516.jpg", "evidencias/sf-548.jpg", "evidencias/sf-588.jpg", "evidencias/sf-612.jpg",
+    "evidencias/sf-662.jpg", "evidencias/sf-708.jpg", "evidencias/sf-780.jpg", "evidencias/sf-860.jpg",
+    "studio/auditoria/rubrica-visual.md", "studio/auditoria/rubrica.md", "studio/auditoria/criterios-visual.json",
+    "02-direcao-de-arte.md", "03-copy.md", "studio/docs/jurisprudencia-do-dono.md", "referencia-editorial.md", "studio/marca/marca.md",
+    "studio/.claude/skills/somos-luz-e-acabamento/SKILL.md", "studio/public/socio-em-dia/telas/LEIA.md", "studio/conhecimento/verdade-do-produto.md (busca)",
+    "studio/src/composicoes/socio-em-dia/mundo.ts", "studio/src/composicoes/socio-em-dia/MundoEmDia.tsx", "studio/src/composicoes/socio-em-dia/Fechamento.tsx", "studio/src/biblioteca/ArquibancadaViva.tsx (parcial)"
+  ],
+  "notas": {"direcao_de_arte": 8.7, "fidelidade_visual": 9.2, "efeitos": 9.0},
+  "justificativa": {
+    "direcao_de_arte": {
+      "natureza": "execucao",
+      "texto": "O mosaico de placas com uma que apaga e volta é cultura de arquibancada de verdade e conta a história sem humilhar o sócio. Não poderia ser de outra marca. O rascunho 'Fala, parceiro... e a mensalidade?' na placa segurada por alguém é o melhor achado da peça.",
+      "por_que_nao_e_10": "A torcida é o conteúdo da peça, e nas fileiras nítidas ela ainda parece boneco: tronco em forma de ovo, sem quadril, e cabeça de bola lisa (sf-0, sf-662). No momento da virada, os dedos de quem segura a placa reacesa saem pontudos (sf-612). É um problema médio e identificável, por isso fica abaixo de 9."
+    },
+    "fidelidade_visual": {
+      "natureza": "execucao",
+      "texto": "Azul, amarelo e branco da marca; verde só no ponto do selo ATIVO, dentro da tela. Torcida fictícia (Guarda Anil). A marca aparece só no fechamento. As telas confirmam a fala: VENCIDA, 'Sua associação não está em dia', Pix, ATIVO até 21/01/2027, 'Preço de sócio liberado'.",
+      "por_que_nao_e_10": "No fechamento, a placa do sócio que voltou fica mais acinzentada que as vizinhas (sf-780), e cinza nesta peça quer dizer atrasado. Há também um resto de texto atrás do cabeçalho 'GUARDA ANIL' (sf-588)."
+    },
+    "efeitos": {
+      "natureza": "execucao",
+      "texto": "A luz tem função: falha e apaga em 'atrasou', nasce no QR, volta na carteirinha e na placa, e corre em onda em 'parceira'. Nada lembra sinalizador, fumaça ou luz de balada.",
+      "por_que_nao_e_10": "Sobram detalhes curtos: trama no borrão da página (sf-438), degraus no rastro das placas (sf-708), retângulo azul chapado saindo do QR (sf-472) e a luz da placa principal que some no fechamento."
+    }
+  },
+  "pontos_fortes": [
+    "Mosaico segurado por gente, com mãos de vários tons de pele, balanço e pulo desencontrados: é festa de arquibancada, sem caricatura e sem ameaça.",
+    "O atraso é uma luz que apaga, não um sócio exposto. A diretoria sai como parceira e o tom é de respeito.",
+    "A volta (597-616) liga produto e arquibancada: o celular vira a placa e ela reacende no meio da torcida.",
+    "No fechamento a torcida continua atrás da marca e acende de novo em 'no ar.'."
+  ],
+  "problemas": [
+    {
+      "descricao": "Os torcedores das fileiras nítidas parecem bonecos: tronco oval que afina embaixo, sem quadril, com o concreto aparecendo entre um e outro, e cabeça de bola lisa, sem orelha nem variação de cabelo.",
+      "gravidade": "media",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-662 (troncos em x 200-400 e x 660-840, y 1050-1430; cabeças em y 1260-1420), sf-0 (x 120-220, y 1340-1540); folha-volta-onda 640-696",
+      "correcao": "ArquibancadaViva.tsx, montarTorcedor: trocar o tronco elipsoide([0,-0.62,-0.28],[0.205,0.44,0.13]) por peito capsula([-0.09,-0.42,-0.28],[0.09,-0.42,-0.28],0.12,0.12) fundido (k 0.12) com quadril capsula([-0.07,-0.92,-0.28],[0.07,-0.92,-0.28],0.125,0.125) e um miolo capsula([0,-0.42,-0.28],[0,-0.92,-0.28],0.14,0.135), baixando o limite da malha para y -1.2. Na cabeça, somar orelhas (elipsoide em x ±0.098, y 0.11, z -0.225, raios 0.014/0.03/0.02) e sortear 3 cabelos pela semente: curto, volumoso (raio +0.02) e boné liso sem escudo em cerca de 1 a cada 4. Nada de capuz nem de rosto coberto. Conferir em sf-0 e sf-662."
+    },
+    {
+      "descricao": "Na placa reacesa, os dedos de quem segura saem finos e pontudos, quase pretos, e lembram garra. É o quadro mais emotivo da peça e fica cerca de 1 s em close. No gancho (sf-118) a mesma mão está redonda e crível.",
+      "gravidade": "media",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-612 (x 350-390 e x 690-730, y 1160-1250); folha-volta-onda 604-632",
+      "correcao": "Causa provável, a confirmar com um still: enquanto o giro não é zero, a mão recua (o.position.z -= 0.05 * min(1, |giro|)) e a ponta do dedo entra no cartão. Zerar o recuo quando |giro| < 0.12 rad (rampa de 0.12 a 0.5) e avançar as mãos do herói +0.004 em z entre 604 e 640. Somar uma luz pequena e neutra (#FFE3CC, intensidade perto de 0.5, distância 0.6) à frente das mãos no mesmo trecho, para a pele voltar a ter cor. Alvo: a mão de sf-612 igual em forma à de sf-118."
+    },
+    {
+      "descricao": "No fechamento, a placa do sócio que voltou é a mais acinzentada da fileira e não acompanha a segunda onda: em 'no ar.' as da frente acendem e ela fica para trás.",
+      "gravidade": "baixa",
+      "criterio": "efeitos",
+      "evidencia": "sf-780 (x 450-620, y 920-1185) e sf-860 (x 460-620, y 935-1175), comparadas com as vizinhas; folha-fechamento 760-892",
+      "correcao": "mundo.ts: levar heroi.luz a 0 entre 703 e 718 (a grade de placas cobre o quadro), para ela usar o mesmo azul das vizinhas. Em linhaDoTempo, dar ao herói os estados da segunda onda: brilho 1.6 em MOMENTO.noArDe (virada 5) e 1.15 oito quadros depois (virada 14)."
+    },
+    {
+      "descricao": "Borrões com amostras visíveis: trama no texto da página que sobe e degraus no rastro das placas que viram.",
+      "gravidade": "baixa",
+      "criterio": "efeitos",
+      "evidencia": "sf-438 (y 1360-1900), sf-708 (placa de baixo à direita, y 1320-1610)",
+      "correcao": "Dobrar as amostras do borrão só nos quadros 436-442 e 703-716, ou reduzir a abertura do obturador em cerca de 30% nesses trechos. Conferir os stills 438 e 708."
+    },
+    {
+      "descricao": "A luz que sai do QR passa por um retângulo azul liso, sem matéria de placa.",
+      "gravidade": "baixa",
+      "criterio": "efeitos",
+      "evidencia": "sf-472; folha-pix-ativo 466-472",
+      "correcao": "Aplicar no retângulo o componente LuzDaPlaca que já existe em Fechamento.tsx (forca 0.8) entre 465 e 474: ele vira a placa da torcida abrindo a carteirinha."
+    },
+    {
+      "descricao": "Resto de texto da página aparece atrás do cabeçalho, ao lado de 'GUARDA ANIL'.",
+      "gravidade": "cosmetica",
+      "criterio": "fidelidade_visual",
+      "evidencia": "sf-588 (x 500-535, y 610-635)",
+      "correcao": "Escolher uma rolagem do print em que nenhum texto passe por baixo do cabeçalho, sem editar a tela."
+    }
+  ],
+  "riscos": [
+    "Cabeças lisas e sem rosto, no escuro, podem ser lidas como gente encapuzada, que é justamente o estereótipo a evitar. Cabelo, orelha e boné resolvem.",
+    "O sócio que atrasou aparece com mãos de pele escura em close. A mesma pessoa é quem volta acesa e os vizinhos têm tons variados, então não é problema hoje. Manter essa variedade visível no quadro 118.",
+    "'Sistema' tem outro sentido na arquibancada (polícia, Estado). O celular com a tela da torcida resolve o contexto.",
+    "Confirmar no render final que a batucada CC0 está registrada em studio/audio/LICENCAS.md; não conferi nesta rodada."
+  ],
+  "argumento_contra_o_meu_veredito": "No celular, com a cena escura, o desfoque e a câmera andando, o olho vai para a placa e para a frase. Quase ninguém repara em tronco ou dedo, e um mosaico real também esconde as pessoas atrás das placas. Por essa leitura, os dois problemas médios seriam baixos e a direção de arte passaria de 9.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

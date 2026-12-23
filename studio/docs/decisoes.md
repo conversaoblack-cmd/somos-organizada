@@ -445,3 +445,10 @@ embaixo, arquibancada de quadradinhos chamando atenção atrás, legenda): preci
   y 1035); a luz do QR abre lisa e só depois mostra o cartão; o carimbo sai por trás do céu; o quadro vira quatro placas azuis e
   só então gira, com rastro; +8 quadros depois de "sócio." (29,8 s).
 - **Lição:** halo aditivo é um plano: na frente do corpo, ele apaga o que está atrás e "corta" o que está na frente.
+- **Mesa r8 (prévia 3, 29,8 s): 8,85, sem veto; ainda ABAIXO DA META.** Direção de arte 8,98, composição 8,85, motion 8,6, 3D 8,5,
+  animação 8,93, efeitos 8,75, tipografia 9,1, mockups 8,9, ritmo 8,77, fidelidade 9,23, técnica 8,7. Só tipografia e fidelidade
+  passam de 9. Ganho de 0,03 sobre a r7: dentro da variação entre avaliadores, não prova melhora. Motion (8,7 → 8,6), efeitos
+  (8,8 → 8,75), composição (8,88 → 8,85) e técnica (9,0 → 8,7) caíram.
+- **O que a mesa pediu em comum:** "PLANO / Mensal" cortado no macro do ATIVO (6 pareceres citam o trecho, 5 o corte); o QR vira um
+  retângulo azul liso (466–474); as placas azuis entram por opacidade e se sobrepõem na queda para o logo (699–731); rascunho e
+  frase disputam leitura (128–196); mãos e corpos em close.
