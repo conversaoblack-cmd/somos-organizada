@@ -1,5 +1,5 @@
 {
- "_comentario": "Festa: quem NÃO é sócio compra 1 ingresso da Festa de 36 anos no Pix; o aviso da Pagar.me confirma sozinho (sem 'Já paguei'). Módulo de sócios DESLIGADO na demonstração. O mesmo ingresso entra na portaria (festa-portaria.json).",
+ "_comentario": "Festa: quem NÃO é sócio compra 1 ingresso da Festa de 36 anos no Pix; copia o código (aviso real do site); o aviso da Pagar.me confirma sozinho (sem 'Já paguei'). Módulo de sócios DESLIGADO e a festa marcada para o MESMO DIA da gravação (campo data do evento no emulador), para o horário da portaria combinar com o do ingresso. O mesmo ingresso entra na portaria (festa-portaria.json).",
  "base": "http://127.0.0.1:4173",
  "ocultar": [
   {
@@ -114,7 +114,34 @@
   },
   {
    "acao": "pausa",
-   "ms": 1200
+   "ms": 500
+  },
+  {
+   "acao": "print",
+   "nome": "pix-b"
+  },
+  {
+   "acao": "pausa",
+   "ms": 500
+  },
+  {
+   "acao": "print",
+   "nome": "pix-c"
+  },
+  {
+   "acao": "tocar",
+   "nome": "copiar-pix",
+   "papel": "button",
+   "nomeAcessivel": "Copiar código Pix",
+   "depoisMs": 450
+  },
+  {
+   "acao": "print",
+   "nome": "pix-copiado"
+  },
+  {
+   "acao": "pausa",
+   "ms": 6000
   },
   {
    "acao": "pagarPix",

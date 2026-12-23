@@ -1,0 +1,177 @@
+{
+  "avaliador": "marketing-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Não vai ao dono nesta versão: nenhum dos meus cinco critérios chega a 9. Antes da rodada 2: (1) limpar a máscara do homem na porta; (2) tirar frase e prova da faixa coberta pelo Reels; (3) fazer a virada nascer da mesma porta, com a mesma luz dourada.",
+  "evidencias_usadas": [
+    "auditoria-visual/rodada-1/pacote.md",
+    "auditoria-visual/rodada-1/sincronia.md",
+    "auditoria-visual/rodada-1/qc.json",
+    "evidencias/folha-peca.jpg",
+    "evidencias/folha-gancho.jpg",
+    "evidencias/folha-sistema.jpg",
+    "evidencias/folha-portaria.jpg",
+    "evidencias/folha-batidas.jpg",
+    "evidencias/folha-virada.jpg",
+    "evidencias/folha-fechamento.jpg",
+    "evidencias/sf-0, 45, 100, 135, 185, 240, 266, 315, 380, 420, 480, 550, 582, 625, 700, 775, 835 (.jpg)",
+    "studio/auditoria/rubrica-visual.md, rubrica.md, criterios-visual.json",
+    "02-direcao-de-arte.md (v3), 03-copy.md",
+    "studio/docs/jurisprudencia-do-dono.md, studio/marca/marca.md, somos-direcao-reels/SKILL.md, src/formatos.json",
+    "src/composicoes/festa/Festa.tsx, scripts/compor-porta-festa.py, public/festa/LICENCAS.md (para achar a causa e o valor das correções)"
+  ],
+  "nao_abertas": ["evidencias/folha-recusa.jpg", "evidencias/onda.png", "o vídeo (movimento entre quadros é inferido)"],
+  "notas": {
+    "direcao_de_arte": 7.5,
+    "composicao": 7.5,
+    "tipografia": 8,
+    "ritmo": 8,
+    "mockups": 8
+  },
+  "justificativa": {
+    "direcao_de_arte": {
+      "natureza": "execucao",
+      "texto": "A ideia é própria e forte: a festa dourada do outro lado da porta e o homem preso no vão. Só que ela aparece em 4 dos 28 segundos. A virada corta para um festival branco e rosa e depois para uma casa de show esverdeada: nem a porta nem o dourado voltam. Do celular em diante, trocando o logo, a peça serviria a um aplicativo de ingresso qualquer (Q2), o que limita a nota a 8. O defeito de máscara ao lado do braço do homem, na imagem principal, tira o resto.",
+      "por_que_nao_e_10": "A imagem-conceito não fecha a história, a luz da festa muda de cor três vezes, nada na festa diz torcida e há recorte visível no gancho."
+    },
+    "composicao": {
+      "natureza": "execucao",
+      "texto": "Há um herói claro por quadro e o contraste geral é bom. Mas as frases do gancho e do motivo descem até y 1490 e y 1590, com o limite do estúdio em y 1250 e a faixa sempre coberta a partir de y 1536. O QR do ingresso e o do leitor também ficam abaixo de y 1250. No gancho, cerca de 45% do quadro é preto vazio.",
+      "por_que_nao_e_10": "Texto essencial e prova fora da zona segura; vazio grande em cima e embaixo no gancho; no ingresso, o botão verde do WhatsApp chama mais que o ingresso."
+    },
+    "tipografia": {
+      "natureza": "execucao",
+      "texto": "Archivo pesada, grande, legível, um destaque amarelo por frase e palavra no tempo da voz. A frase centralizada que se revela palavra por palavra deixa pedaços soltos e tortos na tela, e o bloco troca de altura e de tamanho ao longo da peça.",
+      "por_que_nao_e_10": "Palavras órfãs ('a' em x 140 no quadro 45, 'e' no 300, 'pra' no 386), cinco alturas (1200, 290, 350, 1160, 560) e quatro corpos (82, 92, 104, 112) para o mesmo papel."
+    },
+    "ritmo": {
+      "natureza": "hipotese",
+      "texto": "O miolo respira: LIBERADO e JÁ UTILIZADO ficam tempo de sobra e batem com a fala. O problema está no começo, que é onde se perde gente: três planos seguidos abaixo de 2 s (0,85, 1,35 e 1,63 s) enquanto a pessoa lê uma frase de quatro linhas. Depois, 10,7 s com a mesma janela no mesmo lugar e o mesmo fundo.",
+      "por_que_nao_e_10": "Planos curtos demais entre 3,10 e 6,93 s, virada de 1,57 s e trecho do sistema com enquadramento único.",
+      "metrica_que_confirma": "Retenção nos 3 s e taxa de pulo (gancho); curva de retenção entre 3 e 7 s e entre 7 e 17 s; retenção média. Queda visível em 3 a 7 s derruba a nota."
+    },
+    "mockups": {
+      "natureza": "execucao",
+      "texto": "Telas reais, nítidas, com 900 px de largura e sem moldura falsa (H6, H7). LIBERADO e JÁ UTILIZADO se leem de longe e provam a promessa. O recorte ainda é descuidado: linhas cortadas ao meio, ingresso abaixo de botões que não interessam e um horário que não combina com a festa.",
+      "por_que_nao_e_10": "Texto fatiado na borda da janela, textos secundários abaixo de 40 px, 'Entrou às 14:52' numa festa das 21:00 e 'Você escala alguém' sem mostrar a escalação."
+    }
+  },
+  "pontos_fortes": [
+    "O quadro 0 já mostra a perda: um homem parado e a festa do outro lado, sem logo nem título.",
+    "LIBERADO e JÁ UTILIZADO provam 'uma vez só' em um olhar, inclusive no mudo.",
+    "Tela real grande, sem moldura desenhada e sem rótulo de marca antes do fechamento (H4, H6, H7).",
+    "O fechamento é simples: marca, uma frase e um botão, tudo dentro da zona segura; o botão repete o passo certo (link na bio).",
+    "Nenhum preço da plataforma aparece; R$ 88,00 é o ingresso da festa fictícia."
+  ],
+  "problemas": [
+    {
+      "descricao": "Defeito de máscara no homem do gancho: um bloco preto de borda reta colado ao braço direito e uma emenda vertical na camiseta. À esquerda, o piso tem um degrau retangular. Na tela cheia do celular parece montagem, justamente na cena que o dono mandou refazer.",
+      "gravidade": "alta",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-0 (x 640–665, y 748–835), sf-45 (x 645–675, y 755–910; degrau em x 55–140, y 950), sf-100 (x 675–725, y 780–1000)",
+      "correcao": "scripts/compor-porta-festa.py: remover a linha 41 (dentro[420:620,640:705]*=.12), que escurece um retângulo e pega parte da camiseta. No lugar, desenhar uma máscara do contorno do braço (polígono com borda suave de 2 a 3 px, acompanhando os quadros) e preencher com a festa tudo o que for orla fora dela. Na linha 27, trocar a cópia seca do piso (y 500–660, x 70–160) por mistura com borda suave de 20 px. Conferir os quadros 0, 45 e 100 ampliados em 200%."
+    },
+    {
+      "descricao": "As frases do gancho e do motivo ficam na faixa que o Reels cobre com perfil, texto do post e áudio. A última linha, 'e comprovante.', cai inteira na faixa sempre coberta.",
+      "gravidade": "alta",
+      "criterio": "composicao",
+      "evidencia": "sf-45 (terceira linha até y 1490), sf-185 (quarta linha em y 1515–1590); limite do estúdio em src/formatos.json: y 1250",
+      "correcao": "Levar as duas frases para o topo. Gancho: y=290, corpo 92 (três linhas acabam em y 588). Motivo: y=290, corpo 82 (quatro linhas acabam em y 644, acima do celular). Em compor-porta-festa.py, y0 de 280 para 560: o vão passa a começar perto de y 760 e a cabeça perto de y 855, livres da frase. Trocar SombraDaFrase embaixo por SombraDaFrase em cima (forca 0.78) nos dois blocos. Isso também elimina o vazio preto da base."
+    },
+    {
+      "descricao": "A virada não cumpre a ideia da peça. 'Sai da porta' é dito sobre um festival que já começa dentro, sem porta. As luzes são branca e rosa, depois esverdeada, e não o dourado prometido no gancho. Fica com cara de banco de vídeo.",
+      "gravidade": "alta",
+      "criterio": "direcao_de_arte",
+      "evidencia": "folha-virada 17,70–21,37 s; sf-550, sf-582, sf-625",
+      "correcao": "Quadros 529–575: voltar à tomada da porta e atravessá-la: escala de 1,0 a 2,8 com aceleração, origem no vão ao lado do homem (30% 35%), e desfoque da festa caindo de sigma 5 para 0. Quadro 576: corte no impacto para a festa nítida. Aplicar em bracos-pra-cima a mesma luz quente do gancho (linha 35 do script, mistura de 60%), com altas luzes em #FFE3A8 no lugar do branco esverdeado."
+    },
+    {
+      "descricao": "A festa fica verde-água na melhor hora da peça, e o céu estourado é uma mancha chapada esverdeada. A marca não usa verde e o público lê cor como rival.",
+      "gravidade": "media",
+      "criterio": "direcao_de_arte",
+      "evidencia": "folha-virada 20,87–21,37 s; sf-625; sf-582 (metade superior estourada)",
+      "correcao": "Quadros 576–644: a correção de cor quente do item anterior resolve o verde. Para o estouro, luz={0.8} no Filme 'bracos-pra-cima' e, se ainda sobrar verde, outro trecho do mesmo clipe sem o refletor."
+    },
+    {
+      "descricao": "Nada na festa diz torcida organizada: é público de show. E 'lista do grupo e comprovante' aparece como tela borrada com miniatura vermelha, que lembra aplicativo de vídeo, num lugar aberto com mato, longe da porta.",
+      "gravidade": "media",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-135, sf-185, sf-550, sf-625",
+      "correcao": "Com o material de hoje: escurecer a filmagem do celular (luz 0.75), esquentar as luzes do fundo para o dourado da porta e reenquadrar para tirar o mato (escala 1,25, origem 30% 45%). Para passar de 9 é preciso material novo: comprovantes verdadeiros do dono com dados cobertos e 3 a 5 s de festa de torcida (bateria, bandeira lisa sem escudo) filmados no celular ou em banco."
+    },
+    {
+      "descricao": "O ingresso com QR, que é a prova de 'libera o ingresso', fica na metade de baixo, e o botão verde do WhatsApp é o ponto mais forte do quadro. No leitor, o QR vai até y 1630.",
+      "gravidade": "media",
+      "criterio": "composicao",
+      "evidencia": "sf-315 (botão em y 664–774, QR em y 1171–1467), sf-380, folha-batidas 13,467 s",
+      "correcao": "Festa.tsx: JANELA y 640→600 e h 1060→960 (base em y 1560). No Sistema, desce*850→desce*1073: a janela abre no ingresso, os botões saem e o QR sobe para cerca de y 960–1255. No Leitor, topo 640→880: saem as abas e o QR sobe para cerca de y 850–1405. Conferir em still, porque os valores foram calculados sobre os quadros."
+    },
+    {
+      "descricao": "Linhas do aplicativo cortadas ao meio pela borda da janela e textos encavalados no leitor passam descuido.",
+      "gravidade": "media",
+      "criterio": "mockups",
+      "evidencia": "sf-240 ('Ou escaneie o QR Code de outro aparelho' fatiado em y 1695), folha-batidas 13,467 s (código A7A8-LJED cortado; data colada em 'Aponte para o QR do ingresso'; cantoneira sobre 'Clube Central')",
+      "correcao": "Com h 960 a janela do Pix também precisa terminar abaixo do QR e acima da linha 'Ou escaneie': ajustar o topo de pix.png até o QR ficar inteiro com 40 px de folga e cobrir o que vem depois com degradê de 60 px para COR.fundo. No leitor, INGRESSO de escala 1.83 para 1.6, para o ingresso caber entre o aviso e a base."
+    },
+    {
+      "descricao": "O leitor mostra 'Entrou às 14:52' e o ingresso diz festa às 21:00. Quem pausa vê que é encenação.",
+      "gravidade": "media",
+      "criterio": "mockups",
+      "evidencia": "sf-480 ('Entrou às 14:52'), sf-315 ('Qua., 13 de jan. · 21:00')",
+      "correcao": "Regravar ja-utilizado.png no ambiente local com o relógio do computador e do navegador por volta de 21:14 do dia do evento. Não editar o número por cima do print (H7)."
+    },
+    {
+      "descricao": "A frase centralizada, revelada palavra por palavra, deixa palavras soltas fora do eixo até a linha completar.",
+      "gravidade": "media",
+      "criterio": "tipografia",
+      "evidencia": "sf-45 ('a' sozinho em x 140), folha-sistema 10,000 s ('e'), folha-portaria 12,900 s ('pra'), folha-virada 19,200 s ('e') e 19,700 s ('a')",
+      "correcao": "Juntar palavra curta com a seguinte no mesmo item, no tempo da primeira: ['a festa', 1.44], ['e comprovante.', 5.35], ['e libera', 9.92], ['pra ler', 12.85], ['e curte', 19.2], ['a festa.', 19.58], ['sua torcida', 22.18] com o amarelo só em 'torcida'. A sincronia com a voz se mantém."
+    },
+    {
+      "descricao": "O bloco de texto muda de altura e de corpo a cada trecho e pula 60 px entre duas telas iguais.",
+      "gravidade": "baixa",
+      "criterio": "tipografia",
+      "evidencia": "folha-portaria 11,733 → 11,967 s (y 290 → 350); Festa.tsx: y 1200, 290, 350, 1160, 560 e corpo 82, 92, 104, 112",
+      "correcao": "Fixar y=290 em gancho, motivo, sistema e portaria (tirar y={350} da Portaria). Usar dois corpos: 82 nas telas do produto e no motivo, 92 no gancho e no fechamento. Na virada, uma exceção só: corpo 104 e y=1000 nas duas metades, para acabar em y 1225, com a sombra de baixo subindo até 60% do quadro."
+    },
+    {
+      "descricao": "Três planos seguidos abaixo de 2 s logo depois do gancho, com uma frase de quatro linhas para ler.",
+      "gravidade": "media",
+      "criterio": "ritmo",
+      "evidencia": "sincronia.md: cortes em 3,10, 3,95, 5,30 e 6,93 s; folha-gancho",
+      "correcao": "Tirar o corte de 3,10 s: uma tomada só do quadro 0 ao 118, com aproximação contínua de 1,00 a 1,18. Tirar 'mao-luzes' desse trecho e deixar só 'mao-tela' de 3,95 a 6,93 s (2,98 s; confirmar se o clipe bruto tem essa duração a partir de 5,2 s). Remover os sons 'encaixe' de 3,08 s e 'pagina3' de 5,22 s, que ficam sem corte."
+    },
+    {
+      "descricao": "O trecho do sistema passa 10,7 s com a mesma janela, no mesmo lugar, sobre as mesmas luzes desfocadas, que ainda ficam atrás da frase.",
+      "gravidade": "baixa",
+      "criterio": "ritmo",
+      "evidencia": "folha-peca 7,2 a 17,6 s; sf-266, sf-480",
+      "correcao": "Quadros 316–350: aproximar a janela do QR do ingresso (escala 1,0 a 1,25, origem no QR) e entrar no leitor por esse QR no quadro 354. No fundo, apagado de 0.72 para 0.84 e desfoque extra de 12 px."
+    },
+    {
+      "descricao": "'Você escala alguém' mostra só a câmera vazia; a escalação, que é a decisão da diretoria, não aparece.",
+      "gravidade": "baixa",
+      "criterio": "mockups",
+      "evidencia": "folha-portaria 11,967–12,433 s; a direção v1 previa o convite da portaria",
+      "correcao": "Quadros 354–378: mostrar o print real do convite na página Portaria do painel, sem o quadro 'Como funciona' (cita sócios), e passar ao leitor em 'alguém' (quadro 379). Se ficar menos de 0,8 s legível, manter como está."
+    },
+    {
+      "descricao": "No fechamento a frase passa sobre cabeças e rostos iluminados que se mexem.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-700 ('antes da' sobre a cabeça em x 630–840; rosto claro em x 860–980)",
+      "correcao": "Filme 'show-fundo': luz de 0.42 para 0.30 e desfoque de 8 px a partir do quadro 645."
+    }
+  ],
+  "riscos": [
+    "Os comprovantes verdadeiros ainda não chegaram. Isso pesa cerca de meio ponto em direcao_de_arte; não impede publicar, porque a peça não mostra comprovante falso, mas dificulta chegar a 9.",
+    "Em silhueta, a gola e o contorno do rosto deixam dúvida se o homem está de costas ou de frente. O dono pediu de costas: mostrar a ele o quadro 0 em tela cheia.",
+    "O telão do palco em 'chegando-na-festa' precisa ser conferido contra marca de terceiro, como avisa o LICENCAS.md.",
+    "A duração de 28,2 s passa da referência de 15 a 25 s (C1). A copy está aprovada; acompanhar a retenção média.",
+    "R$ 88,00 na tela do Pix pode ser lido como preço da plataforma por quem vê sem som; 'Festa de 36 anos da Torcida' logo abaixo reduz o risco.",
+    "A zona segura usada é a conservadora do estúdio; falta conferir com um print atual do Reels."
+  ],
+  "contra_o_meu_veredito": "O dono já aprovou a direção, disse que gosta das outras cenas e que a sincronização melhorou. Os defeitos da máscara são escuros e pequenos num celular, e muito Reels de bom resultado usa texto baixo e filmagem de banco. Dá para dizer que segurar a peça por zona segura e cor atrasa um post que já comunica. Mantenho a condição porque o defeito está na única cena que ele mandou refazer, a frase do motivo fica mesmo coberta pelo aplicativo e quase tudo se corrige com o material que já existe.",
+  "pergunta_do_portao": "Hoje está no meio: o gancho e os resultados do leitor têm linguagem própria; a virada e o fechamento ainda são vídeo de banco com texto por cima e poderiam ser de outra marca.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

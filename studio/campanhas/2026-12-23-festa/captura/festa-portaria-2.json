@@ -1,0 +1,56 @@
+{
+ "_comentario": "Festa: o MESMO ingresso volta minutos depois da 1ª leitura (festa-portaria.json): JÁ UTILIZADO, com a hora verdadeira da entrada.",
+ "base": "http://127.0.0.1:4173",
+ "conta": "portaria@brasil.test",
+ "entrarEm": "/brasil/portaria",
+ "cameraFalsa": "/tmp/claude-0/s/191308205529/scratchpad/grav-r2/qr.y4m",
+ "ocultar": [
+  {
+   "seletor": "button[aria-label^='Ajuda']"
+  },
+  {
+   "texto": "Ambiente de teste da Pagar.me"
+  }
+ ],
+ "passos": [
+  {
+   "acao": "tocar",
+   "texto": "Pular",
+   "exato": true,
+   "opcional": true
+  },
+  {
+   "acao": "pausa",
+   "ms": 800
+  },
+  {
+   "acao": "tocar",
+   "nome": "evento-festa",
+   "texto": "Festa de 36 anos da Torcida",
+   "depoisMs": 800
+  },
+  {
+   "acao": "tocar",
+   "texto": "Pular",
+   "exato": true,
+   "opcional": true
+  },
+  {
+   "acao": "pausa",
+   "ms": 800
+  },
+  {
+   "acao": "esperar",
+   "texto": "UTILIZADO",
+   "timeout": 40000
+  },
+  {
+   "acao": "pausa",
+   "ms": 700
+  },
+  {
+   "acao": "print",
+   "nome": "ja-utilizado"
+  }
+ ]
+}

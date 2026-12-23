@@ -1,9 +1,9 @@
 {
- "_comentario": "Festa: quem foi ESCALADO (conta da portaria) lê o ingresso da Camila; 2ª leitura do mesmo QR dá JÁ UTILIZADO. Câmera falsa gerada do ingresso-qr.png real.",
+ "_comentario": "Festa: quem foi ESCALADO (conta da portaria) lê o ingresso da Camila: LIBERADO. Câmera falsa gerada do ingresso-qr.png real. A 2ª leitura (JÁ UTILIZADO) é outra gravação, minutos depois: festa-portaria-2.json.",
  "base": "http://127.0.0.1:4173",
  "conta": "portaria@brasil.test",
  "entrarEm": "/brasil/portaria",
- "cameraFalsa": "/tmp/claude-0/s/191308205529/scratchpad/grav-festa/qr.y4m",
+ "cameraFalsa": "/tmp/claude-0/s/191308205529/scratchpad/grav-r2/qr.y4m",
  "ocultar": [
   {
    "seletor": "button[aria-label^='Ajuda']"
@@ -51,23 +51,6 @@
   {
    "acao": "print",
    "nome": "liberado"
-  },
-  {
-   "acao": "esperar",
-   "texto": "UTILIZADO",
-   "timeout": 40000
-  },
-  {
-   "acao": "pausa",
-   "ms": 700
-  },
-  {
-   "acao": "print",
-   "nome": "ja-utilizado"
-  },
-  {
-   "acao": "pausa",
-   "ms": 2000
   }
  ]
 }

@@ -79,13 +79,17 @@ O dono escolheu "Usar banco de vídeos", aprovou a direção na prévia 1 e pedi
 | Tempo (s) | Voz | Imagem | Som |
 |---|---|---|---|
 | 0–3,1 | Sua diretoria sempre perde a festa da torcida. | homem de costas no vão da entrada, festa quente e desfocada atrás | portão bate; bateria abafada |
-| 3,1–3,95 | Fica na porta, | a mesma tomada, mais perto | |
-| 3,95–6,9 | conferindo lista do grupo e comprovante. | mão no celular, luzes ao fundo → a tela acesa | celular vibra, dedo na tela |
-| 6,9–11,8 | Agora o sistema vende, confere o Pix e libera | tela real: Pix (toque) → Pagamento confirmado → ingresso com QR | virada, toque, confirmação |
-| 11,8–14,8 | Você escala alguém pra ler o QR | leitor real → LIBERADO | bipe de liberado |
-| 14,8–17,6 | Cada ingresso entra uma vez só. | o mesmo QR de novo → JÁ UTILIZADO, balança em recusa | zumbido de recusa |
-| 17,6–19,2 | Sua diretoria sai da porta | gente de costas chegando perto do palco | ar que sobe |
-| 19,2–21,5 | e curte a festa. | público de braços para cima, clarão quente | **impacto, a bateria abre inteira** |
+| 3,1–3,95 | Fica na porta, | a mesma tomada, sem corte, a câmera chega perto | |
+| 3,95–6,9 | conferindo lista do grupo e comprovante. | mão no celular, luzes ao fundo | celular vibra, dedo na tela |
+| 6,9–11,8 | Agora o sistema vende, confere o Pix e libera | tela real numa janela só: copia o Pix (aviso real) → Pagamento confirmado → ingresso com QR | virada, toque, confirmação |
+| 11,8–12,7 | Você escala alguém | janela real "Convidar porteiro" sobe | página |
+| 12,7–14,8 | pra ler o QR na porta. | o leitor empurra o convite → o QR entra na mira → LIBERADO | bipe de liberado |
+| 14,8–17,6 | Cada ingresso entra uma vez só. | o verde sai por cima, o mesmo QR volta → JÁ UTILIZADO, balança em recusa | zumbido de recusa |
+| 17,6–19,2 | Sua diretoria sai da porta | a MESMA porta do gancho, sem ninguém preso nela; a câmera atravessa | portão, ar que sobe |
+| 19,2–21,5 | e curte a festa. | público de braços para cima, a mesma luz dourada | **impacto, a bateria abre inteira** |
 | 21,5–28,2 | Cadastre… / Você só paga… | o show escurecido; marca e botão "Link na bio" | bateria baixa; batida final |
 
 **Falta:** comprovantes de Pix verdadeiros (só do dono, com dados cobertos). Não montamos comprovante.
+
+**Depois da rodada 1 da mesa (23/12):** frase sempre em y 290, corpo 88, inteira na tela e acendendo com a voz; festa com uma luz só (âmbar);
+sistema numa janela única, do Pix à recusa; festa da demonstração marcada para o dia da gravação (19:00) e portaria lida às 18:03.

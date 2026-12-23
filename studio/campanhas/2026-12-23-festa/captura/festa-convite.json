@@ -1,0 +1,74 @@
+{
+ "_comentario": "Festa: 'Você escala alguém' = a diretoria convida o porteiro na página Portaria do painel (janela real). Só preenche; o envio não é gravado.",
+ "base": "http://127.0.0.1:4173",
+ "conta": "diretoria@brasil.test",
+ "entrarEm": "/brasil/admin",
+ "ocultar": [
+  {
+   "seletor": "button[aria-label^='Ajuda']"
+  },
+  {
+   "texto": "Ambiente de teste da Pagar.me"
+  },
+  {
+   "texto": "Ambiente de teste: nenhuma cobrança real"
+  }
+ ],
+ "passos": [
+  {
+   "acao": "tocar",
+   "texto": "Pular",
+   "exato": true,
+   "opcional": true
+  },
+  {
+   "acao": "pausa",
+   "ms": 1200
+  },
+  {
+   "acao": "abrir",
+   "url": "/brasil/admin/portaria",
+   "ms": 2500
+  },
+  {
+   "acao": "tocar",
+   "texto": "Pular",
+   "exato": true,
+   "opcional": true
+  },
+  {
+   "acao": "pausa",
+   "ms": 600
+  },
+  {
+   "acao": "print",
+   "nome": "portaria-equipe"
+  },
+  {
+   "acao": "tocar",
+   "nome": "convidar",
+   "papel": "button",
+   "nomeAcessivel": "Convidar porteiro",
+   "depoisMs": 900
+  },
+  {
+   "acao": "digitar",
+   "rotulo": "Nome",
+   "exato": true,
+   "texto": "Rafael Souza Lima"
+  },
+  {
+   "acao": "digitar",
+   "rotulo": "E-mail",
+   "texto": "rafael.lima@exemplo.test"
+  },
+  {
+   "acao": "pausa",
+   "ms": 500
+  },
+  {
+   "acao": "print",
+   "nome": "convite"
+  }
+ ]
+}

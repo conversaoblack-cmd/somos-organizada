@@ -1,0 +1,106 @@
+{
+  "avaliador": "torcida-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "evidencias_usadas": [
+    "auditoria-visual/rodada-1/pacote.md",
+    "evidencias/sf-0.jpg", "evidencias/sf-45.jpg", "evidencias/sf-100.jpg", "evidencias/sf-135.jpg", "evidencias/sf-185.jpg",
+    "evidencias/sf-240.jpg", "evidencias/sf-266.jpg", "evidencias/sf-315.jpg", "evidencias/sf-380.jpg", "evidencias/sf-420.jpg",
+    "evidencias/sf-480.jpg", "evidencias/sf-550.jpg", "evidencias/sf-582.jpg", "evidencias/sf-625.jpg", "evidencias/sf-700.jpg",
+    "evidencias/sf-775.jpg", "evidencias/sf-835.jpg",
+    "evidencias/folha-peca.jpg", "evidencias/folha-gancho.jpg", "evidencias/folha-sistema.jpg", "evidencias/folha-portaria.jpg",
+    "evidencias/folha-batidas.jpg", "evidencias/folha-recusa.jpg", "evidencias/folha-virada.jpg", "evidencias/folha-fechamento.jpg",
+    "sincronia.md", "qc.json",
+    "studio/auditoria/rubrica-visual.md", "studio/auditoria/rubrica.md", "studio/auditoria/criterios-visual.json",
+    "02-direcao-de-arte.md", "03-copy.md", "studio/docs/jurisprudencia-do-dono.md", "studio/marca/marca.md",
+    "studio/.claude/skills/somos-direcao-reels/SKILL.md", "studio/conhecimento/publico.md",
+    "studio/conhecimento/verdade-do-produto.md (só busca por portaria/documento)",
+    "studio/public/festa/LICENCAS.md", "studio/src/composicoes/festa/Festa.tsx", "studio/scripts/compor-porta-festa.py",
+    "studio/scripts/baixar-filmagem-festa.sh (só busca pelo corte e tratamento)"
+  ],
+  "notas": {"direcao_de_arte": 7.5, "fidelidade_visual": 8, "efeitos": 7.5},
+  "justificativa": {
+    "direcao_de_arte": {
+      "natureza": "execucao",
+      "texto": "A ideia é boa e respeitosa: a diretoria do lado de fora, de costas para nós, com a festa acesa à frente, e depois dentro dela. A cena de abertura tem imagem própria. Mas a festa que é a recompensa (quadros 529 a 645) e o fundo do fecho são show de festival ou casa noturna: palco com telão, luz magenta, público de balada. Nenhum quadro filmado traz um sinal de torcida (surdo, bateria, faixa, bandeira lisa, salão de sede). Coberto o logo, serve a qualquer aplicativo de ingresso de show. Pela âncora, não passa de 8.",
+      "por_que_nao_e_10": "Falta a festa ser da torcida; a luz dourada do gancho não volta na virada (magenta no 529, creme esverdeado no 576, verde no 625); o gancho mostra uma passagem de azulejo pichado, não a entrada de uma sede ou salão."
+    },
+    "fidelidade_visual": {
+      "natureza": "execucao",
+      "texto": "Marca correta: azul e amarelo, Archivo, logo só no fechamento, sem rótulo de demonstração, torcida fictícia, sem escudo, uniforme ou cor de clube identificável nos quadros vistos. Telas reais. O verde do LIBERADO e do WhatsApp é do produto e não pesa. Pesam três coisas: a própria festa fica verde-água por volta dos quadros 625 a 636, no plano de maior emoção; o leitor diz 'Entrou às 14:52' numa festa marcada para 21:00; e o plano de 'lista do grupo e comprovante' não mostra nem lista nem comprovante.",
+      "por_que_nao_e_10": "Verde em filmagem que nós escolhemos e tratamos, horário que desmente o ingresso e prova visual ausente na frase 2."
+    },
+    "efeitos": {
+      "natureza": "execucao",
+      "texto": "A batida do resultado, o balanço da recusa e o anel do toque têm função e são contidos. O desfoque da festa no gancho sustenta a ideia. O recorte da porta, porém, tem defeito visível no primeiro quadro: bloco preto de borda reta na manga direita e degrau no piso à esquerda. O laranja estourado e sem forma do quadro 45 pode ser lido como fogo ou fumaça, leitura que uma peça de torcida não pode permitir. O clarão da virada, descrito como quente, sai creme esverdeado.",
+      "por_que_nao_e_10": "Recorte com emenda aparente por cerca de 4 s, brilho do gancho ambíguo e clarão fora da cor prevista."
+    }
+  },
+  "pontos_fortes": [
+    "Diretoria tratada com respeito: homem sozinho, parado, sem rosto, sem pose ameaçadora, sem fila, tumulto ou insinuação de golpe.",
+    "Nenhuma briga, rival, sinalizador ou pirotecnia nas cenas; nenhum clube ou torcida real identificável nos quadros abertos.",
+    "O corte da recusa para a festa (quadro 529) conta a virada sem explicar: a diretoria deixa o trabalho e está no meio da galera.",
+    "LIBERADO e JÁ UTILIZADO grandes e imediatos, com o ingresso da mesma pessoa nas duas leituras.",
+    "Torcida fictícia verossímil (Guarda Anil, Festa de 36 anos da Torcida), sem rótulo de demonstração na tela."
+  ],
+  "problemas": [
+    {
+      "descricao": "A festa da virada é de festival ou balada, não de torcida. O som é bateria e a imagem é palco com telão e luz magenta. É a cena que a diretoria deveria reconhecer como sua.",
+      "gravidade": "media",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-550, sf-582, sf-625; folha-virada 17,7 a 21,4 s; a direção do dono está aprovada, o que falta é o sinal de torcida dentro dela",
+      "correcao": "Manter 'bracos-pra-cima' do quadro 576 ao 605 e inserir, do 606 ao 644 (1,3 s), um plano real e fechado de bateria: mãos e baquetas em surdo ou repique, sem escudo, camisa ou faixa de clube, com o ataque da baqueta casado com uma batida da trilha. Se houver clipe melhor, usar também no lugar de 'chegando-na-festa' (529 a 575). Buscar em banco com licença comercial e registrar em LICENCAS.md. Se o banco não tiver, só se alcança com filmagem cedida por uma torcida, com autorização por escrito de imagem e sem símbolo de clube."
+    },
+    {
+      "descricao": "A filmagem da festa fica verde-água no fim da virada, e o clarão de entrada é creme esverdeado. Verde é a cor do rival de muitas torcidas e aqui não vem do produto.",
+      "gravidade": "media",
+      "criterio": "fidelidade_visual",
+      "evidencia": "sf-625; folha-virada 20,87 a 21,2 s (quadros 626 a 636); clarão em sf-582",
+      "correcao": "Tratar 'bracos-pra-cima.mp4' inteiro com a mesma receita de luz da porta (compor-porta-festa.py): saída = 0,45 x original + 0,55 x luminância^0,9 x (1,12; 0,80; 0,44). Conferir nos quadros 582, 625 e 636 que o canal verde não passa do vermelho em nenhuma área clara. Aplicar a mesma receita a 35% em 'chegando-na-festa' para tirar o magenta. A festa do gancho e a da virada passam a ter a mesma luz dourada."
+    },
+    {
+      "descricao": "O recorte do homem tem um bloco preto de borda reta na manga direita, com emenda vertical na camisa, e um degrau reto no piso à esquerda. Parece montagem logo no primeiro quadro.",
+      "gravidade": "media",
+      "criterio": "efeitos",
+      "evidencia": "sf-0 (x 640 a 665, y 745 a 835), sf-45 (x 643 a 672, y 755 a 845; piso x 55 a 140, y 950), sf-100 (x 675 a 725, y 780 a 1000)",
+      "correcao": "Em compor-porta-festa.py, remover o retângulo 'dentro[420:620,640:705]*=.12' e usar uma máscara de contorno da manga e do braço direitos, desenhada em 3 quadros-chave (0, 46 e 92) com borda suave de 2 px: dentro do contorno, o mesmo tom da manga esquerda; fora dele, só a festa. No remendo do piso 'a[500:660,70:160]', suavizar as bordas direita e inferior em 24 px. Conferir a 100% nos quadros 0, 45 e 100."
+    },
+    {
+      "descricao": "O fundo do gancho estoura em laranja e amarelo sem forma, com vultos na frente. Em uma peça de torcida, pode ser lido como incêndio, fumaça ou sinalizador.",
+      "gravidade": "media",
+      "criterio": "efeitos",
+      "evidencia": "sf-45 e folha-gancho 0,27 a 1,87 s",
+      "correcao": "Em compor-porta-festa.py: baixar o ganho da festa de 1,35 para 1,05, limitar o brilho a 0,85, reduzir o desfoque de sigma 5 para 3 e trocar o tom (1,12; 0,80; 0,44) por (1,06; 0,84; 0,58). O teste é reconhecer mãos erguidas e refletor no quadro 0, em tela de celular, sem ler o texto."
+    },
+    {
+      "descricao": "O leitor mostra 'Entrou às 14:52' para uma festa marcada às 21:00 no ingresso que acabou de aparecer.",
+      "gravidade": "media",
+      "criterio": "fidelidade_visual",
+      "evidencia": "sf-480 (Entrou às 14:52) contra sf-315 e sf-380 (13 de jan., 21:00); visível do quadro 473 ao 528",
+      "correcao": "Regravar liberado.png, leitor-2.png e ja-utilizado.png com o relógio do ambiente local em 13/01 às 21:14, para o produto escrever 'Entrou às 21:14'. Não editar o print. Fazer a segunda leitura poucos segundos depois da primeira."
+    },
+    {
+      "descricao": "Em 'lista do grupo e comprovante', a tela do celular mostra um aplicativo escuro com faixa vermelha, que não parece grupo nem comprovante. A cena é ao ar livre, com mato, longe da porta da frase.",
+      "gravidade": "media",
+      "criterio": "fidelidade_visual",
+      "evidencia": "sf-185; folha-gancho 5,6 a 6,67 s (quadros 159 a 207)",
+      "correcao": "Quando o dono enviar os comprovantes, trocar 'mao-tela' (159 a 207) por foto ou filmagem do comprovante verdadeiro num celular na mão, com nome, CPF, chave e banco cobertos. Até lá, usar um trecho de 'mao-luzes' sem tela legível ou reenquadrar com escala 1,35 e origem '20% 40%' para a faixa vermelha sair do quadro. Não montar comprovante."
+    },
+    {
+      "descricao": "O último fundo do fecho vira uma mancha escura avermelhada, sem festa reconhecível.",
+      "gravidade": "baixa",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-835; folha-fechamento 26,7 a 27,9 s",
+      "correcao": "Trocar o trecho de 'show-fundo' para que os quadros 800 a 845 mantenham mãos erguidas visíveis abaixo do botão, com a mesma luz dourada e brilho 0,42."
+    }
+  ],
+  "riscos": [
+    "Peso dos comprovantes que faltam: cerca de 0,5 ponto em fidelidade_visual. Não justifica veto; montar um comprovante falso seria pior.",
+    "Há rostos reconhecíveis no público (sf-582, sf-700, sf-775). A licença registrada diz que a Coverr declara ter autorização de imagem; o texto do post não pode sugerir que são diretores ou clientes. Cabe ao dono confirmar que aceita rostos.",
+    "'chegando-na-festa' alterna claro e escuro em poucos quadros (folha-virada, 17,7 a 19,0 s). O efeito de estrobo é inferido entre quadros: conferir em movimento.",
+    "O homem parado de braços soltos pode ser lido como segurança contratado, e não como alguém da diretoria. O dono pediu essa figura; o texto corrige a leitura.",
+    "Para 9 em direcao_de_arte é preciso filmagem nova com sinal de torcida. Só com tratamento de cor e recorte, estimo que o critério fique perto de 8.",
+    "Argumento mais forte contra o meu veredito: o dono já aprovou essas cenas e disse que está gostando, e festa de torcida também tem palco, DJ e luz colorida. Exigir bateria ou bandeira poderia cair no estereótipo que esta cadeira deve evitar."
+  ],
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

@@ -1,0 +1,169 @@
+{
+  "avaliador": "produto-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Regravar a leitura da portaria com hora coerente com a festa (hoje: festa às 21:00 e 'Entrou às 14:52, há 17 segundos'), mostrar a resposta real do produto ao toque em 'Copiar código Pix' e dar imagem a 'Você escala alguém'.",
+  "evidencias_usadas": [
+    "pacote.md",
+    "sincronia.md",
+    "qc.json",
+    "evidencias/folha-peca.jpg",
+    "evidencias/folha-gancho.jpg",
+    "evidencias/folha-sistema.jpg",
+    "evidencias/folha-portaria.jpg",
+    "evidencias/folha-batidas.jpg",
+    "evidencias/folha-recusa.jpg",
+    "evidencias/folha-virada.jpg",
+    "evidencias/folha-fechamento.jpg",
+    "evidencias/sf-0.jpg",
+    "evidencias/sf-45.jpg",
+    "evidencias/sf-100.jpg",
+    "evidencias/sf-135.jpg",
+    "evidencias/sf-185.jpg",
+    "evidencias/sf-240.jpg",
+    "evidencias/sf-266.jpg",
+    "evidencias/sf-315.jpg",
+    "evidencias/sf-380.jpg",
+    "evidencias/sf-420.jpg",
+    "evidencias/sf-480.jpg",
+    "evidencias/sf-550.jpg",
+    "evidencias/sf-582.jpg",
+    "evidencias/sf-625.jpg",
+    "evidencias/sf-700.jpg",
+    "evidencias/sf-835.jpg",
+    "studio/auditoria/rubrica-visual.md",
+    "studio/auditoria/rubrica.md",
+    "studio/auditoria/criterios-visual.json",
+    "studio/campanhas/2026-12-23-festa/02-direcao-de-arte.md",
+    "studio/campanhas/2026-12-23-festa/03-copy.md",
+    "studio/campanhas/2026-12-23-festa/captura/festa-compra.json",
+    "studio/campanhas/2026-12-23-festa/captura/festa-portaria.json",
+    "studio/docs/jurisprudencia-do-dono.md",
+    "studio/conhecimento/verdade-do-produto.md",
+    "studio/marca/marca.md",
+    "studio/src/composicoes/festa/Festa.tsx",
+    "studio/public/festa/LICENCAS.md",
+    "studio/public/festa/telas/pix.png",
+    "studio/public/festa/telas/pix-confirmado.png",
+    "studio/public/festa/telas/leitor-1.png",
+    "studio/public/festa/telas/leitor-2.png",
+    "studio/public/festa/telas/liberado.png",
+    "studio/public/festa/telas/ja-utilizado.png",
+    "web/src/modulos/portaria/Portaria.tsx (285-724)",
+    "web/src/modulos/publico/PaginaPedido.tsx (175-389)",
+    "web/src/modulos/admin/PortariaEquipe.tsx",
+    "busca de trechos em web/src/modulos/admin/ConviteUsuario.tsx, web/src/modulos/portaria/Leitor.tsx e web/src/lib/formatos.ts",
+    "busca por 'Guarda Anil' no repositório (devolveu trechos de pareceres de outra peça, Sócio em dia; nenhum parecer desta rodada foi aberto)"
+  ],
+  "notas": {
+    "mockups": 8.4,
+    "animacao": 8.1,
+    "fidelidade_visual": 8.2
+  },
+  "justificativa": {
+    "mockups": {
+      "natureza": "execucao",
+      "texto": "Prints reais do produto, conferidos com PaginaPedido.tsx e Portaria.tsx, em janela de 900 px sem moldura (H6). Os momentos que importam são grandes e nítidos: 'Pagamento confirmado!', o ingresso com QR, 'LIBERADO' e 'JÁ UTILIZADO'. A mesma compra (Camila, A7A8-LJED) vai do ingresso às duas leituras.",
+      "por_que_nao_e_10": "Em 'libera o ingresso' o botão verde do WhatsApp é a mancha mais forte do quadro e disputa com o ingresso (q310-354). O texto de apoio fica abaixo dos 40 px da H3 (cerca de 32 px em 'Aguardando pagamento' e 'Aponte para o QR'). Há uma linha cortada ao meio no pé da tela do Pix (q209-264)."
+    },
+    "animacao": {
+      "natureza": "execucao",
+      "texto": "A ordem é a do produto: Pix, confirmação sozinha, ingresso, leitor, Liberado, nova leitura, Já utilizado. Os resultados batem no quadro da palavra e a rolagem até o ingresso tem função. O movimento entre quadros foi inferido pelas folhas.",
+      "por_que_nao_e_10": "O toque em 'Copiar código Pix' não provoca nada, embora o produto mostre um aviso. 'Você escala alguém' não tem ação na tela. O cronômetro 29:57 fica parado por 1,9 s."
+    },
+    "fidelidade_visual": {
+      "natureza": "execucao",
+      "texto": "Nenhum recurso 'Comunicável: Não'. Sem faixa de demonstração ou de ambiente de teste, sem preço da plataforma, sem a palavra 'sócio' nas telas e sem portaria sem internet. Marca só no fechamento (H4). O verde de status fica dentro das telas. A virada não nasce da tela 'Liberado'.",
+      "por_que_nao_e_10": "A tela 'JÁ UTILIZADO' diz 'Entrou às 14:52, há 17 segundos' para uma festa marcada para as 21:00, e a leitura anterior aconteceu 2,2 s antes no vídeo. O celular em 'comprovante' mostra um aplicativo qualquer desfocado."
+    }
+  },
+  "pontos_fortes": [
+    "O caminho do produto é verdadeiro e completo: a mesma compra que confirma no Pix entra na portaria e é barrada na segunda leitura.",
+    "O Pix confirma pelo aviso automático, sem 'Já paguei', e a tela prova 'confere o Pix'.",
+    "'LIBERADO' no 'QR na porta' e 'JÁ UTILIZADO' no 'uma vez só': entende-se sem som.",
+    "Recorte grande sem moldura, sem celular falso nem tela inventada.",
+    "Fechamento com um passo só: marca, frase e 'Link na bio'."
+  ],
+  "problemas": [
+    {
+      "descricao": "A hora da leitura desmente a festa. O ingresso diz 'Qua., 13 de jan. · 21:00' e a tela de recusa diz 'Entrou às 14:52'. 'há 17 segundos' também não bate com os 2,2 s entre os dois resultados no vídeo. A tela fica 1,85 s parada, tempo de sobra para ler.",
+      "gravidade": "media",
+      "criterio": "fidelidade_visual",
+      "evidencia": "sf-315 (21:00) e sf-480 (14:52, há 17 segundos); q473-528; Portaria.tsx:339-344",
+      "correcao": "Regravar compra e portaria com o evento no dia da gravação, começando perto da hora da leitura. O produto formata sempre em America/Sao_Paulo (formatos.ts:29), então mudar o fuso do navegador não resolve: gravar à noite ou adiantar o relógio do ambiente inteiro. Exemplo: festa às 21:00, 1ª leitura às 21:40 e 2ª leitura alguns minutos depois, para ler 'Entrou às 21:40 / há 6 minutos'. Trocar juntos pix.png, pix-confirmado.png, camera-ingresso.png, leitor-1.png, leitor-2.png, liberado.png e ja-utilizado.png. Não retocar o texto do print."
+    },
+    {
+      "descricao": "O toque em 'Copiar código Pix' não tem resposta. No produto aparece o aviso 'Código Pix copiado. Cole no app do seu banco.' No vídeo o anel some e, 0,7 s depois do toque, vem 'Pagamento confirmado!': parece que copiar já paga.",
+      "gravidade": "media",
+      "criterio": "animacao",
+      "evidencia": "folha-sistema 8,2 a 9,0 s; Festa.tsx:127; PaginaPedido.tsx:189",
+      "correcao": "Gravar o toque real e guardar o print com o aviso (pix-copiado.png). Mostrar pix.png até q246 e pix-copiado.png de q247 a q264, mantendo a confirmação no q265. Se o aviso cair fora da janela, ajustar o recorte para ele aparecer. Se não couber, tirar o anel e o som de toque do q244: melhor sem toque do que com toque sem efeito."
+    },
+    {
+      "descricao": "'Você escala alguém' não aparece. A tela já abre no leitor, com o visor preto e vazio enquanto a voz fala da decisão da diretoria. O diretor não vê que existe um convite para quem fica na porta.",
+      "gravidade": "media",
+      "criterio": "animacao",
+      "evidencia": "folha-portaria 11,97 a 12,43 s; sf-380; PortariaEquipe.tsx:49-51; ConviteUsuario.tsx:148-165",
+      "correcao": "Gravar a janela real 'Convidar porteiro' com nome e e-mail fictícios preenchidos e mostrar de q354 a q383, com toque em 'Enviar convite' no q376. O leitor entra no q384, a subida do ingresso passa a sobe=12.80 e LIBERADO continua no q408. Recortar em Nome, E-mail e botão: o aviso dessa janela e o quadro 'Como funciona' citam sócios. Se 1 s ficar curto na prévia, começar o convite no q345, sobre o fim do plano do ingresso."
+    },
+    {
+      "descricao": "No momento 'libera o ingresso' o botão verde do WhatsApp e 'Copiar link' ocupam o topo da janela e puxam o olho antes do ingresso com QR.",
+      "gravidade": "media",
+      "criterio": "mockups",
+      "evidencia": "sf-315; q310-354",
+      "correcao": "Levar a rolagem até o cartão do ingresso: em Sistema, trocar 'desce * 850' por 'desce * 1073' (topo final 1335) e reduzir a altura da janela de 1060 para 870 px no mesmo movimento (q292-310), porque o print acaba em 2532 px. O cartão vai de 1359 a 2441 no print e cabe inteiro. Alternativa: regravar o print mais comprido e manter 1060."
+    },
+    {
+      "descricao": "Texto de apoio das telas abaixo dos 40 px da H3: 'Aguardando pagamento · expira em' e 'Aponte para o QR do ingresso' com cerca de 32 px; 'Salve o link dos seus ingressos' com cerca de 33 px.",
+      "gravidade": "baixa",
+      "criterio": "mockups",
+      "evidencia": "sf-240, sf-266, sf-380; Festa.tsx:64-65 (escala 0,769)",
+      "correcao": "Aproximar o conteúdo dentro da janela na tela do Pix: escala de 1,0 para 1,25 entre q215 e q240, origem no centro do botão. A linha de status passa a cerca de 40 px e cabe (cerca de 807 px de largura). Recalcular a posição do toque."
+    },
+    {
+      "descricao": "A linha 'Ou escaneie o QR Code de outro aparelho' aparece cortada ao meio no pé da janela.",
+      "gravidade": "baixa",
+      "criterio": "mockups",
+      "evidencia": "sf-240; q209-264",
+      "correcao": "Na tela pix.png, trocar topo de 262 para 236. A linha sai do quadro e 'PAGUE COM PIX' ganha respiro em cima. Descer o toque 20 px (ALTURA_COPIAR 492 para 512). Refazer a conta se a aproximação do item anterior entrar."
+    },
+    {
+      "descricao": "O cronômetro do Pix fica em 29:57 e o ponto de 'Aguardando' não pulsa por 1,9 s. No produto os dois se mexem, e a tela parece foto.",
+      "gravidade": "baixa",
+      "criterio": "animacao",
+      "evidencia": "folha-sistema 7,0 a 8,8 s; PaginaPedido.tsx:243-251",
+      "correcao": "Capturar 3 prints seguidos do produto (29:57, 29:56, 29:55) e trocar em q225 e q255. São estados reais, sem redesenhar número."
+    },
+    {
+      "descricao": "Na leitura, o cabeçalho do ingresso encosta em 'Aponte para o QR do ingresso' e o canto do visor risca 'Clube Central'. Vira um amontoado logo antes do resultado.",
+      "gravidade": "baixa",
+      "criterio": "mockups",
+      "evidencia": "folha-batidas 13,467 a 13,567 s; folha-recusa 15,667 a 15,767 s",
+      "correcao": "Recortar camera-ingresso.png para entrar só o cartão branco do QR e o código embaixo, centrado no visor, sem o cabeçalho nem o 'X' de fechar."
+    },
+    {
+      "descricao": "Em 'e comprovante' o celular mostra um aplicativo desfocado com faixa vermelha, que não é comprovante nem lista. A frase não tem prova visual.",
+      "gravidade": "baixa",
+      "criterio": "fidelidade_visual",
+      "evidencia": "sf-185; q159-207",
+      "correcao": "Quando o dono mandar os comprovantes verdadeiros, com dados cobertos, usar um deles em tela cheia de q159 a q207. Até lá, manter a filmagem e escurecer só a tela do aparelho para a faixa vermelha não chamar atenção. Não montar comprovante."
+    },
+    {
+      "descricao": "O nome da torcida de exemplo, 'GUARDA ANIL', aparece no ingresso. É dado da interface e não rótulo, mas a ficha desta cadeira manda apontar.",
+      "gravidade": "cosmetica",
+      "criterio": "fidelidade_visual",
+      "evidencia": "sf-266, sf-315",
+      "correcao": "Manter: tirar seria mexer na tela real (H7). Garantir no texto do post a linha 'Telas reais do sistema com dados fictícios'."
+    }
+  ],
+  "riscos": [
+    "Falta do comprovante verdadeiro: pesa pouco nas telas (não muda mockups nem animação) e segura a fidelidade do gancho. Pela minha conta não impede o 9 se a hora da portaria for corrigida.",
+    "Fora da minha competência: na abertura há um bloco preto de recorte grudado no braço direito do homem (sf-0, sf-45, sf-100). Aparece no primeiro quadro.",
+    "A recusa balança a janela para os lados. No produto o tremor é só de 'Inválido', não de 'Já utilizado' (Portaria.tsx:334). Lê como edição do vídeo e não como tela falsa, por isso não descontei.",
+    "O verde de 'LIBERADO' parece mais claro no quadro (sf-420) do que no print original. É impressão visual, não medi: conferir a cor na exportação (#22C55E no produto).",
+    "Rostos reconhecíveis na festa (sf-582, sf-700) e um homem com a mão na boca (sf-582), que pode ler como bebida ou cigarro. A licença cobre a imagem; conferir o trecho em movimento.",
+    "O festival de palco grande é maior do que a festa de sede de muita torcida. Fica para a cadeira da torcida."
+  ],
+  "contra_o_proprio_veredito": "Quem vê no celular lê 'JÁ UTILIZADO' e a frase, não '14:52' nem 'há 17 segundos'. Todas as telas são reais, na ordem certa e com a mesma compra do começo ao fim. Por esse lado, as três condições seriam capricho e a peça já poderia ir ao dono. Mantenho a condição porque a tela da recusa fica quase 2 s parada e é a prova central contra o ingresso repassado.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

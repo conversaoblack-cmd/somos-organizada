@@ -560,3 +560,7 @@ embaixo, arquibancada de quadradinhos chamando atenção atrás, legenda): preci
 - **Festa, copy v11 (23/12):** o dono apontou que "Lista no grupo não confere o Pix" custa entender e que o gancho tinha palavras demais.
   Aprovou: "Sua diretoria sempre perde a festa da torcida. Fica na porta, conferindo lista do grupo e comprovante." Voz: take 2 (só as
   duas frases) emendado no take 1 (mesma altura de voz, 117 × 118 Hz; +1,7 dB). A peça passa a 28,2 s. Mandou seguir para a mesa visual.
+- **Festa, mesa visual, rodada 1 (23/12):** 7,32, bloqueada por dois vetos (motion e roteirista): texto na faixa que o Reels cobre e "sai da
+  porta" visível por 0,33 s. Corrigido na rodada 2: porta refeita em camadas (o bloco preto ao lado do braço era a lixeira do clipe), travessia
+  pela mesma porta na virada, luz âmbar única, frase que acende com a voz, convite de porteiro e aviso "Código Pix copiado" reais, horário da
+  portaria coerente. Procuramos bateria de torcida em banco livre: só há djembê e bateria de rock; não usamos (soaria "de fora").

@@ -1,0 +1,159 @@
+{
+  "avaliador": "roteirista",
+  "veredito": "VETA",
+  "correcao_que_derruba_o_veto": "Duas mudanças: (1) as frases do gancho, do motivo e da virada inteiras acima de y 1250 (hoje vão até y ~1590, ~1590 e ~1385); (2) 'Sua diretoria sai da porta e curte a festa.' como uma frase só, na tela de 17,63 a 21,51 s (hoje 'sai da porta' some 10 quadros depois de completa).",
+  "evidencias_usadas": [
+    "auditoria-visual/rodada-1/pacote.md",
+    "auditoria/rubrica-visual.md",
+    "auditoria/rubrica.md",
+    "auditoria/criterios-visual.json",
+    "02-direcao-de-arte.md",
+    "03-copy.md",
+    "docs/jurisprudencia-do-dono.md",
+    "marca/marca.md",
+    ".claude/skills/somos-direcao-reels/SKILL.md",
+    "sincronia.md",
+    "qc.json",
+    "evidencias/folha-peca.jpg",
+    "evidencias/folha-gancho.jpg",
+    "evidencias/folha-sistema.jpg",
+    "evidencias/folha-portaria.jpg",
+    "evidencias/folha-batidas.jpg",
+    "evidencias/folha-recusa.jpg",
+    "evidencias/folha-virada.jpg",
+    "evidencias/folha-fechamento.jpg",
+    "evidencias/onda.png",
+    "evidencias/sf-0, 45, 100, 135, 185, 240, 266, 315, 380, 420, 480, 550, 582, 625, 700, 775, 835 (.jpg)",
+    "src/composicoes/festa/Festa.tsx",
+    "src/formatos.json (zona segura)",
+    "scripts/compor-porta-festa.py (origem dos retângulos no gancho)",
+    "public/festa/LICENCAS.md",
+    "public/festa/telas/pix-confirmado.png",
+    "web/src/modulos/publico/PaginaPedido.tsx (linhas 200-284, tela do Pix)"
+  ],
+  "notas": {
+    "composicao": 7.0,
+    "tipografia": 7.5,
+    "ritmo": 7.5,
+    "animacao": 8.0
+  },
+  "justificativa": {
+    "composicao": {
+      "natureza": "execucao",
+      "texto": "Um herói por cena quase sempre, produto grande (janela de 900 px) e fundo quieto nas telas. Mas o texto que carrega o gancho está fora da zona segura: 'a festa da torcida.' em y ~1410-1490 e 'e comprovante.' em y ~1510-1590, onde o Reels põe perfil e texto do post. O quadro 0 tem ~45% de preto vazio e restos retangulares da montagem ao lado do braço e no piso.",
+      "por_que_nao_e_10": "Um problema alto (texto essencial sob a interface do Reels) e dois médios (retângulos na montagem do gancho; imagem do celular que não mostra lista nem comprovante)."
+    },
+    "tipografia": {
+      "natureza": "execucao",
+      "texto": "Archivo 800 grande (82 a 112 px), contraste bom em quase tudo, um destaque amarelo por frase e palavra presa à voz. A entrada palavra a palavra em linha centralizada deixa palavras soltas fora do eixo ('a' em x 140 no quadro 45; 'vende,' à esquerda; 'e' sozinho no quadro 576), e a frase troca de altura cinco vezes (1200, 290, 350, 1160, 560) e de corpo quatro vezes (92, 82, 104, 112).",
+      "por_que_nao_e_10": "Linhas incompletas parecem desalinhadas, o destaque 'sai da porta' dura 10 quadros completo e o texto não tem lugar fixo."
+    },
+    "ritmo": {
+      "natureza": "hipotese",
+      "texto": "Cortes casados com a voz, respiro bom em LIBERADO e JÁ UTILIZADO, leitura folgada no sistema e no fecho. O problema está nas pontas da história: três planos em 3,83 s no motivo (0,85 s, 1,35 s e 1,63 s) e 1,57 s para a frase da virada, abaixo do orçamento de 2,0 s (5 palavras x 0,3 + 0,5). No mudo, o quadro 0 diz só 'Sua diretoria' e a perda só aparece no quadro 39 (1,3 s).",
+      "por_que_nao_e_10": "Quatro planos abaixo de 2 s, bloco da virada some antes da leitura e o gancho escrito demora 1,3 s para dizer a perda.",
+      "metrica_que_confirma": "Taxa de pulo e retenção nos 3 s (gancho escrito desde o quadro 0) e curva de retenção entre 17 e 22 s (virada). Queda acima da média da conta nesses trechos derruba a nota."
+    },
+    "animacao": {
+      "natureza": "execucao",
+      "texto": "As animações têm função: toque no botão no quadro de 'vende', confirmação em 'confere', rolagem até o ingresso em 'libera', QR subindo no leitor, resultado que bate e recusa que balança. Movimento entre quadros é inferido das folhas. Falta o caminho da virada: a voz diz 'sai da porta' e a porta do gancho não volta.",
+      "por_que_nao_e_10": "A virada não encena a saída (problema médio) e o toque em 'Copiar código Pix' não muda nada na tela por 0,7 s."
+    }
+  },
+  "pontos_fortes": [
+    "A prova da portaria é a melhor sequência: o mesmo QR passa, vira LIBERADO, volta e vira JÁ UTILIZADO, com cor, som e balanço dizendo a mesma coisa. Entende-se no mudo.",
+    "'Agora o sistema vende, confere o Pix e libera o ingresso': cada verbo tem o seu evento na tela real, no quadro da palavra (244, 265, 298-315).",
+    "Homem de costas em silhueta contra a festa quente: a perda se entende sem legenda e atende o pedido do dono (sem rosto).",
+    "Fecho com boa leitura: última frase completa 1,3 s antes do fim, botão parado desde 24,0 s e dentro da zona segura."
+  ],
+  "problemas": [
+    {
+      "descricao": "O texto do gancho, do motivo e da virada passa da zona segura. A 3ª linha do gancho fica em y ~1410-1490, a 4ª do motivo em y ~1510-1590 (faixa sempre coberta no Reels) e a 2ª da virada em y ~1285-1385. No mudo, com a interface por cima, a frase perde o fim.",
+      "gravidade": "alta",
+      "criterio": "composicao",
+      "evidencia": "sf-45, sf-185, sf-625; Festa.tsx linhas 199, 203, 215, 220; formatos.json (limite y 1250; x 120-780 abaixo de y 840)",
+      "correcao": "Quadros 0-207: Frase com y=290 e corpo=82 (4 linhas terminam em y ~645) e SombraDaFrase em cima, sem 'embaixo'. Descer a imagem da porta: em compor-porta-festa.py, y0 de 280 para 480 (topo do vão em ~680, cabeça em ~775). O celular de mao-tela já fica em y ~710-1080, livre do texto. Virada (530-645): bloco único de 3 linhas, corpo 92, y=930 (termina em ~1228), left 120 e right 300."
+    },
+    {
+      "descricao": "'sai da porta', o destaque da virada, fica completo só do quadro 566 ao 576 (0,33 s) e some no corte. O bloco dura 1,57 s para 5 palavras (mínimo 2,0 s). Depois, 'e' aparece sozinho sobre o clarão.",
+      "gravidade": "alta",
+      "criterio": "ritmo",
+      "evidencia": "folha-virada 18.867 a 19.367; sincronia.md: porta 566, corte 576; Festa.tsx linhas 212-221",
+      "correcao": "Uma Frase só, fora dos dois blocos de filmagem, de T.sai a T.cadastre (17,63-21,51 s): 'Sua diretoria' / 'sai da porta' (amarelo) / 'e curte a festa.'. São 9 palavras em 3,88 s (mínimo 3,2 s). O corte e o impacto em 19,2 continuam onde estão."
+    },
+    {
+      "descricao": "Restos da montagem no gancho: bloco preto de borda reta colado no braço direito (x ~640-665, y ~748-832; maior no plano fechado, x ~675-720) e retângulo de piso com borda dura à esquerda (x ~55-140, y ~940). É a primeira imagem da peça e denuncia recorte.",
+      "gravidade": "media",
+      "criterio": "composicao",
+      "evidencia": "sf-0, sf-45, sf-100; compor-porta-festa.py linhas 20, 27 e 41",
+      "correcao": "Linha 20: segunda faixa do VAO de faixa(X,690,952,6) para faixa(X,648,952,6), conferindo a borda da manga quadro a quadro. Linha 41: remover o escurecimento [420:620,640:705]. Linha 27: misturar o piso copiado com máscara de borda suave de 40 px em vez de colar o retângulo."
+    },
+    {
+      "descricao": "No mudo, o quadro 0 mostra só 'Sua diretoria' por 28 quadros e a perda ('perde') só entra no quadro 39. Além disso, a linha centralizada que se completa palavra a palavra deixa palavras soltas à esquerda.",
+      "gravidade": "media",
+      "criterio": "tipografia",
+      "evidencia": "sf-0; sf-45 ('a' em x 140); folha-sistema 8.2-8.8 ('vende,'); folha-fechamento 22.233 ('sua')",
+      "correcao": "Em Frase, a frase inteira já no quadro do corte com opacidade 0,32 e cada palavra acendendo para 1 (com a cor de destaque) no quadro da voz: opacity = 0.32 + 0.68*p, sem translateY. A sincronia pedida pelo dono fica no acender, o gancho se lê no quadro 0 e nenhuma linha fica torta. Conferir a leitura da parte apagada sobre a filmagem clara da virada."
+    },
+    {
+      "descricao": "Três planos em 3,83 s no motivo: homem mais perto (0,85 s), mão com luzes (1,35 s), mão com tela (1,63 s). O pulo para 1,34x na mesma tomada parece corte de jump, e nenhum dos três chega a 2 s.",
+      "gravidade": "media",
+      "criterio": "ritmo",
+      "evidencia": "folha-gancho 3.200 a 6.667; Festa.tsx linhas 182-196",
+      "correcao": "Dois planos: homem-na-porta contínuo de 0 a 3,95 s, com push-in de 1,00 a 1,22 sem corte em 3,1; mao-tela de 3,95 a 6,93 s (2,98 s), de 1,05 a 1,15. mao-luzes fica só como fundo das telas. Tirar os sons de corte em 3,08 e 5,22."
+    },
+    {
+      "descricao": "'conferindo lista do grupo e comprovante' aparece sobre uma tela borrada que parece rede social (cartão com faixa vermelha). Nem lista nem comprovante se reconhecem: a frase que explica a dor fica sem prova visual.",
+      "gravidade": "media",
+      "criterio": "composicao",
+      "evidencia": "sf-185 (tela com bloco vermelho), sf-135 (tela clara vazia)",
+      "correcao": "O ideal depende do dono: 2 ou 3 comprovantes de Pix verdadeiros com dados cobertos, em plano fechado de 5,3 a 6,93 s, trocando em 'comprovante' (quadro 166). Até chegarem, não simular: usar o trecho de mao-tela em que a tela está clara e o polegar rola (perto de 5,33 s), sem a faixa vermelha."
+    },
+    {
+      "descricao": "A virada promete desfazer o gancho, mas a porta não volta: de JÁ UTILIZADO corta direto para um show vermelho e estourado, com gente que nunca vimos. 'Sai da porta' é dito, não mostrado.",
+      "gravidade": "media",
+      "criterio": "animacao",
+      "evidencia": "folha-virada 17.533 a 19.033; sf-550; 02-direcao-de-arte v3 ('a festa está acesa do outro lado da porta')",
+      "correcao": "Quadros 529-552 ('Sua diretoria'): voltar a homem-na-porta, já conhecida, com push-in de 1,07 a 1,5. No quadro 553 ('sai'): corte para bracos-pra-cima até 645, com luz em 0,6 e subida para 1,0 no impacto do quadro 576. chegando-na-festa sai. Conferir antes se bracos-pra-cima tem 93 quadros limpos."
+    },
+    {
+      "descricao": "Em 'libera o ingresso' o elemento mais saturado é o botão verde do WhatsApp, colado na frase, e não o ingresso. O QR fica em y ~1170-1467, com a metade de baixo fora da zona segura.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-315, folha-sistema 10.2 a 11.6",
+      "correcao": "Rolar até só o ingresso aparecer: topo final 1335 (desce*1073 em vez de 850) e altura da janela de 1060 para 872 px no mesmo movimento (298-316). O QR sobe para y ~1000-1295 e o botão verde sai do quadro."
+    },
+    {
+      "descricao": "O toque em 'Copiar código Pix' abre um anel, mas a tela não responde até o quadro 265. O gesto parece não ter funcionado.",
+      "gravidade": "baixa",
+      "criterio": "animacao",
+      "evidencia": "folha-sistema 8.2 a 8.8",
+      "correcao": "Quadros 244-250: botão a 0,97 e de volta a 1,0. Se o produto mostra um aviso depois de copiar, capturar a tela real nesse estado e trocar no quadro 248; não desenhar aviso."
+    },
+    {
+      "descricao": "A altura e o corpo do texto mudam sem motivo entre cenas vizinhas: 290 para 350 no meio do produto, e corpos 82, 92, 104 e 112.",
+      "gravidade": "baixa",
+      "criterio": "tipografia",
+      "evidencia": "folha-sistema 11.6 comparada a folha-portaria 11.967; Festa.tsx linhas 129, 140, 199, 215, 220",
+      "correcao": "y=290 em todas as frases de 0 a 17,6 s (a linha 140 passa de 350 para 290) e só dois corpos: 82 no miolo e 92 na virada e no fecho."
+    },
+    {
+      "descricao": "O quadro 0, que serve de capa e primeira impressão, é o mais escuro da cena: a festa só acende perto do quadro 8.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "folha-gancho 0.000 comparado a 0.267; sf-0 comparado a sf-45",
+      "correcao": "Em compor-porta-festa.py, começar o show em 1,87 s em vez de 1,6 s (linha 16), para o quadro 0 já nascer com o clarão do atual quadro 8."
+    }
+  ],
+  "riscos": [
+    "Fidelidade (fora dos meus critérios): JÁ UTILIZADO mostra 'Entrou às 14:52' e o ingresso diz 21:00. Quem pausar vê entrada seis horas antes da festa. Regravar a portaria com o relógio perto das 21h.",
+    "'há 17 segundos' aparece cerca de 2 s depois do LIBERADO na peça. Aceitável como elipse, mas é detalhe de comentário.",
+    "Sem os comprovantes verdadeiros, o motivo depende só do texto. Pesa cerca de meio ponto em composição e não impede as outras correções.",
+    "A frase inteira apagada desde o corte pode ser lida pelo dono como texto antes da voz. Mostrar a ele um teste de 3 s; a alternativa é entrar linha por linha.",
+    "A copy está aprovada e não foi julgada. 'Você escala alguém pra ler o QR na porta.' tem 9 palavras em 2,96 s, no limite da leitura (3,2 s); a frase apagada desde o corte ajuda.",
+    "O público da virada e do fecho é de show genérico, sem sinal de torcida. Avaliar em direção de arte."
+  ],
+  "argumento_contra_o_proprio_veredito": "O dono já disse que gosta das cenas e que a sincronização melhorou. A voz diz tudo o que a legenda perde, a legenda do post costuma ficar recolhida (cobre a partir de y ~1536, não 1250) e 'sai da porta' é entendido pelo ouvido mesmo com 10 quadros na tela. Por esse lado seriam ajustes de acabamento, e APROVA COM CONDIÇÃO bastaria. Mantenho o veto porque parte do público assiste no mudo, a ficha manda vetar bloco que some antes da leitura e as duas correções são só de posição e duração.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

@@ -1,0 +1,124 @@
+{
+  "avaliador": "estrategia-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Antes de ir ao dono: (1) limpar os defeitos da composição do gancho; (2) tirar as frases da faixa coberta pela interface do Reels; (3) fazer a virada nascer da porta do gancho, com uma só luz de festa. Sem isso os dois critérios desta cadeira ficam abaixo de 9.",
+  "evidencias_usadas": [
+    "auditoria-visual/rodada-1/pacote.md",
+    "evidencias/sf-0, 45, 100, 135, 185, 240, 266, 315, 380, 420, 480, 550, 582, 625, 700, 775, 835 (.jpg)",
+    "evidencias/folha-peca.jpg",
+    "evidencias/folha-gancho.jpg",
+    "evidencias/folha-sistema.jpg",
+    "evidencias/folha-portaria.jpg",
+    "evidencias/folha-virada.jpg",
+    "evidencias/folha-fechamento.jpg",
+    "auditoria-visual/rodada-1/sincronia.md",
+    "auditoria-visual/rodada-1/qc.json",
+    "01-briefing.md",
+    "02-direcao-de-arte.md",
+    "03-copy.md",
+    "studio/auditoria/rubrica.md",
+    "studio/auditoria/rubrica-visual.md",
+    "studio/auditoria/criterios-visual.json",
+    "studio/docs/jurisprudencia-do-dono.md",
+    "studio/marca/marca.md",
+    "studio/.claude/skills/somos-direcao-reels/SKILL.md",
+    "studio/src/composicoes/festa/Festa.tsx",
+    "studio/scripts/compor-porta-festa.py",
+    "studio/public/festa/LICENCAS.md"
+  ],
+  "nao_abertas": ["evidencias/folha-batidas.jpg", "evidencias/folha-recusa.jpg", "evidencias/onda.png", "audio/festa/efeitos.mjs"],
+  "notas": {"direcao_de_arte": 7.5, "composicao": 7.5},
+  "justificativa": {
+    "direcao_de_arte": {
+      "natureza": "execucao",
+      "texto": "O gancho tem imagem-conceito própria: homem de costas no vão escuro, festa dourada do outro lado. O miolo é produto real e só serve a quem vende e confere ingresso. Mas a ideia não fecha: em 'sai da porta' (17,63 a 19,2 s) não há porta, e sim um festival de banco com luz rosa; em 'curte a festa' a luz passa de creme a cinza-azulado e verde. Dos 17,6 aos 21,5 s, sem as frases, o trecho serve a qualquer aplicativo de ingresso. É a hora em que a diretoria deveria se reconhecer.",
+      "por_que_nao_e_10": "A virada poderia ser de outra marca, o que limita a nota a 8; os defeitos visíveis da composição no gancho e o trecho do celular sem lista nem comprovante reconhecíveis puxam para 7,5."
+    },
+    "composicao": {
+      "natureza": "execucao",
+      "texto": "Um herói claro em quase todo quadro, e LIBERADO e JÁ UTILIZADO se leem num relance. Mas as frases do gancho, do motivo e da virada passam do limite de y 1250 definido pelo estúdio; a última linha do motivo chega a y 1590, dentro da faixa sempre coberta (abaixo de 1536). No gancho, a imagem ocupa cerca de y 470 a 1200 e o resto do quadro é quase vazio.",
+      "por_que_nao_e_10": "Um problema alto (texto do gancho e do motivo na área coberta) e três médios (fundo que passa atrás da frase, botão do WhatsApp disputando com o ingresso, fechamento com fundo ativo)."
+    }
+  },
+  "pontos_fortes": [
+    "Quadro 0 já é a cena do problema, sem rosto e com a festa do outro lado, como o dono pediu.",
+    "LIBERADO (sf-420) e JÁ UTILIZADO (sf-480): um herói só, grande, legível no mudo. É a prova que mais ajuda a diretoria a decidir.",
+    "O miolo de produto real vai de 6,9 a 17,6 s, cerca de 38% da peça, com a sequência Pix, confirmação, ingresso e portaria fácil de seguir.",
+    "Botão 'Link na bio' grande, em azul da marca e dentro da zona segura (y 1080 a 1210)."
+  ],
+  "problemas": [
+    {
+      "descricao": "As frases caem na área coberta pela interface do Reels. No gancho, 'a festa da torcida.' fica em y 1410 a 1490; no motivo, 'e comprovante.' fica em y 1510 a 1590.",
+      "gravidade": "alta",
+      "criterio": "composicao",
+      "evidencia": "sf-45, sf-185, sf-550, sf-625; Festa.tsx linhas 199, 203, 215 e 220; limite de y 1250 na SKILL somos-direcao-reels, seção 4",
+      "correcao": "Quadros 0 a 92: em compor-porta-festa.py, y0 de 280 para 120; frase com y=950 e corpo 92 (3 linhas terminam em cerca de 1248). Quadros 93 a 207: quebrar em 3 linhas ('Fica na porta,' / 'conferindo lista' / 'do grupo e comprovante.'), corpo 76, y=990; subir mao-luzes e mao-tela 160 px com escala mínima 1,20 para o celular ficar acima da frase. Quadros 529 a 575: y=1010. Quadros 576 a 644: y=1000. Gerar folha com a zona sobreposta na próxima rodada."
+    },
+    {
+      "descricao": "A virada não volta à porta. A voz diz 'sai da porta' sobre um festival de banco, e a promessa visual do gancho fica sem resposta.",
+      "gravidade": "alta",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-550; folha-virada 17,70 a 19,03 s; Festa.tsx linhas 212 a 216",
+      "correcao": "Quadros 529 a 575: trocar chegando-na-festa pela tomada homem-na-porta, com a câmera atravessando o vão ao lado dele: escala de 1,07 a 4,6 com aceleração, origem 23% 32%, e o show do fundo indo de desfocado (sigma 5) a nítido até o quadro 575. Corte em 576 para bracos-pra-cima, junto do impacto. Como o dono disse gostar das outras cenas, mostrar a ele as duas versões. Alternativa mínima: manter o clipe e só igualar a luz (próximo item)."
+    },
+    {
+      "descricao": "A festa muda de cor a cada trecho: dourada no gancho, rosa em 17,7 s, creme em 19,2 s, cinza-azulada em 20 s e verde entre 20,5 e 21,2 s. Quebra a ideia de ser a mesma festa e põe verde no momento de maior emoção.",
+      "gravidade": "media",
+      "criterio": "direcao_de_arte",
+      "evidencia": "folha-virada; sf-550, sf-582, sf-625",
+      "correcao": "Aplicar em chegando-na-festa, bracos-pra-cima e show-fundo o mesmo tratamento do gancho (luminância x 1,12 / 0,80 / 0,44), com 65% de mistura em 529 a 644 e 50% no fechamento. Em bracos-pra-cima, baixar as altas-luzes para cerca de 85% nos quadros 581 a 596, hoje quase brancos."
+    },
+    {
+      "descricao": "Defeitos de recorte no gancho: um bloco preto de borda reta colado ao braço direito do homem, um retângulo de piso de outro tom à esquerda e riscos azulados no chão. No corte mais perto o bloco cresce e parece erro.",
+      "gravidade": "media",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-0 (x 640 a 665, y 745 a 835), sf-45 (x 55 a 140, y 950), sf-100 (x 675 a 722, y 780 a 1000); compor-porta-festa.py linhas 27 e 41",
+      "correcao": "Trocar o retângulo dentro[420:620,640:705]*=.12 por uma máscara que siga o contorno do braço (borda suave de 3 a 4 px) e preencher a sobra com o show desfocado. Trocar a cópia espelhada do piso (linha 27) por um preenchimento com borda suave de 20 px. Desfocar o piso com sigma 3 e tirar a saturação azul. Conferir em 100% nos quadros 0, 45 e 100."
+    },
+    {
+      "descricao": "O trecho 'conferindo lista do grupo e comprovante' não mostra lista nem comprovante: a tela é ilegível, com uma faixa vermelha de outro aplicativo, e o fundo com mato não parece a porta da festa.",
+      "gravidade": "media",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-135, sf-185; folha-gancho 4,0 a 6,67 s",
+      "correcao": "Quadros 159 a 207: usar comprovantes verdadeiros do dono, com dados cobertos, em tela cheia, 2 ou 3 passando com o dedo. Até chegarem, aplicar a luz quente do gancho nos dois clipes e enquadrar mao-tela de modo que a faixa vermelha saia do quadro. Não montar comprovante."
+    },
+    {
+      "descricao": "O fundo das cenas de produto tem círculos de luz que atravessam o quadro atrás da frase; em 'uma vez' o amarelo cai sobre um disco cinza-claro.",
+      "gravidade": "media",
+      "criterio": "composicao",
+      "evidencia": "sf-266, sf-315, sf-480; Festa.tsx linhas 124 e 136; regra H2",
+      "correcao": "Quadros 208 a 528: congelar um único quadro de mao-luzes, desfoque de 24 px e apagado de 0,72 para 0,86."
+    },
+    {
+      "descricao": "Em 'libera o ingresso', o botão verde do WhatsApp, no alto da janela, é o ponto mais forte e tira o olho do ingresso com QR.",
+      "gravidade": "media",
+      "criterio": "composicao",
+      "evidencia": "sf-315; folha-sistema 10,2 a 11,6 s; Festa.tsx linha 126",
+      "correcao": "Quadros 292 a 353: aumentar a rolagem de desce * 850 para desce * 1066 (cerca de 166 px a mais no quadro), deixando o ingresso no topo da janela e o botão fora. Conferir antes se o print tem altura para isso."
+    },
+    {
+      "descricao": "No fechamento, rostos e braços claros passam atrás da frase e do botão, e o botão só entra em 24,03 s, embora a copy peça 'Link na bio' durante toda a batida.",
+      "gravidade": "media",
+      "criterio": "composicao",
+      "evidencia": "sf-700, sf-775; folha-fechamento 22,8 a 24,6 s; 03-copy.md batida 6; Festa.tsx linhas 159 e 171",
+      "correcao": "show-fundo: luz de 0,42 para 0,26 e desfoque de 8 px. Botão entrando no quadro 657 (21,9 s), com o som 'toque' movido junto. Ganha cerca de 2 s de chamada visível."
+    }
+  ],
+  "riscos": [
+    "Sem os comprovantes do dono, o motivo continua dito pela voz e não mostrado. Estimo que pese até 0,5 ponto em direção de arte; não bloqueia a rodada, mas dificulta chegar a 9.",
+    "'Entrou às 14:52' aparece numa festa marcada para 21:00 (sf-480 e sf-315). Quem organiza festa pode notar. Regravar a leitura com horário noturno.",
+    "Quadros 576 a 600: homem de barba com o rosto reconhecível e a mão na boca, em destaque logo após 'Sua diretoria'. Pode ser lido como diretor real ou como alguém bebendo. Preferir trecho só com pessoas de costas.",
+    "O público do clipe é de show, não de torcida. O torcedor comum pode se interessar mais que a diretoria e trazer alcance sem cadastro.",
+    "No mudo, o primeiro segundo mostra só 'Sua diretoria'; a perda aparece a partir de 0,94 s. Depende da voz aprovada, por isso não entrou na nota.",
+    "Fora da peça, o funil ainda passa por vídeo de verificação, aprovação e publicação. Toque na bio não é receita."
+  ],
+  "metricas_que_confirmam": {
+    "gancho": "retenção nos 3 s de pelo menos 60% e taxa de pulo",
+    "virada": "curva de retenção entre 17,6 e 21,5 s sem queda maior que a do trecho de produto",
+    "fechamento": "toques no link da bio de pelo menos 1% do alcance e cadastros de torcida em 7 dias"
+  },
+  "resposta_do_portao": "Gancho e portaria têm linguagem própria. A virada e o fechamento ainda são vídeo de banco com texto por cima e poderiam ser de outra marca.",
+  "argumento_contra_o_meu_veredito": "O dono aprovou a direção e disse que gosta das outras cenas. O canal é orgânico e o fim de ano é o momento da pauta: publicar já, corrigindo só a zona segura e o recorte, traria dados reais antes de gastar mais horas na virada. A diretoria pode decidir pela portaria, que já está forte.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}
