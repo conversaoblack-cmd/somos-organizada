@@ -1,0 +1,224 @@
+{
+  "situacao": "ABAIXO DA META",
+  "nota": 9.02,
+  "cobertura": 1,
+  "meta": 9,
+  "nota_execucao": {
+    "nota": 9.08,
+    "cobertura": 1,
+    "criterios": [
+      "argumento",
+      "clareza",
+      "linguagem",
+      "extensao",
+      "fidelidade"
+    ]
+  },
+  "previsao_de_conteudo": {
+    "nota": 8.95,
+    "cobertura": 1,
+    "criterios": [
+      "objetivo",
+      "gancho",
+      "promessa",
+      "cta"
+    ]
+  },
+  "criterios": {
+    "objetivo": {
+      "media": 9.13,
+      "peso": 0.15,
+      "natureza": "hipotese",
+      "notas": [
+        {
+          "avaliador": "estrategia-review",
+          "nota": 9.1
+        },
+        {
+          "avaliador": "marketing-review",
+          "nota": 9.1
+        },
+        {
+          "avaliador": "torcida-review",
+          "nota": 9.2
+        }
+      ]
+    },
+    "gancho": {
+      "media": 8.6,
+      "peso": 0.15,
+      "natureza": "hipotese",
+      "notas": [
+        {
+          "avaliador": "marketing-review",
+          "nota": 8.5
+        },
+        {
+          "avaliador": "roteirista",
+          "nota": 8.7
+        }
+      ]
+    },
+    "argumento": {
+      "media": 8.9,
+      "peso": 0.12,
+      "natureza": "execucao",
+      "notas": [
+        {
+          "avaliador": "estrategia-review",
+          "nota": 8.7
+        },
+        {
+          "avaliador": "marketing-review",
+          "nota": 9
+        },
+        {
+          "avaliador": "roteirista",
+          "nota": 9
+        }
+      ]
+    },
+    "promessa": {
+      "media": 8.9,
+      "peso": 0.1,
+      "natureza": "hipotese",
+      "notas": [
+        {
+          "avaliador": "estrategia-review",
+          "nota": 8.8
+        },
+        {
+          "avaliador": "marketing-review",
+          "nota": 8.7
+        },
+        {
+          "avaliador": "produto-review",
+          "nota": 9.2
+        }
+      ]
+    },
+    "clareza": {
+      "media": 8.8,
+      "peso": 0.12,
+      "natureza": "execucao",
+      "notas": [
+        {
+          "avaliador": "marketing-review",
+          "nota": 8.8
+        },
+        {
+          "avaliador": "produto-review",
+          "nota": 8.8
+        },
+        {
+          "avaliador": "roteirista",
+          "nota": 8.8
+        }
+      ]
+    },
+    "linguagem": {
+      "media": 9.15,
+      "peso": 0.1,
+      "natureza": "execucao",
+      "notas": [
+        {
+          "avaliador": "roteirista",
+          "nota": 9.2
+        },
+        {
+          "avaliador": "torcida-review",
+          "nota": 9.1
+        }
+      ]
+    },
+    "extensao": {
+      "media": 9.3,
+      "peso": 0.06,
+      "natureza": "execucao",
+      "notas": [
+        {
+          "avaliador": "marketing-review",
+          "nota": 9.3
+        },
+        {
+          "avaliador": "roteirista",
+          "nota": 9.3
+        }
+      ]
+    },
+    "fidelidade": {
+      "media": 9.45,
+      "peso": 0.1,
+      "natureza": "execucao",
+      "notas": [
+        {
+          "avaliador": "produto-review",
+          "nota": 9.4
+        },
+        {
+          "avaliador": "torcida-review",
+          "nota": 9.5
+        }
+      ]
+    },
+    "cta": {
+      "media": 9.23,
+      "peso": 0.1,
+      "natureza": "hipotese",
+      "notas": [
+        {
+          "avaliador": "estrategia-review",
+          "nota": 9.2
+        },
+        {
+          "avaliador": "marketing-review",
+          "nota": 9.2
+        },
+        {
+          "avaliador": "produto-review",
+          "nota": 9.3
+        }
+      ]
+    }
+  },
+  "minimo_por_criterio": 9,
+  "abaixo_do_minimo": [
+    "gancho",
+    "argumento",
+    "promessa",
+    "clareza"
+  ],
+  "bloqueios": [],
+  "descartadas": [],
+  "cadeiras": [
+    {
+      "avaliador": "estrategia-review",
+      "veredito": "APROVA COM CONDIÇÃO"
+    },
+    {
+      "avaliador": "marketing-review",
+      "veredito": "APROVA COM CONDIÇÃO"
+    },
+    {
+      "avaliador": "produto-review",
+      "veredito": "APROVA"
+    },
+    {
+      "avaliador": "roteirista",
+      "veredito": "APROVA COM CONDIÇÃO"
+    },
+    {
+      "avaliador": "torcida-review",
+      "veredito": "APROVA"
+    }
+  ],
+  "arquivos": [
+    "estrategia-review.json",
+    "marketing-review.json",
+    "produto-review.json",
+    "roteirista.json",
+    "torcida-review.json"
+  ],
+  "qc": null,
+  "erros": []
+}

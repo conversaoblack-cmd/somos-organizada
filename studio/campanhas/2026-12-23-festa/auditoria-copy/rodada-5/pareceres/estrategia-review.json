@@ -1,0 +1,138 @@
+{
+  "avaliador": "estrategia-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Trocar a virada (batida 5) por uma frase que as provas 3 e 4 sustentem: \"Ninguém perde a festa conferindo comprovante.\"",
+  "evidencias_usadas": [
+    "studio/campanhas/2026-12-23-festa/auditoria-copy/rodada-5/pacote.md",
+    "studio/auditoria/rubrica-copy.md",
+    "studio/auditoria/rubrica.md",
+    "studio/campanhas/2026-12-23-festa/01-briefing.md",
+    "studio/campanhas/2026-12-23-festa/03-copy.md",
+    "studio/campanhas/2026-12-23-festa/contagem.txt",
+    "studio/marca/marca.md",
+    "studio/conhecimento/publico.md",
+    "studio/conhecimento/verdade-do-produto.md",
+    "studio/docs/jurisprudencia-do-dono.md",
+    "studio/campanhas/2026-12-20-socios/03-copy.md",
+    "studio/campanhas/2026-12-21-socio-em-dia/03-copy.md",
+    "studio/campanhas/2026-12-21-caravana/03-copy.md",
+    "web/src/modulos/publico/PaginaPedido.tsx (linhas 55-354)",
+    "web/src/modulos/admin/PortariaEquipe.tsx",
+    "web/src/modulos/portaria/Portaria.tsx (só busca por termos)",
+    "web/src/landing/Landing.tsx (busca por termos e linhas 516-615)",
+    "functions/src/dominio/processamento.ts",
+    "functions/src/api/webhook.ts",
+    "functions/src/api/ingressos.ts (linhas 430-510)",
+    "functions/src/api/saas.ts (busca por termos e linhas 268-319)",
+    "functions/src/api/demo.ts (só busca por termos)"
+  ],
+  "notas": {
+    "objetivo": 9.1,
+    "argumento": 8.7,
+    "promessa": 8.8,
+    "cta": 9.2
+  },
+  "justificativa": {
+    "objetivo": {
+      "natureza": "hipotese",
+      "texto": "Tipo F com D bate com a ação (cadastrar) e com o indicador (toques na bio, cadastros). \"Sua diretoria\" seleciona quem decide já no gancho e a dor é de quem organiza a festa, não do torcedor comum. Festa não depende do calendário de jogos, então é a pauta certa agora, com a Caravana guardada.",
+      "por_que_nao_e_10": "O gancho repete a fórmula da peça publicada há dois dias (\"Quem da sua diretoria vai cobrar?\"), e o efeito sobre a diretoria na virada é afirmado, não demonstrado.",
+      "metrica_que_confirma": "Toques no link da bio ≥ 1% do alcance e cadastros de torcida em 7 dias. A receita só se confirma em torcidas publicadas: medir também em 30 dias. Derruba: retenção boa com toques na bio abaixo de 0,5%."
+    },
+    "argumento": {
+      "natureza": "execucao",
+      "texto": "A ordem é lógica: jeito de hoje, onde quebra, venda, porta, resultado. A objeção é nomeada sem culpado e a prova central (o Pix confirmado emite o ingresso sem ninguém conferir) existe no código.",
+      "por_que_nao_e_10": "Entre a porta e a virada falta um elo. Alguém continua na entrada lendo o QR, e nada diz que não é da diretoria. O que o sistema elimina é conferir comprovante, e a virada não diz isso."
+    },
+    "promessa": {
+      "natureza": "execucao",
+      "texto": "É desejável, curta e humana: curtir a festa que a própria diretoria fez.",
+      "por_que_nao_e_10": "\"Também curte a festa\" depende de quem for escalado para a porta, e o produto não garante isso. A frase é genérica fora do contexto, e \"também\" pede a frase anterior."
+    },
+    "cta": {
+      "natureza": "hipotese",
+      "texto": "Um passo, com o lugar do toque na voz e na tela, prazo ligado ao assunto e garantia verdadeira: a mensalidade começa ao publicar e a 1ª vence 7 dias depois.",
+      "por_que_nao_e_10": "A garantia fala só de quando se paga. O teste em modo demonstração, que reduz mais o risco de quem decide, ficou só no post.",
+      "metrica_que_confirma": "Cliques no link da bio divididos pelas contas alcançadas e cadastros concluídos divididos pelos cliques. Clique alto com cadastro baixo aponta trava fora da peça (vídeo de verificação na sede)."
+    }
+  },
+  "escolhas": {
+    "gancho": {
+      "ordem": ["A", "B", "C"],
+      "motivo": "A seleciona a diretoria e promete resolver só o que o produto resolve (conferir comprovante), numa festa que ainda dá para mudar. B dói mais rápido, mas fala do passado e exclui quem não viveu a cena. C erra o alvo: com a Somos alguém continua na porta."
+    },
+    "virada": {
+      "ordem": ["B", "A", "C"],
+      "motivo": "B responde literalmente ao \"Quem\" do gancho e é verdade seja quem for o escalado. A é mais gostosa, mas o produto não a garante. C repete a batida 3 e gasta 10 palavras. Prefiro B enxuta: \"Ninguém perde a festa conferindo comprovante.\" (6 palavras)."
+    },
+    "dinheiro": {
+      "decisao": "só no post",
+      "motivo": "Não derruba esta objeção (a dor aqui é tempo na porta), custa cerca de 3 s, estoura o limite e corta a ligação entre a porta e a virada."
+    },
+    "versao_melhor": {
+      "palavras": 70,
+      "batidas": [
+        "Quem da sua diretoria vai perder a festa da torcida conferindo comprovante?",
+        "Lista no grupo só funciona até a porta abrir.",
+        "Agora o Pix se confirma sozinho e libera o ingresso.",
+        "Quem você escalar lê o QR na porta. Cada ingresso entra uma vez só.",
+        "Ninguém perde a festa conferindo comprovante.",
+        "Cadastre sua torcida no link da bio antes da próxima festa. Teste grátis. Só paga quando estiver no ar."
+      ],
+      "contagem": "12 + 9 + 10 + 14 + 6 + 19 = 70"
+    }
+  },
+  "pontos_fortes": [
+    "O gancho escolhe o público que decide e mostra uma cena reconhecível, sem culpar ninguém.",
+    "\"Lista no grupo só funciona até a porta abrir\" dá razão ao jeito de hoje e mostra onde ele quebra.",
+    "A prova central é real: o aviso da Pagar.me confirma o pedido e cria o ingresso com QR (webhook.ts:96-98, processamento.ts:108-130).",
+    "O CTA diz onde tocar também na voz e usa um prazo que não vence com o calendário."
+  ],
+  "problemas": [
+    {
+      "descricao": "A virada promete que a diretoria curte a festa, mas a batida 4 deixa alguém na porta sem dizer que não é da diretoria. A conclusão não sai das provas.",
+      "gravidade": "media",
+      "criterio": "argumento",
+      "evidencia": "03-copy.md, batidas 4 e 5; PortariaEquipe.tsx:108 (\"A diretoria também pode usar o leitor\")",
+      "correcao": "Batida 5, voz e tela: \"Ninguém perde a festa conferindo comprovante.\" (6 palavras; destaque em \"Ninguém\"). Leva argumento a 9,5."
+    },
+    {
+      "descricao": "A promessa é genérica fora do contexto, e \"também\" depende da frase anterior.",
+      "gravidade": "media",
+      "criterio": "promessa",
+      "evidencia": "03-copy.md, batida 5",
+      "correcao": "A mesma troca: \"Ninguém perde a festa conferindo comprovante.\" Leva promessa a 9,5."
+    },
+    {
+      "descricao": "A batida 2 quebra \"na porta\", mas a batida 4 não diz que a leitura acontece na porta. No mudo, o par problema e solução fica solto.",
+      "gravidade": "baixa",
+      "criterio": "argumento",
+      "evidencia": "03-copy.md, batidas 2 e 4",
+      "correcao": "\"Quem você escalar lê o QR na porta. Cada ingresso entra uma vez só.\" (14 palavras, igual à v5)"
+    },
+    {
+      "descricao": "O teste grátis, que mais reduz o risco de quem decide, não aparece no vídeo.",
+      "gravidade": "baixa",
+      "criterio": "cta",
+      "evidencia": "03-copy.md, batida 6; Landing.tsx:184 e 523 (modo demonstração)",
+      "correcao": "\"Cadastre sua torcida no link da bio antes da próxima festa. Teste grátis. Só paga quando estiver no ar.\" (19 palavras). Leva CTA a 9,5."
+    },
+    {
+      "descricao": "O gancho usa a mesma fórmula da peça \"Sócio em dia\" (\"Quem da sua diretoria vai...\"). Quem segue o perfil pode achar que já viu.",
+      "gravidade": "baixa",
+      "criterio": "objetivo",
+      "evidencia": "2026-12-21-socio-em-dia/03-copy.md, batida 1",
+      "correcao": "Manter o texto (\"Quem da sua diretoria vai perder a festa da torcida conferindo comprovante?\") e abrir com a cena da festa, para não parecer a mesma peça. Objetivo vai a 9,5 com a virada nova e essa abertura."
+    }
+  ],
+  "riscos": [
+    "Fim de ano: o cadastro exige vídeo na sede com 2 ou mais testemunhas e a aprovação leva normalmente até 1 dia útil. Com sede fechada no recesso, o clique pode não virar cadastro.",
+    "Entre o cadastro e a receita ainda há a conta na Pagar.me, o escudo e a publicação. Quem tem festa nesta semana pode não publicar a tempo; o post já explica o caminho.",
+    "\"Teste grátis\" só vale depois da aprovação do cadastro; o post precisa continuar dizendo isso.",
+    "A batida 2 lembra a Caravana guardada (\"Funciona… até a porta do ônibus\"). Quando ela voltar, essa frase precisará mudar.",
+    "Nenhuma verba paga: esta nota vale para Reels orgânico."
+  ],
+  "contra_o_proprio_veredito": "A virada da v5 pode vender mais do que a minha. Reels de aquisição vive de desejo, e \"Sua diretoria também curte a festa\" termina no positivo, enquanto a minha termina na palavra da dor e repete o gancho. O diretor dificilmente vai pensar em quem lê o QR em um segundo de vídeo. Se for assim, a condição atrasa a publicação por um rigor lógico que o público não cobra.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

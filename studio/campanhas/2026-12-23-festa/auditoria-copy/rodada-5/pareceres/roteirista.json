@@ -1,0 +1,158 @@
+{
+  "avaliador": "roteirista",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Trocar o gancho (a fórmula 'Quem da sua diretoria vai...?' já abriu a peça anterior) e dizer na batida 3 que o comprovante acabou.",
+  "evidencias_usadas": [
+    "studio/campanhas/2026-12-23-festa/auditoria-copy/rodada-5/pacote.md",
+    "studio/auditoria/rubrica-copy.md",
+    "studio/auditoria/rubrica.md",
+    "studio/campanhas/2026-12-23-festa/01-briefing.md",
+    "studio/campanhas/2026-12-23-festa/03-copy.md",
+    "studio/campanhas/2026-12-23-festa/contagem.txt",
+    "studio/marca/marca.md",
+    "studio/conhecimento/publico.md",
+    "studio/conhecimento/verdade-do-produto.md",
+    "studio/docs/jurisprudencia-do-dono.md",
+    "studio/campanhas/2026-12-20-socios/03-copy.md",
+    "studio/campanhas/2026-12-21-socio-em-dia/03-copy.md",
+    "studio/campanhas/2026-12-21-caravana/03-copy.md",
+    "web/src/modulos/publico/PaginaPedido.tsx (linhas 60-134 e busca por termos)",
+    "web/src/modulos/admin/PortariaEquipe.tsx (linhas 35-104)",
+    "web/src/modulos/portaria/Portaria.tsx (só busca por termos)",
+    "functions/src/api/ingressos.ts (linhas 435-510)",
+    "functions/src/dominio/processamento.ts (linhas 50-159)",
+    "functions/src/api/saas.ts (linhas 268-313 e busca por termos)"
+  ],
+  "notas": {
+    "gancho": 8.7,
+    "argumento": 9.0,
+    "clareza": 8.8,
+    "linguagem": 9.2,
+    "extensao": 9.3
+  },
+  "justificativa": {
+    "gancho": {
+      "natureza": "hipotese",
+      "texto": "Perda concreta, cena reconhecível e público escolhido em 'sua diretoria'. Voz e tela dizem o mesmo, e a peça paga a promessa.",
+      "por_que_nao_e_10": "Abre com as mesmas cinco palavras do 'Sócio em dia' ('Quem da sua diretoria vai cobrar?'), a peça publicada logo antes. A dor só chega na 6ª palavra ('perder'), depois de 2 s de fala, e a frase inteira leva cerca de 5 s.",
+      "frase_que_leva_a_9_5": "Você perdeu a festa da torcida conferindo comprovante. (8 palavras)",
+      "metrica_que_confirma": "Taxa de pulo e retenção nos 3 s (briefing: ≥ 60%), comparadas com as do 'Sócio em dia'."
+    },
+    "argumento": {
+      "natureza": "execucao",
+      "texto": "Ordem lógica: perda, onde o jeito de hoje quebra, venda, porta, virada, CTA. Nenhuma batida sobra, e tirar o dinheiro da voz deixou a história em linha reta.",
+      "por_que_nao_e_10": "O gancho acusa o comprovante, mas nenhuma prova diz que ele acabou: a batida 3 fala em Pix que 'se confirma' e deixa a conclusão para quem assiste.",
+      "frase_que_leva_a_9_5": "Agora o torcedor paga o Pix e recebe o ingresso sem mandar comprovante. (13 palavras)"
+    },
+    "clareza": {
+      "natureza": "execucao",
+      "texto": "Frases inteiras, com sujeito, que não dependem de pontuação. No mudo dá para seguir a história.",
+      "por_que_nao_e_10": "'Agora o Pix se confirma sozinho' lida isolada parece novidade do Pix, não do sistema, e 'libera o ingresso' se confunde com o 'Liberado' da portaria. 'Quem você escalar lê o QR do ingresso' não diz onde.",
+      "frase_que_leva_a_9_5": "Batida 3: Agora o torcedor paga o Pix e recebe o ingresso sem mandar comprovante. Batida 4: Na porta, quem você escalar lê o QR. Cada ingresso entra uma vez só."
+    },
+    "linguagem": {
+      "natureza": "execucao",
+      "texto": "'Quem você escalar' e 'curte a festa' são fala de torcida, sem startup nem banco. As frases são curtas e faláveis.",
+      "por_que_nao_e_10": "'O Pix se confirma sozinho e libera o ingresso' é a única frase com cara de descrição de sistema.",
+      "frase_que_leva_a_9_5": "Agora o torcedor paga o Pix e recebe o ingresso sem mandar comprovante. (13 palavras)"
+    },
+    "extensao": {
+      "natureza": "execucao",
+      "texto": "69 palavras, conferidas batida a batida. Mesmo total do 'Sócio em dia', que terminou a fala em 29,2 s.",
+      "por_que_nao_e_10": "Cabe em 30 s com menos de 1 s de folga, e o CTA leva 18 palavras (cerca de 7 s).",
+      "frase_que_leva_a_9_5": "Cadastre sua torcida no link da bio. Você só paga quando estiver no ar. (14 palavras, total 65). Não recomendo: perde o prazo 'antes da próxima festa', que vale mais que 4 palavras."
+    }
+  },
+  "pontos_fortes": [
+    "A dor é pessoal (perder a própria festa) e diferente da conta que não fecha da Caravana.",
+    "'Lista no grupo só funciona até a porta abrir' nomeia a objeção e o ponto de quebra em 9 palavras, sem culpado.",
+    "'Quem você escalar' responde quem fica na porta sem prometer porta vazia.",
+    "A virada devolve a palavra 'festa' com o sinal trocado, de perder para curtir.",
+    "O CTA tem lugar do toque, prazo verdadeiro e garantia."
+  ],
+  "problemas": [
+    {
+      "descricao": "O gancho repete a abertura do 'Sócio em dia' e demora a chegar na dor.",
+      "gravidade": "media",
+      "criterio": "gancho",
+      "evidencia": "Batida 1 da v5 comparada à batida 1 de campanhas/2026-12-21-socio-em-dia/03-copy.md ('Quem da sua diretoria vai cobrar?'); 'perder' é a 6ª de 12 palavras.",
+      "correcao": "Voz: 'Você perdeu a festa da torcida conferindo comprovante.' Tela: 'Você **perdeu** a festa da torcida conferindo comprovante.'"
+    },
+    {
+      "descricao": "A batida 3 não diz que o comprovante acabou, e isolada parece uma novidade do próprio Pix.",
+      "gravidade": "media",
+      "criterio": "clareza",
+      "evidencia": "Batida 3: 'Agora o Pix se confirma sozinho e libera o ingresso.' 'Liberado' é o título da portaria (Portaria.tsx:293).",
+      "correcao": "Voz: 'Agora o torcedor paga o Pix e recebe o ingresso sem mandar comprovante.' Tela: 'Agora o torcedor paga o Pix e recebe o ingresso **sem** mandar comprovante.'"
+    },
+    {
+      "descricao": "A batida 4 não diz onde a cena acontece, embora a porta seja o lugar do problema na batida 2.",
+      "gravidade": "baixa",
+      "criterio": "clareza",
+      "evidencia": "Batida 4: 'Quem você escalar lê o QR do ingresso.'",
+      "correcao": "Voz e tela: 'Na porta, quem você escalar lê o QR. Cada ingresso entra uma vez só.' (as mesmas 14 palavras no total)"
+    },
+    {
+      "descricao": "Se o gancho passar a falar com 'você', a virada precisa responder a 'você' e ainda nomear a diretoria.",
+      "gravidade": "baixa",
+      "criterio": "argumento",
+      "evidencia": "Batida 5: 'Sua diretoria também curte a festa.'",
+      "correcao": "Voz: 'Você e a diretoria também curtem a festa.' Tela: 'Você e a diretoria também **curtem** a festa.'"
+    }
+  ],
+  "riscos": [
+    "Quem for escalado para a porta ainda passa parte da festa lá: um comentário pode apontar isso. A resposta é que ele só lê o QR, sem procurar nome nem abrir comprovante.",
+    "'Só funciona até a porta abrir' é parente de 'Funciona… até a porta do ônibus', da Caravana guardada. Quando ela voltar, uma das duas precisa mudar.",
+    "O gancho em 'você perdeu' não descreve quem nunca ficou na porta; essa parte da diretoria pode não se reconhecer."
+  ],
+  "checklist_vieses": {
+    "lacuna_de_curiosidade": "usado (batida 1)",
+    "aversao_a_perda": "usado (batida 1)",
+    "especificidade": "usado (comprovante, lista no grupo, QR); sem número, e não faz falta",
+    "autorrelevancia": "usado ('sua diretoria')",
+    "interrupcao_de_padrao": "falta (repete a abertura da peça anterior)",
+    "contraste": "usado (perder e curtir)",
+    "loop_aberto": "usado (aberto na 1, fechado na 5)",
+    "uma_ideia_por_cena": "usado; a batida 4 tem duas frases, em sequência",
+    "fluencia": "usado",
+    "recompensa_a_cada_5_a_7_s": "usado no texto (batidas 3, 4 e 5)",
+    "gesto_minimo_1_5_s": "não se aplica (não há vídeo)",
+    "payoff_do_gancho": "usado (batida 5)",
+    "reciprocidade": "não se aplica na voz; o post explica a taxa e o teste grátis",
+    "baixo_atrito": "usado (um passo, link na bio)",
+    "compromisso_e_consistencia": "não se aplica",
+    "dotacao": "usado ('sua torcida')",
+    "autoridade": "não se aplica",
+    "proibidos": "nenhum encontrado"
+  },
+  "escolhas": {
+    "gancho": {
+      "ordem": ["B", "A", "C"],
+      "motivo": "B põe a perda na 2ª palavra e não repete a abertura do 'Sócio em dia'. A tem a cena do comprovante, mas chega tarde. C demora mais ainda e perde o comprovante."
+    },
+    "virada": {
+      "ordem": ["A", "B", "C"],
+      "motivo": "A é curta e termina no ganho. B responde ao gancho ao pé da letra, mas volta à dor. C repete a batida 3 e o molde 'Quem cobra é o sistema' do 'Sócio em dia'."
+    },
+    "dinheiro": {
+      "escolha": "só no post",
+      "motivo": "Não derruba esta objeção, quebra o caminho da porta para a festa e levaria a v5 de 69 para 76 palavras."
+    },
+    "versao_melhor": {
+      "batidas": [
+        "Você perdeu a festa da torcida conferindo comprovante.",
+        "Lista no grupo só funciona até a porta abrir.",
+        "Agora o torcedor paga o Pix e recebe o ingresso sem mandar comprovante.",
+        "Na porta, quem você escalar lê o QR. Cada ingresso entra uma vez só.",
+        "Você e a diretoria também curtem a festa.",
+        "Cadastre sua torcida no link da bio antes da próxima festa. Você só paga quando estiver no ar."
+      ],
+      "palavras_por_batida": [8, 9, 13, 14, 8, 18],
+      "total": 70,
+      "observacao": "Contagem feita à mão; confirmar no script. O gancho é a opção B sem 'na porta', porque a porta já entra na batida 2."
+    }
+  },
+  "argumento_contra_o_proprio_veredito": "A pergunta com 'sua diretoria' já passou pela mesa e pelo dono na peça anterior; repetir a fórmula pode virar marca da série. E 'você perdeu' afirma algo que pode não ter acontecido com quem assiste, enquanto a pergunta da v5 inclui a diretoria inteira.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

@@ -1,0 +1,155 @@
+{
+  "avaliador": "marketing-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Trocar o gancho e a virada (B e B) e dizer quem confirma o Pix na batida 3. Nenhuma afirmação falsa; a condição é de força e clareza, não de verdade.",
+  "evidencias_usadas": [
+    "studio/campanhas/2026-12-23-festa/auditoria-copy/rodada-5/pacote.md",
+    "studio/auditoria/rubrica-copy.md",
+    "studio/auditoria/rubrica.md",
+    "studio/auditoria/criterios-copy.json",
+    "studio/campanhas/2026-12-23-festa/01-briefing.md",
+    "studio/campanhas/2026-12-23-festa/03-copy.md",
+    "studio/campanhas/2026-12-23-festa/contagem.txt",
+    "studio/marca/marca.md",
+    "studio/conhecimento/publico.md",
+    "studio/conhecimento/verdade-do-produto.md",
+    "studio/docs/jurisprudencia-do-dono.md",
+    "studio/campanhas/2026-12-20-socios/03-copy.md",
+    "studio/campanhas/2026-12-21-socio-em-dia/03-copy.md",
+    "studio/campanhas/2026-12-21-caravana/03-copy.md",
+    "web/src/modulos/publico/PaginaPedido.tsx (linhas 55-139 e busca por termos)",
+    "web/src/modulos/admin/PortariaEquipe.tsx (linhas 1-130)",
+    "web/src/modulos/portaria (busca por termos)",
+    "web/src/landing/Landing.tsx (busca por termos)",
+    "functions/src/api/ingressos.ts (linhas 425-510)",
+    "functions/src/api/saas.ts (busca por termos)",
+    "functions/src/dominio/processamento.ts (busca por termos)"
+  ],
+  "notas": {
+    "objetivo": 9.1,
+    "gancho": 8.5,
+    "argumento": 9.0,
+    "promessa": 8.7,
+    "clareza": 8.8,
+    "extensao": 9.3,
+    "cta": 9.2
+  },
+  "justificativa": {
+    "objetivo": {
+      "natureza": "hipotese",
+      "texto": "Fala com a diretoria, nomeia a objeção do briefing (Pix e lista no grupo) e leva a uma ação só. O desejo vendido é tempo e presença na festa, não a ferramenta.",
+      "por_que_nao_e_10": "O briefing aposta na dor pessoal ('você na porta'), e a v5 pergunta por um terceiro ('quem da sua diretoria').",
+      "metrica_que_confirma": "cadastros de torcida em 7 dias e toques no link da bio (>= 1% do alcance)"
+    },
+    "gancho": {
+      "natureza": "hipotese",
+      "texto": "Tem público, perda e cena concreta, e se entende no mudo.",
+      "por_que_nao_e_10": "São 12 palavras (cerca de 5 s) e a cena do comprovante só chega no fim, fora dos 2 s da rubrica. A abertura 'Quem da sua diretoria vai...' é a mesma da Sócio em dia já publicada ('Quem da sua diretoria vai cobrar?').",
+      "metrica_que_confirma": "taxa de pulo e retenção nos 3 s (meta do briefing: >= 60%)"
+    },
+    "argumento": {
+      "natureza": "execucao",
+      "texto": "Ordem lógica: jeito de hoje, onde quebra, venda, porta, resultado. As duas provas existem no código.",
+      "por_que_nao_e_10": "A virada A não conclui as provas: 'curte a festa' não diz o que deixou de ser feito. O gancho fala de comprovante e a objeção só de lista."
+    },
+    "promessa": {
+      "natureza": "hipotese",
+      "texto": "Desejável, cabe numa frase e não promete fim da fila nem porta vazia.",
+      "por_que_nao_e_10": "'Sua diretoria também curte a festa' é ampla e pouco verificável: a frase anterior escala alguém para a porta, que pode ser da diretoria. O que o produto garante é que ninguém confere comprovante.",
+      "metrica_que_confirma": "retenção média (>= 50%) e cadastros no período"
+    },
+    "clareza": {
+      "natureza": "execucao",
+      "texto": "Uma ideia por frase, sem jargão, e as frases de tela contam a história no mudo.",
+      "por_que_nao_e_10": "'Agora o Pix se confirma sozinho' não tem agente: no mudo parece novidade do Pix. 'Quem você escalar' não diz para onde."
+    },
+    "extensao": {
+      "natureza": "execucao",
+      "texto": "69 palavras, conferidas uma a uma, dentro do limite de 72. A referência de 69 palavras terminou em 29,2 s.",
+      "por_que_nao_e_10": "Sobra menos de 1 s para os 30 s, e o CTA leva 18 palavras."
+    },
+    "cta": {
+      "natureza": "hipotese",
+      "texto": "Um passo, com o lugar do toque na voz e na tela, prazo ligado ao tema e garantia verdadeira (a cobrança só começa ao publicar).",
+      "por_que_nao_e_10": "'Quando estiver no ar' não tem sujeito e, logo depois de 'festa', pede um instante para entender. É a frase já aprovada na série, por isso não peço a troca.",
+      "metrica_que_confirma": "cliques no link da bio e cadastros de torcida no período"
+    }
+  },
+  "pontos_fortes": [
+    "'Lista no grupo só funciona até a porta abrir.' é a melhor frase da peça: dá razão à diretoria e mostra onde quebra, sem culpado.",
+    "'Quem você escalar' é honesto (alguém continua na porta) e tem fala de futebol.",
+    "CTA com o lugar do toque na voz e prazo que não depende do calendário.",
+    "Sem preço, sem 'lucro', sem 'sócio' na voz, na tela ou no post, e sem prometer portaria sem internet."
+  ],
+  "problemas": [
+    {
+      "descricao": "O gancho demora a chegar na cena e repete a fórmula da peça Sócio em dia.",
+      "gravidade": "media",
+      "criterio": "gancho",
+      "evidencia": "03-copy.md, batida 1 (12 palavras); 2026-12-21-socio-em-dia/03-copy.md, batida 1: 'Quem da sua diretoria vai cobrar?'",
+      "correcao": "Você perdeu a festa da torcida conferindo comprovante na porta. (10 palavras; destaque em 'perdeu')"
+    },
+    {
+      "descricao": "A virada é genérica e maior do que a prova: alguém segue escalado na porta. Também não retoma a cena do comprovante.",
+      "gravidade": "media",
+      "criterio": "promessa",
+      "evidencia": "03-copy.md, batidas 4 e 5; Portaria.tsx:370 (quem está na porta ainda confere o documento)",
+      "correcao": "Ninguém da diretoria perde a festa conferindo comprovante. (8 palavras; destaque em 'Ninguém')"
+    },
+    {
+      "descricao": "Falta dizer quem confirma o Pix. Quem já vende no Pix pode ler como 'o Pix já cai sozinho'.",
+      "gravidade": "media",
+      "criterio": "clareza",
+      "evidencia": "03-copy.md, batida 3; processamento.ts:123-149 (é o sistema que marca o pedido como pago e emite o ingresso)",
+      "correcao": "Agora o sistema confirma o Pix e libera o ingresso. (10 palavras; destaque em 'sistema')"
+    },
+    {
+      "descricao": "'Quem você escalar' não diz para qual função; isolada no mudo, a frase fica solta.",
+      "gravidade": "baixa",
+      "criterio": "clareza",
+      "evidencia": "03-copy.md, batida 4",
+      "correcao": "Na entrada, quem você escalar lê o QR. Cada ingresso entra uma vez só. (14 palavras, igual à v5)"
+    },
+    {
+      "descricao": "O post entra em detalhe de subsede e de conta ativa antes do CTA, que fica no fim de um texto longo.",
+      "gravidade": "baixa",
+      "criterio": "cta",
+      "evidencia": "03-copy.md, texto do post, 3º e 4º parágrafos",
+      "correcao": "Logo depois da primeira linha do post, inserir: 'Cadastre sua torcida antes da próxima festa: link na bio.' E cortar: 'A conta da subsede precisa estar ativa para a venda abrir.'"
+    }
+  ],
+  "escolhas": {
+    "gancho": {
+      "ordem": ["B", "A", "C"],
+      "motivo": "B põe a perda nas primeiras palavras, é a dor pessoal que o briefing quer testar e não repete a abertura da Sócio em dia. A é clara, mas lenta. C promete tirar alguém da porta, e a batida 4 mantém alguém lá."
+    },
+    "virada": {
+      "ordem": ["B", "C", "A"],
+      "motivo": "B responde ao gancho com as mesmas palavras e promete só o que o produto cumpre. C é concreta, mas repete a batida 3. A é simpática e vaga."
+    },
+    "dinheiro": {
+      "escolha": "só no post",
+      "motivo": "Não derruba esta objeção, corta a história entre a porta e a festa e levaria a voz a 76 palavras, acima do limite."
+    },
+    "versao_sugerida": {
+      "batidas": [
+        "Você perdeu a festa da torcida conferindo comprovante na porta.",
+        "Lista no grupo só funciona até a porta abrir.",
+        "Agora o sistema confirma o Pix e libera o ingresso.",
+        "Na entrada, quem você escalar lê o QR. Cada ingresso entra uma vez só.",
+        "Ninguém da diretoria perde a festa conferindo comprovante.",
+        "Cadastre sua torcida no link da bio antes da próxima festa. Você só paga quando estiver no ar."
+      ],
+      "palavras_por_batida": [10, 9, 10, 14, 8, 18],
+      "total_palavras": 69
+    }
+  },
+  "riscos": [
+    "O gancho B afirma algo sobre quem assiste: quem nunca ficou na porta pode pensar 'não é comigo', e o torcedor comum pode achar que é com ele.",
+    "'Sistema' pode soar frio e já apareceu na virada da Sócio em dia; aqui fica só na batida 3.",
+    "'Antes da próxima festa' depende da aprovação do cadastro (normalmente em até 1 dia útil) e da conta de recebimento; o post explica isso, a voz não."
+  ],
+  "contra_o_proprio_veredito": "A v5 pode ser melhor do que eu digo: a pergunta sobre 'sua diretoria' seleciona o público com mais precisão do que 'Você perdeu a festa', fala de uma festa que ainda dá para salvar e termina num desejo positivo. As minhas trocas B e B abrem e fecham a peça com quase a mesma frase negativa, e o público pode preferir sair com a imagem da diretoria curtindo.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

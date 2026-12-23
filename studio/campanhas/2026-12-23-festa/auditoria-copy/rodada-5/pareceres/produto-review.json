@@ -1,0 +1,146 @@
+{
+  "avaliador": "produto-review",
+  "veredito": "APROVA",
+  "evidencias_usadas": [
+    "studio/campanhas/2026-12-23-festa/auditoria-copy/rodada-5/pacote.md",
+    "studio/auditoria/rubrica-copy.md",
+    "studio/auditoria/rubrica.md",
+    "studio/campanhas/2026-12-23-festa/01-briefing.md",
+    "studio/campanhas/2026-12-23-festa/03-copy.md",
+    "studio/campanhas/2026-12-23-festa/contagem.txt",
+    "studio/marca/marca.md",
+    "studio/conhecimento/publico.md",
+    "studio/conhecimento/verdade-do-produto.md",
+    "studio/docs/jurisprudencia-do-dono.md",
+    "studio/docs/dividas-do-produto.md (busca)",
+    "studio/campanhas/2026-12-20-socios/03-copy.md",
+    "studio/campanhas/2026-12-21-socio-em-dia/03-copy.md",
+    "studio/campanhas/2026-12-21-caravana/03-copy.md",
+    "functions/src/api/ingressos.ts",
+    "functions/src/api/webhook.ts (1-110)",
+    "functions/src/api/saas.ts",
+    "functions/src/api/plataforma.ts (85-114)",
+    "functions/src/dominio/processamento.ts (1-260)",
+    "functions/src/dominio/split.ts",
+    "functions/src/config.ts (busca)",
+    "web/src/modulos/publico/PaginaPedido.tsx",
+    "web/src/modulos/publico/PaginaEvento.tsx (90-304)",
+    "web/src/modulos/publico/CheckoutIngresso.tsx (280-599)",
+    "web/src/modulos/portaria/Portaria.tsx",
+    "web/src/modulos/portaria/Leitor.tsx (1-60)",
+    "web/src/modulos/admin/PortariaEquipe.tsx",
+    "web/src/modulos/admin/Publicar.tsx (105-294)",
+    "web/src/modulos/inicio/VerificacaoVideo.tsx (1-175)",
+    "web/src/modulos/inicio/Cadastro.tsx (1090-1177)",
+    "web/src/landing/Landing.tsx",
+    "web/src/App.tsx (busca: rota /cadastro)"
+  ],
+  "notas": {
+    "promessa": 9.2,
+    "clareza": 8.8,
+    "fidelidade": 9.4,
+    "cta": 9.3
+  },
+  "justificativa": {
+    "promessa": {
+      "natureza": "hipotese",
+      "texto": "A promessa (a diretoria também curte a festa) é desejável, cabe numa frase e se apoia em duas coisas que o produto faz: o pagamento é conferido sem ninguém (webhook.ts:72-98, processamento.ts:87) e a leitura do QR pode ficar com alguém convidado só para a portaria (PortariaEquipe.tsx:59-61).",
+      "por_que_nao_e_10": "Quem cumpre a última parte é a escala, não o sistema: alguém ainda fica na entrada, e se for um diretor ele perde parte da festa. A batida 4 admite isso, mas sem dizer onde a pessoa é escalada. Texto que levaria a 9,5: 'Quem você escalar pra porta lê o QR do ingresso.'",
+      "metrica_que_confirma": "retenção média (>= 50%) e cadastros de torcida em 7 dias"
+    },
+    "clareza": {
+      "natureza": "execucao",
+      "texto": "Uma ideia por frase, sem jargão, na ordem em que a noite acontece. Gancho, objeção, virada e CTA se entendem sozinhos no mudo.",
+      "por_que_nao_e_10": "Nenhuma frase diz quem faz o trabalho: 'Agora o Pix se confirma sozinho' parece novidade do Pix, e a marca só aparece no fechamento. 'Quem você escalar' não diz para onde. Texto que levaria a 9,5: 'O sistema confere o Pix e libera o ingresso.' e 'Quem você escalar pra porta lê o QR do ingresso.' (total de 70 palavras)."
+    },
+    "fidelidade": {
+      "natureza": "execucao",
+      "texto": "Todas as frases da voz, da tela e do post foram conferidas no código e nenhuma é falsa. Sem 'sócio', sem 'lucro', sem preço, sem clube real e sem dizer que a portaria funciona sem internet. O post acerta os pontos difíceis: capacidade opcional, taxa que ajuda a cobrir as tarifas, evento de subsede e conta ativa, vídeo com duas testemunhas, até 1 dia útil.",
+      "por_que_nao_e_10": "'O Pix se confirma sozinho' credita ao Pix o que o sistema faz: no Pix direto na chave da torcida, que é o jeito de hoje da diretoria, nada se confirma sozinho. Texto exato: 'O sistema confere o Pix e libera o ingresso.'"
+    },
+    "cta": {
+      "natureza": "hipotese",
+      "texto": "Um passo, com o lugar do toque na voz e na tela, garantia verdadeira (a cobrança nasce ao publicar, saas.ts:271-302) e caminho que existe (/cadastro, App.tsx:198). O post conta com franqueza o que vem depois do cadastro.",
+      "por_que_nao_e_10": "'Antes da próxima festa' é um bom prazo, mas entre o cadastro e a primeira venda há vídeo na sede, análise, conta na Pagar.me e publicação; quem tem festa nesta semana pode não chegar a tempo. E 'quando estiver no ar' não diz o que estará no ar. Opção com o mesmo número de palavras: 'Só paga com a torcida no ar.' A fórmula atual já foi aprovada pelo dono em duas peças, então a troca é decisão dele.",
+      "metrica_que_confirma": "cliques no link da bio (>= 1% do alcance) e cadastros de torcida em 7 dias"
+    }
+  },
+  "pontos_fortes": [
+    "O gancho aponta exatamente o trabalho que o produto elimina (conferir comprovante), e não a presença na porta, que continua existindo.",
+    "'Cada ingresso entra uma vez só' é a forma correta: não promete que print é barrado (ingressos.ts:480-508).",
+    "'Quem você escalar' mantém gente da torcida na porta e corresponde ao convite de porteiro do painel.",
+    "O post explica subsede, taxa, verificação e modo demonstração sem esconder etapa nem citar preço.",
+    "A condição de gravação sobre o cartão 'Sócio' está certa: ele aparece mesmo com o módulo desligado (PaginaEvento.tsx:217-222), e o quadro 'Comprar ingresso' respeita o módulo (CheckoutIngresso.tsx:121)."
+  ],
+  "problemas": [
+    {
+      "descricao": "A batida 3 não diz quem confirma o pagamento. No mudo, 'Agora o Pix se confirma sozinho' parece uma mudança do Pix, e nenhuma outra frase da peça informa que existe um sistema.",
+      "gravidade": "media",
+      "criterio": "clareza",
+      "evidencia": "03-copy.md, batida 3; o servidor consulta a Pagar.me e confere o valor antes de emitir (webhook.ts:78-98, processamento.ts:87)",
+      "correcao": "Voz e tela: 'O sistema confere o Pix e libera o ingresso.' (9 palavras, destaque em 'sistema'). Retoma o 'conferindo' do gancho e diz quem passa a conferir."
+    },
+    {
+      "descricao": "'Quem você escalar' não diz para onde a pessoa é escalada; sozinha no mudo, a frase fica solta.",
+      "gravidade": "baixa",
+      "criterio": "clareza",
+      "evidencia": "03-copy.md, batida 4; PortariaEquipe.tsx:46-61",
+      "correcao": "'Quem você escalar pra porta lê o QR do ingresso. Cada ingresso entra uma vez só.' (16 palavras). Com a batida 3 corrigida, o total vai a 70."
+    },
+    {
+      "descricao": "O parágrafo do dinheiro no post junta taxa, tarifas, subsede e conta ativa em quatro frases longas; é verdadeiro, mas pesado para quem não é da tesouraria.",
+      "gravidade": "baixa",
+      "criterio": "clareza",
+      "evidencia": "03-copy.md, linhas 56-59; split.ts:24-49",
+      "correcao": "'O dinheiro cai direto na conta da torcida, e a Somos não fica com porcentagem das vendas. A taxa de serviço de 10% é paga por quem compra, aparece antes de pagar e fica com a torcida: ajuda a cobrir as tarifas, e o que sobra vira caixa. Festa de subsede? O valor do ingresso cai na conta dela, com as tarifas descontadas, e a taxa fica com a torcida. Para vender, a subsede precisa estar com a conta ativa.'"
+    },
+    {
+      "descricao": "'Você só paga quando estiver no ar' deixa sem sujeito o que estará no ar.",
+      "gravidade": "cosmetica",
+      "criterio": "cta",
+      "evidencia": "03-copy.md, batida 6; saas.ts:12 e 271-313",
+      "correcao": "Opção, se o dono quiser mexer na fórmula aprovada: 'Só paga com a torcida no ar.' (7 palavras, mesma contagem)."
+    },
+    {
+      "descricao": "As condições de gravação não citam os avisos de ambiente: em modo demonstração a tela do Pix mostra 'Demonstração' e 'Este QR Code não é real', e em ambiente de teste o pagamento mostra 'Ambiente de teste'.",
+      "gravidade": "baixa",
+      "criterio": "fidelidade",
+      "evidencia": "PaginaPedido.tsx:221-233; CheckoutIngresso.tsx:566-568",
+      "correcao": "Acrescentar às condições: 'Nenhum quadro mostra a faixa Demonstração, o botão Simular pagamento do Pix nem o texto Ambiente de teste; não abrir Entrar na compra (a janela cita sócios).'"
+    }
+  ],
+  "escolhas": {
+    "gancho": {
+      "ordem": ["A", "B", "C"],
+      "motivo": "A aponta o que o produto elimina (conferir comprovante) numa festa que ainda dá para mudar. B também é fiel, mas acusa e fala do passado de quem talvez não tenha vivido isso. C é a mais arriscada: alguém continua na porta com a Somos, então a peça não resolveria a própria pergunta."
+    },
+    "virada": {
+      "ordem": ["A", "B", "C"],
+      "motivo": "A responde ao gancho com o ganho, em 6 palavras. B é a mais literal e verdadeira para o ingresso vendido pela Somos, mas repete o gancho e leva o total a 71. C é verdadeira, mas repete a batida 3; a primeira metade dela rende mais na própria batida 3."
+    },
+    "dinheiro": {
+      "escolha": "so_no_post",
+      "motivo": "É verdade, mas não responde a esta objeção, leva a voz a 76 palavras (limite de 72) e, em evento de subsede, o valor do ingresso cai na conta dela, ressalva que só cabe no post."
+    },
+    "versao_sugerida": {
+      "palavras": 70,
+      "batidas": [
+        "Quem da sua diretoria vai perder a festa da torcida conferindo comprovante?",
+        "Lista no grupo só funciona até a porta abrir.",
+        "O sistema confere o Pix e libera o ingresso.",
+        "Quem você escalar pra porta lê o QR do ingresso. Cada ingresso entra uma vez só.",
+        "Sua diretoria também curte a festa.",
+        "Cadastre sua torcida no link da bio antes da próxima festa. Você só paga quando estiver no ar."
+      ]
+    }
+  },
+  "riscos": [
+    "A leitura na portaria depende de internet (Portaria.tsx:478-485). A copy não diz o contrário; se perguntarem nos comentários, responder que o QR aparece no celular do torcedor mesmo sem internet, mas o leitor precisa de rede.",
+    "'Sistema' também é gíria de arquibancada para polícia ou Estado; o risco já foi aceito em Sócio em dia, e o contexto do Pix resolve.",
+    "Diretoria com festa em poucos dias pode se cadastrar esperando vender já; o post explica as etapas, a voz não.",
+    "O Pix costuma confirmar em segundos, mas o aviso da Pagar.me pode atrasar; não trocar a frase por 'na hora' ou 'em segundos' na voz."
+  ],
+  "argumento_contra": "O argumento mais forte contra aprovar: quem vê no mudo pode chegar ao fim sem saber que se trata de um sistema, porque nenhuma frase o cita e a marca só aparece no fechamento. Se a imagem da batida 3 não mostrar a compra com clareza, o problema médio vira alto e a copy deveria voltar antes de seguir.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

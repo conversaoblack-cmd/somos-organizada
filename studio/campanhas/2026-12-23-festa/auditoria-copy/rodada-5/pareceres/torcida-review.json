@@ -1,0 +1,126 @@
+{
+  "avaliador": "torcida-review",
+  "veredito": "APROVA",
+  "evidencias_usadas": [
+    "campanhas/2026-12-23-festa/auditoria-copy/rodada-5/pacote.md",
+    "auditoria/rubrica-copy.md",
+    "auditoria/rubrica.md",
+    "campanhas/2026-12-23-festa/01-briefing.md",
+    "campanhas/2026-12-23-festa/03-copy.md",
+    "campanhas/2026-12-23-festa/contagem.txt",
+    "marca/marca.md",
+    "conhecimento/publico.md",
+    "conhecimento/verdade-do-produto.md",
+    "docs/jurisprudencia-do-dono.md",
+    "campanhas/2026-12-20-socios/03-copy.md",
+    "campanhas/2026-12-21-socio-em-dia/03-copy.md",
+    "campanhas/2026-12-21-caravana/03-copy.md",
+    "../web/src/modulos/publico/PaginaPedido.tsx",
+    "../web/src/modulos/admin/PortariaEquipe.tsx",
+    "../web/src/modulos/portaria/Portaria.tsx (linhas 285-394 e busca)",
+    "../web/src/landing/Landing.tsx (busca)",
+    "../functions/src/api/ingressos.ts (linhas 150-510)",
+    "../functions/src/dominio/processamento.ts (linhas 1-180)",
+    "../functions/src/dominio/split.ts",
+    "../functions/src/api/saas.ts (linhas 265-314 e busca)",
+    "../web/src (busca por festa/churrasco/feijoada: tours.ts:34, Eventos.tsx:233)"
+  ],
+  "notas": {
+    "objetivo": 9.2,
+    "linguagem": 9.1,
+    "fidelidade": 9.5
+  },
+  "justificativa": {
+    "objetivo": {
+      "natureza": "hipotese",
+      "texto": "Fala com a diretoria sobre uma perda que ela reconhece (trabalhar na porta da própria festa), dá razão ao jeito de hoje antes de mostrar onde ele quebra e mantém a diretoria no comando ('quem você escalar'). Não trata a torcida como bagunça nem insinua desvio.",
+      "por_que_nao_e_10": "A virada é a recompensa da história e chega fraca: 'Sua diretoria também curte a festa.' não diz o que mudou nem dá à diretoria o crédito pela festa. Sobe para 9,5 com 'Sua diretoria curte a festa que organizou.' (70 palavras no total).",
+      "metrica_que_confirma": "Cliques no link da bio (meta de 1% do alcance) e cadastros de torcida em 7 dias; a retenção no trecho da virada mostra se a recompensa segura."
+    },
+    "linguagem": {
+      "natureza": "execucao",
+      "texto": "Vocabulário de quem organiza: diretoria, lista no grupo, comprovante, porta, escalar. Sem startup, sem banco, sem caricatura e fácil de falar.",
+      "por_que_nao_e_10": "'Sua diretoria também curte a festa.' soa a frase de anúncio e, isolada, pode ser lida como descrição de hoje. Fora 'torcida' e 'diretoria', a voz serviria para a festa de qualquer associação. Sobe para 9,5 com 'Sua diretoria curte a festa que organizou.'"
+    },
+    "fidelidade": {
+      "natureza": "execucao",
+      "texto": "Conferi as frases no código: o Pix pago confirma o pedido e emite o ingresso com QR na mesma transação (processamento.ts:81-153); a diretoria convida quem fica na portaria (PortariaEquipe.tsx); o segundo uso volta como 'Já utilizado' (ingressos.ts:480-509); a cobrança da plataforma começa ao publicar (saas.ts:271-302). Sem clube real, preço de plano, 'lucro' ou a palavra 'sócio' na voz, na tela ou no post.",
+      "por_que_nao_e_10": "A voz resume a entrada a ler o QR, e a tela 'Liberado' também pede 'Confira o documento com foto' (Portaria.tsx:370). O post já explica isso, então não é informação falsa."
+    }
+  },
+  "escolhas": {
+    "gancho": {
+      "ordem": ["A", "B", "C"],
+      "motivos": {
+        "A": "Fala da próxima festa, que ainda dá para mudar, e mostra a cena sem acusar ninguém.",
+        "B": "O 'você' é forte, mas afirma algo que pode não ter acontecido e soa a cobrança para quem se sacrificou pela torcida.",
+        "C": "A solução ainda tem alguém na porta lendo o QR, então a batida 4 desmente a pergunta; também perde o comprovante, que é a dor que o produto resolve."
+      }
+    },
+    "virada": {
+      "ordem": ["A", "B", "C"],
+      "motivos": {
+        "A": "Termina no ganho da diretoria; melhora com 'que organizou' no lugar de 'também'.",
+        "B": "É a mais literal e defensável, mas repete o gancho no negativo e fecha na dor (71 palavras no total).",
+        "C": "Repete a batida 3 e a virada da Sócio em dia ('Quem cobra é o sistema'), usa 'sistema', que na arquibancada também é gíria para polícia, e leva o total a 73 palavras."
+      }
+    },
+    "dinheiro": {
+      "escolha": "só no post",
+      "motivo": "Não responde a esta objeção, corta a história entre a porta e a festa e leva a voz a 76 palavras, acima do limite."
+    },
+    "reescrita": {
+      "batida": 5,
+      "narracao": "Sua diretoria curte a festa que organizou.",
+      "tela": "Sua diretoria **curte** a festa que organizou.",
+      "palavras": 7,
+      "total_da_peca": 70,
+      "motivo": "Responde ao gancho com o sinal trocado, se entende sozinha e põe a diretoria como autora da festa."
+    }
+  },
+  "pontos_fortes": [
+    "A diretoria é protagonista: perde a festa por trabalhar pela torcida, não por incompetência.",
+    "'Lista no grupo só funciona até a porta abrir' é o jeito real de hoje, sem culpado.",
+    "'Quem você escalar' é fala de futebol e mantém gente da torcida na porta, sem prometer porta sem ninguém.",
+    "Nada de violência, rival, pirotecnia, bebida, clube real ou estereótipo."
+  ],
+  "problemas": [
+    {
+      "descricao": "A virada é genérica e, isolada no mudo, pode ser lida como descrição de hoje ('a diretoria também curte'), sem mostrar que algo mudou.",
+      "gravidade": "media",
+      "criterio": "linguagem",
+      "evidencia": "03-copy.md, batida 5",
+      "correcao": "Voz e tela: 'Sua diretoria curte a festa que organizou.' (7 palavras; total 70; destaque em 'curte')."
+    },
+    {
+      "descricao": "Falta uma festa com cara de torcida. Na arquibancada, 'festa da torcida' também é o espetáculo do estádio (bandeirão, mosaico), e a voz só desfaz a dúvida em 'comprovante'.",
+      "gravidade": "baixa",
+      "criterio": "linguagem",
+      "evidencia": "03-copy.md, batida 1 e segundo parágrafo do post",
+      "correcao": "Voz igual. No post, abrir o segundo parágrafo com: 'Aniversário da torcida, feijoada, festa de fim de ano: lista no grupo só funciona até a porta abrir.' Na imagem do gancho, a porta do salão ou da sede, nunca a arquibancada."
+    },
+    {
+      "descricao": "Parentesco com a série: o gancho repete o molde 'Quem da sua diretoria vai…' da Sócio em dia, e a batida 2 é quase a da Caravana guardada ('Lista no grupo… Funciona… até a porta do ônibus').",
+      "gravidade": "baixa",
+      "criterio": "objetivo",
+      "evidencia": "2026-12-21-socio-em-dia/03-copy.md, batida 1; 2026-12-21-caravana/03-copy.md, batida 2",
+      "correcao": "Manter as duas frases aqui, porque a dor é outra. Quando a Caravana voltar, trocar a batida 2 dela por: 'Na porta do ônibus, a lista do grupo não diz quem pagou.'"
+    },
+    {
+      "descricao": "O trecho da subsede no post lê como contrato e esfria um texto que fala de festa.",
+      "gravidade": "cosmetica",
+      "criterio": "linguagem",
+      "evidencia": "03-copy.md, texto do post, parágrafo do dinheiro",
+      "correcao": "'Festa de subsede: o valor do ingresso cai na conta dela, já com as tarifas descontadas, e a taxa vai inteira para a torcida. A venda abre quando a conta da subsede estiver ativa.'"
+    }
+  ],
+  "riscos": [
+    "Quem é escalado para a portaria também perde parte da festa; um comentário pode apontar isso. Resposta honesta: a pessoa só lê o QR e confere o documento, e dá para revezar convidando mais de uma.",
+    "O comentário fixado pode atrair nome de torcida real e provocação a rival: precisa de moderação.",
+    "Quem tem festa em poucos dias pode não ficar pronto a tempo: há aprovação do cadastro (normalmente até 1 dia útil) e a conta de recebimento na Pagar.me.",
+    "Se houver pessoas filmadas na festa, falta autorização de imagem (a definir com o dono)."
+  ],
+  "argumento_contra_o_veredito": "A peça tira o comprovante da porta, mas não tira a pessoa: alguém da torcida continua na entrada lendo QR e conferindo documento. Em torcida pequena esse alguém é da própria diretoria, e aí a virada não se cumpre para ele. Uma diretoria experiente pode achar que o vídeo só trocou quem perde a festa.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}
