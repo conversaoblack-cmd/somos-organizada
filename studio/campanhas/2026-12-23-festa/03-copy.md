@@ -1,4 +1,4 @@
-# Copy · Festa (2026-12-23) · v6 · na mesa de copy (rodada 6)
+# Copy · Festa (2026-12-23) · v7 · na mesa de copy (rodada 7)
 
 Objeção: **"A festa a gente vende no Pix e na lista do grupo, e funciona."** Briefing em `01-briefing.md`.
 
@@ -19,9 +19,9 @@ Frase de tela = a frase inteira, numa entrada só, com **UM** destaque. `·` sep
 | # | Batida | O que derruba | Narração (texto exato da voz) | Frase de tela (**destaque**) | Prova no produto |
 |---|---|---|---|---|---|
 | 1 | Gancho (perda + a cena) | "isso não é comigo" | Sua diretoria perde a festa da torcida conferindo comprovante. | Sua diretoria **perde** a festa da torcida conferindo comprovante. | (o jeito de hoje; sem produto) |
-| 2 | Objeção nomeada | "o meu jeito funciona" | Lista no grupo só funciona até a porta abrir. | Lista no grupo só funciona até a porta **abrir**. | (o jeito de hoje) |
-| 3 | Prova 1: a venda | "eu já vendo no Pix" | Agora o sistema confere o Pix e libera o ingresso. | Agora o **sistema** confere o Pix e libera o ingresso. | "Pagamento confirmado!" e o ingresso com QR (`PaginaPedido.tsx:71,335`, `webhook.ts:78-98`, `processamento.ts:87-152`) |
-| 4 | Prova 2: a porta | "e quem fica na porta?" / "e o ingresso repassado?" | Quem você escalar pra porta lê o QR do ingresso. Cada ingresso entra uma vez só. | Quem você **escalar** pra porta lê o QR do ingresso. · Cada ingresso entra **uma vez só**. | A diretoria convida quem fica na portaria; a pessoa só vê o leitor, no celular dela: "Liberado", depois "Já utilizado" (`PortariaEquipe.tsx:59-60`, `Portaria.tsx`) |
+| 2 | Objeção nomeada | "o meu jeito funciona" | Lista no grupo não prova quem pagou. | Lista no grupo não **prova** quem pagou. | (o jeito de hoje) |
+| 3 | Prova 1: a venda | "eu já vendo no Pix" | Agora o sistema vende o ingresso e confere o Pix. | Agora o **sistema** vende o ingresso e confere o Pix. | A compra na página da torcida gera o Pix; o sistema confirma e o ingresso sai com QR (`ingressos.ts:270-276`, `webhook.ts:78-98`, `processamento.ts:87-152`, `PaginaPedido.tsx:71,335`) |
+| 4 | Prova 2: a porta | "e quem fica na porta?" / "e o ingresso repassado?" | Você escala quem lê o QR do ingresso na porta. Cada ingresso entra uma vez só. | Você **escala** quem lê o QR do ingresso na porta. · Cada ingresso entra **uma vez só**. | A diretoria convida quem fica na portaria; a pessoa só vê o leitor, no celular dela: "Liberado", depois "Já utilizado" (`PortariaEquipe.tsx:59-60`, `Portaria.tsx`) |
 | 5 | Virada (responde ao gancho) | — | Sua diretoria curte a festa sem conferir comprovante. | Sua diretoria **curte** a festa sem conferir comprovante. | Batidas 3 e 4 |
 | 6 | CTA com prazo e garantia | "depois eu vejo" / "e se não der certo?" | Cadastre sua torcida no link da bio antes da próxima festa. Você só paga quando estiver no ar. | Cadastre sua **torcida** no link da bio antes da próxima festa. · Você só paga quando estiver **no ar**. | `saas.ts` |
 
@@ -31,9 +31,11 @@ Contagem por script em `contagem.txt`.
 
 - **Gancho afirmado, no presente:** "sua diretoria" escolhe o público nas duas primeiras palavras e a perda vem na terceira. Não depende de
   interrogação, não acusa uma pessoa e não repete a abertura da Sócio em dia ("Quem da sua diretoria vai cobrar?").
-- **"Lista no grupo só funciona até a porta abrir":** nomeia o jeito de hoje e onde ele quebra, sem culpado e sem falar mal do Pix.
+- **"Lista no grupo não prova quem pagou":** nomeia o jeito de hoje e o motivo de existir comprovante na porta, sem culpado e sem falar
+  mal do Pix.
+- **"O sistema vende o ingresso e confere o Pix":** deixa claro que a compra acontece no sistema; ele não confere o Pix do tesoureiro.
 - **O verbo "conferir" costura a peça:** a diretoria confere (gancho) → o sistema confere (prova) → ninguém da diretoria confere (virada).
-- **"Quem você escalar pra porta":** a porta continua com gente da torcida, escolhida pela diretoria.
+- **"Você escala quem lê o QR":** a porta continua com gente da torcida, escolhida pela diretoria.
 - **Virada:** a frase do gancho com o sinal trocado (perde → curte; conferindo → sem conferir). Promete o que as provas mostram: some o
   comprovante, não a pessoa na porta.
 - **O dinheiro fica no post:** não derruba esta objeção e cortava a história entre a porta e a festa.
@@ -47,11 +49,11 @@ Dinheiro na conta da torcida, capacidade e "Esgotado", ingresso no nome, cartão
 
 > Sua diretoria perde a festa da torcida conferindo comprovante.
 >
-> Aniversário da torcida, feijoada, festa de fim de ano: lista no grupo só funciona até a porta abrir. Com a Somos Organizada, o torcedor compra pelo celular, no Pix ou no cartão, e
+> Aniversário da torcida, feijoada, festa de pré-temporada: lista no grupo não prova quem pagou. Com a Somos Organizada, o torcedor compra pelo celular, no Pix ou no cartão, e
 > recebe o ingresso assim que o pagamento é confirmado, no nome de quem vai e com QR Code. Você define a capacidade e, quando lota, a
 > venda fecha.
 >
-> Na entrada, quem você escalar para a portaria lê o QR Code com a câmera do celular e confere o nome no documento. Cada ingresso entra uma
+> Na entrada, quem você convidar por e-mail para a portaria lê o QR Code com a câmera do celular e confere o nome no documento. Cada ingresso entra uma
 > vez só.
 >
 > O dinheiro cai direto na conta da torcida, e a Somos não fica com porcentagem das vendas. A taxa de serviço de 10% é paga por quem
@@ -67,7 +69,7 @@ Dinheiro na conta da torcida, capacidade e "Esgotado", ingresso no nome, cartão
 >
 > Telas reais do sistema com dados fictícios.
 
-Comentário fixado: "Na festa da sua torcida, a entrada hoje é na lista, no comprovante ou no QR? 👇"
+Comentário fixado: "Na festa da sua torcida, a entrada hoje é na lista, no comprovante ou no QR? Conta aqui 👇"
 
 ## Condições para a gravação
 
