@@ -91,11 +91,11 @@ const misturaCor = (a: string, b: string, t: number) => {
   const c = (h: string, i: number) => parseInt(h.slice(1 + 2 * i, 3 + 2 * i), 16);
   return `rgb(${[0, 1, 2].map((i) => Math.round(c(a, i) + (c(b, i) - c(a, i)) * t)).join(',')})`;
 };
-const PalavraCena: React.FC<{p: Palavra; f: number; grandePx: number; fantasma: number}> = ({p, f, grandePx, fantasma}) => {
+const PalavraCena: React.FC<{p: Palavra; f: number; grandePx: number; fantasma: number; abertura: boolean}> = ({p, f, grandePx, fantasma, abertura}) => {
   // a 1ª palavra da peça já acesa no quadro 0 (a capa do Reels não pode abrir só com fantasma; mesa r4)
   const k = p.de <= 6 ? 1 : interpolate(f, [p.de, p.de + (p.estilo === 'normal' ? CHEGA : CHEGA_DESTAQUE)], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   const grande = p.estilo !== 'normal';
-  const base = !grande || fantasma >= FANTASMA_ABERTURA * 0.99 ? fantasma : (fantasma / FANTASMA) * interpolate(f, [p.de - 12, p.de], [FANTASMA_DESTAQUE, FANTASMA], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const base = !grande || abertura ? fantasma : (fantasma / FANTASMA) * interpolate(f, [p.de - 12, p.de], [FANTASMA_DESTAQUE, FANTASMA], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   const cor = p.estilo === 'azul' ? COR.azul : p.estilo === 'amarelo' ? COR.amarelo : p.estilo === 'caixa' ? COR.sobreAmarelo : COR.texto;
   const risco = p.riscaEm !== undefined ? interpolate(f, [p.riscaEm, p.riscaEm + 7], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}) : 0;
   const caixa = p.estilo === 'caixa';
@@ -143,7 +143,7 @@ export const LegendaFrase: React.FC<{frases: FraseMontada[]}> = ({frases}) => {
   const fr = frases.find((x) => f >= x.de - 3 && f < x.ate + SAI);
   if (!fr) return null;
   const sai = interpolate(f, [fr.ate, fr.ate + SAI], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
-  const fantasma = (fr.de <= 6 ? FANTASMA_ABERTURA : FANTASMA) * interpolate(f, [fr.de - 3, fr.de + 2], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const fantasma = (fr.de <= 6 ? FANTASMA_ABERTURA : FANTASMA) * (fr.de <= 6 ? 1 : interpolate(f, [fr.de - 3, fr.de + 2], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}));
   return (
     <div
       style={{
@@ -165,7 +165,7 @@ export const LegendaFrase: React.FC<{frases: FraseMontada[]}> = ({frases}) => {
         return (
           <div key={i} style={{lineHeight: grande ? 1.02 : 1.12, whiteSpace: 'nowrap'}}>
             {linha.map((p, j) => (
-              <PalavraCena key={j} p={p} f={f} grandePx={grandePx} fantasma={fantasma} />
+              <PalavraCena key={j} p={p} f={f} grandePx={grandePx} fantasma={fantasma} abertura={fr.de <= 6} />
             ))}
           </div>
         );
