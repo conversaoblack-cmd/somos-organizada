@@ -193,7 +193,7 @@ const K_PLACA = kDoCorpo(PLACA_PARCEIRA.largura);
  */
 const CARTEIRINHA = (k: number) => e(PONTO.carimbo, 652 + 620 * k, k);
 /** a prova da volta: o nome e o selo ATIVO, grandes, acima da faixa coberta pelos botões do Reels */
-const NO_ATIVO = (k: number) => e({x: 585, y: 1212}, 868, k);
+const NO_ATIVO = (k: number) => e({x: 585, y: 1212}, 886, k);
 const NO_PIX = (k: number) => e(PONTO.qr, 650 + 492 * k, k);
 const NO_AVISO = (k: number) => e(PONTO.botaoPix, 648 + 398 * k, k);
 const NA_COMPRA = (ponto: {x: number; y: number}, k: number) => e({x: 585, y: ponto.y}, 646 + 430 * k, k);
