@@ -107,3 +107,7 @@ duas linhas e janela mais alta (o toque sai da faixa do Reels); LIBERADO fica 1,
 gesto ofensivo fica fora do quadro desde o primeiro quadro (na versão anterior ainda aparecia por ~1 s); a câmera acompanha o celular da mão, inteiro e com a tela acesa; o
 fundo das telas é a própria porta, sem o homem, desfocada; o convite mostra o envio e o aviso reais; no leitor, o QR chega na tela de outro
 celular, torto e fora de foco, e assenta; a festa clareia antes de virar o amarelo da marca.
+
+**Depois da rodada 5 (23/12):** filmagem da festa trocada. Pela porta e no fecho se vê uma bandeira lisa balançando em contraluz; na virada, o público
+está de costas em contraluz e uma mão aberta sobe quando a câmera entra e a música abre. No leitor, o celular de quem chega mostra o print real do ingresso; "Convite enviado" fica
+mais tempo; a tela do celular da mão responde a cada toque; o fundo das telas é a própria porta, desfocada; as telas foram regravadas com a festa em 20 de março.

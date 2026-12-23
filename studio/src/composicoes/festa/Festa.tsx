@@ -18,7 +18,7 @@ const arq = (n: string) => staticFile(`festa/${n}`);
  * Cortes (s) e tempos das palavras: INÍCIO de cada palavra medido na voz já com as pausas (whisper com alinhamento DTW, dois
  * passes que concordam, preso ao começo real da fala). O tempo comum do whisper errava até 0,8 s dentro da frase.
  */
-const T = {fica: 3.1, conferindo: 3.95, sistema: 6.93, copia: 7.73, confere: 8.83, libera: 9.92, folha: 11.3, escala: 11.3, leitor: 12.95, liberado: 13.95, envia: 12.2, enviado: 12.5, umaVez: 14.76, volta: 14.95, jaUsado: 15.78, sai: 17.63, curte: 19.2, fecha: 21.07, cadastre: 21.51, noAr: 24.73} as const;
+const T = {fica: 3.1, conferindo: 3.95, sistema: 6.93, copia: 7.73, confere: 8.83, libera: 9.92, folha: 11.12, escala: 11.12, leitor: 12.95, liberado: 13.95, envia: 11.9, enviado: 12.15, umaVez: 14.76, volta: 14.95, jaUsado: 15.78, sai: 17.63, curte: 19.2, fecha: 21.07, cadastre: 21.51, noAr: 24.73} as const;
 
 const Filme: React.FC<{nome: string; dur: number; de?: number; ate?: number; apagado?: number; /** baixa a luz da própria filmagem, sem véu cinza */ luz?: number; origem?: string}> = ({nome, dur, de = 1, ate = 1.05, apagado = 0, luz = 1, origem = '50% 50%'}) => {
   const f = useCurrentFrame();
@@ -34,7 +34,7 @@ const Filme: React.FC<{nome: string; dur: number; de?: number; ate?: number; apa
 
 /** Sombra só atrás da frase (em cima): a filmagem continua limpa no resto do quadro. */
 const SombraDaFrase: React.FC<{forca?: number; /** cor em r,g,b: sobre a festa, um marrom quente (o azul da marca esverdeava o dourado) */ cor?: string; multiplica?: boolean}> = ({forca = 0.78, cor = '7,10,18', multiplica}) => (
-  <AbsoluteFill style={{mixBlendMode: multiplica ? 'multiply' : undefined, backgroundImage: `linear-gradient(180deg, rgba(${cor},${forca}) 0%, rgba(${cor},${forca * 0.95}) 31%, rgba(${cor},0) 50%)`}} />
+  <AbsoluteFill style={{mixBlendMode: multiplica ? 'multiply' : undefined, backgroundImage: `linear-gradient(180deg, rgba(${cor},${forca}) 0%, rgba(${cor},${forca * 0.95}) 29%, rgba(${cor},0) 46%)`}} />
 );
 
 type P = [texto: string, seg: number, destaque?: 'amarelo' | 'azul'];
@@ -71,7 +71,7 @@ const ESC = JANELA.w / 1074;
 const MARGEM = 48 * ESC;
 /** O resultado bate na tela: abre 3,5% e assenta em ~8 quadros. A recusa balança para os lados, como cabeça que diz não. */
 const BATE = (f: number) => (f < 0 ? 0 : Math.exp(-f / 2.6));
-const NEGA = (f: number) => (f < 0 ? 0 : 9 * Math.exp(-f / 4.5) * Math.sin(f * 1.25));
+const NEGA = (f: number) => (f < 0 ? 0 : 4 * Math.exp(-f / 4.5) * Math.sin(f * 1.25));
 const Tela: React.FC<{src: string; topo: number}> = ({src, topo}) => (
   <Img src={arq(`telas/${src}`)} style={{position: 'absolute', left: -MARGEM, top: -topo * ESC, width: 1170 * ESC}} />
 );
@@ -83,13 +83,14 @@ const Pagina: React.FC<{children: React.ReactNode; dx?: number; dy?: number; som
  * O leitor real da portaria (print) e o QR do ingresso (print do mesmo ingresso) entrando nas cantoneiras a 30 q/s: a gravação da
  * câmera saía a ~7 quadros por segundo (tranco).
  */
-const TOPO_LEITOR = 930;
+const TOPO_LEITOR = 915;
 const QR = {lado: 690, x: 589, y: 1568};
 const Leitor: React.FC<{tela: string; sobe: number; ate: number; /** de que lado o celular entra na mira: 1 = direita */ de?: 1 | -1}> = ({tela, sobe, ate, de = 1}) => {
   const f = useCurrentFrame();
   const p = FIRME(interpolate(f, [sobe, ate], [0, 1], c));
   const lado = QR.lado * ESC;
   const falta = 1 - p;
+  const z = lado / 384; // o QR tem 384 px no print, em (675, 1803)
   // é uma câmera vendo outro celular: ele chega torto, fora de foco, e assenta quase reto (nunca chapado)
   const mao = 1.2 * Math.sin(f * 0.31);
   return (
@@ -97,8 +98,12 @@ const Leitor: React.FC<{tela: string; sobe: number; ate: number; /** de que lado
       <Tela src={tela} topo={TOPO_LEITOR} />
       <div style={{position: 'absolute', inset: 0, backgroundImage: 'radial-gradient(90% 60% at 50% 100%, rgba(216,150,70,0.22), rgba(216,150,70,0.05) 60%, rgba(0,0,0,0) 100%)'}} />
       <div style={{position: 'absolute', left: (QR.x - 48) * ESC - lado / 2, top: (QR.y - TOPO_LEITOR) * ESC - lado / 2, width: lado, height: lado, transform: `perspective(1500px) translate(${de * (falta * 260 + mao)}px, ${falta * 760 + mao}px) rotateX(${5 + 10 * falta}deg) rotateY(${de * (-6 - 14 * falta)}deg) rotate(${de * (1.6 + 9 * falta)}deg)`, filter: `blur(${(0.6 + 7 * falta).toFixed(2)}px) brightness(${0.93 - 0.12 * falta})`}}>
-        <div style={{position: 'absolute', left: -58, right: -58, top: -150, bottom: -190, borderRadius: 74, backgroundColor: '#0D121D', boxShadow: 'inset 0 0 0 7px #05070C, inset 0 0 0 9px rgba(232,190,130,0.35), 0 30px 80px rgba(0,0,0,0.8)'}} />
-        <Img src={arq('telas/qr-ingresso.png')} style={{position: 'absolute', inset: 0, width: '100%', height: '100%', borderRadius: 28}} />
+        {/* o celular de quem chega: o print real do ingresso, no tamanho em que a câmera o vê (o QR do print cai em cima deste quadrado) */}
+        <div style={{position: 'absolute', left: -675 * z - 16, top: -470 * z, width: 1170 * z + 32, height: 1120 * z, borderRadius: 96, backgroundColor: '#05070C', boxShadow: 'inset -3px 0 0 rgba(236,186,112,0.75), inset -12px 0 14px rgba(236,186,112,0.18), 0 30px 80px rgba(0,0,0,0.8)'}}>
+          <div style={{position: 'absolute', left: 16, right: 16, top: 16, bottom: 16, borderRadius: 80, overflow: 'hidden'}}>
+            <Img src={arq('telas/pix-confirmado.png')} style={{position: 'absolute', left: 0, top: -1333 * z - 16, width: 1170 * z}} />
+          </div>
+        </div>
         <div style={{position: 'absolute', inset: 0, borderRadius: 28, backgroundImage: 'linear-gradient(115deg, rgba(255,236,205,0) 35%, rgba(255,214,150,0.20) 100%)', mixBlendMode: 'multiply'}} />
       </div>
       {/* a mira e o texto do leitor ficam por cima da câmera, como no produto */}
@@ -145,8 +150,8 @@ const Produto: React.FC = () => {
   const sobeVerde = passa(volta, 9);
   const convidado = passa(enviado, 6);
   const PIX = 735; // acaba antes do QR do Pix; o aviso flutua embaixo, solto, como no produto
-  const h = PIX + 27 * pago + 34 * desce + 179 * folha;
-  const H_LEITOR = 1110;
+  const h = PIX - 4 * pago + 65 * desce + 179 * folha - 290 * convidado; // fecha logo abaixo de "E-mail enviado", sem cortar o botão
+  const H_LEITOR = 1165;
   const bate = BATE(f - liberado) + BATE(f - jaUsado);
   const nega = NEGA(f - jaUsado);
   // um avanço só, contínuo, do Pix à recusa (nada de janela flutuando)
@@ -181,7 +186,7 @@ const Produto: React.FC = () => {
           )}
           {pago > 0 && (
             <Pagina dy={(1 - pago) * h} sombra>
-              <Tela src="pix-confirmado.png" topo={262 + desce * 1068} />
+              <div style={{position: 'absolute', inset: 0, transform: `scale(${0.955 + 0.045 * desce})`, transformOrigin: '50% 0'}}><Tela src="pix-confirmado.png" topo={262 + desce * 1068} /></div>
             </Pagina>
           )}
           {folha > 0 && (
@@ -236,15 +241,22 @@ const PortaViraMarca: React.FC = () => {
   const q = Math.min(1, p / 0.86);
   return (
     <div style={{position: 'absolute', left: m(0, QUADRADO.x), top: m(0, QUADRADO.y), width: m(1080, lado), height: Math.max(m(1080, lado), 1920 + (lado - 1920) * q), borderRadius: p < 0.3 ? 200 * p : 60 + (lado * (4 / 18) - 60) * ((p - 0.3) / 0.7), overflow: 'hidden'}}>
-      <AbsoluteFill style={{filter: `brightness(${interpolate(p, [0.25, 0.6], [1, 2.6], c)})`}}>
+      <AbsoluteFill style={{filter: `brightness(${interpolate(p, [0.2, 0.5], [1, 1.7], c)})`}}>
       <Freeze frame={0}>
         <OffthreadVideo muted src={arq('filmagem/travessia.mp4')} trimBefore={103} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
       </Freeze>
       </AbsoluteFill>
-      <AbsoluteFill style={{opacity: interpolate(p, [0, 0.4], [1, 0], c)}}><SombraDaFrase forca={0.76} cor="60,28,10" multiplica /></AbsoluteFill>
-      <AbsoluteFill style={{backgroundColor: COR.amarelo, opacity: interpolate(p, [0.55, 0.8], [0, 1], c)}} />
+      <AbsoluteFill style={{opacity: interpolate(p, [0, 0.4], [1, 0], c)}}><SombraDaFrase forca={0.68} cor="60,28,10" multiplica /></AbsoluteFill>
+      <AbsoluteFill style={{backgroundColor: COR.amarelo, opacity: interpolate(p, [0.4, 0.7], [0, 1], c)}} />
     </div>
   );
+};
+
+/** a tela do celular acende um pouco a cada toque e na vibração (os mesmos tempos dos sons); a luz fica nela e nos dedos */
+const LuzDaTela: React.FC = () => {
+  const f = useCurrentFrame();
+  const luz = [4.2, 4.62, 5.75, 6.3].reduce((m, t) => {const d = f - s(t - T.conferindo); return Math.max(m, d < 0 ? 0 : Math.exp(-d / 6));}, 0);
+  return <AbsoluteFill style={{opacity: 0.55 * luz, mixBlendMode: 'soft-light', backgroundImage: 'radial-gradient(330px 170px at 740px 960px, rgba(255,240,214,1), rgba(255,226,180,0.5) 45%, rgba(255,214,150,0) 100%)'}} />;
 };
 
 const Fecho: React.FC = () => {
@@ -254,8 +266,7 @@ const Fecho: React.FC = () => {
   const logo = interpolate(f, [11, 16], [0, 1], {...c, easing: ENTRADA});
   return (
     <>
-      {/* o refletor do clipe acende e apaga: a luz é compensada para o fundo ficar igual do começo ao fim (medido por quadro) */}
-      <Filme nome="show-fundo" dur={218} luz={interpolate(f, [0, 32, 40, 74, 122, 146, 152, 205], [0.5, 0.52, 0.29, 0.29, 0.47, 0.41, 0.72, 0.68], c)} />
+      <Filme nome="show-fundo" dur={218} luz={0.4} />
       <AbsoluteFill style={{backgroundImage: 'linear-gradient(180deg, rgba(7,10,18,0.55) 0%, rgba(7,10,18,0.5) 50%, rgba(7,10,18,0) 70%)'}} />
       <PortaViraMarca />
       <div style={{position: 'absolute', left: 0, right: 0, top: 250, display: 'flex', justifyContent: 'center', opacity: logo}}>
@@ -288,6 +299,7 @@ export const Festa: React.FC = () => (
     </Bloco>
     <Bloco de={T.conferindo} ate={T.sistema}>
       <Filme nome="mao-grade" dur={s(T.sistema - T.conferindo)} de={1} ate={1.07} origem="50% 45%" />
+      <LuzDaTela />
       <SombraDaFrase forca={0.85} cor="60,28,10" multiplica />
     </Bloco>
     <Bloco de={0} ate={T.fica}>
@@ -310,7 +322,7 @@ export const Festa: React.FC = () => (
     {/* a virada: a mesma porta do gancho, agora sem ninguém preso nela; a câmera atravessa e a festa abre */}
     <Bloco de={T.sai} ate={T.fecha}><Virada /></Bloco>
     <Bloco de={T.sai} ate={T.fecha}>
-      <SombraDaFrase forca={0.76} cor="60,28,10" multiplica />
+      <SombraDaFrase forca={0.68} cor="60,28,10" multiplica />
       <Frase inicio={T.sai} repouso={0.62} linhas={[[['Sua', 17.68], ['diretoria', 17.89]], [['sai', 18.43, 'amarelo'], ['da', 18.57, 'amarelo'], ['porta', 18.87, 'amarelo']], [['e', 19.2], ['curte', 19.37], ['a', 19.58], ['festa.', 19.81]]]} />
     </Bloco>
     <Bloco de={T.fecha} ate={DURACAO_FESTA / 30}><Fecho /></Bloco>

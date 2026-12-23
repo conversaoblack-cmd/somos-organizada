@@ -15,7 +15,8 @@ MODO,HOMEM,SHOW,saida=sys.argv[1:5];n=int(sys.argv[5]) if len(sys.argv)>5 else 1
 VIDEO=saida.endswith('.mp4')
 W,H=1080,1920;L=1080;Y0=440                       # a tomada (1080×1080) começa em y=440: a frase fica livre em cima
 COSTAS=56                                         # depois disso ele vira o rosto: estes quadros cobrem a cena toda
-SHOW_DE=1.87
+SHOW_DE=124                                       # 1º quadro usado do show: a mão aberta sobe quando a câmera entra. Antes dele (100 a 118) há um dedo erguido ao lado da cabeça: não usar
+XMAX=905                                          # à direita disso há uma mão de dedo erguido: nunca entra no quadro
 QUENTE=np.array([1.12,.80,.44],np.float32);LUM=np.array([.2126,.7152,.0722],np.float32)
 FUNDO=np.array([7,10,18],np.float32)/255
 def le(p,t,n,w,h,vf):
@@ -31,7 +32,7 @@ def esquenta(b,mistura=.96):
 def contraste(b): b=np.clip((b-.05)/.95,0,1);return b*.55+.45*(b*b*(3-2*b))       # a festa perto da câmera perde o véu
 def grava(): return subprocess.Popen(['ffmpeg','-nostdin','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r','30','-i','-','-an','-c:v','libx264','-crf','15','-preset','fast','-pix_fmt','yuv420p','-movflags','+faststart','-g','15',saida],stdin=subprocess.PIPE)
 if MODO=='grade':
-    C=le(HOMEM,0,n,1920,1080,'null');S=le(SHOW,.3,n,608,1080,'crop=608:1080:560:0');q=grava() if VIDEO else None
+    C=le(HOMEM,0,n,1920,1080,'null');S=le(SHOW,SHOW_DE/23.976,n,600,1080,'crop=600:1080:305:0');q=grava() if VIDEO else None
     # medido a cada 6 quadros: ponta esquerda, canto de cima e canto direito da tela do celular
     K=np.array([[885,520,1160,412,1180,425],[945,508,1240,381,1255,392],[980,500,1265,345,1290,355],[990,477,1260,335,1285,345],[950,452,1250,322,1262,330],[940,462,1240,343,1252,352],[930,515,1235,390,1250,397],[1010,570,1290,446,1300,455],[1035,583,1350,478,1365,485],[1050,575,1360,453,1372,462],[1000,575,1310,455,1322,463],[930,572,1225,453,1237,462],[860,585,1165,468,1178,478],[930,612,1160,504,1175,520],[1020,640,1190,555,1235,580],[1050,625,1255,546,1300,565]],float)
     def tela(i):
@@ -62,6 +63,7 @@ cen=np.median(A[::7],0).astype(np.float32)/255
 cen=.35*cen+.65*(cen@LUM)[...,None]*np.array([1.06,1.,.92],np.float32)   # tira o azul do dia das paredes
 VL,VR,VT=22,1010,219                              # vão: esquerda, direita (a parede direita é inclinada) e verga
 HOR=688                                           # onde o piso começa
+CENTRO=(VT+HOR)/2
 bordaD=VR-np.clip((Y-VT)/475,0,1)*30
 VAO=suave(X,VL-3,VL+3)*(1-suave(X,bordaD-3,bordaD+3))*suave(Y,VT-3,VT+3)
 piso=cen.copy()
@@ -131,33 +133,33 @@ def sai(q,i):
     f=(np.clip(q+np.random.default_rng(i).normal(0,.0035,(H,W,1)),0,1)*255+.5).astype(np.uint8)   # pontilhado: o degradê escuro não faixa
     if p: p.stdin.write(f.tobytes())
     else: Image.fromarray(f).save(f'{saida}_{i:03d}.png')
-S=le(SHOW,SHOW_DE-(.42 if MODO=='travessia' else 0),n,1920,1080,'null')   # a virada acaba antes de o refletor do clipe apagar
-lm=np.array([(x[::9,::9].astype(np.float32)/255@LUM).mean() for x in S]);lm=np.convolve(np.pad(lm,5,'edge'),np.ones(11)/11,'valid')   # o refletor do clipe acende e apaga: compensa
+S=le(SHOW,(104 if MODO=='porta' else SHOW_DE)/23.976,n,1920,1080,'null')
+lm=np.array([(x[200:760:9,40:XMAX:9].astype(np.float32)/255@LUM).mean() for x in S]);lm=np.convolve(np.pad(lm,4,'edge'),np.ones(9)/9,'valid')   # o refletor do clipe acende e apaga: compensa
 if MODO=='porta':
-    alvo=np.median(lm[:60])
+    alvo=float(np.percentile(lm,85))
     for i in range(0,n,1 if VIDEO else 40):
-        b=Image.fromarray(S[i]).crop((360,0,1560,1080)).resize((L,972),Image.BICUBIC).filter(ImageFilter.GaussianBlur(7))
-        show=np.zeros((L,L,3),np.float32);show[40:1012]=np.asarray(b).astype(np.float32)/255
-        sai(quadro(monta(teto(esquenta(show)*float(np.clip(alvo/lm[i],.8,1.7))),1.06,mascara_homem(i))),i)
+        # aqui o show é o clipe da bandeira de verdade: o público fica do tamanho do porteiro para menos, e a bandeira à direita dele
+        v=.8;b=Image.fromarray(S[i]).transform((L,L),Image.AFFINE,(1/v,0,1130-760/v,0,1/v,405-CENTRO/v),Image.BICUBIC).filter(ImageFilter.GaussianBlur(2.5))
+        show=np.asarray(b).astype(np.float32)/255
+        sai(quadro(monta(teto(esquenta(show)*float(np.clip(alvo/lm[i],.85,2.4))),1.06,mascara_homem(i))),i)
 else:
     # 2,5D: a parede cresce muito mais que a festa (está mais perto); a festa entra em foco enquanto a câmera passa
     ENTRA=48
-    alvo=lm[ENTRA-8:ENTRA].mean()
+    alvo=float(np.percentile(lm,85))
     BASE=suave(np.arange(H,dtype=np.float32),1250,1920)[:,None,None]
-    # o público fica perto da porta (não lê como telão). LIM = onde começa, no clipe, uma mão de dedo erguido: ela nunca entra no quadro
-    LIM=np.interp(np.arange(n),[0,8,16,24,32,40,48,56,64,72,80,88,96,105],[1200,1195,1182,1180,1150,1146,1136,1146,1160,1160,1148,1122,1108,1080])
-    ZS=2.42+.2*(1-np.exp(-np.arange(n)/60));xs=LIM-540/ZS
-    xs=np.minimum.reduce([np.roll(np.pad(xs,9,'edge'),k)[9:-9] for k in range(-6,7)]);xs=np.convolve(np.pad(xs,6,'edge'),np.ones(13)/13,'valid')
     CX,CY=507.,462.                                # ponto de fuga dentro do vão
     for i in range(0,n,1 if VIDEO else max(1,n//5)):
-        dentro_=i>=ENTRA;t=min(1.,i/(ENTRA-1));z=.93*(9/.93)**(t**1.75);zs=ZS[i];foco=float(7*(1-suave(t,.3,.95)))
+        dentro_=i>=ENTRA;t=min(1.,i/(ENTRA-1));z=.93*(9/.93)**(t**1.75);foco=float(5*(1-suave(t,.3,.95)))
         dy=(960-(Y0+CY))*suave(t,.1,1.)            # o centro sobe até o meio da tela
         yc=Y0+CY+dy;xc=CX+(540-CX)*suave(t,0,1.)
-        im=Image.fromarray(S[i])                       # o mesmo clarão do gancho
+        # começa no tamanho em que se via do gancho e chega perto junto com a câmera: a borda direita segue parada antes de XMAX
+        zs=1.02*(1.85/1.02)**float(suave(t,.12,1.))+.07*(1-np.exp(-max(0,i-ENTRA)/40))
+        xs=XMAX-min(540.,(VR+2-CX)*z)/zs;yv=470+(521-470)*float(suave(t,.1,1.))
+        im=Image.fromarray(S[i])
         # festa na tela inteira, em torno do mesmo ponto de fuga
-        sh=im.transform((W,H),Image.AFFINE,(1/zs,0,xs[i]-540/zs,0,1/zs,500-yc/zs),Image.BICUBIC)
+        sh=im.transform((W,H),Image.AFFINE,(1/zs,0,xs-xc/zs,0,1/zs,yv-(yc+(CENTRO-CY)*min(z,1.))/zs),Image.BICUBIC)
         if foco>.3: sh=sh.filter(ImageFilter.GaussianBlur(foco))
-        sh=esquenta(np.asarray(sh).astype(np.float32)/255);w=float(suave(t,.55,1.));sh=teto(sh*float(np.clip(alvo/lm[i],.85,1.6)));sh=teto(sh*1.45)*(1-w)+contraste(sh*1.12)*w;fl=.2*np.exp(-max(0,i-ENTRA)/8)*(i>=ENTRA-3);sh=teto(sh*(1+fl))*(1-.5*w*BASE)
+        sh=esquenta(np.asarray(sh).astype(np.float32)/255);w=float(suave(t,.55,1.));sh=teto(sh*float(np.clip(alvo/lm[i],.9,2.4)**(1-.35*w)));sh=teto(sh*1.45)*(1-w)+contraste(sh*1.12)*w;fl=.2*np.exp(-max(0,i-ENTRA)/8)*(i>=ENTRA-3);sh=teto(sh*(1+fl))*(1-.5*w*BASE)
         if dentro_: sai(sh,i);continue
         luz=sh[int(yc-150*zs):int(yc+150*zs)].mean((0,1))
         # parede, piso e o recorte do vão, ampliados em torno do ponto de fuga
@@ -170,9 +172,9 @@ else:
         k=np.asarray(Image.fromarray((np.pad(abre,((0,0),(LADO,LADO)))*255).astype(np.uint8)).transform((W,H),Image.AFFINE,af,Image.BICUBIC)).astype(np.float32)/255
         g=np.asarray(Image.fromarray((np.broadcast_to(grade[:,None],(L,L+2*LADO))*255).astype(np.uint8)).transform((W,H),Image.AFFINE,af,Image.BICUBIC)).astype(np.float32)[...,None]/255
         q=FUNDOV*(1-g)+rgb*g
-        ys=yc+(HOR-CY)*z;som=np.exp(-np.clip(ys-np.arange(H,dtype=np.float32),0,None)/(150*z**.5))[:,None,None]*.95
+        ys=yc+(HOR-CY)*z;som=np.exp(-np.clip(ys-np.arange(H,dtype=np.float32),0,None)/(230*z**.5))[:,None,None]*.9
         # a luz não passa da soleira: o piso junto dela fica escuro
-        q=q*(1-.8*np.exp(-np.clip(np.arange(H,dtype=np.float32)-ys,0,None)/(190*z**.5))*suave(np.arange(H,dtype=np.float32),ys-75,ys-30))[:,None,None]
+        q=q*(1-.93*np.exp(-np.clip(np.arange(H,dtype=np.float32)-ys,0,None)/(520*z**.5))*suave(np.arange(H,dtype=np.float32),ys-75,ys-30))[:,None,None]
         sh=sh*(1-som)                              # sombra de contato na soleira
         sai(q*(1-k[...,None])+sh*k[...,None],i)
 if p: p.stdin.close();p.wait()

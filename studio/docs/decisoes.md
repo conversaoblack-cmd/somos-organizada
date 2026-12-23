@@ -576,3 +576,8 @@ embaixo, arquibancada de quadradinhos chamando atenção atrás, legenda): preci
 - **Festa, mesa visual, rodada 4 (23/12):** 8,69, sem veto (7,32 → 8,20 → 8,44 → 8,69); animação e tipografia em 9. Consenso: público acabava em
   linha reta (telão), fundo das telas genérico, QR chapado no leitor, celular da mão com borda quebrada. **Lição:** conferir gesto de
   mão em todos os quadros e em tamanho real; eu tinha dito ao dono que a mão quase não aparecia e ela ficava ~1,1 s.
+- **Festa, mesa visual, rodada 5 (23/12):** 8,69, igual à rodada 4: ajuste fino parou de render, o limite era a filmagem do público. A mão com gesto
+  ofensivo ainda aparecia no fecho e no gancho, embora eu tivesse dito ao dono que saíra (corrigido com o dono: não publicar a prévia 8). Na rodada 6
+  o clipe de show saiu da peça inteira, entraram dois da Coverr (público de costas; bandeira lisa em contraluz) e as telas foram regravadas com a festa em
+  20 de março. **Lição:** trocou ou recortou filmagem, confira gesto no vídeo inteiro, não só na cena mexida. Recortar a bandeira de um clipe e colar em
+  outro ficou com cara de montagem: foi descartado.
