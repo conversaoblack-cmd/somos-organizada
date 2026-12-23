@@ -1,0 +1,23 @@
+{
+  "avaliador": "torcida-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Pôr a diretoria em cena: hoje o texto conta pessoas e comprovantes, mas ninguém da torcida aparece vivendo o problema nem ganhando a festa de volta.",
+  "evidencias_usadas": ["auditoria-copy/rodada-9/pacote.md", "auditoria-copy/rodada-9/roteiros.md (D)", "01-briefing.md", "auditoria/rubrica-copy.md", "auditoria/rubrica.md", "marca/marca.md", "conhecimento/publico.md", "conhecimento/verdade-do-produto.md", "docs/jurisprudencia-do-dono.md", "campanhas/2026-12-20-socios/03-copy.md", "campanhas/2026-12-21-socio-em-dia/03-copy.md", "functions/src/api/ingressos.ts:438-510"],
+  "notas": {"objetivo": 8.6, "linguagem": 8.8, "fidelidade": 9.1},
+  "justificativa": {
+    "objetivo": {"natureza": "hipotese", "texto": "O volume de trabalho fica claro e a objeção da lista é nomeada.", "por_que_nao_e_10": "A hipótese do briefing é a dor pessoal; aqui não há 'você', 'diretoria' nem 'quem organizou' no problema e na virada.", "metrica_que_confirma": "retenção nos 3 s (número) e cliques no link da bio (identificação)"},
+    "linguagem": {"natureza": "execucao", "texto": "Seco, falável, com 'pra' e 'quem você escalar'. Nenhum estereótipo.", "por_que_nao_e_10": "Gancho e virada são frases sem verbo, em tom de placar, e falta calor de festa."},
+    "fidelidade": {"natureza": "execucao", "texto": "Provas verdadeiras. Não insinua golpe nem desvio: 300 pessoas e 300 comprovantes batem, a dor é só trabalho.", "por_que_nao_e_10": "'Nenhum comprovante pra conferir' só vale se toda a venda passar pelo sistema, e a frase da lista encosta de leve em desconfiança."}
+  },
+  "pontos_fortes": ["Número concreto sem acusar ninguém", "Contraste limpo entre 300 comprovantes e nenhum", "Objeção da lista do grupo nomeada"],
+  "problemas": [
+    {"descricao": "A diretoria não aparece no problema nem na virada", "gravidade": "media", "criterio": "objetivo", "evidencia": "batidas 1 e 5", "correcao": "Virada: 'Nenhum comprovante pra conferir. Quem organizou também curte a festa.'"},
+    {"descricao": "Tom de placar, sem festa", "gravidade": "baixa", "criterio": "linguagem", "evidencia": "batidas 1 e 5, frases sem verbo", "correcao": "Batida 1: 'Trezentas pessoas na festa da torcida e você na porta conferindo comprovante.'"},
+    {"descricao": "'Nenhum comprovante' é absoluto; ainda há 300 QR para ler", "gravidade": "baixa", "criterio": "fidelidade", "evidencia": "batida 5", "correcao": "Na imagem, mostrar a leitura do QR junto da frase; no post, 'para quem compra pelo sistema'"},
+    {"descricao": "'Não prova quem pagou' pode soar como desconfiança do torcedor", "gravidade": "baixa", "criterio": "fidelidade", "evidencia": "batida 2", "correcao": "'Lista no grupo não confere Pix.'"}
+  ],
+  "riscos": ["Torcida pequena ou subsede pode achar que 300 pessoas não é o caso dela", "Parecer app genérico de ingresso, que o público rejeita"],
+  "argumento_contra_o_proprio_veredito": "O número segura o polegar melhor que uma frase de sentimento, e quem já ficou na porta se enxerga nos 300 comprovantes sem precisar ser citado.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

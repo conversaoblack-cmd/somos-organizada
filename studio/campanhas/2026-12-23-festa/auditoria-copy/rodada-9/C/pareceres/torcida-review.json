@@ -1,0 +1,21 @@
+{
+  "avaliador": "torcida-review",
+  "veredito": "APROVA",
+  "evidencias_usadas": ["auditoria-copy/rodada-9/pacote.md", "auditoria-copy/rodada-9/roteiros.md (C)", "01-briefing.md", "auditoria/rubrica-copy.md", "auditoria/rubrica.md", "marca/marca.md", "conhecimento/publico.md", "conhecimento/verdade-do-produto.md", "docs/jurisprudencia-do-dono.md", "campanhas/2026-12-20-socios/03-copy.md", "campanhas/2026-12-21-socio-em-dia/03-copy.md", "functions/src/api/ingressos.ts:438-510"],
+  "notas": {"objetivo": 9.0, "linguagem": 9.3, "fidelidade": 9.4},
+  "justificativa": {
+    "objetivo": {"natureza": "hipotese", "texto": "É a dor do briefing contada como a diretoria contaria: quem fez a festa não aproveitou. A virada devolve exatamente isso.", "por_que_nao_e_10": "Não nomeia a lista do grupo, metade da objeção escolhida, e não diz 'sua diretoria' em momento algum.", "metrica_que_confirma": "retenção média, cliques no link da bio e cadastros de torcida em 7 dias"},
+    "linguagem": {"natureza": "execucao", "texto": "Fala de gente, com respeito a quem trabalha pela torcida; 'quem você escalar' é natural de diretoria.", "por_que_nao_e_10": "'Quem organizou' aparece três vezes, e o miolo ('o sistema vende, confere, libera') é mais seco que o resto."},
+    "fidelidade": {"natureza": "execucao", "texto": "Tudo tem prova no produto. Não culpa torcedor nem diretoria, não promete fim da fila e diz que alguém lê o QR.", "por_que_nao_e_10": "'Quem organizou também curte' é consequência provável, não função do sistema: alguém da equipe continua escalado na porta."}
+  },
+  "pontos_fortes": ["Gancho que reconhece o trabalho de quem organiza, sem acusar ninguém", "Gancho e virada fecham o mesmo círculo", "Serve para torcida de qualquer tamanho"],
+  "problemas": [
+    {"descricao": "A lista do grupo, parte da objeção do briefing, não aparece", "gravidade": "baixa", "criterio": "objetivo", "evidencia": "batida 2: só 'comprovante'", "correcao": "'Quem organizou ficou na porta conferindo lista e comprovante.' (+2 palavras)"},
+    {"descricao": "'Ela' na garantia depende da frase anterior", "gravidade": "baixa", "criterio": "linguagem", "evidencia": "batida 6: 'Você só paga quando ela estiver no ar.'", "correcao": "'Você só paga quando a torcida estiver no ar.' (+1 palavra)"},
+    {"descricao": "Destaques de tela com mais de uma palavra, fora do padrão da série", "gravidade": "cosmetica", "criterio": "linguagem", "evidencia": "batidas 1 e 5: 'menos quem organizou', 'também curte'", "correcao": "Destacar só 'menos' na batida 1 e só 'também' na batida 5"}
+  ],
+  "riscos": ["O escalado da portaria pode comentar 'e eu, não curto?': responder que dá para revezar quem lê o QR", "Gancho sem número pode segurar menos nos 3 s que os de A e D"],
+  "argumento_contra_o_proprio_veredito": "O gancho é simpático, mas não mostra perda concreta nem chama a diretoria pelo nome; um presidente que não fica na porta pode achar que o problema é dos outros e passar.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

@@ -1,0 +1,89 @@
+{
+  "avaliador": "produto-review",
+  "veredito": "APROVA",
+  "evidencias_usadas": [
+    "auditoria-copy/rodada-9/pacote.md",
+    "auditoria-copy/rodada-9/roteiros.md",
+    "01-briefing.md",
+    "auditoria/rubrica-copy.md",
+    "auditoria/rubrica.md",
+    "conhecimento/verdade-do-produto.md",
+    "conhecimento/publico.md",
+    "marca/marca.md",
+    "docs/jurisprudencia-do-dono.md",
+    "campanhas/2026-12-20-socios/03-copy.md",
+    "campanhas/2026-12-21-socio-em-dia/03-copy.md",
+    "functions/src/api/ingressos.ts:140-150,178-253,438-510",
+    "functions/src/dominio/processamento.ts:81-153",
+    "functions/src/api/saas.ts:12,271-313",
+    "web/src/modulos/portaria/Portaria.tsx:292-300,368-372,594-650",
+    "web/src/modulos/admin/PortariaEquipe.tsx:58-62",
+    "web/src/modulos/publico/PaginaPedido.tsx:277-297,335",
+    "web/src/landing/Landing.tsx:121,184"
+  ],
+  "notas": {
+    "promessa": 9.3,
+    "clareza": 9,
+    "fidelidade": 9.2,
+    "cta": 9
+  },
+  "justificativa": {
+    "promessa": {
+      "natureza": "hipotese",
+      "texto": "'Trezentas pessoas, nenhum comprovante pra conferir' é a promessa mais concreta, e o produto cumpre: o pagamento é confirmado e o ingresso emitido sem ninguém olhar comprovante.",
+      "por_que_nao_e_10": "Mostra o trabalho que some, mas não o que a diretoria ganha com isso.",
+      "metrica_que_confirma": "retenção média e cadastros de torcida no período"
+    },
+    "clareza": {
+      "natureza": "execucao",
+      "texto": "O antes e depois com o mesmo número é legível no mudo.",
+      "por_que_nao_e_10": "'Trezentas pessoas na festa da torcida.' sozinha não diz problema nem vantagem: soa como festa cheia. As frases sem verbo dependem do par."
+    },
+    "fidelidade": {
+      "natureza": "execucao",
+      "texto": "A virada com número é verdadeira quando a festa é vendida pelo sistema (processamento.ts:81-153), e as provas conferem.",
+      "por_que_nao_e_10": "'Nenhum' é absoluto: venda feita por fora não entra no sistema, e a porta ainda lê o QR e pede documento (Portaria.tsx:368-372). O um para um entre pessoas e comprovantes é simplificação: uma compra pode levar vários ingressos."
+    },
+    "cta": {
+      "natureza": "hipotese",
+      "texto": "Um passo, lugar e garantia verdadeira.",
+      "por_que_nao_e_10": "Sem motivo para agir agora, e 'ela' fica sem dono na frase isolada.",
+      "metrica_que_confirma": "cliques no link da bio e cadastros de torcida no período"
+    }
+  },
+  "pontos_fortes": [
+    "'Nenhum comprovante pra conferir' é uma virada com número que não promete conta igual nem acusa ninguém.",
+    "'Lista no grupo não prova quem pagou' derruba a objeção do briefing com as palavras dela.",
+    "O mesmo 300 no início e no fim faz o antes e depois sem explicação."
+  ],
+  "problemas": [
+    {
+      "descricao": "A primeira frase é neutra: a dor só chega na segunda.",
+      "gravidade": "baixa",
+      "criterio": "clareza",
+      "evidencia": "Batida 1, primeira frase",
+      "correcao": "Uma frase só: 'Sua diretoria tem trezentos comprovantes pra conferir na porta da festa.'"
+    },
+    {
+      "descricao": "A virada pode ser ouvida como 'ninguém precisa ficar na porta'.",
+      "gravidade": "baixa",
+      "criterio": "fidelidade",
+      "evidencia": "Batida 5; Portaria.tsx:368-372",
+      "correcao": "Manter a batida 4 ('quem você escalar lê o QR') logo antes; não inverter a ordem na edição."
+    },
+    {
+      "descricao": "'Ela' na garantia não se entende na frase isolada.",
+      "gravidade": "baixa",
+      "criterio": "cta",
+      "evidencia": "Batida 6",
+      "correcao": "'Você só paga quando sua torcida estiver no ar.' (+1 palavra, total 70)"
+    }
+  ],
+  "riscos": [
+    "Torcida pequena pode achar que 300 não é com ela.",
+    "O número é exemplo: o aviso precisa mesmo estar no post.",
+    "Argumento contra a minha aprovação: repetir a primeira frase do gancho na virada gasta 6 palavras sem informação nova."
+  ],
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

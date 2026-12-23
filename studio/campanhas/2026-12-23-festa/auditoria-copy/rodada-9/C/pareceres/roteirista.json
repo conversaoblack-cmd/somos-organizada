@@ -1,0 +1,35 @@
+{
+  "avaliador": "roteirista",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "evidencias_usadas": [
+    "auditoria-copy/rodada-9/pacote.md", "auditoria-copy/rodada-9/roteiros.md", "01-briefing.md",
+    "auditoria/rubrica-copy.md", "auditoria/rubrica.md", "marca/marca.md", "conhecimento/publico.md",
+    "conhecimento/verdade-do-produto.md", "docs/jurisprudencia-do-dono.md",
+    "campanhas/2026-12-20-socios/03-copy.md", "campanhas/2026-12-21-socio-em-dia/03-copy.md"
+  ],
+  "notas": {"gancho": 9.1, "argumento": 8.6, "clareza": 8.8, "linguagem": 9.1, "extensao": 9.4},
+  "justificativa": {
+    "gancho": {"natureza": "hipotese", "texto": "Contraste humano e reconhecível: todos curtiram, menos quem organizou. Abre um 'por quê?' que a batida 2 responde com a cena.", "por_que_nao_e_10": "A dor só chega no fim de dez palavras (cerca de 4 s); o começo, 'todo mundo curtiu a festa', soa a notícia boa e pode ser pulado. Sem 'sua'.", "metrica_que_confirma": "taxa de pulo e retenção nos 3 s; compartilhamentos por mensagem direta"},
+    "argumento": {"natureza": "execucao", "texto": "História completa: noite perdida, solução, noite recuperada. O gancho é pago com as mesmas palavras.", "por_que_nao_e_10": "A objeção do briefing (Pix e lista no grupo funcionam) nunca é nomeada nem derrubada; mostra o incômodo, não a falha do método."},
+    "clareza": {"natureza": "execucao", "texto": "Cada batida tem uma ideia, e as duas primeiras frases são cenas.", "por_que_nao_e_10": "Sem vírgula, 'festa da torcida menos quem organizou' pede releitura no mudo. A virada mistura tempos ('na próxima festa' com 'quem organizou'). 'Ela' no CTA depende da frase anterior."},
+    "linguagem": {"natureza": "execucao", "texto": "É o que mais parece gente da diretoria contando a noite.", "por_que_nao_e_10": "'Quem organizou' aparece três vezes; 'Agora o sistema' entra sem dizer que sistema."},
+    "extensao": {"natureza": "execucao", "texto": "66 palavras, contadas: o mais folgado, com espaço para respirar na virada.", "por_que_nao_e_10": "A sobra poderia pagar a frase da objeção, que falta."}
+  },
+  "pontos_fortes": [
+    "Melhor arco emocional: 'menos quem organizou' vira 'também curte'.",
+    "Tom de conversa, sem acusar ninguém: não cruza a linha do golpe nem a do desvio.",
+    "Abertura diferente das duas peças já publicadas."
+  ],
+  "problemas": [
+    {"descricao": "A objeção não é nomeada.", "gravidade": "media", "criterio": "argumento", "evidencia": "batidas 1 a 3", "correcao": "Incluir 'Lista no grupo não prova quem pagou.' depois da cena (7 palavras; total 73, compensar encurtando a batida 2 ou a 5)."},
+    {"descricao": "Tempo verbal da virada não casa com 'próxima festa'.", "gravidade": "baixa", "criterio": "clareza", "evidencia": "batida 5", "correcao": "'Na próxima festa da torcida, quem organiza também curte.'"},
+    {"descricao": "'Ela' sem dono na tela do CTA.", "gravidade": "baixa", "criterio": "clareza", "evidencia": "batida 6", "correcao": "'Você só paga quando sua torcida estiver no ar.'"},
+    {"descricao": "Falta a pausa escrita antes de 'menos'.", "gravidade": "baixa", "criterio": "clareza", "evidencia": "batida 1", "correcao": "Pôr a vírgula e quebrar a linha na tela antes de 'menos quem organizou'."}
+  ],
+  "riscos": [
+    "Condição da aprovação: nomear a objeção e corrigir a batida 5 e o 'ela'.",
+    "Contra o meu veredito: em Reels, identificação costuma valer mais que objeção nomeada, e este pode superar o B em retenção média mesmo sem a lista."
+  ],
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

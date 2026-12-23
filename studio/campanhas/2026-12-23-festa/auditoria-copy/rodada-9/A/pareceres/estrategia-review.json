@@ -1,0 +1,82 @@
+{
+  "avaliador": "estrategia-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Trocar o gancho 200/230 e a objeção 'não segura essa conta': do jeito que estão, dizem que 30 pessoas entraram sem pagar, o que cruza a regra do dono (não insinuar golpe do torcedor nem desvio da diretoria).",
+  "evidencias_usadas": [
+    "auditoria-copy/rodada-9/pacote.md",
+    "auditoria-copy/rodada-9/roteiros.md",
+    "01-briefing.md",
+    "auditoria/rubrica.md",
+    "auditoria/rubrica-copy.md",
+    "marca/marca.md",
+    "conhecimento/publico.md",
+    "conhecimento/verdade-do-produto.md",
+    "docs/jurisprudencia-do-dono.md",
+    "campanhas/2026-12-20-socios/03-copy.md",
+    "campanhas/2026-12-21-socio-em-dia/03-copy.md",
+    "web/src/modulos/portaria/Portaria.tsx:625-659",
+    "functions/src/api/ingressos.ts:430-510",
+    "web/src/landing/Landing.tsx (busca: só paga, 4 passos)"
+  ],
+  "notas": { "objetivo": 7.0, "argumento": 7.8, "promessa": 8.0, "cta": 8.6 },
+  "justificativa": {
+    "objetivo": {
+      "natureza": "hipotese",
+      "texto": "Fala com quem fecha a conta e termina no caixa da torcida, mas troca a dor do briefing (a diretoria presa na porta) pela dor de controle, que o briefing decidiu não testar aqui. E o número faz a diretoria se defender antes de ouvir a oferta.",
+      "por_que_nao_e_10": "Problema alto: 30 entradas sem pagamento sugerem golpe do torcedor ou porta frouxa da diretoria. A hipótese da peça (dor pessoal) não é testada.",
+      "metrica_que_confirma": "cadastros de torcida em 7 dias e toques no link da bio (>= 1% do alcance); comentários acusando torcedor ou diretoria derrubam a nota"
+    },
+    "argumento": {
+      "natureza": "execucao",
+      "texto": "Problema, causa, prova e virada com os mesmos números: a estrutura mais fechada dos quatro. O Pix conferido e a entrada única são verdade no código.",
+      "por_que_nao_e_10": "A objeção real ('vendo no Pix e na lista do grupo, e funciona') não é nomeada; o alvo vira só o comprovante. A entrada única só barra ingresso repetido: não impede alguém de entrar sem ingresso, então não prova sozinha que 230 viram 200. O caixa entra na virada como terceira ideia, sem preparo."
+    },
+    "promessa": {
+      "natureza": "hipotese",
+      "texto": "'Duzentas pagaram. Duzentas entraram.' é concreta e fácil de repetir, e o caixa na conta da torcida é promessa central da marca.",
+      "por_que_nao_e_10": "Promete conta exata, que depende também de quem está na porta e de todo comprador aparecer. São duas promessas (conta certa e dinheiro na conta) e nenhuma é a do briefing.",
+      "metrica_que_confirma": "retenção média >= 50% até a virada e salvamentos"
+    },
+    "cta": {
+      "natureza": "hipotese",
+      "texto": "Um passo, com prazo ('antes da próxima festa') e garantia verdadeira.",
+      "por_que_nao_e_10": "A voz não diz onde cadastrar; 'Link na bio' só aparece no botão. Quem ouve sem olhar perde o caminho.",
+      "metrica_que_confirma": "toques no link da bio >= 1% do alcance e cadastros em 7 dias"
+    }
+  },
+  "pontos_fortes": [
+    "Número no primeiro segundo e virada com o mesmo número",
+    "Único que leva a promessa até o caixa da torcida",
+    "CTA com prazo natural"
+  ],
+  "problemas": [
+    {
+      "descricao": "O gancho 200 pagaram / 230 entraram afirma que 30 pessoas entraram sem pagar; com 'Comprovante na porta não segura essa conta', a leitura é comprovante reaproveitado ou porteiro amigo. Cruza a regra do dono.",
+      "gravidade": "alta",
+      "criterio": "objetivo",
+      "evidencia": "roteiro A, batidas 1 e 2",
+      "correcao": "Batida 1: 'Sua diretoria perde a festa da torcida conferindo comprovante na porta.' Batida 2: 'Lista no grupo não prova quem pagou.'"
+    },
+    {
+      "descricao": "A prova (cada ingresso entra uma vez só) não sustenta a virada de conta exata.",
+      "gravidade": "média",
+      "criterio": "argumento",
+      "evidencia": "batidas 4 e 5; ingressos.ts:480-509 só bloqueia ingresso já usado, cancelado ou de outro evento",
+      "correcao": "Virada em tempo e esforço: 'Na próxima festa da torcida sua diretoria também curte.'"
+    },
+    {
+      "descricao": "O caminho do cadastro não é falado.",
+      "gravidade": "baixa",
+      "criterio": "cta",
+      "evidencia": "batida 6, coluna Voz",
+      "correcao": "'Cadastre sua torcida no link da bio.'"
+    }
+  ],
+  "riscos": [
+    "Comentários de torcedor ofendido ou de cobrança pública sobre a diretoria",
+    "Repete a dor de controle da Caravana e gasta a hipótese de uma peça futura"
+  ],
+  "contra_o_proprio_veredito": "Perda em número costuma parar mais o polegar do que cansaço, e o tesoureiro reconhece essa conta na hora: pode ser o roteiro com mais cliques apesar do risco.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

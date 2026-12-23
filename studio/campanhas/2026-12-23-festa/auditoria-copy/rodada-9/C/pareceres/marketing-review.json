@@ -1,0 +1,26 @@
+{
+  "avaliador": "marketing-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Nomear a objeção da lista no grupo (ex.: 'Lista no grupo não prova quem pagou.') entre a cena e a prova 1.",
+  "evidencias_usadas": ["auditoria-copy/rodada-9/pacote.md", "auditoria-copy/rodada-9/roteiros.md (Roteiro C)", "01-briefing.md", "auditoria/rubrica-copy.md", "auditoria/rubrica.md", "marca/marca.md", "conhecimento/publico.md", "conhecimento/verdade-do-produto.md", "docs/jurisprudencia-do-dono.md", "2026-12-20-socios/03-copy.md", "2026-12-21-socio-em-dia/03-copy.md"],
+  "notas": {"objetivo": 9.1, "gancho": 9.2, "argumento": 8.6, "promessa": 9.2, "clareza": 9.3, "extensao": 9.4, "cta": 9.0},
+  "justificativa": {
+    "objetivo": {"natureza": "hipotese", "texto": "É a melhor encarnação da hipótese do briefing: quem trabalhou pela festa não aproveitou a festa.", "por_que_nao_e_10": "Nunca diz 'diretoria', e a objeção escolhida fica só implícita.", "metrica_que_confirma": "cadastros de torcida em 7 dias e compartilhamentos"},
+    "gancho": {"natureza": "hipotese", "texto": "Injustiça que todo organizador reconhece, em linguagem de gente, numa frase que se entende falada e no mudo.", "por_que_nao_e_10": "A tensão só chega em 'menos quem organizou', na 8ª palavra (cerca de 3 s); no mudo, a tela inteira de uma vez resolve, na voz não.", "metrica_que_confirma": "retenção nos 3 s e taxa de pulo"},
+    "argumento": {"natureza": "execucao", "texto": "Arco de história: injustiça, cena, mudança, prova, reparação.", "por_que_nao_e_10": "'Vendo no Pix e na lista do grupo, e funciona' não é nomeada nem derrubada; quem acha que a lista funciona não ouve resposta."},
+    "promessa": {"natureza": "execucao", "texto": "'Quem organizou também curte' é o desejo, não a função, e cabe numa frase.", "por_que_nao_e_10": "Alguém ainda lê o QR na porta; a frase anterior ('quem você escalar') cobre, mas por pouco."},
+    "clareza": {"natureza": "execucao", "texto": "Uma ideia por frase, a mais fácil de acompanhar das quatro.", "por_que_nao_e_10": "'Quem organizou' três vezes sem dizer quem é: a diretoria."},
+    "extensao": {"natureza": "execucao", "texto": "66 palavras (recontadas), a mais folgada; sobra respiro para a virada.", "por_que_nao_e_10": "A batida 2 repete 'quem organizou' logo depois do gancho."},
+    "cta": {"natureza": "hipotese", "texto": "Uma ação, um lugar, uma garantia, com clareza.", "por_que_nao_e_10": "Sem motivo para agir agora dentro do próprio CTA; a virada ('na próxima festa') ajuda, mas não vira prazo.", "metrica_que_confirma": "cliques no link da bio"}
+  },
+  "pontos_fortes": ["Gancho com emoção e sem acusar ninguém", "A virada responde ao gancho com as mesmas palavras", "Frase com potencial de marcação e compartilhamento entre diretores", "4 palavras de folga para a correção"],
+  "problemas": [
+    {"descricao": "A objeção do briefing (a lista do grupo funciona) não é nomeada.", "gravidade": "media", "criterio": "argumento", "evidencia": "Batidas 2 e 3", "correcao": "Inserir 'Lista no grupo não prova quem pagou.' (7 palavras) e fechar com 'Você só paga quando estiver no ar.' e virada curta: total de 70."},
+    {"descricao": "A diretoria não é chamada pelo nome.", "gravidade": "baixa", "criterio": "objetivo", "evidencia": "Batidas 1, 2 e 5", "correcao": "Batida 2: 'Sua diretoria ficou na porta conferindo comprovante.' Batida 5: 'Na próxima festa sua diretoria também curte.'"},
+    {"descricao": "O começo do gancho é positivo; a dor demora na voz.", "gravidade": "baixa", "criterio": "gancho", "evidencia": "Batida 1", "correcao": "Mostrar a frase inteira na tela desde o 1º quadro, com 'menos quem organizou' em destaque."}
+  ],
+  "riscos": ["O torcedor comum se diverte com a frase, mas não é ele quem cadastra", "Quem não faz festa grande pode não sentir a dor"],
+  "argumento_contra_o_veredito": "O gancho começa com notícia boa e só vira no 3º segundo; a B entrega alvo e perda na metade do tempo e já derruba a objeção. Se a retenção de 3 s mandar, B ganha.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

@@ -1,0 +1,97 @@
+{
+  "avaliador": "produto-review",
+  "veredito": "VETA",
+  "evidencias_usadas": [
+    "auditoria-copy/rodada-9/pacote.md",
+    "auditoria-copy/rodada-9/roteiros.md",
+    "01-briefing.md",
+    "auditoria/rubrica-copy.md",
+    "auditoria/rubrica.md",
+    "conhecimento/verdade-do-produto.md",
+    "conhecimento/publico.md",
+    "marca/marca.md",
+    "docs/jurisprudencia-do-dono.md",
+    "campanhas/2026-12-20-socios/03-copy.md",
+    "campanhas/2026-12-21-socio-em-dia/03-copy.md",
+    "functions/src/api/ingressos.ts:178-253,438-510",
+    "functions/src/dominio/processamento.ts:81-153,288-304",
+    "functions/src/dominio/split.ts:24-49",
+    "functions/src/api/saas.ts:12,271-313",
+    "web/src/modulos/portaria/Portaria.tsx:233,292-300,594-650",
+    "web/src/modulos/admin/PortariaEquipe.tsx:58-62",
+    "web/src/modulos/publico/PaginaPedido.tsx:277-297,335",
+    "web/src/landing/Landing.tsx:121,184"
+  ],
+  "notas": {
+    "promessa": 7.5,
+    "clareza": 8.2,
+    "fidelidade": 7,
+    "cta": 8.3
+  },
+  "justificativa": {
+    "promessa": {
+      "natureza": "hipotese",
+      "texto": "Pagantes iguais a presentes é um desejo concreto, mas o produto não promete essa igualdade: ele garante que cada ingresso emitido entra no máximo uma vez.",
+      "por_que_nao_e_10": "A virada '200 pagaram, 200 entraram' vira garantia de conta fechada; quem falta não entra, e quem a porta deixa passar sem leitura não é contado.",
+      "metrica_que_confirma": "retenção média e cadastros de torcida no período"
+    },
+    "clareza": {
+      "natureza": "execucao",
+      "texto": "Frases curtas e contraste numérico legível no mudo; as provas são seguíveis.",
+      "por_que_nao_e_10": "No CTA, 'ela' vem depois de 'próxima festa' e pode ser lido como a festa no ar. 'Não segura essa conta' é figurado."
+    },
+    "fidelidade": {
+      "natureza": "execucao",
+      "texto": "Compra, conferência do Pix, QR e entrada única são verdade no código. O problema é a moldura dos números.",
+      "por_que_nao_e_10": "30 entradas a mais que pagamentos só se explicam por alguém que entrou sem pagar ou por quem deixou entrar: cruza a linha do dono. A igualdade da virada não é garantida: 'vendidos' conta também ingresso de R$ 0 (ingressos.ts:250), cai em estorno sem mexer em 'entradas' (processamento.ts:304), e ausentes não entram."
+    },
+    "cta": {
+      "natureza": "hipotese",
+      "texto": "Um passo, motivo de agir agora e garantia verdadeira (a cobrança só nasce ao publicar, saas.ts:271-302). O caminho /cadastro existe.",
+      "por_que_nao_e_10": "'Ela' ambíguo justamente na garantia; 'link na bio' só na tela, não na voz.",
+      "metrica_que_confirma": "cliques no link da bio e cadastros de torcida no período"
+    }
+  },
+  "pontos_fortes": [
+    "'O torcedor compra, o sistema confere o Pix e libera o ingresso' é a prova mais completa dos quatro: diz quem faz cada coisa, na ordem real.",
+    "'O dinheiro cai na conta da torcida' é verdade e só aparece aqui.",
+    "'Antes da próxima festa' dá um prazo sem inventar oferta."
+  ],
+  "problemas": [
+    {
+      "descricao": "O gancho '200 pagaram, 230 entraram' insinua que 30 pessoas entraram sem pagar ou que a porta deixou passar. O briefing proíbe insinuar golpe do torcedor ou desvio da diretoria.",
+      "gravidade": "alta",
+      "criterio": "fidelidade",
+      "evidencia": "Roteiro A, batidas 1 e 5; briefing, lista 'Nunca'",
+      "correcao": "Trocar o gancho pela dor de quem confere: 'Sua diretoria perde a festa da torcida conferindo comprovante.'"
+    },
+    {
+      "descricao": "'Duzentas pagaram. Duzentas entraram.' apresenta como resultado uma igualdade que o sistema não garante.",
+      "gravidade": "media",
+      "criterio": "promessa",
+      "evidencia": "Batida 5; ingressos.ts:250 e 504-507; processamento.ts:131-134 e 304; Portaria.tsx:594-596",
+      "correcao": "Trocar por algo que o produto garante: 'Trezentas pessoas na festa e nenhum comprovante pra conferir.'"
+    },
+    {
+      "descricao": "'Você só paga quando ela estiver no ar' depois de 'próxima festa': 'ela' pode ser a festa.",
+      "gravidade": "media",
+      "criterio": "cta",
+      "evidencia": "Batida 6",
+      "correcao": "'Você só paga quando sua torcida estiver no ar.' (+1 palavra)"
+    },
+    {
+      "descricao": "'O dinheiro cai na conta da torcida' não cobre evento de subsede com divisão ativa: o valor do ingresso vai para a conta da subsede.",
+      "gravidade": "baixa",
+      "criterio": "fidelidade",
+      "evidencia": "split.ts:24-42",
+      "correcao": "Manter na voz e explicar a subsede no texto do post."
+    }
+  ],
+  "riscos": [
+    "Comentários do tipo 'quem deixou entrar?' viram discussão sobre a honestidade da diretoria.",
+    "Se a gravação mostrar o contador da portaria, o painel diz 'Vendidos', não 'pagaram'; números iguais exigiriam semente montada para isso.",
+    "Contra o meu veto: o roteiro não acusa ninguém, a diferença pode ser lida como erro de lista, e o número é o gancho mais concreto dos quatro."
+  ],
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

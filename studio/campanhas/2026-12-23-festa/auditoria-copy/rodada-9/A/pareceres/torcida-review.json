@@ -1,0 +1,23 @@
+{
+  "avaliador": "torcida-review",
+  "veredito": "VETA",
+  "evidencias_usadas": ["auditoria-copy/rodada-9/pacote.md", "auditoria-copy/rodada-9/roteiros.md (A)", "01-briefing.md", "auditoria/rubrica-copy.md", "auditoria/rubrica.md", "marca/marca.md", "conhecimento/publico.md", "conhecimento/verdade-do-produto.md", "docs/jurisprudencia-do-dono.md", "campanhas/2026-12-20-socios/03-copy.md", "campanhas/2026-12-21-socio-em-dia/03-copy.md", "web/src/modulos/portaria/Portaria.tsx:280-354,615-664", "functions/src/api/ingressos.ts:438-510"],
+  "notas": {"objetivo": 7.2, "linguagem": 7.8, "fidelidade": 7.0},
+  "justificativa": {
+    "objetivo": {"natureza": "hipotese", "texto": "Prende pelo número, mas fala de controle de entrada e dinheiro, não da dor escolhida no briefing (a diretoria que passa a festa na porta). A diretoria pode se sentir acusada na frente da própria torcida.", "por_que_nao_e_10": "O argumento depende de uma suspeita, e a promessa pedida pelo briefing (não passar a noite na porta) não aparece.", "metrica_que_confirma": "cliques no link da bio e cadastros de torcida em 7 dias; comentários de suspeita sobre a diretoria derrubam a nota"},
+    "linguagem": {"natureza": "execucao", "texto": "Frases curtas e faláveis, e 'quem você escalar' é boa fala de diretoria. 'Não segura essa conta' é torto, e o tom geral é de auditoria de caixa, não de festa.", "por_que_nao_e_10": "Falta calor de festa, e a frase 2 só se entende depois da 1."},
+    "fidelidade": {"natureza": "execucao", "texto": "As provas do produto são verdadeiras (Pix conferido, uma entrada por ingresso, dinheiro na conta da torcida, contadores Vendidos e Entraram). O gancho, porém, descumpre a regra do dono e do briefing de não insinuar golpe do torcedor nem desvio da diretoria.", "por_que_nao_e_10": "Trinta pessoas entram sem pagar e o texto não dá explicação inocente; a virada ainda junta essa diferença com 'O dinheiro cai na conta da torcida'."}
+  },
+  "pontos_fortes": ["Número concreto no primeiro segundo", "'O dinheiro cai na conta da torcida' é a frase mais valiosa para a diretoria, desde que longe de uma conta que não bate", "'Quem você escalar' põe a diretoria no comando"],
+  "problemas": [
+    {"descricao": "O gancho insinua que 30 pessoas entraram sem pagar: leitura natural de golpe do torcedor ou de alguém da diretoria que deixou passar", "gravidade": "alta", "criterio": "fidelidade", "evidencia": "batida 1: 'Duzentas pessoas pagaram a festa da torcida. Duzentas e trinta entraram.'", "correcao": "Trocar pela dor de quem trabalha: 'Todo mundo curtiu a festa da torcida menos quem organizou.'"},
+    {"descricao": "A virada põe a conta que agora bate ao lado do destino do dinheiro e sugere que antes ele não chegava à torcida", "gravidade": "alta", "criterio": "fidelidade", "evidencia": "batida 5: 'Duzentas pagaram. Duzentas entraram. O dinheiro cai na conta da torcida.'", "correcao": "Tirar a comparação 200/200; se o dinheiro ficar, juntar à venda: 'O sistema vende e o dinheiro cai na conta da torcida.'"},
+    {"descricao": "Usa a dor de controle, e não a dor pessoal que é a hipótese do briefing", "gravidade": "media", "criterio": "objetivo", "evidencia": "01-briefing.md, linha 'Hipótese (1)'; batidas 1, 2 e 5", "correcao": "Virada com o ganho da diretoria: 'Na próxima festa da torcida quem organizou também curte.'"},
+    {"descricao": "'Não segura essa conta' é expressão torta e não se entende sozinha", "gravidade": "media", "criterio": "linguagem", "evidencia": "batida 2", "correcao": "'Quem organizou ficou na porta conferindo lista e comprovante.'"},
+    {"descricao": "'Ela' pode ser lida como a festa, última palavra da frase anterior", "gravidade": "baixa", "criterio": "linguagem", "evidencia": "batida 6: 'antes da próxima festa. Você só paga quando ela estiver no ar.'", "correcao": "'Você só paga quando a torcida estiver no ar.'"}
+  ],
+  "riscos": ["Comentários do tipo 'e os 30, quem deixou entrar?' ou 'cadê o dinheiro?' marcando torcidas reais", "Diretoria não compartilha uma peça que a expõe à própria torcida"],
+  "argumento_contra_o_proprio_veredito": "O texto não acusa ninguém: os 30 podem ser bateria, convidados ou erro de lista, e é o gancho mais forte em número. Um diretor que já viveu isso pode se reconhecer sem se ofender.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

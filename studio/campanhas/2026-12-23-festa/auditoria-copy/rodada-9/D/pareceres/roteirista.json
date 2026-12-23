@@ -1,0 +1,35 @@
+{
+  "avaliador": "roteirista",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "evidencias_usadas": [
+    "auditoria-copy/rodada-9/pacote.md", "auditoria-copy/rodada-9/roteiros.md", "01-briefing.md",
+    "auditoria/rubrica-copy.md", "auditoria/rubrica.md", "marca/marca.md", "conhecimento/publico.md",
+    "conhecimento/verdade-do-produto.md", "docs/jurisprudencia-do-dono.md",
+    "campanhas/2026-12-20-socios/03-copy.md", "campanhas/2026-12-21-socio-em-dia/03-copy.md"
+  ],
+  "notas": {"gancho": 8.5, "argumento": 8.9, "clareza": 8.9, "linguagem": 8.7, "extensao": 9.1},
+  "justificativa": {
+    "gancho": {"natureza": "hipotese", "texto": "Número concreto e volume de trabalho fácil de imaginar; a repetição de 'trezentos' marca a fala.", "por_que_nao_e_10": "A primeira frase é neutra, até positiva (festa cheia); a dor só começa por volta de 2,5 s. Não diz quem confere e não tem 'sua'. É o mesmo defeito que a v4 da Sócio em dia tinha ('Trezentos sócios').", "metrica_que_confirma": "taxa de pulo e retenção nos 3 s"},
+    "argumento": {"natureza": "execucao", "texto": "Objeção nomeada, provas em ordem e virada que devolve o gancho: trezentos comprovantes viram nenhum.", "por_que_nao_e_10": "O ganho é operacional (nenhum comprovante); não diz o que a diretoria recebe de volta, que é aproveitar a festa, a dor central do briefing."},
+    "clareza": {"natureza": "execucao", "texto": "O antes e depois em números é o que melhor funciona no mudo.", "por_que_nao_e_10": "Gancho e virada são frases sem verbo principal; '300 pessoas na festa da torcida' sozinha não comunica problema. 'Ela' no CTA depende da frase anterior."},
+    "linguagem": {"natureza": "execucao", "texto": "'Pra conferir na porta' é fala de verdade.", "por_que_nao_e_10": "Frases nominais soam a manchete; nenhuma pessoa aparece na história até 'quem você escalar'."},
+    "extensao": {"natureza": "execucao", "texto": "69 palavras, contadas; mesma medida da referência de 29,2 s.", "por_que_nao_e_10": "Perto do teto, com a frase '300 pessoas na festa da torcida' dita duas vezes."}
+  },
+  "pontos_fortes": [
+    "Payoff exato: 'trezentos comprovantes' vira 'nenhum comprovante'.",
+    "Traz a objeção do briefing com todas as letras.",
+    "Não insinua golpe do torcedor nem desvio da diretoria."
+  ],
+  "problemas": [
+    {"descricao": "O primeiro segundo e meio é neutro.", "gravidade": "media", "criterio": "gancho", "evidencia": "batida 1, primeira frase (6 palavras)", "correcao": "Abrir pelo trabalho e por quem o faz: 'Sua diretoria com trezentos comprovantes pra conferir na porta da festa.'"},
+    {"descricao": "A virada não entrega o ganho humano.", "gravidade": "media", "criterio": "argumento", "evidencia": "batida 5", "correcao": "'Nenhum comprovante pra conferir. Sua diretoria curte a festa.'"},
+    {"descricao": "'Ela' sem dono na tela do CTA.", "gravidade": "baixa", "criterio": "clareza", "evidencia": "batida 6", "correcao": "'Você só paga quando sua torcida estiver no ar.'"}
+  ],
+  "riscos": [
+    "Condição da aprovação: levar a dor para o primeiro segundo.",
+    "Torcida pequena pode achar que 300 não é com ela.",
+    "Contra o meu veredito: número grande na tela para o polegar por si só, e o par 300 / nenhum pode ser o mais lembrado da série."
+  ],
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

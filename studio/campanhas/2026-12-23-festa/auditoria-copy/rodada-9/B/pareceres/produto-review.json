@@ -1,0 +1,81 @@
+{
+  "avaliador": "produto-review",
+  "veredito": "APROVA",
+  "evidencias_usadas": [
+    "auditoria-copy/rodada-9/pacote.md",
+    "auditoria-copy/rodada-9/roteiros.md",
+    "01-briefing.md",
+    "auditoria/rubrica-copy.md",
+    "auditoria/rubrica.md",
+    "conhecimento/verdade-do-produto.md",
+    "conhecimento/publico.md",
+    "marca/marca.md",
+    "docs/jurisprudencia-do-dono.md",
+    "campanhas/2026-12-20-socios/03-copy.md",
+    "campanhas/2026-12-21-socio-em-dia/03-copy.md",
+    "functions/src/api/ingressos.ts:178-253,438-510",
+    "functions/src/dominio/processamento.ts:81-153",
+    "functions/src/api/saas.ts:12,271-313",
+    "web/src/modulos/portaria/Portaria.tsx:292-300,594-650",
+    "web/src/modulos/admin/PortariaEquipe.tsx:58-62",
+    "web/src/modulos/publico/PaginaPedido.tsx:277-297,335",
+    "web/src/landing/Landing.tsx:121,184"
+  ],
+  "notas": {
+    "promessa": 9.2,
+    "clareza": 9.3,
+    "fidelidade": 9.5,
+    "cta": 9.2
+  },
+  "justificativa": {
+    "promessa": {
+      "natureza": "hipotese",
+      "texto": "'Sua diretoria curte a festa sem conferir comprovante' é desejável, cabe numa frase e tem o tamanho exato do produto: some a conferência de comprovante, não some a portaria.",
+      "por_que_nao_e_10": "É a volta quase literal do gancho, sem nada que se possa medir ou visualizar a mais.",
+      "metrica_que_confirma": "retenção média e cadastros de torcida no período"
+    },
+    "clareza": {
+      "natureza": "execucao",
+      "texto": "É o único em que todas as frases têm sujeito e se entendem sozinhas, inclusive a garantia ('quando sua torcida estiver no ar').",
+      "por_que_nao_e_10": "'O sistema' entra sem apresentação, e o gancho não diz onde a diretoria está (na porta)."
+    },
+    "fidelidade": {
+      "natureza": "execucao",
+      "texto": "Todas as frases conferem: compra pelo site, Pix confirmado e ingresso emitido na mesma transação (processamento.ts:81-153), leitor para quem for convidado (PortariaEquipe.tsx:59), baixa única (ingressos.ts:480-509).",
+      "por_que_nao_e_10": "'Sem conferir comprovante' vale para o que foi vendido pelo sistema; venda por fora continua pedindo conferência."
+    },
+    "cta": {
+      "natureza": "hipotese",
+      "texto": "Um passo, lugar, prazo e garantia verdadeira, tudo na voz. /cadastro existe.",
+      "por_que_nao_e_10": "A primeira frase tem 11 palavras com lugar e prazo juntos, e 'sua torcida' aparece duas vezes seguidas.",
+      "metrica_que_confirma": "cliques no link da bio e cadastros de torcida no período"
+    }
+  },
+  "pontos_fortes": [
+    "'Você escala quem lê o QR do ingresso na porta' deixa claro que alguém continua na porta e que a diretoria escolhe quem.",
+    "'Perde a festa' no gancho e 'curte a festa' na virada usam o mesmo sujeito e fecham o arco sem número a provar.",
+    "Garantia sem pronome solto."
+  ],
+  "problemas": [
+    {
+      "descricao": "O CTA junta lugar e prazo numa frase só, a mais longa do roteiro.",
+      "gravidade": "baixa",
+      "criterio": "cta",
+      "evidencia": "Batida 6, 11 palavras",
+      "correcao": "'Cadastre sua torcida antes da próxima festa.' na voz e 'Link na bio' no botão da tela (economiza 4 palavras)."
+    },
+    {
+      "descricao": "O gancho não situa a cena: a porta só aparece na batida 4.",
+      "gravidade": "baixa",
+      "criterio": "clareza",
+      "evidencia": "Batida 1",
+      "correcao": "'Sua diretoria perde a festa da torcida conferindo comprovante na porta.' (+2 palavras, pagas pelo corte do CTA)"
+    }
+  ],
+  "riscos": [
+    "'Antes da próxima festa' pode soar como ativação imediata: há aprovação do cadastro, vídeo na sede e conta de recebimento. Explicar no post.",
+    "Argumento contra a minha aprovação: sem número e com virada que espelha o gancho, pode ser correto demais e pouco memorável."
+  ],
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

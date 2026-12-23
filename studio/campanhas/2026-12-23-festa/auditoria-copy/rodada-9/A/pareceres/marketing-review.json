@@ -1,0 +1,26 @@
+{
+  "avaliador": "marketing-review",
+  "veredito": "VETA",
+  "evidencias_usadas": ["auditoria-copy/rodada-9/pacote.md", "auditoria-copy/rodada-9/roteiros.md (Roteiro A)", "01-briefing.md", "auditoria/rubrica-copy.md", "auditoria/rubrica.md", "marca/marca.md", "conhecimento/publico.md", "conhecimento/verdade-do-produto.md", "docs/jurisprudencia-do-dono.md", "2026-12-20-socios/03-copy.md", "2026-12-21-socio-em-dia/03-copy.md"],
+  "notas": {"objetivo": 7.5, "gancho": 8.2, "argumento": 7.8, "promessa": 7.5, "clareza": 8.2, "extensao": 9.0, "cta": 8.3},
+  "justificativa": {
+    "objetivo": {"natureza": "hipotese", "texto": "Vende controle de entrada, desejo real da diretoria, mas troca a hipótese do briefing (a dor pessoal de quem fica na porta) pela dor do número que não bate.", "por_que_nao_e_10": "A diretoria que perde a festa não aparece em nenhuma frase, e o gancho sugere gente entrando sem pagar.", "metrica_que_confirma": "cadastros de torcida em 7 dias e toques no link da bio"},
+    "gancho": {"natureza": "hipotese", "texto": "É o contraste numérico mais forte dos quatro: 200 pagaram, 230 entraram.", "por_que_nao_e_10": "A força vem da suspeita sobre 30 pessoas, que é a linha que o dono proibiu; e a 1ª frase, sozinha, é boa notícia (a tensão só chega na 2ª).", "metrica_que_confirma": "retenção nos 3 s e taxa de pulo"},
+    "argumento": {"natureza": "execucao", "texto": "Problema, mecanismo e resultado em ordem, com o número da abertura voltando na virada.", "por_que_nao_e_10": "A objeção 'vendo no Pix e na lista, e funciona' não é nomeada; o dinheiro na conta da torcida entra como assunto novo dentro da virada."},
+    "promessa": {"natureza": "execucao", "texto": "A igualdade entre pagantes e entradas é concreta e fácil de lembrar.", "por_que_nao_e_10": "O produto garante que cada ingresso entra uma vez só; não garante que todos que pagaram entrem nem que ninguém passe sem leitura."},
+    "clareza": {"natureza": "execucao", "texto": "Frases curtas e números legíveis no mudo.", "por_que_nao_e_10": "'Não segura essa conta' depende da frase anterior; em 'quando ela estiver no ar', depois de 'próxima festa', 'ela' pode ser a festa."},
+    "extensao": {"natureza": "execucao", "texto": "70 palavras (recontadas), dentro do teto.", "por_que_nao_e_10": "Está no limite e gasta 7 palavras com um segundo benefício na virada."},
+    "cta": {"natureza": "hipotese", "texto": "'Antes da próxima festa' dá motivo para agir e a garantia é verdadeira.", "por_que_nao_e_10": "'Ela' ambíguo na garantia; o caminho (link na bio) só aparece no botão, não na voz.", "metrica_que_confirma": "cliques no link da bio"}
+  },
+  "pontos_fortes": ["Contraste numérico que se entende no mudo", "O número da abertura volta resolvido na virada", "'Antes da próxima festa' cria prazo sem depender do calendário"],
+  "problemas": [
+    {"descricao": "Cruza a linha do dono: 230 entradas para 200 pagantes, seguido de 'comprovante na porta não segura essa conta', insinua que 30 pessoas entraram sem pagar (golpe do torcedor ou porta frouxa).", "gravidade": "critica", "criterio": "objetivo", "evidencia": "Batidas 1 e 2", "correcao": "Trocar a batida 1 por uma dor de trabalho, sem acusar ninguém: 'Todo mundo curtiu a festa da torcida menos quem organizou.'"},
+    {"descricao": "'Duzentas pagaram. Duzentas entraram.' soa como resultado garantido, maior que o que o sistema controla.", "gravidade": "alta", "criterio": "promessa", "evidencia": "Batida 5", "correcao": "Prometer o que o produto entrega: 'Na próxima festa sua diretoria também curte.'"},
+    {"descricao": "'Ela' pode se referir à festa: 'você só paga quando a festa estiver no ar'.", "gravidade": "media", "criterio": "cta", "evidencia": "Batida 6", "correcao": "'Você só paga quando estiver no ar' (já aprovada pelo dono) ou 'quando sua torcida estiver no ar'."},
+    {"descricao": "A objeção da lista no grupo não é nomeada.", "gravidade": "media", "criterio": "argumento", "evidencia": "Batida 2", "correcao": "'Lista no grupo não prova quem pagou.'"}
+  ],
+  "riscos": ["Comentários de torcedor ofendido ('tá chamando a gente de caloteiro?')", "Número hipotético lido como caso real, já que o aviso fica só no post"],
+  "argumento_contra_o_veredito": "O texto não acusa ninguém: cortesia ou convidado também explicam os 30, e a marca já fala em 'ingresso sem fraude'. Pode ser o gancho que mais segura nos 3 s.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

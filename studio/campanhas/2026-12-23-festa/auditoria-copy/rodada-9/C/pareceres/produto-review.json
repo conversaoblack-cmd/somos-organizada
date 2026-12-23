@@ -1,0 +1,88 @@
+{
+  "avaliador": "produto-review",
+  "veredito": "APROVA",
+  "evidencias_usadas": [
+    "auditoria-copy/rodada-9/pacote.md",
+    "auditoria-copy/rodada-9/roteiros.md",
+    "01-briefing.md",
+    "auditoria/rubrica-copy.md",
+    "auditoria/rubrica.md",
+    "conhecimento/verdade-do-produto.md",
+    "conhecimento/publico.md",
+    "marca/marca.md",
+    "docs/jurisprudencia-do-dono.md",
+    "campanhas/2026-12-20-socios/03-copy.md",
+    "campanhas/2026-12-21-socio-em-dia/03-copy.md",
+    "functions/src/api/ingressos.ts:178-253,438-510",
+    "functions/src/dominio/processamento.ts:81-153",
+    "functions/src/api/saas.ts:12,271-313",
+    "web/src/modulos/portaria/Portaria.tsx:292-300,594-650",
+    "web/src/modulos/admin/PortariaEquipe.tsx:58-62",
+    "web/src/modulos/publico/PaginaPedido.tsx:277-297,335",
+    "web/src/landing/Landing.tsx:121,184"
+  ],
+  "notas": {
+    "promessa": 9,
+    "clareza": 9.2,
+    "fidelidade": 9.2,
+    "cta": 9
+  },
+  "justificativa": {
+    "promessa": {
+      "natureza": "hipotese",
+      "texto": "'Quem organizou também curte' é o desejo mais humano dos quatro.",
+      "por_que_nao_e_10": "É um sentimento, não um resultado do produto: quem organiza ainda pode ser quem lê o QR, e a frase não diz o que mudou.",
+      "metrica_que_confirma": "retenção média e cadastros de torcida no período"
+    },
+    "clareza": {
+      "natureza": "execucao",
+      "texto": "Conta uma história em ordem (festa, porta, sistema, próxima festa) e se entende no mudo sem depender de pontuação.",
+      "por_que_nao_e_10": "'Quem organizou' não chama a diretoria pelo nome, e na virada fala de uma festa futura no passado."
+    },
+    "fidelidade": {
+      "natureza": "execucao",
+      "texto": "As provas das batidas 3 e 4 são verdade no código, e a cena da batida 2 é a do briefing.",
+      "por_que_nao_e_10": "A virada promete a experiência de quem organizou, que o produto facilita mas não garante."
+    },
+    "cta": {
+      "natureza": "hipotese",
+      "texto": "Um passo, lugar e garantia verdadeira; 'ela' só pode ser a torcida.",
+      "por_que_nao_e_10": "Sem motivo para agir agora, e a frase da garantia sozinha na tela fica com 'ela' sem dono.",
+      "metrica_que_confirma": "cliques no link da bio e cadastros de torcida no período"
+    }
+  },
+  "pontos_fortes": [
+    "'Todo mundo curtiu a festa da torcida menos quem organizou' é a dor mais reconhecível e não acusa ninguém.",
+    "O mais curto (66 palavras), com folga para respirar.",
+    "Causa e efeito em ordem: nada pede conhecimento de tecnologia."
+  ],
+  "problemas": [
+    {
+      "descricao": "A virada não diz o que o produto tirou das costas de quem organizou.",
+      "gravidade": "baixa",
+      "criterio": "promessa",
+      "evidencia": "Batida 5",
+      "correcao": "'Na próxima festa da torcida quem organiza também curte, sem conferir comprovante.' (12 palavras, total 69)"
+    },
+    {
+      "descricao": "'Quem organizou' no passado sobre 'a próxima festa'.",
+      "gravidade": "baixa",
+      "criterio": "clareza",
+      "evidencia": "Batida 5",
+      "correcao": "Trocar por 'quem organiza'."
+    },
+    {
+      "descricao": "'Ela' na garantia não se entende na frase isolada.",
+      "gravidade": "baixa",
+      "criterio": "cta",
+      "evidencia": "Batida 6",
+      "correcao": "'Você só paga quando sua torcida estiver no ar.'"
+    }
+  ],
+  "riscos": [
+    "Diretor que gosta de cuidar da porta pode não se reconhecer.",
+    "Argumento contra a minha aprovação: não nomeia a lista do grupo, metade da objeção do briefing, e a promessa emocional pode soar vaga para quem decide."
+  ],
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

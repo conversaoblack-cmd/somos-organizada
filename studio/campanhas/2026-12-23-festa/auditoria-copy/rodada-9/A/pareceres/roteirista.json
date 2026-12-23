@@ -1,0 +1,36 @@
+{
+  "avaliador": "roteirista",
+  "veredito": "VETA",
+  "evidencias_usadas": [
+    "auditoria-copy/rodada-9/pacote.md", "auditoria-copy/rodada-9/roteiros.md", "01-briefing.md",
+    "auditoria/rubrica-copy.md", "auditoria/rubrica.md", "marca/marca.md", "conhecimento/publico.md",
+    "conhecimento/verdade-do-produto.md", "docs/jurisprudencia-do-dono.md",
+    "campanhas/2026-12-20-socios/03-copy.md", "campanhas/2026-12-21-socio-em-dia/03-copy.md",
+    "web/src/modulos/portaria/Portaria.tsx:625-659 (contadores Vendidos e Entraram)"
+  ],
+  "notas": {"gancho": 7.5, "argumento": 7.8, "clareza": 7.8, "linguagem": 8.5, "extensao": 9.0},
+  "justificativa": {
+    "gancho": {"natureza": "hipotese", "texto": "É a lacuna de curiosidade mais forte dos quatro: dois números que não batem. Mas a conta só fecha se 30 pessoas entraram sem pagar, e isso aponta para golpe do torcedor ou porta furada pela própria diretoria.", "por_que_nao_e_10": "Cruza por inferência a linha do dono; a tensão só chega na segunda frase; não há 'sua'.", "metrica_que_confirma": "taxa de pulo e retenção nos 3 s; comentários acusando torcedor ou diretoria derrubam a nota"},
+    "argumento": {"natureza": "execucao", "texto": "A virada devolve o gancho com os mesmos números. Mas a objeção do briefing (Pix e lista no grupo funcionam) não é nomeada e a dor passa a ser controle, não a noite perdida na porta.", "por_que_nao_e_10": "Troca a hipótese do briefing pela dor de controle; 'o dinheiro cai na conta da torcida' abre um segundo assunto dentro da virada."},
+    "clareza": {"natureza": "execucao", "texto": "O miolo é claro e 'o torcedor compra' diz quem faz o quê.", "por_que_nao_e_10": "No CTA, 'ela' vem logo depois de 'próxima festa' e pode ser lida como a festa. 'Não segura essa conta' depende da frase anterior. 'Pagaram a festa' também se lê como bancaram a festa."},
+    "linguagem": {"natureza": "execucao", "texto": "Frases curtas e faláveis; 'escalar' é palavra de futebol.", "por_que_nao_e_10": "'Segurar a conta' é figura que tropeça num texto sobre pagamento; as frases numéricas soam a relatório."},
+    "extensao": {"natureza": "execucao", "texto": "70 palavras, contadas; cabe em cerca de 29 s.", "por_que_nao_e_10": "Está no teto, e os quatro números falados por extenso pedem pausa."}
+  },
+  "pontos_fortes": [
+    "Gancho e virada formam par: 200 e 230 viram 200 e 200.",
+    "'O torcedor compra, o sistema confere o Pix e libera o ingresso' é a prova 1 mais clara dos quatro.",
+    "'Antes da próxima festa' dá prazo verdadeiro ao CTA."
+  ],
+  "problemas": [
+    {"descricao": "O gancho deixa a conclusão de que 30 pessoas entraram sem pagar: insinua golpe do torcedor ou entrada liberada pela diretoria.", "gravidade": "critica", "criterio": "gancho", "evidencia": "batida 1, reforçada pela 5; regra do dono no pacote.md e 'Nunca' do 01-briefing.md", "correcao": "Trocar pela dor de quem organiza: 'Sua diretoria perde a festa da torcida conferindo comprovante na porta.' e refazer a virada no mesmo par."},
+    {"descricao": "'Ela' no CTA pode ser a festa.", "gravidade": "media", "criterio": "clareza", "evidencia": "batida 6", "correcao": "'Você só paga quando sua torcida estiver no ar.'"},
+    {"descricao": "A objeção não é nomeada e a frase depende da anterior.", "gravidade": "media", "criterio": "argumento", "evidencia": "batida 2", "correcao": "'Lista no grupo não prova quem pagou.'"}
+  ],
+  "riscos": [
+    "'Duzentas pagaram. Duzentas entraram.' pode soar como garantia de resultado; o sistema garante que cada ingresso entra uma vez, não que a porta barre quem está sem ingresso.",
+    "O contador 'Entraram' só conta ingresso lido no sistema: o painel sustenta o 200, mas o 230 não tem tela que o prove.",
+    "Contra o meu veredito: o texto nunca acusa ninguém e culpa o comprovante; dá para ler os 30 como pura desorganização, e este pode ser o gancho que mais retém."
+  ],
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

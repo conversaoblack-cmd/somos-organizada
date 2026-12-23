@@ -1,0 +1,25 @@
+{
+  "avaliador": "marketing-review",
+  "veredito": "APROVA",
+  "evidencias_usadas": ["auditoria-copy/rodada-9/pacote.md", "auditoria-copy/rodada-9/roteiros.md (Roteiro B)", "01-briefing.md", "auditoria/rubrica-copy.md", "auditoria/rubrica.md", "marca/marca.md", "conhecimento/publico.md", "conhecimento/verdade-do-produto.md", "docs/jurisprudencia-do-dono.md", "2026-12-20-socios/03-copy.md", "2026-12-21-socio-em-dia/03-copy.md"],
+  "notas": {"objetivo": 9.1, "gancho": 9.0, "argumento": 9.1, "promessa": 9.0, "clareza": 9.0, "extensao": 9.0, "cta": 9.0},
+  "justificativa": {
+    "objetivo": {"natureza": "hipotese", "texto": "É o que segue o briefing mais ao pé da letra: dor pessoal da diretoria, objeção da lista, sistema, diretoria livre.", "por_que_nao_e_10": "Diz a dor em vez de mostrar a cena; convence, mas emociona menos.", "metrica_que_confirma": "cadastros de torcida em 7 dias"},
+    "gancho": {"natureza": "hipotese", "texto": "Alvo ('sua diretoria'), perda e causa numa frase; a dor chega na 3ª palavra.", "por_que_nao_e_10": "Falta a porta, que é onde a cena acontece, e a frase soa como diagnóstico de anúncio, não como algo que alguém contaria.", "metrica_que_confirma": "retenção nos 3 s e taxa de pulo"},
+    "argumento": {"natureza": "execucao", "texto": "Única linha completa ao lado da D: nomeia a lista do grupo, derruba, prova e volta à dor.", "por_que_nao_e_10": "Sem uma marca de passagem ('Agora'), a troca do jeito antigo pelo sistema fica seca."},
+    "promessa": {"natureza": "execucao", "texto": "'Curte a festa sem conferir comprovante' é desejável, concreta e do tamanho do produto.", "por_que_nao_e_10": "Termina em 'conferir comprovante', a tarefa, e não no desejo."},
+    "clareza": {"natureza": "execucao", "texto": "Cada frase se sustenta sozinha e no mudo; nenhum pronome solto.", "por_que_nao_e_10": "'Você escala quem lê o QR do ingresso na porta' junta quatro informações."},
+    "extensao": {"natureza": "execucao", "texto": "70 palavras (recontadas), dentro do teto.", "por_que_nao_e_10": "20 das 70 estão no CTA, e o final pesa."},
+    "cta": {"natureza": "hipotese", "texto": "O mais completo: ação, lugar, prazo e garantia sem ambiguidade.", "por_que_nao_e_10": "Ação, lugar e prazo na mesma frase (11 palavras), e 'sua torcida' repetido em seguida.", "metrica_que_confirma": "cliques no link da bio"}
+  },
+  "pontos_fortes": ["Fala direto com quem decide desde a 1ª palavra", "Derruba a objeção do briefing com as palavras dela", "Garantia sem pronome ambíguo"],
+  "problemas": [
+    {"descricao": "O CTA empilha ação, lugar e prazo e consome 20 palavras.", "gravidade": "baixa", "criterio": "cta", "evidencia": "Batida 6", "correcao": "'Cadastre sua torcida no link da bio. Você só paga quando estiver no ar.' (14 palavras)"},
+    {"descricao": "Frase do QR comprida para uma leitura rápida.", "gravidade": "baixa", "criterio": "clareza", "evidencia": "Batida 4", "correcao": "'Na porta, quem você escalar lê o QR.'"},
+    {"descricao": "O gancho não diz onde a diretoria está; sem a porta, a cena fica abstrata.", "gravidade": "baixa", "criterio": "gancho", "evidencia": "Batida 1", "correcao": "'Sua diretoria perde a festa da torcida conferindo comprovante na porta.'"}
+  ],
+  "riscos": ["Tom de anúncio pode aumentar o pulo", "'Perde a festa' pode soar como cobrança a quem trabalha de graça"],
+  "argumento_contra_o_veredito": "Está correto em tudo e não é memorável em nada: falta a frase que alguém marcaria outro diretor para ler, e no orgânico é isso que dá alcance.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}
