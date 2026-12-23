@@ -11,6 +11,7 @@ import {Socios} from './composicoes/socios/Socios';
 import {DURACAO_SOCIOS} from './composicoes/socios/tempos';
 import {SocioEmDia} from './composicoes/socio-em-dia/SocioEmDia';
 import {DURACAO as DURACAO_SOCIO_EM_DIA} from './composicoes/socio-em-dia/tempos';
+import {MundoEmDia, TesteGente} from './composicoes/socio-em-dia/MundoEmDia';
 import {FORMATOS, FPS} from './formatos';
 import {carregarFontes} from './marca/fontes';
 
@@ -47,6 +48,8 @@ export const Root: React.FC = () => {
         <Composition id="SocioEmDia" component={SocioEmDia} durationInFrames={DURACAO_SOCIO_EM_DIA} fps={FPS} width={v.width} height={v.height} />
       </Folder>
       <Folder name="Testes">
+        <Composition id="TesteGenteReal" component={() => <TesteGente.Provider value><MundoEmDia /></TesteGente.Provider>} durationInFrames={DURACAO_SOCIO_EM_DIA} fps={FPS} width={v.width} height={v.height} />
+        <Composition id="TesteGenteCodigo" component={MundoEmDia} durationInFrames={DURACAO_SOCIO_EM_DIA} fps={FPS} width={v.width} height={v.height} />
         <Composition id="TesteKit" component={TesteKit} durationInFrames={180} fps={FPS} width={v.width} height={v.height} />
         <Composition
           id="TesteCelular3D"

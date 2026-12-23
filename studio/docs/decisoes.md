@@ -474,3 +474,14 @@ embaixo, arquibancada de quadradinhos chamando atenção atrás, legenda): preci
   e-mail; fatia do avatar no ATIVO), ritmo ("sócio." some antes de a voz acabar, erro da prévia 4; VENCIDA, aviso e ATIVO pedem
   mais tempo parado) e 3D (mãos, punhos e corpos em close). Cuidado apontado: fixar a pele do trio do close, para a de quem
   atrasou não ser a mais escura por sorteio.
+
+### 23/12/2026 · Sócio em dia: teste de mãos e pessoas de biblioteca (aguarda o dono)
+
+- Dono: "Corrigir e testar 3D". Baixados só no ambiente de teste: mãos do Godot XR Tools (CC0) e duas pessoas do Microsoft
+  Rocketbox (MIT, `Male_Adult_20` e `Male_Adult_04`). **Nenhum modelo está no Git**; o código do teste está (`scripts/assar-gente.mjs`,
+  `src/biblioteca/genteReal.ts`, composições `TesteGenteReal` e `TesteGenteCodigo`). O vídeo continua com a torcida feita em código.
+- Resultado: nos planos abertos (640, 675) o corpo deixa de ser um "ovo" (ombro, moletom, jeans); no close a mão ganha junta e unha.
+  Pendente se entrar: mindinho atravessa o cartão em 616; licenças em `PROCEDENCIA.md`; versão leve para a torcida inteira.
+- Defeito achado e corrigido: clarão branco de 1 quadro na quina da placa (quadro 640, também na prévia 4) era pixel inválido
+  (NaN) espalhado pelo bloom; os três materiais da arquibancada agora zeram pixel inválido.
+- Luz quente nas mãos também no gancho: testada e desfeita (manchava a placa de marrom).

@@ -5,6 +5,7 @@ import * as THREE from 'three';
 import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import {ENTRADA} from '../lib/movimento';
 import {capsula, elipsoide, espelhada, funde, malhaSdf, type P3, type Sdf} from './malhaSdf';
+import type {GenteReal} from './genteReal';
 import type {EstadoPlaca, LinhaDoTempoPlaca} from './Arquibancada3D';
 import {CARTAO, GEOMETRIA_TORCIDA, piso, texturaHalo, xDaColuna, centroDoCartao, type GeometriaTorcida} from './ArquibancadaTorcida';
 
@@ -46,6 +47,8 @@ export type ArquibancadaVivaProps = {
   afasta?: (c: number, l: number) => [number, number, number];
   /** a pele de um torcedor escolhida à mão (o trio do close); sem ela, sorteia */
   pele?: (c: number, l: number) => string | undefined;
+  /** TESTE: pessoas e mãos de biblioteca para quem está perto */
+  gente?: GenteReal;
 };
 
 /** quadros do pulo quando a crista passa */
@@ -171,6 +174,8 @@ float rh(vec2 p){ vec3 q = fract(vec3(p.xyx) * 0.1031); q += dot(q, q.yzx + 33.3
 float rn(vec2 p){ vec2 i = floor(p); vec2 f = fract(p); vec2 u = f*f*(3.0-2.0*f);
   return mix(mix(rh(i), rh(i+vec2(1.,0.)), u.x), mix(rh(i+vec2(0.,1.)), rh(i+vec2(1.,1.)), u.x), u.y); }
 `;
+/** pixel inválido (normal degenerada na quina) não pode chegar ao bloom: virava um clarão branco de 1 quadro */
+const LIMPA = 'if (!(dot(outgoingLight, vec3(1.0)) < 1e4)) outgoingLight = vec3(0.0);';
 type Casa = {value: number};
 
 function materialPlaca(uEmissao: {value: number}, uCasa: Casa) {
@@ -207,12 +212,12 @@ function materialPlaca(uEmissao: {value: number}, uCasa: Casa) {
         float nucleo = exp(-dot(vLocal.xy, vLocal.xy) / 0.05);
         vec3 luzPropria = vec3(0.036, 0.172, 1.0) * mix(0.92, 1.22, alto) * (0.94 + 0.16 * nucleo) + vec3(0.24, 0.32, 0.5) * bordaLuz * (0.55 + 0.45 * alto);`,
       )
-      .replace('#include <opaque_fragment>', '// só o herói brilha acima de 1: o reflexo das outras placas não vira estrela no bloom\noutgoingLight = mix(min(outgoingLight, vec3(0.55, 0.72, 1.0)), outgoingLight, vHeroi);\n// o reflexo frio somava vermelho no azul escuro e a placa puxava para o lilás\noutgoingLight.r = mix(min(outgoingLight.r, 0.3 * outgoingLight.g), outgoingLight.r, vHeroi);\noutgoingLight.g = mix(min(outgoingLight.g, 0.42 * outgoingLight.b), outgoingLight.g, vHeroi);\noutgoingLight *= mix(uCasa, 1.0, vHeroi);\noutgoingLight = mix(outgoingLight, luzPropria * (0.9 + 0.12 * max(0.0, vLuz - 1.0)) + 0.03 * min(outgoingLight, vec3(1.0)), 0.94 * clamp(vLuz, 0.0, 1.0));\n#include <opaque_fragment>');
+      .replace('#include <opaque_fragment>', '// só o herói brilha acima de 1: o reflexo das outras placas não vira estrela no bloom\noutgoingLight = min(outgoingLight, mix(vec3(0.55, 0.72, 1.0), vec3(1.25), vHeroi)); // o herói também tem teto\n// o reflexo frio somava vermelho no azul escuro e a placa puxava para o lilás\noutgoingLight.r = mix(min(outgoingLight.r, 0.3 * outgoingLight.g), outgoingLight.r, vHeroi);\noutgoingLight.g = mix(min(outgoingLight.g, 0.42 * outgoingLight.b), outgoingLight.g, vHeroi);\noutgoingLight *= mix(uCasa, 1.0, vHeroi);\noutgoingLight = mix(outgoingLight, luzPropria * (0.9 + 0.12 * max(0.0, vLuz - 1.0)) + 0.03 * min(outgoingLight, vec3(1.0)), 0.94 * clamp(vLuz, 0.0, 1.0));\n' + LIMPA + '\n#include <opaque_fragment>');
   };
   return m;
 }
 
-function materialGente(uCasa: Casa, roughness: number, contra: number) {
+function materialGente(uCasa: Casa, roughness: number, contra: number, cabelo = false) {
   const m = new THREE.MeshStandardMaterial({color: '#FFFFFF', roughness, metalness: 0, envMapIntensity: 0.5, vertexColors: true});
   m.onBeforeCompile = (sh) => {
     sh.uniforms.uCasa = uCasa;
@@ -224,7 +229,8 @@ function materialGente(uCasa: Casa, roughness: number, contra: number) {
         '#include <opaque_fragment>',
         `float contra = pow(clamp(1.0 - abs(dot(normal, normalize(vViewPosition))), 0.0, 1.0), 3.0) * smoothstep(-0.25, 0.75, normal.y);
         outgoingLight += vec3(0.20, 0.33, 0.75) * contra * uContra;
-        outgoingLight *= uCasa;\n#include <opaque_fragment>`,
+        ${cabelo ? 'outgoingLight *= mix(0.22, 1.0, smoothstep(0.10, 0.34, dot(texture2D(map, vMapUv).rgb, vec3(0.3, 0.59, 0.11))));' : ''}
+        outgoingLight *= uCasa;\n${LIMPA}\n#include <opaque_fragment>`,
       );
   };
   return m;
@@ -249,7 +255,7 @@ function materialConcreto(uCasa: Casa) {
         diffuseColor.rgb *= mix(0.42, 1.0, smoothstep(-0.5, 0.15, vPeca.z));
         diffuseColor.rgb *= 1.0 + 0.45 * smoothstep(0.462, 0.492, vPeca.z);`,
       )
-      .replace('#include <opaque_fragment>', 'outgoingLight *= uCasa;\n#include <opaque_fragment>');
+      .replace('#include <opaque_fragment>', 'outgoingLight *= uCasa;\n' + LIMPA + '\n#include <opaque_fragment>');
   };
   return m;
 }
@@ -296,7 +302,7 @@ const CAMISAS = ['#131A2B', '#1A2236', '#10141F', '#20263A', '#161B28', '#0E1626
 /** peles brasileiras, de clara a retinta */
 const PELES = ['#8A5A3C', '#6B432C', '#4A2D1E', '#A87552', '#5A3826', '#3A2318'];
 
-export const ArquibancadaViva: React.FC<ArquibancadaVivaProps> = ({placas, semente, apagada, emissao, halo, heroi, crista, casa, visivel, afasta, pele: peleDe, geometria = GEOMETRIA_TORCIDA}) => {
+export const ArquibancadaViva: React.FC<ArquibancadaVivaProps> = ({placas, semente, apagada, emissao, halo, heroi, crista, casa, visivel, afasta, pele: peleDe, gente, geometria = GEOMETRIA_TORCIDA}) => {
   const g = geometria;
   const frame = useCurrentFrame();
   const {invalidate} = useThree();
@@ -349,6 +355,20 @@ export const ArquibancadaViva: React.FC<ArquibancadaVivaProps> = ({placas, semen
     return {placa, gente: [geometriasDoTorcedor(false), geometriasDoTorcedor(true)]};
   }, [dados]);
   const mat = useMemo(() => ({placa: materialPlaca(uEmissao, uCasa), camisa: materialGente(uCasa, 0.95, 0.3), pele: materialGente(uCasa, 1, 0.1), maos: materialGente(uCasa, 0.62, 0.12)}), [uCasa, uEmissao]);
+  const matReal = useMemo(
+    () =>
+      gente?.pessoas.map((p) => {
+        const corpo = materialGente(uCasa, 1, 0.1);
+        corpo.map = p.roupa;
+        corpo.normalMap = p.relevo;
+        corpo.normalScale.set(0.75, 0.75);
+        const cabeca = materialGente(uCasa, 0.95, 0.08, true);
+        cabeca.map = p.rosto;
+        return {corpo, cabeca};
+      }),
+    [gente, uCasa],
+  );
+  const rReal = [useRef<THREE.InstancedMesh>(null), useRef<THREE.InstancedMesh>(null), useRef<THREE.InstancedMesh>(null), useRef<THREE.InstancedMesh>(null)];
   const texHalo = useMemo(() => texturaHalo(), []);
   const corApagada = useMemo(() => new THREE.Color(apagada), [apagada]);
 
@@ -442,14 +462,50 @@ export const ArquibancadaViva: React.FC<ArquibancadaVivaProps> = ({placas, semen
     invalidate();
   }, [frame, dados, malha, geo, corApagada, emissao, halo, casa, heroi, uCasa, uEmissao, invalidate]);
 
+  // TESTE: copia as matrizes e as cores de quem está perto para a pessoa de biblioteca (metade cada uma)
+  useLayoutEffect(() => {
+    if (!gente) return;
+    const m = new THREE.Matrix4();
+    const cor = new THREE.Color();
+    dados.forEach((d, i) => {
+      const {k, i: j} = malha.onde[i];
+      if (!k) return;
+      const qual = (d.c + d.l) % 2; // o herói (20, 6) usa a primeira
+      for (const q of [0, 1]) {
+        const [rc, rh] = [rReal[2 * q].current!, rReal[2 * q + 1].current!];
+        rCamisa[1].current!.getMatrixAt(j, m);
+        if (q !== qual) m.makeScale(0.00001, 0.00001, 0.00001);
+        rc.setMatrixAt(j, m);
+        rh.setMatrixAt(j, m);
+        rCamisa[1].current!.getColorAt(j, cor);
+        rc.setColorAt(j, cor.multiplyScalar(1.7));
+        rPele[1].current!.getColorAt(j, cor);
+        rh.setColorAt(j, cor.multiplyScalar(1.5));
+      }
+    });
+    for (const r of rReal) {
+      r.current!.instanceMatrix.needsUpdate = true;
+      r.current!.instanceColor!.needsUpdate = true;
+    }
+    invalidate();
+  });
+
   return (
     <group>
       <Concreto g={g} uCasa={uCasa} />
+      {gente && matReal
+        ? gente.pessoas.map((p, q) => (
+            <React.Fragment key={`real-${q}`}>
+              <instancedMesh ref={rReal[2 * q]} args={[p.corpo, matReal[q].corpo, malha.conta[1]]} frustumCulled={false} />
+              <instancedMesh ref={rReal[2 * q + 1]} args={[p.cabeca, matReal[q].cabeca, malha.conta[1]]} frustumCulled={false} />
+            </React.Fragment>
+          ))
+        : null}
       {geo.gente.map((g3, k) => (
         <React.Fragment key={k}>
-          <instancedMesh ref={rCamisa[k]} args={[g3.camisa, mat.camisa, malha.conta[k]]} frustumCulled={false} />
-          <instancedMesh ref={rPele[k]} args={[g3.pele, mat.pele, malha.conta[k]]} frustumCulled={false} />
-          <instancedMesh ref={rMaos[k]} args={[g3.maos, mat.maos, malha.conta[k]]} frustumCulled={false} />
+          <instancedMesh ref={rCamisa[k]} args={[g3.camisa, mat.camisa, malha.conta[k]]} frustumCulled={false} visible={!(gente && k)} />
+          <instancedMesh ref={rPele[k]} args={[g3.pele, mat.pele, malha.conta[k]]} frustumCulled={false} visible={!(gente && k)} />
+          <instancedMesh ref={rMaos[k]} args={[gente && k ? gente.maos : g3.maos, mat.maos, malha.conta[k]]} frustumCulled={false} />
         </React.Fragment>
       ))}
       <instancedMesh ref={rPlaca} args={[geo.placa, mat.placa, n]} frustumCulled={false} />

@@ -4,11 +4,13 @@ import React, {useLayoutEffect, useMemo} from 'react';
 import {AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig} from 'remotion';
 import * as THREE from 'three';
 import {AmbienteNoite, ArquibancadaViva} from '../../biblioteca/ArquibancadaViva';
+import {useGenteReal} from '../../biblioteca/genteReal';
 import {Acabamento, Nevoa} from '../../biblioteca/Atmosfera3D';
 import {COR} from '../../marca/tokens';
 import {afastaEm, juntaAtras, cameraNoQuadro, casaNoQuadro, CENTRO_HEROI, cristaDe, cristaFinal, heroiNoQuadro, linhaDoTempo, peleDoTrio, PLACA_APAGADA, SEMENTE, visivel, type Camera} from './mundo';
 import {MOMENTO, PLANO} from './tempos';
 
+export const TesteGente = React.createContext(false);
 export type Recorte = {x: number; y: number; w: number; h: number};
 const FOCO: [number, number, number] = [CENTRO_HEROI.x, CENTRO_HEROI.y, CENTRO_HEROI.z];
 /** névoa só ATRÁS da placa herói (a câmera entra nela e não pode atravessar camada) */
@@ -46,6 +48,8 @@ export const MundoEmDia: React.FC<{recorte?: Recorte}> = ({recorte}) => {
   const cam = cameraNoQuadro(frame);
   const casa = casaNoQuadro(frame);
   const heroi = useMemo(() => heroiNoQuadro(frame), [frame]);
+  const testa = React.useContext(TesteGente);
+  const gente = useGenteReal(testa);
   const c = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
   const fim = frame >= PLANO.sistema;
   const atmosfera = fim ? interpolate(frame, [MOMENTO.reacende, MOMENTO.abreDe], [0, 0.6], c) : interpolate(frame, [0, 96, 122], [1, 1, 0], c);
@@ -61,6 +65,7 @@ export const MundoEmDia: React.FC<{recorte?: Recorte}> = ({recorte}) => {
     o.position.set(...FOCO);
     return o;
   }, []);
+  if (testa && !gente) return null;
   return (
     <AbsoluteFill style={{width: r.w, height: r.h, overflow: 'hidden', backgroundColor: COR.fundo}}>
       <ThreeCanvas flat width={r.w} height={r.h} camera={{fov: cam.fov, near: 0.05, far: 90}} gl={{antialias: false, stencil: false, preserveDrawingBuffer: true}}>
@@ -76,7 +81,7 @@ export const MundoEmDia: React.FC<{recorte?: Recorte}> = ({recorte}) => {
         <pointLight position={[FOCO[0], FOCO[1] - 0.05, FOCO[2] + 0.45]} intensity={3.4 * luzHeroi} distance={3.4} decay={1.6} color={COR.azul} />
         {/* a pele de quem segura a placa reacesa volta a ter cor (só o azul deixava a mão preta) */}
         {fim ? <pointLight position={[FOCO[0], FOCO[1] - 0.16, FOCO[2] + 0.5]} intensity={0.55 * Math.min(1, heroi.luz)} distance={0.95} decay={1.4} color="#FFE3CC" /> : null}
-        <ArquibancadaViva placas={linhaDoTempo} semente={SEMENTE} apagada={PLACA_APAGADA} emissao={0.52} halo={0.16} heroi={heroi} crista={frame < PLANO.assinatura + 40 ? cristaDe : cristaFinal} casa={casa} visivel={visivel} afasta={afasta} pele={peleDoTrio} />
+        <ArquibancadaViva placas={linhaDoTempo} semente={SEMENTE} apagada={PLACA_APAGADA} emissao={0.52} halo={0.16} heroi={heroi} crista={frame < PLANO.assinatura + 40 ? cristaDe : cristaFinal} casa={casa} visivel={visivel} afasta={afasta} pele={peleDoTrio} gente={gente} />
         {atmosfera > 0 ? <Nevoa camadas={CAMADAS_NEVOA} forca={0.2 * atmosfera} quadro={frame} cor="#5F86E6" /> : null}
         <Acabamento foco={FOCO} faixa={0.5} bokeh={bokeh} bloom={0.5} />
       </ThreeCanvas>
