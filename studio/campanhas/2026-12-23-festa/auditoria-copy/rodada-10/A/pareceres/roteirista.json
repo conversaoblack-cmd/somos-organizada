@@ -1,0 +1,94 @@
+{
+  "avaliador": "roteirista",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Tirar do gancho o número afirmado como fato sobre a diretoria de quem assiste, ou trocar por uma perda que valha para torcida de qualquer tamanho.",
+  "evidencias_usadas": [
+    "auditoria-copy/rodada-10/pacote.md",
+    "auditoria-copy/rodada-10/roteiros.md",
+    "01-briefing.md",
+    "auditoria/rubrica-copy.md",
+    "auditoria/rubrica.md",
+    "marca/marca.md",
+    "conhecimento/publico.md",
+    "conhecimento/verdade-do-produto.md",
+    "docs/jurisprudencia-do-dono.md",
+    "campanhas/2026-12-20-socios/03-copy.md",
+    "campanhas/2026-12-21-socio-em-dia/03-copy.md"
+  ],
+  "notas": {
+    "gancho": 8.7,
+    "argumento": 9.0,
+    "clareza": 9.1,
+    "linguagem": 9.0,
+    "extensao": 9.4
+  },
+  "justificativa": {
+    "gancho": {
+      "natureza": "hipotese",
+      "texto": "Número concreto e 'sua diretoria' logo na abertura; a cena da porta é reconhecível.",
+      "por_que_nao_e_10": "'Conferiu trezentos comprovantes' relata uma tarefa, não uma perda: pode soar como trabalho bem feito. O número é hipotético, mas é dito como fato sobre quem assiste; torcida pequena responde 'não foi a minha'.",
+      "metrica_que_confirma": "taxa de pulo e retenção nos 3 s"
+    },
+    "argumento": {
+      "natureza": "execucao",
+      "texto": "É o melhor fechamento dos três: 'sem conferir nenhum comprovante' responde ao gancho com as mesmas palavras.",
+      "por_que_nao_e_10": "O gancho fala de comprovante e a frase 2 pula para a lista sem ponte. A perda da festa só aparece na virada, sem ter sido plantada antes."
+    },
+    "clareza": {
+      "natureza": "execucao",
+      "texto": "Todas as frases se entendem sozinhas e sem depender de pontuação.",
+      "por_que_nao_e_10": "'O sistema vende' não diz o quê até o fim da frase, que traz três ações de uma vez."
+    },
+    "linguagem": {
+      "natureza": "execucao",
+      "texto": "'Escalar' e 'curte' são naturais; sem jargão de startup.",
+      "por_que_nao_e_10": "'Sua diretoria conferiu trezentos comprovantes' tem tom de relatório; 'quem você escalar lê' é ordem pouco falada."
+    },
+    "extensao": {
+      "natureza": "execucao",
+      "texto": "67 palavras, contadas uma a uma; perto de 28 s pela referência de 69 palavras em 29,2 s.",
+      "por_que_nao_e_10": "Sobra pouca margem para a pausa antes da virada."
+    }
+  },
+  "pontos_fortes": [
+    "A virada retoma o comprovante do gancho e fecha o ciclo aberto na primeira frase",
+    "'Na porta' situa a leitura do QR",
+    "Cada frase funciona no mudo"
+  ],
+  "problemas": [
+    {
+      "descricao": "Número hipotético afirmado como fato sobre a diretoria de quem assiste, com verbo neutro",
+      "gravidade": "média",
+      "criterio": "gancho",
+      "evidencia": "batida 1",
+      "correcao": "Trocar por 'Sua diretoria perde a festa conferindo comprovante na porta.'"
+    },
+    {
+      "descricao": "Salto de comprovante para lista sem ligação",
+      "gravidade": "baixa",
+      "criterio": "argumento",
+      "evidencia": "batidas 1 e 2",
+      "correcao": "'Lista no grupo tem nome, mas não prova quem pagou.'"
+    },
+    {
+      "descricao": "'Vende' sem objeto e três ações na mesma frase",
+      "gravidade": "baixa",
+      "criterio": "clareza",
+      "evidencia": "batida 3",
+      "correcao": "'Agora o sistema vende o ingresso e confere o Pix sozinho.'"
+    }
+  ],
+  "riscos": [
+    "Comentário do tipo 'minha festa nem tem trezentas pessoas'; o aviso de exemplo fica no post, que quem está rolando o feed pode não ler",
+    "'Não prova quem pagou' chega perto de suspeitar do torcedor, mas não cruza a linha: critica a lista, não a pessoa"
+  ],
+  "cruza_linha_golpe_ou_desvio": false,
+  "vieses": {
+    "usado": ["especificidade", "autorrelevância", "contraste", "payoff do gancho", "baixo atrito"],
+    "falta": ["aversão à perda no gancho", "reciprocidade (não há insight útil além do produto)"],
+    "nao_se_aplica": ["gesto >= 1,5 s (só texto em julgamento)", "autoridade"]
+  },
+  "argumento_contra_o_veredito": "O número pode ser justamente o que para o polegar: é o único gancho específico dos três, e a rubrica cita número como uma das formas válidas.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

@@ -1,0 +1,108 @@
+{
+  "avaliador": "roteirista",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Trocar a virada 'também curte', que depende do contexto, por uma frase que feche a cena da porta aberta no gancho.",
+  "evidencias_usadas": [
+    "auditoria-copy/rodada-10/pacote.md",
+    "auditoria-copy/rodada-10/roteiros.md",
+    "01-briefing.md",
+    "auditoria/rubrica-copy.md",
+    "auditoria/rubrica.md",
+    "marca/marca.md",
+    "conhecimento/publico.md",
+    "conhecimento/verdade-do-produto.md",
+    "docs/jurisprudencia-do-dono.md",
+    "campanhas/2026-12-20-socios/03-copy.md",
+    "campanhas/2026-12-21-socio-em-dia/03-copy.md"
+  ],
+  "notas": {
+    "gancho": 9.1,
+    "argumento": 8.9,
+    "clareza": 8.9,
+    "linguagem": 9.1,
+    "extensao": 9.4
+  },
+  "justificativa": {
+    "gancho": {
+      "natureza": "hipotese",
+      "texto": "'Sua diretoria perde a festa' põe dono e perda nas primeiras palavras, e a mesma frase traz a causa e o lugar. Vale para torcida de qualquer tamanho.",
+      "por_que_nao_e_10": "Onze palavras, mais de 4 s de fala; 'da torcida' atrasa a cena da porta. Não tem número.",
+      "metrica_que_confirma": "taxa de pulo e retenção nos 3 s"
+    },
+    "argumento": {
+      "natureza": "execucao",
+      "texto": "Perda, objeção, duas provas e virada, sem batida sobrando.",
+      "por_que_nao_e_10": "O gancho fala de comprovante e a frase 2 pula para a lista sem ponte. A prova 2 perdeu 'na porta', e a virada não retoma nem porta nem comprovante."
+    },
+    "clareza": {
+      "natureza": "execucao",
+      "texto": "Uma ideia por frase na maior parte; o gancho se entende sozinho.",
+      "por_que_nao_e_10": "'Também curte' não diz o quê nem junto com quem, e no Instagram lembra o botão de curtir. 'O sistema vende' demora a dizer o quê."
+    },
+    "linguagem": {
+      "natureza": "execucao",
+      "texto": "'Perde a festa' e 'escalar' são fala natural de diretoria.",
+      "por_que_nao_e_10": "'Quem você escalar lê o QR do ingresso' é ordem de frase pouco falada, e 'ingresso' volta logo em seguida."
+    },
+    "extensao": {
+      "natureza": "execucao",
+      "texto": "66 palavras, contadas uma a uma; perto de 28 s pela referência de 69 palavras em 29,2 s.",
+      "por_que_nao_e_10": "O gancho é longo para uma primeira frase; o total está bem."
+    }
+  },
+  "pontos_fortes": [
+    "Perda, causa e lugar numa frase só, sem depender de número hipotético",
+    "É o mais curto dos três",
+    "Nenhuma batida repetida"
+  ],
+  "problemas": [
+    {
+      "descricao": "A virada depende do contexto e não fecha a cena da porta",
+      "gravidade": "média",
+      "criterio": "clareza",
+      "evidencia": "batida 5",
+      "correcao": "'Na próxima festa sua diretoria aproveita lá dentro.'"
+    },
+    {
+      "descricao": "Salto de comprovante para lista sem ligação",
+      "gravidade": "baixa",
+      "criterio": "argumento",
+      "evidencia": "batidas 1 e 2",
+      "correcao": "'Lista no grupo tem nome, mas não prova quem pagou.'"
+    },
+    {
+      "descricao": "'Vende' sem objeto e três ações na mesma frase",
+      "gravidade": "baixa",
+      "criterio": "clareza",
+      "evidencia": "batida 3",
+      "correcao": "'Agora o sistema vende o ingresso e confere o Pix sozinho.'"
+    },
+    {
+      "descricao": "A leitura do QR perdeu o lugar e está em ordem pouco falada",
+      "gravidade": "baixa",
+      "criterio": "linguagem",
+      "evidencia": "batida 4",
+      "correcao": "'Você escala quem lê o QR na porta.'"
+    },
+    {
+      "descricao": "Gancho longo",
+      "gravidade": "baixa",
+      "criterio": "gancho",
+      "evidencia": "batida 1",
+      "correcao": "'Sua diretoria perde a festa conferindo comprovante na porta.' (9 palavras)"
+    }
+  ],
+  "riscos": [
+    "Alguém ainda fica na porta lendo o QR; a imagem não pode sugerir portaria sem ninguém",
+    "'Não prova quem pagou' chega perto de suspeitar do torcedor, mas não cruza a linha: critica a lista, não a pessoa"
+  ],
+  "cruza_linha_golpe_ou_desvio": false,
+  "vieses": {
+    "usado": ["aversão à perda", "autorrelevância", "contraste", "uma ideia por cena", "baixo atrito"],
+    "falta": ["especificidade numérica no gancho", "reciprocidade (não há insight útil além do produto)"],
+    "nao_se_aplica": ["gesto >= 1,5 s (só texto em julgamento)", "autoridade"]
+  },
+  "argumento_contra_o_veredito": "Sem número, o gancho pode soar como queixa genérica, e o roteiro A fecha melhor o argumento porque a virada retoma o comprovante com as mesmas palavras.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

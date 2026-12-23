@@ -523,3 +523,5 @@ embaixo, arquibancada de quadradinhos chamando atenção atrás, legenda): preci
 - **Lição:** a mesma v8 tirou 9,33 avaliada sozinha e 9,06 ao lado de outras. Nota isolada tem folga de uns 0,3; para escolher, compare
   às cegas com a versão atual no meio.
 - A v8 ganha em argumento e fidelidade; a "surpresa" ganha em linguagem, gancho e extensão. A r10 testa três fusões.
+- r10 (três fusões): "perda direta" vence por 5 a 0. "Só a sua diretoria não curtiu" caiu porque soa "não gostou"; "conferiu trezentos
+  comprovantes" caiu por afirmar número hipotético como fato. A r11 testa a vencedora contra a mesma com as trocas que a mesa pediu.

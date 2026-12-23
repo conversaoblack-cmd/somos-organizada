@@ -1,0 +1,104 @@
+{
+  "avaliador": "marketing-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Trocar o gancho por uma frase em que a perda da diretoria (perder a festa) seja dita, sem afirmar um número que não é dela.",
+  "evidencias_usadas": [
+    "auditoria-copy/rodada-10/pacote.md",
+    "auditoria-copy/rodada-10/roteiros.md (Roteiro A)",
+    "01-briefing.md",
+    "auditoria/rubrica-copy.md",
+    "auditoria/rubrica.md",
+    "marca/marca.md",
+    "conhecimento/publico.md",
+    "conhecimento/verdade-do-produto.md",
+    "docs/jurisprudencia-do-dono.md",
+    "campanhas/2026-12-20-socios/03-copy.md",
+    "campanhas/2026-12-21-socio-em-dia/03-copy.md",
+    "campanhas/2026-12-21-caravana/03-copy.md"
+  ],
+  "notas": {
+    "objetivo": 8.9,
+    "gancho": 8.6,
+    "argumento": 9.1,
+    "promessa": 9.2,
+    "clareza": 9.1,
+    "extensao": 9.4,
+    "cta": 9.1
+  },
+  "justificativa": {
+    "objetivo": {
+      "natureza": "hipotese",
+      "texto": "Mostra a festa vendida e conferida pelo sistema, mas a dor pessoal do briefing (não aproveitar a festa) só aparece na virada, no bloco 5.",
+      "por_que_nao_e_10": "O gancho fala de volume de trabalho, não de quem perdeu a festa; a hipótese do briefing é a dor pessoal.",
+      "metrica_que_confirma": "cadastros de torcida em 7 dias e toques no link da bio (≥ 1% do alcance)"
+    },
+    "gancho": {
+      "natureza": "hipotese",
+      "texto": "Número concreto e cena reconhecível, mas a frase é um relato no passado: não diz o que a diretoria perdeu.",
+      "por_que_nao_e_10": "Afirma como fato um número hipotético sobre a diretoria de quem assiste; torcida menor responde 'não é comigo'. O número 300 já foi apontado como grande demais na v4 da Sócio em dia.",
+      "metrica_que_confirma": "taxa de pulo e retenção nos 3 s (≥ 60%)"
+    },
+    "argumento": {
+      "natureza": "execucao",
+      "texto": "Ordem lógica: trabalho de hoje, por que a lista falha, venda, porta, resultado. A virada responde ao gancho com a mesma palavra (comprovante).",
+      "por_que_nao_e_10": "A ligação entre comprovante (bloco 1) e lista (bloco 2) fica por conta de quem ouve."
+    },
+    "promessa": {
+      "natureza": "execucao",
+      "texto": "A mais concreta dos três: diz o desejo (curtir) e o que some (conferir comprovante).",
+      "por_que_nao_e_10": "'Nenhum' é absoluto e só vale para o que for vendido pelo sistema; 'curte sem conferir' pode soar como descuido, falta 'precisar'."
+    },
+    "clareza": {
+      "natureza": "execucao",
+      "texto": "Frases inteiras, com sujeito, entendidas no mudo.",
+      "por_que_nao_e_10": "'Curte sem conferir nenhum comprovante' admite a leitura de diretoria relaxada; 'no ar' exige inferência."
+    },
+    "extensao": {
+      "natureza": "execucao",
+      "texto": "67 palavras contadas (9+7+11+14+10+16), abaixo de 70; perto de 28,5 s pela referência do pacote.",
+      "por_que_nao_e_10": "Pouca folga para pausas; o CTA sozinho leva 16 palavras."
+    },
+    "cta": {
+      "natureza": "hipotese",
+      "texto": "Um passo, lugar certo (link na bio) e garantia verdadeira (só paga depois de publicar).",
+      "por_que_nao_e_10": "Não dá motivo para agir agora nem se liga à festa.",
+      "metrica_que_confirma": "cliques no link da bio e cadastros no período"
+    }
+  },
+  "pontos_fortes": [
+    "Virada com resultado concreto: curtir e não conferir comprovante.",
+    "Gancho e virada usam a mesma palavra, comprovante.",
+    "Não cruza a linha do dono: não acusa torcedor nem diretoria.",
+    "67 palavras, dentro do limite."
+  ],
+  "problemas": [
+    {
+      "descricao": "O gancho relata uma tarefa e não nomeia a perda; o número é hipotético e dito como fato sobre a diretoria de quem assiste.",
+      "gravidade": "media",
+      "criterio": "gancho",
+      "evidencia": "Bloco 1: 'Sua diretoria conferiu trezentos comprovantes na porta da festa.'",
+      "correcao": "'Sua diretoria perde a festa da torcida conferindo comprovante na porta.'"
+    },
+    {
+      "descricao": "'Curte sem conferir nenhum comprovante' pode ser lido como descuido e traz um absoluto.",
+      "gravidade": "baixa",
+      "criterio": "promessa",
+      "evidencia": "Bloco 5",
+      "correcao": "'Sua diretoria curte a festa sem precisar conferir comprovante.'"
+    },
+    {
+      "descricao": "CTA sem motivo de tempo e sem ligação com a festa.",
+      "gravidade": "baixa",
+      "criterio": "cta",
+      "evidencia": "Bloco 6",
+      "correcao": "Voz: 'Cadastre sua torcida antes da próxima festa.' Tela: a mesma frase e 'Link na bio.'"
+    }
+  ],
+  "riscos": [
+    "Comentário do tipo 'nossa festa não tem trezentas pessoas' desviar a conversa.",
+    "A ressalva do número está só no post, que muita gente não lê."
+  ],
+  "argumento_contra_o_proprio_veredito": "Número costuma parar o polegar melhor que frase sem número, e 300 é um tamanho plausível de festa; na prática o gancho A pode reter mais que os outros dois.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

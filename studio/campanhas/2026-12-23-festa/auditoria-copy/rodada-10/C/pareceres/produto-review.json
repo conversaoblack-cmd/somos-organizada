@@ -1,0 +1,92 @@
+{
+  "avaliador": "produto-review",
+  "veredito": "APROVA",
+  "evidencias_usadas": [
+    "auditoria-copy/rodada-10/pacote.md",
+    "auditoria-copy/rodada-10/roteiros.md",
+    "01-briefing.md",
+    "auditoria/rubrica-copy.md",
+    "auditoria/rubrica.md",
+    "marca/marca.md",
+    "conhecimento/publico.md",
+    "conhecimento/verdade-do-produto.md",
+    "docs/jurisprudencia-do-dono.md",
+    "campanhas/2026-12-20-socios/03-copy.md",
+    "campanhas/2026-12-21-socio-em-dia/03-copy.md",
+    "functions/src/api/ingressos.ts",
+    "functions/src/dominio/processamento.ts",
+    "functions/src/api/saas.ts (trechos)",
+    "web/src/modulos/admin/PortariaEquipe.tsx",
+    "web/src/modulos/publico/PaginaPedido.tsx (trechos)",
+    "web/src/modulos/portaria/Portaria.tsx (busca)",
+    "web/src/App.tsx (busca da rota /cadastro)"
+  ],
+  "notas": { "promessa": 9.2, "clareza": 9.2, "fidelidade": 9.4, "cta": 9.0 },
+  "justificativa": {
+    "promessa": {
+      "natureza": "hipotese",
+      "texto": "O gancho nomeia a perda e a virada devolve exatamente o que se perdeu. O produto sustenta: o Pix se confirma sozinho e outra pessoa pode ler o QR.",
+      "por_que_nao_e_10": "'Também curte' não diz com quem nem o quê; o ganho fica menos concreto do que a perda do gancho.",
+      "metrica_que_confirma": "retenção média e cadastros de torcida em 7 dias"
+    },
+    "clareza": {
+      "natureza": "execucao",
+      "texto": "Uma frase só traz quem, o que perde e por quê. 'Agora' marca a passagem para a solução.",
+      "por_que_nao_e_10": "Na batida 3 o que se vende só aparece no fim da frase; na batida 4 a frase não diz onde o QR é lido."
+    },
+    "fidelidade": {
+      "natureza": "execucao",
+      "texto": "Todas as frases de produto conferem: confirmação do Pix e emissão do ingresso (processamento.ts:71-153), portaria por convite (PortariaEquipe.tsx:59-61), entrada única mesmo com dois leitores (ingressos.ts:480-509), cobrança só ao publicar (saas.ts:271-301). Sem número inventado e sem absoluto.",
+      "por_que_nao_e_10": "'O sistema vende' é simplificação: quem vende é a torcida, pelo sistema. A tela precisa mostrar a página da torcida para não parecer revenda."
+    },
+    "cta": {
+      "natureza": "hipotese",
+      "texto": "Um passo, caminho que existe (/cadastro) e garantia verdadeira: a 1ª fatura nasce ao publicar, com vencimento em 7 dias.",
+      "por_que_nao_e_10": "Genérico: não liga o cadastro à próxima festa nem dá motivo para fazer agora.",
+      "metrica_que_confirma": "toques no link da bio (meta do briefing: 1% do alcance) e cadastros em 7 dias"
+    }
+  },
+  "pontos_fortes": [
+    "Gancho verdadeiro para torcida de qualquer tamanho, no presente e sem número.",
+    "O mais fiel dos três: nenhuma frase precisa de aviso no post.",
+    "Diz que alguém escalado lê o QR; não promete porta sem gente, fila zero nem print barrado."
+  ],
+  "problemas": [
+    {
+      "descricao": "O objeto da venda só aparece no fim da frase.",
+      "gravidade": "baixa",
+      "criterio": "clareza",
+      "evidencia": "batida 3: 'Agora o sistema vende, confere o Pix e libera o ingresso.'",
+      "correcao": "'Agora o sistema vende o ingresso, confere o Pix e libera o QR.'"
+    },
+    {
+      "descricao": "A frase da portaria não diz onde o QR é lido.",
+      "gravidade": "baixa",
+      "criterio": "clareza",
+      "evidencia": "batida 4: 'Quem você escalar lê o QR do ingresso.'",
+      "correcao": "'Na porta, quem você escalar lê o QR.'"
+    },
+    {
+      "descricao": "'Também curte' sem complemento.",
+      "gravidade": "baixa",
+      "criterio": "promessa",
+      "evidencia": "batida 5",
+      "correcao": "'Na próxima festa sua diretoria curte com a torcida.'"
+    },
+    {
+      "descricao": "CTA genérico, sem ligação com a festa.",
+      "gravidade": "baixa",
+      "criterio": "cta",
+      "evidencia": "batida 6",
+      "correcao": "Voz: 'Cadastre sua torcida antes da próxima festa.' Tela: a mesma frase e 'Link na bio.'"
+    }
+  ],
+  "riscos": [
+    "Na direção visual, a leitura do QR precisa de rede: não mostrar nem sugerir portaria sem internet.",
+    "Quem lê o QR precisa ter sido convidado por e-mail antes da festa; o post deve dizer isso.",
+    "Não cruza a linha de golpe do torcedor nem de desvio da diretoria; 'não prova quem pagou' critica a lista, não a pessoa."
+  ],
+  "argumento_contra_o_veredito": "Sem número e sem cena, o gancho pode soar como queixa genérica; o roteiro A tem mais concretude no primeiro segundo e a virada dele explica melhor a causa do ganho.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

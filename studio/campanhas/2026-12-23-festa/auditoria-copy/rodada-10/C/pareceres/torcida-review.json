@@ -1,0 +1,69 @@
+{
+  "avaliador": "torcida-review",
+  "veredito": "APROVA",
+  "evidencias_usadas": [
+    "auditoria-copy/rodada-10/pacote.md",
+    "auditoria-copy/rodada-10/roteiros.md",
+    "01-briefing.md",
+    "auditoria/rubrica-copy.md",
+    "auditoria/rubrica.md",
+    "marca/marca.md",
+    "conhecimento/publico.md",
+    "conhecimento/verdade-do-produto.md",
+    "docs/jurisprudencia-do-dono.md",
+    "campanhas/2026-12-20-socios/03-copy.md",
+    "campanhas/2026-12-21-socio-em-dia/03-copy.md",
+    "web/src/modulos/admin/PortariaEquipe.tsx:43-89",
+    "web/src/modulos/publico/PaginaPedido.tsx:278,335 (busca)",
+    "web/src/landing/Landing.tsx:184,604 (busca)",
+    "functions/src/api/ingressos.ts (busca)"
+  ],
+  "notas": { "objetivo": 9.2, "linguagem": 9.1, "fidelidade": 9.3 },
+  "justificativa": {
+    "objetivo": {
+      "natureza": "hipotese",
+      "texto": "A primeira frase já traz quem sofre, o que perde, onde e por quê. Vale para torcida de qualquer tamanho e segue a hipótese do briefing.",
+      "por_que_nao_e_10": "A virada 'também curte' é curta e se apoia na abertura; não mostra a diretoria de volta ao meio da torcida.",
+      "metrica_que_confirma": "retenção nos 3 s ≥ 60% e cadastros de torcida em 7 dias"
+    },
+    "linguagem": {
+      "natureza": "execucao",
+      "texto": "Vocabulário de dentro (diretoria, torcida, grupo, porta, escalar), sem caricatura nem jargão.",
+      "por_que_nao_e_10": "Com o destaque só em 'perde', o olho pega 'Sua diretoria perde' antes do resto. 'Também curte' pede a frase 1 para fazer sentido completo."
+    },
+    "fidelidade": {
+      "natureza": "execucao",
+      "texto": "Venda, Pix confirmado pelo sistema, porteiro convidado, uso único do QR e pagamento depois de publicar conferem. Sem preço, clube real, 'lucro' ou a palavra 'sócio'.",
+      "por_que_nao_e_10": "A virada afirma o resultado, mas ele depende de a diretoria escalar outra pessoa para ler o QR."
+    }
+  },
+  "pontos_fortes": [
+    "O único em que a frase 1 se entende inteira sozinha: festa da torcida, porta e comprovante juntos.",
+    "Trata a diretoria como quem trabalha pela torcida e merece aproveitar.",
+    "Não depende de número hipotético.",
+    "'Quem você escalar' é língua de quem organiza e é verdade no produto."
+  ],
+  "problemas": [
+    {
+      "descricao": "Destaque isolado em 'perde' permite a leitura rápida 'Sua diretoria perde'.",
+      "gravidade": "baixa",
+      "criterio": "linguagem",
+      "evidencia": "frase 1, tela",
+      "correcao": "Trocar por 'Sua diretoria passa a festa da torcida na porta conferindo comprovante.', com destaque em 'na porta'. Se 'perde' ficar, destacar 'comprovante'."
+    },
+    {
+      "descricao": "Virada curta, que depende da abertura para o 'também' fazer sentido.",
+      "gravidade": "baixa",
+      "criterio": "objetivo",
+      "evidencia": "frase 5",
+      "correcao": "Trocar por 'Na próxima festa sua diretoria curte junto com a torcida.', com destaque em 'curte junto'."
+    }
+  ],
+  "riscos": [
+    "'Lista no grupo não prova quem pagou' está no limite aceitável: fala da lista. Imagem de torcedor suspeito ou barrado na porta transformaria a frase em acusação.",
+    "Argumento mais forte contra este parecer: 'perde' é a palavra de perda mais forte da abertura, e a troca por 'passa' pode baixar o gancho para as cadeiras que o pontuam."
+  ],
+  "acusa_ou_diminui_diretoria": "Não. 'Perde a festa' é solidário com quem trabalha; só o destaque isolado em 'perde' merece ajuste. Também não acusa o torcedor.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

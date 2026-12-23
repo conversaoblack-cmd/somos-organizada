@@ -1,0 +1,110 @@
+{
+  "avaliador": "marketing-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Resolver o duplo sentido de 'não curtiu a festa' no gancho e cortar para até 70 palavras, juntando os blocos 1 e 2.",
+  "evidencias_usadas": [
+    "auditoria-copy/rodada-10/pacote.md",
+    "auditoria-copy/rodada-10/roteiros.md (Roteiro B)",
+    "01-briefing.md",
+    "auditoria/rubrica-copy.md",
+    "auditoria/rubrica.md",
+    "marca/marca.md",
+    "conhecimento/publico.md",
+    "conhecimento/verdade-do-produto.md",
+    "docs/jurisprudencia-do-dono.md",
+    "campanhas/2026-12-20-socios/03-copy.md",
+    "campanhas/2026-12-21-socio-em-dia/03-copy.md",
+    "campanhas/2026-12-21-caravana/03-copy.md"
+  ],
+  "notas": {
+    "objetivo": 9.0,
+    "gancho": 8.9,
+    "argumento": 8.9,
+    "promessa": 9.0,
+    "clareza": 8.7,
+    "extensao": 8.7,
+    "cta": 9.1
+  },
+  "justificativa": {
+    "objetivo": {
+      "natureza": "hipotese",
+      "texto": "Aposta na dor pessoal pedida no briefing: a diretoria fez a festa e ficou de fora.",
+      "por_que_nao_e_10": "Usa dois blocos para contar a dor e chega ao produto mais tarde que os outros dois.",
+      "metrica_que_confirma": "cadastros de torcida em 7 dias e toques no link da bio (≥ 1% do alcance)"
+    },
+    "gancho": {
+      "natureza": "hipotese",
+      "texto": "Injustiça e curiosidade: todos curtiram, menos a diretoria. É o mais emocional dos três.",
+      "por_que_nao_e_10": "'Não curtiu a festa' também quer dizer 'não gostou da festa'. A causa só vem na frase seguinte, perto dos 4 s.",
+      "metrica_que_confirma": "taxa de pulo e retenção nos 3 s (≥ 60%)"
+    },
+    "argumento": {
+      "natureza": "execucao",
+      "texto": "Dor, causa, falha da lista, prova e virada estão em ordem.",
+      "por_que_nao_e_10": "O bloco 2 só explica o gancho, e 'O sistema vende' entra sem marcar a troca do jeito antigo para o novo (falta 'Agora')."
+    },
+    "promessa": {
+      "natureza": "execucao",
+      "texto": "'Também curte' é desejável e responde exatamente ao gancho.",
+      "por_que_nao_e_10": "Não diz na mesma frase o que muda para a diretoria poder curtir."
+    },
+    "clareza": {
+      "natureza": "execucao",
+      "texto": "Do bloco 2 em diante, uma ideia por frase, com sujeito.",
+      "por_que_nao_e_10": "O gancho sozinho tem duplo sentido, contra a regra de cada frase se entender sozinha; 'também' depende de contexto."
+    },
+    "extensao": {
+      "natureza": "execucao",
+      "texto": "71 palavras contadas (10+7+7+10+14+7+16) em sete batidas; perto de 30 s pela referência do pacote.",
+      "por_que_nao_e_10": "Passa das ~70 pedidas pelo dono e não deixa folga para pausa."
+    },
+    "cta": {
+      "natureza": "hipotese",
+      "texto": "Um passo, lugar certo (link na bio) e garantia verdadeira (só paga depois de publicar).",
+      "por_que_nao_e_10": "Não dá motivo para agir agora nem se liga à festa.",
+      "metrica_que_confirma": "cliques no link da bio e cadastros no período"
+    }
+  },
+  "pontos_fortes": [
+    "Melhor par emocional entre gancho e virada: não curtiu, também curte.",
+    "Dor pessoal da diretoria desde a primeira frase.",
+    "Não cruza a linha do dono: não acusa torcedor nem diretoria."
+  ],
+  "problemas": [
+    {
+      "descricao": "Duplo sentido: 'não curtiu a festa' pode ser 'não gostou da festa'.",
+      "gravidade": "media",
+      "criterio": "clareza",
+      "evidencia": "Bloco 1: 'Só a sua diretoria não curtiu a festa da torcida.'",
+      "correcao": "Juntar os blocos 1 e 2: 'Sua diretoria perde a festa da torcida conferindo comprovante na porta.'"
+    },
+    {
+      "descricao": "71 palavras e sete batidas; o bloco 2 gasta 7 palavras para explicar o gancho.",
+      "gravidade": "media",
+      "criterio": "extensao",
+      "evidencia": "Soma por bloco: 10+7+7+10+14+7+16 = 71",
+      "correcao": "A mesma junção dos blocos 1 e 2 leva a peça a 65 palavras."
+    },
+    {
+      "descricao": "A prova começa sem marcar que o jeito mudou.",
+      "gravidade": "baixa",
+      "criterio": "argumento",
+      "evidencia": "Bloco 4: 'O sistema vende, confere o Pix e libera o ingresso.'",
+      "correcao": "'Agora o sistema vende, confere o Pix e libera o ingresso.'"
+    },
+    {
+      "descricao": "CTA sem motivo de tempo e sem ligação com a festa.",
+      "gravidade": "baixa",
+      "criterio": "cta",
+      "evidencia": "Bloco 7",
+      "correcao": "Voz: 'Cadastre sua torcida antes da próxima festa.' Tela: a mesma frase e 'Link na bio.'"
+    }
+  ],
+  "riscos": [
+    "No mudo, quem vê só a primeira tela pode entender crítica à festa ou à diretoria.",
+    "Voz com pausas naturais pode passar de 30 s."
+  ],
+  "argumento_contra_o_proprio_veredito": "O duplo sentido dura uma frase, o bloco 2 resolve, e a pequena estranheza pode até segurar o espectador; a emoção de ficar de fora pode valer mais que a precisão.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

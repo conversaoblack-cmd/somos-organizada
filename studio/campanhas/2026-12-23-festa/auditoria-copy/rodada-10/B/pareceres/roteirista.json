@@ -1,0 +1,94 @@
+{
+  "avaliador": "roteirista",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Trocar 'não curtiu' no gancho, que sozinho se lê como 'não gostou da festa', e juntar as batidas 1 e 2.",
+  "evidencias_usadas": [
+    "auditoria-copy/rodada-10/pacote.md",
+    "auditoria-copy/rodada-10/roteiros.md",
+    "01-briefing.md",
+    "auditoria/rubrica-copy.md",
+    "auditoria/rubrica.md",
+    "marca/marca.md",
+    "conhecimento/publico.md",
+    "conhecimento/verdade-do-produto.md",
+    "docs/jurisprudencia-do-dono.md",
+    "campanhas/2026-12-20-socios/03-copy.md",
+    "campanhas/2026-12-21-socio-em-dia/03-copy.md"
+  ],
+  "notas": {
+    "gancho": 8.5,
+    "argumento": 8.8,
+    "clareza": 8.6,
+    "linguagem": 9.0,
+    "extensao": 8.8
+  },
+  "justificativa": {
+    "gancho": {
+      "natureza": "hipotese",
+      "texto": "Abre uma lacuna de curiosidade (por que só a diretoria?) e toca na dor pessoal do briefing.",
+      "por_que_nao_e_10": "'Não curtiu' também quer dizer 'não gostou', ainda mais no Instagram. O motivo (porta, comprovante) só chega na segunda frase, depois de uns 4 s.",
+      "metrica_que_confirma": "taxa de pulo e retenção nos 3 s"
+    },
+    "argumento": {
+      "natureza": "execucao",
+      "texto": "A ordem é lógica e 'também curte' responde a 'não curtiu'.",
+      "por_que_nao_e_10": "Duas batidas para a mesma ideia (não curtiu / ficou na porta) atrasam a objeção. A lista entra sem ponte com o comprovante."
+    },
+    "clareza": {
+      "natureza": "execucao",
+      "texto": "O miolo é claro e 'na porta' situa a leitura do QR.",
+      "por_que_nao_e_10": "O gancho tem duplo sentido quando lido sozinho, contra a regra do dono. 'O sistema vende', sem 'agora', não marca a passagem do problema para a solução."
+    },
+    "linguagem": {
+      "natureza": "execucao",
+      "texto": "É o mais coloquial dos três na abertura.",
+      "por_que_nao_e_10": "'Sua diretoria' abre as frases 1 e 2 quase em seguida; 'quem você escalar lê' é ordem pouco falada."
+    },
+    "extensao": {
+      "natureza": "execucao",
+      "texto": "71 palavras, contadas uma a uma; cabe no teto de ~72 da rubrica.",
+      "por_que_nao_e_10": "Passa dos ~70 do pacote e chega a cerca de 30 s pela referência de 69 palavras em 29,2 s, sem margem para respiro."
+    }
+  },
+  "pontos_fortes": [
+    "Contraste emocional entre a torcida que curtiu e a diretoria que não",
+    "Virada curta que espelha a abertura",
+    "'Na porta' situa a leitura do QR"
+  ],
+  "problemas": [
+    {
+      "descricao": "'Não curtiu' tem dois sentidos quando a frase é lida sozinha",
+      "gravidade": "média",
+      "criterio": "clareza",
+      "evidencia": "batida 1",
+      "correcao": "'Sua diretoria perde a festa conferindo comprovante na porta.'"
+    },
+    {
+      "descricao": "A causa da dor fica para a segunda frase, que repete a primeira",
+      "gravidade": "média",
+      "criterio": "gancho",
+      "evidencia": "batidas 1 e 2",
+      "correcao": "Fundir as duas na frase acima; corta 8 palavras"
+    },
+    {
+      "descricao": "Falta a marca de passagem para a solução",
+      "gravidade": "baixa",
+      "criterio": "clareza",
+      "evidencia": "batida 4",
+      "correcao": "'Agora o sistema vende o ingresso e confere o Pix sozinho.'"
+    }
+  ],
+  "riscos": [
+    "Leitura de que a diretoria achou a festa ruim",
+    "'Não prova quem pagou' chega perto de suspeitar do torcedor, mas não cruza a linha: critica a lista, não a pessoa"
+  ],
+  "cruza_linha_golpe_ou_desvio": false,
+  "vieses": {
+    "usado": ["lacuna de curiosidade", "autorrelevância", "contraste", "loop aberto", "payoff do gancho", "baixo atrito"],
+    "falta": ["especificidade no gancho", "reciprocidade (não há insight útil além do produto)"],
+    "nao_se_aplica": ["gesto >= 1,5 s (só texto em julgamento)", "autoridade"]
+  },
+  "argumento_contra_o_veredito": "A curiosidade de 'só a sua diretoria' pode segurar mais do que uma dor explicada de cara, e a segunda frase desfaz o duplo sentido em poucos segundos.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

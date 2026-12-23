@@ -1,0 +1,84 @@
+{
+  "avaliador": "estrategia-review",
+  "veredito": "APROVA",
+  "evidencias_usadas": [
+    "auditoria-copy/rodada-10/pacote.md",
+    "auditoria-copy/rodada-10/roteiros.md",
+    "01-briefing.md",
+    "auditoria/rubrica-copy.md",
+    "auditoria/rubrica.md",
+    "marca/marca.md",
+    "conhecimento/publico.md",
+    "conhecimento/verdade-do-produto.md",
+    "docs/jurisprudencia-do-dono.md",
+    "campanhas/2026-12-20-socios/03-copy.md",
+    "campanhas/2026-12-21-socio-em-dia/03-copy.md"
+  ],
+  "notas": { "objetivo": 9.2, "argumento": 9.0, "promessa": 9.0, "cta": 9.0 },
+  "justificativa": {
+    "objetivo": {
+      "natureza": "hipotese",
+      "texto": "A frase 1 traz quem decide, a perda pessoal e a causa. É a hipótese do briefing inteira, e serve a torcida de qualquer tamanho.",
+      "por_que_nao_e_10": "A peça vende o alívio de uma noite; a receita da plataforma depende de a torcida publicar e manter a mensalidade, e nada liga a festa ao cadastro agora.",
+      "metrica_que_confirma": "Cadastros de torcida em 7 dias e toques na bio ≥ 1% do alcance; depois, quantas dessas torcidas publicam com um evento criado."
+    },
+    "argumento": {
+      "natureza": "execucao",
+      "texto": "Dor, objeção, duas provas e virada, sem batida sobrando.",
+      "por_que_nao_e_10": "A objeção é 'funciona', e a frase 2 não a nomeia. A prova 2 tira a palavra 'porta', justamente o lugar da dor do gancho."
+    },
+    "promessa": {
+      "natureza": "execucao",
+      "texto": "'Sua diretoria também curte' é desejável, verdadeira e curta.",
+      "por_que_nao_e_10": "Não diz do que a diretoria se livra; sozinha, serviria para qualquer produto. 'Na próxima festa' é um prazo que depende de aprovação e publicação."
+    },
+    "cta": {
+      "natureza": "hipotese",
+      "texto": "Um passo, destino falado e garantia verdadeira.",
+      "por_que_nao_e_10": "Não dá motivo para cadastrar agora nem liga o cadastro à festa.",
+      "metrica_que_confirma": "Toques no link da bio e cadastros iniciados em /cadastro no período."
+    }
+  },
+  "pontos_fortes": [
+    "Perda e causa na mesma frase, no primeiro segundo útil.",
+    "Roteiro mais curto (66 palavras).",
+    "Fala direto com quem decide, sem supor tamanho de torcida."
+  ],
+  "problemas": [
+    {
+      "descricao": "A objeção 'funciona' não é nomeada.",
+      "gravidade": "baixa",
+      "criterio": "argumento",
+      "evidencia": "Frase 2",
+      "correcao": "Lista no grupo funciona até a festa começar."
+    },
+    {
+      "descricao": "A prova 2 não diz onde o QR é lido e não responde à 'porta' do gancho.",
+      "gravidade": "baixa",
+      "criterio": "argumento",
+      "evidencia": "Frase 4",
+      "correcao": "Quem você escalar lê o QR na porta. Cada ingresso entra uma vez só."
+    },
+    {
+      "descricao": "Virada sem resultado concreto.",
+      "gravidade": "baixa",
+      "criterio": "promessa",
+      "evidencia": "Frase 5",
+      "correcao": "Sua diretoria volta a curtir a festa sem conferir comprovante."
+    },
+    {
+      "descricao": "CTA sem prazo.",
+      "gravidade": "baixa",
+      "criterio": "cta",
+      "evidencia": "Frase 6",
+      "correcao": "Voz: 'Cadastre sua torcida antes da próxima festa.' Tela: acrescentar 'Link na bio.'"
+    }
+  ],
+  "riscos": [
+    "Argumento mais forte contra o meu veredito: sem número, o gancho pode soar como reclamação conhecida e reter menos que o do roteiro A.",
+    "Não cruza a linha de golpe do torcedor nem de desvio da diretoria.",
+    "Fora da peça, o funil trava no vídeo de verificação na sede (2 ou mais testemunhas) e na publicação; torcida com poucas festas por ano pode cadastrar e não publicar."
+  ],
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

@@ -1,0 +1,69 @@
+{
+  "avaliador": "torcida-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Trocar 'não curtiu' na frase 1: sozinha, a frase também quer dizer que a diretoria não gostou da festa.",
+  "evidencias_usadas": [
+    "auditoria-copy/rodada-10/pacote.md",
+    "auditoria-copy/rodada-10/roteiros.md",
+    "01-briefing.md",
+    "auditoria/rubrica-copy.md",
+    "auditoria/rubrica.md",
+    "marca/marca.md",
+    "conhecimento/publico.md",
+    "conhecimento/verdade-do-produto.md",
+    "docs/jurisprudencia-do-dono.md",
+    "campanhas/2026-12-20-socios/03-copy.md",
+    "campanhas/2026-12-21-socio-em-dia/03-copy.md",
+    "web/src/modulos/admin/PortariaEquipe.tsx:43-89",
+    "web/src/modulos/publico/PaginaPedido.tsx:278,335 (busca)",
+    "web/src/landing/Landing.tsx:184,604 (busca)",
+    "functions/src/api/ingressos.ts (busca)"
+  ],
+  "notas": { "objetivo": 9.0, "linguagem": 8.7, "fidelidade": 9.3 },
+  "justificativa": {
+    "objetivo": {
+      "natureza": "hipotese",
+      "texto": "É o roteiro que mais aposta na dor pessoal do briefing, e 'também curte' responde direto a 'não curtiu'.",
+      "por_que_nao_e_10": "A abertura não explica por que a diretoria não curtiu; quem passa o dedo antes da frase 2 não encontra o problema da porta.",
+      "metrica_que_confirma": "retenção nos 3 s ≥ 60% e cadastros de torcida em 7 dias"
+    },
+    "linguagem": {
+      "natureza": "execucao",
+      "texto": "Tom de conversa de quem é da diretoria, vocabulário certo e respeito a quem trabalha.",
+      "por_que_nao_e_10": "'Não curtiu', em destaque e no Instagram, é lido primeiro como 'não gostou'. 'Só a sua diretoria' também pode soar como comparação com outras diretorias. 'Festa da torcida' sem a porta pode ser a festa na arquibancada."
+    },
+    "fidelidade": {
+      "natureza": "execucao",
+      "texto": "Todas as frases de produto conferem com o código e com 'Comunicável: Sim'. Sem preço, clube real, 'lucro' ou a palavra 'sócio'.",
+      "por_que_nao_e_10": "A virada afirma o resultado, mas ele depende de a diretoria escalar outra pessoa para ler o QR."
+    }
+  },
+  "pontos_fortes": [
+    "Reconhece que a diretoria faz a festa e é quem menos aproveita.",
+    "Abertura e virada se respondem.",
+    "'Quem você escalar' mantém a diretoria no comando da porta."
+  ],
+  "problemas": [
+    {
+      "descricao": "Duplo sentido: 'não curtiu a festa' também significa 'não gostou da festa'. Fere a regra de a frase se entender sozinha.",
+      "gravidade": "média",
+      "criterio": "linguagem",
+      "evidencia": "frase 1, voz e tela (destaque em 'não curtiu')",
+      "correcao": "Trocar as frases 1 e 2 por uma: 'Sua diretoria passa a festa da torcida na porta conferindo comprovante.'"
+    },
+    {
+      "descricao": "'Sua diretoria' abre as duas primeiras ideias e volta na virada; a cena repete o sujeito da abertura.",
+      "gravidade": "baixa",
+      "criterio": "linguagem",
+      "evidencia": "frases 1, 2 e 6",
+      "correcao": "A fusão das frases 1 e 2 indicada acima resolve."
+    }
+  ],
+  "riscos": [
+    "Comentário de torcedor do tipo 'se a diretoria não gostou, por que fez?'.",
+    "Argumento mais forte contra este parecer: a frase 2 desfaz o duplo sentido em poucos segundos, e a surpresa da abertura pode prender mais que a versão direta."
+  ],
+  "acusa_ou_diminui_diretoria": "Não acusa. O risco é de leitura: 'só a sua diretoria não curtiu' pode parecer diretoria chata ou insatisfeita. Também não acusa o torcedor.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

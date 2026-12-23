@@ -1,0 +1,92 @@
+{
+  "avaliador": "produto-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Tirar do gancho o número afirmado como fato sobre a diretoria de quem assiste, e tirar o absoluto 'nenhum comprovante' da virada.",
+  "evidencias_usadas": [
+    "auditoria-copy/rodada-10/pacote.md",
+    "auditoria-copy/rodada-10/roteiros.md",
+    "01-briefing.md",
+    "auditoria/rubrica-copy.md",
+    "auditoria/rubrica.md",
+    "marca/marca.md",
+    "conhecimento/publico.md",
+    "conhecimento/verdade-do-produto.md",
+    "docs/jurisprudencia-do-dono.md",
+    "campanhas/2026-12-20-socios/03-copy.md",
+    "campanhas/2026-12-21-socio-em-dia/03-copy.md",
+    "functions/src/api/ingressos.ts",
+    "functions/src/dominio/processamento.ts",
+    "functions/src/api/saas.ts (trechos)",
+    "web/src/modulos/admin/PortariaEquipe.tsx",
+    "web/src/modulos/publico/PaginaPedido.tsx (trechos)",
+    "web/src/modulos/portaria/Portaria.tsx (busca)",
+    "web/src/App.tsx (busca da rota /cadastro)"
+  ],
+  "notas": { "promessa": 8.7, "clareza": 9.2, "fidelidade": 8.4, "cta": 9.0 },
+  "justificativa": {
+    "promessa": {
+      "natureza": "hipotese",
+      "texto": "A diretoria curtir a festa é desejável e o sistema sustenta a causa: o Pix é confirmado e o ingresso emitido sem ação da diretoria (processamento.ts:71-153).",
+      "por_que_nao_e_10": "'Sem conferir nenhum comprovante' é absoluto: só vale para o que for vendido pelo sistema. Quem vender parte em dinheiro ou Pix direto continua conferindo.",
+      "metrica_que_confirma": "cadastros de torcida em 7 dias e comentários do tipo 'e quem paga na hora?'"
+    },
+    "clareza": {
+      "natureza": "execucao",
+      "texto": "Uma ideia por frase, cada uma se entende sozinha. A virada diz por que a diretoria curte.",
+      "por_que_nao_e_10": "Em 'o sistema vende, confere o Pix e libera o ingresso', o que se vende só aparece no fim da frase; 'sistema' chega sem apresentação."
+    },
+    "fidelidade": {
+      "natureza": "execucao",
+      "texto": "As provas do produto conferem: venda, confirmação do Pix, emissão do ingresso, portaria por convite e entrada única em transação (ingressos.ts:442-509).",
+      "por_que_nao_e_10": "'Sua diretoria conferiu trezentos comprovantes' afirma como fato um número hipotético sobre quem assiste. O aviso fica no post, que não se vê no vídeo. Não é mentira sobre o produto, mas é falso para muita torcida."
+    },
+    "cta": {
+      "natureza": "hipotese",
+      "texto": "Um passo, caminho que existe (/cadastro) e garantia verdadeira: a assinatura e a 1ª fatura nascem ao publicar, com vencimento em 7 dias (saas.ts:271-301).",
+      "por_que_nao_e_10": "Serve para qualquer peça da série: não liga o cadastro à próxima festa nem dá motivo para fazer agora.",
+      "metrica_que_confirma": "toques no link da bio (meta do briefing: 1% do alcance) e cadastros em 7 dias"
+    }
+  },
+  "pontos_fortes": [
+    "A virada explica a causa do ganho, não só o ganho.",
+    "Nenhum recurso não comunicável: não fala de portaria sem internet, print barrado, preço de plano ou domínio.",
+    "Diz que alguém escalado lê o QR; não promete porta sem gente."
+  ],
+  "problemas": [
+    {
+      "descricao": "Número hipotético afirmado como fato sobre a diretoria de quem assiste.",
+      "gravidade": "media",
+      "criterio": "fidelidade",
+      "evidencia": "batida 1: 'Sua diretoria conferiu trezentos comprovantes na porta da festa.'",
+      "correcao": "'Sua diretoria perde a festa da torcida conferindo comprovante na porta.'"
+    },
+    {
+      "descricao": "Promessa absoluta que depende de vender tudo pelo sistema.",
+      "gravidade": "media",
+      "criterio": "promessa",
+      "evidencia": "batida 5: 'curte sem conferir nenhum comprovante'",
+      "correcao": "'Na próxima festa sua diretoria curte com a torcida.'"
+    },
+    {
+      "descricao": "O objeto da venda só aparece no fim da frase.",
+      "gravidade": "baixa",
+      "criterio": "clareza",
+      "evidencia": "batida 3",
+      "correcao": "'Agora o sistema vende o ingresso, confere o Pix e libera o QR.'"
+    },
+    {
+      "descricao": "CTA genérico, sem ligação com a festa.",
+      "gravidade": "baixa",
+      "criterio": "cta",
+      "evidencia": "batida 6",
+      "correcao": "Voz: 'Cadastre sua torcida antes da próxima festa.' Tela: a mesma frase e 'Link na bio.'"
+    }
+  ],
+  "riscos": [
+    "Torcida pequena, com festa de 80 pessoas, conclui que a peça não é para ela.",
+    "Não cruza a linha de golpe do torcedor nem de desvio da diretoria; 'não prova quem pagou' critica a lista, não a pessoa."
+  ],
+  "argumento_contra_o_veredito": "Um número redondo no gancho costuma ser lido como exagero de propaganda, e não como dado; a condição pode estar custando um gancho mais concreto.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

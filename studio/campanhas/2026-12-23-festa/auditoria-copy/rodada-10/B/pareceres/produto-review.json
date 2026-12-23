@@ -1,0 +1,92 @@
+{
+  "avaliador": "produto-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Marcar a passagem do problema para a solução na batida 4 ('Agora o sistema...') e voltar para até 70 palavras.",
+  "evidencias_usadas": [
+    "auditoria-copy/rodada-10/pacote.md",
+    "auditoria-copy/rodada-10/roteiros.md",
+    "01-briefing.md",
+    "auditoria/rubrica-copy.md",
+    "auditoria/rubrica.md",
+    "marca/marca.md",
+    "conhecimento/publico.md",
+    "conhecimento/verdade-do-produto.md",
+    "docs/jurisprudencia-do-dono.md",
+    "campanhas/2026-12-20-socios/03-copy.md",
+    "campanhas/2026-12-21-socio-em-dia/03-copy.md",
+    "functions/src/api/ingressos.ts",
+    "functions/src/dominio/processamento.ts",
+    "functions/src/api/saas.ts (trechos)",
+    "web/src/modulos/admin/PortariaEquipe.tsx",
+    "web/src/modulos/publico/PaginaPedido.tsx (trechos)",
+    "web/src/modulos/portaria/Portaria.tsx (busca)",
+    "web/src/App.tsx (busca da rota /cadastro)"
+  ],
+  "notas": { "promessa": 9.1, "clareza": 8.9, "fidelidade": 9.2, "cta": 9.0 },
+  "justificativa": {
+    "promessa": {
+      "natureza": "hipotese",
+      "texto": "'Sua diretoria também curte' responde direto ao gancho e cabe no que o produto faz: outra pessoa escalada lê o QR e o Pix se confirma sozinho.",
+      "por_que_nao_e_10": "'Também curte' não diz o que se curte nem com quem; a promessa fica menor do que poderia.",
+      "metrica_que_confirma": "retenção média e cadastros de torcida em 7 dias"
+    },
+    "clareza": {
+      "natureza": "execucao",
+      "texto": "Gancho limpo e cena fácil de ver.",
+      "por_que_nao_e_10": "Sem 'Agora', 'O sistema vende, confere o Pix e libera o ingresso' vem logo depois da lista no grupo e não avisa que a solução começou. Quem vê no mudo pode ler como descrição do que já existe. Gancho e cena gastam duas frases na mesma ideia."
+    },
+    "fidelidade": {
+      "natureza": "execucao",
+      "texto": "Todas as frases de produto conferem no código: confirmação do Pix e emissão (processamento.ts:71-153), portaria por convite (PortariaEquipe.tsx:59-61), entrada única (ingressos.ts:480-509), cobrança só ao publicar (saas.ts:271-301).",
+      "por_que_nao_e_10": "'Só a sua diretoria não curtiu a festa' e 'ficou na porta' afirmam no passado um fato específico sobre quem assiste, que pode não ter acontecido."
+    },
+    "cta": {
+      "natureza": "hipotese",
+      "texto": "Um passo, caminho que existe (/cadastro) e garantia verdadeira.",
+      "por_que_nao_e_10": "Genérico: não liga o cadastro à próxima festa nem dá motivo para fazer agora.",
+      "metrica_que_confirma": "toques no link da bio (meta do briefing: 1% do alcance) e cadastros em 7 dias"
+    }
+  },
+  "pontos_fortes": [
+    "O gancho e a virada usam o mesmo verbo e fecham a história.",
+    "Nenhum recurso não comunicável.",
+    "'Na porta, quem você escalar lê o QR' diz onde e quem, sem prometer porta sem gente."
+  ],
+  "problemas": [
+    {
+      "descricao": "Falta a marca de virada entre o jeito de hoje e a solução.",
+      "gravidade": "media",
+      "criterio": "clareza",
+      "evidencia": "batida 4: 'O sistema vende, confere o Pix e libera o ingresso.'",
+      "correcao": "'Agora o sistema vende o ingresso, confere o Pix e libera o QR.'"
+    },
+    {
+      "descricao": "Duas frases seguidas com 'sua diretoria' para uma ideia só; a peça chega a 71 palavras.",
+      "gravidade": "baixa",
+      "criterio": "clareza",
+      "evidencia": "batidas 1 e 2",
+      "correcao": "Juntar em 'Sua diretoria perde a festa da torcida conferindo comprovante na porta.' (11 palavras no lugar de 17)"
+    },
+    {
+      "descricao": "'Curte' sem complemento.",
+      "gravidade": "baixa",
+      "criterio": "promessa",
+      "evidencia": "batida 6",
+      "correcao": "'Na próxima festa sua diretoria curte com a torcida.'"
+    },
+    {
+      "descricao": "CTA genérico, sem ligação com a festa.",
+      "gravidade": "baixa",
+      "criterio": "cta",
+      "evidencia": "batida 7",
+      "correcao": "Voz: 'Cadastre sua torcida antes da próxima festa.' Tela: a mesma frase e 'Link na bio.'"
+    }
+  ],
+  "riscos": [
+    "O gancho sozinho não diz o motivo; a dor (comprovante na porta) só chega na segunda frase.",
+    "Não cruza a linha de golpe do torcedor nem de desvio da diretoria; 'não prova quem pagou' critica a lista, não a pessoa."
+  ],
+  "argumento_contra_o_veredito": "A imagem do produto na batida 4 pode marcar a virada sozinha, e então a falta do 'Agora' não confundiria ninguém.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}
