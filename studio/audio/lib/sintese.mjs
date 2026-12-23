@@ -300,6 +300,31 @@ export const SFX = {
     for (let i = 0; i < n; i++) ar[i] *= Math.pow(Math.sin(Math.PI * Math.pow(i / n, 0.55)), 2);
     return soma([env(biquad(ruido(n, rnd), 'bp', 3100, 1.3), 0.0003, 0.004), 0.5], [tom(n, 300, 262, 0.008, 0.016), 0.3], [ar, 0.22]);
   },
+  // ---- "Festa"
+  // portão de ferro batendo: pancada surda, corpo de metal (parciais fora da série harmônica) e a tranca respondendo
+  portao: (rnd) => {
+    const n = amostras(1.3);
+    const pancada = env(biquad(ruido(n, rnd), 'lp', 700), 0.001, 0.05);
+    const metal = soma([tom(n, 187, 185, 1, 0.24), 0.5], [tom(n, 313, 311, 1, 0.19), 0.36], [tom(n, 497, 495, 1, 0.13), 0.24], [tom(n, 811, 808, 1, 0.08), 0.15], [tom(n, 1327, 1322, 1, 0.045), 0.08]);
+    const tranca = new Float32Array(n);
+    for (const [t, g] of [[0.085, 0.5], [0.13, 0.3], [0.21, 0.16]]) {
+      const c = env(biquad(ruido(amostras(0.05), rnd), 'bp', 2300 + 700 * rnd(), 1.6), 0.0003, 0.007);
+      const o = amostras(t);
+      for (let i = 0; i < c.length; i++) tranca[o + i] += c[i] * g;
+    }
+    return soma([pancada, 0.9], [tom(n, 96, 44, 0.05, 0.2), 0.8], [metal, 0.42], [tranca, 0.5]);
+  },
+  // celular vibrando com mensagem no grupo: dois pulsos do motor contra a mão
+  vibra: (rnd) => {
+    const n = amostras(0.5);
+    const y = new Float32Array(n);
+    for (let i = 0; i < n; i++) {
+      const t = i / TAXA;
+      const p = (a) => (t > a && t < a + 0.16 ? Math.sin((Math.PI * (t - a)) / 0.16) ** 0.4 : 0);
+      y[i] = (p(0) + p(0.24)) * (Math.sin(2 * Math.PI * 172 * t) * 0.6 + Math.sin(2 * Math.PI * 344 * t) * 0.3 + Math.sin(2 * Math.PI * 516 * t) * 0.16 + (rnd() - 0.5) * 0.06);
+    }
+    return y;
+  },
   // encaixe: a peça assenta no lugar (dois contatos quase juntos e um corpo curto)
   encaixe: (rnd) => {
     const n = amostras(0.2);

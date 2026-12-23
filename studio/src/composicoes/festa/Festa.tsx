@@ -63,11 +63,17 @@ const Frase: React.FC<{linhas: P[][]; inicio: number; y?: number; corpo?: number
 /** Recorte grande da tela real (sem moldura de celular, H6): largura 900, a tela inteira passa por trás da janela. */
 const JANELA = {x: 90, y: 640, w: 900, h: 1060};
 const ESC = JANELA.w / 1170;
-const Janela: React.FC<{children: React.ReactNode; /** já estava na tela no bloco anterior: não entra de novo */ parada?: boolean}> = ({children, parada}) => {
-  const entra = progresso(useCurrentFrame(), 0, 10);
+/** O resultado bate na tela: abre 3,5% e assenta em ~8 quadros. A recusa balança para os lados, como cabeça que diz não. */
+const BATE = (f: number) => (f < 0 ? 0 : Math.exp(-f / 2.6));
+const NEGA = (f: number) => (f < 0 ? 0 : 22 * Math.exp(-f / 4.5) * Math.sin(f * 1.25));
+const Janela: React.FC<{children: React.ReactNode; batida?: number; negada?: number; /** já estava na tela no bloco anterior: não entra de novo */ parada?: boolean}> = ({children, parada, batida, negada}) => {
+  const f = useCurrentFrame();
+  const entra = progresso(f, 0, 10);
   const p = parada ? 1 : entra;
+  const bate = batida === undefined ? 0 : BATE(f - batida);
+  const nega = negada === undefined ? 0 : NEGA(f - negada);
   return (
-    <div style={{position: 'absolute', left: JANELA.x, top: JANELA.y + (1 - p) * 90, width: JANELA.w, height: JANELA.h, borderRadius: 44, overflow: 'hidden', opacity: p, backgroundColor: COR.fundo, boxShadow: '0 0 0 2px rgba(241,244,250,0.16), 0 40px 90px rgba(0,0,0,0.6)'}}>
+    <div style={{transform: p === 1 && bate < 0.01 && Math.abs(nega) < 0.3 ? undefined : `perspective(2200px) translateX(${nega}px) rotateX(${(1 - p) * 14}deg) scale(${1 + bate * 0.035})`, position: 'absolute', left: JANELA.x, top: JANELA.y + (1 - p) * 90, width: JANELA.w, height: JANELA.h, borderRadius: 44, overflow: 'hidden', opacity: p, backgroundColor: COR.fundo, boxShadow: '0 0 0 2px rgba(241,244,250,0.16), 0 40px 90px rgba(0,0,0,0.6)'}}>
       {children}
     </div>
   );
@@ -96,6 +102,17 @@ const Leitor: React.FC<{tela: string; final: string; sobe: number; resultado: nu
   );
 };
 
+/** Dedo na tela: o anel abre e some (o som `toque` cai no mesmo quadro). */
+const ALTURA_COPIAR = 492;
+const Toque: React.FC<{de: number; x: number; y: number}> = ({de, x, y}) => {
+  const f = useCurrentFrame() - de;
+  if (f < -4 || f > 14) return null;
+  const p = interpolate(f, [-4, 0], [0, 1], c);
+  const some = interpolate(f, [2, 14], [1, 0], c);
+  const r = f < 0 ? 46 : 46 + 70 * (1 - some);
+  return <div style={{position: 'absolute', left: x - r, top: y - r, width: r * 2, height: r * 2, borderRadius: '50%', backgroundColor: `rgba(255,255,255,${0.42 * p * some})`, boxShadow: `0 0 0 4px rgba(255,255,255,${0.7 * p * some})`}} />;
+};
+
 /** Agora o sistema vende (Pix na tela) → confere o Pix (confirmado sozinho) → libera o ingresso (QR). */
 const Sistema: React.FC = () => {
   const f = useCurrentFrame();
@@ -105,18 +122,19 @@ const Sistema: React.FC = () => {
   return (
     <>
       <Filme nome="mao-luzes" dur={150} de={1.25} ate={1.3} apagado={0.72} origem="50% 20%" />
-      <Janela>
+      <Janela batida={confere}>
         {f < confere ? <Tela src="pix.png" topo={262} /> : <Tela src="pix-confirmado.png" topo={262 + desce * 850} />}
+        <Toque de={s(9.61 - T.sistema)} x={450} y={ALTURA_COPIAR} />
       </Janela>
       <Frase inicio={T.sistema} linhas={[[['Agora', 8.45], ['o', 8.98], ['sistema', 9.2, 'amarelo']], [['vende,', 9.61], ['confere', 10.3], ['o', 10.69], ['Pix', 10.84]], [['e', 11.39], ['libera', 11.52], ['o', 11.81], ['ingresso.', 11.96]]]} />
     </>
   );
 };
 
-const Portaria: React.FC<{tela: string; final: string; sobe: number; resultado: number; inicio: number; linhas: P[][]}> = ({tela, final, sobe, resultado, inicio, linhas}) => (
+const Portaria: React.FC<{tela: string; final: string; sobe: number; resultado: number; nega?: boolean; inicio: number; linhas: P[][]}> = ({tela, final, sobe, resultado, nega, inicio, linhas}) => (
   <>
     <Filme nome="mao-luzes" dur={100} de={1.3} ate={1.33} apagado={0.72} origem="50% 20%" />
-    <Janela parada>
+    <Janela parada batida={s(resultado - inicio)} negada={nega ? s(resultado - inicio) : undefined}>
       <Leitor tela={tela} final={final} sobe={s(sobe - inicio)} resultado={s(resultado - inicio)} />
     </Janela>
     <Frase inicio={inicio} linhas={linhas} y={350} />
@@ -163,7 +181,7 @@ export const Festa: React.FC = () => (
   <AbsoluteFill style={{backgroundColor: COR.fundo}}>
     <Bloco de={0} ate={T.grupo}>
       <Sequence durationInFrames={s(T.conferindo)}>
-        <Filme nome="pessoa-celular" dur={s(T.conferindo)} de={1.0} ate={1.05} origem="50% 55%" />
+        <Filme nome="homem-na-porta" dur={s(T.conferindo)} de={1.0} ate={1.06} origem="50% 32%" />
       </Sequence>
       <Sequence from={s(T.conferindo)}>
         <Filme nome="mao-luzes" dur={s(T.grupo - T.conferindo)} de={1.04} ate={1.12} origem="40% 45%" />
@@ -181,7 +199,7 @@ export const Festa: React.FC = () => (
       <Portaria tela="leitor-1.png" final="liberado.png" sobe={12.95} resultado={T.liberado} inicio={T.escala} linhas={[[['Você', 13.32], ['escala', 13.62, 'amarelo'], ['alguém', 14.1]], [['pra', 14.32], ['ler', 14.5], ['o', 14.64], ['QR', 14.87], ['na', 15.12], ['porta.', 15.42]]]} />
     </Bloco>
     <Bloco de={T.umaVez} ate={T.sai}>
-      <Portaria tela="leitor-2.png" final="ja-utilizado.png" sobe={16.0} resultado={T.jaUsado} inicio={T.umaVez} linhas={[[['Cada', 16.28], ['ingresso', 16.49], ['entra', 17.02]], [['uma', 17.25, 'amarelo'], ['vez', 17.45, 'amarelo'], ['só.', 17.73, 'amarelo']]]} />
+      <Portaria tela="leitor-2.png" final="ja-utilizado.png" sobe={16.0} resultado={T.jaUsado} nega inicio={T.umaVez} linhas={[[['Cada', 16.28], ['ingresso', 16.49], ['entra', 17.02]], [['uma', 17.25, 'amarelo'], ['vez', 17.45, 'amarelo'], ['só.', 17.73, 'amarelo']]]} />
     </Bloco>
     <Bloco de={T.sai} ate={T.curte}>
       <Filme nome="chegando-na-festa" dur={s(T.curte - T.sai)} de={1.02} ate={1.14} origem="60% 40%" />

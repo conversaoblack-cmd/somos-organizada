@@ -553,3 +553,7 @@ embaixo, arquibancada de quadradinhos chamando atenção atrás, legenda): preci
   - **Tranco:** clipe de 24/25 q/s vira 30 q/s casando quadro com quadro (`setpts=N/30/TB`), nunca repetindo quadro. A subida do
     ingresso no leitor é refeita a 30 q/s sobre os prints reais (a gravação saía a ~7).
   - **Prévia leve:** prévia para o dono vai em 720p e poucos MB; Full HD só na entrega final.
+- **Festa, resposta à prévia 2 (23/12):** só a primeira cena muda (nada de rosto: homem de costas, tipo segurança, num portão); o
+  resto agrada, sincronia melhor; pediu mais som em cada movimento e gostou das telas do sistema. Prévia 3: homem de costas no vão
+  com a festa acesa atrás, 28 efeitos presos à ação da tela (`audio/festa/efeitos.mjs`), dedo tocando no Pix, resultado que bate e recusa
+  que balança.
