@@ -63,8 +63,9 @@ const Frase: React.FC<{linhas: P[][]; inicio: number; y?: number; corpo?: number
 /** Recorte grande da tela real (sem moldura de celular, H6): largura 900, a tela inteira passa por trás da janela. */
 const JANELA = {x: 90, y: 640, w: 900, h: 1060};
 const ESC = JANELA.w / 1170;
-const Janela: React.FC<{children: React.ReactNode}> = ({children}) => {
-  const p = progresso(useCurrentFrame(), 0, 10);
+const Janela: React.FC<{children: React.ReactNode; /** já estava na tela no bloco anterior: não entra de novo */ parada?: boolean}> = ({children, parada}) => {
+  const entra = progresso(useCurrentFrame(), 0, 10);
+  const p = parada ? 1 : entra;
   return (
     <div style={{position: 'absolute', left: JANELA.x, top: JANELA.y + (1 - p) * 90, width: JANELA.w, height: JANELA.h, borderRadius: 44, overflow: 'hidden', opacity: p, backgroundColor: COR.fundo, boxShadow: '0 0 0 2px rgba(241,244,250,0.16), 0 40px 90px rgba(0,0,0,0.6)'}}>
       {children}
@@ -115,7 +116,7 @@ const Sistema: React.FC = () => {
 const Portaria: React.FC<{tela: string; final: string; sobe: number; resultado: number; inicio: number; linhas: P[][]}> = ({tela, final, sobe, resultado, inicio, linhas}) => (
   <>
     <Filme nome="mao-luzes" dur={100} de={1.3} ate={1.33} apagado={0.72} origem="50% 20%" />
-    <Janela>
+    <Janela parada>
       <Leitor tela={tela} final={final} sobe={s(sobe - inicio)} resultado={s(resultado - inicio)} />
     </Janela>
     <Frase inicio={inicio} linhas={linhas} y={350} />
