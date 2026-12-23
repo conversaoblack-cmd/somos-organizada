@@ -80,7 +80,7 @@ O dono escolheu "Usar banco de vídeos", aprovou a direção na prévia 1 e pedi
 |---|---|---|---|
 | 0–3,1 | Sua diretoria sempre perde a festa da torcida. | homem de costas no vão da entrada, festa quente e desfocada atrás | portão bate; bateria abafada |
 | 3,1–3,95 | Fica na porta, | a mesma tomada, sem corte, a câmera chega perto | |
-| 3,95–6,9 | conferindo lista do grupo e comprovante. | mão no celular, luzes ao fundo | celular vibra, dedo na tela |
+| 3,95–6,9 | conferindo lista do grupo e comprovante. | mão rolando a conversa do grupo: lista da festa → comprovantes (anexo fechado) | dedo na tela, a conversa rola |
 | 6,9–11,8 | Agora o sistema vende, confere o Pix e libera | tela real numa janela só: copia o Pix (aviso real) → Pagamento confirmado → ingresso com QR | virada, toque, confirmação |
 | 11,8–12,7 | Você escala alguém | janela real "Convidar porteiro" sobe | página |
 | 12,7–14,8 | pra ler o QR na porta. | o leitor empurra o convite → o QR entra na mira → LIBERADO | bipe de liberado |
@@ -89,7 +89,7 @@ O dono escolheu "Usar banco de vídeos", aprovou a direção na prévia 1 e pedi
 | 19,2–21,5 | e curte a festa. | público de braços para cima, a mesma luz dourada | **impacto, a bateria abre inteira** |
 | 21,5–28,2 | Cadastre… / Você só paga… | o show escurecido; marca e botão "Link na bio" | bateria baixa; batida final |
 
-**Falta:** comprovantes de Pix verdadeiros (só do dono, com dados cobertos). Não montamos comprovante.
+**Comprovante:** não haverá comprovante aberto (decisão do dono: nenhum dado de recebedor, nem parcial). Não montamos comprovante.
 
 **Depois da rodada 1 da mesa (23/12):** frase sempre em y 290, corpo 88, inteira na tela e acendendo com a voz; festa com uma luz só (âmbar);
 sistema numa janela única, do Pix à recusa; festa da demonstração marcada para o dia da gravação (19:00) e portaria lida às 18:03.
@@ -118,3 +118,9 @@ reconhecido ganha o contorno tracejado do produto. O fundo do fecho é marrom qu
 
 **Depois da rodada 7 (23/12):** na virada, uma só mão erguida, sempre aberta; a sombra atrás da frase se dissolve na luz da festa, sem linha; a bandeira
 aparece maior. O ingresso fica parado mais tempo e o toque em "Enviar convite" vem depois de a voz começar "Você escala".
+
+**Depois da prévia 11 (23/12), com o que existe em banco livre:** a mão agora rola a conversa do grupo, com a lista da festa e os comprovantes que a
+voz cita. Decisão do dono: **nenhum dado de recebedor aparece, nem parcial**; por isso o comprovante é só o anexo fechado na conversa (inventada, nomes
+fictícios). Bandeirões reais, em silhueta, aparecem pela porta, no gancho e na virada, em duas distâncias. O refletor do palco fica meio escondido
+pela bandeira de trás: a luz tem origem, corta nas bandeiras, contorna os cabelos e cai do dourado ao laranja fundo. O Pix entra já no valor, com
+botão e aviso mais altos; "Pagamento confirmado!" passa de 40 px.
