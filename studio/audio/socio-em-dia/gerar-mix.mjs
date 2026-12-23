@@ -50,7 +50,7 @@ onda('onda', M.ondaDe, -19, 18, 'a onda de placas');
 onda('no-ar', M.noArDe, -23, 10, '"no ar.": a arquibancada acende de novo, atrás do texto');
 som('pagina', P.assinatura - 1, -17, 'quatro placas da arquibancada crescem');
 [0, 2, 5, 8].forEach((d, k) => som('virada', P.assinatura + 7 + d, -8 + 0.5 * k, k ? undefined : 'as 4 placas viram a marca'));
-som('impacto', P.assinatura + 34, -13, 'a marca pousa');
+som('impacto', P.assinatura + 32, -13, 'a marca pousa');
 som('golpe', FIM_GOLPE, -7, 'acento final, depois de "no ar."');
 
 const auto = [
