@@ -485,3 +485,13 @@ embaixo, arquibancada de quadradinhos chamando atenção atrás, legenda): preci
 - Defeito achado e corrigido: clarão branco de 1 quadro na quina da placa (quadro 640, também na prévia 4) era pixel inválido
   (NaN) espalhado pelo bloom; os três materiais da arquibancada agora zeram pixel inválido.
 - Luz quente nas mãos também no gancho: testada e desfeita (manchava a placa de marrom).
+
+### 23/12/2026 · Sócio em dia: rodada 10 (prévia 5), 8,95, abaixo da meta
+
+- r9 → r10: direção de arte 9,0 → 9,0; composição 8,88 → **8,78**; motion 9,1 → 9,1; 3D 8,6 → 8,6; animação 9,1 → 9,13;
+  efeitos 9,0 → **8,9**; tipografia 9,07 → 9,03; mockups 9,0 → **8,87**; ritmo 8,8 → 8,93; fidelidade 9,27 → 9,27; técnica 9,0 → **8,8**.
+- O que derrubou: o novo enquadre do ATIVO (cartão de borda a borda, sem avatar, com a emenda serrilhada da captura embaixo: `sf-521`)
+  e o contorno nítido solto do corpo borrado das 4 placas (`sf-703`, já existia). Ritmo subiu, mas não chegou a 9.
+- Consenso para a prévia 6: `fim` da carteirinha em 2531, cartão menor com destaque no selo ATIVO; contorno das placas junto do
+  borrão; topo do celular com respiro; toque e Pix 6 quadros antes; onda mais legível; frase da dor sai até 212.
+- 3D: motion pede mãos de modelo, torcida pede corpo com roupa. É o que o teste das pessoas resolve; aguarda o ok do dono.

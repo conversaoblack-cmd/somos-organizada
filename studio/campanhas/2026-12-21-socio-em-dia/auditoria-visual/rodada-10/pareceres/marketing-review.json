@@ -1,0 +1,147 @@
+{
+  "avaliador": "marketing-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Corrigir os três itens que seguram composição, ritmo e mockups abaixo de 9: o botão 'Continuar' como ponto mais forte em 'Quem cobra é o sistema' (577-600), a volta com cinco telas em cerca de 4 s (441-541) e o celular sem barra de status (216-287 e 584-600).",
+  "evidencias_usadas": [
+    "pacote.md",
+    "sincronia.md",
+    "som.json",
+    "qc-previa.json",
+    "evidencias/folha-peca.jpg",
+    "evidencias/folha-gancho.jpg",
+    "evidencias/folha-virada-celular.jpg",
+    "evidencias/folha-email-carimbo-compra.jpg",
+    "evidencias/folha-pix-ativo.jpg",
+    "evidencias/folha-volta-onda.jpg",
+    "evidencias/folha-fechamento.jpg",
+    "evidencias/onda.png",
+    "evidencias/sf-0.jpg",
+    "evidencias/sf-106.jpg",
+    "evidencias/sf-172.jpg",
+    "evidencias/sf-262.jpg",
+    "evidencias/sf-348.jpg",
+    "evidencias/sf-380.jpg",
+    "evidencias/sf-443.jpg",
+    "evidencias/sf-470.jpg",
+    "evidencias/sf-521.jpg",
+    "evidencias/sf-553.jpg",
+    "evidencias/sf-593.jpg",
+    "evidencias/sf-617.jpg",
+    "evidencias/sf-667.jpg",
+    "evidencias/sf-703.jpg",
+    "evidencias/sf-785.jpg",
+    "evidencias/sf-865.jpg",
+    "studio/auditoria/rubrica.md",
+    "studio/auditoria/rubrica-visual.md",
+    "studio/auditoria/criterios-visual.json",
+    "02-direcao-de-arte.md",
+    "03-copy.md",
+    "studio/docs/jurisprudencia-do-dono.md",
+    "studio/campanhas/2026-12-20-socios/referencia-editorial.md",
+    "studio/marca/marca.md",
+    "studio/public/socio-em-dia/telas/LEIA.md",
+    "studio/.claude/skills/somos-direcao-reels/SKILL.md",
+    "studio/.claude/skills/somos-luz-e-acabamento/SKILL.md"
+  ],
+  "notas": {
+    "direcao_de_arte": 9.1,
+    "composicao": 8.8,
+    "tipografia": 9.0,
+    "ritmo": 8.8,
+    "mockups": 8.7
+  },
+  "justificativa": {
+    "direcao_de_arte": {
+      "natureza": "execucao",
+      "texto": "Uma ideia própria sustenta a peça: a placa que apaga vira o rascunho, vira o celular, volta a ser placa, reacende e forma a marca. Não serve para outro app de cobrança. O azul significa 'em dia' do começo ao fim.",
+      "por_que_nao_e_10": "A onda, que é a recompensa, difere pouco do quadro anterior: em sf-667 as vizinhas têm quase a mesma luz da placa que voltou. De perto, os corpos em forma de ovo e o punho serrilhado (sf-106, sf-667) ficam abaixo do acabamento das placas."
+    },
+    "composicao": {
+      "natureza": "execucao",
+      "texto": "Herói centrado, fundo quieto no produto, frase sempre em cima e sem cobrir o que se lê. Logo, frase e botão do fim ficam acima de y 840 e dentro de x 120-960.",
+      "por_que_nao_e_10": "Em sf-593 o elemento mais forte da tela é o botão 'Continuar', que não tem a ver com 'Quem cobra é o sistema'. Em sf-521 o nome encosta na máscara de cima, o avatar some e sobra um vão grande entre ATIVO e a validade."
+    },
+    "tipografia": {
+      "natureza": "execucao",
+      "texto": "Frase inteira, uma palavra destacada, Archivo, grande e legível no celular. A palavra acende com a voz e a cor tem regra: branco no problema, azul no sistema, amarelo na torcida.",
+      "por_que_nao_e_10": "No quadro 0 a palavra que faz o gancho ('atrasou') está em cinza e só acende por volta do quadro 15. No rascunho, o espaço entre palavras de 'e a mensalidade?' está apertado (sf-172)."
+    },
+    "ritmo": {
+      "natureza": "hipotese",
+      "texto": "Os gestos caem na fala: apaga em 'atrasou', o carimbo assenta em 'vence', a luz volta em 'sistema'. Há respiro de cerca de 1 s antes de 'Pagou no Pix' e 0,8 s de parada depois de 'no ar.'.",
+      "por_que_nao_e_10": "Entre 441 e 541 passam QR, placa azul, carteirinha vencida, ATIVO e compra enquanto se lê uma frase de 11 palavras. O QR fica nítido e aceso só cerca de 0,3 s (451-460) e a vencida volta por cerca de 0,5 s (475-489).",
+      "metrica_que_confirma": "Curva de retenção do Reels entre 14 e 18 s e retenção média: queda maior nesse trecho do que entre 10 e 14 s derruba a nota; curva estável confirma. A taxa de pulo nos 3 s testa o gancho."
+    },
+    "mockups": {
+      "natureza": "execucao",
+      "texto": "Telas reais, com origem registrada, grandes e nítidas. Nos avisos a câmera entra sem moldura e o título fica em torno de 40 px (sf-380, sf-553). O carimbo é o do produto.",
+      "por_que_nao_e_10": "Quando a moldura aparece, o aparelho não tem barra de status nem câmera: em sf-593 o cabeçalho cola no topo e o escudo encosta na curva do canto; em sf-262 a faixa azul do e-mail não chega às bordas. A borda é um preto quase chapado."
+    }
+  },
+  "pontos_fortes": [
+    "A placa apagada vira o lugar do rascunho 'Fala, parceiro… e a mensalidade?': a objeção do diretor vira imagem e se entende no mudo.",
+    "O par vencida/ativa usa a mesma carteirinha, então quem assiste vê só o que mudou.",
+    "O celular nasce da placa e volta a ser placa: as duas viradas contam a mesma história.",
+    "Fechamento com um passo só, garantia e botão legível dentro da zona segura, sem preço de plano."
+  ],
+  "problemas": [
+    {
+      "descricao": "Em 'Quem cobra é o sistema', o ponto mais saturado da tela é o botão 'Continuar', com o resumo de R$ 132,00 logo acima. O olho vai para a compra do ingresso, não para o preço de sócio que o sistema liberou.",
+      "gravidade": "media",
+      "criterio": "composicao",
+      "evidencia": "sf-593; folha-volta-onda 581-598",
+      "correcao": "Quadros 577-600: manter o foco que já existe em 553. Cartão 'Preço de sócio liberado' a 100% com a borda azul acesa; resumo, quantidade e botão 'Continuar' a 35% de opacidade, até a tela ir ao azul (598-603)."
+    },
+    {
+      "descricao": "A volta passa por cinco estados em cerca de 3,3 s sob a frase mais longa da peça. O QR, prova de 'Pagou no Pix', quase não é visto.",
+      "gravidade": "media",
+      "criterio": "ritmo",
+      "evidencia": "folha-pix-ativo 441-541; sincronia (Pix 448-480, carteirinha 485-501)",
+      "correcao": "Sem mexer na voz: adiantar o toque de 437 para 431 e a subida do Pix de 441 para 435, com o QR parado em 445; começar a escurecer em volta dele só em 463. São cerca de 18 quadros de QR aceso em vez de 9. Manter a luz em 466 e o descolar do carimbo em 486, e adiantar os sons do toque e da página junto."
+    },
+    {
+      "descricao": "O celular com moldura não tem barra de status nem câmera. O cabeçalho do app cola no topo, o escudo encosta na curva do canto e o e-mail mostra uma margem clara dos dois lados da faixa azul.",
+      "gravidade": "media",
+      "criterio": "mockups",
+      "evidencia": "sf-262, sf-593; folha-virada-celular 215-225",
+      "correcao": "Na textura da tela, reservar 47 px CSS no topo (141 px na captura a 3×) com hora, sinal e bateria neutros e uma câmera em pílula preta, sem marca de fabricante, e descer a página esse tanto. No e-mail, pintar o fundo lateral da altura do cabeçalho com #2E6BFF para a faixa ir de borda a borda. Dar à lateral do aparelho um reflexo contínuo de 2-3 px."
+    },
+    {
+      "descricao": "Na carteirinha de volta, o nome fica colado na máscara de cima, o avatar some e a borda de baixo do cartão aparece em degraus.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-521 (nome em y 670-720; borda em y 1605-1640); folha-pix-ativo 501-531",
+      "correcao": "Quadros 499-531: descer a página cerca de 60 px, para o nome ficar em y 730-780, e suavizar a borda inferior com um degradê de 40 px até o fundo no lugar do corte reto."
+    },
+    {
+      "descricao": "No quadro 0, que também pode ser a capa, 'atrasou' está em cinza: a dor não se lê no primeiro instante.",
+      "gravidade": "baixa",
+      "criterio": "tipografia",
+      "evidencia": "sf-0; folha-gancho 0-12",
+      "correcao": "Só no primeiro cartão, abrir com 'Sócio atrasou' já em #F1F4FA no quadro 0 e deixar apenas 'a mensalidade.' acender com a voz em 24-27. Na publicação, escolher como capa um quadro entre 36 e 48."
+    },
+    {
+      "descricao": "A onda quase não se distingue: na palavra 'parceira' a placa que voltou e as vizinhas têm brilho parecido.",
+      "gravidade": "baixa",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-667; folha-volta-onda 653-685",
+      "correcao": "Quadros 645-657: baixar as vizinhas a cerca de 40% antes de a onda sair. Quadros 659-685: crista em 1,6× com largura de uma fileira, e a torcida assentando em 70%, com a placa que voltou mais clara até 697."
+    },
+    {
+      "descricao": "O espaço entre palavras do rascunho está apertado ('e a mensalidade?' quase junta).",
+      "gravidade": "cosmetica",
+      "criterio": "tipografia",
+      "evidencia": "sf-172",
+      "correcao": "Somar word-spacing de 0,08em ao texto do rascunho (119-200)."
+    }
+  ],
+  "riscos": [
+    "Movimento entre quadros foi inferido das folhas; não assisti ao vídeo nem ouvi o áudio.",
+    "O trecho de 10 a 19 s é todo de telas azul-escuras: é onde a retenção pode cair.",
+    "A posição do botão deve ser conferida num print atual do Reels antes de publicar."
+  ],
+  "argumento_contra_o_veredito": "Os três pontos médios são curtos: o botão 'Continuar' fica cerca de 0,5 s em destaque, o QR é reconhecido de relance e quem vê no celular dificilmente nota a falta da barra de status. Um avaliador poderia tratá-los como detalhe e aprovar sem condição.",
+  "alcancavel_com_codigo_atual": "Sim para os cinco critérios: as correções são de tempo, opacidade, enquadramento e textura. Corpos com acabamento de publicidade em plano próximo pediriam um modelo humano melhor, mas isso não é necessário para o 9.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

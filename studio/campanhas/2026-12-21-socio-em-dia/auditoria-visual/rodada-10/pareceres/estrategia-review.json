@@ -1,0 +1,118 @@
+{
+  "avaliador": "estrategia-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Reenquadrar a prova da volta (quadros 503-530): nome com respiro abaixo do corte do céu e selo ATIVO maior. É o que segura a composição abaixo de 9.",
+  "evidencias_usadas": [
+    "rodada-10/pacote.md",
+    "rodada-10/sincronia.md",
+    "rodada-10/qc-previa.json",
+    "evidencias/folha-peca.jpg",
+    "evidencias/folha-gancho.jpg",
+    "evidencias/folha-virada-celular.jpg",
+    "evidencias/folha-email-carimbo-compra.jpg",
+    "evidencias/folha-pix-ativo.jpg",
+    "evidencias/folha-volta-onda.jpg",
+    "evidencias/folha-fechamento.jpg",
+    "evidencias/sf-0.jpg",
+    "evidencias/sf-106.jpg",
+    "evidencias/sf-172.jpg",
+    "evidencias/sf-262.jpg",
+    "evidencias/sf-348.jpg",
+    "evidencias/sf-380.jpg",
+    "evidencias/sf-443.jpg",
+    "evidencias/sf-470.jpg",
+    "evidencias/sf-521.jpg",
+    "evidencias/sf-553.jpg",
+    "evidencias/sf-593.jpg",
+    "evidencias/sf-617.jpg",
+    "evidencias/sf-667.jpg",
+    "evidencias/sf-703.jpg",
+    "evidencias/sf-785.jpg",
+    "evidencias/sf-865.jpg",
+    "studio/auditoria/rubrica.md",
+    "studio/auditoria/rubrica-visual.md",
+    "studio/auditoria/criterios-visual.json",
+    "01-briefing.md",
+    "02-direcao-de-arte.md (traz o histórico das rodadas 1 a 3, com notas antigas; não usei para pontuar)",
+    "03-copy.md",
+    "studio/docs/jurisprudencia-do-dono.md",
+    "studio/campanhas/2026-12-20-socios/referencia-editorial.md",
+    "studio/marca/marca.md",
+    "studio/.claude/skills/somos-direcao-reels/SKILL.md",
+    "studio/.claude/skills/somos-luz-e-acabamento/SKILL.md",
+    "studio/public/socio-em-dia/telas/LEIA.md",
+    "busca por texto em studio/src/composicoes/socio-em-dia (enquadres de Produto.tsx, tempos.ts, frases.ts), só para dar valores às correções"
+  ],
+  "notas": {
+    "direcao_de_arte": 9.0,
+    "composicao": 8.7
+  },
+  "justificativa": {
+    "direcao_de_arte": {
+      "natureza": "execucao",
+      "texto": "Uma imagem-conceito própria sustenta a peça: a placa do sócio apaga no meio da torcida, vira o rascunho da cobrança, vira o celular, e o celular volta a ser a placa acesa. O QR que vira placa azul (470) e as quatro placas que viram o logo (702-735) mantêm o mesmo objeto do começo ao fim. Coberto o logo, não serve para um app de cobrança qualquer. O azul em dia contra o cinza atrasado conta a história no mudo.",
+      "por_que_nao_e_10": "A onda, que é a imagem do benefício para a diretoria, quase não se lê (657-697): parece só a câmera abrindo. E nos trechos de compra (377-425 e 539-580) a peça é interface escura sem nada do mundo da placa.",
+      "metrica_que_confirma": "Retenção média >= 50% sem degrau entre 12 e 19 s, e toques no link da bio >= 1% do alcance."
+    },
+    "composicao": {
+      "natureza": "execucao",
+      "texto": "Um herói por quadro em quase toda a peça, frase sempre em cima e prova embaixo, texto essencial dentro da zona segura, avisos da compra isolados por luz (553) e chamada em y ~790, longe da interface do Reels.",
+      "por_que_nao_e_10": "Um problema médio: no quadro que prova a promessa (521), o nome encosta no corte do céu, o avatar some e o selo ATIVO, que é a informação, tem ~25 px de altura de letra com um vazio grande abaixo. Somam-se detalhes baixos na chegada do celular e no fechamento.",
+      "metrica_que_confirma": "Retenção entre 16 e 19 s (volta da carteirinha) e toques na bio."
+    }
+  },
+  "pontos_fortes": [
+    "Quadro 0 já é o gancho: arquibancada acesa, uma placa em destaque e a frase da dor legível, sem logo nem preto.",
+    "O rascunho na placa (172) mostra o constrangimento de cobrar sem copiar aplicativo de terceiro: fala direto com quem decide, a diretoria.",
+    "VENCIDA (348) se entende no mudo em um instante.",
+    "O aviso 'Preço de sócio liberado' (553) tem o resto da tela rebaixado: um só ponto de leitura.",
+    "O fechamento entrega marca, garantia e um único passo (link na bio), coerente com o objetivo de cadastro."
+  ],
+  "problemas": [
+    {
+      "descricao": "A prova da volta está mal enquadrada: BRUNO ALMEIDA fica a ~50 px do corte do céu, o avatar já saiu, e o selo ATIVO aparece pequeno (~25 px de altura de letra; o H3 pede 40 px no texto do app) sobre um vazio de ~370 px. O olho lê o nome, não o estado que mudou.",
+      "gravidade": "media",
+      "criterio": "composicao",
+      "evidencia": "sf-521; folha-pix-ativo 503-531",
+      "correcao": "Produto.tsx, NO_ATIVO: descer o ponto de 886 para ~930 e usar k 1,12 no quadro 503 e 1,15 em compraVoltaDe (hoje 1,0 e 1,02). O nome cai em y ~714 e a faixa de dados continua inteira na largura. Como o selo ainda fica abaixo de 40 px, dar a ele o mesmo recurso do aviso de preço: entre 501 e 512, contorno azul #2E6BFF com halo em volta do selo e o resto do cartão a ~65% de luz até 530."
+    },
+    {
+      "descricao": "A onda não se distingue da abertura de câmera: as fileiras ficam quase com o mesmo azul e a fileira da frente termina apagada. A virada 'a diretoria continua parceira' perde a imagem de recompensa.",
+      "gravidade": "baixa",
+      "criterio": "direcao_de_arte",
+      "evidencia": "folha-volta-onda 657-697; sf-667",
+      "correcao": "Baixar as vizinhas a ~35% de luz em 645-657 e passar a crista a ~1,8x, com largura de uma fileira, de 659 a 690, erguendo cada placa ~12% da própria altura quando a crista passa. Terminar em 697 com todas, inclusive a fileira da frente, a >= 80%."
+    },
+    {
+      "descricao": "O celular chega encostando na última linha da frase anterior, que ainda está saindo: 'trabalho da diretoria.' e a borda do aparelho se tocam.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "folha-virada-celular 214-217",
+      "correcao": "A fala termina em 207: começar a saída da frase em 207 e zerar a opacidade em 212, antes de o aparelho abrir de frente (213)."
+    },
+    {
+      "descricao": "No fim, as placas acendem no mesmo azul do botão e ocupam mais área que ele: a chamada deixa de ser o ponto mais forte justamente quando o espectador deve agir.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-865; folha-fechamento 861-879",
+      "correcao": "Limitar o reacender do fundo (853-879) a ~55% do brilho atual e voltar ao nível de 843 até 885; no mesmo intervalo, um único pulso de luz no botão (halo #2E6BFF, 12 quadros), que fica como o elemento mais claro abaixo da frase."
+    },
+    {
+      "descricao": "Na saída da arquibancada, as quatro placas têm contorno nítido deslocado do miolo borrado, como imagem dupla.",
+      "gravidade": "cosmetica",
+      "criterio": "composicao",
+      "evidencia": "sf-703",
+      "correcao": "Aplicar ao contorno o mesmo desfoque de movimento do miolo, ou deixar o contorno em opacidade 0 até o quadro 706."
+    }
+  ],
+  "riscos": [
+    "Movimento entre quadros e ritmo foram inferidos das folhas; não assisti ao vídeo.",
+    "O público que decide é a diretoria, mas 12 s mostram a tela do sócio: torcedor comum pode dominar o alcance. Conferir a origem dos cadastros, não só visualizações.",
+    "O funil trava fora da peça: depois do link na bio ainda há cadastro, vídeo de verificação, aprovação e publicação. Reels bom não garante torcida publicada.",
+    "Canal segue orgânico: nenhuma verba paga sem aprovação explícita do dono."
+  ],
+  "argumento_contra_o_proprio_veredito": "O quadro do ATIVO dura cerca de 1 s, a voz e a frase já dizem 'voltam', e o carimbo saindo comunica a volta mesmo sem ler o selo. Mais uma rodada custa render e atrasa a publicação antes da temporada, e a retenção real ensinaria mais do que esse ajuste.",
+  "nao_alcancavel_com_o_codigo_atual": "Nada nos meus critérios: as correções são de enquadre, luz e tempo.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

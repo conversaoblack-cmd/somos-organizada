@@ -1,0 +1,95 @@
+{
+  "avaliador": "torcida-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Sem veto de cultura: nada de violência, rival, pirotecnia, clube ou torcida real, nem verde de marca. Para a direção de arte chegar a 9: vestir a torcida (camisa em vez de moletom escuro liso, cabeças variadas) e fazer a onda se ler.",
+  "evidencias_usadas": [
+    "auditoria-visual/rodada-10/pacote.md",
+    "evidencias/sf-0.jpg", "evidencias/sf-106.jpg", "evidencias/sf-172.jpg", "evidencias/sf-262.jpg", "evidencias/sf-348.jpg", "evidencias/sf-380.jpg", "evidencias/sf-443.jpg", "evidencias/sf-470.jpg", "evidencias/sf-521.jpg", "evidencias/sf-553.jpg", "evidencias/sf-593.jpg", "evidencias/sf-617.jpg", "evidencias/sf-667.jpg", "evidencias/sf-703.jpg", "evidencias/sf-785.jpg", "evidencias/sf-865.jpg",
+    "evidencias/folha-peca.jpg", "evidencias/folha-gancho.jpg", "evidencias/folha-virada-celular.jpg", "evidencias/folha-email-carimbo-compra.jpg", "evidencias/folha-pix-ativo.jpg", "evidencias/folha-volta-onda.jpg", "evidencias/folha-fechamento.jpg",
+    "som.json", "sincronia.md", "qc-previa.json",
+    "studio/auditoria/rubrica.md", "studio/auditoria/rubrica-visual.md", "studio/auditoria/criterios-visual.json",
+    "02-direcao-de-arte.md (traz no texto as médias das rodadas 1 e 2; não usadas)", "03-copy.md (traz notas da mesa de copy; não usadas)",
+    "studio/docs/jurisprudencia-do-dono.md", "studio/campanhas/2026-12-20-socios/referencia-editorial.md", "studio/marca/marca.md", "studio/public/socio-em-dia/telas/LEIA.md", "studio/.claude/skills/somos-luz-e-acabamento/SKILL.md", "studio/audio/LICENCAS.md",
+    "código: studio/src/biblioteca/ArquibancadaViva.tsx (linhas 10-309), studio/src/composicoes/socio-em-dia/MundoEmDia.tsx, buscas em studio/src/composicoes/socio-em-dia/ (uma linha de comentário cita a mesa r9; não usada)",
+    "busca em web/src: texto 'Mensalidade vencida / Pagar no Pix' (Assinatura.tsx:233-242)"
+  ],
+  "notas": {"direcao_de_arte": 8.8, "fidelidade_visual": 9.2, "efeitos": 9.0},
+  "justificativa": {
+    "direcao_de_arte": {
+      "natureza": "execucao",
+      "texto": "A imagem-conceito é da torcida e da marca: o mosaico de placas, a de um sócio que falha e apaga, o rascunho 'Fala, parceiro… e a mensalidade?' escrito e apagado nela, a mesma placa que vira celular, volta acesa e fecha no logo. Não poderia ser de outra marca. O sócio atrasado é tratado com respeito e a diretoria não vira vilã.",
+      "por_que_nao_e_10": "A gente da arquibancada ainda não é torcida: corpos ovais, cabeças lisas sem traço e moletom escuro igual em todos (sf-617, sf-667). Quem é da diretoria procura a camisa e encontra manequins; no pior caso lê 'encapuzados'. E a onda, que é a imagem de 'a diretoria continua parceira', quase não se percebe (quadros 657-697)."
+    },
+    "fidelidade_visual": {
+      "natureza": "execucao",
+      "texto": "Azul, amarelo e branco da marca, amarelo só no fechamento, Archivo na frase, marca só no fim (H4). Telas do produto, torcida fictícia coerente do e-mail ao checkout (Guarda Anil, Bruno, 19/12/2026 para 21/01/2027, R$ 33,00, R$ 120,00). O texto 'Mensalidade vencida / Pagar no Pix' existe no produto. O único verde é o ponto do selo ATIVO, dentro da tela, como a regra permite.",
+      "por_que_nao_e_10": "A carteirinha vencida continua quase tão azul quanto a em dia (337 contra 347): só o carimbo conta a mudança. Por poucos quadros (493-497) aparece a carteirinha com selo VENCIDA e sem carimbo, estado derivado que o produto não mostra."
+    },
+    "efeitos": {
+      "natureza": "execucao",
+      "texto": "Luz com função: a placa falha antes de apagar, o QR vira a placa de luz que abre a carteirinha, a faixa de luz traz o ATIVO, a placa reacende como refletor. Sem clarão branco, fumaça, sinalizador ou luz de balada.",
+      "por_que_nao_e_10": "Restam defeitos pequenos: franja rosada nas mãos desfocadas, contorno nítido por cima do rastro das quatro placas e degrau serrilhado embaixo da carteirinha."
+    }
+  },
+  "pontos_fortes": [
+    "O mosaico de placas é linguagem de arquibancada de verdade, sem caricatura e sem símbolo de torcida real.",
+    "O rascunho apagado na placa (quadros 120-200) mostra o constrangimento de cobrar parceiro sem humilhar o sócio.",
+    "A placa que apagou é a mesma que reacende (608-625) e abre para a torcida em volta: a história fecha sem explicação.",
+    "Guarda Anil é crível e fictícia: escudo simples, sem estrela, sem rótulo de demonstração na tela.",
+    "Fechamento limpo, com a arquibancada acendendo de novo em 'no ar.'."
+  ],
+  "problemas": [
+    {
+      "descricao": "A torcida parece um grupo de manequins de moletom escuro: sem camisa, cabeças lisas e iguais, tronco oval. Falta o sinal mais básico de organizada (a camisa) e a silhueta sem rosto pode lembrar 'encapuzado', o estereótipo a evitar.",
+      "gravidade": "media",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-617, sf-667 e sf-0 (fileiras da frente); ArquibancadaViva.tsx:301 (CAMISAS só em tons quase pretos) e :132-145 (tronco e cabeça)",
+      "correcao": "Em ArquibancadaViva.tsx: (1) CAMISAS com cerca de metade em azul de torcida escurecido (#1B3FA0, #17348A) e o resto no marinho atual, com uma faixa horizontal branco-gelo no peito e nas costas (y local de -0,36 a -0,42, a 35% de luz), sem letra nem escudo; (2) três cabeças sorteadas pela semente: cabelo curto, cabelo volumoso e boné com aba; (3) tronco mais reto (trocar o elipsoide 0,205 x 0,44 por cápsula ombro-quadril de raio ~0,17). Manter as roupas abaixo de 1/4 do brilho das placas."
+    },
+    {
+      "descricao": "A onda não se lê: em volta da placa reacesa as vizinhas mudam pouco de luz e só algumas sobem à direita. A frase 'A diretoria continua parceira' fica sobre uma arquibancada quase parada.",
+      "gravidade": "media",
+      "criterio": "direcao_de_arte",
+      "evidencia": "folha-volta-onda 657-697; sf-667; mundo.ts:61 (vizinhas com raio <= 2,6 recebem só 1,2 de brilho, contra 1,7 das demais)",
+      "correcao": "mundo.ts:61: vizinhas de 1,2 para 1,55; baixar ANTES_DA_ONDA em ~25% para abrir contraste; em ArquibancadaViva.tsx:215, subir o teto de luz das placas comuns só durante a crista (ele corta em 0,55/0,72/1,0); fazer o anel completar os dois lados entre 660 e 690, com pulo de ~1,3x o atual."
+    },
+    {
+      "descricao": "Franja rosada e brilho alaranjado em volta das mãos desfocadas, fora da paleta.",
+      "gravidade": "baixa",
+      "criterio": "efeitos",
+      "evidencia": "sf-0 (x~905, y~1810), sf-667 (x~250, y~1720), sf-703 (x~60, y~1720)",
+      "correcao": "MundoEmDia.tsx:56: testar bokeh de 7 para 4,5 nos quadros 0-60 e de 6 para 4 a partir de 648; se a franja ficar, escurecer em ~30% as mãos fora da faixa de foco. A causa (desfoque misturando pele e azul) é inferida da imagem."
+    },
+    {
+      "descricao": "As quatro placas que crescem para virar o logo têm um contorno fino e nítido por cima do rastro, e as placas originais continuam nas mãos: por um instante parecem cópias coladas.",
+      "gravidade": "baixa",
+      "criterio": "efeitos",
+      "evidencia": "sf-703; folha-fechamento 702-704",
+      "correcao": "SocioEmDia.tsx, bloco do Borrao em ~102-112: aplicar o fio da borda dentro da soma do rastro, ou com opacidade 0 até 706 e entrada em 706-709; esconder na arquibancada as quatro placas de origem a partir de 701."
+    },
+    {
+      "descricao": "A borda de baixo da carteirinha mostra uma faixa azul em degraus, com corte reto para o fundo, parada por cerca de 1 s.",
+      "gravidade": "baixa",
+      "criterio": "efeitos",
+      "evidencia": "sf-521 (y~1620-1637); quadros 503-531",
+      "correcao": "Terminar a luz de trás em degradê de ~120 px abaixo do cartão, ou recortá-la com a mesma máscara arredondada e suavizada da carteirinha."
+    },
+    {
+      "descricao": "A carteirinha vencida quase não perde cor: a rima com a placa que apagou no gancho se enfraquece.",
+      "gravidade": "baixa",
+      "criterio": "fidelidade_visual",
+      "evidencia": "folha-email-carimbo-compra 337 e 347; sf-348",
+      "correcao": "Não retocar o print. Baixar a luz de cena sobre a tela inteira para ~78% entre 343 e 350 e apagar a luz azul de trás no mesmo tempo; devolver a 100% com a faixa de luz em 497-501."
+    }
+  ],
+  "riscos": [
+    "Som (fora da minha nota): a música está 21 a 33 dB abaixo da voz do gancho até 'vence' (som.json). A bateria pode sumir no celular; ouvir num aparelho antes de fechar.",
+    "O QR do Pix fica nítido por ~0,5 s (451-465): confirmar que é o código simulado e não abre cobrança.",
+    "'Quem cobra é o sistema': 'sistema' também é gíria para polícia/Estado; o celular em quadro resolve, mas vale moderar os comentários.",
+    "O texto do post precisa levar o aviso de dados fictícios."
+  ],
+  "contra_o_meu_veredito": "O público vê a peça em 30 s num celular: as placas dominam, os corpos ficam escuros e de propósito em segundo plano, e uma silhueta neutra evita parecer torcida real ou caricata. Por essa leitura a gente sem camisa é detalhe de baixa gravidade e a direção de arte já valeria 9.",
+  "alcancavel_com_o_codigo_atual": "Sim: camisa, cabeças, onda e acabamento saem do código atual. Gente com rosto e tecido realistas em close exigiria modelos 3D de biblioteca com licença comercial.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

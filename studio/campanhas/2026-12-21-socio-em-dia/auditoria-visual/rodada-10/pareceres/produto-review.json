@@ -1,0 +1,100 @@
+{
+  "avaliador": "produto-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Antes do render final, tirar a emenda reta embaixo da carteirinha ATIVO (quadros ~503 a 531): `fim: 2531` nas páginas `voltou`, `vencida` e `vencidaLimpa` de telas.ts, e conferir o quadro 521 em 1080×1920.",
+  "evidencias_usadas": [
+    "auditoria-visual/rodada-10/pacote.md",
+    "auditoria-visual/rodada-10/sincronia.md",
+    "auditoria-visual/rodada-10/som.json",
+    "auditoria-visual/rodada-10/qc-previa.json",
+    "evidencias/folha-peca.jpg",
+    "evidencias/folha-gancho.jpg",
+    "evidencias/folha-virada-celular.jpg",
+    "evidencias/folha-email-carimbo-compra.jpg",
+    "evidencias/folha-pix-ativo.jpg",
+    "evidencias/folha-volta-onda.jpg",
+    "evidencias/folha-fechamento.jpg",
+    "evidencias/sf-0.jpg, 106, 172, 262, 348, 380, 443, 470, 521, 553, 593, 617, 667, 703, 785, 865 (os 16)",
+    "studio/auditoria/rubrica.md, rubrica-visual.md, criterios-visual.json",
+    "02-direcao-de-arte.md, 03-copy.md",
+    "studio/docs/jurisprudencia-do-dono.md, campanhas/2026-12-20-socios/referencia-editorial.md, studio/marca/marca.md, studio/conhecimento/verdade-do-produto.md",
+    "studio/public/socio-em-dia/telas/LEIA.md e os prints carteirinha-voltou, ingresso-preco-liberado, ingresso-nao-esta-em-dia, mensalidade-vencida, pix-mensalidade, email-renovacao-hoje",
+    "studio/src/composicoes/socio-em-dia/Produto.tsx, telas.ts, tempos.ts; trechos de studio/src/biblioteca/CelularMarca.tsx (para achar a causa da emenda do quadro 521)",
+    "busca de texto em web/src (CheckoutIngresso.tsx:347-355, Assinatura.tsx:233-242, Carteirinha.tsx:258) para conferir os textos das telas; busca em functions/src (carência e emailRenovacaoPix)"
+  ],
+  "notas": {
+    "mockups": 9.0,
+    "animacao": 9.1,
+    "fidelidade_visual": 9.3
+  },
+  "justificativa": {
+    "mockups": {
+      "natureza": "execucao",
+      "texto": "Telas reais, grandes e nítidas: título do e-mail ~60 px, preços da compra ~52 px, títulos dos avisos ~41 px, número da matrícula e validade ~40 px. O aparelho tem volume, borda com fio de luz e botões laterais; nas provas a câmera entra na tela sem moldura, como a H6 pede. O e-mail agora aparece inteiro abaixo da frase, com a borda do próprio aparelho.",
+      "por_que_nao_e_10": "Na prova mais importante (carteirinha ATIVO, quadro 521) a captura acaba 17 px abaixo do cartão e o brilho azul termina numa linha reta e serrilhada, com um bloco chapado embaixo. O cartão também encosta nas duas bordas do quadro e nunca aparece inteiro parado. Rótulos secundários ficam em ~30 px."
+    },
+    "animacao": {
+      "natureza": "execucao",
+      "texto": "As ações contam o caminho do produto e na ordem que ele permite: carimbo bate em \"vence\" (342/343) e a cor cai a partir dele; dedo chega, aperta \"Pagar no Pix\" (437), o Pix sobe em \"Pix,\"; o carimbo sai e o selo vira ATIVO junto com 21/01/2027; o preço de sócio libera em \"na hora.\". Movimento inferido entre quadros.",
+      "por_que_nao_e_10": "O pagamento em si é só a luz que nasce no QR: a confirmação real do produto não aparece. O QR legível fica parado ~0,4 s (453 a 465). Por ~4 quadros (495 a 498) a carteirinha fica sem carimbo e com o selo VENCIDA, estado que o produto não mostra."
+    },
+    "fidelidade_visual": {
+      "natureza": "execucao",
+      "texto": "Textos conferidos no código do produto: \"Sua associação não está em dia\", \"Preço de sócio liberado\", \"Mensalidade vencida\", \"Pagar no Pix\", \"Toque para ver o QR de conferência\". Datas e valores batem entre si (19/12/2026, 21/01/2027, R$ 33,00, R$ 120 + R$ 12 = R$ 132). Sem \"Ambiente de teste\", sem preço de plano, sem lista de benefícios, sem marca antes do fechamento, sem nome real. Verde só no ponto do selo ATIVO, dentro da tela. Amarelo só no fechamento.",
+      "por_que_nao_e_10": "No quadro \"pausa.\" a opção SOU SÓCIO · R$ 120,00 está selecionada e o que prova o contrário (total público de R$ 165,00) fica fora do quadro; quem lê só o preço pode entender que o sócio ainda paga R$ 120. O aviso resolve, mas depende da leitura dele."
+    }
+  },
+  "pontos_fortes": [
+    "O caminho do sócio é verdadeiro e seguível: lembrete, vencida, desconto negado, toque no Pix, QR, ATIVO, preço liberado.",
+    "O mesmo enquadre da compra antes e depois faz o âmbar virar azul: a diferença se entende no mudo.",
+    "O foco no aviso (resto da tela baixa) guia o olho sem retocar o texto do print.",
+    "VENCIDA e ATIVO nunca aparecem juntos na volta; selo e validade nova chegam na mesma passada de luz.",
+    "No recuo (593) a tela inteira aparece limpa, com total e \"Continuar\", sem rodapé nem marca.",
+    "O botão \"CADASTRE PELO LINK NA BIO\" fica parado e legível por ~2,7 s, com a garantia verdadeira acima."
+  ],
+  "problemas": [
+    {
+      "descricao": "Emenda reta e serrilhada embaixo da carteirinha ATIVO: a faixa azul do brilho acaba de repente e vira um bloco azul-marinho chapado até o pé do quadro.",
+      "gravidade": "baixa",
+      "criterio": "mockups",
+      "evidencia": "sf-521, y ~1620 a 1640 de lado a lado; visível de ~503 a 531 na folha-pix-ativo. Causa: a captura tem 2532 px, o cartão acaba em ~2515 e a página não tem `fim`, então o sombreador troca para uma cor fixa.",
+      "correcao": "Em studio/src/composicoes/socio-em-dia/telas.ts, acrescentar `fim: 2531` em `voltou`, `vencida` e `vencidaLimpa` (a última linha passa a se desfazer em ~89 px, pelo smoothstep que já existe em CelularMarca.tsx). Se ainda marcar, regravar a carteirinha com a página rolada ~120 px CSS. Conferir 499, 521 e 531 em resolução cheia."
+    },
+    {
+      "descricao": "A carteirinha ATIVO enche o quadro de borda a borda e perde o topo: lê como painel azul, não como cartão, justo quando a voz diz que ela volta.",
+      "gravidade": "baixa",
+      "criterio": "mockups",
+      "evidencia": "sf-521: o cartão vai de x 0 a 1080, começa no nome e os cantos de baixo encostam nas laterais.",
+      "correcao": "Em Produto.tsx, CHAVES: `NO_ATIVO(1.0)` para `NO_ATIVO(0.93)` em ativoDe + 4 e `NO_ATIVO(1.02)` para `NO_ATIVO(0.95)` em compraVoltaDe. Sobra ~35 px de fundo de cada lado, os cantos aparecem e a validade continua em ~37 px."
+    },
+    {
+      "descricao": "No \"pausa.\" o preço de sócio aparece selecionado e o total público, que prova a pausa, fica fora do quadro.",
+      "gravidade": "baixa",
+      "criterio": "fidelidade_visual",
+      "evidencia": "sf-380 e folha-peca 384 a 420: SOU SÓCIO · R$ 120,00 marcado; abaixo de y ~1550 o quadro fica vazio. O print real traz \"Ingresso 1 · Público R$ 150,00\" e \"Total R$ 165,00\".",
+      "correcao": "Em telas.ts, `compraPausada.fim` de 1336 para 1790, para o resumo real entrar embaixo, e incluir o bloco do total (captura y 1372 a 1762) como segunda área acesa do Destaque a partir do quadro 392. Se a mesa achar que compete com o aviso, manter como está."
+    },
+    {
+      "descricao": "O pagamento não tem confirmação: do QR vai direto para a carteirinha ainda VENCIDA, só com a luz no meio.",
+      "gravidade": "baixa",
+      "criterio": "animacao",
+      "evidencia": "folha-pix-ativo 465 a 487: o QR vira placa azul e abre a carteirinha com o carimbo; \"Pagamento confirmado!\" existe no produto e foi gravado.",
+      "correcao": "Dentro da placa de luz, entre 468 e 474, mostrar só o título real \"Pagamento confirmado!\" recortado do print da confirmação (sem o \"Bem-vindo!\", que é dívida do produto). Se não couber em 6 quadros legíveis, deixar a luz como está e segurar o QR 4 quadros a mais (claraoDe de 466 para 470)."
+    },
+    {
+      "descricao": "Carteirinha sem carimbo e com o selo VENCIDA por alguns quadros, estado que o produto não tem.",
+      "gravidade": "cosmetica",
+      "criterio": "animacao",
+      "evidencia": "folha-pix-ativo 495 a 497.",
+      "correcao": "Em tempos.ts, `descolaDe` de 486 para 488, para o carimbo terminar de sair em ~499, junto com `ativoDe`."
+    }
+  ],
+  "riscos": [
+    "O QR vem da Pagar.me simulada: quem apontar a câmera não consegue pagar. Fica pouco tempo no quadro e o texto do post já avisa que os dados são fictícios; manter o aviso no post.",
+    "O lembrete é um e-mail, mas nada no quadro diz \"e-mail\": parte do público pode achar que é mensagem no WhatsApp. O texto do post precisa dizer \"por e-mail\", como no rascunho.",
+    "As folhas estão em meia resolução: a emenda do quadro 521 e o texto de ~30 px só se confirmam no render 1080×1920."
+  ],
+  "argumento_contra_o_proprio_veredito": "O defeito da emenda está no quadro que prova a promessa da peça e dura quase 1 s; um avaliador mais duro o trataria como problema médio e daria 8 em mockups. Aprovo porque fica abaixo da área lida, não atrapalha entender nada e sai com uma linha de código, mas só vale se a correção entrar antes do render final.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

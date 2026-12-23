@@ -1,0 +1,201 @@
+{
+  "avaliador": "motion-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Corrigir antes do render final: contorno descolado das placas no q702-705, acabamento das mãos e punhos em close (q106, q172, q617), faixa azul serrilhada sob a carteirinha (q501-531) e título da página vazando atrás do cabeçalho (q593). Composição, 3D, efeitos, mockups e técnica ainda estão abaixo de 9.",
+  "evidencias_usadas": [
+    "pacote.md",
+    "sincronia.md",
+    "som.json",
+    "qc-previa.json",
+    "evidencias/folha-peca.jpg",
+    "evidencias/folha-gancho.jpg",
+    "evidencias/folha-virada-celular.jpg",
+    "evidencias/folha-email-carimbo-compra.jpg",
+    "evidencias/folha-pix-ativo.jpg",
+    "evidencias/folha-volta-onda.jpg",
+    "evidencias/folha-fechamento.jpg",
+    "evidencias/onda.png",
+    "evidencias/sf-0.jpg",
+    "evidencias/sf-106.jpg",
+    "evidencias/sf-172.jpg",
+    "evidencias/sf-262.jpg",
+    "evidencias/sf-348.jpg",
+    "evidencias/sf-380.jpg",
+    "evidencias/sf-443.jpg",
+    "evidencias/sf-470.jpg",
+    "evidencias/sf-521.jpg",
+    "evidencias/sf-553.jpg",
+    "evidencias/sf-593.jpg",
+    "evidencias/sf-617.jpg",
+    "evidencias/sf-667.jpg",
+    "evidencias/sf-703.jpg",
+    "evidencias/sf-785.jpg",
+    "evidencias/sf-865.jpg",
+    "studio/auditoria/rubrica.md",
+    "studio/auditoria/rubrica-visual.md",
+    "studio/auditoria/criterios-visual.json",
+    "02-direcao-de-arte.md",
+    "03-copy.md",
+    "studio/docs/jurisprudencia-do-dono.md",
+    "campanhas/2026-12-20-socios/referencia-editorial.md",
+    "studio/marca/marca.md",
+    "somos-direcao-reels/SKILL.md",
+    "somos-luz-e-acabamento/SKILL.md",
+    "studio/public/socio-em-dia/telas/LEIA.md",
+    "src/composicoes/socio-em-dia/Produto.tsx (para achar a causa dos defeitos)",
+    "src/composicoes/socio-em-dia/SocioEmDia.tsx (idem)",
+    "src/composicoes/socio-em-dia/MundoEmDia.tsx (idem)"
+  ],
+  "notas": {
+    "direcao_de_arte": 9.1,
+    "composicao": 8.8,
+    "motion": 9.1,
+    "tres_d": 8.6,
+    "animacao": 9.2,
+    "efeitos": 8.8,
+    "tipografia": 9.0,
+    "mockups": 8.9,
+    "ritmo": 9.0,
+    "fidelidade_visual": 9.3,
+    "tecnica": 8.8
+  },
+  "justificativa": {
+    "direcao_de_arte": {
+      "natureza": "execucao",
+      "texto": "Uma imagem-conceito própria e contínua: a placa apaga (q16-28), vira rascunho (q120-200), vira celular (q207-215), volta a ser placa acesa (q603-612) e quatro placas viram o logo (q702-735). Não serviria para outra marca.",
+      "por_que_nao_e_10": "Entre q380 e q576 a peça passa por telas escuras de app sobre preto, sem o mundo da arquibancada: é o trecho mais próximo de demonstração de interface."
+    },
+    "composicao": {
+      "natureza": "execucao",
+      "texto": "Um herói por quadro, frase sempre em cima e produto embaixo, textos de cena dentro da zona segura. O aviso contornado (q553) resolve a hierarquia.",
+      "por_que_nao_e_10": "A carteirinha é cortada por uma borda preta horizontal em y 612-672 (sf-348, sf-521) e lê como recorte; em sf-521 o centro do cartão fica vazio e a validade nova cai em y 1400, na área coberta do Reels. No fechamento o conteúdo se concentra em y 276-836 e a metade de baixo é só fundo desfocado."
+    },
+    "motion": {
+      "natureza": "execucao",
+      "texto": "As viradas têm perfil, desfoque e troca de face no momento certo (q210-213 e q604-607); a página sobe em 10-12 quadros e assenta sem quique; a câmera do gancho empurra sem corte até a placa. Movimento entre quadros é inferido das folhas.",
+      "por_que_nao_e_10": "O crescimento das quatro placas (q702-706) é brusco e atravessa a placa herói, e o recolhimento até o logo (q728-733) tira a grade do eixo: a placa branca chega atrasada e deformada."
+    },
+    "tres_d": {
+      "natureza": "execucao",
+      "texto": "Arquibancada com três planos de profundidade, luz de cima e de trás, placas com quina e brilho próprio; o quadro 0 tem acabamento de campanha.",
+      "por_que_nao_e_10": "No close, as pessoas não seguram o mesmo nível: dedos cilíndricos sem dobra nem unha (sf-172), punho serrilhado (sf-617 em x 885 y 1240; sf-106 em x 195 y 1640), braço de trás em contas (sf-106, x 850-920 y 980-1200) e corpos ovais lisos (sf-667)."
+    },
+    "animacao": {
+      "natureza": "execucao",
+      "texto": "Anima o caminho, não a palavra: digita e apaga o rascunho, o carimbo cai com a palavra 'vence' (batida q343, palavra q342), o toque abre o Pix, o QR vira luz, o carimbo descola e o selo vira ATIVO.",
+      "por_que_nao_e_10": "Entre q399 e q425 e entre q549 e q576 nada age na tela além do contorno; a volta do desconto não mostra o preço reagindo."
+    },
+    "efeitos": {
+      "natureza": "execucao",
+      "texto": "Luz com função: a placa que apaga, a luz que nasce do QR, a faixa que revela o ATIVO. Sem clarão branco e sem enfeite.",
+      "por_que_nao_e_10": "Em sf-703 o contorno nítido das placas fica separado do corpo desfocado; em sf-443 o rastro do texto aparece como cópias listradas; em sf-470 'Copiar código Pix' sobra em preto dentro do halo."
+    },
+    "tipografia": {
+      "natureza": "execucao",
+      "texto": "Frase inteira com uma palavra destacada, Archivo e Archivo Black, 64 px ou mais, contraste alto quando acesa, entrada casada com a voz. Branco no problema, azul na solução e amarelo no fechamento.",
+      "por_que_nao_e_10": "A palavra-chave passa muito tempo em cinza de baixo contraste: 'atrasou' no quadro 0 (a capa), 'voltam' de q431 a q519 e 'cobrar?' de q64 a q98. No mudo, a palavra que muda o sentido chega por último."
+    },
+    "mockups": {
+      "natureza": "execucao",
+      "texto": "Telas reais, grandes e nítidas; aparelho com volume e luz de borda em sf-262 e sf-593; títulos dos avisos com cerca de 42 px.",
+      "por_que_nao_e_10": "Em sf-593 há restos do título da página atrás de 'GUARDA ANIL' e o passo 1-2-3 é cortado pelo cabeçalho; em sf-521 sobra uma faixa azul serrilhada sob o cartão."
+    },
+    "ritmo": {
+      "natureza": "hipotese",
+      "texto": "Cortes e gestos casados com a fala, respiro real antes de 'Pagou no Pix' (silêncio visível na onda, cerca de 13,7 a 14,3 s), VENCIDA segura 0,87 s e ATIVO cerca de 1 s.",
+      "por_que_nao_e_10": "O cartão final tem 12 palavras (frase e botão) em 2,8 s (q816-899); a regra do estúdio pede cerca de 4,1 s. A voz cobre a frase, mas o botão, que é a ação, disputa com ela.",
+      "metrica_que_confirma": "retenção média e retenção entre 12 e 19 s; cliques no link da bio para o cartão final"
+    },
+    "fidelidade_visual": {
+      "natureza": "execucao",
+      "texto": "Paleta azul e amarelo, verde só no ponto do selo ATIVO dentro da tela, logo 2x2 correto (azul, amarelo, amarelo, branco), marca só no fechamento. Os estados na tela confirmam a fala.",
+      "por_que_nao_e_10": "Na carteirinha vencida o cartão continua bem azul (sf-348): a diferença para a em dia depende quase só do carimbo."
+    },
+    "tecnica": {
+      "natureza": "execucao",
+      "texto": "Áudio em -14 LUFS e pico de -1,5 dBTP, voz com 9,4 dB ou mais sobre música e efeitos, sem quadro preto nem congelado. A falha crítica do QC é só a meia resolução da prévia, declarada no pacote, e não foi descontada.",
+      "por_que_nao_e_10": "Serrilhado nos punhos e na borda sob a carteirinha, borda dupla em placas (sf-0 em x 445 y 1050; sf-667 em x 915 y 770) e franja avermelhada nas mãos desfocadas. A entrega em 1080x1920 ainda precisa do próprio QC."
+    }
+  },
+  "pontos_fortes": [
+    "O quadro 0 já é imagem de campanha, e a placa que apaga em 'atrasou' conta a dor sem som.",
+    "A placa vira celular e o celular vira placa: a costura carrega a ideia da peça.",
+    "Carimbo VENCIDA na mesma batida da palavra 'vence' (q342-343), com som próprio.",
+    "O QR vira luz e abre a carteirinha, e o carimbo sai antes de o ATIVO entrar.",
+    "O logo nasce de quatro placas da arquibancada, com as cores certas."
+  ],
+  "problemas": [
+    {
+      "descricao": "Mãos, punhos e braços em close não acompanham o acabamento das placas: dedos cilíndricos, punho serrilhado, braço de trás em contas.",
+      "gravidade": "media",
+      "criterio": "tres_d",
+      "evidencia": "sf-106, sf-172, sf-617",
+      "correcao": "Entre q92-215 e q607-645: dar dobra às duas últimas falanges (15 a 25 graus) e unha com leve brilho; trocar a borda do punho por uma barra lisa de 2 a 3 cm com malha mais densa; fundir as esferas do braço de trás num tubo contínuo ou tirá-lo de quadro. Se não houver tempo de modelar, baixar a luz das mãos cerca de 30% e subir o enquadre para os punhos ficarem abaixo de y 1700."
+    },
+    {
+      "descricao": "O contorno das quatro placas aparece nítido e separado do corpo desfocado, como moldura fantasma.",
+      "gravidade": "media",
+      "criterio": "efeitos",
+      "evidencia": "sf-703; folha-fechamento q702-705",
+      "correcao": "Em SocioEmDia.tsx, `<PlacasCrescendo luz />` é desenhada fora do `Borrao`. Pôr a luz dentro de um `Borrao` com a mesma faixa ou manter `forca` em 0 até GIRA - 2 e subir a 1 em GIRA."
+    },
+    {
+      "descricao": "Faixa azul com degraus aparece entre o pé da carteirinha e o fundo, com um bloco azul-escuro abaixo.",
+      "gravidade": "media",
+      "criterio": "tecnica",
+      "evidencia": "sf-521, y 1605-1640; folha-pix-ativo q501-531",
+      "correcao": "Em q499-531, terminar a página `voltou` logo abaixo do cartão com degradê de 60 a 80 px até #070A12, ou descer o enquadre para essa borda sair de quadro. Conferir o still 521 em 1080x1920."
+    },
+    {
+      "descricao": "A frase corta a carteirinha com uma borda preta reta; no ATIVO o avatar some e o centro do cartão fica vazio.",
+      "gravidade": "media",
+      "criterio": "composicao",
+      "evidencia": "sf-348 e sf-521, y 612-672",
+      "correcao": "q296-368: reduzir CARTEIRINHA de 0,93-0,965 para cerca de 0,86 e mostrar o canto arredondado de cima do cartão abaixo de y 620. q503-531: usar NO_ATIVO em cerca de 0,9 com a âncora mais alta, para manter parte do avatar e levar a validade para perto de y 1250. Se o corte continuar, alongar o degradê do céu de 60 para 140 px."
+    },
+    {
+      "descricao": "Restos do título da página vazam atrás de 'GUARDA ANIL', e o passo 1-2-3 é cortado pelo cabeçalho quando o celular aparece inteiro.",
+      "gravidade": "baixa",
+      "criterio": "mockups",
+      "evidencia": "sf-593, x 290-530 y 600-720",
+      "correcao": "q584-600: usar um print da compra liberada com a rolagem no topo, ou uma rolagem em que o passo 1-2-3 apareça inteiro. Não retocar a tela."
+    },
+    {
+      "descricao": "A palavra-chave fica em cinza de baixo contraste durante boa parte da leitura, inclusive na capa.",
+      "gravidade": "baixa",
+      "criterio": "tipografia",
+      "evidencia": "sf-0, sf-380, sf-443",
+      "correcao": "Na primeira frase, subir 'atrasou' para cerca de 75% de opacidade no q0 e acender a 100% no q15. Nas demais, subir o fantasma da palavra-chave de cerca de 20% para 35%."
+    },
+    {
+      "descricao": "O rastro do texto na troca de página aparece em cópias listradas.",
+      "gravidade": "baixa",
+      "criterio": "efeitos",
+      "evidencia": "sf-443; folha-email-carimbo-compra q371-374; folha-pix-ativo q445 e q533-535",
+      "correcao": "Dobrar as amostras do `rastro` da página ou reduzir o comprimento dele em 40% em q288-296, q368-377, q441-450 e q530-540."
+    },
+    {
+      "descricao": "'Copiar código Pix' e 'Ver o código Pix' sobram como texto preto dentro do halo da luz.",
+      "gravidade": "baixa",
+      "criterio": "efeitos",
+      "evidencia": "sf-470, y 760 e y 1575",
+      "correcao": "q467-471: levar `baixa.fora` de 0,97 para 1 até claraoDe + 2, antes de o halo abrir."
+    },
+    {
+      "descricao": "O cartão final tem pouco tempo para ler a frase e o botão.",
+      "gravidade": "baixa",
+      "criterio": "ritmo",
+      "evidencia": "folha-fechamento q813-898; fala termina no q875",
+      "correcao": "Estender PLANO.fim de 899 para cerca de 917 (1,4 s depois da última palavra), sem mexer na voz, e deixar a cauda do som acompanhar."
+    }
+  ],
+  "riscos": [
+    "A compressão do Instagram pode marcar faixas nos degradês escuros e engrossar o serrilhado dos punhos.",
+    "O trecho de 12 a 19 s é o mais denso em interface e o mais provável de perder retenção.",
+    "A avaliação de movimento vem de folhas de quadros; o ritmo real das viradas precisa ser visto em tempo real."
+  ],
+  "argumento_contra_o_meu_veredito": "Vários defeitos que cito duram de 1 a 4 quadros ou ficam em áreas escuras, e no celular, em velocidade normal, talvez ninguém os veja. Com a ideia, as costuras e a sincronia neste nível, dá para defender aprovação sem condição.",
+  "alcancavel_com_o_codigo_atual": "Sim para composição, efeitos, mockups e técnica. Em 3D, punho, braço e luz são ajustáveis no código; mãos convincentes em close podem pedir um modelo riggado com licença livre no lugar da geometria atual.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

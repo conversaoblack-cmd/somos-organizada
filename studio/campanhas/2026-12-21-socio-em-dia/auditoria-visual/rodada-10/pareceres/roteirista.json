@@ -1,0 +1,152 @@
+{
+  "avaliador": "roteirista",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Dar ao selo ATIVO (quadros 501-530) o mesmo destaque que os avisos da compra já têm. É o que segura composição abaixo de 9.",
+  "evidencias_usadas": [
+    "pacote.md",
+    "sincronia.md",
+    "som.json",
+    "evidencias/folha-peca.jpg",
+    "evidencias/folha-gancho.jpg",
+    "evidencias/folha-virada-celular.jpg",
+    "evidencias/folha-email-carimbo-compra.jpg",
+    "evidencias/folha-pix-ativo.jpg",
+    "evidencias/folha-volta-onda.jpg",
+    "evidencias/folha-fechamento.jpg",
+    "evidencias/sf-0.jpg",
+    "evidencias/sf-106.jpg",
+    "evidencias/sf-172.jpg",
+    "evidencias/sf-262.jpg",
+    "evidencias/sf-348.jpg",
+    "evidencias/sf-380.jpg",
+    "evidencias/sf-443.jpg",
+    "evidencias/sf-470.jpg",
+    "evidencias/sf-521.jpg",
+    "evidencias/sf-553.jpg",
+    "evidencias/sf-593.jpg",
+    "evidencias/sf-617.jpg",
+    "evidencias/sf-667.jpg",
+    "evidencias/sf-703.jpg",
+    "evidencias/sf-785.jpg",
+    "evidencias/sf-865.jpg",
+    "studio/auditoria/rubrica-visual.md",
+    "studio/auditoria/rubrica.md",
+    "studio/auditoria/criterios-visual.json",
+    "02-direcao-de-arte.md",
+    "03-copy.md",
+    "studio/docs/jurisprudencia-do-dono.md",
+    "studio/campanhas/2026-12-20-socios/referencia-editorial.md",
+    "studio/marca/marca.md",
+    "studio/.claude/skills/somos-direcao-reels/SKILL.md",
+    "studio/public/socio-em-dia/telas/LEIA.md",
+    "studio/src/composicoes/socio-em-dia/tempos.ts (só para dar correções com valor)",
+    "studio/src/composicoes/socio-em-dia/LegendaFrase.tsx (idem)",
+    "studio/src/composicoes/socio-em-dia/frases.ts (idem)",
+    "studio/src/composicoes/socio-em-dia/Fechamento.tsx (idem)",
+    "studio/src/composicoes/socio-em-dia/Produto.tsx (idem, linhas 155-404)",
+    "studio/src/composicoes/socio-em-dia/Rascunho.tsx (idem)",
+    "studio/src/composicoes/socio-em-dia/SocioEmDia.tsx e mundo.ts (só busca de termos)"
+  ],
+  "notas": {
+    "composicao": 8.8,
+    "tipografia": 9.1,
+    "ritmo": 9.0,
+    "animacao": 9.1
+  },
+  "justificativa": {
+    "composicao": {
+      "natureza": "execucao",
+      "texto": "Frase sempre em cima, herói embaixo, fundo quieto no produto. A placa cinza (106), o rascunho (172), o carimbo VENCIDA (348), o aviso liberado (553) e a placa reacesa (617) se apontam em menos de 1 s. A exceção é o resultado da peça: no 521 o selo ATIVO tem letra de cerca de 35 px e perde para o nome e para a faixa branca da direita.",
+      "por_que_nao_e_10": "Falta herói claro na carteirinha que voltou (501-530), há uma emenda visível embaixo dela, e o topo do celular encosta na frase no 215-216."
+    },
+    "tipografia": {
+      "natureza": "execucao",
+      "texto": "Frase inteira, uma palavra destacada, Archivo a 64 px e destaque de até 136 px, acendendo com a voz. A frase completa se lê sem som em todas as cenas, e o rascunho tem voz própria sem disputar com a frase.",
+      "por_que_nao_e_10": "'parceira', a palavra da virada, sai com cerca de 99 px contra 136 px de 'sistema.'. 'voltam' fica cerca de 3 s quase invisível (16%) antes de acender."
+    },
+    "ritmo": {
+      "natureza": "hipotese",
+      "texto": "Os gestos caem na palavra: apaga em 'atrasou' (14-24), carimbo em 'vence' (343), aviso antes de 'pausa.' (380/390), toque em 'Pagou no' (437). O respiro 402-426 antes do pagamento funciona, e a peça para 0,8 s depois da última palavra. São 69 palavras em cerca de 29 s, dentro do teto de 2,6 palavras/s.",
+      "por_que_nao_e_10": "O botão do CTA e a garantia entram juntos em 813-819: 12 palavras para 2,8 s, quando a regra do estúdio (palavras x 0,3 s + 0,5 s) pede 4,1 s. A prova do desconto só assenta no 542, depois de 'desconto' (508) e 'voltam' (520).",
+      "metrica_que_confirma": "Retenção entre 14 e 19 s (bloco do Pix), retenção nos últimos 3 s e cliques no link da bio."
+    },
+    "animacao": {
+      "natureza": "execucao",
+      "texto": "Anima o caminho, não a palavra: a placa falha e apaga, o rascunho hesita e se apaga, o carimbo bate e depois descola, o QR vira luz e abre a carteirinha, o celular vira a placa. Toques e estados são do produto real. Movimento inferido entre quadros.",
+      "por_que_nao_e_10": "A onda em 'continua parceira' (655-697) é discreta: entre os quadros 661 e 681 o brilho das vizinhas muda pouco e a crista não se destaca. No 703 o contorno nítido das 4 placas aparece deslocado do corpo borrado."
+    }
+  },
+  "pontos_fortes": [
+    "O rascunho 'Fala, parceiro... e a mensalidade?' escrito e apagado na placa: a dor vira gesto e se entende no mudo.",
+    "O carimbo VENCIDA bate no quadro da palavra 'vence' e depois descola: causa e consequência sem explicação.",
+    "Respiro de cerca de 0,8 s com o aviso aceso (402-426) antes de 'Pagou no Pix'.",
+    "A placa vira o celular (202-224) e o celular vira a placa (594-621): a mesma mecânica abre e fecha a prova.",
+    "Fechamento dentro da zona segura, com a arquibancada acendendo em 'no ar.'."
+  ],
+  "problemas": [
+    {
+      "descricao": "O resultado da peça fica pequeno. Na carteirinha que voltou, o selo ATIVO tem letra de cerca de 35 px (H3 pede 40 px ou mais) e os pontos mais claros são o nome e a faixa branca da direita. O problema (VENCIDA) é muito mais forte que a solução.",
+      "gravidade": "media",
+      "criterio": "composicao",
+      "evidencia": "sf-521; folha-pix-ativo 501-531; comparar com sf-348",
+      "correcao": "Produto.tsx: usar o componente Destaque que já existe. CAIXA_ATIVO aproximada = {x0: 480, y0: 1170, x1: 700, y1: 1256} (px da captura, medida pelo sf-521; conferir no still), raio 43, folga 10, baixa 0,38 e contorno 1 de 501 a 509, saindo de 526 a 530. Manter a câmera NO_ATIVO em 1,0-1,02 para a faixa de dados não cortar."
+    },
+    {
+      "descricao": "O botão 'CADASTRE PELO LINK NA BIO' entra junto com a garantia: duas leituras ao mesmo tempo em 2,8 s, e a voz não fala do link.",
+      "gravidade": "baixa",
+      "criterio": "ritmo",
+      "evidencia": "folha-fechamento 813-897; sf-865; sincronia.md (Você 816, ar. 863-875)",
+      "correcao": "SocioEmDia.tsx: linkEntra 813 -> 781, para o botão entrar em 'da temporada' e ficar 3,9 s. Para caber, na frase 'Cadastre sua / torcida / antes da temporada.' usar grande: 112 e y: 575 em frases.ts (o texto termina perto de y 705 e o botão começa em 740)."
+    },
+    {
+      "descricao": "'parceira' é a palavra da virada e sai menor que 'sistema.', porque divide a linha com 'do sócio.'.",
+      "gravidade": "baixa",
+      "criterio": "tipografia",
+      "evidencia": "sf-667 comparado com sf-617",
+      "correcao": "frases.ts: três linhas, ['A diretoria continua', '{parceira|azul}', 'do sócio.'], y 388 (o mesmo desenho da frase do 'pior'); a palavra vai a 136 px. Conferir no still do 680 se 'do sócio.' fica acima da fileira acesa."
+    },
+    {
+      "descricao": "'voltam' passa de 431 a cerca de 506 a 16% de opacidade: sem som, a frase parece ter um buraco no lugar do verbo.",
+      "gravidade": "baixa",
+      "criterio": "tipografia",
+      "evidencia": "sf-443, sf-470",
+      "correcao": "LegendaFrase.tsx: FANTASMA_DESTAQUE 0,16 -> 0,22."
+    },
+    {
+      "descricao": "A onda que mostra 'a diretoria continua parceira' quase não se lê: a crista tem brilho parecido com o das vizinhas.",
+      "gravidade": "baixa",
+      "criterio": "animacao",
+      "evidencia": "folha-volta-onda 657-697; sf-667",
+      "correcao": "mundo.ts: baixar as vizinhas em cerca de 20% entre 645 e 655, antes da crista, e devolver a luz quando ela passa. O contraste cresce sem a crista vencer a placa herói."
+    },
+    {
+      "descricao": "O topo do celular encosta na última linha de 'trabalho da diretoria.' enquanto a frase ainda está visível.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "folha-virada-celular 214-217; folha-peca 216",
+      "correcao": "frases.ts: na frase 'dor', ate 213 -> 209 (a voz termina no 207 pela sincronia.md); a frase some até o 215."
+    },
+    {
+      "descricao": "Emenda dura e inclinada logo abaixo da carteirinha: o azul acaba em linha reta e começa um tom chapado.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-521, y de cerca de 1620 a 1640",
+      "correcao": "Produto.tsx: entre 499 e 530, esconder a emenda com um degradê para #070A12 de y 1610 a 1700, abaixo da borda do cartão, ou testar maciezFim 0,1 também nesse trecho."
+    },
+    {
+      "descricao": "Na decolagem das 4 placas, o contorno nítido aparece deslocado do corpo borrado.",
+      "gravidade": "cosmetica",
+      "criterio": "animacao",
+      "evidencia": "sf-703",
+      "correcao": "Entre 702 e 705, deixar a luz e o contorno (LuzDaPlaca) em opacidade 0 e subir até 706-708, quando a placa assenta."
+    }
+  ],
+  "riscos": [
+    "O bloco do Pix (426-554) tem cinco estados em 4,3 s: toque, QR, vencida, ATIVO e preço liberado. Se a retenção cair, é o primeiro lugar a olhar.",
+    "Antecipar a página da compra para casar com 'desconto' roubaria tempo do ATIVO; por isso não peço essa mudança.",
+    "Avaliação por quadros parados e folhas: a fluidez real do movimento e o som não foram vistos nem ouvidos."
+  ],
+  "argumento_contra_o_proprio_veredito": "O selo ATIVO não trabalha sozinho: o carimbo descola na frente do espectador, a luz varre o cartão e 'voltam' acende em azul logo acima. Quem viu VENCIDA sair já entendeu a volta sem ler o selo, então o problema poderia ser de gravidade baixa e composição ser 9.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}
