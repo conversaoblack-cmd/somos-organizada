@@ -1,0 +1,99 @@
+{
+  "avaliador": "produto-review",
+  "veredito": "APROVA",
+  "evidencias_usadas": [
+    "studio/campanhas/2026-12-23-festa/auditoria-copy/rodada-8/pacote.md",
+    "studio/auditoria/rubrica-copy.md",
+    "studio/auditoria/rubrica.md",
+    "studio/campanhas/2026-12-23-festa/01-briefing.md",
+    "studio/campanhas/2026-12-23-festa/03-copy.md",
+    "studio/campanhas/2026-12-23-festa/contagem.txt",
+    "studio/marca/marca.md",
+    "studio/conhecimento/publico.md",
+    "studio/conhecimento/verdade-do-produto.md",
+    "studio/docs/jurisprudencia-do-dono.md",
+    "studio/campanhas/2026-12-20-socios/03-copy.md",
+    "studio/campanhas/2026-12-21-socio-em-dia/03-copy.md",
+    "studio/campanhas/2026-12-21-caravana/03-copy.md",
+    "functions/src/api/ingressos.ts",
+    "functions/src/api/webhook.ts (linhas 1-146)",
+    "functions/src/api/saas.ts",
+    "functions/src/api/recebedores.ts",
+    "functions/src/dominio/processamento.ts",
+    "functions/src/dominio/split.ts",
+    "functions/src/api/cadastro.ts (busca por trecho)",
+    "functions/src/api/verificacaoVideo.ts (busca por trecho)",
+    "web/src/modulos/publico/PaginaPedido.tsx",
+    "web/src/modulos/publico/CheckoutIngresso.tsx (linhas 380-600)",
+    "web/src/modulos/publico/CartaoEvento.tsx e PaginaEvento.tsx (busca por 'Esgotado')",
+    "web/src/modulos/portaria/Portaria.tsx",
+    "web/src/modulos/admin/PortariaEquipe.tsx",
+    "web/src/modulos/admin/ConviteUsuario.tsx",
+    "web/src/modulos/admin/Publicar.tsx (linhas 85-154)",
+    "web/src/modulos/admin/Pagamentos.tsx (linhas 160-289)",
+    "web/src/modulos/inicio/Cadastro.tsx (linhas 1130-1178 e busca por CNPJ)",
+    "web/src/modulos/inicio/VerificacaoVideo.tsx (linhas 1-60)",
+    "web/src/landing/Landing.tsx (busca por trecho)",
+    "web/src/App.tsx (busca de rotas)"
+  ],
+  "notas": {
+    "promessa": 9.4,
+    "clareza": 9.4,
+    "fidelidade": 9.5,
+    "cta": 9.3
+  },
+  "justificativa": {
+    "promessa": {
+      "natureza": "execucao",
+      "texto": "'Sua diretoria curte a festa sem conferir comprovante' é concreta e cabe numa frase. É verdadeira: o Pix é confirmado pelo aviso da Pagar.me e o ingresso só é emitido depois do pagamento (webhook.ts:96-98, processamento.ts:87-152). Não promete fim da fila nem porta sem ninguém.",
+      "por_que_nao_e_10": "'Curte a festa' só se cumpre se a torcida tiver alguém de fora da diretoria para ler o QR; o produto tira o comprovante, não a pessoa da porta. A batida 4 já diz isso com 'Você escala quem lê'. NÃO depende do texto: nenhuma frase melhora sem prometer o que o sistema não faz."
+    },
+    "clareza": {
+      "natureza": "execucao",
+      "texto": "Uma ideia por frase, sem jargão, ordem real do produto (compra, Pix, ingresso, leitura). No mudo as frases de tela contam a história inteira, e o par perde/curte fecha sozinho.",
+      "por_que_nao_e_10": "Na batida 3 'o sistema' entra sem apresentação (a marca só aparece no fechamento) e faz tudo; falta dizer que quem compra é o torcedor. Resolve no TEXTO, dentro de 70 palavras: 'O torcedor compra, o sistema confere o Pix e libera o ingresso.' (12) e, para compensar, 'Você escala quem lê o QR na porta.' (8)."
+    },
+    "fidelidade": {
+      "natureza": "execucao",
+      "texto": "Todas as frases da voz, da tela e do post que afirmam algo do produto batem com o código. Voz: venda e confirmação do Pix, convite de porteiro que só vê o leitor, uso único em transação ('Já utilizado'), cobrança só ao publicar. Post: Pix ou cartão, ingresso nominal com QR, capacidade e 'Esgotado', portaria com internet, taxa de 10%, divisão da subsede com as tarifas por conta dela, vídeo com 2 testemunhas, 1 dia útil e modo demonstração. Sem 'lucro', sem preço, sem a palavra 'sócio', sem clube real.",
+      "por_que_nao_e_10": "A confirmação sozinha depende de a torcida ligar o aviso automático da Pagar.me (Pagamentos, passo 5), detalhe de configuração que não cabe na peça. Não depende do texto da voz."
+    },
+    "cta": {
+      "natureza": "hipotese",
+      "texto": "Um passo só, com o lugar do toque na voz e na tela, prazo ligado ao assunto e garantia verdadeira (a assinatura só nasce em publicarSite, saas.ts:272-302; a 1ª fatura vence 7 dias depois). A rota /cadastro existe (App.tsx:198).",
+      "por_que_nao_e_10": "'Antes da próxima festa' cria prazo, mas o post só informa a análise da Somos (1 dia útil) e omite a da Pagar.me, que o próprio painel diz levar 'de algumas horas a alguns dias' (Pagamentos.tsx:202-203). Quem tem festa no sábado se cadastra na quinta e não vende a tempo. Resolve no TEXTO DO POST, sem mexer na voz: 'A Pagar.me também confere a conta da torcida, de algumas horas a alguns dias: cadastre com folga antes da festa.'",
+      "metrica_que_confirma": "toques no link da bio (>= 1% do alcance) e cadastros de torcida em 7 dias; cadastros enviados com vídeo sobre cadastros iniciados mostram se o prazo foi bem explicado"
+    }
+  },
+  "pontos_fortes": [
+    "'O sistema vende, confere o Pix e libera o ingresso' segue a ordem exata do código: pedido, confirmação, emissão.",
+    "'Você escala quem lê o QR do ingresso na porta' não promete porta sem gente e corresponde ao botão 'Convidar porteiro'.",
+    "'Cada ingresso entra uma vez só' é a formulação segura: não diz que print é barrado.",
+    "O post avisa que o celular de quem lê precisa de internet e conta o cadastro sem esconder o vídeo e as testemunhas.",
+    "A garantia diz o que fica no ar ('sua torcida') e se entende sozinha."
+  ],
+  "problemas": [
+    {
+      "descricao": "O CTA dá prazo ('antes da próxima festa'), mas o post não conta o tempo de análise da conta na Pagar.me, sem a qual não há venda real.",
+      "gravidade": "baixa",
+      "criterio": "cta",
+      "evidencia": "03-copy.md, post, parágrafo 'Para começar'; web/src/modulos/admin/Pagamentos.tsx:202-203 ('isso pode levar de algumas horas a alguns dias')",
+      "correcao": "No post, depois de '...antes de ligar a conta de recebimento da torcida na Pagar.me.', acrescentar: 'A Pagar.me também confere a conta da torcida, de algumas horas a alguns dias: cadastre com folga antes da festa.' A voz e a tela não mudam."
+    },
+    {
+      "descricao": "'O sistema' aparece sem apresentação e a frase não diz quem compra.",
+      "gravidade": "baixa",
+      "criterio": "clareza",
+      "evidencia": "03-copy.md, batida 3",
+      "correcao": "Batida 3: 'O torcedor compra, o sistema confere o Pix e libera o ingresso.' Batida 4: 'Você escala quem lê o QR na porta. Cada ingresso entra uma vez só.' Total continua em 70 palavras (+2 e -2). Destaque da batida 3 segue em 'sistema'."
+    }
+  ],
+  "riscos": [
+    "Gravação: a tela do Pix só muda sozinha com o aviso automático da Pagar.me ligado; sem ele depende do botão 'Já paguei' ou da rotina do servidor. Conferir o webhook antes de gravar.",
+    "Se a virada mostrar alguém da diretoria lendo o QR, a imagem desmente 'curte a festa'. Quem lê deve ser o porteiro convidado.",
+    "Comentários podem dizer que a diretoria só trocou o comprovante pelo leitor; a resposta pronta é que a leitura pode ser feita por qualquer pessoa convidada, que só vê o leitor."
+  ],
+  "argumento_contra_o_veredito": "O diretor ouve 'antes da próxima festa' e imagina que basta cadastrar. No produto há vídeo na sede com duas testemunhas, aprovação da equipe, conta na Pagar.me com análise própria, chaves, aviso automático, escudo e publicação. Nada disso está na voz nem na tela, e quem não lê o post pode se sentir enganado pela simplicidade. Mantenho APROVA porque a voz não promete prazo nem facilidade, e o post conta quase todo o caminho.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

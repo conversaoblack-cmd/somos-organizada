@@ -1,0 +1,100 @@
+{
+  "avaliador": "estrategia-review",
+  "veredito": "APROVA",
+  "evidencias_usadas": [
+    "studio/campanhas/2026-12-23-festa/auditoria-copy/rodada-8/pacote.md",
+    "studio/auditoria/rubrica-copy.md",
+    "studio/auditoria/rubrica.md",
+    "studio/auditoria/criterios-copy.json",
+    "studio/campanhas/2026-12-23-festa/01-briefing.md",
+    "studio/campanhas/2026-12-23-festa/03-copy.md",
+    "studio/campanhas/2026-12-23-festa/contagem.txt",
+    "studio/marca/marca.md",
+    "studio/conhecimento/publico.md",
+    "studio/conhecimento/verdade-do-produto.md",
+    "studio/docs/jurisprudencia-do-dono.md",
+    "studio/campanhas/2026-12-20-socios/03-copy.md",
+    "studio/campanhas/2026-12-21-socio-em-dia/03-copy.md",
+    "studio/campanhas/2026-12-21-caravana/03-copy.md",
+    "functions/src/api/saas.ts (linhas 1-330)",
+    "functions/src/api/ingressos.ts (linhas 165-510)",
+    "functions/src/api/webhook.ts (linhas 1-130)",
+    "functions/src/dominio/processamento.ts (linhas 60-169)",
+    "web/src/modulos/admin/PortariaEquipe.tsx",
+    "web/src/modulos/publico/PaginaPedido.tsx (linhas 60-349)",
+    "web/src/modulos/portaria/Portaria.tsx (só busca de texto)",
+    "web/src/landing/Landing.tsx (só busca de texto)",
+    "web/src/modulos/inicio/Cadastro.tsx (só busca de texto)",
+    "web/src/modulos/admin/Pagamentos.tsx (só busca de texto)",
+    "functions/src (só busca do papel portaria)"
+  ],
+  "notas": {
+    "objetivo": 9.3,
+    "argumento": 9.2,
+    "promessa": 9.4,
+    "cta": 9.3
+  },
+  "justificativa": {
+    "objetivo": {
+      "natureza": "hipotese",
+      "texto": "Tipo F com D, e a copy entrega os dois: 'Sua diretoria' escolhe quem decide na primeira palavra, a dor é a do briefing (perder a festa conferindo comprovante) e o fecho leva a uma ação só, o cadastro. Não puxa torcedor comum nem repete a pauta das peças anteriores.",
+      "por_que_nao_e_10": "O que segura não é o texto: a hipótese do briefing (a dor pessoal converte mais que a dor de controle) ainda não tem dado de post publicado. Nenhuma frase nova resolve isso.",
+      "depende_do_texto": false,
+      "metrica_que_confirma": "Toques no link da bio ≥ 1% do alcance e cadastros de torcida em 7 dias, comparados com Sócios e Sócio em dia. Alcance alto com toque na bio abaixo de 0,5% derruba a nota."
+    },
+    "argumento": {
+      "natureza": "execucao",
+      "texto": "A ordem é lógica: perda, objeção, venda, porta, virada. Cada prova existe no código: o pedido só vira ingresso depois de pago e a baixa na portaria é feita em transação.",
+      "por_que_nao_e_10": "A batida 4 não derruba 'e quem fica na porta?'. Escalar alguém a diretoria já pode fazer hoje, com a lista. O que muda com o produto é que quem lê o QR não precisa ser da diretoria (papel 'portaria'), e a voz não diz isso.",
+      "depende_do_texto": true,
+      "frase_que_leva_a_9_5": "Quem lê o QR na porta não precisa ser diretor. Cada ingresso entra uma vez só."
+    },
+    "promessa": {
+      "natureza": "hipotese",
+      "texto": "'Sua diretoria curte a festa sem conferir comprovante' é concreta, cabe numa frase, responde ao gancho e não passa do produto: some o comprovante, não a pessoa na porta.",
+      "por_que_nao_e_10": "O que segura não é o texto: falta saber se aproveitar a festa pesa o bastante para a diretoria trocar de sistema. Só o post publicado responde.",
+      "depende_do_texto": false,
+      "metrica_que_confirma": "Retenção média ≥ 50% e retenção na virada (batida 5), mais salvamentos e envios. Queda forte antes da batida 5 derruba a nota."
+    },
+    "cta": {
+      "natureza": "hipotese",
+      "texto": "Um passo, com o lugar do toque na voz e na tela, prazo que cada torcida reconhece e garantia verdadeira: a assinatura só é criada em publicarSite e a primeira fatura vence 7 dias depois.",
+      "por_que_nao_e_10": "O que segura não é a voz: o funil trava depois do toque (vídeo de verificação na sede, aprovação, conta na Pagar.me, publicação). Mais palavras no CTA alongariam a peça sem tirar esse atrito.",
+      "depende_do_texto": false,
+      "metrica_que_confirma": "Toques no link da bio e a razão entre toques e cadastros enviados com vídeo. Muito toque e pouco cadastro aponta o funil, não a copy."
+    }
+  },
+  "pontos_fortes": [
+    "O público que decide é escolhido nas duas primeiras palavras.",
+    "Gancho e virada usam a mesma frase com o sinal trocado, o que fecha a história.",
+    "A promessa tem o tamanho do produto: não diz que acaba a fila nem que ninguém fica na porta.",
+    "'Antes da próxima festa' dá prazo sem prender a peça ao calendário.",
+    "O post antecipa os atritos do funil (vídeo na sede, aprovação, modo demonstração, conta de recebimento)."
+  ],
+  "problemas": [
+    {
+      "descricao": "'Você escala quem lê o QR do ingresso na porta' descreve algo que a diretoria já faz com a lista. Não diz o que muda: a leitura pode ficar com quem não é da diretoria.",
+      "gravidade": "baixa",
+      "criterio": "argumento",
+      "evidencia": "03-copy.md, batida 4; PortariaEquipe.tsx:59; ingressos.ts:446 (papel portaria)",
+      "correcao": "Voz e tela: 'Quem lê o QR na porta não precisa ser diretor. Cada ingresso entra uma vez só.' São 10 + 6 palavras, iguais às de hoje; o total continua em 70. Destaque da primeira frase em 'não precisa'."
+    },
+    {
+      "descricao": "O post lista os passos do cadastro, mas não responde a uma dúvida que pode parar a diretoria antes do toque: a torcida sem CNPJ.",
+      "gravidade": "cosmetica",
+      "criterio": "cta",
+      "evidencia": "03-copy.md, texto do post, parágrafo 'Para começar'; Landing.tsx:40-41; Cadastro.tsx:868",
+      "correcao": "Acrescentar ao post, depois do link: 'Torcida sem CNPJ também pode se cadastrar.' Não muda a voz nem a nota."
+    }
+  ],
+  "riscos": [
+    "A virada supõe que os ingressos são vendidos pelo sistema. Se a torcida continuar aceitando Pix direto por fora, o comprovante volta para a porta.",
+    "Torcida que faz festa sem cobrar entrada não tem esta dor; parte do alcance não converte.",
+    "Entre o cadastro e a primeira venda há vídeo, aprovação, conta na Pagar.me e publicação. Quem tem festa em poucos dias pode não conseguir a tempo.",
+    "Cadastros por semana podem ser poucos para atribuir a uma peça. Os toques na bio são o sinal mais confiável no curto prazo.",
+    "Custo de oportunidade: mais rodadas de texto trazem ganho pequeno. O que falta para subir objetivo, promessa e CTA é dado de post publicado. Verba paga continua fora; o canal é Reels orgânico."
+  ],
+  "contra_o_proprio_veredito": "A dor de perder a festa pode ser simpática e não ser motivo de compra. Quem assina decide por dinheiro e controle, e a copy deixou no post o argumento mais ligado à receita (o dinheiro cai direto na conta da torcida). Se a peça gerar comentário e envio sem toque na bio, a Caravana, com a dor do número que não bate, teria sido o melhor uso do mesmo custo.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

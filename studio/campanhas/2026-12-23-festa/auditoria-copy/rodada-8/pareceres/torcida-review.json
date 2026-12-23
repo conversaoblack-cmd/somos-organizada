@@ -1,0 +1,83 @@
+{
+  "avaliador": "torcida-review",
+  "veredito": "APROVA",
+  "evidencias_usadas": [
+    "studio/campanhas/2026-12-23-festa/auditoria-copy/rodada-8/pacote.md",
+    "studio/auditoria/rubrica-copy.md",
+    "studio/auditoria/rubrica.md",
+    "studio/campanhas/2026-12-23-festa/01-briefing.md",
+    "studio/campanhas/2026-12-23-festa/03-copy.md",
+    "studio/campanhas/2026-12-23-festa/contagem.txt",
+    "studio/marca/marca.md",
+    "studio/conhecimento/publico.md",
+    "studio/conhecimento/verdade-do-produto.md",
+    "studio/docs/jurisprudencia-do-dono.md",
+    "studio/campanhas/2026-12-20-socios/03-copy.md",
+    "studio/campanhas/2026-12-21-socio-em-dia/03-copy.md",
+    "studio/campanhas/2026-12-21-caravana/03-copy.md",
+    "functions/src/api/ingressos.ts (linhas 90-510)",
+    "functions/src/dominio/processamento.ts (linhas 60-154)",
+    "functions/src/dominio/split.ts",
+    "functions/src/api/saas.ts",
+    "functions/src/api/recebedores.ts (linhas 1-120)",
+    "web/src/modulos/admin/PortariaEquipe.tsx",
+    "web/src/modulos/publico/PaginaPedido.tsx (linhas 60-359)",
+    "web/src/modulos/portaria/Portaria.tsx (linhas 285-379 e busca por termos)",
+    "web/src/modulos/inicio/VerificacaoVideo.tsx (linhas 1-40)",
+    "web/src (busca por termos: taxa de serviço, dia útil, testemunhas, festa)"
+  ],
+  "notas": {
+    "objetivo": 9.4,
+    "linguagem": 9.3,
+    "fidelidade": 9.5
+  },
+  "justificativa": {
+    "objetivo": {
+      "natureza": "hipotese",
+      "texto": "Fala com quem faz a festa e nomeia uma perda que essa pessoa reconhece: trabalhar de graça e não aproveitar. A diretoria é a protagonista (escala, curte), nunca o problema. A virada devolve exatamente o que o gancho disse que ela perde, e o CTA leva ao cadastro.",
+      "por_que_nao_e_10": "Não depende do texto: falta saber se a dor pessoal ('perder a festa') move a diretoria a cadastrar mais do que a dor de controle. É a hipótese do briefing e só o post publicado responde. Nenhuma troca de frase que eu proponha aqui melhora este critério com segurança.",
+      "metrica_que_confirma": "Cadastros de torcida em 7 dias e cliques no link da bio (>= 1% do alcance); retenção média >= 50% mostra se a diretoria ficou até a virada."
+    },
+    "linguagem": {
+      "natureza": "execucao",
+      "texto": "'Você escala', 'na porta', 'lista no grupo' e 'curte a festa' são fala de diretoria, sem caricatura e sem gíria forçada. Sem banco, sem startup, sem violência, sem provocação.",
+      "por_que_nao_e_10": "Uma coisa segura a nota, e é de texto: a batida 3 ('O sistema vende, confere o Pix e libera o ingresso.') é a única que soa como lista de função de programa. O sujeito é a máquina, não há gente da torcida na frase, e 'sistema' na arquibancada também é gíria para polícia/Estado."
+    },
+    "fidelidade": {
+      "natureza": "execucao",
+      "texto": "Todas as frases faladas batem com o código: a compra gera o Pix, o pagamento confirmado emite o ingresso com QR sem ação da diretoria, a diretoria convida quem lê o QR, a baixa é em transação (uma entrada por ingresso) e a cobrança só começa ao publicar. Sem 'lucro', sem preço de plano, sem a palavra 'sócio', sem clube ou torcida real. A copy não promete porta sem ninguém nem leitura sem internet.",
+      "por_que_nao_e_10": "Só um detalhe no post: 'pelo menos duas testemunhas' omite que elas têm de ser da diretoria ou do conselho (VerificacaoVideo.tsx:23). Na voz e na tela, nada a corrigir."
+    }
+  },
+  "pontos_fortes": [
+    "'Você escala quem lê o QR' mantém a porta com gente da torcida, escolhida pela diretoria: respeita quem organiza e é verdade no produto.",
+    "A perda é de quem trabalha pela festa. Não há culpado, insinuação de desvio, tumulto nem torcedor golpista.",
+    "Gancho e virada formam par (perde/curte, conferindo/sem conferir) e cada frase se entende sozinha.",
+    "Aniversário da torcida, feijoada e festa de pré-temporada no post são ocasiões reais do calendário de torcida, sem estereótipo.",
+    "Não repete a série: a Sócio em dia fala de cobrança e a Caravana fala de conta que não fecha; aqui a dor é perder a própria festa."
+  ],
+  "problemas": [
+    {
+      "descricao": "A batida 3 soa como descrição de programa: três verbos de máquina e nenhuma pessoa da torcida na frase.",
+      "gravidade": "baixa",
+      "criterio": "linguagem",
+      "evidencia": "03-copy.md, batida 3: 'O sistema vende, confere o Pix e libera o ingresso.'",
+      "correcao": "Voz e tela: 'O torcedor paga no Pix e o ingresso sai sozinho.' (10 palavras, total continua 70; destaque em 'sozinho'). Verdade em processamento.ts:93-151. Custo a pesar com as outras cadeiras: perde o 'confere o Pix', que responde de forma explícita à batida 2."
+    },
+    {
+      "descricao": "O post fala em 'duas testemunhas' sem dizer que são da diretoria ou do conselho; quem levar um amigo qualquer pode ter de regravar.",
+      "gravidade": "baixa",
+      "criterio": "fidelidade",
+      "evidencia": "03-copy.md, texto do post, último bloco; web/src/modulos/inicio/VerificacaoVideo.tsx:23",
+      "correcao": "Post: 'O cadastro termina com um vídeo de verificação gravado na sede, com documento e pelo menos duas testemunhas da diretoria ou do conselho, e a equipe confere, normalmente em até 1 dia útil.'"
+    }
+  ],
+  "riscos": [
+    "Argumento mais forte contra este parecer: quem fica na porta é muitas vezes da própria diretoria. Se o escalado for um diretor, ele continua sem curtir a festa, e a virada pode soar como promessa maior que a entrega. A frase se sustenta porque promete o fim do comprovante, não da porta.",
+    "O comentário fixado pode atrair nome de torcida real e provocação a rival: precisa de moderação.",
+    "Imagem do gancho: porta do salão ou da sede, sem tumulto, sem bebida como atrativo e sem camisa ou faixa de clube real. Pessoa filmada exige autorização de imagem.",
+    "Música com batida de torcida só com licença registrada em studio/audio/LICENCAS.md; cântico real não pode."
+  ],
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

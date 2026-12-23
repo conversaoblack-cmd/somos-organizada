@@ -1,0 +1,103 @@
+{
+  "avaliador": "roteirista",
+  "veredito": "APROVA",
+  "evidencias_usadas": [
+    "campanhas/2026-12-23-festa/auditoria-copy/rodada-8/pacote.md",
+    "auditoria/rubrica-copy.md",
+    "auditoria/rubrica.md",
+    "campanhas/2026-12-23-festa/01-briefing.md",
+    "campanhas/2026-12-23-festa/03-copy.md",
+    "campanhas/2026-12-23-festa/contagem.txt",
+    "marca/marca.md",
+    "conhecimento/publico.md",
+    "conhecimento/verdade-do-produto.md",
+    "docs/jurisprudencia-do-dono.md",
+    "campanhas/2026-12-20-socios/03-copy.md",
+    "campanhas/2026-12-21-socio-em-dia/03-copy.md",
+    "campanhas/2026-12-21-caravana/03-copy.md",
+    "../functions/src/api/ingressos.ts (linhas 170-510)",
+    "../functions/src/api/webhook.ts (linhas 1-130)",
+    "../functions/src/api/saas.ts (busca por publicar / no ar)",
+    "../web/src/modulos/admin/PortariaEquipe.tsx (linhas 1-110)",
+    "../web/src/modulos/publico/PaginaPedido.tsx (busca por confirmação e QR)",
+    "../web/src/modulos/portaria/Portaria.tsx (busca por Liberado / Já utilizado)"
+  ],
+  "notas": {
+    "gancho": 9.2,
+    "argumento": 9.3,
+    "clareza": 9.4,
+    "linguagem": 9.3,
+    "extensao": 9.4
+  },
+  "justificativa": {
+    "gancho": {
+      "natureza": "hipotese",
+      "texto": "Escolhe o público nas duas primeiras palavras e entrega a perda na terceira. Voz e tela dizem o mesmo, a frase se entende sozinha e a virada paga a promessa.",
+      "por_que_nao_e_10": "É uma afirmação sem número, e o motivo da perda (\"conferindo comprovante\") só fecha a frase, por volta de 3 a 4 s no ritmo de 2,4 palavras/s. Pôr a porta na frase alongaria o gancho ou custaria \"da torcida\", que identifica o público. Não vejo troca de texto com ganho seguro.",
+      "o_que_segura": "não depende do texto: retenção real nos 3 s e a imagem da porta no primeiro quadro",
+      "metrica_que_confirma": "taxa de pulo e retenção nos 3 s (meta do briefing: 60% ou mais)"
+    },
+    "argumento": {
+      "natureza": "execucao",
+      "texto": "Ordem lógica: a lista não prova quem pagou, o sistema confere o Pix, alguém escalado lê o QR, a diretoria curte a festa. O verbo conferir liga gancho, prova e virada.",
+      "por_que_nao_e_10": "Quem diz \"o meu Pix funciona\" ouve que o sistema confere o Pix, mas em texto isso ainda é afirmação. A objeção só cai de vez quando a tela mostra o pagamento se confirmando sem ninguém tocar.",
+      "o_que_segura": "não depende do texto: a gravação do Pix se confirmando sozinho e virando ingresso"
+    },
+    "clareza": {
+      "natureza": "execucao",
+      "texto": "Uma ideia por frase, todas com sujeito e verbo. Lidas em sequência, no mudo, as frases de tela contam a história inteira.",
+      "por_que_nao_e_10": "\"O QR do ingresso na porta\" junta \"ingresso na porta\", expressão que também quer dizer ingresso vendido na hora. É a frase mais carregada das provas.",
+      "o_que_segura": "texto: \"Na porta, quem você escalou lê o QR do ingresso.\" (10 palavras, total continua 70). Com ela, 9,5."
+    },
+    "linguagem": {
+      "natureza": "execucao",
+      "texto": "Fala direta, sem jargão de startup nem de banco. \"Escala\", \"curte a festa\" e \"lista no grupo\" são de quem organiza festa. Frases de até 11 palavras, faláveis.",
+      "por_que_nao_e_10": "\"Quando sua torcida estiver no ar\" soa a sistema: para a diretoria, a torcida já existe, e o que entra no ar é a página dela.",
+      "o_que_segura": "decisão do dono: a forma natural seria \"quando a página da torcida estiver no ar\", mas ele pediu para não tratar a Somos como site ou página (copy da Sócios, 20/12). Sem essa liberação, nada no texto melhora a nota."
+    },
+    "extensao": {
+      "natureza": "execucao",
+      "texto": "Conferi a contagem: 9 + 7 + 10 + 16 + 8 + 20 = 70, dentro do limite de 72. No ritmo real da Sócio em dia (69 palavras em 29,2 s), projeta cerca de 29,6 s, ou 2,4 palavras/s.",
+      "por_que_nao_e_10": "Sobra perto de 0,4 s até os 30 s, e o CTA ocupa 20 das 70 palavras, cerca de 8,5 s depois que a história já se resolveu.",
+      "o_que_segura": "texto: voz \"Cadastre sua torcida antes da próxima festa.\", com \"no link da bio\" só na tela (total 66 palavras, cerca de 28 s). Com ela, 9,5. A troca mexe no CTA, que não é da minha competência."
+    }
+  },
+  "pontos_fortes": [
+    "O gancho dá a perda na terceira palavra, sem acusar ninguém e sem depender de interrogação.",
+    "A virada é o gancho com o sinal trocado (perde / curte, conferindo / sem conferir): o loop fecha com as mesmas palavras.",
+    "\"Lista no grupo não prova quem pagou\" explica em 7 palavras por que existe comprovante na porta.",
+    "\"Você escala quem lê o QR\" não esconde que a porta continua com gente.",
+    "As frases de produto que conferi batem com o código: confirmação do Pix pelo aviso da Pagar.me, convite da portaria e uso único do ingresso."
+  ],
+  "problemas": [
+    {
+      "descricao": "\"Ingresso na porta\" pode ser lido como ingresso vendido na hora, e a frase é a mais carregada das provas.",
+      "gravidade": "baixa",
+      "criterio": "clareza",
+      "evidencia": "03-copy.md, batida 4: \"Você escala quem lê o QR do ingresso na porta.\"",
+      "correcao": "Voz e tela: \"Na porta, quem você escalou lê o QR do ingresso.\" (10 palavras, total 70). Destaque em \"escalou\"."
+    },
+    {
+      "descricao": "O CTA tem 20 das 70 palavras e deixa cerca de 0,4 s de folga até os 30 s.",
+      "gravidade": "baixa",
+      "criterio": "extensao",
+      "evidencia": "contagem.txt, linhas 6 e 7: 20 palavras no CTA; referência de 69 palavras em 29,2 s",
+      "correcao": "Voz: \"Cadastre sua torcida antes da próxima festa. Você só paga quando sua torcida estiver no ar.\" (16 palavras, total 66). Tela mantém \"Cadastre sua torcida no link da bio antes da próxima festa.\""
+    },
+    {
+      "descricao": "\"Sua torcida estiver no ar\" é menos natural do que o resto da fala.",
+      "gravidade": "cosmética",
+      "criterio": "linguagem",
+      "evidencia": "03-copy.md, batida 6; copy da Sócios, regra do dono de 20/12 sobre não dizer site",
+      "correcao": "Só se o dono liberar a palavra página: \"Você só paga quando a página da torcida estiver no ar.\" (11 palavras, total 72, acima do teto de 70 deste pacote; cabe se o corte do CTA na voz for feito, total 68)."
+    }
+  ],
+  "riscos": [
+    "A Caravana guardada usa a mesma lógica (lista no grupo, \"Quem pagou?\", \"entra uma vez só\"). Quando ela sair, precisa de distância da Festa ou de revisão.",
+    "Se quem for escalado para a porta for da própria diretoria, essa pessoa ainda trabalha na festa. A virada só se sustenta porque diz \"sem conferir comprovante\".",
+    "Se a gravação não mostrar o Pix se confirmando sozinho, a batida 3 vira só afirmação e o argumento perde força."
+  ],
+  "contra_o_meu_veredito": "O gancho pode ser confortável demais: não tem número nem pergunta, e quem vende no Pix pode pensar que comprovante se confere em segundos. Se a diretoria não sentir a festa como perdida, a retenção nos 3 s cai e a nota 9,2 está alta.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

@@ -1,0 +1,111 @@
+{
+  "avaliador": "marketing-review",
+  "veredito": "APROVA",
+  "evidencias_usadas": [
+    "studio/campanhas/2026-12-23-festa/auditoria-copy/rodada-8/pacote.md",
+    "studio/auditoria/rubrica-copy.md",
+    "studio/auditoria/rubrica.md",
+    "studio/auditoria/criterios-copy.json",
+    "studio/campanhas/2026-12-23-festa/01-briefing.md",
+    "studio/campanhas/2026-12-23-festa/03-copy.md",
+    "studio/campanhas/2026-12-23-festa/contagem.txt",
+    "studio/marca/marca.md",
+    "studio/conhecimento/publico.md",
+    "studio/conhecimento/verdade-do-produto.md",
+    "studio/docs/jurisprudencia-do-dono.md",
+    "studio/campanhas/2026-12-20-socios/03-copy.md",
+    "studio/campanhas/2026-12-21-socio-em-dia/03-copy.md",
+    "studio/campanhas/2026-12-21-caravana/03-copy.md",
+    "functions/src/api/ingressos.ts:90-510",
+    "functions/src/api/webhook.ts",
+    "functions/src/dominio/processamento.ts:50-169",
+    "functions/src/api/saas.ts:265-320 (e busca por publicação e 1ª fatura)",
+    "functions/src/dominio/split.ts (busca)",
+    "web/src/modulos/admin/PortariaEquipe.tsx",
+    "web/src/modulos/portaria/Portaria.tsx (busca)",
+    "web/src/modulos/publico/PaginaPedido.tsx (busca)",
+    "web/src/landing/Landing.tsx (busca)",
+    "web/src/modulos/inicio/VerificacaoVideo.tsx e Cadastro.tsx (busca)"
+  ],
+  "notas": {
+    "objetivo": 9.3,
+    "gancho": 9.2,
+    "argumento": 9.3,
+    "promessa": 9.3,
+    "clareza": 9.3,
+    "extensao": 9.5,
+    "cta": 9.3
+  },
+  "justificativa": {
+    "objetivo": {
+      "natureza": "hipotese",
+      "texto": "Uma dor, um público e uma ação. Fala com a diretoria do começo ao fim e ataca a objeção do briefing (Pix e lista do grupo funcionam) pelo lado que ela sente: o tempo e a festa perdidos.",
+      "por_que_nao_e_10": "NÃO DEPENDE DO TEXTO. Falta prova de que a dor pessoal (perder a festa) leva a diretoria a se cadastrar mais que a dor de controle; é a hipótese do briefing, ainda sem teste. Nada no texto melhora esta nota.",
+      "metrica_que_confirma": "cadastros de torcida em 7 dias e toques no link da bio (meta do briefing: 1% do alcance)"
+    },
+    "gancho": {
+      "natureza": "hipotese",
+      "texto": "'Sua diretoria' escolhe o público e 'perde' chega na terceira palavra; voz e tela dizem o mesmo. A perda é concreta e não acusa ninguém.",
+      "por_que_nao_e_10": "NÃO DEPENDE DO TEXTO. A causa ('conferindo comprovante') só fecha no fim da frase, por volta de 3 a 4 s no ritmo da série; até lá quem segura é a imagem e a voz. Trocar 'da torcida' por 'na porta' antecipa a cena, mas perde a palavra que identifica o público: não recomendo. Nada no texto melhora a nota com segurança.",
+      "metrica_que_confirma": "taxa de pulo e retenção nos 3 s (meta do briefing: 60%)"
+    },
+    "argumento": {
+      "natureza": "execucao",
+      "texto": "Ordem lógica: a lista não prova quem pagou, o sistema confere e libera, alguém escalado lê o QR, cada ingresso entra uma vez, a diretoria curte. O verbo conferir liga o problema à prova e à virada.",
+      "por_que_nao_e_10": "NÃO DEPENDE DO TEXTO. O ponto que decide (ninguém precisa abrir comprovante) é afirmado em 'confere o Pix', mas só convence quem já vende no Pix quando a tela mostrar o Pix se confirmando sozinho e o ingresso aparecendo. Nada no texto melhora a nota dentro de 70 palavras."
+    },
+    "promessa": {
+      "natureza": "hipotese",
+      "texto": "'Sua diretoria curte a festa sem conferir comprovante' é desejo, não recurso; cabe numa frase, responde ao gancho e é sustentada pelo código.",
+      "por_que_nao_e_10": "NÃO DEPENDE DO TEXTO. Vale para o que é vendido pelo sistema, e alguém da torcida ainda fica lendo o QR; a copy já é honesta sobre isso na batida 4. Deixar a promessa maior a tornaria falsa. Nada no texto melhora a nota.",
+      "metrica_que_confirma": "retenção média (meta do briefing: 50%) e cliques no link da bio"
+    },
+    "clareza": {
+      "natureza": "execucao",
+      "texto": "Frases curtas, com sujeito, quase todas com uma ideia; a sequência das telas conta a história no mudo.",
+      "por_que_nao_e_10": "RESOLVE NO TEXTO. 'o QR do ingresso na porta' junta 'ingresso na porta', que em festa quer dizer ingresso vendido na hora. No mudo pode ser lido assim. Frase que leva a 9,5: 'Na porta, quem você escalar lê o QR do ingresso.' (10 palavras, total continua 70)."
+    },
+    "extensao": {
+      "natureza": "execucao",
+      "texto": "Recontei: 70 palavras, abaixo das 72. Pela referência da Sócio em dia (69 palavras em 29,2 s com pausas), dá perto de 29,6 s.",
+      "por_que_nao_e_10": "Folga de menos de meio segundo até os 30 s, e o CTA ocupa 20 das 70 palavras. Cumpre o critério, sem margem para um take mais lento."
+    },
+    "cta": {
+      "natureza": "hipotese",
+      "texto": "Um passo, com lugar do toque na voz e na tela, momento concreto (próxima festa) e garantia verdadeira: a assinatura e a 1ª fatura só nascem ao publicar, com vencimento em 7 dias (saas.ts:285-301). Sem preço.",
+      "por_que_nao_e_10": "NÃO DEPENDE DO TEXTO. O que pesa é o esforço depois do toque (vídeo na sede com documento e duas testemunhas, aprovação, conta na Pagar.me), já explicado no post, e o clique real. 'Página no ar' seria mais literal que 'torcida no ar', mas o dono não quer a Somos apresentada como site ou página. Nada no texto melhora a nota.",
+      "metrica_que_confirma": "cliques no link da bio e cadastros de torcida no período"
+    }
+  },
+  "pontos_fortes": [
+    "A virada devolve o gancho com o sinal trocado (perde / curte; conferindo / sem conferir): fecha a história sem frase nova para explicar.",
+    "Promessa honesta: a copy diz que alguém lê o QR na porta, não promete fim da fila nem portaria sem gente.",
+    "O CTA tem lugar, momento e garantia, sem preço e sem prometer que o sistema fica pronto até a festa.",
+    "O post explica taxa de 10%, subsede, internet na portaria e etapas do cadastro sem promessa maior que o produto."
+  ],
+  "problemas": [
+    {
+      "descricao": "'ingresso na porta' forma a expressão usada para ingresso vendido na hora da festa; no mudo, a frase pode ser lida assim.",
+      "gravidade": "baixa",
+      "criterio": "clareza",
+      "evidencia": "03-copy.md, batida 4, 1ª frase",
+      "correcao": "Voz e tela: 'Na porta, quem você escalar lê o QR do ingresso.' Destaque em 'escalar'. São 10 palavras; o total continua 70."
+    },
+    {
+      "descricao": "A Caravana guardada usa a mesma objeção e as mesmas peças (lista no grupo, compra sem comprovante, 'entra uma vez só'). Não prejudica a Festa, que sai primeiro, mas a Caravana vai soar repetida depois.",
+      "gravidade": "cosmetica",
+      "criterio": "objetivo",
+      "evidencia": "campanhas/2026-12-21-caravana/03-copy.md, batidas 2 a 4",
+      "correcao": "Nada a mudar nesta copy. Quando a Caravana voltar, manter o foco dela na conta que não fecha (44 lugares, 52 nomes) e trocar 'Lista no grupo, Pix no celular'."
+    }
+  ],
+  "riscos": [
+    "Se a tela não mostrar o Pix se confirmando sozinho, 'confere o Pix' vira só afirmação e o argumento enfraquece.",
+    "Torcida que vende parte da festa em dinheiro ou no Pix do tesoureiro continua conferindo por fora; a promessa vale para a venda feita no sistema.",
+    "Diretoria com festa muito próxima pode se cadastrar e não ficar pronta a tempo (vídeo, aprovação e conta de recebimento).",
+    "Take mais lento que o da Sócio em dia passa de 30 s."
+  ],
+  "argumento_contra_o_proprio_veredito": "A mesa aprova uma copy que não traz número nem fato surpreendente: 'perde a festa conferindo comprovante' pode soar normal para quem sempre organizou assim, e uma diretoria que se orgulha de trabalhar na festa pode não ver perda nenhuma. Se for assim, o gancho não segura os 3 s e a dor de controle da Caravana (número que não bate) teria sido a escolha melhor. Só o post publicado responde.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}
