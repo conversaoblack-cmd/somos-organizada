@@ -1,0 +1,131 @@
+{
+  "avaliador": "estrategia-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Refazer a chegada na festa (quadros 580 a 640): sombra limpa, sem blocos de compressão, e a mesma festa com bandeira que se vê pela porta no gancho. É o plano que paga a promessa da peça e hoje é o mais fraco. Sem isso, direção de arte e composição ficam abaixo de 9.",
+  "evidencias_usadas": [
+    "auditoria-visual/rodada-6/pacote.md",
+    "auditoria-visual/rodada-6/sincronia.md",
+    "auditoria-visual/rodada-6/qc.json",
+    "evidencias/folha-peca.jpg",
+    "evidencias/folha-gancho.jpg",
+    "evidencias/folha-sistema.jpg",
+    "evidencias/folha-trocas.jpg",
+    "evidencias/folha-trocas-2.jpg",
+    "evidencias/folha-portaria.jpg",
+    "evidencias/folha-virada.jpg",
+    "evidencias/folha-fechamento.jpg",
+    "evidencias/onda.png",
+    "evidencias/sf-0.jpg",
+    "evidencias/sf-105.jpg",
+    "evidencias/sf-130.jpg",
+    "evidencias/sf-200.jpg",
+    "evidencias/sf-255.jpg",
+    "evidencias/sf-285.jpg",
+    "evidencias/sf-325.jpg",
+    "evidencias/sf-382.jpg",
+    "evidencias/sf-412.jpg",
+    "evidencias/sf-435.jpg",
+    "evidencias/sf-485.jpg",
+    "evidencias/sf-535.jpg",
+    "evidencias/sf-550.jpg",
+    "evidencias/sf-565.jpg",
+    "evidencias/sf-580.jpg",
+    "evidencias/sf-615.jpg",
+    "evidencias/sf-637.jpg",
+    "evidencias/sf-690.jpg",
+    "evidencias/sf-790.jpg",
+    "studio/auditoria/rubrica.md",
+    "studio/auditoria/rubrica-visual.md",
+    "studio/auditoria/criterios-visual.json",
+    "studio/docs/jurisprudencia-do-dono.md",
+    "studio/marca/marca.md",
+    "studio/.claude/skills/somos-direcao-reels/SKILL.md",
+    "campanhas/2026-12-23-festa/01-briefing.md",
+    "campanhas/2026-12-23-festa/02-direcao-de-arte.md",
+    "campanhas/2026-12-23-festa/03-copy.md",
+    "studio/src/composicoes/festa/Festa.tsx",
+    "studio/scripts/compor-porta-festa.py",
+    "studio/public/festa/LICENCAS.md"
+  ],
+  "notas": {
+    "direcao_de_arte": 8.4,
+    "composicao": 8.6
+  },
+  "justificativa": {
+    "direcao_de_arte": {
+      "natureza": "execucao",
+      "texto": "A peça tem uma imagem-conceito própria e que argumenta: a porta prende a diretoria no gancho (sf-0) e é atravessada na virada (sf-535 a sf-580). O produto entra como causa, com telas reais, e a festa vira o quadrado amarelo da marca (sf-637). Passa do teto de 8 da pergunta 'poderia ser de outra marca?' pelo conjunto porta + leitor real + QR recusado. Mas, cobrindo o texto, os planos filmados ainda servem a um app de ingresso de show: na chegada não há bandeira nem outro sinal de torcida, e a festa em que se entra não é a que se via no gancho.",
+      "por_que_nao_e_10": "O plano de recompensa é o mais fraco: é outra festa, sem bandeira, e escurece e suja depois do impacto. O plano do celular não mostra lista nem comprovante. O fundo do fecho puxa para o oliva."
+    },
+    "composicao": {
+      "natureza": "execucao",
+      "texto": "Um herói por quadro em quase toda a peça: silhueta centrada no vão, janela única de cerca de 960 px, QR nas cantoneiras, LIBERADO e JÁ UTILIZADO legíveis num relance, fecho com marca, frase e botão até y 1210. A frase começa sempre em y 290, dentro da zona segura, e não cobre o conteúdo lido.",
+      "por_que_nao_e_10": "Na chegada (sf-615) não há herói: uma nuca cortada pesa à esquerda, a mão encosta na frase e a metade de baixo é uma massa marrom com blocos. Na travessia a verga passa por trás das palavras (sf-550)."
+    }
+  },
+  "pontos_fortes": [
+    "Quadro 0 funciona parado e no mudo: porta, homem do lado de fora, festa acesa e a perda escrita em amarelo.",
+    "A mesma porta abre e fecha a história; quem assiste atravessa junto, em tomada única.",
+    "LIBERADO e JÁ UTILIZADO (sf-435, sf-485) são a prova mais forte da peça: grandes, reais e entendidos sem ler o resto.",
+    "Uma só família de luz âmbar liga gancho, celular, telas e festa.",
+    "Fecho com um passo só: 'Link na bio' em azul é o único elemento de ação e fica acima de y 1250."
+  ],
+  "problemas": [
+    {
+      "descricao": "A recompensa perde força logo depois do impacto. A sombra do público sobe para um marrom chapado, com blocos de compressão visíveis na metade de baixo, e o quadro fica mais lavado que no instante em que a festa abre. A música cresce e a imagem apaga.",
+      "gravidade": "media",
+      "criterio": "composicao",
+      "evidencia": "sf-615.jpg (blocos de y 850 a 1500; recorte claro de borda dura em x 205-245, y 770-825), sf-637.jpg (mesmos blocos, mais claros), comparados com sf-580.jpg; folha-virada 20,03 a 21,03 s",
+      "correcao": "compor-porta-festa.py, travessia, i >= 48: o ganho que compensa o refletor (até 2,4x) deve agir só nas luzes. Usar ganho = 1 + (g - 1) * suave(luminância, 0.18, 0.45), subir o ponto preto de contraste() de 0.05 para 0.10 e BASE de 0.5 para 0.8. Aplicar um filtro de deblocagem no clipe antes de ampliar. Conferir os quadros 600, 615 e 630: sombra abaixo de y 1000 com valor até 25 (0-255) e sem blocos. Se não limpar, usar outro trecho do clipe com o refletor aceso."
+    },
+    {
+      "descricao": "A festa em que se entra não é a festa que se via pela porta. No gancho há público e bandeira em contraluz; na virada, na mesma porta, aparecem duas nucas sobre um degradê liso, sem bandeira. A promessa visual do gancho não é a que se cumpre, e o clímax fica com cara de plateia de show.",
+      "gravidade": "media",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-0.jpg e sf-105.jpg (bandeira à direita do homem) contra sf-535.jpg, sf-550.jpg, sf-580.jpg e sf-615.jpg (nenhuma bandeira)",
+      "correcao": "Recompor a travessia (quadros 529 a 631) com o mesmo clipe do gancho (Coverr 'hanging out at a concert'), com a bandeira no terço direito, entre y 600 e 1000, do quadro 529 ao 631. Se a resolução não segurar o plano aberto, usar esse clipe do 529 ao 576 e passar para o público de costas no clarão do impacto (576 a 580). O ideal, só com o dono: 4 s verticais de festa de torcida dele, com bandeira sem marca de clube real."
+    },
+    {
+      "descricao": "A frase fala em lista do grupo e comprovante, e o plano mostra só um celular de lado com a tela lavada. A dor específica da diretoria fica por conta do texto; a imagem é a de alguém no celular. A falta dos comprovantes verdadeiros pesa cerca de 0,3 ponto na direção de arte e não impede publicar.",
+      "gravidade": "media",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-130.jpg, sf-200.jpg, folha-gancho 4,0 a 6,67 s",
+      "correcao": "Quando o dono enviar 2 ou 3 comprovantes com dados cobertos, trocar os quadros 166 a 207 (de 'comprovante' até o corte) por um comprovante real em tela cheia, 860 a 960 px de largura, a partir de y 620, com luz âmbar na borda. Até lá, não simular: manter o plano atual."
+    },
+    {
+      "descricao": "Na travessia, a verga da porta passa por trás das três linhas da frase e corta o contraste no meio das letras, bem quando 'sai da porta' vai acender.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-550.jpg (borda em y 526, na base de 'e curte a festa.'), folha-virada 18,37 a 18,70 s",
+      "correcao": "Quadros 545 a 562: escurecer a festa atrás da frase (y 270 a 560) para a mesma luz da parede, com máscara de borda suave de 80 px, e soltar essa máscara entre 562 e 574, depois que a verga passar de y 270."
+    },
+    {
+      "descricao": "O fundo do fecho puxa para cinza-oliva, fora do âmbar da festa e do azul-noite da marca. Na hora da marca, a cor fica suja.",
+      "gravidade": "baixa",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-690.jpg e sf-790.jpg (áreas claras do fundo, y 400 a 850)",
+      "correcao": "Festa.tsx, Fecho: trocar o véu rgba(7,10,18) por marrom quente rgba(20,11,6) nas mesmas opacidades, ou dessaturar show-fundo e tingir para #070A12. Conferir no quadro 690 se o verde não passa do vermelho menos 8 (0-255)."
+    },
+    {
+      "descricao": "Uma mancha escura com formato de objeto flutua embaixo da mão e chama o olho no fim do plano do celular.",
+      "gravidade": "cosmetica",
+      "criterio": "composicao",
+      "evidencia": "sf-200.jpg, x 440-580, y 1400-1530",
+      "correcao": "Quadros 150 a 207: cobrir com o fundo vizinho (x 640-780, mesma altura), borda suave de 30 px, acompanhando a câmera."
+    }
+  ],
+  "riscos": [
+    "Sem sinal de torcida no clímax, o Reels pode atrair público de show e produtor de evento, que não cadastra torcida. O texto ('sua diretoria', 'torcida') segura a segmentação; a imagem ajuda pouco.",
+    "A tela 'Convite enviado' diz que Rafael 'já tem acesso ao painel' (sf-382). É texto real do produto, mas quem pausar pode entender que o porteiro entra no painel da diretoria. Vale rever no produto, fora desta peça.",
+    "Custo de oportunidade: é a sexta rodada visual. Depois da correção da chegada, mais polimento rende menos que publicar e medir.",
+    "O funil trava fora da peça: cadastro, vídeo de verificação, aprovação e conta na Pagar.me levam de horas a dias. 'Antes da próxima festa' depende de cadastrar com folga, e isso só está no texto do post.",
+    "Movimento e continuidade foram inferidos de quadros parados; não assisti ao vídeo.",
+    "Manter orgânico. Verba paga só com aval de todas as cadeiras e aprovação explícita do dono."
+  ],
+  "metrica_que_confirma": "Retenção nos 3 s >= 60% confirma o gancho da porta. Queda na curva entre 19 e 21,5 s confirma que a chegada na festa está fraca. Toques na bio >= 1% do alcance e cadastros de torcida em 7 dias dizem se o público atraído é diretoria.",
+  "pergunta_do_portao": "É publicidade com ideia própria, não vídeo de banco com interface por cima: a porta conta a história e o produto é a causa da virada. Ainda não está no padrão pedido na chegada da festa, onde volta a parecer banco de imagens. Com logo e texto cobertos, os planos filmados poderiam ser de um app de ingresso de show.",
+  "alcancavel_com_o_material": "Composição >= 9: sim, com a sombra limpa e a frase protegida na travessia. Direção de arte >= 9: provável se a bandeira do gancho estiver também na chegada; com segurança, só com filmagem de festa de torcida cedida pelo dono.",
+  "argumento_contra_o_meu_veredito": "O trecho que critico dura cerca de 2 s, numa tela de celular, com a música no auge; blocos na sombra e troca de público talvez não sejam notados por ninguém fora desta mesa. A ideia da porta já está clara, a prova do produto é forte, e segurar a peça por mais uma rodada pode custar mais cadastros do que a correção traz.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

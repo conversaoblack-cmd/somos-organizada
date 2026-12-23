@@ -1,0 +1,106 @@
+{
+  "avaliador": "roteirista",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Limpar o quadro da virada (529-631): tirar as faixas pretas sem imagem, separar a mão da cabeça no impacto e segurar a luz da festa até o fecho. É o único trecho que deixa um critério meu abaixo de 9.",
+  "evidencias_usadas": [
+    "pacote.md", "sincronia.md", "qc.json",
+    "evidencias/folha-peca.jpg", "evidencias/folha-gancho.jpg", "evidencias/folha-sistema.jpg", "evidencias/folha-trocas.jpg", "evidencias/folha-trocas-2.jpg", "evidencias/folha-portaria.jpg", "evidencias/folha-virada.jpg", "evidencias/folha-fechamento.jpg", "evidencias/onda.png",
+    "evidencias/sf-0.jpg", "evidencias/sf-45.jpg", "evidencias/sf-105.jpg", "evidencias/sf-130.jpg", "evidencias/sf-200.jpg", "evidencias/sf-225.jpg", "evidencias/sf-255.jpg", "evidencias/sf-285.jpg", "evidencias/sf-325.jpg", "evidencias/sf-360.jpg", "evidencias/sf-382.jpg", "evidencias/sf-393.jpg", "evidencias/sf-412.jpg", "evidencias/sf-435.jpg", "evidencias/sf-465.jpg", "evidencias/sf-485.jpg", "evidencias/sf-535.jpg", "evidencias/sf-550.jpg", "evidencias/sf-565.jpg", "evidencias/sf-580.jpg", "evidencias/sf-615.jpg", "evidencias/sf-637.jpg", "evidencias/sf-650.jpg", "evidencias/sf-690.jpg", "evidencias/sf-790.jpg",
+    "studio/auditoria/rubrica-visual.md", "studio/auditoria/rubrica.md", "studio/auditoria/criterios-visual.json",
+    "studio/campanhas/2026-12-23-festa/02-direcao-de-arte.md", "studio/campanhas/2026-12-23-festa/03-copy.md",
+    "studio/docs/jurisprudencia-do-dono.md", "studio/marca/marca.md", "studio/.claude/skills/somos-direcao-reels/SKILL.md",
+    "studio/src/composicoes/festa/Festa.tsx (tempos e valores das correções)", "studio/scripts/compor-porta-festa.py (causa das faixas pretas e da queda de luz)", "studio/public/festa/LICENCAS.md"
+  ],
+  "notas": {"composicao": 8.6, "tipografia": 9.0, "ritmo": 9.0, "animacao": 9.0},
+  "justificativa": {
+    "composicao": {
+      "natureza": "execucao",
+      "texto": "Um herói por quadro em quase toda a peça: silhueta na porta, celular na mão, uma janela do sistema, resultado da leitura, marca. A frase fica sempre em y 290 e a tela real ocupa cerca de 960 px. A exceção é a virada, que é o quadro da recompensa: tem faixas pretas sem imagem, a mão fundida à cabeça no impacto e, no fim, mais da metade do quadro em marrom chapado.",
+      "por_que_nao_e_10": "Três defeitos visíveis entre 17,8 e 21,0 s, somados à linha da verga que cruza a última linha da frase por alguns quadros. Fora da virada, só detalhes baixos."
+    },
+    "tipografia": {
+      "natureza": "execucao",
+      "texto": "Archivo 800 em corpo 78 (92 no fecho), frase inteira desde o corte, um trecho destacado por frase, acendendo com a voz. A linha mais larga vai de x 125 a 955, dentro da zona. No quadro 0 o gancho já se lê no mudo, com 'sempre perde' em amarelo.",
+      "por_que_nao_e_10": "As palavras à espera ficam em cinza-rosado sobre o marrom (130, 225, 360), legíveis, mas lavadas; e no quadro 550 a verga corta a base de 'e curte a festa.'."
+    },
+    "ritmo": {
+      "natureza": "hipotese",
+      "texto": "Cada tela muda na palavra que a explica: aviso de copiado perto de 'vende', confirmado em 'confere', ingresso em 'ingresso', LIBERADO em 'porta', JÁ UTILIZADO em 'uma vez'. A recusa fica 1,85 s, a travessia não tem corte e a última frase fica 1,4 s acesa.",
+      "por_que_nao_e_10": "O convite passa por três estados em 1,8 s e 'Convite enviado' fica assentado só cerca de 0,6 s; a mão no celular dura 3 s com pouca novidade na imagem.",
+      "metrica_que_confirma": "Retenção nos 3 s (gancho), queda da curva entre 4 e 7 s (mão no celular) e entre 11 e 13 s (convite), e retenção média."
+    },
+    "animacao": {
+      "natureza": "execucao",
+      "texto": "As ações são do produto: toque, botão que escurece, aviso, envio com carregamento, QR que chega torto e fora de foco e assenta, recusa que balança. A festa que se fecha no quadrado amarelo do logo tem função e é da marca. O movimento entre quadros foi inferido pelas folhas.",
+      "por_que_nao_e_10": "Na entrada do QR, o texto do ingresso passa por trás de 'Aponte para o QR do ingresso' e os dois se misturam (13,4 s); e a mão no celular age quase só pela variação de luz na tela."
+    }
+  },
+  "pontos_fortes": [
+    "Quadro 0 funciona parado e no mudo: homem do lado de fora, festa acesa atrás e a perda em amarelo.",
+    "A mesma porta abre e fecha a história; a travessia sem corte mostra 'sai da porta' em vez de só dizer.",
+    "Tela e fala andam juntas em toda a prova, com resultado grande e legível (LIBERADO e JÁ UTILIZADO).",
+    "A festa vira o quadrado amarelo da marca antes de 'Cadastre': a marca chega por causa da história.",
+    "Fecho limpo: marca, uma frase e um botão, tudo acima de y 1250."
+  ],
+  "problemas": [
+    {
+      "descricao": "Faixas pretas sem imagem dentro do vão durante a travessia: uma coluna à esquerda (x 30 a 82) e, depois, uma tarja de borda dura no topo (y 20 a 85). Parecem falha de composição, não batente nem verga. Pelo código, a causa provável é o recorte do show sair dos limites do clipe, que o transform preenche de preto.",
+      "gravidade": "media",
+      "criterio": "composicao",
+      "evidencia": "sf-535 (coluna à esquerda), sf-565 (tarja no topo); folha-virada 17,867 a 18,2 s e 18,867 s",
+      "correcao": "Em compor-porta-festa.py, modo travessia: antes do transform, estender S[i] pela borda (np.pad mode='edge', 120 px à esquerda e 120 px em cima), somar 120 a xs e a yv e desfocar só a área estendida (raio 12). Não estender à direita, para manter XMAX=905. Conferir os quadros 529 a 577 um a um."
+    },
+    {
+      "descricao": "No quadro do impacto, a mão erguida sai de cima da cabeça do homem da esquerda e as duas silhuetas se fundem: lê-se como um adereço ou crista na cabeça. É o quadro em que a festa abre.",
+      "gravidade": "media",
+      "criterio": "composicao",
+      "evidencia": "sf-580; folha-virada 19,033 a 19,367 s",
+      "correcao": "Testar SHOW_DE entre 128 e 140 (hoje 124), para a mão já ter se separado ou saído no quadro 576, sem usar os quadros 100 a 118 e sem passar de XMAX=905. Se nenhum trecho separar as duas, reduzir xs em 60 a 90 px do clipe entre os quadros 560 e 590, para o homem ficar inteiro e a mão ler como de outra pessoa."
+    },
+    {
+      "descricao": "A recompensa perde luz quando deveria crescer: depois do clarão, o céu da festa cai para marrom e, de y 900 para baixo, o quadro vira uma massa chapada com blocos de compressão. A janela do gancho (sf-105) fica mais clara que a festa em que se entra. A cabeça e o braço da esquerda também encostam na frase.",
+      "gravidade": "media",
+      "criterio": "composicao",
+      "evidencia": "sf-615, sf-637; folha-virada 20,2 a 21,033 s",
+      "correcao": "Quadros 595 a 631: na linha 162 do script, baixar o teto da compensação de 2.4 para 1.4 (ela levanta as sombras e os blocos), usar ponto preto 0.10 em contraste() e começar BASE em 1000 em vez de 1250. Para devolver a luz, somar um brilho âmbar só na faixa y 600 a 950 (ganho 1.25). Se a cabeça ainda tocar a frase, congelar a deriva depois do quadro 600."
+    },
+    {
+      "descricao": "A borda dura da verga cruza a última linha da frase enquanto a câmera avança: a base de 'e curte a festa.' encosta na linha entre o escuro e o laranja.",
+      "gravidade": "baixa",
+      "criterio": "tipografia",
+      "evidencia": "sf-550; folha-virada 18,367 a 18,533 s",
+      "correcao": "Quadros 545 a 562: desfocar a borda da verga (raio 14) enquanto ela estiver entre y 290 e 540, ou acelerar essa passagem para no máximo 8 quadros. Não mover a frase."
+    },
+    {
+      "descricao": "'Convite enviado' fica assentado cerca de 0,6 s, com um parágrafo de cinco linhas embaixo; o título se lê, mas a passagem é a mais apertada da peça.",
+      "gravidade": "baixa",
+      "criterio": "ritmo",
+      "evidencia": "sf-382; folha-trocas 12,333 a 12,933 s",
+      "correcao": "Adiantar T.folha para 11,00, T.envia para 11,72 e T.enviado para 11,95, mantendo T.leitor em 12,95 e a frase em T.escala 11,12. Mover junto os sons pagina3, toque e encaixe. Ganha 0,2 s de leitura sem mexer na voz."
+    },
+    {
+      "descricao": "Quando o QR entra na mira, o título do ingresso passa por trás de 'Aponte para o QR do ingresso' e os dois textos se misturam; parado, sobra o trecho cortado 'resso (imagem)' ao lado do botão Câmera.",
+      "gravidade": "baixa",
+      "criterio": "animacao",
+      "evidencia": "folha-trocas 13,433 s; folha-portaria 13,4 s; sf-412, sf-465",
+      "correcao": "No Leitor, pôr sob a instrução um degradê preto de 0,85 a 0 nos primeiros 110 px da janela, acima do ingresso e abaixo do texto; e escurecer a 35% o print do ingresso abaixo da linha do QR."
+    },
+    {
+      "descricao": "A mão no celular segura 3 s sem que se veja lista nem comprovante: a fala diz o que ele confere e a imagem só mostra que ele mexe no aparelho.",
+      "gravidade": "baixa",
+      "criterio": "ritmo",
+      "evidencia": "sf-130, sf-200; folha-gancho 4,0 a 6,667 s",
+      "correcao": "Com o material atual, manter a duração e levar a aproximação de 1,07 para 1,14 em Filme mao-grade, para o plano progredir. A solução completa são os comprovantes verdadeiros do dono, com dados cobertos, entre 5,5 e 6,9 s."
+    }
+  ],
+  "riscos": [
+    "Comprovantes de Pix ainda não enviados pelo dono: não seguram as minhas notas em 9, porque a frase carrega a informação, mas são o que mais aumentaria a identificação da diretoria no trecho de 4 a 7 s.",
+    "O toque em 'Enviar convite' (y 1411), a base do QR (y 1430) e o aviso de Pix copiado (y 1376 a 1550) ficam abaixo de y 1250: com o texto do post aberto ou em anúncio, podem ser cobertos. A frase e os resultados grandes continuam visíveis.",
+    "O público em contraluz é de show e não tem sinal de torcida organizada; só filmagem do dono resolve.",
+    "Copy (fora de julgamento): 28,2 s passam do alvo de 15 a 25 s da série, o que pode pesar na retenção média.",
+    "Movimento, som e sincronia foram inferidos de quadros, folhas e tabela; a peça não foi assistida."
+  ],
+  "contra_o_proprio_veredito": "Os defeitos da virada duram poucos quadros, num trecho em movimento, com impacto sonoro e frase forte na tela: quem rola o feed pode não notar nenhum. Se for assim, composição merecia 9 e a condição só atrasa a entrega. Mantenho porque o defeito cai no quadro da recompensa, que é o mais provável de ser pausado, e a correção está no script.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

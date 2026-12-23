@@ -1,0 +1,272 @@
+{
+  "situacao": "ABAIXO DA META",
+  "nota": 8.65,
+  "cobertura": 1,
+  "meta": 9,
+  "nota_execucao": {
+    "nota": 8.62,
+    "cobertura": 1,
+    "criterios": [
+      "direcao_de_arte",
+      "composicao",
+      "motion",
+      "tres_d",
+      "animacao",
+      "efeitos",
+      "tipografia",
+      "mockups",
+      "fidelidade_visual",
+      "tecnica"
+    ]
+  },
+  "previsao_de_conteudo": {
+    "nota": 9,
+    "cobertura": 1,
+    "criterios": [
+      "ritmo"
+    ]
+  },
+  "criterios": {
+    "direcao_de_arte": {
+      "media": 8.38,
+      "peso": 0.14,
+      "natureza": "execucao",
+      "notas": [
+        {
+          "avaliador": "estrategia-review",
+          "nota": 8.4
+        },
+        {
+          "avaliador": "marketing-review",
+          "nota": 8.6
+        },
+        {
+          "avaliador": "motion-review",
+          "nota": 8.3
+        },
+        {
+          "avaliador": "torcida-review",
+          "nota": 8.2
+        }
+      ]
+    },
+    "composicao": {
+      "media": 8.67,
+      "peso": 0.1,
+      "natureza": "execucao",
+      "notas": [
+        {
+          "avaliador": "estrategia-review",
+          "nota": 8.6
+        },
+        {
+          "avaliador": "marketing-review",
+          "nota": 8.8
+        },
+        {
+          "avaliador": "motion-review",
+          "nota": 8.7
+        },
+        {
+          "avaliador": "roteirista",
+          "nota": 8.6
+        }
+      ]
+    },
+    "motion": {
+      "media": 8.6,
+      "peso": 0.12,
+      "natureza": "execucao",
+      "notas": [
+        {
+          "avaliador": "motion-review",
+          "nota": 8.6
+        }
+      ]
+    },
+    "tres_d": {
+      "media": 8,
+      "peso": 0.09,
+      "natureza": "execucao",
+      "notas": [
+        {
+          "avaliador": "motion-review",
+          "nota": 8
+        }
+      ]
+    },
+    "animacao": {
+      "media": 9,
+      "peso": 0.1,
+      "natureza": "execucao",
+      "notas": [
+        {
+          "avaliador": "motion-review",
+          "nota": 9
+        },
+        {
+          "avaliador": "produto-review",
+          "nota": 9
+        },
+        {
+          "avaliador": "roteirista",
+          "nota": 9
+        }
+      ]
+    },
+    "efeitos": {
+      "media": 7.85,
+      "peso": 0.07,
+      "natureza": "execucao",
+      "notas": [
+        {
+          "avaliador": "motion-review",
+          "nota": 7.7
+        },
+        {
+          "avaliador": "torcida-review",
+          "nota": 8
+        }
+      ]
+    },
+    "tipografia": {
+      "media": 9.03,
+      "peso": 0.1,
+      "natureza": "execucao",
+      "notas": [
+        {
+          "avaliador": "marketing-review",
+          "nota": 9.1
+        },
+        {
+          "avaliador": "motion-review",
+          "nota": 9
+        },
+        {
+          "avaliador": "roteirista",
+          "nota": 9
+        }
+      ]
+    },
+    "mockups": {
+      "media": 8.9,
+      "peso": 0.1,
+      "natureza": "execucao",
+      "notas": [
+        {
+          "avaliador": "marketing-review",
+          "nota": 8.8
+        },
+        {
+          "avaliador": "motion-review",
+          "nota": 8.9
+        },
+        {
+          "avaliador": "produto-review",
+          "nota": 9
+        }
+      ]
+    },
+    "ritmo": {
+      "media": 9,
+      "peso": 0.08,
+      "natureza": "hipotese",
+      "notas": [
+        {
+          "avaliador": "marketing-review",
+          "nota": 9
+        },
+        {
+          "avaliador": "motion-review",
+          "nota": 9
+        },
+        {
+          "avaliador": "roteirista",
+          "nota": 9
+        }
+      ]
+    },
+    "fidelidade_visual": {
+      "media": 9.07,
+      "peso": 0.06,
+      "natureza": "execucao",
+      "notas": [
+        {
+          "avaliador": "motion-review",
+          "nota": 9
+        },
+        {
+          "avaliador": "produto-review",
+          "nota": 9.2
+        },
+        {
+          "avaliador": "torcida-review",
+          "nota": 9
+        }
+      ]
+    },
+    "tecnica": {
+      "media": 8.9,
+      "peso": 0.04,
+      "natureza": "execucao",
+      "notas": [
+        {
+          "avaliador": "motion-review",
+          "nota": 7.8
+        },
+        {
+          "avaliador": "qc",
+          "nota": 10
+        }
+      ]
+    }
+  },
+  "minimo_por_criterio": 9,
+  "abaixo_do_minimo": [
+    "direcao_de_arte",
+    "composicao",
+    "motion",
+    "tres_d",
+    "efeitos",
+    "mockups",
+    "tecnica"
+  ],
+  "bloqueios": [],
+  "descartadas": [],
+  "cadeiras": [
+    {
+      "avaliador": "estrategia-review",
+      "veredito": "APROVA COM CONDIÇÃO"
+    },
+    {
+      "avaliador": "marketing-review",
+      "veredito": "APROVA COM CONDIÇÃO"
+    },
+    {
+      "avaliador": "motion-review",
+      "veredito": "APROVA COM CONDIÇÃO"
+    },
+    {
+      "avaliador": "produto-review",
+      "veredito": "APROVA"
+    },
+    {
+      "avaliador": "roteirista",
+      "veredito": "APROVA COM CONDIÇÃO"
+    },
+    {
+      "avaliador": "torcida-review",
+      "veredito": "APROVA COM CONDIÇÃO"
+    }
+  ],
+  "arquivos": [
+    "estrategia-review.json",
+    "marketing-review.json",
+    "motion-review.json",
+    "produto-review.json",
+    "roteirista.json",
+    "torcida-review.json"
+  ],
+  "qc": "campanhas/2026-12-23-festa/auditoria-visual/rodada-6/qc.json",
+  "erros": []
+}

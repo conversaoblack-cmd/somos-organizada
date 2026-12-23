@@ -1,0 +1,118 @@
+{
+  "avaliador": "torcida-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Nada a vetar (sem violência, pirotecnia, clube ou torcida real, nem gesto ofensivo nos quadros abertos). Antes de ir ao dono: tirar as faixas pretas da travessia, limpar os blocos de compressão do clímax e levar a bandeira do gancho para dentro da festa.",
+  "evidencias_usadas": [
+    "pacote.md",
+    "auditoria/rubrica-visual.md",
+    "auditoria/rubrica.md",
+    "auditoria/criterios-visual.json",
+    "02-direcao-de-arte.md",
+    "03-copy.md",
+    "docs/jurisprudencia-do-dono.md",
+    "marca/marca.md",
+    ".claude/skills/somos-direcao-reels/SKILL.md",
+    "public/festa/LICENCAS.md",
+    "audio/LICENCAS.md (busca por festa/Felix Blume; resultado parcial)",
+    "src/composicoes/festa/Festa.tsx",
+    "scripts/compor-porta-festa.py",
+    "sincronia.md",
+    "qc.json",
+    "evidencias/onda.png",
+    "evidencias/folha-peca.jpg",
+    "evidencias/folha-gancho.jpg",
+    "evidencias/folha-sistema.jpg",
+    "evidencias/folha-trocas.jpg",
+    "evidencias/folha-trocas-2.jpg",
+    "evidencias/folha-portaria.jpg",
+    "evidencias/folha-virada.jpg",
+    "evidencias/folha-fechamento.jpg",
+    "evidencias/sf-0, 45, 105, 130, 200, 225, 255, 285, 325, 360, 382, 393, 412, 435, 465, 485, 535, 550, 565, 580, 615, 637, 650, 690, 790 (.jpg)"
+  ],
+  "notas": {
+    "direcao_de_arte": 8.2,
+    "fidelidade_visual": 9.0,
+    "efeitos": 8.0
+  },
+  "justificativa": {
+    "direcao_de_arte": {
+      "natureza": "execucao",
+      "texto": "A ideia é própria: a diretoria presa do lado de fora, a mesma porta volta vazia e a câmera entra. O gancho (sf-0, sf-45) é digno, sem caricatura, e tem uma bandeira lisa que põe a cena no nosso mundo. Resposta ao Q2: a peça inteira não serviria para outra marca, mas o clímax serviria. De 17,6 a 21,1 s a bandeira some e fica um público de show comum, com camisa xadrez e mãos soltas. É o segundo em que a diretoria deveria reconhecer a própria festa.",
+      "por_que_nao_e_10": "O clímax é genérico e não é a mesma festa vista no gancho. A frase 'lista do grupo e comprovante' toca sobre um celular de perfil, em que não se vê nem lista nem comprovante. Os comprovantes que o dono ficou de mandar pesam cerca de 0,3 ponto neste critério; não reprovam sozinhos."
+    },
+    "fidelidade_visual": {
+      "natureza": "execucao",
+      "texto": "Azul e amarelo como cores de marca, Archivo, logo só no fecho. O verde aparece só dentro das telas do produto. A torcida é fictícia (Guarda Anil), sem escudo nem cor de clube. As telas se confirmam entre si: mesmo código JDL8-QTCB, mesma titular, festa às 19:00 e entrada às 19:19. Quem lê o QR é alguém convidado pela diretoria, como a fala diz.",
+      "por_que_nao_e_10": "O fundo do fecho puxa para oliva atrás da marca (sf-650, sf-690, sf-790), e a festa que a porta mostra no gancho não é a que se encontra ao entrar."
+    },
+    "efeitos": {
+      "natureza": "execucao",
+      "texto": "Luz âmbar única, desfoque que abre ao atravessar e a festa que vira o quadrado amarelo do logo têm função e não são enfeite. Nada lembra sinalizador, fumaça ou estrobo de balada. Os defeitos ficam todos no trecho mais importante.",
+      "por_que_nao_e_10": "Há faixa preta à esquerda do vão em sf-535 e no topo em sf-565, blocos de compressão visíveis em sf-615 e sf-637, e a festa perde contraste justamente em 'festa' (20,4 s). No impacto, a mão erguida se funde com a cabeça à frente e lê como crista."
+    }
+  },
+  "pontos_fortes": [
+    "A diretoria é a protagonista: perde a festa por trabalho, decide quem escala e sai da porta. Em nenhum quadro a torcida aparece como problema ou bagunça.",
+    "Silhueta do gancho sem capuz, sem rosto e sem pose de segurança ou de briga (sf-0, sf-45, sf-105).",
+    "A mesma porta abre e fecha a história, e a bateria abafada que abre em 19,2 s conta a virada também pelo som (sincronia.md, onda.png).",
+    "Tela real grande e legível, com 'Festa de 36 anos da Torcida', nome de festa que uma diretoria usaria (sf-325).",
+    "LIBERADO e JÁ UTILIZADO se entendem no mudo e não acusam ninguém de golpe (sf-435, sf-485).",
+    "Nenhum gesto ofensivo nos quadros abertos: as mãos erguidas do clímax estão abertas."
+  ],
+  "problemas": [
+    {
+      "descricao": "O clímax é um show qualquer. A bandeira que se vê pela porta no gancho não existe quando a câmera entra; sobram duas cabeças grandes no vapor (17,7 s) e um público sem nada de torcida.",
+      "gravidade": "media",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-0 e sf-45 (bandeira em x 640-830) contra sf-535, sf-550, sf-580 e sf-615 (sem bandeira)",
+      "correcao": "Em compor-porta-festa.py, modo travessia, usar do quadro 529 ao 577 o mesmo clipe da bandeira do gancho (hanging-out-at-a-concert), no enquadramento do modo porta, para a porta mostrar a mesma festa. De 577 a 631, manter o público de costas e sobrepor a bandeira do mesmo clipe em contraluz (máscara por luminância, modo multiply, opacidade 0,7 a 0,85), atrás das cabeças, em x 600-1040 e y 560-900, sem cruzar a frase (que acaba em y 540). Conferir quadro a quadro que não entra gesto ofensivo. Teto do material: filmagem de festa de torcida de verdade, com autorização de imagem, só o dono pode trazer."
+    },
+    {
+      "descricao": "Blocos de compressão visíveis nas sombras do público, ampliados pela correção de luz e pelo brilho de 1,7 na passagem para a marca. Parece vídeo baixado, no momento mais importante.",
+      "gravidade": "media",
+      "criterio": "efeitos",
+      "evidencia": "sf-615 (y 950-1500), sf-637 (corpo do público), folha-trocas-2 de 21,067 a 21,233 s",
+      "correcao": "Na leitura do SHOW, aplicar 'deblock=filter=strong:block=8,hqdn3d=4:3:6:4'. De i >= ENTRA em diante, limitar o ganho np.clip(alvo/lm[i],.9,2.4) a 1,3 e trocar o ponto de preto de contraste() de 0,05 para 0,10. Subir o grão da travessia de 0,0035 para 0,010. Em PortaViraMarca, baixar o brightness de 1,7 para 1,25 e antecipar o amarelo de p 0,4-0,7 para 0,25-0,5."
+    },
+    {
+      "descricao": "Faixa preta entre o batente esquerdo e a festa no começo da virada, e outra no topo do quadro durante a travessia. A imagem da festa não cobre o vão e a montagem aparece.",
+      "gravidade": "media",
+      "criterio": "efeitos",
+      "evidencia": "sf-535 (x 28-82, y 662-1085); sf-565 (y 18-86); folha-virada de 17,700 a 18,200 s e em 18,867 s",
+      "correcao": "O transform de `sh` amostra fora do quadro de origem (x e y negativos) e devolve preto. Antes dele, estender a borda: np.pad(S[i], ((160,160),(160,0),(0,0)), 'edge'), somando 160 aos deslocamentos x e y da matriz. Não estender à direita, para manter o limite XMAX=905. Conferir os quadros 529 a 577 um a um."
+    },
+    {
+      "descricao": "No impacto, a mão erguida nasce de trás da cabeça em primeiro plano e as duas silhuetas se fundem: lê como crista ou chifre, não como alguém comemorando.",
+      "gravidade": "baixa",
+      "criterio": "efeitos",
+      "evidencia": "sf-580 (x 0-165, y 280-640); folha-virada de 19,033 a 19,367 s",
+      "correcao": "Testar SHOW_DE em 136, 148 e 160 (hoje 124) e escolher o começo em que a mão está separada da cabeça por pelo menos 40 px entre os quadros 571 e 582. Se nenhum servir, deslocar o enquadramento 120 px para a direita da origem nesse trecho, sem passar de XMAX=905. Rever a folha inteira por causa das mãos de dedo erguido já registradas."
+    },
+    {
+      "descricao": "A fala diz 'lista do grupo e comprovante' e o quadro mostra só um celular de perfil, com a tela ilegível. A dor que a diretoria reconheceria na hora fica só no texto.",
+      "gravidade": "media",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-130 e sf-200; folha-gancho de 4,000 a 6,667 s",
+      "correcao": "Quando o dono enviar os comprovantes, com nome, CPF, banco e chave cobertos: de 5,52 a 6,90 s (quadros 166 a 207), trocar a mão por 2 ou 3 comprovantes reais em tela cheia, 860 px de largura, rolando para cima em contraluz âmbar, com os sons de tecla já marcados em 5,75 e 6,30 s. Até lá, manter como está e não montar comprovante falso (H8)."
+    },
+    {
+      "descricao": "O fundo do fecho puxa para verde-oliva atrás da marca. É leve, mas a paleta não tem verde e o resto da peça é âmbar.",
+      "gravidade": "baixa",
+      "criterio": "fidelidade_visual",
+      "evidencia": "sf-650, sf-690 e sf-790 (áreas claras à esquerda do logo e atrás da frase)",
+      "correcao": "Em Fecho, trocar o véu rgba(7,10,18,0.55/0.5) por marrom quente rgba(20,11,6,0.55/0.5): o azul do véu sobre o dourado é o que dá o oliva. Manter luz=0.4 e conferir que o vermelho fica acima do verde nas áreas claras."
+    }
+  ],
+  "riscos": [
+    "Não vi o vídeo em movimento: a leitura da travessia, da mão erguida e da bandeira é inferida das folhas e dos quadros.",
+    "O clipe do público tem mãos de dedo erguido em trechos vizinhos (registrado em LICENCAS.md). Qualquer novo corte ou reenquadramento exige conferir todos os quadros.",
+    "Há um painel claro ao fundo à direita em 20,7-21,2 s (sf-637, x 665-760, y 295-410). Está ilegível, mas convém conferir no clipe bruto se é marca de terceiro.",
+    "Autorização de imagem das pessoas filmadas: vale a declaração da Coverr. Post e comentários não podem dizer nem insinuar que são torcedores ou clientes.",
+    "O texto do post precisa manter 'Telas reais do sistema com dados fictícios', já que a tela não leva aviso (H4).",
+    "Copy (fora de julgamento): 'sempre perde' é absoluto e pode soar como cobrança para a diretoria que já se reveza na porta; a imagem respeitosa ajuda a compensar."
+  ],
+  "argumento_contra_o_proprio_veredito": "Contra a condição: a bandeira está no gancho e no fecho, o clímax dura menos de 4 s com a bateria aberta, e quem vê no celular pode não notar bloco nem faixa preta. O público de costas talvez seja o máximo honesto sem filmagem de torcida real, e uma bandeira sobreposta pode parecer montagem e piorar. Contra a aprovação: se a diretoria achar que aquela festa é show de banda e não festa de torcida, a peça soa 'de gente de fora' no ponto decisivo, e isso seria motivo de veto nesta cadeira.",
+  "resposta_portao": "Linguagem própria no conceito (a porta, o som, a festa que vira a marca) e no uso do produto; vídeo de banco no clímax. Ainda não é padrão de publicidade profissional de ponta a ponta por causa dos defeitos entre 17,6 e 21,2 s.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

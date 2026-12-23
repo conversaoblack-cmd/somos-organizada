@@ -13,7 +13,7 @@ curl -fsS -o "$TMP/bandeira.mp4" "$CV/coverr-hanging-out-at-a-concert-476/1080p.
 # A festa tem UMA luz: a mesma conversão quente que se vê pela porta (compor-porta-festa.py).
 QUENTE="colorchannelmixer=rr=.375:rg=.657:rb=.066:gr=.139:gg=.649:gb=.047:br=.077:bg=.258:bb=.206,colorbalance=rs=.02:bs=-.02:rm=.06:gm=-.03:bm=-.06,curves=all='0/0 0.12/0.07 0.5/0.52 0.9/0.92 1/0.96'"
 python3 scripts/compor-porta-festa.py porta "$TMP/pessoa.mp4" "$TMP/bandeira.mp4" "$SAIDA/homem-na-porta.mp4" 122 &
-python3 scripts/compor-porta-festa.py travessia "$TMP/pessoa.mp4" "$TMP/show.mp4" "$SAIDA/travessia.mp4" 106 &
+python3 scripts/compor-porta-festa.py travessia "$TMP/pessoa.mp4" "$TMP/show.mp4" "$SAIDA/travessia.mp4" 106 "$TMP/bandeira.mp4" &
 (python3 scripts/compor-porta-festa.py grade "$TMP/mao.mp4" "$TMP/show.mp4" "$SAIDA/mao-grade.mp4" 91) &
 wait
 # fecho: vai e volta entre os quadros 135 e 274 (a bandeira balança; ninguém nota a volta)

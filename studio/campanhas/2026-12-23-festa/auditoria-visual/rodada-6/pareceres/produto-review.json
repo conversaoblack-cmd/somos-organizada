@@ -1,0 +1,115 @@
+{
+  "avaliador": "produto-review",
+  "veredito": "APROVA",
+  "evidencias_usadas": [
+    "auditoria-visual/rodada-6/pacote.md",
+    "auditoria-visual/rodada-6/sincronia.md",
+    "auditoria-visual/rodada-6/qc.json",
+    "evidencias/folha-peca.jpg",
+    "evidencias/folha-gancho.jpg",
+    "evidencias/folha-sistema.jpg",
+    "evidencias/folha-trocas.jpg",
+    "evidencias/folha-trocas-2.jpg",
+    "evidencias/folha-portaria.jpg",
+    "evidencias/folha-virada.jpg",
+    "evidencias/folha-fechamento.jpg",
+    "evidencias/sf-0, 130, 200, 225, 255, 285, 325, 360, 382, 393, 412, 435, 465, 485, 550, 565, 580, 615, 637, 650, 690, 790 (.jpg)",
+    "02-direcao-de-arte.md, 03-copy.md",
+    "captura/festa-compra.json, festa-convite.json, festa-portaria-2.json",
+    "studio/public/festa/telas/festa-origem.json, liberado.png, leitor-1.png, pix-confirmado.png, pix-copiado.png, convite-enviado.png",
+    "studio/public/festa/LICENCAS.md",
+    "studio/src/composicoes/festa/Festa.tsx",
+    "studio/auditoria/rubrica.md, rubrica-visual.md, criterios-visual.json",
+    "studio/docs/jurisprudencia-do-dono.md, studio/conhecimento/verdade-do-produto.md, studio/marca/marca.md",
+    "web/src/modulos/portaria/Portaria.tsx e Leitor.tsx; buscas em admin/ConviteUsuario.tsx, publico/PaginaPedido.tsx, publico/Bilhete.tsx e na biblioteca qr-scanner"
+  ],
+  "notas": {
+    "mockups": 9.0,
+    "animacao": 9.0,
+    "fidelidade_visual": 9.2
+  },
+  "justificativa": {
+    "mockups": {
+      "natureza": "execucao",
+      "texto": "Prints reais em 960 px de largura, sem moldura (H6), nítidos, um por vez. Preço, Pagamento confirmado, ingresso com QR, LIBERADO e JÁ UTILIZADO se leem de relance. Textos e botões conferem com o código do produto, e nome, CPF mascarado e código JDL8-QTCB são os mesmos do ingresso à recusa. No leitor, o ingresso é o print real visto pela câmera, torto e entrando em foco.",
+      "por_que_nao_e_10": "O texto do ingresso passa por baixo de 'Aponte para o QR do ingresso' e os dois se embaralham (13,4 s); textos de apoio ficam abaixo dos 40 px da H3; sem nada que marque a troca de aparelho, convite e leitor parecem duas páginas do mesmo carrossel."
+    },
+    "animacao": {
+      "natureza": "execucao",
+      "texto": "As ações são do produto e na ordem certa: toque em Copiar código Pix, aviso real, confirmação sozinha, rolagem até o ingresso, toque em Enviar convite com o botão girando, Convite enviado, leitura, LIBERADO, mesma leitura, JÁ UTILIZADO. Cada resultado cai na palavra da voz (LIBERADO em 'porta', JÁ UTILIZADO em 'uma vez'). Movimento entre quadros inferido das folhas.",
+      "por_que_nao_e_10": "Falta o instante em que o leitor reconhece o QR (contorno no código e 'Conferindo…', que existem no produto); o verde sai deslizando para cima, passagem que o produto não tem; na mão com o celular não se percebe o que o dedo faz."
+    },
+    "fidelidade_visual": {
+      "natureza": "execucao",
+      "texto": "Nada na tela desmente a fala nem o produto. Nenhum recurso proibido, faixa de demonstração, preço de plano, clube real ou promessa de portaria sem internet. Festa às 19:00 e entrada às 19:19 combinam; 20 de março cai num sábado em 2027. Verde só dentro das telas. A marca aparece só no fecho e o CTA é o aprovado.",
+      "por_que_nao_e_10": "O fundo do fecho puxa para verde-oliva; a grade da cena da mão lembra alambrado, não a porta da sede; lista e comprovante são ditos e não aparecem (faltam os comprovantes do dono; pesa cerca de 0,3 e não bloqueia)."
+    }
+  },
+  "pontos_fortes": [
+    "Caminho completo e verdadeiro, da compra à recusa, com o mesmo ingresso (JDL8-QTCB) do começo ao fim.",
+    "O convite mostra o envio e a confirmação reais, com tempo para ler o título 'Convite enviado' (12,3 a 12,9 s).",
+    "LIBERADO e JÁ UTILIZADO enormes, nas cores do produto, provam 'uma vez só' até no mudo.",
+    "Data e hora coerentes entre ingresso e portaria."
+  ],
+  "problemas": [
+    {
+      "descricao": "O texto do ingresso passa por baixo da instrução 'Aponte para o QR do ingresso' e as duas linhas se misturam. No produto há um degradê preto no topo da câmera (Leitor.tsx, linha 199: h-24, from-black/60) que escurece a imagem atrás da instrução; na composição, a camada em 'lighten' não escurece o celular que passa.",
+      "gravidade": "baixa",
+      "criterio": "mockups",
+      "evidencia": "folha-trocas 13,433 s e folha-portaria 13,400 s (quadros ~401 a 404)",
+      "correcao": "Em Leitor (Festa.tsx), entre o celular de quem chega e a camada 'lighten', pôr uma faixa no topo da janela, 100% de largura e 240 px de altura, com linear-gradient(180deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.6) 45%, rgba(0,0,0,0) 100%). O produto usa 0,60; o valor maior no topo garante a leitura."
+    },
+    {
+      "descricao": "A leitura não tem o instante do reconhecimento: o QR fica parado na mira e a tela vira verde ou laranja. No produto, o leitor contorna o código (highlightCodeOutline, na cor secundária da torcida) e mostra 'Conferindo…' antes do resultado.",
+      "gravidade": "baixa",
+      "criterio": "animacao",
+      "evidencia": "folha-portaria 13,600 a 14,000 s e 15,400 a 15,800 s; Leitor.tsx linhas 88-89; Portaria.tsx linhas 55 e 704-708",
+      "correcao": "Nos 5 quadros antes de cada resultado (~414 a 418 e ~468 a 472), desenhar o contorno do leitor em volta do QR, preso à mesma transformação dele: traço de 5 px tracejado (25), pontas redondas, na cor das cantoneiras, surgindo em 1 quadro. Conferir a aparência numa gravação do leitor real antes de aplicar. Não montar 'Conferindo…' à mão: só entra se for gravado."
+    },
+    {
+      "descricao": "O LIBERADO sai deslizando para cima. No produto a tela some ao tocar em 'Próximo' ou sozinha depois de 4 s; o deslize é linguagem de montagem, não estado do sistema.",
+      "gravidade": "baixa",
+      "criterio": "animacao",
+      "evidencia": "folha-portaria 15,000 a 15,200 s; Portaria.tsx linhas 302-313 e 382-398",
+      "correcao": "Trocar o deslize (sobeVerde) por esmaecimento de 5 quadros a partir de 14,95 s, com a câmera já ativa atrás e o mesmo QR entrando pelo outro lado. O resultado em 15,78 s não muda."
+    },
+    {
+      "descricao": "Textos de apoio das telas ficam abaixo de 40 px (H3): descrição do convite e aviso de e-mail (~38 px), 'Salve o link' (~36 px), rótulos do ingresso (~30 px). O que prova a fala está grande; o miúdo é só contexto.",
+      "gravidade": "baixa",
+      "criterio": "mockups",
+      "evidencia": "sf-285, sf-325, sf-360, sf-382 (medida estimada no quadro e pela escala 960/1074)",
+      "correcao": "Em 'Convite enviado', aplicar escala de 1,08 com origem '0 0' no print a partir de 12,35 s, conferindo que 'nem a diretoria. O convite vale' não corta à direita. Não ampliar o ingresso: o QR perderia a margem."
+    },
+    {
+      "descricao": "Convite e leitor são aparelhos de pessoas diferentes, mas aparecem como dois cartões iguais passando de lado: a troca de mãos (diretoria para o escalado) depende só da frase.",
+      "gravidade": "baixa",
+      "criterio": "mockups",
+      "evidencia": "sf-393, folha-trocas 13,033 a 13,133 s",
+      "correcao": "Entre 12,92 e 13,28 s, fazer o convite recuar (escala 1 para 0,94, brilho 1 para 0,55) enquanto sai, e o leitor entrar por cima, de escala 1,06 para 1, com rotateY de -8 para 0 graus. Assim lê como outro celular chegando à frente."
+    },
+    {
+      "descricao": "O fundo do fecho, escurecido, puxa para verde-oliva atrás da marca. A marca não usa verde e o resto da peça é âmbar.",
+      "gravidade": "baixa",
+      "criterio": "fidelidade_visual",
+      "evidencia": "sf-650, sf-690, sf-790; folha-fechamento 21,3 a 27,9 s",
+      "correcao": "Em Fecho, logo acima do Filme 'show-fundo', pôr uma camada #7A3E16 com mixBlendMode 'color' e opacidade 0,6, abaixo do degradê escuro. Conferir no quadro 690 que o fundo ficou marrom e que o texto manteve o contraste."
+    },
+    {
+      "descricao": "Na mão com o celular, a tela é vista de lado e o dedo quase não se move: lista e comprovante são ditos, mas não se veem. A grade também lembra alambrado, não a porta da sede.",
+      "gravidade": "baixa",
+      "criterio": "fidelidade_visual",
+      "evidencia": "sf-130, sf-200, folha-gancho 4,0 a 6,67 s",
+      "correcao": "Não montar comprovante. Quando o dono enviar os verdadeiros, com dados pessoais cobertos, usar um deles em plano fechado de 5,5 a 6,9 s, na palavra 'comprovante'. Até lá, manter a cena."
+    }
+  ],
+  "riscos": [
+    "No fim da virada (20,7 a 21,2 s; sf-637, canto superior direito) há um painel claro com um desenho escuro ao fundo. Não dá para ler, mas pode ser telão ou marca de terceiro: conferir no clipe bruto e, na dúvida, desfocar essa área.",
+    "Blocos de compressão visíveis nos corpos escuros do público (sf-615, sf-637), realçados quando a imagem clareia. É do critério técnica, fora da minha nota.",
+    "O produto diz 'Rafael Souza Lima já tem acesso ao painel' logo após o convite, antes de a pessoa criar a senha, e o porteiro só usa o leitor. O texto é real (ConviteUsuario.tsx, linha 55) e o vídeo está certo em mostrá-lo; o diretor pode anotar em studio/docs/dividas-do-produto.md.",
+    "JÁ UTILIZADO mostra 'há 1 minuto' menos de 2 s depois do LIBERADO. É elipse normal e o dado é verdadeiro, mas alguém pode reparar.",
+    "O vídeo não diz que a leitura precisa de internet. Não promete o contrário, e o texto do post avisa: manter essa frase no post."
+  ],
+  "contra_o_proprio_veredito": "O momento que mais prova o produto, a leitura do QR, é o único refeito em composição, e justamente nele faltam o contorno do código, o 'Conferindo…' e o degradê do topo que o leitor real mostra. Um avaliador mais duro diria que isso fere a H7 (telas gravadas em uso, nunca refeitas) e daria 8,5 em animação e mockups. Mantenho a aprovação porque tela, ingresso e resultados são prints reais, a ordem é a do produto e nada do que aparece é falso.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

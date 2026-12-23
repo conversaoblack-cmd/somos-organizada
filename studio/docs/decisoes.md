@@ -581,3 +581,7 @@ embaixo, arquibancada de quadradinhos chamando atenção atrás, legenda): preci
   o clipe de show saiu da peça inteira, entraram dois da Coverr (público de costas; bandeira lisa em contraluz) e as telas foram regravadas com a festa em
   20 de março. **Lição:** trocou ou recortou filmagem, confira gesto no vídeo inteiro, não só na cena mexida. Recortar a bandeira de um clipe e colar em
   outro ficou com cara de montagem: foi descartado.
+- **Festa, mesa visual, rodada 6 (23/12):** 8,65, sem veto (8,69 na 5). Mockups e tipografia subiram; a virada nova derrubou efeitos (7,85) e técnica (8,9): tarja preta
+  no vão, blocos de compressão e festa escurecendo depois do impacto. **Lição:** `Image.transform` pinta de preto o que está fora do clipe (estender a borda antes);
+  compensar luz de clipe escuro levanta sombra e blocos (melhor ir e voltar no trecho aceso); recortar o público pela própria contraluz
+  e pôr atrás a festa do gancho resolve continuidade e bandeira de uma vez.

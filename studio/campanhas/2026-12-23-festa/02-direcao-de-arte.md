@@ -111,3 +111,7 @@ celular, torto e fora de foco, e assenta; a festa clareia antes de virar o amare
 **Depois da rodada 5 (23/12):** filmagem da festa trocada. Pela porta e no fecho se vê uma bandeira lisa balançando em contraluz; na virada, o público
 está de costas em contraluz e uma mão aberta sobe quando a câmera entra e a música abre. No leitor, o celular de quem chega mostra o print real do ingresso; "Convite enviado" fica
 mais tempo; a tela do celular da mão responde a cada toque; o fundo das telas é a própria porta, desfocada; as telas foram regravadas com a festa em 20 de março.
+
+**Depois da rodada 6 (23/12):** a câmera entra na mesma festa que se via pela porta: palco e bandeira ao fundo, fora de foco, e o público de costas,
+nítido, na frente; a bandeira abre no impacto da música. Pretos limpos, sem tarja no vão. No leitor, o ingresso se lê como outro celular e o QR
+reconhecido ganha o contorno tracejado do produto. O fundo do fecho é marrom quente, sem oliva.

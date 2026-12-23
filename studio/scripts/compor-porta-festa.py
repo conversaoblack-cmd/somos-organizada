@@ -3,10 +3,11 @@
 Porta da "Festa", em camadas: parede e piso (Coverr, contraluz), a festa lá fora (show real, Coverr, em luz quente e desfocado) e o
 homem em silhueta por cima. Só o lado de fora é trocado; a pessoa não é alterada (fica em contraluz, sem rosto).
 Uso: python3 scripts/compor-porta-festa.py porta <homem.mp4> <show.mp4> <saida.mp4|prefixo> [quadros]
-     python3 scripts/compor-porta-festa.py travessia <homem.mp4> <show.mp4> <saida.mp4|prefixo> [quadros]
+     python3 scripts/compor-porta-festa.py travessia <homem.mp4> <publico.mp4> <saida.mp4|prefixo> <quadros> <bandeira.mp4>
   grade      = <celular.mp4> <show.mp4> <saida>: a mão no celular em contraluz numa grade; o dia atrás da grade vira a festa desfocada.
   porta      = o homem parado diante da festa (gancho).
-  travessia  = a mesma porta, sem ele: em 48 quadros a câmera atravessa o vão e segue dentro da festa, sem corte (virada).
+  travessia  = a mesma porta, sem ele: em 48 quadros a câmera atravessa o vão e segue dentro da festa, sem corte (virada). O público
+               de costas é recortado pela própria contraluz e o fundo é a festa do gancho (palco e bandeira), fora de foco.
 Precisa de numpy e Pillow. Saída sem .mp4 = alguns quadros em PNG, para conferir.
 """
 import subprocess,sys,numpy as np
@@ -15,7 +16,7 @@ MODO,HOMEM,SHOW,saida=sys.argv[1:5];n=int(sys.argv[5]) if len(sys.argv)>5 else 1
 VIDEO=saida.endswith('.mp4')
 W,H=1080,1920;L=1080;Y0=440                       # a tomada (1080×1080) começa em y=440: a frase fica livre em cima
 COSTAS=56                                         # depois disso ele vira o rosto: estes quadros cobrem a cena toda
-SHOW_DE=124                                       # 1º quadro usado do show: a mão aberta sobe quando a câmera entra. Antes dele (100 a 118) há um dedo erguido ao lado da cabeça: não usar
+SHOW_DE=124                                       # 1º quadro usado do show na cena da mão. Entre 100 e 118 há um dedo erguido ao lado da cabeça: não usar
 XMAX=905                                          # à direita disso há uma mão de dedo erguido: nunca entra no quadro
 QUENTE=np.array([1.12,.80,.44],np.float32);LUM=np.array([.2126,.7152,.0722],np.float32)
 FUNDO=np.array([7,10,18],np.float32)/255
@@ -47,7 +48,7 @@ if MODO=='grade':
         mk=np.asarray(mk.filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.GaussianBlur(2.5))).astype(np.float32)[...,None]/255
         s=esquenta(np.asarray(Image.fromarray(S[i]).filter(ImageFilter.GaussianBlur(9)).resize((W,H),Image.BICUBIC)).astype(np.float32)/255)
         luz=np.clip((l-.13)/.5,0,1)**1.3                  # a grade continua sendo a grade; só a luz que passa por ela muda
-        baixo=1-.75*suave(np.arange(H,dtype=np.float32),1150,1750)[:,None,None]
+        baixo=1-.93*suave(np.arange(H,dtype=np.float32),1090,1430)[:,None,None]
         o=teto(s*luz*1.2)*baixo+np.minimum(l,.13)*np.array([1.7,1.1,.7],np.float32)
         o=o*(1-mk)+mk*l*np.array([.86,.74,.60],np.float32)*.85      # a tela acesa, inteira
         f=(np.clip(o+np.random.default_rng(i).normal(0,.0035,(H,W,1)),0,1)*255+.5).astype(np.uint8)
@@ -133,7 +134,11 @@ def sai(q,i):
     f=(np.clip(q+np.random.default_rng(i).normal(0,.0035,(H,W,1)),0,1)*255+.5).astype(np.uint8)   # pontilhado: o degradê escuro não faixa
     if p: p.stdin.write(f.tobytes())
     else: Image.fromarray(f).save(f'{saida}_{i:03d}.png')
-S=le(SHOW,(104 if MODO=='porta' else SHOW_DE)/23.976,n,1920,1080,'null')
+LIMPA='deblock=filter=strong:block=8,hqdn3d=3:2:5:4'   # tira os blocos do clipe antes de ampliar
+S=le(SHOW,(104 if MODO=='porta' else SHOW_DE)/23.976,n,1920,1080,'null' if MODO=='porta' else LIMPA)
+if MODO!='porta': S=S[[round(147-11*np.cos(np.pi*i/42))-SHOW_DE for i in range(n)]]   # vai e volta entre 136 e 158: luz acesa, mão aberta no alto, ninguém com dedo erguido
+B=le(sys.argv[6],186/23.976,64,1920,1080,LIMPA) if len(sys.argv)>6 else None   # travessia: a festa do gancho ao fundo
+if B is not None: B=B[[i if i<36 else round(47-11*np.cos(np.pi*(i-36)/26)) for i in range(n)]]   # do impacto em diante a bandeira aberta balança, vai e volta
 lm=np.array([(x[200:760:9,40:XMAX:9].astype(np.float32)/255@LUM).mean() for x in S]);lm=np.convolve(np.pad(lm,4,'edge'),np.ones(9)/9,'valid')   # o refletor do clipe acende e apaga: compensa
 if MODO=='porta':
     alvo=float(np.percentile(lm,85))
@@ -145,8 +150,12 @@ if MODO=='porta':
 else:
     # 2,5D: a parede cresce muito mais que a festa (está mais perto); a festa entra em foco enquanto a câmera passa
     ENTRA=48
-    alvo=float(np.percentile(lm,85))
+    ceu=np.array([np.percentile(x[60:420:9,300:XMAX:9]@LUM,80) for x in S])/255;ceu=np.convolve(np.pad(ceu,4,'edge'),np.ones(9)/9,'valid')
+    luzB=np.array([np.percentile(x[250:520:9,500:1300:9]@LUM,85) for x in B])/255;luzB=np.convolve(np.pad(luzB,4,'edge'),np.ones(9)/9,'valid')
     BASE=suave(np.arange(H,dtype=np.float32),1250,1920)[:,None,None]
+    QB=2.1;LINHA=950.;AX=([0,24,48,106],[1130,1120,985,965])     # zoom, linha do público e caminho da bandeira no clipe de fundo
+    # no fundo, uma nuca muito perto da câmera tapava a bandeira: vira luz do palco
+    _x,_y=np.meshgrid(np.arange(1920.),np.arange(1080.));NUCA=(1-suave(np.hypot((_x-1172)/152,np.minimum(_y-500,0)/166),.86,1.14))[...,None].astype(np.float32)
     CX,CY=507.,462.                                # ponto de fuga dentro do vão
     for i in range(0,n,1 if VIDEO else max(1,n//5)):
         dentro_=i>=ENTRA;t=min(1.,i/(ENTRA-1));z=.93*(9/.93)**(t**1.75);foco=float(5*(1-suave(t,.3,.95)))
@@ -155,11 +164,20 @@ else:
         # começa no tamanho em que se via do gancho e chega perto junto com a câmera: a borda direita segue parada antes de XMAX
         zs=1.02*(1.85/1.02)**float(suave(t,.12,1.))+.07*(1-np.exp(-max(0,i-ENTRA)/40))
         xs=XMAX-min(540.,(VR+2-CX)*z)/zs;yv=470+(521-470)*float(suave(t,.1,1.))
-        im=Image.fromarray(S[i])
-        # festa na tela inteira, em torno do mesmo ponto de fuga
+        im=Image.fromarray(np.pad(S[i],((160,0),(400,0),(0,0)),'reflect'));xs+=400;yv+=160       # a porta mostra mais do que o clipe tem à esquerda
+        w=float(suave(t,.55,1.))
         sh=im.transform((W,H),Image.AFFINE,(1/zs,0,xs-xc/zs,0,1/zs,yv-(yc+(CENTRO-CY)*min(z,1.))/zs),Image.BICUBIC)
         if foco>.3: sh=sh.filter(ImageFilter.GaussianBlur(foco))
-        sh=esquenta(np.asarray(sh).astype(np.float32)/255);w=float(suave(t,.55,1.));sh=teto(sh*float(np.clip(alvo/lm[i],.9,2.4)**(1-.35*w)));sh=teto(sh*1.45)*(1-w)+contraste(sh*1.12)*w;fl=.2*np.exp(-max(0,i-ENTRA)/8)*(i>=ENTRA-3);sh=teto(sh*(1+fl))*(1-.5*w*BASE)
+        sh=np.asarray(sh).astype(np.float32)/255
+        # ao fundo, a mesma festa do gancho: luz do palco e bandeira, mais longe (cresce menos) e fora de foco
+        qs=.8*(QB/.8)**float(suave(t,.12,1.))+.05*(1-np.exp(-max(0,i-ENTRA)/40));xa=740+(640-740)*float(suave(t,0,1.));ax=float(np.interp(i,*AX))
+        bg=np.asarray(Image.fromarray((B[i]*(1-NUCA)+NUCA*255*luzB[i]*.97).astype(np.uint8)).transform((W,H),Image.AFFINE,(1/qs,0,ax-xa/qs,0,1/qs,533-LINHA/qs),Image.BICUBIC).filter(ImageFilter.GaussianBlur(1.5))).astype(np.float32)/255/luzB[i]
+        # o público é recortado pela própria contraluz: quanto do céu do clipe passa em cada ponto
+        k=np.clip(((sh@LUM)/ceu[i]-.16)/.62,0,1)[...,None];k=k*k*(3-2*k)
+        alto=(1-suave(np.arange(H,dtype=np.float32),450,540))[:,None,None]*w*.85;bg=.12+.88*np.clip(bg,0,1.08)**2.1;bg=bg*(1-alto)+.86*alto      # a treliça do palco não disputa com a frase
+        fundo=esquenta(bg*1.02);pele=esquenta(np.clip((sh/ceu[i]-.10)/.9,0,1)*.62)
+        fl=.3*np.exp(-max(0,i-ENTRA)/18)*(i>=ENTRA-3)
+        sh=teto((fundo*k+pele*(1-k))*(1+fl))*(1-.6*w*BASE)
         if dentro_: sai(sh,i);continue
         luz=sh[int(yc-150*zs):int(yc+150*zs)].mean((0,1))
         # parede, piso e o recorte do vão, ampliados em torno do ponto de fuga
