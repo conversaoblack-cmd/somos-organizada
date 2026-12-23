@@ -1,0 +1,36 @@
+{
+  "gerado": "2026-12-23T15:15:01.716Z",
+  "alvo": {
+    "lufs": -14,
+    "toleranciaLufs": 1,
+    "truePeakMax": -1,
+    "fps": 30,
+    "toleranciaDuracao": 0.1,
+    "derivaMax": 0.1
+  },
+  "formato": "vertical",
+  "medidas": {
+    "arquivo": "/tmp/claude-0/s/191308205529/scratchpad/final/socio-em-dia-final-1080x1920.mp4",
+    "bytes": 31364704,
+    "duracao": 29.966667,
+    "largura": 1080,
+    "altura": 1920,
+    "fps": 30,
+    "codec": "h264",
+    "pixFmt": "yuv420p",
+    "espacoDeCor": "bt709",
+    "primarias": "bt709",
+    "transferencia": "bt709",
+    "bitrateVideo": 8086663,
+    "deriva": -0.001,
+    "integradoLufs": -14.1,
+    "faixaLu": 2.1,
+    "truePeakDbtp": -1.5,
+    "volumeMedioDb": -17,
+    "segmentosPretos": [],
+    "congelados": []
+  },
+  "problemas": [],
+  "nota": 10,
+  "falhaCritica": false
+}

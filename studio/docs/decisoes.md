@@ -495,3 +495,8 @@ embaixo, arquibancada de quadradinhos chamando atenção atrás, legenda): preci
 - Consenso para a prévia 6: `fim` da carteirinha em 2531, cartão menor com destaque no selo ATIVO; contorno das placas junto do
   borrão; topo do celular com respiro; toque e Pix 6 quadros antes; onda mais legível; frase da dor sai até 212.
 - 3D: motion pede mãos de modelo, torcida pede corpo com roupa. É o que o teste das pessoas resolve; aguarda o ok do dono.
+
+### 23/12/2026 · Sócio em dia: o dono fecha com a prévia 4
+
+- "Não vamos insistir. Eu vou usar a prévia 4." Entregue em Full HD (`campanhas/2026-12-21-socio-em-dia/entrega.md`). O código atual da
+  composição é o da prévia 5; o vídeo publicado sai do commit `61757ce` + guarda do clarão. O 3D das pessoas não foi adotado.
