@@ -16,7 +16,7 @@ cortar() { # arquivo início(s) quadros x saída
   ffmpeg -nostdin -v error -y -ss "$2" -i "$TMP/$1.mp4" -vf "crop=608:1080:$4:0,scale=1080:1920:flags=lanczos,setpts=N/30/TB" \
     -frames:v "$3" -an -r 30 -c:v libx264 -crf 17 -preset fast -pix_fmt yuv420p -movflags +faststart -g 15 "$SAIDA/$5.mp4"
 }
-python3 scripts/compor-porta-festa.py "$TMP/pessoa.mp4" "$TMP/show.mp4" "$SAIDA/homem-na-porta.mp4" &
+python3 scripts/compor-porta-festa.py "$TMP/pessoa.mp4" "$TMP/show.mp4" "$SAIDA/homem-na-porta.mp4" 122 &
 cortar luzes 1 155 600 mao-luzes &
 cortar tela 5.2 115 500 mao-tela &
 cortar chegando 0.2 55 1060 chegando-na-festa &

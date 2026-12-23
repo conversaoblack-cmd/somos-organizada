@@ -6,7 +6,7 @@ Uso: python3 scripts/compor-porta-festa.py <homem.mp4> <show.mp4> <saida.mp4> [q
 """
 import subprocess,sys,numpy as np
 from PIL import Image,ImageFilter
-HOMEM,SHOW,saida=sys.argv[1:4];n=int(sys.argv[4]) if len(sys.argv)>4 else 80;ini=0.1;passo=1 if saida.endswith('.mp4') else 26
+HOMEM,SHOW,saida=sys.argv[1:4];n=int(sys.argv[4]) if len(sys.argv)>4 else 80;ini=0.1;COSTAS=56;passo=1 if saida.endswith('.mp4') else 26
 def le(p,t,n,w,h,vf):
     r=subprocess.run(['ffmpeg','-nostdin','-v','error','-ss',str(t),'-i',p,'-vf',vf,'-frames:v',str(n),'-f','rawvideo','-pix_fmt','rgb24','-'],capture_output=True).stdout
     return np.frombuffer(r,np.uint8).reshape(-1,h,w,3)
@@ -20,7 +20,9 @@ faixa=lambda v,a,b,s:np.clip((v-a)/s,0,1)*np.clip((b-v)/s,0,1)
 VAO=(np.maximum(faixa(X,72,400,6),faixa(X,690,952,6))*faixa(Y,206,560,6))[...,None].astype(np.float32)
 yy=np.linspace(0,1,eh)[:,None,None]
 for i in range(0,n,passo):
-    a=A[i].astype(np.float32)/255
+    # ele começa a virar o rosto no quadro ~62 da câmera: os quadros parados de costas cobrem a cena toda (mistura dos vizinhos)
+    j=i*min(1,COSTAS/max(1,n-1));g=int(j);u=j-g
+    a=(A[g]*(1-u)+A[min(g+1,len(A)-1)]*u).astype(np.float32)/255
     b=np.asarray(Image.fromarray(B[i]).resize((ew,eh),Image.BICUBIC)).astype(np.float32)/255
     a=a.copy();a[500:660,70:160]=a[500:660,160:250][:,::-1]   # base da placa de rua → piso vizinho
     l=a@np.array([.2126,.7152,.0722],np.float32)

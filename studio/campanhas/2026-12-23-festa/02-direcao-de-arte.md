@@ -69,21 +69,23 @@ silêncio, com a batucada abafada de volta · 6→7 a luz da festa vira o fundo 
 
 ---
 
-# Direção v2: filmagem real (23/12/2026)
+# Direção v3: filmagem real, APROVADA pelo dono (23/12/2026)
 
-O dono escolheu "Usar banco de vídeos". Composição: `src/composicoes/festa/Festa.tsx` (id `Festa`).
+O dono escolheu "Usar banco de vídeos", aprovou a direção na prévia 1 e pediu: sem lâmpadas, homem de costas num portão na abertura
+(sem rosto), mais efeitos sonoros e telas do sistema em movimento. Composição: `src/composicoes/festa/Festa.tsx` (id `Festa`).
 
-**Ideia:** a festa se ouve e se vê desfocada, do lado de fora, até a diretoria sair da porta. Aí a imagem e o som abrem.
+**Ideia:** a festa está acesa do outro lado da porta. Ela se vê desfocada e se ouve abafada até a diretoria sair da porta; aí imagem e som abrem.
 
 | Tempo (s) | Voz | Imagem | Som |
 |---|---|---|---|
-| 0–4,7 | Sua diretoria perde a festa… | mão no celular à noite, luzes desfocadas ao fundo | bateria abafada, como do lado de fora |
-| 4,7–8,4 | Lista no grupo não confere o Pix. | o dedo rolando a tela | abafada |
-| 8,4–13,2 | Agora o sistema vende, confere o Pix e libera | tela real: Pix → Pagamento confirmado → ingresso com QR | abafada |
-| 13,2–16,2 | Você escala alguém pra ler o QR | leitor real → LIBERADO | abafada |
-| 16,2–19,1 | Cada ingresso entra uma vez só. | o mesmo QR de novo → JÁ UTILIZADO | abafada |
-| 19,1–20,9 | Sua diretoria sai da porta | público de costas, bandeiras no ar | abafada até o corte |
-| 20,9–23,0 | e curte a festa. | lâmpadas douradas, mãos para cima | **a bateria abre inteira** |
-| 23,0–29,7 | Cadastre… / Você só paga… | mesmas lâmpadas, luz baixa; marca e botão | bateria sai |
+| 0–3,1 | Sua diretoria sempre perde a festa da torcida. | homem de costas no vão da entrada, festa quente e desfocada atrás | portão bate; bateria abafada |
+| 3,1–3,95 | Fica na porta, | a mesma tomada, mais perto | |
+| 3,95–6,9 | conferindo lista do grupo e comprovante. | mão no celular, luzes ao fundo → a tela acesa | celular vibra, dedo na tela |
+| 6,9–11,8 | Agora o sistema vende, confere o Pix e libera | tela real: Pix (toque) → Pagamento confirmado → ingresso com QR | virada, toque, confirmação |
+| 11,8–14,8 | Você escala alguém pra ler o QR | leitor real → LIBERADO | bipe de liberado |
+| 14,8–17,6 | Cada ingresso entra uma vez só. | o mesmo QR de novo → JÁ UTILIZADO, balança em recusa | zumbido de recusa |
+| 17,6–19,2 | Sua diretoria sai da porta | gente de costas chegando perto do palco | ar que sobe |
+| 19,2–21,5 | e curte a festa. | público de braços para cima, clarão quente | **impacto, a bateria abre inteira** |
+| 21,5–28,2 | Cadastre… / Você só paga… | o show escurecido; marca e botão "Link na bio" | bateria baixa; batida final |
 
-**Falta:** comprovantes de Pix verdadeiros no gancho e no bloco 2 (só do dono, com dados cobertos). Não montamos comprovante.
+**Falta:** comprovantes de Pix verdadeiros (só do dono, com dados cobertos). Não montamos comprovante.

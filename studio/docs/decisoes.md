@@ -557,3 +557,6 @@ embaixo, arquibancada de quadradinhos chamando atenção atrás, legenda): preci
   resto agrada, sincronia melhor; pediu mais som em cada movimento e gostou das telas do sistema. Prévia 3: homem de costas no vão
   com a festa acesa atrás, 28 efeitos presos à ação da tela (`audio/festa/efeitos.mjs`), dedo tocando no Pix, resultado que bate e recusa
   que balança.
+- **Festa, copy v11 (23/12):** o dono apontou que "Lista no grupo não confere o Pix" custa entender e que o gancho tinha palavras demais.
+  Aprovou: "Sua diretoria sempre perde a festa da torcida. Fica na porta, conferindo lista do grupo e comprovante." Voz: take 2 (só as
+  duas frases) emendado no take 1 (mesma altura de voz, 117 × 118 Hz; +1,7 dB). A peça passa a 28,2 s. Mandou seguir para a mesa visual.

@@ -1,4 +1,4 @@
-# Copy · Festa (2026-12-23) · v10 · APROVADA pelo dono em 23/12/2026 (v9: 9,36 na rodada 12; os dois ajustes da v10 não têm nota própria)
+# Copy · Festa (2026-12-23) · v11 · APROVADA pelo dono em 23/12/2026 (v9: 9,36 na rodada 12; v10 e v11 sem nota própria: a v11 troca as frases 1 e 2 a pedido do dono)
 
 Objeção: **"A festa a gente vende no Pix e na lista do grupo, e funciona."** Briefing em `01-briefing.md`.
 
@@ -18,8 +18,8 @@ Frase de tela = a frase inteira, numa entrada só, com **UM** destaque. `·` sep
 
 | # | Batida | O que derruba | Narração (texto exato da voz) | Frase de tela (**destaque**) | Prova no produto |
 |---|---|---|---|---|---|
-| 1 | Gancho (perda, causa e lugar) | "isso não é comigo" | Sua diretoria perde a festa da torcida conferindo comprovante na porta. | Sua diretoria **perde** a festa da torcida conferindo comprovante na porta. | (o jeito de hoje; sem produto) |
-| 2 | Objeção nomeada | "o meu jeito funciona" | Lista no grupo não confere o Pix. | Lista no grupo **não confere** o Pix. | (o jeito de hoje) |
+| 1 | Gancho (só a perda) | "isso não é comigo" | Sua diretoria sempre perde a festa da torcida. | Sua diretoria **sempre perde** a festa da torcida. | (o jeito de hoje; sem produto) |
+| 2 | O motivo (o jeito de hoje) | "o meu jeito funciona" | Fica na porta, conferindo lista do grupo e comprovante. | Fica **na porta**, conferindo lista do grupo e comprovante. | (o jeito de hoje) |
 | 3 | Prova 1: a venda | "eu já vendo no Pix" | Agora o sistema vende, confere o Pix e libera o ingresso. | Agora o **sistema** vende, confere o Pix e libera o ingresso. | A compra na página da torcida gera o Pix; o sistema confere o valor e emite o ingresso com QR (`ingressos.ts:270-276`, `webhook.ts:78-98`, `processamento.ts:87-152`, `PaginaPedido.tsx:71,335`) |
 | 4 | Prova 2: a porta | "e quem fica na porta?" / "e o ingresso repassado?" | Você escala alguém pra ler o QR na porta. Cada ingresso entra uma vez só. | Você **escala** alguém pra ler o QR na porta. · Cada ingresso entra **uma vez só**. | A diretoria convida quem fica na portaria; a pessoa só vê o leitor, no celular dela: "Liberado", depois "Já utilizado" (`PortariaEquipe.tsx:59-60`, `ingressos.ts:446,480-509`, `Portaria.tsx`) |
 | 5 | Virada (desfaz a cena do gancho) | — | Sua diretoria sai da porta e curte a festa. | Sua diretoria **sai da porta** e curte a festa. | Batidas 3 e 4: com alguém escalado na portaria, a diretoria não precisa estar lá |
@@ -30,7 +30,7 @@ Contagem por script em `contagem.txt`.
 ## Por que cada escolha
 
 - **Uma cena só, com começo e fim:** a porta. A diretoria está nela no gancho e sai dela na virada.
-- **"Não confere o Pix" → "confere o Pix":** a falha do jeito de hoje e a resposta usam as mesmas palavras, uma frase depois da outra.
+- **Gancho curto, motivo depois (pedido do dono, v11):** "Lista no grupo não confere o Pix" custava entender e o gancho tinha 11 palavras. Agora a frase 1 é só a perda e a 2 mostra a diretoria presa na porta; "conferindo" volta como "confere o Pix" na resposta.
 - **"Você escala alguém pra ler o QR na porta":** a decisão da diretoria vem no começo da frase. a porta continua com gente da torcida, escolhida pela diretoria. É o que torna a virada verdadeira.
 - **O dinheiro fica no post:** não derruba esta objeção e cortava a história entre a porta e a festa.
 - **CTA:** motivo para agir já na voz; o lugar do toque fica no botão, como na Sócio em dia.
@@ -41,7 +41,7 @@ Dinheiro na conta da torcida, capacidade e "Esgotado", ingresso no nome, cartão
 
 ## Texto do post (rascunho)
 
-> Sua diretoria perde a festa da torcida conferindo comprovante na porta.
+> Sua diretoria sempre perde a festa da torcida. Fica na porta, conferindo lista do grupo e comprovante.
 >
 > Cadastre sua torcida antes da próxima festa: link na bio.
 >
