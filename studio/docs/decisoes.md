@@ -564,3 +564,8 @@ embaixo, arquibancada de quadradinhos chamando atenção atrás, legenda): preci
   porta" visível por 0,33 s. Corrigido na rodada 2: porta refeita em camadas (o bloco preto ao lado do braço era a lixeira do clipe), travessia
   pela mesma porta na virada, luz âmbar única, frase que acende com a voz, convite de porteiro e aviso "Código Pix copiado" reais, horário da
   portaria coerente. Procuramos bateria de torcida em banco livre: só há djembê e bateria de rock; não usamos (soaria "de fora").
+- **Festa, mesa visual, rodada 2 (23/12):** 8,20, sem veto (rodada 1: 7,32). Consenso: mão no celular parecia num jardim, público se dissolvia no
+  piso na travessia, festa apagava logo depois de abrir, convite sem gesto, frase larga demais. Na rodada 3: mão no celular à noite (Coverr,
+  `texting-at-twilight`); a câmera atravessa a porta e segue dentro da festa numa tomada só, com luz constante; convite gravado em janela baixa
+  (`ALTURA_JANELA=480`) com toque em "Enviar convite"; telas sem a margem vazia (texto miúdo ~38 px); frase no corpo 78; a festa se fecha e
+  vira o quadrado amarelo do logo. Bandeira lisa em banco livre não existe: teto de "é de torcida mesmo" depende de filmagem do dono.

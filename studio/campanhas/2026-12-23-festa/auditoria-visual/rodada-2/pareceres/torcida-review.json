@@ -1,0 +1,111 @@
+{
+  "avaliador": "torcida-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Sem veto cultural: não há violência, provocação, pirotecnia, clube nem torcida real. Antes de ir ao dono: (1) dar à festa ou ao fechamento pelo menos um sinal real de torcida, sem marca; (2) tirar o jardim verde do plano da mão; (3) corrigir a travessia e a queda de luz da festa.",
+  "evidencias_usadas": [
+    "pacote.md", "sincronia.md", "qc.json",
+    "evidencias/folha-peca.jpg", "evidencias/folha-gancho.jpg", "evidencias/folha-sistema.jpg", "evidencias/folha-trocas.jpg", "evidencias/folha-trocas-2.jpg", "evidencias/folha-portaria.jpg", "evidencias/folha-virada.jpg", "evidencias/folha-fechamento.jpg", "evidencias/onda.png",
+    "evidencias/sf-0.jpg", "evidencias/sf-45.jpg", "evidencias/sf-105.jpg", "evidencias/sf-160.jpg", "evidencias/sf-230.jpg", "evidencias/sf-256.jpg", "evidencias/sf-285.jpg", "evidencias/sf-340.jpg", "evidencias/sf-375.jpg", "evidencias/sf-400.jpg", "evidencias/sf-425.jpg", "evidencias/sf-480.jpg", "evidencias/sf-540.jpg", "evidencias/sf-562.jpg", "evidencias/sf-582.jpg", "evidencias/sf-620.jpg", "evidencias/sf-700.jpg", "evidencias/sf-790.jpg",
+    "auditoria/rubrica.md", "auditoria/rubrica-visual.md", "auditoria/criterios-visual.json",
+    "02-direcao-de-arte.md", "03-copy.md", "docs/jurisprudencia-do-dono.md", "marca/marca.md", ".claude/skills/somos-direcao-reels/SKILL.md", "public/festa/LICENCAS.md",
+    "src/composicoes/festa/Festa.tsx", "scripts/compor-porta-festa.py",
+    "audio/LICENCAS.md (só busca por bateria/torcida)", "conhecimento/publico.md (só busca)", "conhecimento/verdade-do-produto.md (só busca)"
+  ],
+  "notas": {
+    "direcao_de_arte": 7.8,
+    "fidelidade_visual": 8.5,
+    "efeitos": 8.0
+  },
+  "justificativa": {
+    "direcao_de_arte": {
+      "natureza": "execucao",
+      "texto": "A porta que abre e fecha a história é uma ideia boa e própria desta peça: a diretoria do lado de fora no gancho, a mesma porta vazia na virada, a câmera entrando. A diretoria é protagonista, não problema. Mas, cobrindo texto e logo, a festa é plateia de show em casa noturna: nenhum pano, faixa, bandeira, instrumento ou roupa que diga torcida. Só a copy e o nome do evento na tela dizem isso.",
+      "por_que_nao_e_10": "Q2: a filmagem serviria a qualquer aplicativo de ingresso, o que limita a nota a 8. Além disso, o plano da mão foi filmado num jardim e quebra a unidade da porta, e o comprovante citado na fala não aparece. A falta dos comprovantes do dono pesa cerca de 0,3 ponto aqui; a falta de sinal de torcida pesa bem mais."
+    },
+    "fidelidade_visual": {
+      "natureza": "execucao",
+      "texto": "Marca correta: azul e amarelo, Archivo, logo só no fechamento, nenhum rótulo antes. Nenhum clube, escudo, uniforme ou torcida real visível nos quadros abertos. O verde forte aparece dentro das telas do produto (LIBERADO, WhatsApp). Data, horário, nome e código batem do ingresso ao leitor, e a segunda leitura mostra JÁ UTILIZADO, como o produto faz.",
+      "por_que_nao_e_10": "A fala diz 'na porta' e a imagem mostra mão no meio de folhas verde-limão, ao ar livre. O fundo das telas herda esse tom esverdeado. O e-mail 'rafael.lima@exemplo.test' denuncia dado de teste."
+    },
+    "efeitos": {
+      "natureza": "execucao",
+      "texto": "A luz tem função: âmbar é a festa, escuro frio é o lado de fora, e o clarão cai no impacto de 'curte'. Sem estrobo colorido, fogo, sinalizador ou partícula. O desfoque que entra em foco na travessia ajuda a contar a entrada.",
+      "por_que_nao_e_10": "A composição aparece em pontos visíveis: gente dissolvendo no piso na travessia, contorno duplo na silhueta, batente frio ao lado da luz quente. A cor pula no corte para a festa, e a festa clara dura só cerca de 0,6 s antes de escurecer."
+    }
+  },
+  "pontos_fortes": [
+    "A diretoria é tratada com respeito: perde a festa por trabalho, sem culpa, sem insinuação de golpe e sem imagem de bagunça.",
+    "A mesma porta no gancho e na virada, primeiro com alguém preso nela e depois livre (sf-0 e sf-540).",
+    "Nenhum estereótipo: sem capuz, tumulto, fumaça colorida, sinalizador, provocação ou cor de clube.",
+    "O sistema em uma janela só, com a mesma festa e o mesmo ingresso do Pix à recusa; 'Festa de 36 anos da Torcida' é um evento que toda diretoria reconhece.",
+    "Bateria abafada até a porta abrir: segundo o pacote e a sincronia, a ideia do som acompanha a imagem (não ouvi o áudio)."
+  ],
+  "problemas": [
+    {
+      "descricao": "A festa não tem nada de torcida. É plateia de show, com cabelo solto, braços para cima e palco: a diretoria pode ler como balada ou festival, coisa de gente de fora.",
+      "gravidade": "media",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-562, sf-582, sf-620, sf-700, sf-790; folha-virada 18,5 a 21,4 s; folha-fechamento",
+      "correcao": "Quadros 645 a 846 (fechamento, 6,7 s): trocar show-fundo.mp4 por filmagem real de tecido ou bandeira lisa azul e amarela em movimento, sem escudo nem letra, em contraluz âmbar e brilho perto de 0,42. Se houver clipe adequado, usar também mãos em surdo ou caixa, sem marca, na virada. Não desenhar bandeira em código (H8). Se o banco não tiver, pedir ao dono 10 s de celular na vertical: bandeirão ou faixa sem escudo, ou bateria só nas mãos, com autorização por escrito. Para passar de 9 neste critério, esse material é o que falta."
+    },
+    {
+      "descricao": "O plano da mão é num jardim: folhas verde-limão cruzam o quadro enquanto a frase diz 'Fica na porta'. Quebra o lugar da história e põe verde em destaque numa peça que evita essa cor.",
+      "gravidade": "media",
+      "criterio": "fidelidade_visual",
+      "evidencia": "sf-160; folha-gancho 4,0 a 6,7 s (quadros 119 a 207)",
+      "correcao": "Preferir outro clipe real de mão no celular, à noite, em parede, portão ou corredor, com luz quente ao fundo. Se mantiver este: dessaturar só os matizes de 50 a 140 graus para 10 a 15%, escurecer 60% abaixo de y 1250 fora da mão e aquecer as luzes do fundo para #FFC569. Gerar de novo o fundo-telas.jpg a partir do plano corrigido."
+    },
+    {
+      "descricao": "Na travessia, o público se dissolve no piso: braços e troncos ficam translúcidos sobre as lajotas e ninguém tem apoio no chão. Entrega a montagem justo na virada.",
+      "gravidade": "media",
+      "criterio": "efeitos",
+      "evidencia": "sf-562 (x 30 a 180 e x 760 a 920, y 1380 a 1600); sf-540 (y 1100 a 1200); folha-virada 18,4 a 19,0 s",
+      "correcao": "Em compor-porta-festa.py, modo travessia: entre os quadros 545 e 565, descer a linha do piso para fora do quadro (abaixo de y 1920 no quadro 562) e deixar o show cobrir toda a base. Antes disso, fechar a faixa de mistura 'chao' de 110 px para cerca de 30 px e pôr uma sombra escura de contato na soleira, para o público ficar atrás dela, não dentro do piso."
+    },
+    {
+      "descricao": "A recompensa apaga cedo: a festa fica clara por cerca de 0,6 s e já em 19,87 s cai para marrom-escuro, até 21,5 s. A cor também pula do bege lavado da travessia para o amarelo saturado no corte.",
+      "gravidade": "media",
+      "criterio": "efeitos",
+      "evidencia": "folha-virada 19,033 para 19,200 s e 19,700 para 19,867 s; sf-582 e sf-620",
+      "correcao": "Quadros 596 a 644: subir o ganho do clipe para 1,4 a 1,5, com rampa de 6 quadros, ou escolher trecho do mesmo clipe com luz constante. Quadros 560 a 576: levar a travessia à mesma cor do plano seguinte (mais saturação e contraste, mesmo âmbar), para o corte ser só de escala."
+    },
+    {
+      "descricao": "A sombra atrás da frase vira uma faixa oliva sobre o dourado e corta a luz do palco em linha horizontal.",
+      "gravidade": "baixa",
+      "criterio": "efeitos",
+      "evidencia": "sf-582 e sf-620, y 0 a 900",
+      "correcao": "SombraDaFrase da virada: baixar a força de 0,76 para 0,5, em modo multiply, com cor 60,28,10, e compensar com a sombra do próprio texto. Conferir que o topo fica marrom, não oliva."
+    },
+    {
+      "descricao": "A silhueta tem contorno duplo nas mangas e nos braços, com riscos soltos na manga direita; o batente à direita continua branco-azulado ao lado da luz quente.",
+      "gravidade": "baixa",
+      "criterio": "efeitos",
+      "evidencia": "sf-0 (mangas; batente em x 1010 a 1065, y 650 a 1160); sf-105 (riscos perto de x 710 a 745, y 980 e 1072)",
+      "correcao": "Reduzir o brilho de borda ('fino') de 0,55 para cerca de 0,2 e recuar a máscara 1 a 2 px; limpar os riscos da manga nos quadros 90 a 118; multiplicar o batente por âmbar (1,0 / 0,72 / 0,42) e baixar o brilho dele em 40%."
+    },
+    {
+      "descricao": "No auge da virada, o rosto mais nítido é de um homem com a mão na boca. O gesto é ambíguo, pode ser lido como fumar, e a frase 'Sua diretoria' fica em cima dele.",
+      "gravidade": "baixa",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-582 (x 690 a 1020, y 800 a 1150); folha-virada 19,2 a 19,7 s",
+      "correcao": "Quadros 576 a 594: deslocar o recorte para a esquerda, até o rosto sair do quadro, ou começar o clipe cerca de 0,7 s depois, quando ele já está de costas ou coberto. O herói passa a ser a mão erguida."
+    },
+    {
+      "descricao": "O e-mail 'rafael.lima@exemplo.test' em campo destacado parece cadastro de teste.",
+      "gravidade": "baixa",
+      "criterio": "fidelidade_visual",
+      "evidencia": "sf-375; folha-trocas 12,0 a 12,8 s",
+      "correcao": "Regravar o convite com um e-mail fictício verossímil, em domínio que o estúdio confirme não ser de terceiro, e com o foco no campo Nome."
+    }
+  ],
+  "riscos": [
+    "Rostos reconhecíveis em 18,5 a 19,8 s e no fechamento, sob 'Sua diretoria' e 'Cadastre sua torcida'. A licença registrada diz que a Coverr declara ter autorização de imagem; ainda assim, o post não pode insinuar que são diretores, torcedores ou clientes.",
+    "Sem os comprovantes do dono, a palavra 'comprovante' fica sem imagem. Não bloqueia, e não montar comprovante falso foi a decisão certa. Se chegarem, usar entre os quadros 119 e 207, com dados pessoais e banco cobertos.",
+    "Filmagem de torcida real só com autorização por escrito, sem escudo, uniforme ou cântico.",
+    "A bateria é gravação de rua com licença CC0 registrada, não de torcida. Não ouvi o áudio: vale o dono confirmar que o toque soa natural para quem é de arquibancada.",
+    "Não assisti ao vídeo: movimento, luz e transições foram inferidos dos quadros."
+  ],
+  "argumento_contra_o_proprio_veredito": "Festa de torcida também é show em salão, com palco, luz e gente de braço para cima. Exigir bandeira ou bateria pode empurrar a peça para o clichê, e a copy, a porta e o nome do evento já dizem de quem é a festa. Por esse lado, 7,8 em direção de arte seria severo. No sentido oposto, uma diretoria exigente poderia chamar a plateia de 'gente de fora' e pedir veto; não vetei porque nada ali ofende nem falseia a torcida, só falta identidade.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

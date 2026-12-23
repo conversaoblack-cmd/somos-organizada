@@ -1,0 +1,162 @@
+{
+  "avaliador": "marketing-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Não vai ao dono como 'tudo ≥ 9': nenhum dos cinco critérios desta cadeira chegou a 9. Antes, corrigir os três pontos que mais seguram a nota: a cena da mão (3,95–6,93 s) não mostra porta, lista nem comprovante; a composição da porta aparece como montagem (quadros 0–117 e 555–575); a festa escurece justo quando a voz diz 'a festa' (quadro 594 em diante).",
+  "evidencias_usadas": [
+    "auditoria-visual/rodada-2/pacote.md",
+    "auditoria-visual/rodada-2/sincronia.md",
+    "auditoria-visual/rodada-2/qc.json",
+    "evidencias/folha-peca.jpg",
+    "evidencias/folha-gancho.jpg",
+    "evidencias/folha-sistema.jpg",
+    "evidencias/folha-trocas.jpg",
+    "evidencias/folha-trocas-2.jpg",
+    "evidencias/folha-portaria.jpg",
+    "evidencias/folha-virada.jpg",
+    "evidencias/folha-fechamento.jpg",
+    "evidencias/onda.png",
+    "evidencias/sf-0, 45, 105, 160, 230, 256, 285, 340, 375, 400, 425, 480, 540, 562, 582, 620, 700, 790 (.jpg)",
+    "studio/auditoria/rubrica-visual.md",
+    "studio/auditoria/rubrica.md",
+    "studio/auditoria/criterios-visual.json",
+    "02-direcao-de-arte.md",
+    "03-copy.md",
+    "studio/docs/jurisprudencia-do-dono.md",
+    "studio/marca/marca.md",
+    "studio/.claude/skills/somos-direcao-reels/SKILL.md",
+    "studio/src/composicoes/festa/Festa.tsx",
+    "Observação: a listagem de arquivos da campanha mostrou os nomes dos pareceres de outras rodadas; nenhum foi aberto. Medidas em pixels são leitura visual dos styleframes 1080×1920, conferidas com os valores do código quando existem. Movimento foi inferido entre quadros; o vídeo não foi assistido nem ouvido."
+  ],
+  "notas": {
+    "direcao_de_arte": 8.0,
+    "composicao": 8.3,
+    "tipografia": 8.7,
+    "ritmo": 8.5,
+    "mockups": 8.4
+  },
+  "justificativa": {
+    "direcao_de_arte": {
+      "natureza": "execucao",
+      "texto": "A ideia é própria e se entende sem explicação: a festa acesa do outro lado da porta, alguém preso do lado de fora, e a mesma porta atravessada no fim. A luz âmbar única amarra gancho, virada e fechamento.",
+      "por_que_nao_e_10": "A ideia é nossa, mas a imagem ainda é de banco. Sem o texto, público de show, mão com celular e silhueta serviriam a qualquer aplicativo de ingresso, e pela âncora Q2 isso não passa de 8. A cena da mão se passa num jardim (folhas verdes em primeiro plano), sem ligação com a porta, e nenhum quadro traz sinal de torcida. A falta dos comprovantes verdadeiros pesa cerca de 0,3 a 0,5 ponto aqui."
+    },
+    "composicao": {
+      "natureza": "execucao",
+      "texto": "Um herói por quadro, frase sempre em cima e assunto embaixo, fundo escuro e quieto atrás do sistema. O quadro 0 tem foco imediato na silhueta.",
+      "por_que_nao_e_10": "No gancho, o quadro abaixo de y 1500 é um azul chapado, com as pernas sumindo e o batente direito flutuando. Na travessia, o piso aparece por cima dos corpos. O aviso 'Código Pix copiado' fica em y 1510–1660, na faixa que a interface do Reels cobre."
+    },
+    "tipografia": {
+      "natureza": "execucao",
+      "texto": "Archivo forte, corpo 88 a 92, posição constante, um destaque por frase e palavra acendendo com a voz. Muito legível depois de acesa.",
+      "por_que_nao_e_10": "No quadro 0, a promessa de dor ('sempre perde') é justamente o texto mais fraco: o amarelo a 34% vira oliva escuro, com contraste estimado em 2,5:1. 'grupo e comprovante.' vai de x 80 a 1015, fora da faixa de texto 120–960."
+    },
+    "ritmo": {
+      "natureza": "hipotese",
+      "texto": "Os cortes caem no começo das frases, cada ação da tela cai na palavra certa (vende, confere, libera) e a recusa tem tempo de leitura (cerca de 1,8 s). O fechamento ocupa 24% da peça, dentro do limite.",
+      "por_que_nao_e_10": "O convite do porteiro fica assentado só cerca de 0,6 s (12,13–12,72), pouco para entender que a diretoria escolhe alguém. O auge da festa brilha por cerca de 0,6 s (19,2–19,8) e apaga. A cena da mão dura 3 s sem nada novo na imagem.",
+      "metrica_que_confirma": "Retenção nos 3 s e taxa de pulo para o gancho; na curva de retenção, queda entre 4 e 7 s derruba a cena da mão e queda entre 12 e 14 s derruba o convite; retenção média confirma o conjunto."
+    },
+    "mockups": {
+      "natureza": "execucao",
+      "texto": "Telas reais, nítidas, sem moldura falsa, com 900 px de largura, numa janela única do Pix à recusa. LIBERADO e JÁ UTILIZADO são lidos num relance. O mesmo nome e o mesmo código do ingresso até a portaria dão prova de verdade.",
+      "por_que_nao_e_10": "Os textos de apoio ficam em torno de 32 a 37 px, abaixo dos 40 px da H3. Há cortes feios na borda (a data partida ao meio em sf-285), moldura dentro de moldura no leitor e balanço contínuo da janela sem motivo."
+    }
+  },
+  "pontos_fortes": [
+    "A porta abre e fecha a história: gancho com alguém preso e virada com a mesma porta livre. É a parte que é só desta peça.",
+    "Janela única do sistema: copiar, confirmar, ingresso, convite, leitor e resultado sem trocar de linguagem.",
+    "O QR volta e dá JÁ UTILIZADO exatamente em 'uma vez': a tela prova a frase, em vez de ilustrá-la.",
+    "Fechamento limpo, com marca, uma frase e um botão, tudo acima de y 1210, sem preço de plano.",
+    "Frase inteira visível desde o corte, em posição constante."
+  ],
+  "problemas": [
+    {
+      "descricao": "A cena que deveria mostrar 'o jeito de hoje' é uma mão com celular num jardim: tela ilegível, folhas verdes em primeiro plano, sem porta, sem festa, sem lista e sem comprovante. É o trecho mais genérico da peça e quebra a continuidade com o gancho.",
+      "gravidade": "media",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-160; folha-gancho 4,000–6,667 s",
+      "correcao": "Quadros 119–207: trocar 'mao-luzes' por tomada real de banco, sem plantas, com o celular de frente ou por cima do ombro e luz âmbar da festa ao fundo. Quando o dono enviar os comprovantes, com dados cobertos, colocar um deles real na tela do celular a partir do quadro 166 ('comprovante'). Se a tomada atual ficar, remover as folhas por recorte (escala 1,45, origem 45% 40%), dessaturar os verdes em 80% e pôr no fundo a mesma festa âmbar desfocada do gancho."
+    },
+    {
+      "descricao": "A porta se denuncia como montagem: contorno duplo na camiseta, pernas que se dissolvem no azul chapado, batente direito claro que termina solto e pequenos riscos horizontais no ombro e na manga direita.",
+      "gravidade": "media",
+      "criterio": "composicao",
+      "evidencia": "sf-0 (batente em x 1010–1080, terminando em y 1155; base chapada abaixo de y 1500); sf-105 (riscos perto de x 710, y 980 e x 735, y 1072)",
+      "correcao": "Em compor-porta-festa.py, quadros 0–117: contrair a máscara do homem em 2 px e suavizar 1,5 px; limpar os riscos da máscara; escurecer o batente em 60% e continuá-lo até o piso, ou cortá-lo com escala inicial 1,12 em vez de 1,06; levar o piso com textura e reflexo âmbar de 15 a 20% até y 1920, para as pernas e a sombra do homem encostarem no chão."
+    },
+    {
+      "descricao": "Na travessia, o piso semitransparente passa por cima dos corpos do público. A câmera parece atravessar uma sobreposição, não uma porta.",
+      "gravidade": "media",
+      "criterio": "composicao",
+      "evidencia": "sf-562 (y 1350–1900); folha-virada 18,533–19,033 s",
+      "correcao": "Quadros 550–575: tirar o piso da frente do público, com máscara dura na soleira, e fazê-lo sair por baixo do quadro até o 566, com escala maior que a do fundo (piso 1,0→2,4; festa 1,0→1,5). Do 566 ao 575 deve restar só a festa, já nítida."
+    },
+    {
+      "descricao": "A recompensa apaga cedo: a festa estoura no dourado entre 19,2 e 19,7 s e cai para marrom-escuro em 19,87 s, quando a voz diz 'festa'. O momento de desejo da peça termina mais escuro que o gancho.",
+      "gravidade": "media",
+      "criterio": "ritmo",
+      "evidencia": "sf-582 comparado com sf-620; folha-virada 19,700–21,367 s",
+      "correcao": "Quadros 576–644: escolher um trecho de 'bracos-pra-cima' em que o refletor continue aceso, ou compensar a exposição: altas luzes −15% no 576–592 e brilho subindo de 1,0 para 1,45 entre 592 e 600, mantido até 636. Só escurecer nos 8 quadros finais, para entregar ao fechamento."
+    },
+    {
+      "descricao": "No quadro 0, 'sempre perde' aparece em oliva escuro. Quem vê no mudo, ou só a primeira imagem, lê 'Sua diretoria' e perde a dor.",
+      "gravidade": "media",
+      "criterio": "tipografia",
+      "evidencia": "sf-0; folha-gancho 0,000–0,800 s ('sempre' só acende no quadro 27)",
+      "correcao": "Na primeira frase, subir a opacidade de repouso de 0,34 para 0,60 (Frase: parâmetro 'repouso', cálculo repouso + (1 − repouso) × progresso). Nas demais, usar 0,45. Escolher como capa do Reels o quadro 75, com a frase toda acesa."
+    },
+    {
+      "descricao": "O convite 'Convidar porteiro', única prova de que a diretoria escolhe quem fica na porta, fica parado só cerca de 0,6 s e traz um parágrafo de três linhas pequeno demais.",
+      "gravidade": "media",
+      "criterio": "ritmo",
+      "evidencia": "folha-trocas 12,133–12,733 s; sf-375",
+      "correcao": "Mover T.leitor de 12,72 para 12,95 s (quadro 389, pouco antes de 'ler') e os sons juntos: 'pagina' de 12,68 para 12,91 e 'varre' de 12,93 para 13,16. São mais 7 quadros de leitura. No mesmo trecho, aproximar a página do convite para 1,12 com origem no título."
+    },
+    {
+      "descricao": "O aviso real 'Código Pix copiado' cai na faixa inferior que o Instagram cobre com perfil e legenda. A confirmação do toque pode não ser vista.",
+      "gravidade": "media",
+      "criterio": "composicao",
+      "evidencia": "sf-256 (aviso em y 1510–1660; os 20% finais, abaixo de y 1536, ficam sempre cobertos segundo a skill)",
+      "correcao": "Quadros 208–264: reduzir a altura da janela na fase do Pix de 1030 para 840 px (base em y 1490). O aviso, preso à base, sobe para cerca de y 1313–1466. Voltar à altura atual na troca para 'Pagamento confirmado!'."
+    },
+    {
+      "descricao": "Textos de apoio das telas abaixo dos 40 px pedidos pela H3 e cortes no meio da linha.",
+      "gravidade": "baixa",
+      "criterio": "mockups",
+      "evidencia": "sf-230 ('Aguardando pagamento', cerca de 33 px); sf-375 (parágrafo, cerca de 33 px); sf-285 (data cortada ao meio em y 1680)",
+      "correcao": "Em 'Pagamento confirmado!' (quadros 265–299), reduzir a janela em 60 px para terminar logo abaixo de 'Festa de 36 anos da Torcida', sem partir a data. No Pix e no convite, aproximar o conteúdo dentro da janela em 1,12 e aceitar que só os textos principais passem de 40 px. Para todos passarem, seria preciso regravar em tela mais estreita (cerca de 320 px)."
+    },
+    {
+      "descricao": "O leitor aparece como cartão dentro de cartão, e a janela balança o tempo todo em perspectiva sem ação que justifique.",
+      "gravidade": "baixa",
+      "criterio": "mockups",
+      "evidencia": "sf-400 (borda externa e borda interna do leitor); Festa.tsx, gira = 2,2 × sen(f/34) e rotateX 0,9 × sen(f/27)",
+      "correcao": "No leitor, ampliar 1,09 para a câmera ocupar a janela inteira (as bordas internas saem do quadro). Trocar o balanço por um movimento único: rotateY de −2,2° a 0° entre os quadros 208 e 354, e 0° parado na portaria."
+    },
+    {
+      "descricao": "A linha 'grupo e comprovante.' passa da faixa de texto e encosta nas laterais.",
+      "gravidade": "baixa",
+      "criterio": "tipografia",
+      "evidencia": "sf-105 e sf-160 (x 80–1015; faixa da skill: 120–960)",
+      "correcao": "Quadros 93–207: quebrar em 'Fica na porta, / conferindo lista / do grupo e / comprovante.' no mesmo corpo 88, ou manter três linhas com corpo 78. Preferir a segunda opção se a quarta linha encostar na porta."
+    },
+    {
+      "descricao": "O e-mail do convite termina em '.test' e denuncia ambiente de teste a quem pausar.",
+      "gravidade": "cosmetica",
+      "criterio": "mockups",
+      "evidencia": "sf-375 ('rafael.lima@exemplo.test')",
+      "correcao": "Na próxima captura, digitar 'rafael.lima@exemplo.com.br'. Não retocar o print."
+    }
+  ],
+  "riscos": [
+    "Sem os comprovantes verdadeiros a peça funciona, mas a dor fica dita e não mostrada. Eles melhorariam sobretudo a cena da mão; sozinhos não levam a direção de arte a 9.",
+    "Para passar com folga de 'poderia ser de outra marca?', seria preciso material que o banco livre não tem: 5 a 10 s de festa real de torcida (bateria, bandeira sem nome de clube, gente de costas), cedidos e autorizados pelo dono.",
+    "R$ 88,00 é o preço do ingresso fictício, não do plano: não fere a regra de não mostrar preço. Quem assiste rápido pode ler como custo do sistema; a frase 'Agora o sistema vende' ajuda a desfazer.",
+    "A data '23 de dez.' no ingresso envelhece a peça se ela for publicada bem depois ou reaproveitada.",
+    "O verde de LIBERADO ocupa boa parte do quadro por mais de 1 s. É tela real do produto e está permitido, mas parte do público associa verde a rival.",
+    "A nota de ritmo é hipótese: foi dada por quadros e tempos, sem assistir nem ouvir."
+  ],
+  "argumento_contra_o_proprio_veredito": "A favor de nota maior: o dono já aprovou filmagem de banco, a ideia da porta é clara, as telas são reais e, num celular, quase ninguém notará contorno de máscara ou piso translúcido. A favor de nota menor: no trecho em que o público decide ficar (3 a 7 s), a peça mostra uma mão num jardim, e isso pode ser lido como o 'vídeo genérico de banco com interface por cima' que a pergunta do portão quer barrar.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

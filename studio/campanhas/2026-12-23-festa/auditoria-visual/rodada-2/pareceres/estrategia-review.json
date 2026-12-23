@@ -1,0 +1,128 @@
+{
+  "avaliador": "estrategia-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Antes de ir ao dono: (1) um sinal visual de torcida na festa ou uma assinatura própria da marca que nasça da porta; (2) o plano da mão no celular deixar de parecer jardim e passar a pertencer à porta; (3) texto dentro da zona segura e limpeza do recorte e do primeiro plano na virada.",
+  "evidencias_usadas": [
+    "auditoria-visual/rodada-2/pacote.md",
+    "auditoria-visual/rodada-2/sincronia.md",
+    "auditoria-visual/rodada-2/qc.json",
+    "evidencias/sf-0, 45, 105, 160, 230, 256, 285, 340, 375, 400, 425, 480, 540, 562, 582, 620, 700, 790 (.jpg)",
+    "evidencias/folha-peca.jpg",
+    "evidencias/folha-gancho.jpg",
+    "evidencias/folha-sistema.jpg",
+    "evidencias/folha-trocas.jpg",
+    "evidencias/folha-trocas-2.jpg",
+    "evidencias/folha-portaria.jpg",
+    "evidencias/folha-virada.jpg",
+    "evidencias/folha-fechamento.jpg",
+    "evidencias/onda.png",
+    "studio/auditoria/criterios-visual.json",
+    "studio/auditoria/rubrica-visual.md",
+    "studio/auditoria/rubrica.md",
+    "01-briefing.md",
+    "02-direcao-de-arte.md",
+    "03-copy.md",
+    "studio/docs/jurisprudencia-do-dono.md",
+    "studio/marca/marca.md",
+    "studio/.claude/skills/somos-direcao-reels/SKILL.md",
+    "studio/src/composicoes/festa/Festa.tsx",
+    "studio/scripts/compor-porta-festa.py",
+    "studio/public/festa/LICENCAS.md",
+    "studio/src/formatos.json"
+  ],
+  "notas": {
+    "direcao_de_arte": 8.0,
+    "composicao": 8.5
+  },
+  "justificativa": {
+    "direcao_de_arte": {
+      "natureza": "execucao",
+      "texto": "Há uma imagem-conceito de verdade: a festa acesa do outro lado da porta, o homem preso no contraluz e, na virada, a mesma porta vazia que a câmera atravessa. Isso conta a perda e a recompensa sem explicação e tira a peça do 'banco com interface por cima' no começo e na virada. Mas a pergunta do portão (Q2) ainda pesa: com o logo coberto e o texto fora, a festa é um show qualquer, a mão é um clipe de celular ao ar livre e o miolo de 10,7 s é uma janela escura sobre desfoque. Serviria a um app de ingressos de balada. Pela rubrica, não passa de 8.",
+      "por_que_nao_e_10": "Nenhum quadro de filmagem diz 'torcida'; o plano 2 (118 a 207) sai do mundo da porta; a marca chega no fecho só por aparecimento, sem assinatura própria.",
+      "metrica_que_confirma": "Retenção nos 3 s (meta do briefing: 60%) testa o gancho da porta. Toques na bio (meta: 1% do alcance) e cadastros em 7 dias dizem se quem decide se reconheceu; alcance alto com poucos cadastros indica que a festa genérica atraiu o público errado."
+    },
+    "composicao": {
+      "natureza": "execucao",
+      "texto": "Um herói por quadro em quase toda a peça, frase sempre em y 290, produto com cerca de 900 px de largura e fundo quieto. LIBERADO e JÁ UTILIZADO se leem num relance, e o botão 'Link na bio' cabe na zona segura (x 298 a 782, y 1080 a 1209). Desconta: linhas de texto fora da lateral segura, braço claro disputando o quadro do clímax e fecho com texto por cima de rostos e mãos.",
+      "por_que_nao_e_10": "'grupo e comprovante.' vai de x 80 a 1016 (limite 120 a 960); no quadro 582 a área mais clara é um braço desfocado; no fecho, as palavras ainda apagadas somem sobre o público.",
+      "metrica_que_confirma": "Retenção entre 19 e 24 s (virada para o fecho) e toques na bio."
+    }
+  },
+  "pontos_fortes": [
+    "A mesma porta abre e resolve a história: homem preso no quadro 0, vão livre no 540, câmera atravessando até o 575.",
+    "O quadro 0 funciona parado e no mudo: silhueta forte, luz quente atrás e a frase inteira já visível.",
+    "O sistema numa janela única, do Pix à recusa, com o mesmo nome e o mesmo código (EWGR-8FPX) do ingresso à portaria: a prova é seguível.",
+    "LIBERADO (425) e JÁ UTILIZADO (480) são os quadros mais legíveis da peça e derrubam a objeção da lista.",
+    "Fecho com um passo só: marca, uma frase e 'Link na bio', que fica cerca de 4 s na tela."
+  ],
+  "problemas": [
+    {
+      "descricao": "A festa não tem nenhum sinal de torcida: é público de show, sem bandeira, faixa, camisa igual ou bateria. É o que mais segura a peça no 'poderia ser de outra marca' e pode atrair quem gosta de festa, não quem dirige torcida.",
+      "gravidade": "media",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-582, sf-620, folha-virada 19,2 a 21,4 s",
+      "correcao": "Melhor saída: pedir ao dono 2 ou 3 trechos verticais de 4 s de festa real de torcida (bandeira, bateria, gente de costas), com autorização de uso e sem escudo de clube real, e trocar `bracos-pra-cima.mp4` nos quadros 576 a 645, mantendo a luz âmbar. Sem isso, procurar em banco livre bandeira lisa balançando em contraluz e usá-la nesses mesmos quadros. Não desenhar bandeira (H8)."
+    },
+    {
+      "descricao": "O plano da mão no celular sai do mundo da peça: folhas verdes nítidas embaixo e luz fria leem como jardim, enquanto a frase diz 'Fica na porta'. A tela do aparelho não mostra lista nem comprovante, então a dor central só existe no texto.",
+      "gravidade": "media",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-160; folha-gancho 4,0 a 6,7 s",
+      "correcao": "Quadros 118 a 207: tirar o verde na preparação do clipe (ffmpeg `huesaturation=colors=g+y:saturation=-0.9`), escurecer a base com degradê de rgba(7,10,18,0) em y 1200 a rgba(7,10,18,0.9) em y 1600 e pôr uma luz âmbar da festa vinda da direita (radial #FFC569, opacidade 0,22, centro x 1000 y 700, raio 600 px, modo screen). Refazer `fundo-telas.jpg` a partir do clipe corrigido. Quando o dono enviar os comprovantes, inserir um plano de 1,3 s em 'comprovante' (quadros 166 a 207), com os dados cobertos."
+    },
+    {
+      "descricao": "A marca chega ao fecho só por aparecimento de opacidade. A ideia mais própria da peça, a porta de luz, não vira assinatura e se perde nos últimos 6,7 s.",
+      "gravidade": "media",
+      "criterio": "direcao_de_arte",
+      "evidencia": "folha-fechamento 21,3 a 21,9 s; Festa.tsx, `Fecho` (opacidade do logo nos quadros 2 a 14)",
+      "correcao": "Quadros 645 a 659: um retângulo de luz #FFCC00 com a proporção do vão da porta encolhe do centro do quadro até o quadrado amarelo de cima do logo (x 228 a 269, y 291 a 332), em 12 quadros com a curva FIRME; os outros três quadrados e o nome entram do 655 ao 661."
+    },
+    {
+      "descricao": "Linhas longas da frase passam da lateral segura do Reels (x 120 a 960).",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-105 e sf-160: 'grupo e comprovante.' de x 80 a 1016; sf-230: 'vende, confere o Pix' de x 107 a 973",
+      "correcao": "Baixar `corpo` de 88 para 78 em todas as frases antes do fecho (a linha mais longa passa a cerca de 830 px, x 125 a 955), mantendo y 290 e o mesmo corpo em todas."
+    },
+    {
+      "descricao": "No clímax, um braço desfocado e estourado ocupa o canto inferior direito e é a área mais clara do quadro; o olho vai para ele, não para as mãos erguidas.",
+      "gravidade": "media",
+      "criterio": "composicao",
+      "evidencia": "sf-582 (x 700 a 1080, y 1040 a 1920); folha-virada 19,2 a 19,9 s",
+      "correcao": "Quadros 576 a 600: em `Festao`, sobre o vídeo, `radial-gradient(60% 45% at 95% 78%, rgba(26,12,5,0.65), rgba(26,12,5,0))`, sumindo até o quadro 606, quando a luz do clipe já baixou."
+    },
+    {
+      "descricao": "No fecho, a última linha cai sobre cabeças e mãos, e as palavras ainda apagadas perdem contraste; um rosto claro à direita puxa o olho durante o chamado.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-700 ('próxima festa.' em y 870 a 950; rosto em x 960 a 1080, y 1220 a 1400); sf-790 ('estiver no ar.' sobre mão e rosto)",
+      "correcao": "Em `Fecho`: `luz` de 0.42 para 0.28 e um véu próprio de rgba(7,10,18,0.55) de y 0 a 1000, sumindo até y 1300, no lugar da `SombraDaFrase` que acaba em 48% da altura."
+    },
+    {
+      "descricao": "O recorte do homem mostra contorno duplo e duas farpas na manga direita, e na travessia a moça do canto direito fica translúcida, dissolvida no piso. De perto, denuncia a montagem.",
+      "gravidade": "baixa",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-105 (farpas perto de x 712, y 980 e x 740, y 1072); sf-0 (fio em volta de ombros e braços); sf-562 (x 780 a 1080, y 1300 a 1580)",
+      "correcao": "Em `compor-porta-festa.py`: em `monta`, baixar o ganho do fio de luz de 2.2 para 1.0; em `mascara_homem`, aplicar abertura (MinFilter 5 e depois MaxFilter 5) na caixa da manga direita antes do `borra`. Na travessia, estreitar a faixa em que a festa some no piso (`chao`) de HOR-70/HOR+40 para HOR-15/HOR+15 e conferir os quadros 555 a 570."
+    },
+    {
+      "descricao": "No começo da virada o alto do quadro é marrom e a base é azul-marinho: dois pretos no mesmo plano, e a porta não parece a mesma do gancho.",
+      "gravidade": "cosmetica",
+      "criterio": "composicao",
+      "evidencia": "sf-540 comparado com sf-0",
+      "correcao": "Animar a cor da `SombraDaFrase` de 7,10,18 no quadro 529 para 26,12,5 no quadro 566, junto com a travessia."
+    }
+  ],
+  "riscos": [
+    "Comprovantes verdadeiros ainda não enviados: peso médio. A peça se entende sem eles, mas a objeção ('vendo no Pix e na lista') fica sem prova visual. Só com eles, pela minha leitura, a direção de arte ainda não chega a 9, porque falta o sinal de torcida.",
+    "Direção de arte ≥ 9 dificilmente sai só com o banco usado hoje. O que mais ajudaria é filmagem de torcida cedida pelo dono, que também serviria às próximas peças da série.",
+    "O e-mail 'rafael.lima@exemplo.test' fica legível por cerca de 0,6 s (sf-375) e entrega dado de teste. Fora da minha competência de nota; convém regravar com endereço verossímil e autorizado.",
+    "Público de show genérico pode render alcance entre torcedores comuns, que não cadastram torcida. Acompanhar cadastros, não só visualizações.",
+    "Fora da peça, o caminho até a receita ainda passa por vídeo de verificação, aprovação e conta na Pagar.me: quem cadastrar em cima da festa pode não publicar a tempo. O texto do post já avisa; manter.",
+    "Manter no Reels orgânico; nada aqui autoriza verba paga.",
+    "Movimento e som foram inferidos por quadros, onda e tabela de sincronia; não assisti ao vídeo."
+  ],
+  "contra_o_proprio_veredito": "O argumento mais forte contra a condição: a porta já é uma ideia própria, o produto está claro e o canal é orgânico, então publicar agora e medir ensinaria mais do que outra rodada atrás de filmagem de torcida que pode não chegar. No sentido contrário, quem aplica Q2 ao pé da letra poderia vetar, porque nenhum quadro de filmagem pertence só a uma torcida.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

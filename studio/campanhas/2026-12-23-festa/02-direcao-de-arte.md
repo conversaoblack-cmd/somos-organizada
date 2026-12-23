@@ -93,3 +93,7 @@ O dono escolheu "Usar banco de vídeos", aprovou a direção na prévia 1 e pedi
 
 **Depois da rodada 1 da mesa (23/12):** frase sempre em y 290, corpo 88, inteira na tela e acendendo com a voz; festa com uma luz só (âmbar);
 sistema numa janela única, do Pix à recusa; festa da demonstração marcada para o dia da gravação (19:00) e portaria lida às 18:03.
+
+**Depois da rodada 2 (23/12):** a virada é uma tomada só (17,6–21,5 s), da porta para dentro da festa; o convite termina com o toque em
+"Enviar convite" (12,5 s) e LIBERADO cai em "porta" (13,95 s); frase no corpo 78, palavras à espera da voz a 45% (62% no gancho); no
+fecho, a festa encolhe e vira o quadrado amarelo da marca. A mão no celular é outra, à noite, com luz âmbar.

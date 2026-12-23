@@ -1,5 +1,5 @@
 {
- "_comentario": "Festa: 'Você escala alguém' = a diretoria convida o porteiro na página Portaria do painel (janela real). Só preenche; o envio não é gravado.",
+ "_comentario": "Festa: 'Você escala alguém' = a diretoria convida o porteiro na página Portaria do painel. Só preenche; o envio não é gravado. Rodar com ALTURA_JANELA=480: o rodapé do modal é fixo e o botão Enviar convite cabe junto do formulário.",
  "base": "http://127.0.0.1:4173",
  "conta": "diretoria@brasil.test",
  "entrarEm": "/brasil/admin",
@@ -60,7 +60,7 @@
   {
    "acao": "digitar",
    "rotulo": "E-mail",
-   "texto": "rafael.lima@exemplo.test"
+   "texto": "rafael@example.com"
   },
   {
    "acao": "pausa",

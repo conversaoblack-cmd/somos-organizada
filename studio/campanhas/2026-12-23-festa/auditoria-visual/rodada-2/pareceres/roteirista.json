@@ -1,0 +1,136 @@
+{
+  "avaliador": "roteirista",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Corrigir antes de ir ao dono: (1) a palavra do gancho legível no quadro 0; (2) o convite do porteiro com tempo e ação; (3) a festa da virada limpa (fusão com o piso e abertura do plano). Nenhum dos meus quatro critérios chega a 9 nesta versão.",
+  "evidencias_usadas": [
+    "auditoria-visual/rodada-2/pacote.md",
+    "auditoria/rubrica-visual.md",
+    "auditoria/rubrica.md",
+    "auditoria/criterios-visual.json",
+    "02-direcao-de-arte.md (v3)",
+    "03-copy.md",
+    "docs/jurisprudencia-do-dono.md",
+    "marca/marca.md",
+    ".claude/skills/somos-direcao-reels/SKILL.md",
+    "evidencias/sf-0, 45, 105, 160, 230, 256, 285, 340, 375, 400, 425, 480, 540, 562, 582, 620, 700, 790 (.jpg)",
+    "evidencias/folha-peca.jpg",
+    "evidencias/folha-gancho.jpg",
+    "evidencias/folha-sistema.jpg",
+    "evidencias/folha-trocas.jpg",
+    "evidencias/folha-trocas-2.jpg",
+    "evidencias/folha-portaria.jpg",
+    "evidencias/folha-virada.jpg",
+    "evidencias/folha-fechamento.jpg",
+    "evidencias/onda.png",
+    "sincronia.md",
+    "qc.json",
+    "src/composicoes/festa/Festa.tsx (tempos, opacidade e medidas)",
+    "public/festa/telas/convite.png (o que fica fora do recorte)",
+    "QUEBRA DE INDEPENDÊNCIA, sem intenção: uma busca por nome de clipe devolveu trechos de 'correcao' de pareceres da RODADA 1 (várias cadeiras) e uma linha de docs/decisoes.md. Não abri os arquivos e não vi nenhum parecer nem nota da rodada 2. As notas e os problemas daqui saíram das imagens desta rodada."
+  ],
+  "notas": {"composicao": 8.3, "tipografia": 8.5, "ritmo": 8.3, "animacao": 8.2},
+  "justificativa": {
+    "composicao": {
+      "natureza": "execucao",
+      "texto": "Um herói por quadro em quase toda a peça: homem centrado no vão claro, mão com celular, uma janela só do Pix à recusa. A frase fica sempre em y 290, nunca em cima do que se lê na tela. LIBERADO e JÁ UTILIZADO caem perto de y 1050, dentro da zona segura.",
+      "por_que_nao_e_10": "No q 562 a multidão se dissolve sobre o piso, com uma linha de chão cortando os corpos. No q 582 o centro de atenção da recompensa é um homem com a mão no nariz ou na boca e um braço estourado. O mato ao lado do celular (q 119-207) tira a cena da porta. O aviso de Pix copiado cai em y 1510-1660, área que o Reels cobre."
+    },
+    "tipografia": {
+      "natureza": "execucao",
+      "texto": "Archivo pesada, corpo 88, posição constante, um destaque amarelo por frase, frase inteira desde o corte e palavra acendendo com a voz. Cheia, lê-se muito bem no celular.",
+      "por_que_nao_e_10": "Apagadas em 0,34, as palavras do gancho ficam com contraste calculado de cerca de 2,3:1 (amarelo sobre o fundo da marca): no quadro 0 só se lê bem 'Sua diretoria'. A linha 'grupo e comprovante.' vai de x 80 a 1015, fora da zona de texto (120-960). No fecho, 'próxima festa.' apagada passa sobre rostos."
+    },
+    "ritmo": {
+      "natureza": "hipotese",
+      "texto": "Gancho num plano só de 3,95 s, produto em cadeia sem corte, respiro antes da virada e abertura no impacto de 19,2 s. A recusa fica 1,85 s na tela e a última frase descansa cerca de 1 s depois de dita. A voz fica em 2,4 palavras/s na peça inteira.",
+      "por_que_nao_e_10": "O trecho 11,8-14,76 s empilha convite, leitor e LIBERADO com uma frase de 9 palavras em 2,96 s (orçamento de leitura: 3,2 s). O convite fica parado só cerca de 0,6 s. O aviso de Pix copiado dura 0,56 s. A festa, que é a recompensa, escurece cerca de 0,7 s depois de abrir.",
+      "metrica_que_confirma": "Retenção nos 3 s e taxa de pulo (gancho); curva de retenção entre 11,8 e 14,8 s (densidade) e entre 19,2 e 21,5 s (recompensa)."
+    },
+    "animacao": {
+      "natureza": "execucao",
+      "texto": "As ações contam a história: toque, aviso, confirmação, rolagem até o ingresso, QR na mira, LIBERADO, o mesmo QR de volta e a recusa que balança. Cada mudança cai na palavra certa (confere 8,83; uma 15,78).",
+      "por_que_nao_e_10": "O convite entra já preenchido e sai sem nenhum gesto: 'Você escala' é a única ação da diretoria e é a única que não se vê. Na travessia, a fusão entre multidão e piso denuncia a montagem. Movimento inferido a partir dos quadros; não assisti ao vídeo."
+    }
+  },
+  "pontos_fortes": [
+    "A mesma porta abre e fecha a história: com o homem preso no q 0, sem ninguém no q 540. A virada se entende no mudo.",
+    "LIBERADO seguido de JÁ UTILIZADO, com o mesmo nome e o mesmo código, prova 'uma vez só' sem explicação.",
+    "Uma janela única do Pix à recusa: o olho não precisa se reencontrar a cada passo.",
+    "A frase inteira desde o corte resolve a leitura no mudo e mantém o sincronismo com a voz.",
+    "Fechamento com três elementos em ordem clara; o botão fica 4,2 s na tela."
+  ],
+  "problemas": [
+    {
+      "descricao": "A palavra que faz o gancho, 'sempre perde', nasce quase apagada (verde-oliva sobre preto) e só acende em 0,94 s e 1,30 s. Quem rola no mudo lê 'Sua diretoria' e nada mais no primeiro segundo.",
+      "gravidade": "media",
+      "criterio": "tipografia",
+      "evidencia": "sf-0; folha-gancho 0,000 a 0,800 s; Festa.tsx linha 55 (opacidade 0,34)",
+      "correcao": "Na Frase, trocar a opacidade de base de 0,34 para 0,60 (0.60 + 0.40 * progresso): o amarelo apagado passa a cerca de 5:1 sobre o fundo. Só na frase 1, deixar 'sempre perde' em 1,0 desde o quadro 0 e acender apenas o resto com a voz."
+    },
+    {
+      "descricao": "O convite do porteiro passa rápido demais e sem ação. A folha assenta em 12,13 s e já é empurrada em 12,72 s. É a prova de 'Você escala alguém' e nenhum dedo toca em nada.",
+      "gravidade": "media",
+      "criterio": "ritmo",
+      "evidencia": "folha-trocas 11,933 a 12,833 s; sf-375",
+      "correcao": "Subir a folha em 11,45 s (q 343-353), separada do T.escala que troca a frase; o ingresso já está parado desde 10,47 s. O convite passa a ter cerca de 1 s assentado. Mover o som pagina3 junto, para 11,40 s."
+    },
+    {
+      "descricao": "O gesto de escalar não aparece: o formulário surge preenchido e o botão 'Enviar convite' fica fora do recorte.",
+      "gravidade": "media",
+      "criterio": "animacao",
+      "evidencia": "sf-375; telas/convite.png (botão em y 2170-2300 do print)",
+      "correcao": "Regravar o convite com a janela do navegador mais baixa (cerca de 390 x 620), para o rodapé, que parece fixo, ficar logo abaixo de Nome e E-mail. Toque em 'Enviar convite' no q 376 (12,53 s), com o mesmo anel e som do Pix, e o leitor empurra em 12,72 s. Não rolar o print atual: a caixa entre o formulário e o botão traz a palavra 'sócios', vetada pelo dono nesta peça."
+    },
+    {
+      "descricao": "Na travessia, a multidão nítida se dissolve sobre o piso: a linha do chão corta os corpos e o rosto da direita fica nítido em cima e borrado embaixo. Parece erro de montagem no momento mais importante.",
+      "gravidade": "media",
+      "criterio": "composicao",
+      "evidencia": "sf-562 (y 1380 a 1560); folha-virada 18,533 a 19,033 s",
+      "correcao": "Em compor-porta-festa.py, na travessia: apagar a camada do piso de 100% a 0% entre q 548 e q 560, antes de a festa ficar nítida, e manter a festa com desfoque mínimo de sigma 3 até o q 566. Do q 566 ao 575, desfoque de movimento radial, para o corte do q 576 cair em movimento."
+    },
+    {
+      "descricao": "A festa abre no pior quadro do clipe: homem com a mão no nariz ou na boca no ponto mais claro e braço estourado ocupando a direita. Cerca de 0,7 s depois a imagem cai para marrom escuro, e a recompensa fica mais apagada que o gancho.",
+      "gravidade": "media",
+      "criterio": "composicao",
+      "evidencia": "sf-582, sf-620; folha-virada 19,200 a 19,700 s e 20,033 a 21,367 s",
+      "correcao": "Em Festao, trimBefore={20} no clipe bracos-pra-cima, para abrir nas mãos erguidas (o quadro que hoje está em 19,87 s). Criar o clarão na composição: brightness de 1,5 no q 576 a 1,2 no q 588, e manter 1,2 até o q 645. Conferir antes se o arquivo tem 89 quadros; se não tiver, refazer o corte da fonte 0,67 s mais adiante."
+    },
+    {
+      "descricao": "O plano do celular não mostra lista nem comprovante, e as folhas de mato verde-amarelas põem a cena num jardim, não na porta da festa. No mudo, só o texto conta o problema.",
+      "gravidade": "media",
+      "criterio": "composicao",
+      "evidencia": "sf-160; folha-gancho 4,000 a 6,667 s",
+      "correcao": "Já: escurecer e dessaturar o verde do clipe (matiz 50 a 100 graus: saturação -80%, luminância -50%) e somar luz âmbar da festa (#FFC569 a cerca de 15%) vinda de trás. Para chegar a 9: comprovante e lista verdadeiros do dono, com dados cobertos, na tela de um celular visto de frente. Sem esse material o teto do trecho é cerca de 8,5."
+    },
+    {
+      "descricao": "'grupo e comprovante.' ocupa de x 80 a 1015: passa da zona de texto do estúdio (120-960) e fica torta em relação às outras frases.",
+      "gravidade": "baixa",
+      "criterio": "tipografia",
+      "evidencia": "sf-105 e sf-160",
+      "correcao": "Só na frase 2 (q 93-207), corpo={80}: a linha cai para cerca de 850 px, de x 115 a 965. Manter y 290 e as três linhas."
+    },
+    {
+      "descricao": "O aviso 'Código Pix copiado' fica 0,56 s na tela, com 9 palavras, e em y 1510-1660, onde a interface do Reels cobre.",
+      "gravidade": "baixa",
+      "criterio": "ritmo",
+      "evidencia": "sf-256; folha-sistema 8,400 a 8,800 s; sincronia.md (encaixe 8,27, entra 8,83)",
+      "correcao": "Adiantar o toque de 8,14 para 7,73 s (na palavra 'sistema') e o som junto: o aviso ganha cerca de 1 s. Na fase do Pix, baixar a altura da janela de 1030 para 860 px, para o aviso subir a cerca de y 1335-1485."
+    },
+    {
+      "descricao": "No fecho, 'próxima festa.' apagada passa sobre rostos e braços que clareiam em 22,8 s.",
+      "gravidade": "baixa",
+      "criterio": "tipografia",
+      "evidencia": "sf-700; folha-fechamento 22,833 a 23,433 s",
+      "correcao": "Filme show-fundo com luz de 0,42 para 0,30, além da opacidade de base em 0,60 da primeira correção."
+    }
+  ],
+  "riscos": [
+    "Comprovantes verdadeiros ausentes: pesam no plano 3,95-6,93 s (composição e ritmo, cerca de meio ponto) e são o único item que o estúdio não resolve sozinho. Certo não ter montado um falso.",
+    "Copy, fora de julgamento: 'Você escala alguém pra ler o QR na porta' é dita em cerca de 2,4 s (3,7 palavras/s no trecho), a fala mais corrida da peça, justo sobre três telas. Adiantar o convite alivia sem mexer na voz.",
+    "O homem do gancho está de braços caídos, sem conferir nada; no mudo pode parecer alguém apenas olhando a festa. A frase 2 corrige, mas só em 3,1 s.",
+    "Portão: a porta que abre e fecha a história é linguagem própria; o plano do celular no mato e a plateia de show ainda poderiam ser de outra marca."
+  ],
+  "argumento_contra_o_proprio_veredito": "Pela regra da minha ficha, texto que some antes do orçamento de leitura é motivo de veto, e a frase 4 fica 2,96 s contra 3,2 s. Não vetei porque faltam só 0,24 s, a frase aparece inteira desde o corte e a voz a diz. No sentido oposto: quem assiste com som, em movimento, talvez não perceba nem a fusão do piso nem o convite curto, e a peça já funcionaria como está.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

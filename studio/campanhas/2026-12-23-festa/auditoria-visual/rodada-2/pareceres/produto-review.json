@@ -1,0 +1,111 @@
+{
+  "avaliador": "produto-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Antes de ir ao dono: (1) o QR passa por BAIXO da mira e do botão Câmera do leitor; (2) o convite mostra o botão real \"Enviar convite\" sendo tocado; (3) texto do app maior na janela.",
+  "evidencias_usadas": [
+    "auditoria-visual/rodada-2/pacote.md",
+    "sincronia.md",
+    "qc.json",
+    "evidencias/sf-0, 160, 230, 256, 285, 340, 375, 400, 425, 480, 540, 562, 582, 790 .jpg",
+    "evidencias/folha-peca.jpg",
+    "evidencias/folha-gancho.jpg",
+    "evidencias/folha-sistema.jpg",
+    "evidencias/folha-trocas.jpg",
+    "evidencias/folha-trocas-2.jpg",
+    "evidencias/folha-portaria.jpg",
+    "evidencias/folha-virada.jpg",
+    "evidencias/folha-fechamento.jpg",
+    "studio/auditoria/rubrica-visual.md, rubrica.md, criterios-visual.json",
+    "02-direcao-de-arte.md, 03-copy.md, docs/jurisprudencia-do-dono.md, conhecimento/verdade-do-produto.md",
+    "studio/src/composicoes/festa/Festa.tsx",
+    "studio/public/festa/LICENCAS.md",
+    "studio/public/festa/telas/convite, leitor-1, leitor-2, pix-copiado, pix-confirmado, liberado, ja-utilizado .png",
+    "captura/festa-compra, festa-convite, festa-portaria, festa-portaria-2 .json",
+    "web/src/modulos/portaria/Leitor.tsx e Portaria.tsx (para conferir camadas e estados do leitor)",
+    "web/src/ui/sobreposicao.tsx, web/src/ui/toast.tsx, busca em web/src/modulos/admin (rodapé do modal, aviso e botão do convite)"
+  ],
+  "notas": {
+    "mockups": 8.0,
+    "animacao": 8.2,
+    "fidelidade_visual": 8.5
+  },
+  "justificativa": {
+    "mockups": {
+      "natureza": "execucao",
+      "texto": "Telas reais, sem moldura falsa (H6), numa janela de 900 px (83% da largura), nítidas. O mesmo ingresso (Camila, EWGR-8FPX) vai do Pix ao LIBERADO e ao JÁ UTILIZADO. LIBERADO e JÁ UTILIZADO se leem num relance.",
+      "por_que_nao_e_10": "No leitor, o QR passa por cima do botão Câmera e dos cantos da mira, o que o produto não faz. Os textos de 14 px do app ficam com cerca de 32 px no quadro, abaixo dos 40 px da H3 (aviso do Pix, explicação do convite, prazo de pagamento)."
+    },
+    "animacao": {
+      "natureza": "execucao",
+      "texto": "Ações com função: toque em Copiar código Pix, botão que afunda, aviso real, confirmação sem toque, rolagem até o ingresso, folha do convite, leitura e recusa. Os estados caem na palavra da voz. Movimento entre quadros foi inferido pelas folhas.",
+      "por_que_nao_e_10": "\"Você escala alguém\" é a única ação da diretoria na peça e não acontece: o formulário já entra preenchido, fica parado cerca de 0,6 s e sai sem ninguém tocar em Enviar convite. Quem não entende de tecnologia não vê a escala se completar."
+    },
+    "fidelidade_visual": {
+      "natureza": "execucao",
+      "texto": "Nada na tela desmente a fala: ordem real do produto, festa às 19:00 com entrada às 18:03, sem faixa de teste, sem preço de plano, sem a palavra sócio, sem portaria offline. Verde só nas telas do produto; marca só no fechamento.",
+      "por_que_nao_e_10": "Nome da torcida de exemplo (GUARDA ANIL) legível no ingresso, camada errada no leitor e cena do celular entre plantas, sem lista nem comprovante. Os verdes das telas também parecem mais claros nos quadros do que nos prints, a conferir."
+    }
+  },
+  "pontos_fortes": [
+    "Uma compra só, do Pix à recusa: mesmo nome, CPF mascarado e código em todas as telas (sf-340, sf-425, sf-480).",
+    "A confirmação do Pix chega sem \"Já paguei\", como a frase promete (8,83 s).",
+    "LIBERADO em 13,61 s e JÁ UTILIZADO em 15,78 s, no \"uma\" de \"uma vez só\": a prova cai na palavra.",
+    "O horário agora fecha: ingresso às 19:00, entrada às 18:03.",
+    "A virada não nasce da tela LIBERADO; respeita a condição da copy."
+  ],
+  "problemas": [
+    {
+      "descricao": "O QR do ingresso passa por cima do botão \"Câmera\" (lê-se só \"era\") e dos cantos de baixo da mira. No produto o vídeo da câmera fica atrás da mira, do texto e do botão (Leitor.tsx, linhas 159 e 197-228). É um estado que o produto não mostra e denuncia a montagem.",
+      "gravidade": "media",
+      "criterio": "mockups",
+      "evidencia": "folha-portaria 13,133 s e 15,233 s; folha-peca 13,2 s e 15,2 s (quadros 394-396 e 456-457)",
+      "correcao": "Em Leitor (Festa.tsx), desenhar a interface por cima do QR: 1) depois da imagem do QR, repetir o print do leitor com mixBlendMode 'lighten', no mesmo recorte (mira e texto voltam sobre o QR); 2) por cima, recortar do mesmo print só o botão Câmera (x 676-1077, y 2019-2193, raio 48 do print, tudo × ESC) em modo normal. Vale para leitor-1 e leitor-2. Conferir os quadros 392-400 e 453-462."
+    },
+    {
+      "descricao": "O convite não se completa. O formulário aparece preenchido, sem botão visível, e o leitor o empurra. O botão real \"Enviar convite\" existe, mas fica fora do recorte (y 2169-2301 do print).",
+      "gravidade": "media",
+      "criterio": "animacao",
+      "evidencia": "sf-375; folha-trocas 12,133-12,733 s; captura/festa-convite.json (\"Só preenche; o envio não é gravado\")",
+      "correcao": "Regravar o convite com a janela do navegador mais baixa (390×600 como ponto de partida): o rodapé do modal é fixo e o miolo rola, então Nome, E-mail e Enviar convite devem caber juntos. Conferir que o quadro \"Papel: portaria\" fica fora, porque ele cita sócios. Na peça: folha sobe em 11,80 s; botão afunda e Toque no centro dele em 12,45 s (quadro 373-374); leitor empurra em 12,72 s, como hoje. Som `toque` em 12,45 s. Não rolar o print atual até o botão: passaria pela palavra \"sócios\"."
+    },
+    {
+      "descricao": "Textos do app abaixo dos 40 px da H3: os de 14 px (42 px no print × 0,769) ficam com cerca de 32 px: aviso \"Código Pix copiado\", \"Aguardando pagamento\" e a explicação do convite. No celular viram textura.",
+      "gravidade": "media",
+      "criterio": "mockups",
+      "evidencia": "sf-230, sf-256, sf-375; JANELA.w = 900 e ESC = 900/1170 em Festa.tsx",
+      "correcao": "Cortar a margem lateral vazia do print e ampliar: JANELA {x: 60, w: 960}, ESC = 960/1074, imagem com left = -48 × ESC e largura 1170 × ESC. Os textos de 14 px vão a cerca de 38 px e os de 16 px a cerca de 43 px. Descontar os 48 px também em Toque, aviso, botão pressionado e QR, e refazer as alturas da janela. Conferir na folha com zona se a borda direita não fica sob os botões do Reels."
+    },
+    {
+      "descricao": "O nome da torcida de exemplo, \"GUARDA ANIL\", fica legível no ingresso por cerca de 3 s. A ficha desta cadeira trata nome da torcida de exemplo na tela como problema (H4).",
+      "gravidade": "baixa",
+      "criterio": "fidelidade_visual",
+      "evidencia": "sf-285 (y 1575) e sf-340 (y 735); de 8,83 a 11,9 s",
+      "correcao": "Regravar pix-confirmado.png com a linha do nome da torcida no cartão do ingresso incluída em `ocultar` (festa-compra.json), mantendo nome da festa, data, titular e código. Se o diretor entender que o nome faz parte do ingresso real, levar a dúvida ao dono e registrar a resposta na H4."
+    },
+    {
+      "descricao": "Os prints do leitor não são da mesma gravação das outras telas: o cabeçalho traz \"qua., 13 de jan. · 21:00\" e, no segundo, a leitura das 14:52 com outro código. Está fora do recorte, então não aparece, mas contraria o pacote (\"gravados no mesmo dia\").",
+      "gravidade": "cosmetica",
+      "criterio": "fidelidade_visual",
+      "evidencia": "public/festa/telas/leitor-1.png e leitor-2.png; TOPO_LEITOR = 862",
+      "correcao": "Regravar os dois com a festa em 23/12 às 19:00 e o ingresso EWGR-8FPX, ou corrigir o pacote e o LICENCAS.md dizendo que o leitor vem de outra gravação. Se a janela crescer, manter o topo do recorte em 862 ou abaixo."
+    },
+    {
+      "descricao": "A cena de \"conferindo lista do grupo e comprovante\" mostra só a mão num celular entre plantas. A tela não se lê e não há lista nem comprovante.",
+      "gravidade": "baixa",
+      "criterio": "fidelidade_visual",
+      "evidencia": "sf-160; folha-gancho 4,0-6,667 s",
+      "correcao": "Quando o dono enviar comprovantes verdadeiros, com dados cobertos, usar um em close entre 5,5 e 6,9 s (quadros 165-207). Até lá, fechar o corte na mão e na tela para tirar as folhas da parte de baixo: Filme mao-luzes com de 1.25, ate 1.4 e origem '30% 52%', conferindo a nitidez."
+    }
+  ],
+  "riscos": [
+    "Cor: o verde de LIBERADO e o do WhatsApp parecem mais claros nos quadros do que nos prints (sf-425 × liberado.png). Pode ser só a extração dos JPG. Medir o mesmo ponto no MP4 e no print; se diferir, corrigir a conversão de cor (bt709) no render. Não medi e não descontei como fato.",
+    "Falta do comprovante verdadeiro: pesa pouco nos meus critérios (cerca de 0,2 em fidelidade_visual), porque nada falso aparece. Não montar comprovante continua sendo o certo.",
+    "Entre a cópia do Pix e a confirmação passam 0,6 s, e \"há 1 minuto\" aparece 2 s depois do LIBERADO. São elipses aceitáveis: os estados são reais, só o tempo é comprimido.",
+    "A janela balança em JÁ UTILIZADO. No produto essa tela não treme (só as de erro, Portaria.tsx linha 334). Lê-se como gesto da câmera; não aumentar.",
+    "Manter no post o aviso de telas reais com dados fictícios e a frase de que o celular de quem lê precisa de internet."
+  ],
+  "contra_o_proprio_veredito": "O QR sobre o botão dura poucos quadros, o convite é entendido pelo título \"Convidar porteiro\" e as palavras que provam a promessa (Pagamento confirmado, LIBERADO, JÁ UTILIZADO) são enormes. Um diretor de torcida provavelmente não notaria nada disso, e dá para defender 9 nos três critérios. Mantenho a condição porque a peça se apoia em tela real: a camada errada é justamente o tipo de montagem que a H7 proíbe, e a escala é a única ação que a diretoria faz na peça.",
+  "resposta_do_portao": "Nas telas, tem linguagem própria: um ingresso só atravessa a peça inteira e a prova cai na palavra. A parte de produto não serviria a outra marca. O trecho mais genérico é o celular entre plantas (3,95-6,9 s).",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

@@ -46,7 +46,8 @@ import {join, resolve} from 'node:path';
 import {chromium} from 'playwright-core';
 import {rodar, sonda} from './lib/ff.mjs';
 
-export const VIEWPORT = {width: 390, height: 844};
+// ALTURA_JANELA (px CSS): janela mais baixa, p. ex. para o rodapé fixo de um modal caber no recorte
+export const VIEWPORT = {width: 390, height: Number(process.env.ALTURA_JANELA) || 844};
 export const ESCALA = 3;
 export const CAPTURA = {width: VIEWPORT.width * ESCALA, height: VIEWPORT.height * ESCALA};
 const SENHA_DEMO = 'senha123456';

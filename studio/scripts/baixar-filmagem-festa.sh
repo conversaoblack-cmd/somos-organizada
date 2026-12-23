@@ -5,9 +5,8 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 SAIDA=public/festa/filmagem; TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT; mkdir -p "$SAIDA"
 CV=https://cdn.coverr.co/videos
-curl -fsS -o "$TMP/luzes.mp4" "$CV/coverr-fingers-scrolling-on-a-smartphone-1562/1080p.mp4"
+curl -fsS -o "$TMP/noite.mp4" "$CV/coverr-texting-at-twilight/1080p.mp4"
 curl -fsS -o "$TMP/pessoa.mp4" "$CV/coverr-the-silhouette-of-a-man-who-is-standing-in-a-tunnel-6498/1080p.mp4"
-curl -fsS -o "$TMP/bracos.mp4" "$CV/coverr-cheering-crowd-1136/1080p.mp4"
 curl -fsS -o "$TMP/show.mp4" "$CV/coverr-live-music-concert-5249/1080p.mp4"
 # Um quadro da câmera = um quadro do vídeo (24/25 → 30 q/s, ~1,2x mais rápido): converter repetindo quadro dava tranco.
 # A festa tem UMA luz: a mesma conversão quente que se vê pela porta (compor-porta-festa.py).
@@ -17,10 +16,9 @@ cortar() { # arquivo início(s) quadros x saída [filtro]
     -frames:v "$3" -an -r 30 -c:v libx264 -crf 17 -preset fast -pix_fmt yuv420p -movflags +faststart -g 15 "$SAIDA/$5.mp4"
 }
 python3 scripts/compor-porta-festa.py porta "$TMP/pessoa.mp4" "$TMP/show.mp4" "$SAIDA/homem-na-porta.mp4" 122 &
-python3 scripts/compor-porta-festa.py travessia "$TMP/pessoa.mp4" "$TMP/show.mp4" "$SAIDA/travessia.mp4" 48 &
-cortar luzes 1 155 600 mao-luzes &
+python3 scripts/compor-porta-festa.py travessia "$TMP/pessoa.mp4" "$TMP/show.mp4" "$SAIDA/travessia.mp4" 118 &
+cortar noite 0.2 95 890 mao-noite "curves=all='0/0 0.1/0.09 0.35/0.5 0.7/0.85 1/0.97',colorbalance=rs=.05:bs=-.05:rm=.16:gm=.02:bm=-.16:rh=.08:bh=-.1" &
 wait
-cortar bracos 4.65 75 656 bracos-pra-cima "$QUENTE" &
 cortar show 0.3 205 656 show-fundo "$QUENTE,gblur=sigma=6" &
 wait
 echo "Filmagem pronta em $SAIDA"
