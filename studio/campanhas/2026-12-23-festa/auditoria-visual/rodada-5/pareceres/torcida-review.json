@@ -1,0 +1,117 @@
+{
+  "avaliador": "torcida-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Tirar do quadro a mão de dedo erguido, que saiu da travessia mas continua no fundo do fecho (quadro 650, x 995, y 830 a 900) e, borrada, no gancho (quadros 0 e 45, x 700 a 760, y 850 a 1000).",
+  "evidencias_usadas": [
+    "pacote.md",
+    "sincronia.md",
+    "qc.json",
+    "evidencias/folha-peca.jpg",
+    "evidencias/folha-gancho.jpg",
+    "evidencias/folha-sistema.jpg",
+    "evidencias/folha-trocas.jpg",
+    "evidencias/folha-trocas-2.jpg",
+    "evidencias/folha-portaria.jpg",
+    "evidencias/folha-virada.jpg",
+    "evidencias/folha-fechamento.jpg",
+    "evidencias/onda.png",
+    "evidencias/sf-0, 45, 105, 130, 200, 225, 255, 285, 325, 360, 382, 393, 412, 435, 465, 485, 535, 550, 565, 580, 615, 637, 650, 690, 790 (.jpg)",
+    "studio/auditoria/rubrica-visual.md",
+    "studio/auditoria/rubrica.md",
+    "studio/auditoria/criterios-visual.json",
+    "02-direcao-de-arte.md",
+    "03-copy.md",
+    "studio/docs/jurisprudencia-do-dono.md",
+    "studio/marca/marca.md",
+    "studio/.claude/skills/somos-direcao-reels/SKILL.md",
+    "studio/conhecimento/verdade-do-produto.md (só busca por portaria/porteiro/convite)",
+    "studio/public/festa/LICENCAS.md",
+    "studio/src/composicoes/festa/Festa.tsx",
+    "studio/scripts/compor-porta-festa.py"
+  ],
+  "notas": {
+    "direcao_de_arte": 8.4,
+    "fidelidade_visual": 8.6,
+    "efeitos": 8.6
+  },
+  "justificativa": {
+    "direcao_de_arte": {
+      "natureza": "execucao",
+      "texto": "A ideia é própria e respeita a torcida: a festa acesa do outro lado da porta, a diretoria presa do lado de fora, a mesma porta atravessada na virada e a festa que vira o quadrado amarelo da marca. A diretoria é protagonista, sem caricatura nem insinuação de bagunça. Falta a festa ser DE TORCIDA: cobrindo texto e logo, o clímax é público de show parado, de costas, e serviria a um aplicativo de ingresso qualquer. O conceito da porta impede que eu aplique o teto de 8, mas não chega a 9.",
+      "por_que_nao_e_10": "Nenhum objeto de arquibancada em imagem (instrumento de bateria, bandeira, faixa); o clímax tem menos braço erguido que o gancho; o comprovante, que é o motivo da história, não aparece."
+    },
+    "fidelidade_visual": {
+      "natureza": "execucao",
+      "texto": "Sem verde nem laranja como cor de marca (só dentro das telas do produto), sem clube, escudo, uniforme ou cântico real, Archivo, amarelo só no destaque, marca só no fecho. Telas reais e coerentes entre si: mesma pessoa, mesmo código EWGR-8FPX, entrada às 18:03 para festa às 19:00. Desconta a mão de dedo erguido que continua no fundo do fecho e do gancho, e a frase 'curte a festa' sobre gente quase parada.",
+      "por_que_nao_e_10": "Resta um gesto que a própria equipe classificou como risco; o celular de quem confere não mostra lista nem comprovante."
+    },
+    "efeitos": {
+      "natureza": "execucao",
+      "texto": "Luz âmbar única com função (a festa é a luz), foco que abre na travessia, sombra atrás da frase sem caixa, festa que vira a marca em cerca de 0,4 s. Sem fumaça, sinalizador, estrobo ou enfeite. Desconta a faixa escura que corta o público na soleira, os blocos de compressão nas áreas escuras e o amarelo-limão estourado na passagem para a marca.",
+      "por_que_nao_e_10": "Em 17,7 a 18,5 s ainda se percebe a montagem (cabeças sem corpo sobre uma faixa preta) e há blocos visíveis no escuro."
+    }
+  },
+  "pontos_fortes": [
+    "O homem em silhueta diante da festa (quadro 0) conta a perda da diretoria sem culpa, sem drama e sem tratar a torcida como problema.",
+    "A mesma porta fecha a história: quem estava preso nela some e a câmera entra (529 a 631), numa tomada só.",
+    "Nenhum sinal de violência, provocação escrita, pirotecnia, clube real ou cor de rival usada como marca.",
+    "'Escala alguém' com convite real: a decisão é da diretoria e a porta continua com gente da torcida.",
+    "Não inventar comprovante nem usar bandeira de país ou de clube foi a escolha certa."
+  ],
+  "problemas": [
+    {
+      "descricao": "A mão de dedo erguido saiu da travessia, mas aparece em outros dois trechos do mesmo show. No fecho, um braço com um dedo isolado sobe à direita da frase 'Cadastre sua torcida', escuro mas legível. No gancho há uma forma clara, vertical e borrada, ao lado do ombro do homem. Que seja a mesma mão é inferência minha, pela posição e por ser o mesmo clipe. Em página de torcida, dedo erguido vira print e provocação.",
+      "gravidade": "media",
+      "criterio": "fidelidade_visual",
+      "evidencia": "sf-650 (x 995, y 830 a 900); folha-trocas-2, 21,27 a 21,50 s, borda direita; sf-0 e sf-45 (x 700 a 760, y 850 a 1000)",
+      "correcao": "Fecho (Festa.tsx, <Filme nome=\"show-fundo\">): usar de={1.2} ate={1.24} origem=\"0% 50%\", o que leva x 995 para cerca de 1194, fora do quadro; conferir 632 a 700 quadro a quadro. Gancho (compor-porta-festa.py, modo porta): trocar crop((360,0,1560,1080)) por crop((590,0,1790,1080)), para a mão cair atrás do tronco do homem; conferir 0 a 118 e, se ainda escapar, subir o GaussianBlur de 7 para 11."
+    },
+    {
+      "descricao": "O clímax tem menos festa que o gancho. Em 'curte a festa' vemos nucas, um perfil parado e uma mão aberta; uma cabeleira escura ocupa o centro da metade de baixo. A direção pedia público de braços para cima. Para quem é de torcida, isso é plateia assistindo a show.",
+      "gravidade": "media",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-580 e sf-615; folha-virada, 19,03 a 21,03 s; comparar com folha-gancho, 1,87 a 2,67 s (braços erguidos)",
+      "correcao": "Abrir o recorte da travessia para caber mais gente: em compor-porta-festa.py, ZS=1.80+.08*(1-np.exp(-np.arange(n)/60)) no lugar de 2.42+.2*(...), e 534-yc/zs no lugar de 500-yc/zs (com 500 sobraria faixa vazia no topo). O LIM continua valendo e mantém a mão de dedo erguido fora. Conferir 577 a 631: pelo menos 3 braços erguidos no quadro. Se não houver, trocar o trecho do show ou o clipe."
+    },
+    {
+      "descricao": "Nada na imagem diz torcida organizada: sem o texto e o logo, a peça serviria a qualquer venda de ingresso. O material de banco já procurado não resolve.",
+      "gravidade": "media",
+      "criterio": "direcao_de_arte",
+      "evidencia": "folha-peca inteira; sf-580, sf-615",
+      "correcao": "Pedir ao dono 2 ou 3 planos de celular, 5 s cada, 1080p ou mais, sem escudo, nome nem rosto: mão batendo num surdo ou caixa lisos, em contraluz; bandeira lisa azul ou amarela balançando contra a luz; faixa lisa na parede da sede. Entrar com o plano do surdo em 594 a 631, na mesma luz âmbar, casado com a bateria que abre em 19,2 s. Registrar autorização de uso e de imagem no LICENCAS.md."
+    },
+    {
+      "descricao": "'Conferindo lista do grupo e comprovante' mostra um celular visto de lado, com a tela pálida e sem conteúdo. No mudo, é só alguém mexendo no celular. A falta dos comprovantes verdadeiros pesa cerca de 0,3 na direção de arte; não é motivo de veto, e montar um falso seria pior.",
+      "gravidade": "baixa",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-130, sf-200; folha-gancho, 4,0 a 6,7 s",
+      "correcao": "Quando o dono enviar os comprovantes (nome, CPF, banco e chave cobertos), usar um deles em tela cheia de 166 a 206 (em 'comprovante'), com largura de 860 px ou mais. Até lá, manter o plano atual."
+    },
+    {
+      "descricao": "Na chegada à porta o público aparece como cabeças enormes cortadas por uma faixa preta horizontal acima do piso, sem corpo. Ainda lembra um telão ou aquário, e o tamanho das pessoas salta em relação ao gancho, na mesma porta.",
+      "gravidade": "baixa",
+      "criterio": "efeitos",
+      "evidencia": "sf-535 (y 1080 a 1140), sf-550 (y 1230 a 1310); folha-virada, 17,70 a 18,53 s",
+      "correcao": "O ZS de 1.80 já reduz as cabeças em cerca de 25%. Além disso, baixar a sombra de contato (som) de .95 para .70 e o alcance de 150 para 90, para os ombros aparecerem até a soleira. Conferir 529 a 556."
+    },
+    {
+      "descricao": "Blocos de compressão nas áreas escuras: manchas retangulares no fundo das telas e nas roupas do público. Na passagem para a marca, a luz estoura em amarelo-limão antes do amarelo da marca.",
+      "gravidade": "baixa",
+      "criterio": "efeitos",
+      "evidencia": "sf-225 e sf-485 (x 600 a 1050, y 1690 a 1860); sf-615 (metade de baixo); sf-637 (canto superior esquerdo da janela)",
+      "correcao": "Exportar fundo-telas em PNG, com desfoque maior e ruído de 0.008, em vez de JPG; subir o ruído de .0035 para .008 na travessia; renderizar o final com crf 16 ou menor. Em PortaViraMarca, baixar o brilho máximo de 2.6 para 1.8 e adiantar o amarelo da marca de [0.55, 0.8] para [0.45, 0.7]."
+    }
+  ],
+  "riscos": [
+    "Pessoas do show com rosto reconhecível (sf-580, sf-615): a licença da Coverr declara autorização de imagem, mas o post não pode sugerir que são torcedores, diretores ou clientes.",
+    "LIBERADO ocupa quase todo o quadro em verde por cerca de 1,1 s. É tela real do produto e está permitido, mas não deve virar capa nem miniatura do post.",
+    "Copy (fora de julgamento): 'sempre perde' é forte, e a imagem ajuda por mostrar alguém trabalhando, não sendo cobrado.",
+    "Não ouvi o som: pela onda e pela sincronia, a bateria abre em 19,2 s. Se soar como show e não como bateria de torcida, o clímax perde o único elemento de arquibancada.",
+    "O aviso de dados fictícios precisa estar no texto do post, como já está no rascunho."
+  ],
+  "contra_o_meu_veredito": "O dedo erguido está escuro, pequeno e na borda; quase ninguém o notaria no celular, e o dono já aprovou a direção com filmagem de banco sabendo que não há bandeira nem bateria disponíveis. Por esse lado, 8,4 cobra da peça um material que ela não pode ter. No sentido oposto, uma leitura dura da rubrica diria que a festa genérica responde 'sim' a 'poderia ser de outra marca?' e limitaria a direção de arte a 8,0.",
+  "pergunta_do_portao": "Publicidade com ideia própria (a porta), mas com festa de banco genérica no clímax. Com texto e logo cobertos, a história da porta se sustenta; a torcida, não.",
+  "alcancavel_com_o_material": "Fidelidade visual e efeitos podem chegar a 9 com as correções acima, a confirmar em nova rodada. Direção de arte em 9 depende, a meu ver, de filmagem própria do dono (instrumento, bandeira lisa ou faixa lisa) ou de um trecho de festa com muito mais energia.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

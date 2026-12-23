@@ -1,0 +1,142 @@
+{
+  "avaliador": "marketing-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "evidencias_usadas": [
+    "pacote.md", "rubrica-visual.md", "rubrica.md", "criterios-visual.json", "02-direcao-de-arte.md (v3)", "03-copy.md",
+    "jurisprudencia-do-dono.md", "marca.md", "somos-direcao-reels/SKILL.md", "sincronia.md", "qc.json", "evidencias/onda.png",
+    "evidencias/folha-peca.jpg", "evidencias/folha-gancho.jpg", "evidencias/folha-sistema.jpg", "evidencias/folha-trocas.jpg",
+    "evidencias/folha-trocas-2.jpg", "evidencias/folha-portaria.jpg", "evidencias/folha-virada.jpg", "evidencias/folha-fechamento.jpg",
+    "evidencias/sf-0, 45, 105, 130, 200, 225, 255, 285, 325, 360, 382, 393, 412, 435, 465, 485, 535, 550, 565, 580, 615, 637, 650, 690, 790 (.jpg)",
+    "src/composicoes/festa/Festa.tsx (só para dar valores nas correções)"
+  ],
+  "notas": {
+    "direcao_de_arte": 8.5,
+    "composicao": 8.7,
+    "tipografia": 9.1,
+    "ritmo": 8.8,
+    "mockups": 8.7
+  },
+  "justificativa": {
+    "direcao_de_arte": {
+      "natureza": "execucao",
+      "texto": "Há uma imagem-conceito de verdade: a porta que prende a diretoria no gancho é a que a câmera atravessa na virada, e a luz da festa vira o quadrado amarelo da marca. Isso é ideia própria, não banco com interface por cima. A luz âmbar costura filmagem, fundo das telas e fecho.",
+      "por_que_nao_e_10": "A estrutura é própria, mas a matéria ainda não é: sem a frase, homem, celular e público serviriam a um app de ingresso qualquer. O pagamento emocional ('curte a festa') mostra nucas e uma palma, com pouca energia. Na mesma porta, as cabeças do público têm cerca de 300 px, contra cerca de 95 px do homem do gancho, e a festa lê como painel atrás do vão. O plano de 'lista do grupo e comprovante' não mostra nem lista nem comprovante."
+    },
+    "composicao": {
+      "natureza": "execucao",
+      "texto": "Um herói por quadro em quase toda a peça, frase sempre no mesmo lugar, janela do sistema grande sobre fundo quieto. O quadro 0 se entende em um olhar.",
+      "por_que_nao_e_10": "Na virada uma nuca escura fora de foco ocupa o centro de baixo do quadro mais importante; o poste passa atrás do celular e apaga o herói por cerca de meio segundo; o aviso 'Código Pix copiado' cai em y 1375 a 1550, faixa que o Reels cobre; a verga da porta corta a terceira linha da frase."
+    },
+    "tipografia": {
+      "natureza": "execucao",
+      "texto": "Archivo 800 em 78 px (92 px no fecho), posição constante, frase inteira desde o corte, um destaque amarelo por frase e palavra acendendo com a voz. As palavras em espera continuam legíveis sobre o marrom. No gancho, 'sempre perde' já nasce amarelo e funciona no mudo.",
+      "por_que_nao_e_10": "No fecho, 'Cadastre / sua torcida / antes da / próxima festa.' sai em quatro linhas curtas e lê picado; por alguns quadros a verga da porta passa por trás de 'e curte a festa.'."
+    },
+    "ritmo": {
+      "natureza": "hipotese",
+      "texto": "Cortes e ações da tela casam com a fala: toque no Pix em 'sistema', confirmação em 'confere', LIBERADO em 'porta', JÁ UTILIZADO em 'uma vez'. A recusa segura 1,85 s e o respiro antes de 'Cadastre' é bom.",
+      "por_que_nao_e_10": "Entre 11,3 e 13,95 s passam quatro estados (convite, envio, convite enviado, leitor com QR) em 2,65 s. 'Convite enviado' fica parado só cerca de 0,25 s, com um bloco de texto que ninguém lê. É o trecho mais apertado e é justamente o argumento 'não precisa ser você na porta'.",
+      "metrica_que_confirma": "retenção nos 3 s e taxa de pulo (gancho); curva de retenção entre 11 e 14 s: queda ali derruba a nota, curva plana a confirma; retenção média da peça"
+    },
+    "mockups": {
+      "natureza": "execucao",
+      "texto": "Telas reais, grandes (cerca de 960 px de largura), nítidas e sem moldura desenhada. Os estados reais (contador, toque, aviso, carregando, enviado) dão prova. LIBERADO e JÁ UTILIZADO se leem de longe.",
+      "por_que_nao_e_10": "O celular que entra na mira do leitor é uma placa escura lisa com contorno fino e só o QR dentro: é o ponto em que a peça volta a parecer retângulo desenhado (H6). O botão 'Câmera' sai cortado na base da janela. O aviso amarelo 'Salve o link' encosta nas duas bordas e parece recorte."
+    }
+  },
+  "pontos_fortes": [
+    "Quadro 0 forte: silhueta parada contra a festa quente, com 'sempre perde' já em amarelo. A dor se entende sem som.",
+    "A mesma porta abre e fecha a história; a travessia sem corte paga a promessa do gancho.",
+    "A festa encolhe e vira o quadrado amarelo do logo: assinatura que só esta marca pode ter.",
+    "LIBERADO e depois JÁ UTILIZADO com o mesmo QR: prova visual imediata de 'uma vez só'.",
+    "Fecho limpo: marca, uma frase por vez e um botão, todos dentro da zona segura."
+  ],
+  "problemas": [
+    {
+      "descricao": "Escala incoerente na virada: pela mesma porta em que o homem tinha a cabeça com cerca de 95 px, o público aparece com cabeças de cerca de 300 px, cortadas em linha reta na soleira. Lê como painel ou telão atrás do vão, não como festa do outro lado.",
+      "gravidade": "media",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-535, sf-550 comparados com sf-0 e sf-105; folha-virada 17,7 a 18,5 s",
+      "correcao": "Em scripts/compor-porta-festa.py, quadros 529 a 566: começar o público com cerca de 40% da escala atual (cabeças de 110 a 130 px no quadro 535) e crescer até 100% no quadro 566, mais rápido que a porta, para dar paralaxe. Trocar o corte reto da soleira por torsos descendo até o piso e luz âmbar derramada no chão (degradê de cerca de 200 px abaixo da soleira)."
+    },
+    {
+      "descricao": "O clímax 'curte a festa' tem pouca festa: nucas quase paradas, uma palma e uma cabeça escura e desfocada ocupando o centro de baixo. A direção v3 pedia público de braços para cima. É também o quadro que mais parece banco genérico.",
+      "gravidade": "media",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-580, sf-615; folha-virada 19,2 a 21,0 s",
+      "correcao": "Quadros 576 a 631: usar na travessia um trecho com braços erguidos (o clipe show-fundo, do fecho, tem vários) na mesma luz âmbar, conferindo gesto por gesto. Se o trecho atual ficar, reenquadrar com escala 1,15 e subir a imagem cerca de 180 px para a nuca sair da área visível. Para passar de 9 com folga, filmagem de festa de torcida cedida pelo dono, sem marca de clube."
+    },
+    {
+      "descricao": "A frase diz 'conferindo lista do grupo e comprovante', mas o celular está de perfil, com a tela cinza e vazia. O jeito de hoje é contado, não mostrado. A falta do comprovante verdadeiro custa cerca de 0,3 ponto em direção de arte.",
+      "gravidade": "media",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-130, sf-200",
+      "correcao": "Quadros 160 a 207: quando o dono enviar, trocar por comprovante de Pix verdadeiro filmado ou fotografado na mão, com dados cobertos, entrando em 'comprovante' (quadro 166). Não montar comprovante falso. Até lá, manter o plano e registrar a pendência na entrega."
+    },
+    {
+      "descricao": "Celular na mira do leitor parece placa desenhada: retângulo azul-escuro liso, contorno de 2 px e só o QR, sem nada do ingresso em volta.",
+      "gravidade": "media",
+      "criterio": "mockups",
+      "evidencia": "sf-412, sf-465",
+      "correcao": "Festa.tsx, componente Leitor: preencher o corpo do celular com o recorte real do ingresso (print pix-confirmado.png, com o nome do evento acima e titular ou código em volta do QR) no lugar do #0D121D liso. Borda do aparelho de 14 a 18 px com brilho âmbar só do lado da luz e um reflexo diagonal de 8 a 12% sobre o vidro. Manter o QR com o tamanho atual."
+    },
+    {
+      "descricao": "Trecho do convite apertado: 'Convite enviado' fica assentado cerca de 0,25 s, com um parágrafo ilegível nesse tempo, e já é empurrado pelo leitor.",
+      "gravidade": "media",
+      "criterio": "ritmo",
+      "evidencia": "folha-trocas 12,63 a 13,03 s; sf-382",
+      "correcao": "Em T: folha 11,3 para 11,1; envia 12,2 para 11,95; enviado 12,5 para 12,2 (o resultado cai em 'escala'). Manter leitor em 12,95. O convite enviado passa a cerca de 0,55 s assentado. Mover junto os sons página, toque e encaixe."
+    },
+    {
+      "descricao": "O aviso 'Código Pix copiado' fica quase todo na faixa coberta pela legenda e pelo perfil do Reels.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-255: aviso em y 1375 a 1550",
+      "correcao": "Quadros 235 a 265: aviso sobreposto à base da janela, como o 'Usuário convidado', com o topo em cerca de y 1180 depois do toque; ou reduzir PIX de 735 para cerca de 640, cortando o vazio entre 'Festa de 36 anos' e 'Aguardando pagamento'."
+    },
+    {
+      "descricao": "O poste da grade passa atrás do celular e apaga o herói (escuro sobre escuro).",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "folha-gancho 4,53 a 5,07 s",
+      "correcao": "Começar o clipe mao-grade depois da passagem do poste (cerca de 1,5 s adiante, se houver sobra) ou, nos quadros 136 a 155, subir o brilho da tela e da borda do celular em cerca de 40%."
+    },
+    {
+      "descricao": "A verga da porta corta 'e curte a festa.' durante a travessia.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-550: borda em y 527; folha-virada 18,37 a 18,7 s",
+      "correcao": "Quadros 545 a 562: suavizar a borda da verga com desfoque vertical de 24 a 30 px, que também serve de movimento, ou acelerar a passagem para no máximo 6 quadros."
+    },
+    {
+      "descricao": "Botão 'Câmera' cortado na base da janela do leitor e aviso 'Salve o link' colado nas duas bordas.",
+      "gravidade": "baixa",
+      "criterio": "mockups",
+      "evidencia": "sf-412, sf-465, sf-285",
+      "correcao": "H_LEITOR de 1110 para 1150, para o botão fechar inteiro. Na tela do pagamento confirmado, recuar o print para sobrar cerca de 24 px de cada lado do aviso (escala 0,95 dentro da janela)."
+    },
+    {
+      "descricao": "A frase de cadastro em quatro linhas curtas lê picada no momento da ação.",
+      "gravidade": "cosmetica",
+      "criterio": "tipografia",
+      "evidencia": "sf-650, sf-690",
+      "correcao": "Três linhas em corpo 92: 'Cadastre sua / torcida antes da / próxima festa.', mantendo 'torcida' em amarelo; conferir largura máxima de 840 px."
+    },
+    {
+      "descricao": "No encolhimento, a festa passa por um amarelo-limão antes do amarelo da marca.",
+      "gravidade": "cosmetica",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-637; folha-trocas-2 21,23 a 21,27 s",
+      "correcao": "PortaViraMarca: brilho máximo de 2,6 para 1,8 e o amarelo #FFCC00 entrando de p 0,40 a 0,70."
+    }
+  ],
+  "riscos": [
+    "Contra o meu veredito: o conjunto porta, travessia e marca já é mais autoral que a maioria dos Reels do setor, e no celular quase ninguém mede escala de cabeça nem nota a placa do QR. Mais uma rodada pode render menos que publicar. Mantenho a condição porque os pontos médios caem no clímax e na prova da portaria.",
+    "O ingresso mostra 'Qua., 23 de dez.': publicado depois, a peça parece vencida.",
+    "'R$ 88,00' é o preço do ingresso de demonstração, não da plataforma: não fere a regra de não mostrar preço, mas é o maior número da peça e pode ser lido como preço do sistema por quem vê sem som.",
+    "Rostos reconhecíveis na virada (sf-565 a sf-615): confirmar que a licença do clipe cobre uso em publicidade. Não conferi esse registro.",
+    "Movimento e som foram inferidos de quadros, tempos e forma de onda; não assisti ao vídeo."
+  ],
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

@@ -1,0 +1,126 @@
+{
+  "avaliador": "produto-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Dar tempo de leitura ao 'Convite enviado' e fazer o ingresso diante do leitor parecer o ingresso real num celular, com o botão Câmera inteiro. Não há veto: nenhuma tela inventada, nenhum recurso não comunicável e nenhuma ordem impossível.",
+  "evidencias_usadas": [
+    "auditoria-visual/rodada-5/pacote.md",
+    "sincronia.md",
+    "qc.json",
+    "evidencias/onda.png",
+    "evidencias/folha-peca.jpg",
+    "evidencias/folha-gancho.jpg",
+    "evidencias/folha-sistema.jpg",
+    "evidencias/folha-trocas.jpg",
+    "evidencias/folha-trocas-2.jpg",
+    "evidencias/folha-portaria.jpg",
+    "evidencias/folha-virada.jpg",
+    "evidencias/folha-fechamento.jpg",
+    "evidencias/sf-0, 45, 105, 130, 200, 225, 255, 285, 325, 360, 382, 393, 412, 435, 465, 485, 535, 550, 565, 580, 615, 637, 650, 690, 790 (.jpg)",
+    "studio/auditoria/rubrica-visual.md, rubrica.md, criterios-visual.json",
+    "02-direcao-de-arte.md, 03-copy.md",
+    "studio/docs/jurisprudencia-do-dono.md, studio/marca/marca.md, studio/conhecimento/verdade-do-produto.md, studio/.claude/skills/somos-direcao-reels/SKILL.md",
+    "studio/src/composicoes/festa/Festa.tsx",
+    "studio/public/festa/LICENCAS.md, telas/festa-origem.json",
+    "studio/public/festa/telas: pix-copiado, pix-confirmado, convite, convite-enviado, leitor-1, liberado, ja-utilizado, qr-ingresso (.png)",
+    "captura/festa-convite.json, captura/festa-portaria-2.json",
+    "web/src/modulos/portaria/Portaria.tsx, web/src/modulos/portaria/Leitor.tsx, web/src/modulos/admin/ConviteUsuario.tsx (para conferir estados e textos das telas)"
+  ],
+  "notas": {
+    "mockups": 8.6,
+    "animacao": 8.7,
+    "fidelidade_visual": 9.2
+  },
+  "justificativa": {
+    "mockups": {
+      "natureza": "execucao",
+      "texto": "Recorte grande (cerca de 960 px), nítido, sem moldura falsa, com origem registrada. Títulos, valor, nome e resultado se leem no celular. Comparei Pix, confirmação, convite, liberado e já utilizado com os prints brutos: são as telas reais. O ponto fraco é o leitor: o ingresso diante da câmera é uma placa azul-marinho lisa com um fio de contorno e só o QR.",
+      "por_que_nao_e_10": "Problema médio: em sf-412 e sf-465 a placa não se lê como celular nem como o ingresso visto 2 s antes em sf-325 (H6). Detalhes baixos: botão Câmera cortado embaixo, 'Aponte para o QR' colado no topo, aviso e cartão interno encostados na borda da janela, texto secundário um pouco abaixo de 40 px."
+    },
+    "animacao": {
+      "natureza": "execucao",
+      "texto": "As ações são do produto e estão na ordem certa: toque em Copiar código Pix, aviso, confirmação que chega sozinha, rolagem até o ingresso, toque em Enviar convite com o carregando real, outro celular entra, LIBERADO, o mesmo ingresso volta, JÁ UTILIZADO. O movimento entre quadros é inferido das folhas.",
+      "por_que_nao_e_10": "Problema médio: 'Convite enviado' fica parado só cerca de 0,25 s, com um parágrafo de cinco linhas. Baixos: o leitor não mostra que leu antes do verde e o balanço da recusa não existe no produto."
+    },
+    "fidelidade_visual": {
+      "natureza": "execucao",
+      "texto": "Nada na tela desmente a fala nem o produto. Nome, CPF mascarado e código EWGR-8FPX são os mesmos no ingresso, no LIBERADO e no JÁ UTILIZADO. Textos do convite conferem com ConviteUsuario.tsx e os da portaria com Portaria.tsx. Não aparecem faixa de demonstração, ambiente de teste, preço de plano nem promessa de portaria sem internet. Paleta e Archivo certas; o verde fica dentro das telas.",
+      "por_que_nao_e_10": "Na frase 'conferindo lista do grupo e comprovante' não se vê lista nem comprovante: a tela do celular é ilegível (sf-130, sf-200). O balanço da recusa é acréscimo do vídeo, e a luz do fecho puxa de leve para o oliva (sf-650)."
+    }
+  },
+  "pontos_fortes": [
+    "A mesma compra percorre a peça inteira: Pix, ingresso, liberado e recusado têm o mesmo titular e o mesmo código.",
+    "O convite mostra o caminho real, com o botão em estado de envio e a resposta do sistema.",
+    "Dois celulares separam bem quem convida de quem lê o QR; é o que sustenta 'sua diretoria sai da porta'.",
+    "LIBERADO e JÁ UTILIZADO se entendem no mudo e caem nas palavras 'porta' e 'uma'.",
+    "A tela vazia do leitor é de outra gravação, mas a data divergente (13 de jan.) ficou mesmo fora do recorte.",
+    "O botão do fecho é azul, único, e diz onde tocar."
+  ],
+  "problemas": [
+    {
+      "descricao": "O ingresso diante do leitor é uma placa lisa com contorno fino e só o QR. Não parece um celular nem o ingresso real mostrado antes.",
+      "gravidade": "media",
+      "criterio": "mockups",
+      "evidencia": "sf-412.jpg, sf-465.jpg; folha-portaria 13,4 a 13,8 s e 15,4 a 15,6 s; Festa.tsx, componente Leitor",
+      "correcao": "Quadros 392 a 418 e 449 a 472: trocar o miolo liso da placa pelo print real pix-confirmado.png, alinhado ao QR. O QR do print vai de x 675 a 1059 e y 1803 a 2187 (384 px); com o lado atual de 617 px a escala é 1,607, então width 1880, left -1085 e top -2898 em relação ao QR, recortado no corpo do celular. O corpo vai até a borda direita real do print (cerca de 178 px além do QR) e sai do quadro pela esquerda, deixando ver o código e 'Salvar ingresso'. Dar à lateral direita 14 a 18 px de espessura com um reflexo âmbar. Manter qr-ingresso.png por cima, para a nitidez."
+    },
+    {
+      "descricao": "'Convite enviado' aparece e já sai: a tela assenta perto de 12,7 s e começa a ir embora em 12,92 s. Um leigo vê um bloco verde de texto piscar, justamente na resposta a 'quem fica na porta?'.",
+      "gravidade": "media",
+      "criterio": "animacao",
+      "evidencia": "folha-trocas.jpg, 12,633 a 13,033 s; sf-382.jpg; T.enviado 12,5 e T.leitor 12,95",
+      "correcao": "Adiantar T.envia de 12,2 para 11,9 (quadro 357) e T.enviado de 12,5 para 12,2 (quadro 366), junto de 'escala' (12,15 s). A tela passa a ficar parada cerca de 0,5 s. Mover junto os sons: toque para 11,9 e encaixe para 12,22. Manter T.leitor em 12,95."
+    },
+    {
+      "descricao": "O botão Câmera aparece sem a base e 'Aponte para o QR do ingresso' fica quase encostado no topo da janela. Parece erro de recorte.",
+      "gravidade": "baixa",
+      "criterio": "mockups",
+      "evidencia": "sf-412.jpg e sf-465.jpg (botão cortado em y 1640; texto a cerca de 20 px do topo)",
+      "correcao": "TOPO_LEITOR de 930 para 915 e H_LEITOR de 1110 para 1170. O botão termina em y 2193 no print, ou 1142 px dentro da janela: sobra respiro de 28 px embaixo e o texto ganha cerca de 13 px em cima."
+    },
+    {
+      "descricao": "Em 'Convite enviado', o aviso 'Usuário convidado.' cobre metade do botão 'Copiar endereço do painel' e deixa letras cortadas à vista. O estado é real, mas fica sujo.",
+      "gravidade": "baixa",
+      "criterio": "mockups",
+      "evidencia": "sf-382.jpg, y 1240 a 1445; convite-enviado.png",
+      "correcao": "Em captura/festa-convite.json, acrescentar um segundo print depois que o aviso some e usar esse no vídeo; ou fechar a altura da janela logo abaixo do quadro 'E-mail enviado' (y 1112 do print, cerca de 690 px com TOPO_ENVIADO 362)."
+    },
+    {
+      "descricao": "O cartão 'Salve o link dos seus ingressos' encosta nas duas bordas da janela, porque o recorte tira toda a margem do app. Fica cartão colado em cartão.",
+      "gravidade": "baixa",
+      "criterio": "mockups",
+      "evidencia": "sf-285.jpg, x 63 a 1017",
+      "correcao": "Só na página pix-confirmado.png, aplicar scale(0.965) com origem '50% 0' sobre o fundo da própria tela. Sobram cerca de 17 px de cada lado."
+    },
+    {
+      "descricao": "Entre o QR na mira e o LIBERADO nada indica que o leitor leu: o QR fica parado 0,3 s e a tela troca. O produto tem o estado 'Conferindo…'.",
+      "gravidade": "baixa",
+      "criterio": "animacao",
+      "evidencia": "folha-portaria 13,6 a 14,0 s; Portaria.tsx, bloco 'validando'",
+      "correcao": "Gravar o print real de 'Conferindo…' e mostrá-lo por 4 a 5 quadros antes de cada resultado (quadros 414 a 418 e 468 a 472), sem mudar T.liberado nem T.jaUsado."
+    },
+    {
+      "descricao": "A janela balança na recusa. No produto, 'Já utilizado' não treme: o código exclui esse resultado do tremor, que vale para os inválidos.",
+      "gravidade": "cosmetica",
+      "criterio": "fidelidade_visual",
+      "evidencia": "Festa.tsx, NEGA(f - jaUsado); Portaria.tsx, classe so-tremer com exceção para ja_usado",
+      "correcao": "No quadro 473, trocar o balanço pela entrada do ícone como no produto (escala 0,6, 1,08 e 1 em 13 quadros) ou reduzir a amplitude de 9 para 4 px."
+    },
+    {
+      "descricao": "A fala cita lista do grupo e comprovante, e a imagem mostra só uma mão com um celular de tela ilegível. Não desmente, mas também não prova.",
+      "gravidade": "baixa",
+      "criterio": "fidelidade_visual",
+      "evidencia": "sf-130.jpg, sf-200.jpg; 3,95 a 6,9 s",
+      "correcao": "Depende do dono: 2 ou 3 comprovantes de Pix verdadeiros, com nome, CPF, chave e banco cobertos, filmados na tela de um celular à noite, para entrar em 'comprovante' (quadros 165 a 207). Sem eles, manter como está e não montar comprovante. Pesa cerca de 0,3 nesta nota e não justifica veto."
+    }
+  ],
+  "riscos": [
+    "O ingresso mostra 'Qua., 23 de dez. · 19:00'. Publicada depois dessa data, a peça exibe uma festa que já passou.",
+    "'Rafael Souza Lima já tem acesso ao painel' aparece junto do aviso de que ele ainda vai criar a senha. O texto é do produto; sugiro ao diretor anotar em studio/docs/dividas-do-produto.md.",
+    "O post precisa manter 'Telas reais do sistema com dados fictícios' e que o celular de quem lê precisa de internet: o vídeo não diz nenhum dos dois.",
+    "O toque em Enviar convite cai perto de y 1410, abaixo do limite conservador de y 1250 do estúdio: o texto do post aberto pode cobri-lo.",
+    "Em sf-200 há um retângulo escuro solto na grade (x 440 a 575, y 1400 a 1500) que parece resto da composição. Fora da minha competência; vale o motion conferir."
+  ],
+  "contra_o_meu_veredito": "A placa do QR fica legível por pouco mais de 1 s no total e o olho vai para o QR, que é real; o convite já se entende pelo toque em Enviar convite, sem precisar ler a resposta. Quem assiste uma vez, no celular, pode não notar nenhum dos dois, e nesse caso mockups e animação já mereceriam 9.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

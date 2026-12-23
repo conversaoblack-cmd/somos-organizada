@@ -1,0 +1,118 @@
+{
+  "avaliador": "estrategia-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Corrigir o clímax (quadros 529–631): reenquadrar e clarear a festa para ela ser a imagem mais forte da peça, e aproximar a escala do público no vão à do gancho. Sem isso a direção de arte e a composição ficam abaixo de 9.",
+  "evidencias_usadas": [
+    "auditoria-visual/rodada-5/pacote.md",
+    "studio/auditoria/rubrica-visual.md",
+    "studio/auditoria/rubrica.md",
+    "studio/auditoria/criterios-visual.json",
+    "01-briefing.md",
+    "02-direcao-de-arte.md",
+    "03-copy.md",
+    "studio/docs/jurisprudencia-do-dono.md",
+    "studio/marca/marca.md",
+    "studio/.claude/skills/somos-direcao-reels/SKILL.md",
+    "sincronia.md",
+    "qc.json",
+    "evidencias/folha-peca.jpg",
+    "evidencias/folha-gancho.jpg",
+    "evidencias/folha-sistema.jpg",
+    "evidencias/folha-trocas.jpg",
+    "evidencias/folha-trocas-2.jpg",
+    "evidencias/folha-portaria.jpg",
+    "evidencias/folha-virada.jpg",
+    "evidencias/folha-fechamento.jpg",
+    "evidencias/sf-0, 105, 130, 200, 255, 325, 360, 382, 412, 435, 485, 535, 550, 565, 580, 615, 637, 650, 690, 790 (.jpg)",
+    "studio/src/composicoes/festa/Festa.tsx (para dar correção com valor)",
+    "studio/scripts/compor-porta-festa.py (para dar correção com valor)",
+    "studio/public/festa/LICENCAS.md"
+  ],
+  "notas": {
+    "direcao_de_arte": 8.5,
+    "composicao": 8.6
+  },
+  "justificativa": {
+    "direcao_de_arte": {
+      "natureza": "execucao",
+      "texto": "Há uma imagem-conceito própria: a diretoria do lado de fora da porta acesa, a mesma porta voltando na virada, e a festa que se fecha e vira o quadrado amarelo da marca. Essa estrutura nasce da objeção do briefing e não serve inteira para outra marca, por isso passa de 8. O universo filmado, porém, é plateia de show: nenhum plano tem sinal visual de torcida. Tirando frase e telas, os planos de 18,8 a 21 s serviriam a um aplicativo de ingresso qualquer.",
+      "por_que_nao_e_10": "O clímax é a imagem mais genérica e menos nítida da peça (recorte ampliado cerca de 2,4 vezes, com blocos visíveis no quadro 615), o público do vão muda de escala entre o gancho e a virada, e a segunda frase fala em lista e comprovante sem mostrar nenhum dos dois. O comprovante verdadeiro, que só o dono tem, pesa cerca de 0,3 ponto aqui: sozinho não impede o 9. Para passar de 9,3 seria preciso filmagem de festa de torcida cedida pelo dono (bateria, bandeirão liso, faixa sem clube)."
+    },
+    "composicao": {
+      "natureza": "execucao",
+      "texto": "Um herói por quadro em quase toda a peça, frase sempre no mesmo lugar (y 290) e livre do conteúdo, fundo das telas quieto, janela com cerca de 960 px, fecho com três elementos em ordem clara e botão acima de y 1250. O gancho se lê em 1 s: silhueta, porta, festa.",
+      "por_que_nao_e_10": "No clímax, a nuca escura e desfocada do primeiro plano ocupa o centro e tapa o herói (quadros 595–631); a tela 'Convite enviado' tem texto cortado pelo aviso; e os gestos que provam o produto ficam abaixo do limite conservador de y 1250."
+    }
+  },
+  "pontos_fortes": [
+    "Quadro 0 já é o gancho: silhueta parada diante da festa, frase inteira legível e 'sempre perde' em amarelo; funciona no mudo.",
+    "A mesma porta abre e resolve a história, o que torna a promessa 'sai da porta' visível e não só dita.",
+    "A festa que vira o quadrado amarelo do logo (21,07–21,47 s) faz a marca chegar por causa da história, sem cartela solta.",
+    "LIBERADO e JÁ UTILIZADO são lidos de relance e provam a objeção da porta com tela real.",
+    "Fecho limpo: marca, uma frase e 'Link na bio' na tela por cerca de 5,8 s, que é o único passo do funil que a peça controla."
+  ],
+  "problemas": [
+    {
+      "descricao": "O clímax tem o herói tapado: a nuca escura e desfocada sobe até y ~1070 no centro do quadro e ocupa a metade de baixo; o que se vê de 'curte a festa' é uma mão e cabeças de costas.",
+      "gravidade": "media",
+      "criterio": "composicao",
+      "evidencia": "sf-580, sf-615; folha-virada 19,7–21,0 s",
+      "correcao": "compor-porta-festa.py, modo travessia: na transformação do show, trocar o centro vertical fixo 500 por uma rampa de 500 (i=40) a 440 (i=60) e manter 440 até o fim. O conteúdo desce cerca de 145 px, a nuca sai do centro e os rostos com a mão erguida ficam em y ~1000–1250. Conferir nos quadros 590, 605, 615 e 631 e regerar o trecho usado por PortaViraMarca (trimBefore 103)."
+    },
+    {
+      "descricao": "A festa, que é a recompensa, é menos luminosa que as telas: o cartão laranja de recusa (1,85 s) é o momento mais claro e saturado da peça, e a festa volta a marrom escuro cerca de 1 s depois do impacto.",
+      "gravidade": "media",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-485 contra sf-615; folha-virada 19,2 s contra 20,5 s; folha-peca",
+      "correcao": "Quadros 577–631: subir contraste(sh*1.12) para contraste(sh*1.35), reduzir o escurecimento de base de .5*w*BASE para .3*w*BASE e, em Festa.tsx, baixar a SombraDaFrase da virada de 0.76 para 0.60 a partir do quadro 577 (a frase já tem sombra própria). Conferir se 'curte a festa' segue legível e se o dourado não vira oliva."
+    },
+    {
+      "descricao": "A porta é a mesma, mas o público dentro dela não: no gancho as pessoas são pequenas e distantes; na virada, cabeças cerca de 2,5 vezes maiores encostam na soleira, sem corpo, como uma faixa recortada. Enfraquece o reconhecimento da porta, que é a ideia da peça.",
+      "gravidade": "media",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-105 contra sf-535 e sf-550; folha-virada 17,7–18,4 s",
+      "correcao": "compor-porta-festa.py, travessia: começar ZS em ~1.6 no i=0 e chegar a 2.42 no i=40 (rampa suave), em vez de 2.42 desde o começo; manter o limite LIM que deixa a mão ofensiva fora. Se 1.6 voltar a parecer telão, usar 1.9. Conferir nos quadros 529, 540, 550 e 560."
+    },
+    {
+      "descricao": "Nada na imagem diz torcida: a multidão é plateia de show voltada para o palco. É o que mais aproxima a peça de 'poderia ser de outra marca'.",
+      "gravidade": "media",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-580, sf-615, sf-0, folha-fechamento",
+      "correcao": "Não é alcançável com o banco disponível. Pedir ao dono 1 clipe vertical de 5 a 10 s de festa de torcida, sem escudo nem nome de clube e com autorização de imagem, para substituir os quadros 577–631. Não segurar a peça por isso: registrar como pendência."
+    },
+    {
+      "descricao": "A frase 'conferindo lista do grupo e comprovante' aparece sobre um celular visto de lado, sem lista nem comprovante legível: no mudo, a imagem mostra só alguém mexendo no celular.",
+      "gravidade": "baixa",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-130, sf-200",
+      "correcao": "Quando o dono enviar o comprovante com os dados cobertos: inserir nos quadros 166–207 em tela cheia, no lugar do fim da mão no celular, com a mesma luz âmbar. Até lá, manter como está; não montar comprovante."
+    },
+    {
+      "descricao": "Na tela 'Convite enviado', o aviso 'Usuário convidado.' corta ao meio o texto do botão atrás dele e a tela traz um parágrafo de 5 linhas por menos de meio segundo: ruído que ninguém lê.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-382; folha-trocas 12,73–12,93 s",
+      "correcao": "Quadros 375–388: reduzir a altura da janela para ~690 px assim que 'convidado' entra (termina logo abaixo da caixa verde, y ~1210) e soltar o aviso 24 px abaixo dela, como já é feito com 'Código Pix copiado'."
+    },
+    {
+      "descricao": "Gestos que provam o produto ficam abaixo de y 1250, limite conservador do estúdio: 'Enviar convite' em y ~1410, aviso do Pix em 1375–1550 e base do QR do ingresso em 1385. Com o texto do post aberto, parte some; no Reels fechado, continuam visíveis.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-255, sf-325, sf-360",
+      "correcao": "No bloco das telas, subir a janela 40 px (JANELA.y 620 para 580 com frase em três linhas; deslocamento de 100 para 80 com frase em duas) e conferir com um print atual do Reels. Não reduzir a janela: o texto do app cairia abaixo de 38 px."
+    }
+  ],
+  "riscos": [
+    "Público: sem sinal visual de torcida, o alcance pode vir de frequentador de show, que não cadastra torcida. A frase 'Sua diretoria' filtra; acompanhar cadastros, não visualizações.",
+    "O ingresso mostra 'Qua., 23 de dez. · 19:00': publicada semanas depois, a peça parece velha. Se for reaproveitada, regravar com data futura.",
+    "O e-mail 'rafael@example.com' denuncia dado de exemplo para quem pausa; o aviso de dados fictícios precisa estar no texto do post.",
+    "Custo de oportunidade: é a quinta rodada visual. Depois do ajuste do clímax, novas rodadas em cima do mesmo clipe tendem a render pouco; filmagem e comprovante do dono rendem mais por hora.",
+    "Fora da peça, o funil trava no vídeo de verificação e na conta da Pagar.me: a promessa 'antes da próxima festa' depende de cadastrar com folga, como o texto do post já avisa.",
+    "Movimento e som foram inferidos por quadros e tabela de sincronia; não assisti ao vídeo.",
+    "Argumento contra o meu próprio veredito: no celular, com som e em movimento, a nuca e a troca de escala passam em menos de 2 s e o impacto da bateria carrega a virada; segurar a peça por isso pode custar mais cadastros (dias sem publicar) do que o ajuste traz."
+  ],
+  "metrica_que_confirma": "Retenção entre 17 e 21 s (a virada segura ou derruba), retenção nos 3 s ≥ 60%, toques no link da bio ≥ 1% do alcance e cadastros de torcida em 7 dias. Queda forte em 18–21 s confirma que o clímax está fraco.",
+  "resposta_ao_portao": "É publicidade com ideia própria (porta, travessia e festa que vira a marca), não banco com interface por cima. Mas o plano da festa, isolado, ainda poderia ser de outra marca.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

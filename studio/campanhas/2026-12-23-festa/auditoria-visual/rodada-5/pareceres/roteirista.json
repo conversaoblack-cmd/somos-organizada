@@ -1,0 +1,113 @@
+{
+  "avaliador": "roteirista",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Dar tempo e recorte limpo à tela \"Convite enviado\" (hoje parada só ~7 quadros, com um botão cortado ao meio pelo aviso) e tirar a borda da porta de trás da terceira linha da frase na virada.",
+  "evidencias_usadas": [
+    "rodada-5/pacote.md",
+    "auditoria/rubrica-visual.md",
+    "auditoria/rubrica.md",
+    "auditoria/criterios-visual.json",
+    "02-direcao-de-arte.md",
+    "03-copy.md",
+    "docs/jurisprudencia-do-dono.md",
+    "marca/marca.md",
+    "somos-direcao-reels/SKILL.md",
+    "rodada-5/sincronia.md",
+    "rodada-5/qc.json",
+    "src/composicoes/festa/Festa.tsx (para conferir os tempos das trocas e as medidas da janela)",
+    "evidencias/folha-peca.jpg",
+    "evidencias/folha-gancho.jpg",
+    "evidencias/folha-sistema.jpg",
+    "evidencias/folha-trocas.jpg",
+    "evidencias/folha-trocas-2.jpg",
+    "evidencias/folha-portaria.jpg",
+    "evidencias/folha-virada.jpg",
+    "evidencias/folha-fechamento.jpg",
+    "evidencias/onda.png",
+    "evidencias/sf-0, 45, 105, 130, 200, 225, 255, 285, 325, 360, 382, 393, 412, 435, 465, 485, 535, 550, 565, 580, 615, 637, 650, 690, 790 (.jpg)"
+  ],
+  "notas": {"composicao": 8.7, "tipografia": 9.0, "ritmo": 8.7, "animacao": 8.8},
+  "justificativa": {
+    "composicao": {
+      "natureza": "execucao",
+      "texto": "Um herói por quadro em quase toda a peça: silhueta no vão, celular na mão, janela do sistema, resultado do leitor, marca. A frase fica no mesmo lugar (y 290), fora do cabeçalho do Reels, e a janela de ~960 px deixa a prova grande. Fundo das telas escuro e calmo.",
+      "por_que_nao_e_10": "Não chega a 9 porque o quadro 382 empilha título, caixa de texto de 5 linhas, botão cortado ao meio e aviso por cima: quatro coisas sem herói. Na virada, a borda clara da porta passa por trás da frase (sf-550), e na festa a cabeleira escura ocupa o centro de baixo do quadro (sf-580, sf-615)."
+    },
+    "tipografia": {
+      "natureza": "execucao",
+      "texto": "Archivo pesada, corpo 78 (92 no fecho), um destaque amarelo por frase, frase inteira desde o corte e palavra que acende com a voz. No mudo, o gancho se lê no quadro 0 (sf-0). Contraste bom também nas palavras à espera.",
+      "por_que_nao_e_10": "A quebra \"conferindo lista do / grupo e comprovante\" parte a expressão \"lista do grupo\"; e a terceira linha da virada cruza a borda da porta por alguns quadros."
+    },
+    "ritmo": {
+      "natureza": "hipotese",
+      "texto": "Os cortes caem no começo das frases, o gancho tem ~3,1 s para 8 palavras, LIBERADO fica ~1 s e JÁ UTILIZADO ~1,85 s, com respiro antes da virada. A virada em tomada única é a recompensa certa no lugar certo.",
+      "por_que_nao_e_10": "Entre 11,3 e 13,95 s passam cinco estados (formulário, toque, enviando, convite enviado, leitor com QR) e \"Convite enviado\" fica parado só do quadro 381 ao 388 (~0,23 s): quem assiste no mudo não lê a prova de \"você escala alguém\". Logo depois, JÁ UTILIZADO tem quase 2 s: o tempo está mal distribuído.",
+      "metrica_que_confirma": "Retenção nos 3 s e taxa de pulo (gancho); curva de retenção entre 11 e 14 s (queda ou volta para rever confirma a pressa) e retenção média."
+    },
+    "animacao": {
+      "natureza": "execucao",
+      "texto": "As telas agem como produto: toque, botão que escurece, aviso, confirmação que sobe, rolagem até o ingresso, envio com carregamento, segundo celular entrando, QR que assenta na mira, recusa que balança. A festa que encolhe até o quadrado amarelo da marca tem função e é própria. Movimento inferido entre quadros.",
+      "por_que_nao_e_10": "Em \"conferindo lista do grupo e comprovante\" (3,95 a 6,9 s) nenhuma conferência aparece: a tela do celular está de perfil e não se vê toque, embora o som marque três toques e uma vibração (4,2; 4,62; 5,75; 6,3 s)."
+    }
+  },
+  "pontos_fortes": [
+    "Quadro 0 já entrega o gancho no mudo: homem preso no vão, festa acesa atrás, \"sempre perde\" em amarelo.",
+    "A mesma porta abre e fecha a história, e a virada atravessa sem corte (17,63 a 21,07 s).",
+    "LIBERADO cai na palavra \"porta\" e JÁ UTILIZADO na palavra \"uma\": imagem e voz provam a mesma coisa no mesmo instante.",
+    "Frase sempre no mesmo lugar, inteira desde o corte, com um só destaque.",
+    "A festa vira o quadrado amarelo do logo no silêncio antes de \"Cadastre\"."
+  ],
+  "problemas": [
+    {
+      "descricao": "\"Convite enviado\" fica parado ~7 quadros antes de ser empurrado pelo leitor. É a prova de \"você escala alguém\" e não dá tempo de ler nem o título com calma.",
+      "gravidade": "media",
+      "criterio": "ritmo",
+      "evidencia": "folha-trocas 12,633 a 13,033 s; Festa.tsx: enviado 12,5 + 6 quadros, leitor 12,95",
+      "correcao": "Em T: folha e escala 11,3 -> 11,15; envia 12,2 -> 11,9 (quadro 357); enviado 12,5 -> 12,15 (quadro ~365, em \"escala\"). Manter leitor em 12,95. A tela fica parada ~0,6 s em vez de 0,23 s. Mover junto os sons: pagina3 para 11,11, toque para 11,9 e encaixe do convite para 12,17."
+    },
+    {
+      "descricao": "Na tela \"Convite enviado\", o aviso \"Usuário convidado.\" corta ao meio o botão \"Copiar endereço do painel\" e repete a confirmação que já está no título e na caixa verde.",
+      "gravidade": "media",
+      "criterio": "composicao",
+      "evidencia": "sf-382, y 1238 a 1445; também sf-393",
+      "correcao": "Encolher a janela junto com a troca, para ela acabar antes do botão: h = PIX + 27*pago + 34*desce + 179*folha - 290*convidado (de ~975 para ~685 px, base em y ~1215). Ficam só o título e \"E-mail enviado\", sem redesenhar a tela real."
+    },
+    {
+      "descricao": "A fala diz \"conferindo lista do grupo e comprovante\", mas a cena mostra só um celular de perfil, sem conferência visível; os sons de toque e vibração não têm ação correspondente na imagem.",
+      "gravidade": "media",
+      "criterio": "animacao",
+      "evidencia": "folha-gancho 4,0 a 6,667 s; sf-130, sf-200; sincronia.md 4,2 / 4,62 / 5,75 / 6,3 s",
+      "correcao": "Com o material atual: no quadro da vibração (139) e nos dos toques (126, 173, 189), acender a luz da tela no polegar e na borda do aparelho (+25% de brilho, sobe em 2 quadros e cai em 8), para cada som ter causa visível. Solução completa: comprovantes reais cedidos pelo dono, com dados cobertos, num plano da tela entre 5,5 e 6,9 s."
+    },
+    {
+      "descricao": "Na travessia, a borda superior da porta (escuro em cima, laranja embaixo) passa por trás da frase; em sf-550 ela encosta na base de \"e curte a festa.\"",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-550 (borda em y ~527); folha-virada 18,2 a 18,7 s",
+      "correcao": "Quadros 541 a 566: pôr atrás da frase um degradê escuro próprio (rgba(20,10,4,0.6) de y 250 a 560, sumindo até y 640), com entrada e saída de 6 quadros, para a borda perder contraste enquanto cruza o texto."
+    },
+    {
+      "descricao": "A quebra de linha separa \"lista do\" de \"grupo\".",
+      "gravidade": "baixa",
+      "criterio": "tipografia",
+      "evidencia": "sf-105, sf-130, sf-200",
+      "correcao": "Testar \"Fica na porta, / conferindo lista / do grupo e comprovante.\" só nesta frase com corpo ~70, para a última linha caber em x 120 a 960. Se a mudança de corpo incomodar na troca, manter como está."
+    },
+    {
+      "descricao": "Na recompensa, a cabeleira escura e desfocada toma o centro de baixo do quadro e só uma mão se levanta: a festa fica menos festiva que a promessa \"curte a festa\".",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-580, sf-615; folha-virada 19,2 a 21,03 s",
+      "correcao": "Do quadro 576 ao 632, subir o recorte do clipe ~120 px e aproximar 1,08x com origem em 60% 45%, para o rosto e a mão dominarem. Se a mão que lembrava gesto ofensivo voltar ao quadro, não fazer; aí só outro clipe de público com braços erguidos resolve."
+    }
+  ],
+  "riscos": [
+    "Comprovantes reais ainda não vieram do dono: pesa cerca de 0,2 em animação e nada nos outros critérios desta cadeira. Não justifica montar comprovante falso.",
+    "A base das telas do leitor vai até y ~1640; \"Confira o documento com foto\" e o aviso do Pix copiado (y 1375 a 1550) podem ficar sob o texto do Reels. O essencial (LIBERADO, JÁ UTILIZADO) está acima de y 1250.",
+    "A tela \"Convite enviado\" diz \"já tem acesso ao painel\"; parada por mais tempo, essa linha passa a ser lida. A cadeira de produto deve confirmar que ela não confunde.",
+    "O destaque amarelo em \"uma vez só\" fica perto da tela laranja de JÁ UTILIZADO e perde um pouco de força."
+  ],
+  "contra_o_proprio_veredito": "O espectador não precisa ler \"Convite enviado\": o toque no botão, o verde e a voz já contam que alguém foi escalado, e a tela seguinte prova o resultado. Por esse raciocínio, os defeitos são de poucos quadros, só visíveis em pausa, e ritmo e composição mereceriam 9. Mantive abaixo porque é a única prova da frase \"você escala alguém\" e o público muitas vezes assiste no mudo.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}
