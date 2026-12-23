@@ -1,0 +1,255 @@
+{
+  "situacao": "BLOQUEADA",
+  "nota": 7.83,
+  "cobertura": 1,
+  "meta": 9,
+  "nota_execucao": {
+    "nota": 7.92,
+    "cobertura": 1,
+    "criterios": [
+      "argumento",
+      "clareza",
+      "linguagem",
+      "extensao",
+      "fidelidade"
+    ]
+  },
+  "previsao_de_conteudo": {
+    "nota": 7.74,
+    "cobertura": 1,
+    "criterios": [
+      "objetivo",
+      "gancho",
+      "promessa",
+      "cta"
+    ]
+  },
+  "criterios": {
+    "objetivo": {
+      "media": 7.23,
+      "peso": 0.15,
+      "natureza": "hipotese",
+      "notas": [
+        {
+          "avaliador": "estrategia-review",
+          "nota": 7
+        },
+        {
+          "avaliador": "marketing-review",
+          "nota": 7.5
+        },
+        {
+          "avaliador": "torcida-review",
+          "nota": 7.2
+        }
+      ]
+    },
+    "gancho": {
+      "media": 7.85,
+      "peso": 0.15,
+      "natureza": "hipotese",
+      "notas": [
+        {
+          "avaliador": "marketing-review",
+          "nota": 8.2
+        },
+        {
+          "avaliador": "roteirista",
+          "nota": 7.5
+        }
+      ]
+    },
+    "argumento": {
+      "media": 7.8,
+      "peso": 0.12,
+      "natureza": "execucao",
+      "notas": [
+        {
+          "avaliador": "estrategia-review",
+          "nota": 7.8
+        },
+        {
+          "avaliador": "marketing-review",
+          "nota": 7.8
+        },
+        {
+          "avaliador": "roteirista",
+          "nota": 7.8
+        }
+      ]
+    },
+    "promessa": {
+      "media": 7.67,
+      "peso": 0.1,
+      "natureza": "hipotese",
+      "notas": [
+        {
+          "avaliador": "estrategia-review",
+          "nota": 8
+        },
+        {
+          "avaliador": "marketing-review",
+          "nota": 7.5
+        },
+        {
+          "avaliador": "produto-review",
+          "nota": 7.5
+        }
+      ]
+    },
+    "clareza": {
+      "media": 8.07,
+      "peso": 0.12,
+      "natureza": "execucao",
+      "notas": [
+        {
+          "avaliador": "marketing-review",
+          "nota": 8.2
+        },
+        {
+          "avaliador": "produto-review",
+          "nota": 8.2
+        },
+        {
+          "avaliador": "roteirista",
+          "nota": 7.8
+        }
+      ]
+    },
+    "linguagem": {
+      "media": 8.15,
+      "peso": 0.1,
+      "natureza": "execucao",
+      "notas": [
+        {
+          "avaliador": "roteirista",
+          "nota": 8.5
+        },
+        {
+          "avaliador": "torcida-review",
+          "nota": 7.8
+        }
+      ]
+    },
+    "extensao": {
+      "media": 9,
+      "peso": 0.06,
+      "natureza": "execucao",
+      "notas": [
+        {
+          "avaliador": "marketing-review",
+          "nota": 9
+        },
+        {
+          "avaliador": "roteirista",
+          "nota": 9
+        }
+      ]
+    },
+    "fidelidade": {
+      "media": 7,
+      "peso": 0.1,
+      "natureza": "execucao",
+      "notas": [
+        {
+          "avaliador": "produto-review",
+          "nota": 7
+        },
+        {
+          "avaliador": "torcida-review",
+          "nota": 7
+        }
+      ]
+    },
+    "cta": {
+      "media": 8.4,
+      "peso": 0.1,
+      "natureza": "hipotese",
+      "notas": [
+        {
+          "avaliador": "estrategia-review",
+          "nota": 8.6
+        },
+        {
+          "avaliador": "marketing-review",
+          "nota": 8.3
+        },
+        {
+          "avaliador": "produto-review",
+          "nota": 8.3
+        }
+      ]
+    }
+  },
+  "minimo_por_criterio": 9,
+  "abaixo_do_minimo": [
+    "objetivo",
+    "gancho",
+    "argumento",
+    "promessa",
+    "clareza",
+    "linguagem",
+    "fidelidade",
+    "cta"
+  ],
+  "bloqueios": [
+    {
+      "tipo": "veto",
+      "avaliador": "marketing-review"
+    },
+    {
+      "tipo": "problema_critico",
+      "avaliador": "marketing-review",
+      "descricao": "Cruza a linha do dono: 230 entradas para 200 pagantes, seguido de 'comprovante na porta não segura essa conta', insinua que 30 pessoas entraram sem pagar (golpe do torcedor ou porta frouxa)."
+    },
+    {
+      "tipo": "veto",
+      "avaliador": "produto-review"
+    },
+    {
+      "tipo": "veto",
+      "avaliador": "roteirista"
+    },
+    {
+      "tipo": "problema_critico",
+      "avaliador": "roteirista",
+      "descricao": "O gancho deixa a conclusão de que 30 pessoas entraram sem pagar: insinua golpe do torcedor ou entrada liberada pela diretoria."
+    },
+    {
+      "tipo": "veto",
+      "avaliador": "torcida-review"
+    }
+  ],
+  "descartadas": [],
+  "cadeiras": [
+    {
+      "avaliador": "estrategia-review",
+      "veredito": "APROVA COM CONDIÇÃO"
+    },
+    {
+      "avaliador": "marketing-review",
+      "veredito": "VETA"
+    },
+    {
+      "avaliador": "produto-review",
+      "veredito": "VETA"
+    },
+    {
+      "avaliador": "roteirista",
+      "veredito": "VETA"
+    },
+    {
+      "avaliador": "torcida-review",
+      "veredito": "VETA"
+    }
+  ],
+  "arquivos": [
+    "estrategia-review.json",
+    "marketing-review.json",
+    "produto-review.json",
+    "roteirista.json",
+    "torcida-review.json"
+  ],
+  "qc": null,
+  "erros": []
+}

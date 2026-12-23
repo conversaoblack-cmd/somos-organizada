@@ -515,3 +515,11 @@ embaixo, arquibancada de quadradinhos chamando atenção atrás, legenda): preci
   `auditoria-copy/rodada-8`. Da r6 à r8 a nota estabilizou: cada troca de frase resolve um ponto e abre outro do mesmo tamanho.
 - Extensão e fidelidade chegam a 9,5. Objetivo, gancho, promessa e CTA: as cadeiras dizem que texto não move mais (imagem, retenção e
   cadastros reais). **Lição:** perguntar "resolve no texto?" a cada nota abaixo da meta, já na 1ª rodada, para saber quando parar.
+
+### Festa: teste cego de ideias (r9, 23/12)
+
+- Dono: "ainda dá para melhorar… o caminho é esse". Quatro roteiros às cegas, com a v8 misturada: v8 9,06 · "menos quem organizou" 9,06 ·
+  "trezentos comprovantes" 8,85 · "200 pagaram, 230 entraram" 7,83 e **vetado** (insinua quem entrou sem pagar).
+- **Lição:** a mesma v8 tirou 9,33 avaliada sozinha e 9,06 ao lado de outras. Nota isolada tem folga de uns 0,3; para escolher, compare
+  às cegas com a versão atual no meio.
+- A v8 ganha em argumento e fidelidade; a "surpresa" ganha em linguagem, gancho e extensão. A r10 testa três fusões.
