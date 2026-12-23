@@ -531,3 +531,5 @@ embaixo, arquibancada de quadradinhos chamando atenção atrás, legenda): preci
   dentro da folga da nota avulsa, e a v9 nunca foi comparada direto com a v8. Objetivo, gancho, promessa e CTA: todas as cadeiras que os
   pontuam dizem que **não sobem com texto** (retenção, imagem, cliques, cadastro). A v10 aplica dois ajustes da r12 ("Você escala alguém
   pra ler o QR na porta" e "quando a torcida estiver no ar"), **sem nova nota**. Aguarda o dono.
+- **Copy v10 da Festa APROVADA pelo dono (23/12/2026).** Texto da voz em `audio/festa/take/PARA-ELEVENLABS.md` (Lucas Z, Speed 1,0).
+  Próximo: o dono gera o take; depois, direção visual começando pela cena da porta.

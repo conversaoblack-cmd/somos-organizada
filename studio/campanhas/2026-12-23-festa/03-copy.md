@@ -1,4 +1,4 @@
-# Copy · Festa (2026-12-23) · v10 · v9 avaliada na rodada 12, com dois ajustes ainda sem nota
+# Copy · Festa (2026-12-23) · v10 · APROVADA pelo dono em 23/12/2026 (v9: 9,36 na rodada 12; os dois ajustes da v10 não têm nota própria)
 
 Objeção: **"A festa a gente vende no Pix e na lista do grupo, e funciona."** Briefing em `01-briefing.md`.
 
