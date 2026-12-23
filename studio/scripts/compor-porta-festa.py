@@ -4,7 +4,7 @@ Porta da "Festa", em camadas: parede e piso (Coverr, contraluz), a festa lá for
 homem em silhueta por cima. Só o lado de fora é trocado; a pessoa não é alterada (fica em contraluz, sem rosto).
 Uso: python3 scripts/compor-porta-festa.py porta <homem.mp4> <show.mp4> <saida.mp4|prefixo> [quadros]
      python3 scripts/compor-porta-festa.py travessia <homem.mp4> <show.mp4> <saida.mp4|prefixo> [quadros]
-  festa      = <publico.mp4> - <saida>: o público de costas na mesma luz quente, com exposição constante (o refletor do clipe apaga).
+  grade      = <celular.mp4> <show.mp4> <saida>: a mão no celular em contraluz numa grade; o dia atrás da grade vira a festa desfocada.
   porta      = o homem parado diante da festa (gancho).
   travessia  = a mesma porta, sem ele: em 48 quadros a câmera atravessa o vão e segue dentro da festa, sem corte (virada).
 Precisa de numpy e Pillow. Saída sem .mp4 = alguns quadros em PNG, para conferir.
@@ -23,17 +23,22 @@ def le(p,t,n,w,h,vf):
     return np.frombuffer(r,np.uint8).reshape(-1,h,w,3)
 def borra(m,s): return np.asarray(Image.fromarray((np.clip(m,0,1)*255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(s))).astype(np.float32)/255
 def suave(v,a,b): t=np.clip((v-a)/(b-a),0,1);return t*t*(3-2*t)
-def esquenta(b,mistura=.82):
-    l=(b@LUM)[...,None];return np.minimum((1-mistura)*b+mistura*np.clip(l**.9*QUENTE,0,1),.94)
-def contraste(b): return b*(1-.35)+.35*(b*b*(3-2*b))       # a festa perto da câmera perde o véu: igual na travessia e no plano seguinte
+def teto(b,t=.94):
+    """limita pelo canal mais alto, sem mudar o matiz: cortar canal por canal deixava o dourado verde-oliva"""
+    m=b.max(-1,keepdims=True);j=.75*t;return b*np.where(m>j,(j+(t-j)*(1-np.exp(-(m-j)/(t-j))))/np.maximum(m,1e-4),1)
+def esquenta(b,mistura=.96):
+    l=(b@LUM)[...,None];return teto((1-mistura)*b+mistura*l**.9*QUENTE)
+def contraste(b): b=np.clip((b-.05)/.95,0,1);return b*.55+.45*(b*b*(3-2*b))       # a festa perto da câmera perde o véu
 def grava(): return subprocess.Popen(['ffmpeg','-nostdin','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r','30','-i','-','-an','-c:v','libx264','-crf','15','-preset','fast','-pix_fmt','yuv420p','-movflags','+faststart','-g','15',saida],stdin=subprocess.PIPE)
-if MODO=='festa':
-    B=le(HOMEM,4.63,n,608,1080,'crop=608:1080:213:0');q=grava() if VIDEO else None
-    m=np.array([(x[::8,::8].astype(np.float32)/255@LUM).mean() for x in B]);m=np.convolve(np.pad(m,4,'edge'),np.ones(9)/9,'valid')
-    for i in range(0,n,1 if VIDEO else 14):
-        b=esquenta(np.asarray(Image.fromarray(B[i]).resize((W,H),Image.LANCZOS)).astype(np.float32)/255)
-        g=np.clip(.36/m[i],.8,2.0);b=1-np.exp(-b*g*1.25);b=np.minimum(contraste(b/(1-np.exp(-1.25*1.15))),.9)   # ombro suave: o clarão não estoura
-        f=(np.clip(b+np.random.default_rng(i).normal(0,.0035,(H,W,1)),0,1)*255+.5).astype(np.uint8)
+if MODO=='grade':
+    C=le(HOMEM,0,n,608,1080,'crop=608:1080:665:0');S=le(SHOW,.3,n,608,1080,'crop=608:1080:560:0');q=grava() if VIDEO else None
+    for i in range(0,n,1 if VIDEO else 30):
+        c=np.asarray(Image.fromarray(C[i]).resize((W,H),Image.LANCZOS)).astype(np.float32)/255;l=(c@LUM)[...,None]
+        s=esquenta(np.asarray(Image.fromarray(S[i]).filter(ImageFilter.GaussianBlur(9)).resize((W,H),Image.BICUBIC)).astype(np.float32)/255)
+        luz=np.clip((l-.13)/.5,0,1)**1.3                  # a grade continua sendo a grade; só a luz que passa por ela muda
+        baixo=1-.75*suave(np.arange(H,dtype=np.float32),1150,1750)[:,None,None]
+        o=teto(s*luz*1.2)*baixo+np.minimum(l,.13)*np.array([1.7,1.1,.7],np.float32)
+        f=(np.clip(o+np.random.default_rng(i).normal(0,.0035,(H,W,1)),0,1)*255+.5).astype(np.uint8)
         if q: q.stdin.write(f.tobytes())
         else: Image.fromarray(f).save(f'{saida}_{i:03d}.png')
     if q: q.stdin.close();q.wait()
@@ -86,6 +91,7 @@ def monta(show,ganho,homem=None,chao=chao):
     d=np.maximum(np.maximum(VL-X,X-bordaD),np.maximum(VT-Y,0));lambe=np.exp(-np.clip(d,0,None)/70)[...,None]
     par=par+cen*luz*lambe*.55
     fora=(suave(X,bordaD-6,bordaD)*suave(Y,VT-2,VT+4))[...,None];par=par*(1-fora)+par*fora*np.array([.26,.17,.10],np.float32)   # batente direito na luz da festa
+    esq=(1-suave(X,VL-6,VL))[...,None];par=par*(1-esq)+par*esq*np.array([.62,.46,.34],np.float32)
     ch=piso*(luz*1.05+np.array([.02,.025,.04],np.float32))*(1-.25*suave(Y,HOR,1080))[...,None]
     c=(chao*VAO)[...,None];v=VAO[...,None]*(1-fora)
     abaixo=suave(Y,HOR-10,HOR+30)[...,None]
@@ -99,47 +105,58 @@ def monta(show,ganho,homem=None,chao=chao):
 grade=np.ones(L,np.float32);grade[:200]=suave(np.arange(200),0,200);grade[-280:]=1-suave(np.arange(280),0,280)
 PE=np.array([13,10,12],np.float32)/255;_b=suave(np.arange(H,dtype=np.float32),1000,1500)[:,None,None]
 FUNDOV=np.broadcast_to(FUNDO*(1-_b)+PE*_b,(H,W,3)).astype(np.float32)   # embaixo, o escuro é quente como a festa
+LADO=70;PZ=1080/(1080+2*LADO);LP=round(L*PZ);YP=round(Y0+VT*(1-PZ))                       # abre o quadro para os dois batentes aparecerem
+def alarga(o):
+    """parede continua reta para os lados (borda repetida, escurecendo); o piso espelha"""
+    d3=((0,0),(LADO,LADO))+((0,0),)*(o.ndim-2);e=np.pad(o,d3,'edge');m=np.pad(o,d3,'reflect')
+    k=suave(np.arange(o.shape[0],dtype=np.float32),HOR-6,HOR+6).reshape((-1,)+(1,)*(o.ndim-1));return e*(1-k)+m*k
 def quadro(o):
-    q=FUNDOV.copy();g=grade[:,None,None]
-    q[Y0:Y0+L]=q[Y0:Y0+L]*(1-g)+o*g;return q
+    o=np.asarray(Image.fromarray((np.clip(alarga(o),0,1)*255+.5).astype(np.uint8)).resize((W,LP),Image.LANCZOS)).astype(np.float32)/255
+    q=FUNDOV.copy();g=np.interp(np.arange(LP)/PZ,np.arange(L),grade).astype(np.float32)[:,None,None]
+    q[YP:YP+LP]=q[YP:YP+LP]*(1-g)+o*g;return q
 p=grava() if VIDEO else None
 def sai(q,i):
     f=(np.clip(q+np.random.default_rng(i).normal(0,.0035,(H,W,1)),0,1)*255+.5).astype(np.uint8)   # pontilhado: o degradê escuro não faixa
     if p: p.stdin.write(f.tobytes())
     else: Image.fromarray(f).save(f'{saida}_{i:03d}.png')
 S=le(SHOW,SHOW_DE-(.42 if MODO=='travessia' else 0),n,1920,1080,'null')   # a virada acaba antes de o refletor do clipe apagar
+lm=np.array([(x[::9,::9].astype(np.float32)/255@LUM).mean() for x in S]);lm=np.convolve(np.pad(lm,5,'edge'),np.ones(11)/11,'valid')   # o refletor do clipe acende e apaga: compensa
 if MODO=='porta':
+    alvo=np.median(lm[:60])
     for i in range(0,n,1 if VIDEO else 40):
         b=Image.fromarray(S[i]).crop((360,0,1560,1080)).resize((L,972),Image.BICUBIC).filter(ImageFilter.GaussianBlur(7))
         show=np.zeros((L,L,3),np.float32);show[40:1012]=np.asarray(b).astype(np.float32)/255
-        sai(quadro(monta(esquenta(show),1.08,mascara_homem(i))),i)
+        sai(quadro(monta(teto(esquenta(show)*float(np.clip(alvo/lm[i],.8,1.7))),1.06,mascara_homem(i))),i)
 else:
     # 2,5D: a parede cresce muito mais que a festa (está mais perto); a festa entra em foco enquanto a câmera passa
     ENTRA=48
-    lm=np.array([(x[::9,::9].astype(np.float32)/255@LUM).mean() for x in S]);lm=np.convolve(np.pad(lm,5,'edge'),np.ones(11)/11,'valid');alvo=lm[ENTRA-8:ENTRA].mean()
+    alvo=lm[ENTRA-8:ENTRA].mean()
+    BASE=suave(np.arange(H,dtype=np.float32),1250,1920)[:,None,None]
+    # a câmera deriva para a esquerda: tira do quadro uma mão com o dedo erguido
+    pan=np.convolve(np.pad(np.interp(np.arange(n),[0,22,46,55,79,91,103,118],[0,0,85,125,150,190,240,280]),4,'edge'),np.ones(9)/9,'valid')
     CX,CY=507.,462.                                # ponto de fuga dentro do vão
     for i in range(0,n,1 if VIDEO else max(1,n//5)):
-        dentro_=i>=ENTRA;t=min(1.,i/(ENTRA-1));z=1.07*(9/1.07)**(t**1.6);zs=(.95+1.15*t**.8)*(1+.10*(1-np.exp(-max(0,i-ENTRA+1)/16)));foco=float(7*(1-suave(t,.3,.95)))
+        dentro_=i>=ENTRA;t=min(1.,i/(ENTRA-1));z=.93*(9/.93)**(t**1.75);zs=(.95+1.15*t**.8)*(1+.10*(1-np.exp(-max(0,i-ENTRA+1)/16)));foco=float(7*(1-suave(t,.3,.95)))
         dy=(960-(Y0+CY))*suave(t,.1,1.)            # o centro sobe até o meio da tela
         yc=Y0+CY+dy;xc=CX+(540-CX)*suave(t,0,1.)
         im=Image.fromarray(S[i])                       # o mesmo clarão do gancho
         # festa na tela inteira, em torno do mesmo ponto de fuga
-        sh=im.transform((W,H),Image.AFFINE,(1/zs,0,960-xc/zs,0,1/zs,540-yc/zs),Image.BICUBIC)
+        sh=im.transform((W,H),Image.AFFINE,(1/zs,0,960-(xc+pan[i])/zs,0,1/zs,540-yc/zs),Image.BICUBIC)
         if foco>.3: sh=sh.filter(ImageFilter.GaussianBlur(foco))
-        sh=esquenta(np.asarray(sh).astype(np.float32)/255);w=float(suave(t,.55,1.));sh=np.minimum(sh*(1-w)+contraste(np.clip(sh*1.12*(1+(np.clip(alvo/lm[i],.85,1.6)-1)*w),0,1))*w,.9)
-        if dentro_: sai(sh*1.08,i);continue
+        sh=esquenta(np.asarray(sh).astype(np.float32)/255);w=float(suave(t,.55,1.));sh=teto(sh*float(np.clip(alvo/lm[i],.85,1.6)));sh=sh*(1-w)+contraste(sh*1.12)*w;fl=.2*np.exp(-max(0,i-ENTRA)/8)*(i>=ENTRA-3);sh=teto(sh*(1+fl))*(1-.5*w*BASE)
+        if dentro_: sai(sh,i);continue
         luz=sh[int(yc-150*zs):int(yc+150*zs)].mean((0,1))
         # parede, piso e o recorte do vão, ampliados em torno do ponto de fuga
         # o piso acaba numa soleira (a faixa não cresce com a câmera) e sai por baixo do quadro: ninguém se dissolve nele
         cz=suave(Y,HOR-(70*(1-suave(t,.05,.3))+9)/z,HOR+(40*(1-suave(t,.05,.3))+5)/z)
         cenario=monta(np.broadcast_to(luz,(L,L,3)).astype(np.float32),1.,chao=cz)
         abre=VAO*(1-cz)
-        af=(1/z,0,CX-xc/z,0,1/z,CY-yc/z)
-        rgb=np.asarray(Image.fromarray((cenario*255).astype(np.uint8)).transform((W,H),Image.AFFINE,af,Image.BICUBIC)).astype(np.float32)/255
-        k=np.asarray(Image.fromarray((abre*255).astype(np.uint8)).transform((W,H),Image.AFFINE,af,Image.BICUBIC)).astype(np.float32)/255
-        g=np.asarray(Image.fromarray((np.broadcast_to(grade[:,None],(L,L))*255).astype(np.uint8)).transform((W,H),Image.AFFINE,af,Image.BICUBIC)).astype(np.float32)[...,None]/255
+        af=(1/z,0,CX+LADO-xc/z,0,1/z,CY-yc/z)
+        rgb=np.asarray(Image.fromarray((np.clip(alarga(cenario),0,1)*255).astype(np.uint8)).transform((W,H),Image.AFFINE,af,Image.BICUBIC)).astype(np.float32)/255
+        k=np.asarray(Image.fromarray((np.pad(abre,((0,0),(LADO,LADO)))*255).astype(np.uint8)).transform((W,H),Image.AFFINE,af,Image.BICUBIC)).astype(np.float32)/255
+        g=np.asarray(Image.fromarray((np.broadcast_to(grade[:,None],(L,L+2*LADO))*255).astype(np.uint8)).transform((W,H),Image.AFFINE,af,Image.BICUBIC)).astype(np.float32)[...,None]/255
         q=FUNDOV*(1-g)+rgb*g
-        ys=yc+(HOR-CY)*z;som=np.exp(-np.clip(ys-np.arange(H,dtype=np.float32),0,None)/(55*z**.5))[:,None,None]*.8*float(suave(t,.05,.3))
+        ys=yc+(HOR-CY)*z;som=np.exp(-np.clip(ys-np.arange(H,dtype=np.float32),0,None)/(75*z**.5))[:,None,None]*.8*float(suave(t,.05,.3))
         sh=sh*(1-som)                              # sombra de contato na soleira
-        sai(q*(1-k[...,None])+sh*1.08*k[...,None],i)
+        sai(q*(1-k[...,None])+sh*k[...,None],i)
 if p: p.stdin.close();p.wait()

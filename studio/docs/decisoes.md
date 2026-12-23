@@ -569,3 +569,7 @@ embaixo, arquibancada de quadradinhos chamando atenção atrás, legenda): preci
   `texting-at-twilight`); a câmera atravessa a porta e segue dentro da festa numa tomada só, com luz constante; convite gravado em janela baixa
   (`ALTURA_JANELA=480`) com toque em "Enviar convite"; telas sem a margem vazia (texto miúdo ~38 px); frase no corpo 78; a festa se fecha e
   vira o quadrado amarelo do logo. Bandeira lisa em banco livre não existe: teto de "é de torcida mesmo" depende de filmagem do dono.
+- **Festa, mesa visual, rodada 3 (23/12):** 8,44, sem veto (7,32 → 8,20 → 8,44). Consenso: frase final nascia sobre rosto e mãos, clarão verde-oliva,
+  toque em "Enviar convite" na faixa do Reels, mão do celular parecia de outra pessoa e lugar. Corrigido na rodada 4. **Lição:** limitar
+  a alta luz canal por canal muda a cor (dourado vira oliva); limite pelo canal mais alto. **Teto sem material do dono:** três cadeiras
+  dizem que direção de arte não chega a 9 sem festa de torcida filmada e comprovantes reais.

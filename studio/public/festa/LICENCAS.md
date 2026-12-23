@@ -5,7 +5,7 @@ Todos os clipes foram conferidos um a um em 23/12/2026: filmagem real (sem selo 
 | Arquivo | Clipe | Licença | Trecho e tratamento |
 |---|---|---|---|
 | `filmagem/homem-na-porta.mp4` | Coverr, https://coverr.co/videos/the-silhouette-of-a-man-who-is-standing-in-a-tunnel-my36yvtg8f, com o show https://coverr.co/videos/live-music-concert-fhbyqqs1vm ao fundo | Coverr License (https://coverr.co/license): uso comercial livre, sem crédito obrigatório; a Coverr declara ter autorização de imagem das pessoas | a partir de 0,1 s; o dia lá fora vira o show desfocado em luz quente (`scripts/compor-porta-festa.py`); homem em silhueta, sem alteração |
-| `filmagem/mao-noite.mp4` | Coverr, https://coverr.co/videos/texting-at-twilight | idem | a partir de 0,2 s, em luz quente; um quadro bem desfocado vira o fundo das telas (`fundo-telas.jpg`) |
+| `filmagem/mao-grade.mp4` | Coverr, https://coverr.co/videos/typing-on-a-smartphone-my6immja7t, com o mesmo show ao fundo | idem | a partir do começo; mão em contraluz numa grade; o dia atrás da grade vira o show desfocado (`scripts/compor-porta-festa.py grade`); a pessoa não é alterada. Um quadro bem desfocado vira o fundo das telas (`fundo-telas.jpg`) |
 | `filmagem/show-fundo.mp4` | Coverr, https://coverr.co/videos/live-music-concert-fhbyqqs1vm | idem | a partir de 0,3 s, luz quente, desfocado e escurecido |
 | `filmagem/travessia.mp4` | os mesmos dois clipes de `homem-na-porta.mp4` | idem | a mesma porta sem o homem; a câmera atravessa o vão e segue dentro do show, sem corte (`scripts/compor-porta-festa.py travessia`) |
 

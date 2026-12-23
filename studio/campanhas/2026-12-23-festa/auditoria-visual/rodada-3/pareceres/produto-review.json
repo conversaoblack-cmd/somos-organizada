@@ -1,0 +1,132 @@
+{
+  "avaliador": "produto-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Antes de ir ao dono: (1) terminar a passagem festa-marca antes de a frase do CTA entrar (hoje a frase nasce em cima do rosto e da mão do público, 21,5-21,75 s); (2) resolver a cena 'conferindo lista do grupo e comprovante', que não mostra nem lista nem comprovante e tem a pessoa sentada: com o comprovante verdadeiro do dono ou, enquanto ele não vem, com o recorte que tira a perna do quadro e com a pendência dita ao dono na entrega.",
+  "evidencias_usadas": [
+    "rodada-3/pacote.md",
+    "rodada-3/sincronia.md",
+    "rodada-3/qc.json",
+    "evidencias/folha-peca.jpg",
+    "evidencias/folha-gancho.jpg",
+    "evidencias/folha-sistema.jpg",
+    "evidencias/folha-trocas.jpg",
+    "evidencias/folha-trocas-2.jpg",
+    "evidencias/folha-portaria.jpg",
+    "evidencias/folha-virada.jpg",
+    "evidencias/folha-fechamento.jpg",
+    "evidencias/sf-0, 160, 240, 256, 285, 335, 377, 400, 418, 440, 485, 545, 578, 649, 790 (.jpg)",
+    "studio/auditoria/rubrica-visual.md, rubrica.md, criterios-visual.json",
+    "02-direcao-de-arte.md, 03-copy.md",
+    "studio/docs/jurisprudencia-do-dono.md, studio/marca/marca.md, studio/conhecimento/verdade-do-produto.md",
+    "studio/src/composicoes/festa/Festa.tsx",
+    "studio/public/festa/LICENCAS.md",
+    "studio/public/festa/telas/ (convite, leitor-2, pix-copiado, pix-confirmado, liberado, ja-utilizado)",
+    "campanhas/2026-12-23-festa/captura/ (festa-compra, festa-convite, festa-portaria-2)",
+    "web/src/modulos/portaria/Portaria.tsx, admin/ConviteUsuario.tsx e PortariaEquipe.tsx, publico/PaginaPedido.tsx (trechos), lib/formatos.ts (relativo)"
+  ],
+  "notas": {
+    "mockups": 9.0,
+    "animacao": 8.7,
+    "fidelidade_visual": 8.6
+  },
+  "justificativa": {
+    "mockups": {
+      "natureza": "execucao",
+      "texto": "Telas reais do produto, sem moldura, com 960 px de largura e nítidas. Conferi os textos no código: 'Copiar código Pix', 'Código Pix copiado. Cole no app do seu banco.', 'Pagamento confirmado!', 'Convidar porteiro' com a descrição exata, 'Aponte para o QR do ingresso', LIBERADO e JÁ UTILIZADO existem assim. O mesmo ingresso (Camila, EWGR-8FPX) vai da compra à recusa. Nenhuma faixa de demonstração ou de ambiente de teste aparece.",
+      "por_que_nao_e_10": "Só detalhes baixos: rótulos do ingresso com corpo de cerca de 30 px e textos de apoio com cerca de 38 px (a regra é 40); canto duplo no leitor; mira encostada na borda de baixo; fatia de QR sobrando sob o aviso de copiado; falta o -origem.json das telas."
+    },
+    "animacao": {
+      "natureza": "execucao",
+      "texto": "Cada movimento conta um passo que o produto permite: toque e aviso de copiado, confirmação que sobe sozinha, rolagem até o ingresso, convite com toque em Enviar, QR entrando na mira, resultado que bate na tela. A ordem está certa e casa com a palavra falada. Movimento inferido pelas folhas de quadros, não assistido.",
+      "por_que_nao_e_10": "Um problema médio: a festa encolhe por trás da frase do CTA e a deixa ilegível nos primeiros quadros. E dois baixos de leitura: o leitor empurra o convite dentro da mesma janela, como se fosse o celular da diretoria, e a segunda leitura vem logo depois da primeira com 'há 1 minuto' na tela."
+    },
+    "fidelidade_visual": {
+      "natureza": "execucao",
+      "texto": "Nada do produto é inventado e nenhum recurso 'Comunicável: Não' aparece. Hora da entrada (18:03) coerente com a festa às 19:00. Marca só no fechamento, com azul no botão e amarelo no destaque; o verde e o laranja são das telas do produto.",
+      "por_que_nao_e_10": "A cena do problema fala de lista e comprovante e mostra só uma mão num celular visto de lado, com a pessoa sentada, enquanto a frase diz 'Fica na porta'. O comprovante verdadeiro é pedido expresso do dono (H8) e segue pendente. Além disso, a luz da festa fica verde-oliva no impacto."
+    }
+  },
+  "pontos_fortes": [
+    "O mesmo ingresso (nome, CPF mascarado, código e QR) atravessa compra, liberação e recusa: a prova de 'uma vez só' é verdadeira.",
+    "O Pix confirma sem 'Já paguei', como no produto, e o aviso de copiado é o real.",
+    "O toque em 'Enviar convite' fecha a ação de escalar alguém; o caminho Portaria > Convidar porteiro existe.",
+    "LIBERADO e JÁ UTILIZADO são lidos de relance no celular e caem junto com a fala.",
+    "A data de outra gravação, os contadores do leitor e as faixas de teste ficaram fora do recorte.",
+    "A virada não nasce da tela LIBERADO, respeitando a condição da copy."
+  ],
+  "problemas": [
+    {
+      "descricao": "A frase do CTA nasce em cima da festa que encolhe. 'sua torcida antes da próxima festa.' fica sobre rosto, mão e camiseta claros, e a borda do retângulo passa por trás das letras justamente quando a voz diz 'Cadastre'.",
+      "gravidade": "media",
+      "criterio": "animacao",
+      "evidencia": "sf-649; folha-trocas-2, 21,500 a 21,733 s (quadros 645-652)",
+      "correcao": "Adiantar a passagem para o respiro que já existe depois de 'festa.' (dita em 19,81 s): começar o encolhimento no quadro 631 (21,03 s) e terminar no 644, com o logo inteiro no 645. A frase 'Sua diretoria sai da porta...' apaga entre 627 e 631. 'Cadastre' entra no 645 já sobre fundo escuro, sem mexer na voz. O congelado de travessia.mp4 passa de trimBefore 116 para 102, e o efeito 'encaixe' vai de 21,88 para cerca de 21,45 s."
+    },
+    {
+      "descricao": "A cena 'conferindo lista do grupo e comprovante' não mostra lista nem comprovante. A tela do celular não é vista e a perna no canto de baixo revela alguém sentado, o que enfraquece 'Fica na porta'. O dono pediu comprovantes verdadeiros.",
+      "gravidade": "media",
+      "criterio": "fidelidade_visual",
+      "evidencia": "sf-160 (perna abaixo de y 1600); folha-gancho, 4,0 a 6,7 s",
+      "correcao": "Definitivo: 2 ou 3 comprovantes de Pix verdadeiros enviados pelo dono, com nome, CPF, chave e código da transação cobertos, em tela cheia entre os quadros 165 e 207 (a palavra 'comprovante' acende no 166). Não montar comprovante falso. Até lá: no bloco mao-noite, trocar de 1.03 / ate 1.16 / origem '45% 55%' por de 1.28 / ate 1.40 / origem '45% 45%' e somar um degradê rgba(7,10,18,0) em y 1350 até rgba(7,10,18,0.95) em y 1600, para sumir com a perna."
+    },
+    {
+      "descricao": "O leitor empurra o convite dentro da mesma janela. Para quem não é de tecnologia, parece que o celular da diretoria vira o leitor, quando no produto o porteiro lê no celular dele.",
+      "gravidade": "baixa",
+      "criterio": "animacao",
+      "evidencia": "folha-portaria, 13,133 s; Festa.tsx, Pagina dx={-troca * 320} dentro do mesmo contêiner",
+      "correcao": "Quadros 388 a 398: trocar de aparelho, não de página. A janela do convite sai inteira para a esquerda (translateX 0 a -1080) e uma segunda janela, com borda e sombra próprias, entra da direita (1080 a 0), com cerca de 60 px de fundo visível entre as duas."
+    },
+    {
+      "descricao": "A segunda leitura chega 1,8 s depois da primeira, mas a tela diz 'há 1 minuto'. O dado é verdadeiro na gravação; falta sinal de que o tempo passou.",
+      "gravidade": "baixa",
+      "criterio": "animacao",
+      "evidencia": "folha-portaria, 13,95 s (LIBERADO) e 15,78 s (JÁ UTILIZADO); sf-485",
+      "correcao": "Escurecer a janela para 35% por 4 quadros (443 a 446) quando o verde sai e só então mostrar o leitor vazio: lê-se como corte de tempo. Manter o print real, sem editar o texto."
+    },
+    {
+      "descricao": "A luz do palco fica verde-oliva no quarto superior esquerdo durante o impacto. A paleta da peça é âmbar e a marca não usa verde.",
+      "gravidade": "baixa",
+      "criterio": "fidelidade_visual",
+      "evidencia": "sf-578; folha-virada, 19,200 a 19,533 s",
+      "correcao": "Em scripts/compor-porta-festa.py (travessia), entre os quadros 566 e 590, puxar os matizes de 50 a 100 graus para 38 a 42 e reduzir a saturação deles em 30%; conferir no quadro 578 que o canto fica âmbar."
+    },
+    {
+      "descricao": "O verde do LIBERADO aparece mais claro no quadro final do que no print do produto, e o laranja, um pouco mais apagado. Pode ser conversão de cor no render ou só na extração das evidências; julguei a olho, sem medir.",
+      "gravidade": "baixa",
+      "criterio": "fidelidade_visual",
+      "evidencia": "sf-440 comparado com public/festa/telas/liberado.png; sf-485 comparado com ja-utilizado.png",
+      "correcao": "Medir um pixel do fundo verde no MP4 (quadro 440) e no print. Referência do produto: #22C55E. Se diferir mais de 5 por canal, corrigir a matriz de cor do render (bt709 na conversão e nas marcações), o que também acerta o amarelo #FFCC00 e o azul #2E6BFF."
+    },
+    {
+      "descricao": "Textos miúdos abaixo dos 40 px da regra H3: 'TITULAR (INTRANSFERÍVEL)', 'CÓDIGO' e o nome da torcida com corpo de cerca de 30 px; descrição do convite e 'Aguardando pagamento' com cerca de 38 px.",
+      "gravidade": "baixa",
+      "criterio": "mockups",
+      "evidencia": "sf-335, sf-377, sf-240",
+      "correcao": "No ingresso, quadros 318 a 341, aproximar o conteúdo da janela para 1,12 com origem à direita e embaixo (QR e código crescem). Nos demais, aceitar: a informação essencial já passa de 40 px."
+    },
+    {
+      "descricao": "Acabamento do recorte: canto duplo no topo do leitor (raio da janela 44 px, raio do cartão real cerca de 75 px) e fatia de QR cortada sob o aviso 'Código Pix copiado'.",
+      "gravidade": "cosmetica",
+      "criterio": "mockups",
+      "evidencia": "sf-400 e sf-418 (cantos em y 615); sf-240 e sf-256 (y 1490 a 1515)",
+      "correcao": "Animar o borderRadius da janela de 44 para 75 px enquanto o leitor está na tela (quadros 388 a 418 e 443 a 473). No Pix, descer o aviso 24 px (trocar o 18 por -6 em 'top: 900 - (199 * ESC + 18) * aviso') para cobrir a sobra do QR."
+    },
+    {
+      "descricao": "As telas da Festa não têm o arquivo -origem.json que a regra H7 pede; a origem está só no LICENCAS.md e nos roteiros de captura.",
+      "gravidade": "cosmetica",
+      "criterio": "mockups",
+      "evidencia": "public/festa/telas/ sem origem.json (as outras peças têm)",
+      "correcao": "Criar public/festa/telas/festa-origem.json com roteiro, data, ambiente e quais prints são de gravação anterior (leitor-1 e leitor-2)."
+    }
+  ],
+  "riscos": [
+    "Comprovante real pendente: pesa cerca de 0,4 ponto em fidelidade_visual e pode sozinho causar nova reprovação, porque é fala literal do dono. Avisar na entrega que a cena está sem ele.",
+    "O nome 'GUARDA ANIL' aparece de 10,4 a 11,6 s dentro do ingresso real. Não é rótulo do estúdio, mas a H4 é rígida com nome de torcida na tela: vale o dono confirmar.",
+    "O público do show tem rostos reconhecíveis (19 a 21,5 s). A licença cobre, mas o texto do post não pode sugerir que são clientes ou torcedores.",
+    "É um show genérico, sem sinal de torcida; só filmagem cedida pelo dono resolveria.",
+    "LIBERADO aparece sem a linha 'Confira o documento com foto' (recorte). Não desmente o produto, e o texto do post já explica a conferência."
+  ],
+  "contra_meu_veredito": "O argumento mais forte contra a condição: os dois problemas médios somam pouco tempo de tela (cerca de 0,25 s de frase ilegível e uma cena de 3 s cuja frase explica tudo), o produto está fiel do início ao fim e o comprovante depende do dono, não do estúdio. Por esse raciocínio, seria APROVA. Mantenho a condição porque o defeito do CTA cai no verbo que pede a ação e se corrige sem mexer na voz, e porque o comprovante real foi pedido literal do dono.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

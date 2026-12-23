@@ -1,0 +1,119 @@
+{
+  "avaliador": "roteirista",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "A festa termina de virar marca ANTES de 'Cadastre' ser dito (fecho começa no quadro 632, não no 645), para a frase do CTA nunca cair sobre o rosto e a mão do público; e o QR repousa pelo menos 9 quadros na mira antes de LIBERADO e de JÁ UTILIZADO.",
+  "evidencias_usadas": [
+    "auditoria-visual/rodada-3/pacote.md",
+    "auditoria/rubrica-visual.md", "auditoria/rubrica.md", "auditoria/criterios-visual.json",
+    "02-direcao-de-arte.md (v3)", "03-copy.md", "docs/jurisprudencia-do-dono.md", "marca/marca.md", ".claude/skills/somos-direcao-reels/SKILL.md",
+    "sincronia.md", "qc.json",
+    "evidencias/folha-peca.jpg", "evidencias/folha-gancho.jpg", "evidencias/folha-sistema.jpg", "evidencias/folha-trocas.jpg", "evidencias/folha-trocas-2.jpg", "evidencias/folha-portaria.jpg", "evidencias/folha-virada.jpg", "evidencias/folha-fechamento.jpg", "evidencias/onda.png",
+    "evidencias/sf-0, 45, 105, 160, 240, 256, 285, 335, 377, 400, 418, 440, 485, 545, 562, 578, 620, 649, 700, 790 (.jpg)",
+    "src/composicoes/festa/Festa.tsx (para dar quadro e valor nas correções)"
+  ],
+  "notas": {"composicao": 8.6, "tipografia": 8.7, "ritmo": 8.7, "animacao": 8.8},
+  "justificativa": {
+    "composicao": {
+      "natureza": "execucao",
+      "texto": "Um herói por quadro em quase toda a peça: a silhueta contra a festa (sf-0), a janela única do sistema, o público na virada (sf-620). A frase fica sempre em y 290, longe do que se lê, e o fundo das telas é escuro e quieto. O gancho e a virada usam o mesmo vão, e a ausência do homem conta a história sem legenda.",
+      "por_que_nao_e_10": "No fecho (645-652) a frase do CTA passa sobre rosto, mão e braço do público (sf-649). Prova essencial cai em faixa que o Reels cobre: o toque em 'Enviar convite' está em y 1515 (sf-377) e o fim de 'JÁ UTILIZADO' em x 998 (sf-485)."
+    },
+    "tipografia": {
+      "natureza": "execucao",
+      "texto": "Archivo pesada, corpo 78 e 92, frase inteira desde o corte, um destaque amarelo por frase, linhas sem salto e palavra acendendo com a voz. No mudo toda frase se lê.",
+      "por_que_nao_e_10": "Por cerca de 8 quadros o CTA fica a 45% sobre imagem clara e detalhada (sf-649). No quadro 0 o que mais brilha é 'Sua diretoria'; a perda ('sempre perde') espera quase 1 s em mostarda apagado. Na virada a terceira linha é cruzada pela borda do vão (sf-545)."
+    },
+    "ritmo": {
+      "natureza": "hipotese",
+      "texto": "Média de 2,4 palavras/s (68 palavras em 28,2 s), troca de informação nas palavras certas (confirmado em 'confere', ingresso em 'libera', recusa em 'uma vez') e respiro real antes da virada. Quase todas as frases cumprem o orçamento de leitura.",
+      "por_que_nao_e_10": "De 11,4 a 14,8 s passam convite, toque, leitor vazio, QR e LIBERADO. A frase desse trecho (9 palavras) fica 2,96 s para um orçamento de 3,2 s, e o QR só repousa 5 quadros na mira. Logo depois, JÁ UTILIZADO fica 1,85 s parado.",
+      "metrica_que_confirma": "retenção média e curva de retenção entre 11 e 18 s; retenção nos 3 s para o gancho; cliques no link da bio para o fecho"
+    },
+    "animacao": {
+      "natureza": "execucao",
+      "texto": "As ações têm causa: toque escurece o botão e gera o aviso, a confirmação sobe sozinha, o convite é enviado antes de o leitor entrar, a recusa balança como um não. A travessia da porta é a melhor ideia animada da peça. Movimento entre quadros inferido pelas folhas.",
+      "por_que_nao_e_10": "A leitura do QR é curta demais para se perceber como leitura. A festa que vira marca começa com um salto de luz (a sombra da frase some em um quadro, 21,467 para 21,500 s) e, em sf-649, parece uma foto encolhendo no canto. Há um clarão vermelho no polegar em 6,4 s sem causa na história."
+    }
+  },
+  "pontos_fortes": [
+    "Gancho e virada são a mesma porta: primeiro com ele preso nela, depois livre. A imagem paga a promessa do gancho.",
+    "A travessia (529-645) sem corte, com a festa ganhando foco enquanto 'sai da porta' acende.",
+    "Frase inteira no quadro 0: o gancho funciona no mudo.",
+    "LIBERADO e JÁ UTILIZADO com o mesmo nome e o mesmo código: a prova de 'uma vez só' se entende sem som.",
+    "Sistema numa janela só, com ações ligadas às palavras da voz."
+  ],
+  "problemas": [
+    {
+      "descricao": "A frase 'Cadastre sua torcida antes da próxima festa' entra sobre a festa ainda clara, por cima de rosto, mão e braço; três das quatro linhas estão a 45% e quase somem. A sombra da frase anterior desaparece no corte e a imagem clareia de repente.",
+      "gravidade": "media",
+      "criterio": "tipografia",
+      "evidencia": "sf-649; folha-trocas-2, 21,500 a 21,700 s",
+      "correcao": "Separar o começo do fecho da fala: criar T.fecha = 21,07 (quadro 632) e terminar a Virada e a frase dela ali (a frase fica 3,4 s, acima dos 3,2 s de leitura). Fecho de 632 a 846, com PortaViraMarca em 632-645 e trimBefore 103 no lugar de 116. A Frase 'Cadastre' continua entrando em 21,51 (quadro 645), já no fundo escuro. Dentro da PortaViraMarca, manter SombraDaFrase (forca 0.72, cor 60,28,10, multiply) com opacidade 1 - p, para não haver salto de luz. Somar 13 quadros às chaves de luz do show-fundo e à troca da última frase; dur 205 para 218. Efeito 'encaixe' de 21,88 para 21,45 s."
+    },
+    {
+      "descricao": "O leitor fica vazio e o QR só repousa 5 quadros (0,17 s) na mira antes de LIBERADO. O gesto que prova 'ler o QR' quase não se vê.",
+      "gravidade": "media",
+      "criterio": "ritmo",
+      "evidencia": "folha-portaria, 13,133 a 13,833 s; sf-400 (mira vazia no meio da fala 'ler o QR')",
+      "correcao": "Primeira leitura: sobe = leitor + 1 (era +5) e ate = liberado - 10 (era -5). Segunda: sobe = umaVez + 4 e ate = jaUsado - 10 (era -6). Mover o efeito 'varre' de 13,16 para 13,0 s. LIBERADO e JÁ UTILIZADO não mudam de quadro."
+    },
+    {
+      "descricao": "O toque em 'Enviar convite', que prova 'Você escala alguém', acontece em y 1515, faixa que o texto do post e o perfil cobrem no Reels.",
+      "gravidade": "media",
+      "criterio": "composicao",
+      "evidencia": "sf-377 (botão entre y 1455 e 1573); limite conservador do estúdio: y 1250",
+      "correcao": "Deixar o título visível até 12,1 s e então deslocar a página do convite 260 px para cima dentro da janela, em 9 quadros (363-372), reduzindo a altura da janela nos mesmos 260 px: o botão termina em torno de y 1255, e o toque segue em 12,53 s. O leitor volta a abrir a janela em 12,95 s."
+    },
+    {
+      "descricao": "No quadro 0, 'Sua diretoria' acende e a perda fica apagada por quase 1 s: o olho recebe o sujeito antes da dor.",
+      "gravidade": "baixa",
+      "criterio": "tipografia",
+      "evidencia": "sf-0; 'sempre' só acende no quadro 28 e 'perde' no 39",
+      "correcao": "Só na frase 1, repouso 0,85 para 'sempre perde' (0,62 no resto). O amarelo já chama no quadro 0 e ainda sobe para 100% com a voz."
+    },
+    {
+      "descricao": "'JÁ UTILIZADO' chega a x 998 e entra na coluna dos botões de curtir e comentar.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-485: texto de x 85 a 998, em y 1040",
+      "correcao": "Só nesse estado, escala interna da tela 0,92 com origem em 40% 0 e o fundo laranja preenchendo a janela: o texto passa a terminar perto de x 955."
+    },
+    {
+      "descricao": "Clarão vermelho no polegar por alguns quadros, sem causa na história; parece alerta ou defeito e rouba o olho de 'comprovante'.",
+      "gravidade": "baixa",
+      "criterio": "animacao",
+      "evidencia": "folha-gancho e folha-peca, 6,400 s (ausente em 6,133 e 6,667 s)",
+      "correcao": "Usar outro trecho do mesmo clipe (trimBefore) que não tenha o clarão nos 89 quadros, ou dessaturar o vermelho só nesses quadros (saturate 0,45 com entrada e saída de 3 quadros)."
+    },
+    {
+      "descricao": "A borda de cima do vão cruza a terceira linha da frase enquanto a câmera avança, com as palavras ainda a 45%.",
+      "gravidade": "baixa",
+      "criterio": "tipografia",
+      "evidencia": "sf-545 (borda em y 530, encostada em 'e curte a festa.'); folha-virada, 18,033 a 18,533 s",
+      "correcao": "Repouso 0,62 nessa frase, como no gancho, e atrasar o começo do avanço para o quadro 549 (perto de 'sai', 553), para a borda cruzar o texto em menos quadros."
+    },
+    {
+      "descricao": "O botão 'Link na bio' só aparece 2,5 s depois de 'Cadastre'; a copy pede o botão fixo durante toda a batida.",
+      "gravidade": "baixa",
+      "criterio": "ritmo",
+      "evidencia": "folha-fechamento: ausente até 24,033 s; 03-copy.md, linha 6 da tabela",
+      "correcao": "Botão em 22,39 s (quadro 672, na palavra 'torcida') no lugar de 24,03 s, com o efeito 'toque' no mesmo quadro."
+    },
+    {
+      "descricao": "A tela do leitor mostra o próprio canto arredondado dentro do canto da janela, e as cantoneiras de baixo encostam na borda.",
+      "gravidade": "cosmetica",
+      "criterio": "composicao",
+      "evidencia": "sf-400 e sf-418: cantos em y 615; cantoneiras em y 1628",
+      "correcao": "Subir TOPO_LEITOR de 893 para 930: os cantos internos somem e as cantoneiras ganham cerca de 33 px de folga embaixo. O QR acompanha, porque a posição dele já é calculada a partir de TOPO_LEITOR."
+    }
+  ],
+  "riscos": [
+    "Comprovante: a voz diz 'lista do grupo e comprovante' e a imagem só mostra uma mão no celular, com a tela fora de vista. Nos meus critérios pesa pouco, porque a frase escrita sustenta o sentido; na prova da dor pesa mais. Só o comprovante verdadeiro do dono, com dados cobertos, resolve. Não montar um falso foi a decisão certa.",
+    "Trechos rápidos da voz ('Você escala alguém pra ler o QR na porta' e 'Você só paga quando a torcida estiver no ar') passam de 3,5 palavras/s. A voz está aprovada e V1 proíbe esticar; por isso a tela não pode disputar atenção ali.",
+    "A peça tem 28,2 s, acima do alvo de 15 a 25 s da skill de direção.",
+    "O refletor deixa um tom esverdeado no alto à esquerda em 19,2 a 19,5 s (sf-578). Está fora dos meus critérios, mas a marca evita verde."
+  ],
+  "contra_o_proprio_veredito": "O CTA sobre a festa dura cerca de 8 quadros, e nesse momento só 'Cadastre' foi dita, que é justamente a palavra branca e legível. Quem assiste em velocidade normal pode ver apenas uma transição viva, com a frase limpa por quase 3 s depois. Antecipar o fecho também tira 0,4 s da festa, que é a recompensa da peça. Por essa leitura, os defeitos seriam só de baixa gravidade e as notas chegariam a 9.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

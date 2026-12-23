@@ -1,0 +1,113 @@
+{
+  "avaliador": "estrategia-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Corrigir o plano da mão (119–207), o texto sobre o rosto no fecho (645–654), a verga cruzando a frase (545–556) e o botão 'Enviar convite' na faixa coberta (354–388). Sem verba paga. Levar ao dono a decisão sobre o comprovante real antes do render final.",
+  "evidencias_usadas": [
+    "auditoria-visual/rodada-3/pacote.md",
+    "auditoria/rubrica.md",
+    "auditoria/rubrica-visual.md",
+    "auditoria/criterios-visual.json",
+    "01-briefing.md",
+    "02-direcao-de-arte.md",
+    "03-copy.md",
+    "docs/jurisprudencia-do-dono.md",
+    "marca/marca.md",
+    ".claude/skills/somos-direcao-reels/SKILL.md",
+    "evidencias/sf-0, 45, 105, 160, 240, 256, 285, 335, 377, 400, 418, 440, 485, 545, 562, 578, 620, 649, 700, 790 (.jpg)",
+    "evidencias/folha-peca.jpg",
+    "evidencias/folha-gancho.jpg",
+    "evidencias/folha-sistema.jpg",
+    "evidencias/folha-trocas.jpg",
+    "evidencias/folha-trocas-2.jpg",
+    "evidencias/folha-portaria.jpg",
+    "evidencias/folha-virada.jpg",
+    "evidencias/folha-fechamento.jpg",
+    "evidencias/onda.png",
+    "sincronia.md",
+    "qc.json",
+    "src/composicoes/festa/Festa.tsx",
+    "scripts/compor-porta-festa.py",
+    "public/festa/LICENCAS.md"
+  ],
+  "notas": {"direcao_de_arte": 8.4, "composicao": 8.5},
+  "justificativa": {
+    "direcao_de_arte": {
+      "natureza": "execucao",
+      "texto": "Há uma imagem-conceito própria: a porta que prende no gancho é a mesma que a câmera atravessa na virada, com a mesma luz âmbar, e a festa se fecha no quadrado amarelo da marca. Isso tira a peça do 'banco com interface por cima' e passa do teto de 8 do Q2. Mas o plano da mão e a festa em si ainda servem a outra marca.",
+      "por_que_nao_e_10": "No plano que nomeia a objeção (lista e comprovante, 3 s) a imagem é uma pessoa sentada mexendo no celular, sem porta, sem lista e sem comprovante. A festa é um show qualquer: nada no quadro diz torcida. Para 9 falta pelo menos um desses dois com material específico; só com ajuste de luz e corte estimo teto perto de 8,7."
+    },
+    "composicao": {
+      "natureza": "execucao",
+      "texto": "Um herói por quadro na maior parte da peça, frase sempre em y 290, janela única com cerca de 960–980 px de largura, fundo quieto nas telas, botão do fecho dentro da zona segura (y 1080–1209). O gancho se lê em 1 s.",
+      "por_que_nao_e_10": "Três momentos quebram a regra do texto limpo ou da zona segura: a frase do CTA sobre o rosto e a mão (645–654), a verga cortando a terceira linha (545–556) e o toque em 'Enviar convite' em y 1513, com o botão até y 1574, dentro dos 20% finais que o Reels cobre. Tudo é corrigível com o material atual; 9 é alcançável."
+    }
+  },
+  "metricas_que_confirmam": "Retenção nos 3 s (≥ 60%) confirma a porta como gancho; queda entre 4 e 7 s confirma o problema do plano da mão; toques no link da bio (≥ 1% do alcance) e cadastros de torcida em 7 dias confirmam o fecho.",
+  "pontos_fortes": [
+    "Quadro 0 já conta a perda: homem preso no escuro, festa acesa atrás, frase legível no mudo.",
+    "A virada repete a porta do gancho e atravessa numa tomada só: a imagem mostra 'sai da porta', não só a frase.",
+    "Produto grande e em sequência única (Pix, confirmado, ingresso, convite, liberado, já utilizado); LIBERADO e JÁ UTILIZADO se leem em um relance.",
+    "Fecho com um passo só: marca, frase e 'Link na bio' visível por cerca de 4 s dentro da zona segura."
+  ],
+  "problemas": [
+    {
+      "descricao": "O plano da mão é o mais genérico da peça justamente na frase da objeção. Lê-se alguém sentado, com fundo cinza-claro parecido com tecido; não há porta, lista nem comprovante. Quebra a continuidade do lugar entre a porta e o sistema.",
+      "gravidade": "media",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-160.jpg; folha-gancho.jpg 4,0–6,7 s (quadros 119–207)",
+      "correcao": "Agora: no bloco `mao-noite` (119–207), escurecer a área clara da direita com um degradê em multiply rgba(20,10,6,0.75) de x 620 a 1080 e y 700 a 1920, e pôr atrás da mão, só no fundo, a festa desfocada do gancho (show-fundo com desfoque de 25–30 px, brilho 0,5) para dizer 'ainda na porta'. Definitivo: filmar em celular, de pé numa porta à noite, a tela com o comprovante real do dono (dados cobertos), 3 s, e trocar o clipe."
+    },
+    {
+      "descricao": "A festa é público de show de banco: sem bandeira, faixa, bateria ou camisa lisa igual. A recompensa da história não diz torcida; coberto o logo, a virada serviria a um aplicativo de ingresso de show.",
+      "gravidade": "media",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-578.jpg, sf-620.jpg; folha-virada.jpg 18,9–21,4 s",
+      "correcao": "Não é alcançável com o banco já pesquisado. Pedir ao dono 5 a 8 s de celular de uma festa de torcida (bateria ou bandeirão, sem escudo nem nome, com autorização de quem aparece) e usar em 581–644, na mesma correção âmbar. Sem isso, manter o plano atual e não desenhar bandeira (H8)."
+    },
+    {
+      "descricao": "No começo do fecho, a frase do CTA nasce sobre o rosto e a mão do homem, ainda claros: 'sua', 'antes da' e 'próxima festa' a 45% somem na imagem. No mesmo corte a sombra da frase desaparece e a festa clareia de um quadro para o outro.",
+      "gravidade": "media",
+      "criterio": "composicao",
+      "evidencia": "sf-649.jpg; folha-trocas-2.jpg 21,467 → 21,500 e até 21,733 s (quadros 644–652)",
+      "correcao": "Em `Fecho`, mostrar só 'Cadastre' (acende no 646) e segurar as outras palavras em opacidade 0 até o quadro 653, subindo a 0,45 em 4 quadros (653–657); 'sua' só é dita no 665. Em `PortaViraMarca`, repetir a SombraDaFrase da virada (forca 0.72, cor 60,28,10, multiply) com opacidade 1 → 0 entre 645 e 651, para não haver salto de luz."
+    },
+    {
+      "descricao": "O toque em 'Enviar convite', prova de 'Você escala', cai na faixa que o Reels cobre: botão em y 1455–1574, dedo em y 1513, contra o limite de y 1536 (e 1250 no conservador).",
+      "gravidade": "media",
+      "criterio": "composicao",
+      "evidencia": "sf-377.jpg; folha-trocas.jpg 11,8–12,9 s",
+      "correcao": "Subir a janela 30 px (JANELA.y 620 → 590) e cortar o respiro do topo do convite (TOPO_CONVITE 148 → 175, com a altura da folha 24 px menor). O botão termina perto de y 1520 e o toque fica perto de y 1460. Conferir num print atual do Reels."
+    },
+    {
+      "descricao": "Na travessia, a verga da porta passa por trás da frase: no 545 encosta na base de 'e curte a festa.' e até cerca do 556 corta as linhas, com escuro em cima e claro embaixo.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-545.jpg; folha-virada.jpg 18,033–18,533 s",
+      "correcao": "Em compor-porta-festa.py, trocar o expoente do avanço `t**1.6` por `t**2.4`: a verga só chega à frase perto do 552 e sai perto do 561, junto de 'sai da porta' (553–566), em menos quadros. Conferir se o fim da travessia não fica brusco."
+    },
+    {
+      "descricao": "No impacto, o canto superior esquerdo fica verde-oliva. Destoa da luz âmbar única e encosta na regra de não usar verde.",
+      "gravidade": "baixa",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-578.jpg; folha-virada.jpg 19,2–19,5 s",
+      "correcao": "Na travessia, usar `esquenta(..., mistura=.95)` em vez de .82 a partir do quadro 566, com transição de 8 quadros, e conferir 576–590."
+    },
+    {
+      "descricao": "O leitor mostra canto duplo: o arredondado do print fica dentro do arredondado da janela, com duas meias-luas azuladas no topo.",
+      "gravidade": "cosmetica",
+      "criterio": "composicao",
+      "evidencia": "sf-400.jpg, sf-418.jpg (cantos superiores, y 615–680)",
+      "correcao": "Durante o leitor (398–418 e 452–472), subir o borderRadius da janela de 44 para 76, igual ao do print."
+    }
+  ],
+  "riscos": [
+    "Comprovante real pendente: pesa cerca de 0,3 a 0,4 em direção de arte, porque é o objeto da objeção. Não impede publicar a peça e montar um falso seria pior (H8), mas foi pedido explícito do dono: ele precisa aceitar a ausência ou enviar.",
+    "A imagem de show pode atrair torcedor comum, que não decide. A frase 'Sua diretoria' filtra; acompanhar se quem toca na bio chega ao cadastro.",
+    "O funil trava fora da peça: vídeo de verificação, aprovação e conta na Pagar.me levam dias. 'Antes da próxima festa' depende do aviso de folga que está no texto do post.",
+    "Custo de oportunidade: outra rodada só de ajuste fino rende pouco. O maior ganho por hora é um celular filmando 10 s de porta, comprovante e festa reais, que também serve às próximas peças.",
+    "Manter só Reels orgânico; verba paga exige aval das cadeiras e aprovação explícita do dono."
+  ],
+  "argumento_contra_o_proprio_veredito": "A peça já conta a história no mudo, o produto está legível e o CTA está limpo. Os defeitos de composição duram menos de 1,2 s cada, e segurar uma peça publicável atrasa dados reais e cadastros antes das festas de pré-temporada. No sentido oposto, quem aplicar o Q2 com rigor diria que show de banco e mão de banco são de outra marca e travaria direção de arte em 8,0.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

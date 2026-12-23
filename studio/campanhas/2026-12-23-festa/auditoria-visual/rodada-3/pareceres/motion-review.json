@@ -1,0 +1,223 @@
+{
+  "avaliador": "motion-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Nenhum critério de veto foi atingido, mas nenhum critério chega a 9,0. Antes de ir ao dono: (1) adiantar a festa que vira marca para 21,07 s, para 'Cadastre' cair sobre fundo limpo; (2) fazer o vão se ler como porta na virada, com os dois batentes no quadro; (3) subir a janela do sistema a partir do convite e segurar LIBERADO por mais tempo; (4) tirar o verde e o estouro do impacto, a piscada da festa em 3,7 s e o clarão vermelho no dedo em 6,4 s.",
+  "evidencias_usadas": [
+    "auditoria-visual/rodada-3/pacote.md",
+    "auditoria/rubrica-visual.md",
+    "auditoria/rubrica.md",
+    "auditoria/criterios-visual.json",
+    "02-direcao-de-arte.md",
+    "03-copy.md",
+    "docs/jurisprudencia-do-dono.md",
+    "marca/marca.md",
+    ".claude/skills/somos-direcao-reels/SKILL.md",
+    "rodada-3/sincronia.md",
+    "rodada-3/qc.json",
+    "evidencias/folha-peca.jpg",
+    "evidencias/folha-gancho.jpg",
+    "evidencias/folha-sistema.jpg",
+    "evidencias/folha-trocas.jpg",
+    "evidencias/folha-trocas-2.jpg",
+    "evidencias/folha-portaria.jpg",
+    "evidencias/folha-virada.jpg",
+    "evidencias/folha-fechamento.jpg",
+    "evidencias/onda.png",
+    "evidencias/sf-0, 45, 105, 160, 240, 256, 285, 335, 377, 400, 418, 440, 485, 545, 562, 578, 620, 649, 700, 790 (.jpg)",
+    "src/composicoes/festa/Festa.tsx",
+    "scripts/compor-porta-festa.py",
+    "public/festa/LICENCAS.md"
+  ],
+  "limites_da_avaliacao": "Não assisti ao vídeo nem ouvi o som. O movimento entre quadros foi inferido das folhas e do código. As larguras e alturas em px foram lidas nos styleframes, com margem de poucos px. Não abri o briefing, o conhecimento do produto, os clipes brutos nem pareceres.",
+  "notas": {
+    "direcao_de_arte": 8.0,
+    "composicao": 8.4,
+    "motion": 8.3,
+    "tres_d": 8.0,
+    "animacao": 8.7,
+    "efeitos": 8.2,
+    "tipografia": 8.7,
+    "mockups": 8.6,
+    "ritmo": 8.4,
+    "fidelidade_visual": 8.6,
+    "tecnica": 8.5
+  },
+  "justificativa": {
+    "direcao_de_arte": {
+      "natureza": "execucao",
+      "texto": "Há uma imagem-conceito clara: a festa acesa do outro lado do vão, a diretoria parada nele e depois a câmera passando por ele. O quadro 0 é forte e a luz âmbar une gancho, virada e fecho.",
+      "por_que_nao_e_10": "Cobrindo o logo, a peça ainda serviria a um aplicativo de ingresso qualquer: o público é de show genérico, sem bandeira, faixa, bateria ou camisa de torcida, e a mão não mostra lista nem comprovante. Pela rubrica, isso segura a nota em 8. Passar disso depende de material real do dono."
+    },
+    "composicao": {
+      "natureza": "execucao",
+      "texto": "Um herói por quadro, frase sempre no mesmo lugar e fundo do sistema quieto. O gancho tem hierarquia imediata.",
+      "por_que_nao_e_10": "No fecho (f645 a f652) a frase cai sobre rosto e mãos. No sistema, o toque em 'Enviar convite' fica em y 1513 e o aviso do Pix em y 1325 a 1490, abaixo do limite de 1250. O QR do Pix aparece em tiras por trás do aviso."
+    },
+    "motion": {
+      "natureza": "execucao",
+      "texto": "Câmera com intenção: chega perto no gancho, avança devagar no sistema e atravessa o vão na virada. Dentro da janela, cada tela empurra a anterior.",
+      "por_que_nao_e_10": "A festa que encolhe até o logo lê como foto reduzida: retângulo de cantos retos fora de centro, congelado, com salto de luz entre f644 e f645 e um bloco amarelo vertical que cobre parte do logo em 21,80 s."
+    },
+    "tres_d": {
+      "natureza": "execucao",
+      "texto": "Avaliei matéria, luz e profundidade da filmagem composta. O recorte da silhueta é limpo, a luz da festa chega ao piso e a paralaxe entre parede e festa existe.",
+      "por_que_nao_e_10": "De 18,0 a 18,7 s não há batente nenhum no quadro: sobra uma faixa horizontal com gente cortada na cintura por uma linha reta. Lê como telão ou palco, não como porta atravessada."
+    },
+    "animacao": {
+      "natureza": "execucao",
+      "texto": "Ações com causa: toque, aviso de copiado, confirmação que sobe, rolagem até o ingresso, QR na mira, recusa que balança. Os sons listados caem junto das ações.",
+      "por_que_nao_e_10": "'Enviar convite' não tem resposta: o leitor entra por cima do botão. O formulário já chega preenchido, então o gesto de escalar alguém se resume a um toque."
+    },
+    "efeitos": {
+      "natureza": "execucao",
+      "texto": "Pouco efeito e quase todo com função: desfoque que abre na travessia, clarão no impacto, sombra só atrás da frase.",
+      "por_que_nao_e_10": "No impacto (f578) o lado esquerdo fica verde-oliva e as peles estouram em amarelo. A festa do gancho escurece em 3,73 s sem motivo e a virada começa escura e clareia de repente entre 17,87 e 18,03 s."
+    },
+    "tipografia": {
+      "natureza": "execucao",
+      "texto": "Archivo 800, corpo 78 a 92, frase inteira desde o corte, destaque único e palavra acesa com a voz. Legível no celular.",
+      "por_que_nao_e_10": "O destaque em espera vira oliva apagado, e no quadro 0 é justamente 'sempre perde' que está assim. Na virada a verga cruza a terceira e a segunda linhas entre 18,0 e 18,5 s."
+    },
+    "mockups": {
+      "natureza": "execucao",
+      "texto": "Prints reais, sem moldura falsa, janela de 960 px, nítidos. LIBERADO e JÁ UTILIZADO se leem num relance.",
+      "por_que_nao_e_10": "Textos do app com corpo de cerca de 37 px (aguardando pagamento, aviso, descrição do convite), abaixo dos 40 px da H3. Bordas dobradas entre o cartão do app e a janela, e cantos duplos no leitor."
+    },
+    "ritmo": {
+      "natureza": "hipotese",
+      "texto": "Gancho e virada respiram, os cortes casam com a fala e JÁ UTILIZADO fica 1,85 s.",
+      "por_que_nao_e_10": "De 11,42 a 15,78 s passam quatro telas em 4,4 s, e LIBERADO, a prova principal, fica parado só 0,8 s antes de começar a sair.",
+      "metrica_que_confirma": "Retenção entre 11 e 16 s e retenção média. Uma queda nesse trecho confirma o excesso de trocas."
+    },
+    "fidelidade_visual": {
+      "natureza": "execucao",
+      "texto": "Logo 2×2 correto, azul na ação, amarelo no destaque e verde da marca ausente. Verde e laranja do leitor são do produto. A mesma compra segue do Pix à recusa.",
+      "por_que_nao_e_10": "A voz diz 'na porta, conferindo lista e comprovante' e a imagem mostra alguém que parece sentado, com o celular de costas. O clarão esverdeado do impacto também contraria a paleta."
+    },
+    "tecnica": {
+      "natureza": "execucao",
+      "texto": "QC sem problemas: 1080×1920, 30 q/s, −14,1 LUFS, −1,1 dBTP, sem trecho preto nem congelado.",
+      "por_que_nao_e_10": "Dentro da festa a imagem mostra blocos de compressão e textura de ampliação (sf-578 e sf-620): o clipe 1920×1080 é ampliado mais de 2× na travessia. Há um clarão vermelho no dedo em 6,4 s."
+    }
+  },
+  "oito_testes": {
+    "polegar": "Passa. Em 0,5 e 1,0 s a silhueta contra a festa é clara e a frase inteira já está na tela, mas 'sempre perde' está apagado até 0,9 s.",
+    "mudo": "Passa. As frases e as telas contam a história sem voz.",
+    "leitura": "Passa nas frases. LIBERADO tem 1 palavra e pede 0,8 s: fica no limite. Os textos miúdos do app não dão tempo de ler.",
+    "zona_segura": "Frases, logo e botão 'Link na bio' dentro. Fora: toque em 'Enviar convite' (y 1513) e aviso do Pix (y 1325 a 1490). Não há folha com contorno da zona nesta rodada; medi nos styleframes.",
+    "hierarquia": "Passa, menos em f645 a f652, quando frase, foto que encolhe e fundo disputam o olho.",
+    "intencao": "Passa na maior parte. A exceção é a festa que vira marca, boa ideia com execução de foto reduzida.",
+    "marca": "Passa, com ressalva do tom esverdeado em 19,2 s.",
+    "som": "Loudness e pico dentro do alvo. Pela onda, o pico da recusa (perto de 15,8 s) é tão alto quanto o impacto (perto de 19,3 s)."
+  },
+  "pontos_fortes": [
+    "Quadro 0: silhueta, vão aceso e frase inteira dizem a perda sem depender de som.",
+    "Virada na mesma locação do gancho, sem corte, com a festa entrando em foco e o som abrindo no impacto.",
+    "Sistema numa janela única, da compra à recusa, com o mesmo ingresso e o mesmo código EWGR-8FPX.",
+    "JÁ UTILIZADO em 'uma vez só': imagem, balanço, som e palavra caem juntos.",
+    "Frase sempre no mesmo lugar, sem caixa, acendendo com a voz."
+  ],
+  "problemas": [
+    {
+      "descricao": "A festa que vira a marca acontece embaixo da frase nova. 'Cadastre sua torcida' cai sobre rosto e mãos, a imagem lê como foto reduzida e a luz salta quando a sombra da frase some no corte.",
+      "gravidade": "media",
+      "criterio": "motion",
+      "evidencia": "sf-649; folha-trocas-2, 21,467 a 21,800 s",
+      "correcao": "Criar T.fecha = 21.07 (f632): a Virada termina ali e PortaViraMarca roda de f632 a f645, com a frase nova só em T.cadastre (f645). Ajustar trimBefore de 116 para 103, estender o show-fundo em 13 quadros (conferir se o clipe alcança) e deslocar as chaves de luz. Manter a SombraDaFrase multiplicada dentro do retângulo e apagá-la junto com p. Começar o arredondamento no primeiro terço (raio 60 px em p = 0,3) e fazer largura e altura chegarem a 1:1 em p = 0,75, para pousar como quadrado. O logo só aparece depois do pouso. Mover o som 'encaixe' de 21,88 para 21,45 s."
+    },
+    {
+      "descricao": "Na virada o vão não se lê como porta: sem batentes no quadro, vira uma faixa horizontal com gente cortada na cintura por uma soleira reta.",
+      "gravidade": "media",
+      "criterio": "tres_d",
+      "evidencia": "sf-545; folha-virada, 18,033 a 18,700 s",
+      "correcao": "Abrir o recorte do clipe do vão de 1080 para cerca de 1240 px de largura (crop=1240:1080:360, reescalado) para os dois batentes entrarem no gancho e no começo da travessia; recalcular VL, VR e as máscaras e conferir a parede no clipe bruto. Na travessia, manter os batentes visíveis até cerca de f556 e fazê-los sair pelas laterais com desfoque de movimento. Trocar a soleira reta por uma sombra de 60 a 90 px que se perde no piso."
+    },
+    {
+      "descricao": "A segunda metade do sistema fica baixa demais: o toque em 'Enviar convite' está em y 1513, na faixa que a interface do Reels pode cobrir.",
+      "gravidade": "media",
+      "criterio": "composicao",
+      "evidencia": "sf-377 (botão em y 1454 a 1574); sf-240 (aviso em y 1325 a 1490)",
+      "correcao": "Quebrar a frase em duas linhas: 'Você escala alguém' / 'pra ler o QR na porta.' (cabe em x 120 a 960 no corpo 78). Com isso, subir JANELA.y de 620 para 500 entre f354 e f362, depois que a frase anterior sai, e manter até f529. O toque passa para perto de y 1393 e o resultado do leitor sobe junto. No Pix, subir o aviso para logo abaixo do botão."
+    },
+    {
+      "descricao": "Telas demais entre 11,42 e 15,78 s; LIBERADO fica parado só 0,8 s.",
+      "gravidade": "media",
+      "criterio": "ritmo",
+      "evidencia": "folha-portaria, 11,733 a 15,700 s; LIBERADO entra em 13,95 s e começa a sair em 14,76 s",
+      "correcao": "Separar o tempo da frase do tempo da tela: a frase nova continua em 14,76 s, mas o verde só começa a sair em 15,05 s. Encurtar a segunda passada do QR para 15,05 a 15,78 s, com o QR já subindo junto com o verde. LIBERADO passa a 1,1 s sem mexer na voz."
+    },
+    {
+      "descricao": "No impacto, o lado esquerdo fica verde-oliva e as peles estouram em amarelo.",
+      "gravidade": "media",
+      "criterio": "efeitos",
+      "evidencia": "sf-578; folha-virada, 19,200 a 19,533 s",
+      "correcao": "Em esquenta(), subir a mistura de 0,82 para 0,95 na travessia, para a cor original do refletor não vazar. Reduzir o clarão em Virada de 0,32 para 0,16 e aplicar ombro suave nas altas luzes em vez de corte em 0,9."
+    },
+    {
+      "descricao": "A luz da festa oscila sem motivo: apaga no fim do gancho e abre de repente no começo da virada.",
+      "gravidade": "baixa",
+      "criterio": "efeitos",
+      "evidencia": "folha-gancho, 3,467 a 3,733 s; folha-virada, 17,867 a 18,033 s",
+      "correcao": "Aplicar no modo 'porta' a mesma compensação por luminância média usada na travessia (janela de 11 quadros, ganho entre 0,85 e 1,6) e, na travessia, ligá-la desde o quadro 0 em vez de a partir de t = 0,55."
+    },
+    {
+      "descricao": "Clarão vermelho saturado no dedo, com cara de defeito.",
+      "gravidade": "baixa",
+      "criterio": "tecnica",
+      "evidencia": "folha-gancho e folha-peca, 6,400 s (f192); a duração exata não dá para medir nas folhas",
+      "correcao": "Limitar a saturação dos vermelhos no trecho de f186 a f198 ou usar outro ponto de entrada do clipe que evite esse momento."
+    },
+    {
+      "descricao": "A cena da mão não mostra a lista nem o comprovante, e a pessoa parece sentada, não na porta.",
+      "gravidade": "media",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-160; folha-gancho, 4,000 a 6,667 s",
+      "correcao": "Com os comprovantes reais do dono (dados cobertos), usar 5,52 a 6,93 s para a tela do celular com eles. Sem eles, não montar falso: escurecer a parede clara à direita (x 690 a 1080) em cerca de 50% e pôr atrás a festa desfocada do gancho, para a mão continuar na porta."
+    },
+    {
+      "descricao": "Falta um sinal visual de torcida: o público é de show genérico.",
+      "gravidade": "media",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-0, sf-578, sf-620",
+      "correcao": "Não é alcançável com o banco livre pesquisado. Pedir ao dono de 5 a 10 s de festa de torcida filmada no celular (bateria, faixa ou bandeira sem escudo de clube, com autorização) e usar em 19,2 a 21,07 s e, desfocado, no vão do gancho."
+    },
+    {
+      "descricao": "O destaque em espera vira oliva apagado, e no quadro 0 isso atinge a palavra-chave do gancho.",
+      "gravidade": "baixa",
+      "criterio": "tipografia",
+      "evidencia": "sf-0 ('sempre perde'); sf-545 ('sai da porta'); sf-790 ('no ar.')",
+      "correcao": "No gancho, repouso = 1 para o destaque, com as outras palavras em 0,62. Nas demais frases, deixar o destaque em espera na cor do texto a 45% e passar para #FFCC00 só quando a voz chega."
+    },
+    {
+      "descricao": "Acabamento da janela: texto miúdo abaixo de 40 px, borda do cartão do app dobrada com a da janela, cantos duplos no leitor e mira encostada na borda de baixo.",
+      "gravidade": "baixa",
+      "criterio": "mockups",
+      "evidencia": "sf-240, sf-285, sf-335, sf-400, sf-418 (mira termina em y 1628, junto da borda)",
+      "correcao": "Nas telas do Pix e do confirmado, ampliar o print em 1,08×: o texto passa de cerca de 37 para 40 px e a borda do cartão sai da janela. No leitor, descer o topo do recorte de 893 para cerca de 925 para eliminar o canto duplo e somar 40 px à altura da janela."
+    },
+    {
+      "descricao": "O aviso de copiado cobre o QR do Pix e deixa tiras brancas acima e abaixo dele.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-240 e sf-256 (y 1320 e y 1492 a 1515)",
+      "correcao": "Encurtar a janela do Pix de 900 para cerca de 690 px, terminando antes do QR, e deixar o aviso entrar crescendo a janela para baixo."
+    },
+    {
+      "descricao": "'Enviar convite' não tem resposta na tela antes de o leitor entrar.",
+      "gravidade": "baixa",
+      "criterio": "animacao",
+      "evidencia": "folha-trocas, 12,533 a 13,033 s",
+      "correcao": "Se o produto mostra um aviso de convite enviado, gravá-lo e mostrá-lo de 12,63 a 12,95 s. Se não mostra, adiantar o toque para 12,40 s e manter o botão pressionado até o leitor empurrar."
+    }
+  ],
+  "riscos": [
+    "Os comprovantes que o dono pediu continuam faltando. Peso: impede direção de arte 9 e tira cerca de meio ponto da fidelidade visual; não impede publicar.",
+    "Pela onda, a recusa em 15,8 s tem pico igual ou maior que o do impacto em 19,3 s e pode roubar a força da virada. Conferir de ouvido; não pontuei som.",
+    "O fecho reusa o mesmo clipe da festa, desfocado: pode parecer repetição em quem vê a peça duas vezes.",
+    "Pessoas reconhecíveis na festa (sf-620): o texto do post não pode insinuar que são clientes ou torcedores.",
+    "O ingresso mostra 'Qua., 23 de dez.': a data envelhece se a peça for publicada bem depois."
+  ],
+  "argumento_contra_meu_veredito": "A favor de aprovar sem condição: os defeitos de movimento duram poucos quadros (o encaixe da marca leva menos de meio segundo e o vão sem batente cerca de 0,7 s), numa tela pequena e em velocidade normal, e eu os vi parados, quadro a quadro. A favor de vetar: a parte que mais pesa, a cara de torcida, não se resolve com ajuste, então a condição pode dar a impressão de que a peça chega a 9 só com execução. Não chega: direção de arte depende de filmagem ou comprovante real do dono.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

@@ -97,3 +97,8 @@ sistema numa janela única, do Pix à recusa; festa da demonstração marcada pa
 **Depois da rodada 2 (23/12):** a virada é uma tomada só (17,6–21,5 s), da porta para dentro da festa; o convite termina com o toque em
 "Enviar convite" (12,5 s) e LIBERADO cai em "porta" (13,95 s); frase no corpo 78, palavras à espera da voz a 45% (62% no gancho); no
 fecho, a festa encolhe e vira o quadrado amarelo da marca. A mão no celular é outra, à noite, com luz âmbar.
+
+**Depois da rodada 3 (23/12):** luz âmbar sem mudar de matiz (o clarão saía verde-oliva); os dois batentes aparecem no vão; a mão no
+celular fica em contraluz numa grade, com a festa atrás; o convite e o leitor são dois celulares (sai um, entra o outro); frase da portaria em
+duas linhas e janela mais alta (o toque sai da faixa do Reels); LIBERADO fica 1,1 s; a festa vira a marca no respiro antes de "Cadastre"
+(21,07 s), que já nasce no escuro; a câmera deriva para a esquerda e tira do quadro uma mão que lembrava gesto ofensivo.

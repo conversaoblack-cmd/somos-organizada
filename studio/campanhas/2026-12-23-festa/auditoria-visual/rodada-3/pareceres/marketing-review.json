@@ -1,0 +1,145 @@
+{
+  "avaliador": "marketing-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Antes de ir ao dono: (1) trocar ou reenquadrar a mão no celular, que hoje é de outra pessoa (manga comprida) e não mostra lista nem comprovante; (2) deixar legível a entrada de 'Cadastre sua torcida' (quadros 645-653); (3) tirar o verde-oliva da luz da festa no impacto (quadro 578); (4) subir 'Enviar convite' para fora da faixa coberta pelo Reels.",
+  "evidencias_usadas": [
+    "pacote.md", "sincronia.md", "qc.json",
+    "evidencias/folha-peca.jpg", "evidencias/folha-gancho.jpg", "evidencias/folha-sistema.jpg", "evidencias/folha-trocas.jpg", "evidencias/folha-trocas-2.jpg", "evidencias/folha-portaria.jpg", "evidencias/folha-virada.jpg", "evidencias/folha-fechamento.jpg", "evidencias/onda.png",
+    "evidencias/sf-0.jpg", "evidencias/sf-45.jpg", "evidencias/sf-105.jpg", "evidencias/sf-160.jpg", "evidencias/sf-240.jpg", "evidencias/sf-256.jpg", "evidencias/sf-285.jpg", "evidencias/sf-335.jpg", "evidencias/sf-377.jpg", "evidencias/sf-400.jpg", "evidencias/sf-418.jpg", "evidencias/sf-440.jpg", "evidencias/sf-485.jpg", "evidencias/sf-545.jpg", "evidencias/sf-562.jpg", "evidencias/sf-578.jpg", "evidencias/sf-620.jpg", "evidencias/sf-649.jpg", "evidencias/sf-700.jpg", "evidencias/sf-790.jpg",
+    "studio/auditoria/rubrica-visual.md", "studio/auditoria/rubrica.md", "studio/auditoria/criterios-visual.json",
+    "02-direcao-de-arte.md", "03-copy.md", "studio/docs/jurisprudencia-do-dono.md", "studio/marca/marca.md", "studio/.claude/skills/somos-direcao-reels/SKILL.md",
+    "studio/src/composicoes/festa/Festa.tsx", "studio/scripts/compor-porta-festa.py", "studio/public/festa/LICENCAS.md"
+  ],
+  "notas": {
+    "direcao_de_arte": 8.0,
+    "composicao": 8.4,
+    "tipografia": 8.5,
+    "ritmo": 8.5,
+    "mockups": 8.6
+  },
+  "justificativa": {
+    "direcao_de_arte": {
+      "natureza": "execucao",
+      "texto": "A ideia é própria e se entende sem som: a festa acesa do outro lado da porta, a diretoria presa fora, a mesma porta atravessada na virada. Gancho e virada têm nível de publicidade. Mas, com o logo coberto, nada na imagem diz torcida organizada: o público é de show, sem bandeira, faixa, camisa ou bateria visível. E a cena que deveria provar a dor (lista e comprovante) é uma mão genérica digitando. Pela âncora 'poderia ser de outra marca?', a resposta ainda é sim para um app de ingressos: não passa de 8,0.",
+      "por_que_nao_e_10": "Falta sinal visual de torcida e falta o comprovante real. A mão é de outra pessoa (manga comprida escura contra a camiseta do homem na porta) e o impacto da festa puxa para verde-oliva. A ausência do comprovante pesa cerca de meio ponto neste critério. Com o material livre atual dá para corrigir a mão e a cor; para 9 com folga é preciso o comprovante real do dono e, de preferência, um trecho real de festa de torcida."
+    },
+    "composicao": {
+      "natureza": "execucao",
+      "texto": "Um herói por quadro em quase toda a peça, frase sempre em y 290, janela de 960 px e fundo quieto. O homem centrado no vão se lê em um segundo. No fecho, marca, frase e botão cabem na zona segura.",
+      "por_que_nao_e_10": "No fecho (645-651) a frase nova cai sobre o rosto e as mãos. 'Enviar convite' fica em y 1455-1575 e o aviso do Pix em y 1325-1490, abaixo do limite de y 1250 do estúdio. Uma fatia de QR sobra por baixo do aviso do Pix."
+    },
+    "tipografia": {
+      "natureza": "execucao",
+      "texto": "Archivo pesada, corpo 78 (92 no fecho), frase inteira com um destaque amarelo, lugar constante até a virada, quebras de linha boas e palavras presas à voz. Lê-se bem no celular.",
+      "por_que_nao_e_10": "No quadro 0 a parte que segura o gancho ('sempre perde') está apagada em mostarda e só acende em 0,94 s. No fecho, as palavras a 45% somem sobre a festa clara. Em 578, 'curte a festa.' a 45% perde força sobre o dourado."
+    },
+    "ritmo": {
+      "natureza": "hipotese",
+      "texto": "Os cortes seguem a voz, a prova tem uma ação por verbo da frase, a recusa fica 1,85 s na tela e a festa respira cerca de 1,7 s depois da última palavra. A onda mostra a abertura do som em 19,2 s, como prometido.",
+      "por_que_nao_e_10": "LIBERADO, o resultado que prova a troca na porta, fica só cerca de 0,8 s inteiro na tela, menos da metade do tempo da recusa. O gancho é quase parado por 3,95 s, e a peça tem 28,2 s, acima dos 15-25 s da referência.",
+      "metrica_que_confirma": "Taxa de pulo e retenção nos 3 s (gancho), retenção média e a curva entre 12 e 18 s (portaria). Se a curva cair antes de 7 s, o gancho parado e a mão genérica são os suspeitos."
+    },
+    "mockups": {
+      "natureza": "execucao",
+      "texto": "Telas reais, grandes, nítidas e sem moldura falsa. A mesma compradora e o mesmo código (EWGR-8FPX) vão do ingresso ao LIBERADO e ao JÁ UTILIZADO, o que dá verdade à prova. O toque nos botões é claro.",
+      "por_que_nao_e_10": "No leitor aparece um canto duplo no alto da janela e as cantoneiras de baixo encostam na borda. O aviso do Pix deixa uma fatia de QR solta. Parte do texto secundário fica abaixo dos 40 px de caixa-alta, e 'rafael@example.com' denuncia dado de teste."
+    }
+  },
+  "pontos_fortes": [
+    "Imagem-conceito que abre e fecha a história: a mesma porta com o homem preso (0-3,9 s) e depois atravessada pela câmera (17,6-19,2 s).",
+    "A silhueta contra a festa dourada dá um quadro 0 forte, sem rosto e sem clichê de violência.",
+    "A prova é contínua e verificável: mesmo nome e mesmo código no ingresso, no LIBERADO e no JÁ UTILIZADO.",
+    "Tipografia consistente, com um só destaque amarelo por frase.",
+    "Fecho limpo: marca, uma frase e um botão, sem preço de plano e sem endereço empilhado."
+  ],
+  "problemas": [
+    {
+      "descricao": "A cena da dor não mostra a dor: o celular está de lado, sem tela visível, e a voz fala de lista do grupo e comprovante. Além disso é outra pessoa: o homem na porta usa manga curta e a mão tem punho comprido escuro, em pose de quem parece sentado.",
+      "gravidade": "media",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-105.jpg contra sf-160.jpg; folha-gancho.jpg de 4,0 a 6,7 s",
+      "correcao": "Quadros 119-207: trocar mao-noite.mp4 por um clipe de antebraço nu, em pé, com a tela do celular voltada para a câmera, na mesma luz âmbar. Quando o dono enviar os comprovantes, aplicá-los nessa tela com os dados cobertos, trocando em 5,52 s ('comprovante'). Se não houver outro clipe, reenquadrar para tirar o punho do quadro (ponto de partida: escala 1,45 a 1,58, origem 25% 68%) e conferir em still."
+    },
+    {
+      "descricao": "Nada na imagem identifica torcida organizada. O público lê como show de banda.",
+      "gravidade": "media",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-545.jpg, sf-578.jpg, sf-620.jpg",
+      "correcao": "Não se resolve com o banco livre já pesquisado. Pedir ao dono de 5 a 10 s de festa real de torcida (celular na vertical, público de costas, bateria ou bandeirão sem escudo de clube, com autorização) e usar na virada, quadros 577-645, e no fundo do fecho. Sem isso, manter a nota no teto de 8,0."
+    },
+    {
+      "descricao": "A frase do CTA entra por cima do rosto e das mãos enquanto a festa encolhe: 'sua', 'antes da' e 'próxima festa.' ficam ilegíveis. A sombra da frase anterior some no mesmo quadro e a imagem dá um salto de brilho.",
+      "gravidade": "media",
+      "criterio": "tipografia",
+      "evidencia": "folha-trocas-2.jpg de 21,467 a 21,700 s; sf-649.jpg",
+      "correcao": "Quadros 645-653: mostrar só 'Cadastre' (acende em 647) e levar as outras palavras de 0 a 45% entre os quadros 653 e 657, quando o retângulo já saiu de trás do texto ('sua' só é dita em 665). Dentro de PortaViraMarca, repetir a SombraDaFrase (0,72, cor 60,28,10, multiply) e apagá-la de 1 a 0 entre p 0 e 0,5."
+    },
+    {
+      "descricao": "No impacto da festa, a luz à esquerda fica verde-oliva atrás da frase. É o clímax da peça, e verde é a cor que a marca evita.",
+      "gravidade": "media",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-578.jpg, região x 0-450, y 0-750; folha-virada.jpg em 19,2 e 19,367 s",
+      "correcao": "Em compor-porta-festa.py, na travessia, subir a mistura de esquenta() de 0,82 para 0,95 entre os quadros 36 e 48 e mantê-la até o fim, para tirar o resto da cor original. Se ainda esverdear, baixar o canal G em 8% nas altas luzes. Conferir os quadros 576-600."
+    },
+    {
+      "descricao": "O botão 'Enviar convite', que é a ação de 'você escala', fica na faixa que o Reels cobre. O aviso 'Código Pix copiado' também passa do limite do estúdio.",
+      "gravidade": "media",
+      "criterio": "composicao",
+      "evidencia": "sf-377.jpg (botão em y 1455-1575); sf-240.jpg (aviso em y 1325-1490); limite de y 1250 na SKILL somos-direcao-reels",
+      "correcao": "Quadros 364-374: depois do título lido, rolar o formulário cerca de 250 px para cima com o rodapé fixo e encurtar a janela na mesma medida, levando o centro do botão de y 1514 para perto de 1265. O toque continua em 12,53 s. No Pix, subir o recorte (topo de 262 para cerca de 330) para ganhar uns 60 px."
+    },
+    {
+      "descricao": "LIBERADO fica pouco tempo na tela para ser o resultado que tira a diretoria da porta.",
+      "gravidade": "baixa",
+      "criterio": "ritmo",
+      "evidencia": "folha-portaria.jpg de 14,067 a 14,767 s; LIBERADO entra no quadro 418 e começa a sair no 443",
+      "correcao": "Começar a saída do verde no quadro 449, e não no 443, mantendo a frase nova em 14,76 s. Subir o QR entre os quadros 453 e 467 e manter JÁ UTILIZADO no 473. LIBERADO passa a cerca de 1,0 s."
+    },
+    {
+      "descricao": "'sempre perde', a parte forte do gancho, abre apagada. Quem vê a capa ou o primeiro instante no mudo lê primeiro 'Sua diretoria'.",
+      "gravidade": "baixa",
+      "criterio": "tipografia",
+      "evidencia": "sf-0.jpg; folha-gancho.jpg de 0 a 0,8 s",
+      "correcao": "Quadros 0-28: subir o repouso só das palavras em destaque do gancho de 0,62 para 0,85, mantendo o acendimento com a voz em 0,94 e 1,30 s."
+    },
+    {
+      "descricao": "Defeito de acabamento no leitor: canto duplo no alto da janela (cunhas azul-marinho) e cantoneiras de baixo coladas na borda.",
+      "gravidade": "baixa",
+      "criterio": "mockups",
+      "evidencia": "sf-400.jpg e sf-418.jpg, cantos em y 613-690 e cantoneiras em y 1515-1628",
+      "correcao": "Na Pagina do leitor, usar fundo #000 e aumentar TOPO_LEITOR de 893 para cerca de 935, para cortar o canto arredondado do print, conferindo que 'Aponte para o QR' continua inteiro. Isso também sobe as cantoneiras uns 37 px e abre respiro embaixo."
+    },
+    {
+      "descricao": "Uma fatia de QR sobra entre o aviso do Pix e a borda da janela, com cara de erro de recorte.",
+      "gravidade": "baixa",
+      "criterio": "mockups",
+      "evidencia": "sf-240.jpg e sf-256.jpg, y 1492-1515",
+      "correcao": "Quando o aviso entra (quadros 235-240), encurtar a janela de 900 para 872 e alinhar o aviso à nova base, com 4 a 6 px de folga, para cobrir a parte visível do QR."
+    },
+    {
+      "descricao": "'rafael@example.com' parece dado de teste e enfraquece a tela real.",
+      "gravidade": "baixa",
+      "criterio": "mockups",
+      "evidencia": "sf-377.jpg",
+      "correcao": "Regravar o convite com um e-mail verossímil em domínio controlado pelo dono, sem usar endereço de terceiro."
+    },
+    {
+      "descricao": "Clarão vermelho no polegar por alguns quadros, sem causa na história.",
+      "gravidade": "baixa",
+      "criterio": "direcao_de_arte",
+      "evidencia": "folha-gancho.jpg em 6,400 s; folha-peca.jpg em 6,4 s",
+      "correcao": "Se o clipe ficar, escolher um trecho sem a tela vermelha ou dessaturar o vermelho em 60% na área do polegar por volta dos quadros 188-196."
+    }
+  ],
+  "riscos": [
+    "O dono pediu comprovantes reais e a peça sai sem nenhum: ele pode reprovar por isso, mesmo com a nota alta. Levar a pendência a ele junto com a prévia.",
+    "No quadro 620, a mão à direita com um dedo erguido pode ser lida como gesto ofensivo em uma pausa. Não dá para afirmar qual é o dedo; conferir em tamanho cheio e, na dúvida, reenquadrar.",
+    "O preço do ingresso (R$ 88,00) aparece na tela real. Não é preço da plataforma e não fere a regra do dono, mas alguém pode confundir.",
+    "O gancho quase parado por 3,95 s depende da frase e do som; no mudo, a retenção nos 3 s é a aposta mais incerta.",
+    "O movimento foi inferido de quadros parados e o som, da forma de onda; o vídeo não foi assistido."
+  ],
+  "resposta_do_portao": "Gancho, virada e prova têm padrão de publicidade e uma ideia própria. A mão no celular ainda é vídeo de banco, e a festa é de show, não de torcida. Hoje poderia ser de outro app de ingressos.",
+  "argumento_contra_o_meu_veredito": "A favor de aprovar sem condição: porta, frase e telas reais já contam uma história que só serve a quem organiza festa e controla entrada, e os defeitos do fecho duram menos de 0,3 s. A favor de vetar: o dono pediu comprovante real, e a única cena sobre comprovante não mostra nenhum.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}
