@@ -1,0 +1,109 @@
+{
+  "avaliador": "produto-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "A conversa do grupo precisa rolar também na segunda puxada do polegar (quadros ~186 a 203); hoje o dedo repete o gesto que rolou a lista e a tela fica parada.",
+  "evidencias_usadas": [
+    "auditoria-visual/rodada-8/pacote.md",
+    "auditoria-visual/rodada-8/sincronia.md",
+    "auditoria-visual/rodada-8/qc.json",
+    "evidencias/folha-peca.jpg",
+    "evidencias/folha-gancho.jpg",
+    "evidencias/folha-sistema.jpg",
+    "evidencias/folha-trocas.jpg",
+    "evidencias/folha-trocas-2.jpg",
+    "evidencias/folha-portaria.jpg",
+    "evidencias/folha-virada.jpg",
+    "evidencias/folha-fechamento.jpg",
+    "evidencias/onda.png",
+    "evidencias/sf-0, 105, 130, 200, 225, 255, 285, 325, 350, 370, 393, 412, 435, 465, 485, 550, 565, 580, 615, 637, 690, 790 (.jpg)",
+    "studio/auditoria/rubrica.md, rubrica-visual.md, criterios-visual.json",
+    "02-direcao-de-arte.md, 03-copy.md",
+    "studio/docs/jurisprudencia-do-dono.md, studio/marca/marca.md, studio/conhecimento/verdade-do-produto.md",
+    "studio/src/composicoes/festa/Festa.tsx, studio/scripts/compor-celular-festa.py, captura/grupo.html",
+    "studio/public/festa/LICENCAS.md, studio/public/festa/telas/festa-origem.json",
+    "prints de origem: pix-copiado.png, pix-confirmado.png, convite-enviado.png, leitor-1.png, liberado.png, ja-utilizado.png",
+    "produto: web/src/modulos/portaria/Portaria.tsx (270-419), portaria/Leitor.tsx (75-233); busca de textos em publico/PaginaPedido.tsx, admin/ConviteUsuario.tsx, admin/PortariaEquipe.tsx"
+  ],
+  "notas": {
+    "mockups": 9.0,
+    "animacao": 8.7,
+    "fidelidade_visual": 9.2
+  },
+  "justificativa": {
+    "mockups": {
+      "natureza": "execucao",
+      "texto": "As telas do sistema são recortes do print real, sem moldura desenhada, com cerca de 960 px de largura. O que precisa ser lido está grande: R$ 88,00, Copiar código Pix, Pagamento confirmado!, LIBERADO, JÁ UTILIZADO. O celular filmado na mão é crível, e no leitor o ingresso se lê como outro celular diante da câmera.",
+      "por_que_nao_e_10": "A janela de Pagamento confirmado! corta uma linha de texto no pé; a conversa do grupo usa a fonte e o azul da nossa marca; o polegar tem borda serrilhada em sf-200; textos de apoio ficam abaixo de 40 px (cerca de 30 a 38)."
+    },
+    "animacao": {
+      "natureza": "execucao",
+      "texto": "As ações são do produto e na ordem que ele permite: toque em Copiar, aviso, confirmação sozinha, rolagem até o ingresso, Enviar convite com botão carregando, Convite enviado, QR na mira, contorno tracejado, LIBERADO, mesmo QR de novo, JÁ UTILIZADO. Cada resultado cai na palavra certa da voz. Movimento inferido entre quadros.",
+      "por_que_nao_e_10": "Na mão com o celular, a primeira puxada do polegar rola a conversa e a segunda, igual, não rola nada (6,13 a 6,8 s). É um problema médio num gesto que o público faz o dia inteiro. Além disso, Convite enviado fica legível por só cerca de 0,5 s."
+    },
+    "fidelidade_visual": {
+      "natureza": "execucao",
+      "texto": "Conferi textos, cores e estados com o código e com os prints: tudo o que aparece existe. Nome, CPF mascarado e código JDL8-QTCB são os mesmos do ingresso à recusa; a entrada às 19:19 combina com a festa às 19:00. Não há faixa de demonstração, preço de plano, clube real nem promessa de portaria sem internet. Verde só dentro das telas do produto e a marca só no fecho.",
+      "por_que_nao_e_10": "O jeito antigo (grupo) tem a cara do nosso sistema, e o homem em primeiro plano na festa parece estar de paletó, o que puxa para evento social."
+    }
+  },
+  "pontos_fortes": [
+    "O mesmo ingresso percorre a peça inteira: comprado, liberado e barrado com o mesmo nome e código.",
+    "A recusa traz a prova do próprio produto: Entrou às 19:19, há 1 minuto.",
+    "O convite mostra o caminho completo: formulário, envio carregando e confirmação, sem estado inventado.",
+    "O comprovante aparece só como anexo fechado, como o dono decidiu, e a lista com ver Pix explica o problema no mudo.",
+    "LIBERADO cai em porta e JÁ UTILIZADO cai em uma vez."
+  ],
+  "problemas": [
+    {
+      "descricao": "A segunda puxada do polegar na conversa do grupo não move a lista. De 4,8 a 5,6 s o dedo sobe e a conversa rola; de 6,13 a 6,8 s ele repete o gesto e as mensagens ficam no mesmo lugar. O celular parece travado ou a tela parece colada.",
+      "gravidade": "media",
+      "criterio": "animacao",
+      "evidencia": "folha-gancho.jpg em 6,133, 6,400 e 6,667 s; sf-200; compor-celular-festa.py, função tela(i): a rolagem termina e fica fixa em ROLA=1000",
+      "correcao": "Em tela(i), somar uma segunda rolagem no tempo da segunda puxada: y=int(round(ROLA*min(1,r)+450*float(suave(i,67,84)))). Equivale aos quadros 186 a 203 da peça. Pela altura estimada de grupo.png há conteúdo de sobra (O meu foi agora, comprovante (2).pdf); ajustar 67 e 84 ao quadro em que o polegar começa e termina de subir."
+    },
+    {
+      "descricao": "Na tela de Pagamento confirmado!, a janela corta ao meio a linha Ele abre seus ingressos em qualquer celular., colada na borda de baixo.",
+      "gravidade": "baixa",
+      "criterio": "mockups",
+      "evidencia": "sf-285 (y ~1250 a 1270); folha-sistema.jpg de 9,2 a 9,6 s",
+      "correcao": "Festa.tsx, linha do h: trocar PIX - 4 * pago + 145 * desce por PIX + 130 * pago + 11 * desce. A janela vai a 785 px, mostra o aviso inteiro (acaba em ~769 px) e para antes do botão WhatsApp; a altura final do ingresso continua 796 px."
+    },
+    {
+      "descricao": "A conversa do grupo usa a fonte Archivo, o azul #2E6BFF no avatar e o amarelo #FFCC00 em pago, sobre fundo azul-noite: parece tela da Somos Organizada. Quando entra Agora o sistema, a diferença entre o jeito antigo e o novo fica menor do que poderia.",
+      "gravidade": "baixa",
+      "criterio": "fidelidade_visual",
+      "evidencia": "sf-130 e sf-200 comparados com sf-225; captura/grupo.html, linhas 5 a 13",
+      "correcao": "Em grupo.html: fonte neutra de celular (Roboto ou Inter, licença livre), avatar #5B6577, fundo #111416, balões #22272B e pago em #D7DCE2, mantendo ver Pix em salmão. Regerar grupo.png e grupo-topo.png e recompor mao-grupo.mp4."
+    },
+    {
+      "descricao": "Convite enviado assenta em ~12,5 s e já sai em ~13,0 s, com cinco linhas de texto. Dá para ler o título, não a confirmação.",
+      "gravidade": "baixa",
+      "criterio": "animacao",
+      "evidencia": "folha-trocas.jpg de 12,400 a 13,200 s; sf-393 já mostra a saída",
+      "correcao": "Adiantar o toque: T.envia de 12,02 para 11,90 e T.enviado de 12,27 para 12,13, mantendo T.leitor em 13,02. O toque continua depois do início de Você (11,85 s). Mover junto os sons toque e encaixe."
+    },
+    {
+      "descricao": "A borda de baixo do polegar aparece em degraus sobre a tela, com recorte visível.",
+      "gravidade": "baixa",
+      "criterio": "mockups",
+      "evidencia": "sf-200, região x 880 a 1000, y 1230 a 1290",
+      "correcao": "compor-celular-festa.py: suavizar a máscara final m com borra(m, 1.2) antes do [...,None] e conferir os quadros 190 a 207."
+    },
+    {
+      "descricao": "O homem em primeiro plano na virada mostra gola e um risco claro na altura do punho: lê como paletó, mais festa de gala do que festa de torcida.",
+      "gravidade": "baixa",
+      "criterio": "fidelidade_visual",
+      "evidencia": "sf-580 (gola em x 200 a 340, y 960 a 1060; risco em x 450 a 565, y 1500 a 1525); sf-615",
+      "correcao": "Em compor-porta-festa.py travessia, escurecer essas duas áreas até o tom do ombro, com máscara desfocada que acompanha a pessoa, para sobrar só a silhueta."
+    }
+  ],
+  "riscos": [
+    "Dívida do produto, para o diretor anotar em studio/docs/dividas-do-produto.md: ao convidar um porteiro, a tela diz já tem acesso ao painel, mas o próprio produto explica que essa pessoa só vê o leitor. O texto real aparece no vídeo (12,5 a 13,0 s).",
+    "A leitura na portaria precisa de internet. O vídeo não diz o contrário; manter a frase do post que avisa.",
+    "O QR do ingresso aparece nítido e pode ser lido por quem pausar o vídeo. É do ambiente local de demonstração; confirmar que o código não vale em produção.",
+    "O leitor e a câmera foram compostos sobre a tela vazia real. Está declarado em LICENCAS.md; se um dia for possível filmar um celular real lendo o ingresso, a cena ganha."
+  ],
+  "contra_o_proprio_veredito": "A segunda puxada dura menos de 1 s, com a frase já acesa em cima e o corte logo depois. De quadros parados não dá para provar que o dedo encosta na tela nesse momento: se ele só passa por cima, não há defeito, a animação valeria 9,0 e a peça passaria sem condição.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

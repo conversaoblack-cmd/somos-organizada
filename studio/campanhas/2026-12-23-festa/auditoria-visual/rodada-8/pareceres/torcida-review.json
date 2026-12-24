@@ -1,0 +1,116 @@
+{
+  "avaliador": "torcida-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Limpar o recorte da bandeira grande na virada (mastro serrilhado, fiapo solto na ponta, mastro atravessando o cabelo) e fazer as bandeiras do gancho lerem como bandeira, não como lona amassada. Não há veto: nada de violência, pirotecnia, clube, escudo, torcida real ou gesto ofensivo nos quadros abertos.",
+  "evidencias_usadas": [
+    "pacote.md",
+    "studio/auditoria/criterios-visual.json",
+    "studio/auditoria/rubrica-visual.md",
+    "studio/auditoria/rubrica.md",
+    "02-direcao-de-arte.md",
+    "03-copy.md",
+    "studio/docs/jurisprudencia-do-dono.md",
+    "studio/marca/marca.md",
+    "studio/.claude/skills/somos-direcao-reels/SKILL.md",
+    "evidencias/folha-peca.jpg",
+    "evidencias/folha-gancho.jpg",
+    "evidencias/folha-sistema.jpg",
+    "evidencias/folha-trocas.jpg",
+    "evidencias/folha-trocas-2.jpg",
+    "evidencias/folha-portaria.jpg",
+    "evidencias/folha-virada.jpg",
+    "evidencias/folha-fechamento.jpg",
+    "evidencias/sf-*.jpg (os 25 quadros)",
+    "evidencias/onda.png",
+    "sincronia.md",
+    "qc.json",
+    "studio/public/festa/LICENCAS.md",
+    "studio/audio/LICENCAS.md (só busca por palavra, leitura parcial)",
+    "studio/scripts/compor-porta-festa.py (para apontar a causa e o valor das correções)",
+    "studio/src/composicoes/festa/Festa.tsx (idem)"
+  ],
+  "notas": {
+    "direcao_de_arte": 8.7,
+    "fidelidade_visual": 9.2,
+    "efeitos": 8.3
+  },
+  "justificativa": {
+    "direcao_de_arte": {
+      "natureza": "execucao",
+      "texto": "A ideia é própria e é da diretoria: ela está do lado de fora da festa que organizou, e a mesma porta do gancho é a que a câmera atravessa na virada. A lista numerada com 'Dudu + 1', 'ver Pix' e 'Meu nome tá na lista?' é o grupo de verdade de quem organiza festa. A diretoria é protagonista e nunca aparece como problema. As duas bandeiras de mastro na virada tiram a cena do 'show qualquer' e respondem à pergunta 'poderia ser de outra marca?': pela porta, pela lista e pelas bandeiras, não.",
+      "por_que_nao_e_10": "No gancho, que é a primeira imagem, as bandeiras ficam baixas, meio enterradas no público, e leem como lona amassada (sf-0, sf-105); no sf-45 as dobras chegam a formar um olho. Na virada a festa ainda é contida: uma só mão erguida e, em primeiro plano, um homem parado com gola que lembra paletó, plateia de evento mais que festa de torcida. Para passar de 9 falta corrigir as bandeiras do gancho e dar mais festa ao plano 19,2 a 21,0 s."
+    },
+    "fidelidade_visual": {
+      "natureza": "execucao",
+      "texto": "Sem verde como cor de marca: ele só aparece dentro do produto (LIBERADO, avisos, WhatsApp). Destaque sempre em amarelo, botão em azul, Archivo em tudo. Guarda Anil é fictícia e só aparece no ingresso real; nenhuma marca antes do fechamento. Nenhum clube, escudo ou torcida real visível; a bandeira do clipe perde cor e desenho. Comprovante só como anexo fechado, como o dono decidiu. Horários coerentes: festa às 19:00, entrada às 19:19, segunda leitura um minuto depois. O 'JÁ UTILIZADO' informa sem acusar ninguém.",
+      "por_que_nao_e_10": "Os restos do desenho da bandeira ainda viram figura no gancho (sf-45), e a bandeira de trás puxa de leve para o oliva no sf-580 (x 700 a 1000, y 600 a 900), justamente a família de cor que a marca evita."
+    },
+    "efeitos": {
+      "natureza": "execucao",
+      "texto": "A luz tem função: âmbar só do lado da festa, noite do lado de fora, e a festa vira o quadrado amarelo da marca. A travessia é contínua nos quadros da folha, sem flash, estrobo, faísca ou chama.",
+      "por_que_nao_e_10": "O recorte aparece no plano mais importante. O mastro da bandeira grande está em degraus no sf-615 (x 510 a 740, y 450 a 880) e no sf-580; há um fiapo solto acima da ponta do mastro no sf-637 e em 21,07 a 21,20 s; no sf-565 o mastro e a barra da bandeira atravessam o cabelo da mulher; e a cabeça do homem tem um fio de luz de espessura igual em toda a volta, que denuncia colagem. São defeitos pequenos, mas somados formam um problema médio na recompensa da peça."
+    }
+  },
+  "pontos_fortes": [
+    "A mesma porta abre e resolve a história: presa do lado de fora no gancho, dentro da festa na virada.",
+    "Conversa do grupo com linguagem real de quem organiza festa de torcida, sem caricatura e sem expor dado de ninguém.",
+    "Bandeiras de mastro em contraluz na virada (sf-580, sf-615) dão cara de torcida sem clube, escudo nem cor de rival.",
+    "Nenhum sinal de violência, tumulto, bebida ou pirotecnia; a mão erguida está aberta em todos os quadros abertos da virada.",
+    "A portaria fica com alguém escalado pela diretoria: ela organiza, o sistema executa."
+  ],
+  "problemas": [
+    {
+      "descricao": "Recorte da bandeira grande visível na virada: mastro em degraus e fiapo solto acima da ponta.",
+      "gravidade": "media",
+      "criterio": "efeitos",
+      "evidencia": "sf-580, sf-615 (mastro de x 510,y 450 a x 740,y 880), sf-637 (fiapo em x 390,y 262), folha-trocas-2 21,067 a 21,200 s",
+      "correcao": "Em compor-porta-festa.py, ler FA e FB em 1920x1080 em vez de 960x540 (dividir por 2 a escala passada a poe e dobrar os raios de borra e do MaxFilter em silhueta). Depois do MaxFilter, aplicar GaussianBlur(1.5) na máscara 'fora', que hoje é binária. Manter só o maior componente ligado da máscara, para sumir o fiapo. Conferir os quadros 580, 600, 615 e 637 a 100%."
+    },
+    {
+      "descricao": "As bandeiras do gancho ficam baixas e amassadas: leem como lona ou barraca, e as dobras do desenho original formam um olho.",
+      "gravidade": "media",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-0 (x 125 a 420, y 830 a 1000), sf-45 (olho em x 310,y 900), sf-105 (x 130 a 390, y 835 a 970); comparar com sf-535, onde a bandeira está acima das cabeças e lê na hora",
+      "correcao": "No modo 'porta', subir o pé do mastro da bandeira grande de y 620 para cerca de 560 e a escala de .42 para .52, com o pano inteiro acima das cabeças já no quadro 0, como no sf-535. Apagar o desenho do pano só nessa cena: trocar .05+.22*z por .06+.10*z e borrar z com raio 12. Escolher para os quadros 0 a 60 um trecho em que o pano esteja esticado."
+    },
+    {
+      "descricao": "Mastro e barra da bandeira atravessam o cabelo de quem está na frente durante a entrada na festa: cabeça translúcida.",
+      "gravidade": "baixa",
+      "criterio": "efeitos",
+      "evidencia": "sf-565 (x 740,y 890 a 1060 e linha em y 930), sf-550 (linha sobre o cabelo em x 870,y 915)",
+      "correcao": "Fechar a transparência do público mais cedo: no cálculo de k, usar suave(t,.25,.6) no lugar de w e começar a faixa em y 820 em vez de 880, protegendo o braço erguido (x maior que 820) para ele não ganhar céu opaco. Conferir os quadros 545 a 575."
+    },
+    {
+      "descricao": "A festa da virada ainda é contida: só uma mão erguida e um homem parado, com gola que lembra paletó, ocupando a esquerda do quadro.",
+      "gravidade": "baixa",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-580, sf-615, folha-virada 19,2 a 21,0 s",
+      "correcao": "Escurecer a gola e a lapela (x 120 a 350, y 930 a 1090) até o tom do ombro, para virar só silhueta. Dar mais vida às bandeiras a partir do quadro 576: balanço da grande de 2,5 para 6 graus e deslocamento de 10 para 24 px, com o pico no tempo forte da bateria. Mais mãos erguidas não é alcançável com o clipe atual, que tem gestos ofensivos fora do recorte."
+    },
+    {
+      "descricao": "Contorno claro de espessura igual em volta da cabeça do homem da frente, com cara de recorte colado.",
+      "gravidade": "baixa",
+      "criterio": "efeitos",
+      "evidencia": "sf-580 (x 85 a 425, y 585 a 950), sf-615, sf-637",
+      "correcao": "Deixar o contorno depender do lado da luz, que vem da direita (x 915,y 655): multiplicar 'beira' por um peso que vá de 1 no lado direito da cabeça a 0,2 no esquerdo e baixar o ganho geral cerca de 35%."
+    },
+    {
+      "descricao": "A bandeira de trás puxa levemente para o oliva perto do refletor.",
+      "gravidade": "cosmetica",
+      "criterio": "fidelidade_visual",
+      "evidencia": "sf-580 (x 700 a 1000, y 600 a 900)",
+      "correcao": "Aplicar na área de m2 o mesmo ajuste de sombra marrom do resto: reduzir o verde em cerca de 6% e subir o vermelho em 3%."
+    }
+  ],
+  "riscos": [
+    "Céu laranja enevoado com bandeiras em contraluz pode lembrar fumaça de sinalizador para quem vê sem som. Não há chama nem fumaça identificável, por isso não é veto; manter o refletor legível como luz de palco e não aumentar a névoa nem o laranja.",
+    "A silhueta vem de uma bandeira do Brasil com cor e desenho apagados. Se o desenho voltar a aparecer, a leitura muda: conferir a cada novo render.",
+    "Os documentos da peça chamam de 'bandeirão' o que é bandeira de mastro. Na arquibancada, bandeirão é o pano gigante que cobre o setor: não usar a palavra no post para descrever a cena.",
+    "Não escrever nem sugerir que as pessoas filmadas são torcedores ou diretores reais (LICENCAS.md).",
+    "Movimento, som e ritmo foram inferidos dos quadros, da onda e da sincronia; não vi nem ouvi o vídeo."
+  ],
+  "nao_alcancavel_com_o_material": "Festa de torcida de verdade (bateria, várias bandeiras, gente cantando) não existe em banco livre sem escudo. Seria preciso uma filmagem própria curta, com panos lisos, surdo e caixa, cerca de 15 pessoas e autorização de imagem assinada. As correções acima não dependem disso.",
+  "argumento_contra_o_meu_veredito": "Para reprovar: a recompensa da peça é uma montagem de três clipes, e o público da arquibancada reconhece plateia de show em um segundo; se o diretor sentir que é gente de fora, a porta não o salva. Para aprovar sem condição: no celular, em movimento e por menos de 2 s, quase ninguém verá o serrilhado do mastro, e as bandeiras já dizem torcida.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

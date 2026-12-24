@@ -24,5 +24,5 @@ ffmpeg -nostdin -v error -y -i "$TMP/bandeira.mp4" -filter_complex "[0:v]trim=st
   -frames:v 218 -an -r 30 -c:v libx264 -crf 17 -preset fast -pix_fmt yuv420p -movflags +faststart -g 15 "$SAIDA/show-fundo.mp4" &
 wait
 # o fundo das telas é a própria porta, sem o homem, bem desfocada
-ffmpeg -nostdin -v error -y -i "$SAIDA/travessia.mp4" -vf "select='eq(n,36)',gblur=sigma=60,colorchannelmixer=rr=1.1:gg=.84:bb=.8,noise=alls=3:allf=t" -frames:v 1 -q:v 1 public/festa/fundo-telas.jpg
+ffmpeg -nostdin -v error -y -i "$SAIDA/travessia.mp4" -vf "select='eq(n,36)',gblur=sigma=40,colorchannelmixer=rr=1.1:gg=.84:bb=.8,noise=alls=3:allf=t" -frames:v 1 -q:v 1 public/festa/fundo-telas.jpg
 echo "Filmagem pronta em $SAIDA"

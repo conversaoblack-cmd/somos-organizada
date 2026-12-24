@@ -1,0 +1,134 @@
+{
+  "avaliador": "roteirista",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Corrigir a leitura de tela de cinema na chegada à porta (17,63 a 18,4 s) e encurtar o trecho parado em JÁ UTILIZADO (16,6 a 17,63 s). São os dois pontos que seguram composição e ritmo abaixo de 9.",
+  "evidencias_usadas": [
+    "auditoria-visual/rodada-8/pacote.md",
+    "studio/auditoria/rubrica-visual.md",
+    "studio/auditoria/rubrica.md",
+    "studio/auditoria/criterios-visual.json",
+    "02-direcao-de-arte.md",
+    "03-copy.md",
+    "studio/docs/jurisprudencia-do-dono.md",
+    "studio/marca/marca.md",
+    "studio/.claude/skills/somos-direcao-reels/SKILL.md",
+    "evidencias/sf-0, 45, 105, 130, 200, 225, 255, 285, 325, 350, 370, 393, 412, 435, 465, 485, 535, 550, 565, 580, 615, 637, 650, 690, 790 (todos)",
+    "evidencias/folha-peca.jpg",
+    "evidencias/folha-gancho.jpg",
+    "evidencias/folha-sistema.jpg",
+    "evidencias/folha-trocas.jpg",
+    "evidencias/folha-trocas-2.jpg",
+    "evidencias/folha-portaria.jpg",
+    "evidencias/folha-virada.jpg",
+    "evidencias/folha-fechamento.jpg",
+    "evidencias/onda.png",
+    "sincronia.md",
+    "qc.json",
+    "studio/src/composicoes/festa/Festa.tsx (só busca por tempos, posições, corpos e opacidades)"
+  ],
+  "limites": "Não vi o vídeo: movimento inferido entre quadros. Posições em pixels foram lidas a olho nos styleframes 1080×1920. O fim da palavra 'só.' (cerca de 16,6 s) é estimativa pela onda.png; sincronia.md só traz o começo das palavras. Não abri pareceres nem outras rodadas.",
+  "notas": {
+    "composicao": 8.7,
+    "tipografia": 9.0,
+    "ritmo": 8.8,
+    "animacao": 9.1
+  },
+  "justificativa": {
+    "composicao": {
+      "natureza": "execucao",
+      "texto": "Um herói por quadro em quase toda a peça: o homem no vão, a mão na conversa, a janela do sistema, o QR, o resultado. A frase tem lugar fixo e nunca cobre o que se lê na tela. O gancho se entende em um segundo. A nota cai na volta à porta: no quadro 535, duas cabeças grandes e escuras diante de um retângulo claro e largo, sem chão visível, parecem plateia de cinema, justo na imagem que deveria repetir o gancho.",
+      "por_que_nao_e_10": "Volta à porta com leitura de telão; linha de texto cortada em 'Pagamento confirmado!'; toque em 'Enviar convite' em y 1410, abaixo do limite conservador de 1250; na festa, a massa maior do quadro é um homem parado e a metade de baixo fica quase preta."
+    },
+    "tipografia": {
+      "natureza": "execucao",
+      "texto": "Archivo pesada, corpo 78 na peça e 92 no fecho, sempre em y 290 até a marca entrar. A frase inteira está na tela desde o corte e acende com a voz, então funciona no mudo. Um só destaque amarelo por frase, e no gancho ele já nasce aceso. As linhas cabem em x 120 a 960.",
+      "por_que_nao_e_10": "Na festa, o mastro e a borda da bandeira passam por trás das três linhas, e 'curte a festa.' ainda apagado perde contraste no céu laranja (quadro 580). Os destaques de mais de uma palavra acendem aos pedaços ('na' sem 'porta', 'uma vez' sem 'só.')."
+    },
+    "ritmo": {
+      "natureza": "hipotese",
+      "texto": "Cada estado da tela cai na palavra certa: Pix confirmado em 'confere', ingresso em 'libera', LIBERADO em 'porta', JÁ UTILIZADO em 'uma vez'. A festa abre em 'e curte'. O fim segura cerca de 1 s depois da última palavra. O desequilíbrio está no meio: seis estados de tela entre 11,1 e 14,0 s e, logo depois, 1,85 s no mesmo cartão laranja, com cerca de 1 s sem voz.",
+      "por_que_nao_e_10": "A pausa antes da virada passa do respiro e vira espera; 'Convite enviado' fica só 0,75 s com um parágrafo que ninguém lê.",
+      "metrica_que_confirma": "Curva de retenção do post entre 16 e 18 s (queda ali derruba a nota), taxa de pulo e retenção nos 3 s, retenção média."
+    },
+    "animacao": {
+      "natureza": "execucao",
+      "texto": "As ações contam a história: o polegar rola da lista até os comprovantes, o botão responde ao toque, o aviso real aparece, o convite mostra envio e confirmação, o QR chega torto e fora de foco, assenta e ganha o contorno do leitor. A recusa repete o gesto da liberação com outro resultado, o que prova 'uma vez só' sem explicar. A festa que encolhe até virar o quadrado amarelo da marca tem função.",
+      "por_que_nao_e_10": "Na rolagem até o ingresso, o botão verde 'WhatsApp' cruza o topo da janela e rouba o olho por alguns quadros (10,0 s); depois de bater, JÁ UTILIZADO não tem mais ação até o corte."
+    }
+  },
+  "pontos_fortes": [
+    "Gancho legível no quadro 0 e no mudo: homem preso do lado de fora, festa acesa atrás, 'sempre perde' já em amarelo.",
+    "Conversa do grupo (3,95 a 6,9 s) é a melhor cena do problema: 'ver Pix', 'Meu nome tá na lista?' e 'Paguei ontem, confere aí' mostram o trabalho sem precisar da voz.",
+    "Liberado e já utilizado com o mesmo ingresso, o mesmo nome e o mesmo código: prova visual clara.",
+    "A porta abre e fecha a história, e a imagem e o som abrem juntos em 'curte'.",
+    "Fecho limpo: marca, uma frase e um botão, todos acima de y 1250."
+  ],
+  "problemas": [
+    {
+      "descricao": "Na volta à porta, duas cabeças grandes e escuras ocupam o centro do vão claro e o chão some. O quadro parece plateia diante de um telão e perde o parentesco com a porta do gancho, onde o piso iluminado dava profundidade.",
+      "gravidade": "media",
+      "criterio": "composicao",
+      "evidencia": "sf-535 comparado com sf-0; folha-virada 17,700 a 18,367 s",
+      "correcao": "Quadros 529 a 550: começar a camada do público em cerca de 60% da escala atual e uns 120 px mais baixa, com o topo das cabeças em y 880 ou abaixo, deixando as bandeiras e a luz dominarem o vão. Manter o piso com a mesma luz do gancho (sf-0, faixa y 1090 a 1300) até o quadro 545 e só então escurecer. A escala do público chega ao valor atual no quadro 565."
+    },
+    {
+      "descricao": "JÁ UTILIZADO fica 1,85 s na tela e o último segundo não tem voz nem ação. É o maior trecho parado da peça, bem antes da recompensa.",
+      "gravidade": "media",
+      "criterio": "ritmo",
+      "evidencia": "folha-portaria 16,600 a 17,600 s (quadros iguais); sincronia.md: 'só.' em 16,26 e 'Sua' em 17,68; onda.png",
+      "correcao": "Tirar 12 quadros (0,4 s) do silêncio entre 16,8 e 17,6 s: marca 'sai' de 17,63 para 17,23 e tudo depois 0,4 s antes (846 para 834 quadros). A voz não muda de velocidade, só o silêncio. Sobra cerca de 0,6 s de respiro."
+    },
+    {
+      "descricao": "O mastro e a borda da bandeira da frente cruzam as três linhas da frase no auge, e as palavras ainda apagadas perdem contraste no céu laranja.",
+      "gravidade": "baixa",
+      "criterio": "tipografia",
+      "evidencia": "sf-580 ('curte a festa.' apagado), sf-615 (mastro atrás de 'porta' e 'curte')",
+      "correcao": "Quadros 566 a 632: descer a bandeira da frente cerca de 200 px, com a ponta do mastro em y 560 ou abaixo, livre da frase. Se não der, subir o repouso dessa frase de 0,52 para 0,68 e a sombra atrás do texto de 0,44 para 0,55."
+    },
+    {
+      "descricao": "A janela de 'Pagamento confirmado!' corta ao meio a linha 'Ele abre seus ingressos em qualquer celular.' e segura o corte por cerca de 0,6 s.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-285, y 1235 a 1270; folha-sistema 9,200 a 9,600 s",
+      "correcao": "Com o pagamento confirmado (quadro 265), crescer a janela de 655 para cerca de 725 px, o que mostra as três linhas do aviso inteiras. Dali ela segue para a altura do ingresso."
+    },
+    {
+      "descricao": "'Convite enviado' aparece por 0,75 s com um parágrafo de cinco linhas. O olho tenta ler e não consegue, enquanto a voz já fala do QR.",
+      "gravidade": "baixa",
+      "criterio": "ritmo",
+      "evidencia": "folha-trocas 12,533 a 13,067 s; marcas 'enviado' 12,27 e 'leitor' 13,02",
+      "correcao": "Escurecer o corpo do aviso verde para 45% de opacidade entre os quadros 372 e 392, deixando acesos só 'Convite enviado' e 'E-mail enviado'. Nenhum texto do produto muda."
+    },
+    {
+      "descricao": "O gesto principal do convite fica baixo para o Reels: o botão 'Enviar convite' está em y 1352 a 1470. Com o texto do post aberto, a interface pode cobrir o toque.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-350; folha-trocas 12,000 a 12,267 s; limite de y 1250 em somos-direcao-reels",
+      "correcao": "Quadros 345 a 368: rolar o conteúdo da janela cerca de 160 px para cima, tirando a descrição de três linhas do recorte. O botão fica em torno de y 1190 a 1310, com Nome e E-mail ainda visíveis."
+    },
+    {
+      "descricao": "Na rolagem até o ingresso, o botão verde 'WhatsApp' cruza o topo da janela e vira por instantes o ponto mais forte do quadro.",
+      "gravidade": "cosmetica",
+      "criterio": "animacao",
+      "evidencia": "folha-sistema 10,000 s",
+      "correcao": "Quadros 296 a 303: acelerar a passagem para que o botão saia em até 3 quadros, ou cobrir o topo da janela com um degradê escuro de 90 px durante a rolagem."
+    },
+    {
+      "descricao": "Destaques de mais de uma palavra acendem aos pedaços: 'na' amarelo com 'porta' cinza, 'uma vez' amarelo com 'só.' cinza.",
+      "gravidade": "cosmetica",
+      "criterio": "tipografia",
+      "evidencia": "sf-105, sf-485, sf-565",
+      "correcao": "Acender o destaque inteiro na primeira palavra dele: 'na porta' no quadro 100, 'uma vez só' no 473, 'sai da porta' no 553."
+    }
+  ],
+  "riscos": [
+    "O mastro da bandeira da frente tem serrilhado visível no styleframe (sf-615, x 520 a 720, y 450 a 870) e a mão erguida tem um dedo de borda reta (sf-580, x 928). Fora dos meus critérios; motion-review e QC devem conferir em movimento.",
+    "No quadro 45, as dobras da bandeira da esquerda formam algo parecido com um olho (sf-45, x 300, y 895). Pode distrair quem pausar.",
+    "28,2 s passa da faixa de 15 a 25 s da skill. Vem da copy aprovada; só a curva de retenção dirá se pesa.",
+    "Na festa, quem ocupa o primeiro plano está de costas e parado. 'Curte a festa' depende da bandeira, da mão e da música; no mudo a recompensa é mais contida."
+  ],
+  "argumento_contra_o_meu_veredito": "A chegada à porta dura menos de 1 s, com a câmera já em movimento, e quem viu o gancho 17 s antes reconhece o vão, a moldura e a luz. O telão pode ser efeito do quadro parado, que o espectador não vê. A pausa antes da virada também foi pedida na direção, para a música abrir com mais força. Se os dois pontos somem em movimento, composição e ritmo já estariam em 9 e a peça deveria passar sem condição.",
+  "resposta_ao_portao": "É publicidade com linguagem própria: a porta, a festa ouvida de fora, a conversa do grupo e o mesmo ingresso lido duas vezes são desta peça e deste público. O trecho mais próximo de banco de vídeo genérico é a festa aberta (19,2 a 21 s), que só as bandeiras prendem ao mundo da torcida.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

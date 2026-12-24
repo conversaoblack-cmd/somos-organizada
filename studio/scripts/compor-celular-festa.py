@@ -44,7 +44,8 @@ TP=Image.open('public/festa/telas/grupo-topo.png').convert('RGB');CV=Image.open(
 def tela(i):
     # o polegar encosta em ~27 e puxa até ~47; depois a lista desliza sozinha e para
     r=float(suave(i,27,47))*.78+.22*(1-np.exp(-max(0,i-44)/7)) if i>27 else 0
-    y=int(round(ROLA*min(1,r)));t=Image.new('RGB',(SW,SH),(11,17,28));t.paste(CV.crop((0,y,SW,min(CV.height,y+SH-TP.height))),(0,TP.height));t.paste(TP,(0,0));return t
+    y=int(round(ROLA*min(1,r)+290*float(suave(i,66,82))+50*(1-np.exp(-max(0,i-80)/6))));y=min(y,CV.height-(SH-TP.height))      # e puxa de novo
+    t=Image.new('RGB',(SW,SH),(16,18,19));t.paste(CV.crop((0,y,SW,min(CV.height,y+SH-TP.height))),(0,TP.height));t.paste(TP,(0,0));return t
 ROLA=1000
 def perspectiva(dst,src):
     A=[];b=[]
@@ -66,7 +67,7 @@ def quadro(i):
     firme=suave(r-g,.055,.09)*suave(c@LUM,.22,.36)                        # pele de verdade: o branco e o preto do alvo não passam
     fi=morfo(Image.fromarray((firme*255).astype(np.uint8)),-5,15,15,-15,-11)
     m=dentro*np.maximum(verde,alvo*(1-borra(np.asarray(fi).astype(np.float32)/255,1.6)))
-    m=np.minimum(m,1)[...,None]
+    m=np.minimum(m,1);perto_=borra(np.asarray(fi).astype(np.float32)/255,14)>.03;m=np.where(perto_,borra(m,1.5),m)[...,None]      # a beira do dedo tem a maciez da lente
     # 2) tira o verde que a tela joga na mão e na moldura
     c=c.copy();c[...,1]=np.minimum(g,(r+b)/2*1.02);l=(c@LUM)[...,None]
     # 3) a noite: mão e aparelho na luz quente da festa, mais escuros longe da tela
@@ -84,7 +85,7 @@ def quadro(i):
     s=s*np.array([1.0,.97,.92],np.float32)*1.02+.02+.045*np.clip(1-np.abs(U*.8+T*1.1-.35)*3.2,0,1)[...,None]*np.array([1,.8,.55],np.float32)
     o=o*(1-m)+s*m
     # 6) em cima e embaixo o quadro cai para o escuro da cena
-    k=(suave(YY,TOPO-4,TOPO+95)*(1-.88*suave(YY,1560,1900)))[...,None];cima=(YY<TOPO+100)[...,None];o=o*k+(1-k)*np.where(cima,fundo,np.array([20,11,6],np.float32)/255*.9)
+    k=(suave(YY,TOPO-4,TOPO+45)*(1-.88*suave(YY,1560,1900)))[...,None];cima=(YY<TOPO+50)[...,None];o=o*k+(1-k)*np.where(cima,fundo,np.array([20,11,6],np.float32)/255*.9)
     return (np.clip(o+np.random.default_rng(i).normal(0,.004,(H,W,1)),0,1)*255+.5).astype(np.uint8).tobytes()
 if __name__=='__main__':
     with Pool(4) as p:

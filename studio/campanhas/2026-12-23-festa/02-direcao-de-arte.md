@@ -124,3 +124,9 @@ voz cita. Decisão do dono: **nenhum dado de recebedor aparece, nem parcial**; p
 fictícios). Bandeirões reais, em silhueta, aparecem pela porta, no gancho e na virada, em duas distâncias. O refletor do palco fica meio escondido
 pela bandeira de trás: a luz tem origem, corta nas bandeiras, contorna os cabelos e cai do dourado ao laranja fundo. O Pix entra já no valor, com
 botão e aviso mais altos; "Pagamento confirmado!" passa de 40 px.
+
+**Depois da rodada 8 (24/12):** a festa abre mais clara no impacto e a luz tem origem visível à direita; o contorno de luz só aparece do lado de onde ela
+vem. Gente em contraluz é opaca (nem mastro nem céu aparecem por dentro de cabelo e mão), a roupa clara do homem da frente vira silhueta e os
+bandeirões têm beira lisa, balanço maior e ficam atrás da frase. Na chegada, o público está mais baixo e o piso o alcança: lê como porta, não como
+telão. A conversa do grupo rola nas duas puxadas do polegar e tem cinzas e letra neutros, para não parecer tela nossa. No Pix, a janela se
+fecha no "Pagamento confirmado!" antes de o ingresso subir. Saíram 0,3 s de silêncio antes de "Sua diretoria sai da porta"; a voz não foi acelerada.

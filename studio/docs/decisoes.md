@@ -589,3 +589,8 @@ embaixo, arquibancada de quadradinhos chamando atenção atrás, legenda): preci
   de novo, gesto de mão (entre 20,0 e 20,9 s a mão erguida fechava um "OK"), embora eu tivesse dito ao dono que só havia mãos abertas (prévia 10). Corrigido
   na prévia 11, junto com os tempos do ingresso e do convite. **Lição:** a conferência de mão é ampliada, a cada 3 quadros e no clipe de origem; folha
   pequena não serve. As cadeiras estimam em 0,2 a 0,4 o peso, em direção de arte, da falta de torcida filmada e de comprovantes reais.
+- **Festa, mesa visual, rodada 8 (24/12):** 8,80, sem veto (8,75 na 7). Motion, tipografia, fidelidade e técnica em 9 ou mais; faltam direção de arte 8,73,
+  composição 8,82, profundidade e luz 8,20, animação 8,73, efeitos 8,35, mockups 8,90 e ritmo 8,87. Consenso: mastro serrilhado, mastro aparecendo por
+  dentro do cabelo, chegada lendo como cinema, festa escura no auge, segunda puxada do polegar sem efeito. Corrigido para a rodada 9.
+  Decisão do dono: não haverá filmagem de torcida nem comprovante dele; **nenhum dado de recebedor de Pix aparece, nem parcial**.
+  **Lição:** recortar nítido e só depois desfocar; ao contrário, os dedos finos somem e a mão aberta parece um dedo levantado (pego antes de publicar).

@@ -9,7 +9,7 @@ import {COR, FONTE} from '../../marca/tokens';
  * direção). Filmagem de banco livre (origem e licença em `public/festa/LICENCAS.md`); telas gravadas do produto real
  * (roteiros em `campanhas/2026-12-23-festa/captura/`). Função pura do quadro.
  */
-export const DURACAO_FESTA = 846;
+export const DURACAO_FESTA = 837;
 const s = (seg: number) => Math.round(seg * 30);
 const c = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 const arq = (n: string) => staticFile(`festa/${n}`);
@@ -18,7 +18,7 @@ const arq = (n: string) => staticFile(`festa/${n}`);
  * Cortes (s) e tempos das palavras: INÍCIO de cada palavra medido na voz já com as pausas (whisper com alinhamento DTW, dois
  * passes que concordam, preso ao começo real da fala). O tempo comum do whisper errava até 0,8 s dentro da frase.
  */
-const T = {fica: 3.1, conferindo: 3.95, sistema: 6.93, copia: 7.73, confere: 8.83, libera: 9.6, folha: 11, escala: 11.12, leitor: 13.02, liberado: 13.95, envia: 12.02, enviado: 12.27, umaVez: 14.76, volta: 14.95, jaUsado: 15.78, sai: 17.63, curte: 19.2, fecha: 21.07, cadastre: 21.51, noAr: 24.73} as const;
+const T = {fica: 3.1, conferindo: 3.95, sistema: 6.93, copia: 7.73, confere: 8.83, libera: 9.6, folha: 11, escala: 11.12, leitor: 13.02, liberado: 13.95, envia: 11.9, enviado: 12.13, umaVez: 14.76, volta: 14.95, jaUsado: 15.78, sai: 17.33, curte: 18.9, fecha: 20.77, cadastre: 21.21, noAr: 24.43} as const;
 
 const Filme: React.FC<{nome: string; dur: number; de?: number; ate?: number; apagado?: number; /** baixa a luz da própria filmagem, sem véu cinza */ luz?: number; origem?: string}> = ({nome, dur, de = 1, ate = 1.05, apagado = 0, luz = 1, origem = '50% 50%'}) => {
   const f = useCurrentFrame();
@@ -66,7 +66,7 @@ const Frase: React.FC<{linhas: P[][]; inicio: number; y?: number; corpo?: number
 };
 
 /** Recorte grande da tela real (sem moldura de celular, H6), 960 de largura e sem a margem lateral vazia do app: o texto miúdo passa de 38 px. */
-const JANELA = {x: 60, y: 620, w: 960};
+const JANELA = {x: 60, y: 592, w: 960};
 const ESC = JANELA.w / 1074;
 const MARGEM = 48 * ESC;
 /** O resultado bate na tela: abre 3,5% e assenta em ~8 quadros. A recusa balança para os lados, como cabeça que diz não. */
@@ -161,7 +161,7 @@ const Produto: React.FC = () => {
   const sobeVerde = passa(volta, 9);
   const convidado = passa(enviado, 6);
   const PIX = 655; // acaba antes do QR do Pix; o aviso flutua embaixo, solto, como no produto
-  const h = PIX - 4 * pago + 145 * desce + 179 * folha - 290 * convidado; // fecha logo abaixo de "E-mail enviado", sem cortar o botão
+  const h = PIX - 170 * pago + 311 * desce + 179 * folha - 290 * convidado; // fecha logo abaixo de "E-mail enviado", sem cortar o botão
   const H_LEITOR = 1165;
   const bate = BATE(f - liberado) + BATE(f - jaUsado);
   const nega = NEGA(f - jaUsado);
@@ -257,7 +257,7 @@ const PortaViraMarca: React.FC = () => {
         <OffthreadVideo muted src={arq('filmagem/travessia.mp4')} trimBefore={103} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
       </Freeze>
       </AbsoluteFill>
-      <AbsoluteFill style={{opacity: interpolate(p, [0, 0.4], [1, 0], c)}}><SombraDaFrase forca={0.44} fim={50} cor="60,28,10" multiplica /></AbsoluteFill>
+      <AbsoluteFill style={{opacity: interpolate(p, [0, 0.4], [1, 0], c)}}><SombraDaFrase forca={0.41} fim={42} cor="60,28,10" multiplica /></AbsoluteFill>
       <AbsoluteFill style={{backgroundColor: COR.amarelo, opacity: interpolate(p, [0.4, 0.7], [0, 1], c)}} />
     </div>
   );
@@ -272,16 +272,16 @@ const Fecho: React.FC = () => {
     <>
       <Filme nome="show-fundo" dur={218} luz={0.5} />
       <AbsoluteFill style={{backgroundColor: '#7A3E16', mixBlendMode: 'color', opacity: 0.7}} />
-      <AbsoluteFill style={{backgroundImage: 'linear-gradient(180deg, rgba(20,11,6,0.6) 0%, rgba(20,11,6,0.55) 50%, rgba(20,11,6,0) 70%)'}} />
+      <AbsoluteFill style={{backgroundImage: 'linear-gradient(180deg, rgba(20,11,6,0.74) 0%, rgba(20,11,6,0.7) 50%, rgba(20,11,6,0) 70%)'}} />
       <PortaViraMarca />
       <div style={{position: 'absolute', left: 0, right: 0, top: 250, display: 'flex', justifyContent: 'center', opacity: logo}}>
         <Logo altura={92} />
       </div>
       {f < fala ? null : f < troca ? (
-        <Sequence from={fala} layout="none"><Frase inicio={T.cadastre} y={560} corpo={92} linhas={[[['Cadastre', 21.57]], [['sua', 22.18], ['torcida', 22.39, 'amarelo']], [['antes', 22.94], ['da', 23.12]], [['próxima', 23.37], ['festa.', 23.86]]]} /></Sequence>
+        <Sequence from={fala} layout="none"><Frase inicio={T.cadastre} y={560} corpo={92} linhas={[[['Cadastre', 21.27]], [['sua', 21.88], ['torcida', 22.09, 'amarelo']], [['antes', 22.64], ['da', 22.82]], [['próxima', 23.07], ['festa.', 23.56]]]} /></Sequence>
       ) : (
         <Sequence from={troca} layout="none">
-          <Frase inicio={T.noAr} y={560} corpo={92} linhas={[[['Você', 24.76], ['só', 24.97], ['paga', 25.17]], [['quando', 25.6], ['a', 25.75], ['torcida', 25.88]], [['estiver', 26.39], ['no', 26.63, 'amarelo'], ['ar.', 26.83, 'amarelo']]]} />
+          <Frase inicio={T.noAr} y={560} corpo={92} linhas={[[['Você', 24.46], ['só', 24.67], ['paga', 24.87]], [['quando', 25.3], ['a', 25.45], ['torcida', 25.58]], [['estiver', 26.09], ['no', 26.33, 'amarelo'], ['ar.', 26.53, 'amarelo']]]} />
         </Sequence>
       )}
       <Botao de={s(22.39) - s(T.fecha)} y={1080} />
@@ -293,11 +293,11 @@ const Bloco: React.FC<{de: number; ate: number; children: React.ReactNode}> = ({
   <Sequence from={s(de)} durationInFrames={s(ate) - s(de)}>{children}</Sequence>
 );
 
-/** A câmera atravessa a porta e segue dentro da festa, sem corte; o clarão do refletor (19,2 s) já vem no clipe composto. */
+/** A câmera atravessa a porta e segue dentro da festa, sem corte; o clarão do refletor (18,9 s) já vem no clipe composto. */
 const Virada: React.FC = () => <OffthreadVideo muted src={arq('filmagem/travessia.mp4')} style={{width: '100%', height: '100%'}} />;
 
-/** enquanto a verga da porta passa por trás da frase (~18,2 a 18,8 s) a sombra pesa mais, para a borda não cortar as letras */
-const SombraDaVirada: React.FC = () => <SombraDaFrase forca={interpolate(useCurrentFrame(), [8, 15, 32, 44], [0.68, 0.9, 0.9, 0.44], c)} fim={interpolate(useCurrentFrame(), [15, 44], [44, 50], c)} cor="60,28,10" multiplica />;
+/** enquanto a verga da porta passa por trás da frase (~17,9 a 18,5 s) a sombra pesa mais, para a borda não cortar as letras */
+const SombraDaVirada: React.FC = () => <SombraDaFrase forca={interpolate(useCurrentFrame(), [8, 15, 32, 44], [0.68, 0.9, 0.9, 0.41], c)} fim={interpolate(useCurrentFrame(), [15, 44], [44, 42], c)} cor="60,28,10" multiplica />;
 
 export const Festa: React.FC = () => (
   <AbsoluteFill style={{backgroundColor: COR.fundo}}>
@@ -331,7 +331,7 @@ export const Festa: React.FC = () => (
     <Bloco de={T.sai} ate={T.fecha}><Virada /></Bloco>
     <Bloco de={T.sai} ate={T.fecha}>
       <SombraDaVirada />
-      <Frase inicio={T.sai} repouso={0.62} linhas={[[['Sua', 17.68], ['diretoria', 17.89]], [['sai', 18.43, 'amarelo'], ['da', 18.57, 'amarelo'], ['porta', 18.87, 'amarelo']], [['e', 19.2], ['curte', 19.37], ['a', 19.58], ['festa.', 19.81]]]} />
+      <Frase inicio={T.sai} repouso={0.7} linhas={[[['Sua', 17.38], ['diretoria', 17.59]], [['sai', 18.13, 'amarelo'], ['da', 18.27, 'amarelo'], ['porta', 18.57, 'amarelo']], [['e', 18.9], ['curte', 19.07], ['a', 19.28], ['festa.', 19.51]]]} />
     </Bloco>
     <Bloco de={T.fecha} ate={DURACAO_FESTA / 30}><Fecho /></Bloco>
     <Html5Audio src={arq('mix-previa.m4a')} />

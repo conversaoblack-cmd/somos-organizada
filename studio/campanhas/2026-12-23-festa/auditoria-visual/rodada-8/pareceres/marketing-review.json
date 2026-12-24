@@ -1,0 +1,140 @@
+{
+  "avaliador": "marketing-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Corrigir a virada antes de ir ao dono: (1) os quadros 529-555 não podem ler como plateia de cinema diante de um telão; (2) o mastro do bandeirão da frente não pode ter a borda em degraus nos quadros 580-637, que são a recompensa da peça.",
+  "evidencias_usadas": [
+    "auditoria-visual/rodada-8/pacote.md",
+    "evidencias/folha-peca.jpg",
+    "evidencias/folha-gancho.jpg",
+    "evidencias/folha-sistema.jpg",
+    "evidencias/folha-trocas.jpg",
+    "evidencias/folha-trocas-2.jpg",
+    "evidencias/folha-portaria.jpg",
+    "evidencias/folha-virada.jpg",
+    "evidencias/folha-fechamento.jpg",
+    "evidencias/onda.png",
+    "evidencias/sf-0, 45, 105, 130, 200, 225, 255, 285, 325, 350, 370, 393, 412, 435, 465, 485, 535, 550, 565, 580, 615, 637, 650, 690, 790 (.jpg)",
+    "sincronia.md",
+    "qc.json",
+    "studio/auditoria/rubrica.md",
+    "studio/auditoria/rubrica-visual.md",
+    "studio/auditoria/criterios-visual.json",
+    "02-direcao-de-arte.md",
+    "03-copy.md",
+    "studio/docs/jurisprudencia-do-dono.md",
+    "studio/marca/marca.md",
+    "studio/.claude/skills/somos-direcao-reels/SKILL.md",
+    "studio/src/composicoes/festa/Festa.tsx (para achar o valor das correções)",
+    "studio/scripts/compor-porta-festa.py (idem)",
+    "studio/scripts/compor-celular-festa.py (idem)"
+  ],
+  "notas": {
+    "direcao_de_arte": 8.7,
+    "composicao": 9.0,
+    "tipografia": 9.1,
+    "ritmo": 9.0,
+    "mockups": 9.0
+  },
+  "justificativa": {
+    "direcao_de_arte": {
+      "natureza": "execucao",
+      "texto": "Há uma ideia própria e contínua: a festa está do outro lado da porta, a diretoria está presa nela, a câmera atravessa a mesma porta e a festa se fecha no quadrado amarelo da marca. Bandeirões, lista do grupo com 'ver Pix' e portaria tiram a peça do genérico: não serviria para um app de ingresso qualquer. A luz âmbar única liga filmagem, fundo das telas e fecho.",
+      "por_que_nao_e_10": "A virada, que é a recompensa, tem um problema médio. Em 529-555 o vão largo com duas nucas grandes no meio e luz mais baixa que a do gancho lê como cinema, não como a porta da festa. Em 580-637 o mastro do bandeirão da frente aparece serrilhado. No gancho o bandeirão da esquerda, embolado e meio escondido, lê como barraca."
+    },
+    "composicao": {
+      "natureza": "execucao",
+      "texto": "Um herói por quadro, frase sempre no mesmo lugar (y 290), tela do produto com cerca de 960 px de largura e fundo que não compete. A palavra que prova (LIBERADO, JÁ UTILIZADO, Pagamento confirmado!, Link na bio) fica acima de y 1250.",
+      "por_que_nao_e_10": "No fecho, a treliça do palco passa atrás do logo e uma nuca passa atrás da frase. O botão Enviar convite fica em y 1352-1470, na faixa que o texto do post pode cobrir. Na virada, a borda do bandeirão e o mastro cruzam a frase."
+    },
+    "tipografia": {
+      "natureza": "execucao",
+      "texto": "Archivo pesada, corpo 78 (92 no fecho), frase inteira desde o corte e palavra acendendo com a voz. No quadro 0 o gancho já se lê no mudo, com o destaque amarelo quase aceso. Contraste bom nas palavras acesas em todas as cenas.",
+      "por_que_nao_e_10": "As palavras em espera perdem força sobre a festa clara (sf-580, 'curte a festa.') e sobre o fundo irregular do fecho (sf-650), onde a mesma linha muda de tom conforme passa pela nuca."
+    },
+    "ritmo": {
+      "natureza": "hipotese",
+      "texto": "Cortes presos à fala, JÁ UTILIZADO parado 1,8 s, a virada respira de 19,2 a 21,1 s e o botão fica 5,8 s na tela. A tomada única da travessia dá velocidade sem corte.",
+      "por_que_nao_e_10": "O trecho 11,0-14,0 s é o mais apertado: ingresso, convite, convite enviado, leitor e LIBERADO em 3 s. 'Convite enviado' fica parado cerca de 0,55 s, abaixo da regra de leitura do estúdio (2 palavras pedem 1,1 s). A peça tem 28,2 s, acima dos 25 s de referência.",
+      "metrica_que_confirma": "Retenção nos 3 s e taxa de pulo (gancho); retenção média, com atenção a queda entre 11 e 14 s; cliques no link da bio depois de 22,4 s."
+    },
+    "mockups": {
+      "natureza": "execucao",
+      "texto": "Telas reais, grandes e nítidas, sem moldura desenhada. O celular na mão tem perspectiva, dedo na frente da tela e rolagem que responde ao polegar. No leitor, o ingresso se lê como outro celular, com borda iluminada, inclinação e foco que assenta.",
+      "por_que_nao_e_10": "Em 'Pagamento confirmado!' a janela corta ao meio a linha 'Ele abre seus ingressos em qualquer celular.' (sf-285). A borda do polegar tem degraus visíveis sobre a tela nítida (sf-200). Textos secundários do convite e do aviso de Pix copiado ficam abaixo dos 40 px da regra H3."
+    }
+  },
+  "pontos_fortes": [
+    "O quadro 0 já entrega a perda: homem parado, festa acesa atrás e 'sempre perde' em amarelo, legível sem som.",
+    "A conversa do grupo (lista com 'pago' e 'ver Pix', 'Meu nome tá na lista?', 'Paguei ontem, confere aí') é a cena em que a diretoria mais se reconhece, e mostra lista e comprovante quando a voz os cita.",
+    "LIBERADO e JÁ UTILIZADO com o mesmo ingresso provam 'uma vez só' em 3 segundos, sem explicação.",
+    "A festa que encolhe e vira o quadrado amarelo do logo traz a marca por causa da história.",
+    "Fecho com um passo só: 'Link na bio' grande, azul, em y 1080-1209, fixo até o fim. Sem preço de plano."
+  ],
+  "problemas": [
+    {
+      "descricao": "No começo da virada o vão largo, com duas nucas grandes e centrais e luz mais baixa que a do gancho, lê como plateia de cinema diante de um telão. Enfraquece o 'mesma porta do começo' justamente quando a voz diz 'Sua diretoria sai da porta'.",
+      "gravidade": "media",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-535, sf-550; folha-virada 17,700-18,367 s; comparar com sf-105",
+      "correcao": "compor-porta-festa.py, modo travessia, quadros 529-555 (i 0-26): descer só o público cerca de 170 px no início, voltando a 0 em t=0,5, para as nucas ocuparem o terço de baixo do vão e os bandeirões ficarem acima delas; trocar o ganho de entrada (1+.28*...) por (1+.75*...) para a luz do vão chegar perto da do gancho. Conferir os quadros 529, 535, 545 e 555 ao lado do 105."
+    },
+    {
+      "descricao": "O mastro e a beira do bandeirão da frente aparecem em degraus, com um pontinho solto no topo do mastro. É o plano mais bonito da peça e o recorte denuncia a montagem.",
+      "gravidade": "media",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-615 (mastro entre x 500-720 e y 440-860), sf-580 (x 640-790, y 450-900), sf-637 (ponto em x 390, y 262)",
+      "correcao": "compor-porta-festa.py: ler FA em 1920x1080 em vez de 960x540 e dividir por 2 a escala passada a poe(); em silhueta(), suavizar a máscara binária 'fora' com GaussianBlur(1.5) depois do MaxFilter(5) e apagar ilhas soltas com menos de 60 px. Conferir a 100% nos quadros 580, 600, 615 e 637."
+    },
+    {
+      "descricao": "A janela de 'Pagamento confirmado!' corta ao meio a segunda linha do aviso amarelo. Parece erro de recorte na cena que prova 'confere o Pix'.",
+      "gravidade": "baixa",
+      "criterio": "mockups",
+      "evidencia": "sf-285 (y 1235-1270); folha-sistema 9,200-9,600 s",
+      "correcao": "Festa.tsx, altura h da janela: trocar -4*pago por -170*pago e +145*desce por +311*desce. A janela termina antes do aviso amarelo durante a confirmação e chega à mesma altura de hoje (796 px) no ingresso."
+    },
+    {
+      "descricao": "A borda do polegar tem degraus sobre a tela nítida do grupo, o que dá leve cara de recorte.",
+      "gravidade": "baixa",
+      "criterio": "mockups",
+      "evidencia": "sf-200 (x 590-760, y 990-1190), sf-130 (x 555-720, y 1040-1200)",
+      "correcao": "compor-celular-festa.py: depois do np.minimum(m,1), suavizar a máscara com borra(m,1.4) só perto da pele, e dar à tela um desfoque de 0,4 px para casar a nitidez dos dois."
+    },
+    {
+      "descricao": "Cinco estados de tela em 3 s na passagem do convite para a portaria. 'Convite enviado' fica parado cerca de 0,55 s.",
+      "gravidade": "baixa",
+      "criterio": "ritmo",
+      "evidencia": "folha-trocas 11,200-13,467 s; sf-370, sf-393",
+      "correcao": "Festa.tsx, T: envia 12,02 para 11,90 e enviado 12,27 para 12,10, mantendo leitor em 13,02. O toque ainda cai depois de 'Você' (11,85 s) e 'Convite enviado' ganha cerca de 0,17 s. Mover junto os efeitos toque e encaixe."
+    },
+    {
+      "descricao": "No fecho, a treliça do palco passa atrás do logo e uma nuca passa atrás da frase; o fundo disputa um pouco com a marca e com a chamada.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-650, sf-690, sf-790",
+      "correcao": "Festa.tsx, Fecho: subir o degradê de rgba(20,11,6,0.6) e 0.55 para 0.76 e 0.72 entre 0% e 50%, ou desfocar mais o show-fundo (de 8 a 12 px a mais)."
+    },
+    {
+      "descricao": "No gancho o bandeirão da esquerda aparece embolado e tapado pelo público, e lê como barraca ou lona.",
+      "gravidade": "baixa",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-0 (x 120-425, y 825-990), sf-105 (x 130-395, y 830-970)",
+      "correcao": "compor-porta-festa.py, modo porta, poe(FA...): subir o pé do mastro de y 620 para 560 e começar no trecho do clipe em que o pano está aberto, para a bandeira aparecer inteira acima das cabeças já no quadro 0."
+    },
+    {
+      "descricao": "Palavras em espera perdem contraste sobre a festa clara.",
+      "gravidade": "cosmetica",
+      "criterio": "tipografia",
+      "evidencia": "sf-580 ('curte a festa.')",
+      "correcao": "Festa.tsx, frase da virada: repouso de 0,52 para 0,62."
+    }
+  ],
+  "riscos": [
+    "O 'R$ 88,00' é o preço do ingresso fictício, não da plataforma, e por isso não fere a regra de não mostrar preço. Mesmo assim é o primeiro número grande da peça e alguém pode ler como mensalidade; o texto do post já diz que são dados fictícios.",
+    "O botão 'Link na bio' não é clicável no Reels: o link da bio precisa estar em somosorganizada.com.br/cadastro no dia da publicação.",
+    "28,2 s é mais que os 25 s de referência da série; a retenção depois dos 11 s é o ponto a vigiar.",
+    "Movimento foi inferido entre quadros parados; tremor de rastreio na mão e a suavidade da travessia precisam ser vistos no vídeo."
+  ],
+  "contra_o_proprio_veredito": "No celular, em movimento e com a bateria abrindo, quase ninguém vai notar degraus num mastro nem pensar em cinema em menos de 1 s de travessia; a ideia é clara e própria, e segurar a peça por isso pode ser preciosismo. No sentido oposto, dá para dizer que a condição é branda: a virada é a imagem que vende a peça, e um recorte visível ali é o que separa publicidade de montagem.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

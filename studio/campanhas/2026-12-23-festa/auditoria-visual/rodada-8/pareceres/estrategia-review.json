@@ -1,0 +1,107 @@
+{
+  "avaliador": "estrategia-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "A festa da virada (quadros 577 a 631) precisa ficar mais clara que a festa vista pela porta no gancho, sem perder o contraste da frase.",
+  "evidencias_usadas": [
+    "pacote.md",
+    "sincronia.md",
+    "qc.json",
+    "evidencias/folha-peca.jpg",
+    "evidencias/folha-gancho.jpg",
+    "evidencias/folha-sistema.jpg",
+    "evidencias/folha-trocas.jpg",
+    "evidencias/folha-trocas-2.jpg",
+    "evidencias/folha-portaria.jpg",
+    "evidencias/folha-virada.jpg",
+    "evidencias/folha-fechamento.jpg",
+    "evidencias/sf-0, 45, 105, 130, 200, 225, 255, 285, 325, 350, 370, 393, 412, 435, 465, 485, 535, 550, 565, 580, 615, 637, 650, 690, 790 (.jpg)",
+    "studio/auditoria/rubrica.md",
+    "studio/auditoria/rubrica-visual.md",
+    "studio/auditoria/criterios-visual.json",
+    "01-briefing.md",
+    "02-direcao-de-arte.md",
+    "03-copy.md",
+    "studio/docs/jurisprudencia-do-dono.md",
+    "studio/marca/marca.md",
+    "studio/.claude/skills/somos-direcao-reels/SKILL.md",
+    "studio/src/composicoes/festa/Festa.tsx (para indicar valores de correção)",
+    "studio/scripts/compor-porta-festa.py (para indicar valores de correção)"
+  ],
+  "notas": {
+    "direcao_de_arte": 8.8,
+    "composicao": 9.0
+  },
+  "justificativa": {
+    "direcao_de_arte": {
+      "natureza": "execucao",
+      "texto": "Há uma imagem-conceito própria e ela carrega o argumento de venda: a diretoria do lado de fora da luz, a mesma porta de volta, a câmera entrando, a luz virando o quadrado da marca. Bandeirões, lista da festa no grupo e anexos 'comprovante.pdf' são do mundo da torcida; não passaria por um app de ingresso qualquer. Uma luz âmbar só costura filmagem, telas e fecho.",
+      "por_que_nao_e_10": "A recompensa tem menos luz que a promessa: o céu da festa no gancho (sf-45, sf-105) é dourado claro e na virada (sf-580, sf-615) é marrom alaranjado, com a metade de baixo quase preta. No quadro 637, já com a sombra da frase saindo, a mesma festa aparece bem mais viva, sinal de que a luz existe no material e está coberta. Além disso, o trecho do sistema (6,9 a 17,6 s) apoia-se num fundo marrom borrado em que a porta quase não se reconhece, e há recorte serrilhado no mastro."
+    },
+    "composicao": {
+      "natureza": "execucao",
+      "texto": "Um herói por quadro em quase toda a peça: silhueta, celular na mão, janela única, resultado da leitura, botão. Frase sempre no mesmo lugar (y 290), sem cobrir a tela do sistema. LIBERADO e JÁ UTILIZADO leem-se em um instante e ficam acima de y 1000. No fecho, marca, frase e 'Link na bio' (y 1080 a 1209) ficam dentro da zona segura conservadora e em ordem clara de leitura.",
+      "por_que_nao_e_10": "Restam detalhes de baixa gravidade: o toque em 'Enviar convite' cai em y 1410, abaixo do limite conservador de 1250; a tela 'Pagamento confirmado!' termina com uma linha cortada ao meio; e o mastro do bandeirão passa por trás da frase na virada."
+    }
+  },
+  "pontos_fortes": [
+    "O quadro 0 já conta a perda sem som: homem parado, festa acesa do outro lado, 'sempre perde' em amarelo.",
+    "O gancho fala com quem decide (a diretoria presa na porta), não com o torcedor comum: atrai o público do cadastro.",
+    "A conversa do grupo ('ver Pix', 'Meu nome tá na lista?', 'Paguei ontem, confere aí') mostra o trabalho manual sem expor dado de recebedor.",
+    "A porta do gancho volta na virada e a câmera entra nela: a promessa vira imagem, não só frase.",
+    "'Link na bio' fica visível por cerca de 5,8 s, sozinho em azul, o único passo pedido."
+  ],
+  "problemas": [
+    {
+      "descricao": "A festa da virada é mais escura que a festa vista pela porta no gancho. É o quadro que vende o resultado ('curte a festa') e ele lê contido, quase melancólico: céu marrom alaranjado e metade de baixo quase preta.",
+      "gravidade": "media",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-580 e sf-615 comparados com sf-45 e sf-105; sf-637 mostra a mesma festa mais clara quando a sombra da frase sai",
+      "correcao": "Quadros 573 a 631. Em Festa.tsx, SombraDaVirada: manter a força final 0,44 atrás da frase e mudar o fim de [44, 50] para [44, 38], para a sombra acabar logo abaixo do texto (y ~730) e não em y 960; usar fim={38} também na sombra de PortaViraMarca, para não haver salto no quadro 632. Em compor-porta-festa.py, modo travessia: nucleo de .60*u para .42*u e o halo do refletor de .42*np.exp(-_d/170) para .60*np.exp(-_d/200). Alvo: céu entre y 600 e 850 pelo menos tão claro quanto o do sf-105. Conferir se 'sai da porta' em amarelo continua legível; se cair, subir só a força da sombra para 0,52."
+    },
+    {
+      "descricao": "O mastro do bandeirão grande aparece serrilhado (degraus visíveis) e, no quadro 637, sobra um risco solto acima da ponta. Denuncia o recorte no momento de maior impacto.",
+      "gravidade": "baixa",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-615, mastro entre (560, 540) e (720, 850); sf-580, entre (670, 540) e (790, 890); sf-637, risco em (390, 262)",
+      "correcao": "Em compor-porta-festa.py, ler o clipe do bandeirão em 1920×1080 (hoje 960×540, ampliado 1,42×), dividir a escala por 2 em poe() e dobrar os raios em pixels de silhueta() (MaxFilter 5 para 9, borra 7 e 2 para 14 e 4). Suavizar a máscara com borra(m, 1.5) antes de compor e descartar ilhas da máscara com menos de ~400 px, o que elimina o risco solto."
+    },
+    {
+      "descricao": "Por 10,7 s o fundo das telas é um marrom borrado em que a porta quase não se reconhece. O produto fica nítido, mas esse trecho é o que mais se aproxima de 'interface sobre fundo de banco'.",
+      "gravidade": "baixa",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-225, sf-325, sf-435, sf-485",
+      "correcao": "Quadros 208 a 528: regerar fundo-telas.jpg com cerca de metade do desfoque atual, de modo que a verga e um batente apareçam acima e ao lado da janela. Manter o brilho em 0,4 e o fundo quase parado (H2)."
+    },
+    {
+      "descricao": "O botão 'Enviar convite', onde acontece o toque que prova 'Você escala alguém', fica abaixo do limite conservador da zona segura e pode ser coberto quando o texto do post abre.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-350, botão de y 1352 a 1470; toque em 12,02 s",
+      "correcao": "Quadros 334 a 370: recortar a folha do convite para começar em 'Nome', mantendo o título 'Convidar porteiro' e tirando o parágrafo de três linhas da área visível (cerca de 160 px). O botão sobe para y ~1190 a 1310. Se isso exigir montar a tela, regravar o convite com a página rolada; não redesenhar (H7)."
+    },
+    {
+      "descricao": "Em 'Pagamento confirmado!', a janela termina no meio da linha 'Ele abre seus ingressos em qualquer celular.' e o aviso âmbar divide a atenção com a confirmação.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-285, linha cortada em y ~1255 a 1270",
+      "correcao": "Quadros 265 a 289: fechar a janela em y ~1110, antes do bloco 'Salve o link dos seus ingressos' (altura h = PIX - 160*pago durante a confirmação), e reabrir junto com a rolagem até o ingresso, somando os mesmos 160 em 'desce'."
+    },
+    {
+      "descricao": "Na virada, o mastro e a borda do bandeirão grande cruzam por trás da frase, com mudança de claro para escuro dentro da mesma linha.",
+      "gravidade": "cosmetica",
+      "criterio": "composicao",
+      "evidencia": "sf-580 ('porta' e 'festa'); sf-615 (entre 'diretoria' e 'porta')",
+      "correcao": "Quadros 577 a 631: baixar o pé do bandeirão grande em ~90 px (base + 90*u em poe do m1), para a ponta do mastro ficar abaixo de y 540, sob a última linha da frase."
+    }
+  ],
+  "riscos": [
+    "O funil trava fora da peça: depois do toque na bio ainda vêm cadastro, vídeo de verificação na sede com 2 testemunhas, aprovação, conta na Pagar.me e só então publicar. A receita não começa no cadastro; o texto do post já avisa e precisa ser mantido.",
+    "A tela real do convite diz 'Rafael Souza Lima já tem acesso ao painel'. Quem pausar pode entender que o porteiro vê o painel da diretoria. É texto do produto, não da peça.",
+    "A peça está na oitava rodada visual. Cada rodada nova atrasa o único dado que confirma as hipóteses, que é o post publicado. Recomendo corrigir a luz da virada, conferir esse trecho e publicar em Reels orgânico, sem verba paga.",
+    "O movimento foi inferido entre quadros; a fluidez da travessia não foi julgada aqui."
+  ],
+  "argumento_contra_o_proprio_veredito": "A virada mais escura pode ser a escolha certa: a frase precisa de contraste, o som abre inteiro no mesmo instante e compensa a luz, e quem chegou aos 19 s já entendeu a promessa. A maior perda de público acontece nos 3 primeiros segundos, que estão fortes. Segurar a peça por esse ajuste pode custar mais cadastros do que ele traz.",
+  "metricas_que_confirmam": "Taxa de pulo e retenção nos 3 s (meta do briefing: 60% ou mais) para o gancho; curva de retenção entre 17,6 e 21,5 s para a virada, onde uma queda confirma o problema de luz; toques no link da bio (1% do alcance ou mais) e cadastros de torcida em 7 dias para a peça inteira.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

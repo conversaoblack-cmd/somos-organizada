@@ -1,0 +1,208 @@
+{
+  "avaliador": "motion-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Antes do render final: (1) tirar o serrilhado e a transparência das bandeiras na virada (q 550–637); (2) a conversa do grupo responder ao segundo arrasto do polegar (q ~184–200); (3) a porta da virada (q 529–545) deixar de ler como telão e bater com a luz da porta do gancho. Nenhum dos três é veto, mas com eles tres_d, animacao, efeitos e tecnica não chegam a 9.",
+  "evidencias_usadas": [
+    "rodada-8/pacote.md",
+    "studio/auditoria/criterios-visual.json",
+    "studio/auditoria/rubrica.md",
+    "studio/auditoria/rubrica-visual.md",
+    "02-direcao-de-arte.md",
+    "03-copy.md",
+    "studio/docs/jurisprudencia-do-dono.md",
+    "studio/marca/marca.md",
+    "studio/.claude/skills/somos-direcao-reels/SKILL.md",
+    "rodada-8/sincronia.md",
+    "rodada-8/qc.json",
+    "evidencias/onda.png",
+    "evidencias/folha-peca.jpg",
+    "evidencias/folha-gancho.jpg",
+    "evidencias/folha-sistema.jpg",
+    "evidencias/folha-trocas.jpg",
+    "evidencias/folha-trocas-2.jpg",
+    "evidencias/folha-portaria.jpg",
+    "evidencias/folha-virada.jpg",
+    "evidencias/folha-fechamento.jpg",
+    "evidencias/sf-*.jpg (os 25 styleframes do pacote)",
+    "studio/src/composicoes/festa/Festa.tsx",
+    "studio/scripts/compor-porta-festa.py",
+    "studio/scripts/compor-celular-festa.py"
+  ],
+  "limites": "Não assisti ao vídeo nem ouvi o som. O movimento entre os quadros é inferido das folhas (passo de 1 a 12 quadros) e das curvas no código. Não há folha com contorno de zona segura neste pacote: a zona foi conferida pelas coordenadas dos styleframes.",
+  "notas": {
+    "direcao_de_arte": 8.7,
+    "composicao": 8.6,
+    "motion": 9.0,
+    "tres_d": 8.2,
+    "animacao": 8.4,
+    "efeitos": 8.4,
+    "tipografia": 9.1,
+    "mockups": 8.7,
+    "ritmo": 8.8,
+    "fidelidade_visual": 9.1,
+    "tecnica": 8.3
+  },
+  "justificativa": {
+    "direcao_de_arte": {
+      "natureza": "execucao",
+      "texto": "Existe imagem-conceito própria: a mesma porta abre e fecha a história, a festa acesa do outro lado, os bandeirões em contraluz e a festa que vira o quadrado amarelo da marca. O quadro 0 para o polegar. Não é banco genérico com interface por cima.",
+      "por_que_nao_e_10": "O clímax (q 576–631) é quase todo marrom e escuro, com três costas paradas e uma mão. A recompensa prometida pelo gancho tem menos energia que o próprio gancho, cujo vão é mais claro. Falta a festa 'abrir'."
+    },
+    "composicao": {
+      "natureza": "execucao",
+      "texto": "Um herói por quadro, frase sempre em y 290 e dentro de x 120–960, janela do produto com 950–980 px de largura, fecho limpo com botão até y 1209.",
+      "por_que_nao_e_10": "Parte da prova fica abaixo de y 1250: botão 'Enviar convite' (y 1352–1470), aviso do Pix (y 1297–1470) e a base do QR do ingresso (até y 1385). O recorte de 'Pagamento confirmado!' corta uma linha ao meio e o convite encosta o texto na borda da janela."
+    },
+    "motion": {
+      "natureza": "execucao",
+      "texto": "As trocas têm motivo: páginas sobem, só o celular do porteiro entra de lado, o verde sai por cima e o mesmo QR volta, a câmera atravessa a porta sem corte e a festa se fecha no quadrado do logo no lugar exato. As curvas aceleram e assentam sem vaivém.",
+      "por_que_nao_e_10": "Entre 19,2 e 21,07 s a câmera quase para depois do impacto, e o corte do laranja cheio (q 528) para a porta escura (q 529) é o único sem vetor."
+    },
+    "tres_d": {
+      "natureza": "execucao",
+      "texto": "Julgado como matéria, luz e profundidade da imagem composta. Há três planos reais na virada (nucas, bandeirões, luz), e a silhueta do gancho está bem recortada.",
+      "por_que_nao_e_10": "Em q 529–550 o vão lê como telão: cabeças enormes sem chão dentro de um retângulo, cortadas por uma faixa horizontal borrada. O mastro e a barra das bandeiras aparecem através dos cabelos (q 550, 565, 615), o que denuncia a sobreposição."
+    },
+    "animacao": {
+      "natureza": "execucao",
+      "texto": "Ações reais com estado: toque em Copiar, botão escurece, aviso sobe, confirmação chega, envio com espera, QR reconhecido com contorno tracejado, recusa que balança. Som e imagem caem no mesmo quadro segundo sincronia.md.",
+      "por_que_nao_e_10": "No celular da mão, o polegar arrasta de novo para cima entre 6,13 e 6,67 s e a conversa não se move. O código confirma: a rolagem vai do quadro 27 ao ~60 do clipe e para."
+    },
+    "efeitos": {
+      "natureza": "execucao",
+      "texto": "Luz âmbar única, desfoque com função (foco do leitor, festa atrás da porta), sem banding visível e sem enfeite.",
+      "por_que_nao_e_10": "O refletor atrás do bandeirão lê como mancha oval clara no pano (q 580, em torno de x 930, y 670), sem feixe legível, e o clarão do impacto quase não aparece entre 19,03 e 19,37 s."
+    },
+    "tipografia": {
+      "natureza": "execucao",
+      "texto": "Archivo forte, corpo 78 na peça e 92 no fecho, um destaque amarelo por frase, frase inteira desde o corte e palavra acesa com a voz. Lê no mudo.",
+      "por_que_nao_e_10": "Em q 565–580 as palavras em espera ('curte a festa') ficam sobre a borda da bandeira e o céu claro, com contraste desigual entre as letras."
+    },
+    "mockups": {
+      "natureza": "execucao",
+      "texto": "Telas reais grandes e nítidas; valor, 'Pagamento confirmado!', LIBERADO e JÁ UTILIZADO se leem de longe. O ingresso visto pela câmera do porteiro parece outro celular. A mão real segurando a conversa é crível.",
+      "por_que_nao_e_10": "O topo do celular da mão se desfaz num borrão escuro (q 130 e 200, y 570–650), o contorno do polegar está picotado, e os textos secundários do convite e do aviso ficam perto de 36–38 px, abaixo dos 40 px da regra."
+    },
+    "ritmo": {
+      "natureza": "hipotese",
+      "texto": "Os cortes seguem a fala, há respiro antes da virada e JÁ UTILIZADO fica 1,8 s. Sem tempo morto grave.",
+      "por_que_nao_e_10": "De 11,07 a 13,95 s passam convite, envio, 'Convite enviado', leitor e LIBERADO. 'Convite enviado' fica assentado só ~0,5 s (12,47–12,98 s), abaixo da regra de leitura (2 palavras = 1,1 s).",
+      "metrica_que_confirma": "retenção nos 3 s para o gancho; queda da curva de retenção entre 11 e 14 s para o trecho denso; retenção média"
+    },
+    "fidelidade_visual": {
+      "natureza": "execucao",
+      "texto": "Paleta certa, logo 2×2 correto, marca só no fecho, azul na ação, amarelo no destaque, verde e laranja só nas telas do produto. Nome, código e festa batem entre ingresso, LIBERADO e JÁ UTILIZADO.",
+      "por_que_nao_e_10": "'há 1 minuto' aparece menos de 2 s depois do LIBERADO. É o texto real do produto e a elipse é aceitável, mas é um detalhe perceptível."
+    },
+    "tecnica": {
+      "natureza": "execucao",
+      "texto": "QC automático limpo: 1080×1920, 30 q/s, −14,1 LUFS, −1,1 dBTP, sem preto nem congelado.",
+      "por_que_nao_e_10": "O QC não pega o que se vê no quadro: escada de pixels no mastro da bandeira grande (q 580, 615 e 637) e no contorno do polegar (q 130 e 200)."
+    }
+  },
+  "testes": {
+    "polegar": "Passa. Em 0,5 e 1,0 s: silhueta central sobre luz quente e 'sempre perde' em amarelo.",
+    "mudo": "Passa. As frases e os estados da tela contam a história.",
+    "leitura": "Passa nas frases. 'Convite enviado' fica curto e os textos secundários do app ficam perto de 36–38 px.",
+    "zona_segura": "Frases e botão do fecho dentro. Botão Enviar convite, aviso do Pix e base do QR abaixo de y 1250.",
+    "hierarquia": "Passa: um foco por quadro.",
+    "intencao": "Passa, menos o segundo arrasto do polegar, que não produz efeito.",
+    "marca": "Passa.",
+    "som": "Níveis dentro da meta e efeitos listados nos eventos; a onda cresce em ~19,2 s, junto do impacto. Timbre e mixagem não avaliados: não ouvi."
+  },
+  "pontos_fortes": [
+    "A mesma porta no gancho e na virada, atravessada numa tomada só, é ideia própria da peça.",
+    "O mesmo ingresso percorre compra, leitura, LIBERADO e JÁ UTILIZADO, com nome e código iguais.",
+    "A festa que se fecha e pousa no quadrado amarelo do logo (q 632–645) traz a marca por causa, não por corte.",
+    "A lista com 'pago' e 'ver Pix' e os 'comprovante (1).pdf' mostram a dor sem expor dado de ninguém.",
+    "Frase sempre no mesmo lugar, inteira desde o corte, com um só destaque."
+  ],
+  "problemas": [
+    {
+      "descricao": "Escada de pixels no mastro e na borda da bandeira grande, no plano mais importante da peça.",
+      "gravidade": "media",
+      "criterio": "tecnica",
+      "evidencia": "sf-580 (x 640–790, y 450–890), sf-615 (x 500–760, y 440–880), sf-637",
+      "correcao": "compor-porta-festa.py: ler FA e FB em 1920×1080 em vez de 'scale=960:540' e dividir por 2 a escala passada a poe(). Em silhueta(), suavizar a máscara binária 'fora' com GaussianBlur(1.2) antes de m=1-azul*fora. Conferir q 580, 615 e 637 a 100%."
+    },
+    {
+      "descricao": "Bandeiras e mastro aparecem através dos cabelos do público: há faixa mais clara dentro da cabeça e mastro atravessando a nuca.",
+      "gravidade": "media",
+      "criterio": "tres_d",
+      "evidencia": "sf-550 (cabeça em x 780–920, y ~915), sf-565 (mastro em x ~740, y 890–1050), sf-615 (cabeça em x 640–840, y ~890–920)",
+      "correcao": "Em quadro_(), endurecer o recorte do público: trocar /.62 por /.40 no cálculo de k e subir a proteção de suave(...,880,980) para suave(...,820,900), poupando a coluna da mão erguida (x 810–960). Meta: opacidade 1 dentro das cabeças."
+    },
+    {
+      "descricao": "No começo da virada o vão lê como telão: duas nucas enormes, sem corpo nem chão, dentro de um retângulo. A luz também é bem mais baixa que a da mesma porta no gancho, e o piso iluminado sumiu.",
+      "gravidade": "media",
+      "criterio": "tres_d",
+      "evidencia": "sf-535 e sf-550 comparados com sf-0 e sf-105; folha-virada 17,70–18,37 s",
+      "correcao": "q 529–545: começar o público em zs 0,70 em vez de 1,02 (chegando ao mesmo 1,85), para as nucas entrarem com ~60% do tamanho atual; igualar a luz do vão à do gancho (ganho ~1,35 em t=0, caindo a 1,0 em t=0,5); e reduzir o escurecimento do piso de .68 para .30 até t=0,3, para a luz da festa voltar a bater no chão."
+    },
+    {
+      "descricao": "O polegar faz um segundo arrasto para cima e a conversa fica parada: a mão parece mexer numa imagem.",
+      "gravidade": "media",
+      "criterio": "animacao",
+      "evidencia": "folha-gancho 6,133 → 6,667 s: polegar sobe de ~y 1390 para ~y 1250 na folha e os balões não se movem",
+      "correcao": "compor-celular-festa.py, tela(i): somar um segundo trecho de rolagem preso ao polegar, +260 px do print entre i=66 e i=82 (suave), com deslize de +50 px até i=90, e mais um ou dois anexos no fim de grupo.png. Acrescentar o som 'pagina2' em ~6,15 s. Alternativa: cortar o clipe para o polegar ficar parado depois de i=60."
+    },
+    {
+      "descricao": "O clímax tem pouca luz e pouca ação: a festa é marrom escura e quase parada quando a voz diz 'curte a festa' e a bateria abre.",
+      "gravidade": "media",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-580, sf-615; folha-virada 19,03–20,87 s (o clarão mal se distingue)",
+      "correcao": "No impacto (q 576): subir o clarão 'fl' de .3 para .55 com queda em 14 quadros; subir o ganho do céu de 1.02 para 1.25 até q 631, segurando a sombra da frase em 0,44; e manter a câmera avançando, trocando .07 por .14 no termo de zs depois de ENTRA. Uma segunda mão ou bandeira subindo em q ~594 ('festa') ajudaria, se o clipe tiver."
+    },
+    {
+      "descricao": "O refletor atrás da bandeira de trás lê como mancha oval no pano, não como fonte de luz.",
+      "gravidade": "baixa",
+      "criterio": "efeitos",
+      "evidencia": "sf-580 e sf-615, em torno de x 930, y 670",
+      "correcao": "Subir o refletor para a borda de cima do pano (LY 655 → 590) para o núcleo vazar por cima da bandeira, baixar o vazamento no pano (1-m2*.72 → 1-m2*.90) e subir o raio de .55 para .75."
+    },
+    {
+      "descricao": "Prova do produto na faixa coberta pelo Reels: botão Enviar convite, aviso do Pix copiado e base do QR.",
+      "gravidade": "media",
+      "criterio": "composicao",
+      "evidencia": "sf-350 (botão y 1352–1470), sf-255 (aviso y 1297–1470), sf-325 (QR até y 1385)",
+      "correcao": "Convite: cortar o parágrafo de apoio do recorte (página começando logo abaixo dele, com o título mantido por cima) sobe o botão ~160 px, para y ~1190–1310. Pix: reduzir PIX de 655 para 600, com TOPO_PIX +60. Ingresso: subir a janela 60 px de q 304 a 330."
+    },
+    {
+      "descricao": "O recorte de 'Pagamento confirmado!' corta ao meio a linha 'Ele abre seus ingressos em qualquer celular.' e deixa o aviso amarelo competindo com a confirmação.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-285, y 1115–1270; folha-sistema 9,2–9,6 s",
+      "correcao": "q 265–289: fechar a janela logo antes da faixa amarela (altura ~490 em vez de 651) e abrir para a altura do ingresso junto com a rolagem (desce)."
+    },
+    {
+      "descricao": "O topo do celular da mão some num borrão escuro e o contorno do polegar está picotado.",
+      "gravidade": "baixa",
+      "criterio": "mockups",
+      "evidencia": "sf-130 e sf-200: topo em y 570–650; polegar em x 555–700, y 1040–1220 (q 130) e x 595–760, y 990–1230 (q 200)",
+      "correcao": "compor-celular-festa.py: encurtar o degradê do topo de TOPO+95 para TOPO+35, para a borda do aparelho aparecer, e passar GaussianBlur de 1,2 px na máscara m só na fronteira com a pele antes de compor."
+    },
+    {
+      "descricao": "'Convite enviado' fica assentado ~0,5 s, dentro do trecho mais denso da peça.",
+      "gravidade": "baixa",
+      "criterio": "ritmo",
+      "evidencia": "folha-trocas 12,40–13,07 s",
+      "correcao": "Adiantar o toque de 12,02 para 11,87 s (a voz começa 'Você' em 11,85) e 'enviado' de 12,27 para 12,07 s: ganha 0,2 s de leitura sem mexer no leitor (13,02 s)."
+    },
+    {
+      "descricao": "O convite tem 26 px de margem interna e textos de apoio perto de 36–38 px.",
+      "gravidade": "baixa",
+      "criterio": "mockups",
+      "evidencia": "sf-350 e sf-370: texto em x 83, janela em x 57",
+      "correcao": "Usar MARGEM de 24*ESC em vez de 48*ESC só nas telas do convite, para devolver o respiro do produto; se o parágrafo de apoio sair (item da zona segura), o texto miúdo some junto."
+    }
+  ],
+  "riscos": [
+    "A mão erguida e as bandeiras usam vai e volta do clipe (índices com cosseno): em repetição no Reels o ciclo pode ser notado. Não dá para julgar por quadros.",
+    "Copy (não julgada): 'escala' em amarelo acende em 12,15 s, com o envio já feito em 12,02 s; a imagem antecipa a fala em 0,13 s.",
+    "Endurecer o recorte do público pode engrossar os fios de cabelo soltos: conferir q 580 a 100% depois da mudança.",
+    "Teto do material: sem filmagem própria de torcida, o clímax fica limitado a três clipes de banco compostos. Para passar de ~9 em direcao_de_arte seria preciso uma tomada real de festa com mais gente em ação, sem escudo."
+  ],
+  "argumento_contra_o_proprio_veredito": "No celular, em movimento e com som, quase ninguém verá a escada do mastro, a faixa no cabelo ou o arrasto sem resposta: são achados de quadro parado, e os plano da virada dura menos de 4 s. Por esse lado, a peça já é publicável e a condição é rigor de estúdio. Pelo lado oposto, a virada é a promessa central e concentra quatro dos problemas; quem achar que ela lê como telão pode defender o veto.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}
