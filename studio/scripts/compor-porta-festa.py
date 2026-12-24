@@ -141,6 +141,10 @@ LIMPA='deblock=filter=strong:block=8,hqdn3d=3:2:5:4'   # tira os blocos do clipe
 S=le(SHOW,(104 if MODO=='porta' else SHOW_DE)/23.976,n,1920,1080,'null' if MODO=='porta' else LIMPA)
 if MODO!='porta': S=S[[round(154.5-5.5*np.cos(np.pi*i/24))-SHOW_DE for i in range(n)]]   # vai e volta entre 149 e 160: luz acesa e mão sempre aberta (de 130 a 140 ela fecha um "OK", que ofende)
 B=le(sys.argv[6],186/23.976,64,1920,1080,LIMPA) if MODO!='porta' and len(sys.argv)>6 else None   # travessia: a festa do gancho ao fundo
+for q_ in ([S.copy()] if MODO=='porta' else [B.copy()] if B is not None else []):      # o clipe do show tem a moldura escurecida: repete o que está logo dentro
+    q_[:,:26]=q_[:,26:27];q_[:,:,1880:]=q_[:,:,1879:1880];q_[:,:,:26]=q_[:,:,26:27]
+    if MODO=='porta': S=q_
+    else: B=q_
 def silhueta(v,ceu):
     """bandeira contra o céu azul → (opacidade, luz do pano). O que o céu não alcança pela borda é bandeira (o azul do centro não vira furo);
     o desenho do pano some: em contraluz fica só a dobra."""
@@ -161,7 +165,27 @@ def silhueta(v,ceu):
         l=l*.38/np.maximum(am*med(am)+bl_*med(bl_)+ve*med(ve),.05)
         # onde havia desenho fica só o claro e escuro largo do pano em volta (senão as dobras formavam um olho)
         des=np.clip(borra(np.clip(am+bl_,0,1),16)*2.2,0,1);liso=borra(l*ve*m,70)/np.maximum(borra(ve*m,70),.03);l=l*(1-des*.9)+np.clip(liso,0,1)*des*.9;l=.36+(l-.38)*.62;M.append((m*255).astype(np.uint8));Z.append((np.clip(borra(l,22)*.8+borra(l,9)*.2,0,1)*255).astype(np.uint8))
-    return np.array(M),np.array(Z)
+    return inteira(np.array(M),np.array(Z))
+def inteira(M,Z,mais=420):
+    """o clipe corta a barra do pano e o pé do mastro: arredonda a barra, troca o mastro (com gancho e corda de repartição) por uma haste lisa
+    que segue para baixo, até sumir atrás do público"""
+    sm=[];sz=[]
+    for m,z in zip(M,Z):
+        p=Image.fromarray(m).resize((480,270),Image.BILINEAR);a=p.filter(ImageFilter.MinFilter(9)).filter(ImageFilter.MaxFilter(11))   # abre: some tudo o que é fino
+        pano=np.minimum(m,np.clip(np.asarray(a.filter(ImageFilter.GaussianBlur(1)).resize((1920,1080),Image.BICUBIC)).astype(np.float32)*1.6,0,255))
+        ys=np.array([y for y in (*range(150,330,12),*range(870,950,8),*range(1000,1070,8)) if (m[y]>128).any()]);xs=np.array([np.nonzero(m[y]>128)[0].max() for y in ys])
+        ok=(xs<1912)&(xs>1380);ys=ys[ok];xs=xs[ok]
+        for _ in range(3):
+            c=np.polyfit(ys,xs,1);e=np.abs(np.polyval(c,ys)-xs);q=e<=max(6,np.median(e)*2);ys,xs=(ys[q],xs[q]) if q.sum()>=4 else (ys,xs)
+        topo=np.nonzero((pano>128).any(1))[0].min()
+        q=Image.new('L',(1920+mais,1080+mais));q.paste(Image.fromarray(pano.astype(np.uint8)),(0,0));d=ImageDraw.Draw(q)
+        col=np.nonzero(pano[1072]>128)[0]
+        if len(col)>30:                              # barra cortada: fecha em curva
+            xa,xb=col.min(),col.max();f=.17*(xb-xa);d.pieslice([xa,1072-f,xb,1072+f],0,180,fill=255);d.rectangle([xa,1064,xb,1074],fill=255)
+        X=lambda y:float(np.polyval(c,y))-15
+        d.line([(X(topo-34),topo-34),(X(1080+mais),1080+mais)],fill=255,width=27);sm.append(np.asarray(q.filter(ImageFilter.GaussianBlur(1.6))))
+        sz.append(np.pad(z,((0,mais),(0,mais)),'edge'))
+    return np.array(sm),np.array(sz)
 if len(sys.argv)>7:
     # bandeirão: dois trechos em que o pano cabe inteiro no quadro, bem aberto (um para cada bandeira)
     FA=le(sys.argv[7],182/23.976,26,1920,1080,'null');FB=le(sys.argv[7],284/23.976,44,1920,1080,'null')
@@ -170,7 +194,7 @@ if len(sys.argv)>7:
 VAI=lambda i,n,meio:round(n/2-n/2*np.cos(np.pi*i/meio))      # vai e volta suave entre os quadros 0 e n
 def poe(F,i,e,x,y,ang,desf):
     """bandeira com o pé do mastro (canto de baixo, à direita do clipe) em (x,y) do quadro final, girada em torno dele"""
-    h,w=F[0].shape[1:];e/=2;s=[];co,se=np.cos(np.radians(ang)),np.sin(np.radians(ang))
+    h,w=1080,1920;e/=2;s=[];co,se=np.cos(np.radians(ang)),np.sin(np.radians(ang))
     for a in F:
         o=Image.fromarray(a[i]).transform((W,H),Image.AFFINE,(co/e,se/e,w-(co*x+se*y)/e,-se/e,co/e,h-(-se*x+co*y)/e),Image.BICUBIC).filter(ImageFilter.GaussianBlur(desf));s.append(np.asarray(o).astype(np.float32)/255)
     return s
@@ -186,11 +210,11 @@ if MODO=='porta':
     alvo=float(np.percentile(lm,85))
     def quadro_(i):
         # aqui o show é o clipe da bandeira de verdade: o público fica do tamanho do porteiro para menos, e a bandeira à direita dele
-        v=.8;b=Image.fromarray(S[i]).transform((L,L),Image.AFFINE,(1/v,0,1130-760/v,0,1/v,405-CENTRO/v),Image.BICUBIC).filter(ImageFilter.GaussianBlur(2.5))
+        v=.6;b=Image.fromarray(np.pad(S[i],((200,0),(0,240),(0,0)),'edge')).transform((L,L),Image.AFFINE,(1/v,0,1158-545/v,0,1/v,614-CENTRO/v),Image.BICUBIC).filter(ImageFilter.GaussianBlur(2.5))
         show=np.asarray(b).astype(np.float32)/255
         if len(sys.argv)>7:                           # os mesmos bandeirões da virada, ao longe, saindo de trás do público
             pe=(1-suave(np.arange(H,dtype=np.float32),545,600))[:,None]
-            m2,z2=poe(FB,round(21.5-21.5*np.cos(np.pi*i/43)),.29,988,572,4*np.sin(i/16.+1),2.2);m1,z1=poe(FA,VAI(i,25,31),.47,428+8*np.sin(i/13.),588,4*np.sin(i/13.),1.6)
+            m2,z2=poe(FB,round(21.5-21.5*np.cos(np.pi*i/43)),.29,1000,548,4*np.sin(i/16.+1),2.2);m1,z1=poe(FA,VAI(i,25,31),.47,432+8*np.sin(i/13.),552,4*np.sin(i/13.),1.6)
             ceu=suave(borra(show@LUM,2),.13,.30);pe=(1-suave(np.arange(H,dtype=np.float32),585,625))[:,None];pe=pe*np.pad(ceu,((0,H-L),(0,0)))
             for m,z,o in ((m2*pe,z2,.9),(m1*pe,z1,1.)): m=(m*o)[:L,:,None];show=show*(1-m)+m*(.05+.24*z[:L,:,None])
         return quadro(monta(teto(esquenta(show)*float(np.clip(alvo/lm[i],.85,2.4))),1.06,mascara_homem(i)))
@@ -211,11 +235,13 @@ else:
         S[i][430:540,620:730]=(z*(1-o)+fecha*o).astype(np.uint8);m=m[...,None]
         esc=np.maximum(np.exp(-(((xx-450)/84)**2+((yy-556)/40)**2)**2),suave(xx,500,550)*(1-suave(xx,640,672))*suave(yy,730,775))[380:,300:700,None]
         z=S[i][380:,300:700].astype(np.float32);tom=np.percentile(S[i][620:700,380:520],60,axis=(0,1));S[i][380:,300:700]=(z*(1-esc)+np.minimum(z,tom+.15*np.maximum(z-tom,0))*esc).astype(np.uint8)
+        z=S[i][440:640,495:640].astype(np.float32);bx=(suave(xx,500,520)*(1-suave(xx,618,636))*suave(yy,474,488)*(1-suave(yy,600,636)))[440:640,495:640]
+        cg=np.percentile(S[i][420:470,560:620]@LUM,60);lz=borra((z@LUM)/255,2.5)*255/cg;bo=bx*(1-suave(lz,.80,.93))*suave(lz,.34,.52);S[i][440:640,495:640]=(z*(1-.52*bo[...,None])).astype(np.uint8)
         ceu_=S[i][385:400,690:775].mean((0,1));S[i]=(S[i]*(1-m)+ceu_*m).astype(np.uint8)
     ceu=np.array([np.percentile(x[60:420:9,300:XMAX:9]@LUM,80) for x in S])/255;ceu=np.convolve(np.pad(ceu,4,'edge'),np.ones(9)/9,'valid')
     luzB=np.array([np.percentile(x[250:520:9,500:1300:9]@LUM,85) for x in B])/255;luzB=np.convolve(np.pad(luzB,4,'edge'),np.ones(9)/9,'valid')
     BASE=suave(np.arange(H,dtype=np.float32),1250,1920)[:,None,None]
-    QB=2.6;LINHA=1010.;AX=([0,24,48,106],[1130,1120,970,955])     # zoom, linha do público e caminho da bandeira no clipe de fundo
+    QB=2.6;LINHA=1010.;AX=([0,24,48,106],[1158,1120,970,955])     # zoom, linha do público e caminho da bandeira no clipe de fundo
     # no fundo, uma nuca muito perto da câmera tapava a bandeira: vira luz do palco
     _x,_y=np.meshgrid(np.arange(1920.),np.arange(1080.));NUCA=(1-suave(np.hypot((_x-1172)/152,np.minimum(_y-500,0)/166),.86,1.14))[...,None].astype(np.float32)
     CX,CY=507.,462.                                # ponto de fuga dentro do vão
@@ -226,13 +252,17 @@ else:
         # começa no tamanho em que se via do gancho e chega perto junto com a câmera: a borda direita segue parada antes de XMAX
         zs=.98*(1.85/.98)**float(suave(t,.05,1.))+.13*(1-np.exp(-max(0,i-ENTRA)/45))
         xs=XMAX-min(540.,(VR+2-CX)*z)/zs;yv=470+(494-470)*float(suave(t,.1,1.))
-        im=Image.fromarray(np.pad(S[i],((160,0),(600,0),(0,0)),'reflect'));xs+=600;yv+=160       # a porta mostra mais do que o clipe tem à esquerda
+        pulo=(13*np.exp(-((i-ENTRA)%13.5)/4.2)*np.exp(-(i-ENTRA)/90) if i>=ENTRA else 0.)      # 133 batidas por minuto
+        im=np.pad(S[i],((160,0),(600,0),(0,0)),'reflect')
+        # à esquerda do clipe entra só luz e vulto (o espelho nítido parecia defeito)
+        ta=np.asarray(Image.fromarray(im[:,:700]).resize((175,310),Image.BILINEAR).filter(ImageFilter.GaussianBlur(9)).resize((700,1240),Image.BICUBIC)).astype(np.float32)*.8;kk=suave(np.arange(700,dtype=np.float32),560,680)[None,:,None]
+        im[:,:700]=(ta*(1-kk)+im[:,:700]*kk).astype(np.uint8);im=Image.fromarray(im);xs+=600;yv+=160       # a porta mostra mais do que o clipe tem à esquerda
         w=float(suave(t,.55,1.))
-        sh=im.transform((W,H),Image.AFFINE,(1/zs,0,xs-xc/zs,0,1/zs,yv-(yc+(CENTRO-CY)*min(z,1.)+125*(1-float(suave(t,.05,.62))))/zs),Image.BICUBIC)
+        sh=im.transform((W,H),Image.AFFINE,(1/zs,0,xs-xc/zs,0,1/zs,yv-(yc+(CENTRO-CY)*min(z,1.)+125*(1-float(suave(t,.05,.62)))-pulo)/zs),Image.BICUBIC)
         sh=np.asarray(sh).astype(np.float32)/255
         # ao fundo, a mesma festa do gancho: luz do palco e bandeira, mais longe (cresce menos) e fora de foco
-        qs=.8*(QB/.8)**float(suave(t,.12,1.))+.05*(1-np.exp(-max(0,i-ENTRA)/40));xa=740+(640-740)*float(suave(t,0,1.));ax=float(np.interp(i,*AX))
-        bg=np.asarray(Image.fromarray((B[i]*(1-NUCA)+NUCA*255*luzB[i]*.97).astype(np.uint8)).transform((W,H),Image.AFFINE,(1/qs,0,ax-xa/qs,0,1/qs,533-LINHA/qs),Image.BICUBIC).filter(ImageFilter.GaussianBlur(.6))).astype(np.float32)/255/luzB[i]
+        qs=.6*(QB/.6)**float(suave(t,.08,1.))+.05*(1-np.exp(-max(0,i-ENTRA)/40));xa=545+(640-545)*float(suave(t,0,1.));ax=float(np.interp(i,*AX))
+        bg=np.asarray(Image.fromarray(np.pad((B[i]*(1-NUCA)+NUCA*255*luzB[i]*.97).astype(np.uint8),((200,0),(0,260),(0,0)),'edge')).transform((W,H),Image.AFFINE,(1/qs,0,ax-xa/qs,0,1/qs,701-LINHA/qs),Image.BICUBIC).filter(ImageFilter.GaussianBlur(.6))).astype(np.float32)/255/luzB[i]
         # o público é recortado pela própria contraluz: quanto do céu do clipe passa em cada ponto
         k=np.clip(((sh@LUM)/ceu[i]-.16)/.44,0,1)[...,None];k=k*k*(3-2*k)*(1-w*suave(np.arange(H,dtype=np.float32)[:,None]-60*suave(np.arange(W,dtype=np.float32),780,830)[None],1060,1240)[...,None])      # embaixo só gente: nenhuma cabeça translúcida
         alto=(1-suave(np.arange(H,dtype=np.float32),450,540))[:,None,None]*w*.85;bg=.12+.88*np.clip(bg,0,1.08)**2.1;bg=bg*(1-alto)+.86*alto      # a treliça do palco não disputa com a frase
@@ -240,8 +270,8 @@ else:
             # bandeirões entre o palco e o público: o grande sobe no impacto, por trás da frase; o de trás fica à direita, menor
             u=float(suave(t,.12,1.));j=max(0,i-ENTRA);ef=(QB/.8)**u/(QB/.8)*(1+.05*(1-np.exp(-j/40)));base=yc+(1030-yc)*u
             sobe=float(suave(i,34,60));bal=np.sin(i/13.)
-            m2,z2=poe(FB,round(21.5-21.5*np.cos(np.pi*i/43)),ef*.80,930+(1150-930)*u,base-60*u,5*np.sin(i/16.+1),1.8+foco*.4)
-            m1,z1=poe(FA,12+VAI(i,13,21),ef*1.27,470+(800-470)*u+20*bal,base+(1-sobe)*170*u-25*u,(1-sobe)*24*u+4.5*bal,.7+foco*.4)
+            m2,z2=poe(FB,round(21.5-21.5*np.cos(np.pi*i/43)),ef*.80,930+(1150-930)*u,base+20*u-pulo*.45,5*np.sin(i/16.+1),1.8+foco*.4)
+            m1,z1=poe(FA,12+VAI(i,13,21),ef*1.0,470+(850-470)*u+330*u*(1-u)+22*bal,base+(1-sobe)*150*u+42*u-pulo*.7,(1-sobe)*24*u+4.5*bal,.7+foco*.4)
             # gente é opaca: nem céu nem bandeira aparecem por dentro de mão, cabelo e boné; só a beira tem passagem
             fx=suave(np.arange(H,dtype=np.float32),860+120*(1-u),960+70*(1-u))[:,None]*max(u,.85);k=k[...,0];k=(k*np.clip((k-(.30+.42*fx))/(.50-.24*fx),0,1))[...,None]      # quem está mais longe é mais claro: na faixa das cabeças o corte é mais exigente
         # primeiro recorta nítido, depois tira de foco: ao contrário, os dedos finos sumiam e a mão aberta parecia um dedo só
@@ -254,16 +284,16 @@ else:
             livre=(1-m1)*(1-m2*.9);bl=np.clip((bg@LUM)*nucleo*.8+foco_*.7,0,1);raio=feixes(bl*livre*(.35+.65*k[...,0]),LX,LY)
             if u>.02:                                   # perto, a festa do fundo é só luz e névoa (a bandeira antiga, borrada, virava mancha)
                 nevoa=np.asarray(Image.fromarray((np.clip(bg,0,1)*255).astype(np.uint8)).resize((W//8,H//8),Image.BILINEAR).filter(ImageFilter.GaussianBlur(16)).resize((W,H),Image.BICUBIC)).astype(np.float32)/255;bg=bg*(1-.92*u)+nevoa*.92*u
-            bg=bg*nucleo[...,None];bg=bg*(1-m2[...,None]*.9)+(m2*(.09+.26*z2))[...,None]*.9
+            noite=(1-.42*(1-suave(np.arange(H,dtype=np.float32),150,640))[:,None]*(1-.6*np.exp(-(_d/420)**2))*float(suave(i,ENTRA+8,ENTRA+30)))[...,None];bg=bg*nucleo[...,None]*noite;bg=bg*(1-m2[...,None]*.9)+(m2*(.09+.26*z2))[...,None]*.9
             bg=bg*(1-m1[...,None])+(m1*(.04+.25*z1))[...,None];bg=bg*(1-.10*u)+(raio*.62*u*(1-.68*m1))[...,None]
         fundo=esquenta(bg*(1.02+.14*u))
         if len(sys.argv)>7:
             # perto do refletor a luz é clara; longe, laranja fundo: é isso que dá profundidade à festa
-            longe=(u*(1-np.exp(-(_d/620)**2)))[...,None];fundo=fundo*(1-longe*np.array([.04,.24,.42],np.float32))
+            longe=(u*(1-np.exp(-(_d/620)**2)))[...,None];fundo=fundo*(1-longe*np.array([.03,.20,.37],np.float32))
             fundo=fundo+(foco_*(1-m1)*(1-m2*.86))[...,None]*np.array([1.,.82,.52],np.float32)
             # contorno: a contraluz passa pela beira dos cabelos e do pano
-            claro=np.clip(fundo@LUM,0,1)*k[...,0];beira=np.pad((borra(claro,8)*.45+borra(claro,26)*.25),((0,0),(0,16)),'edge')[:,16:]*(1-k[...,0])*(.35+.65*suave(np.arange(W,dtype=np.float32),150,620))[None]*u
-        fl=.5*np.exp(-max(0,i-ENTRA)/14)*(i>=ENTRA-3)
+            claro=np.clip(fundo@LUM,0,1)*k[...,0];beira=np.pad((borra(claro,8)*.45+borra(claro,26)*.25),((0,0),(0,16)),'edge')[:,16:]*(1-k[...,0])*suave(np.arange(W,dtype=np.float32),300,720)[None]*(1-borra(m1,12))*u
+        fl=.55*np.exp(-max(0,i-ENTRA)/22)*(i>=ENTRA-3)
         sh=(fundo*k+gente)*(1+fl)
         if len(sys.argv)>7: sh=sh+(raio*.10*u)[...,None]*QUENTE*(1-k)*(1-suave(np.arange(H,dtype=np.float32),1000,1500)[:,None,None])
         if len(sys.argv)>7: sh=sh+(beira*(.35+.65*np.exp(-_d/480)))[...,None]*np.array([.95,.56,.24],np.float32)*(1-suave(np.arange(H,dtype=np.float32),1050,1450)[:,None,None])
@@ -273,7 +303,7 @@ else:
         luz=sh[int(yc-150*zs):int(yc+150*zs)].mean((0,1))
         # parede, piso e o recorte do vão, ampliados em torno do ponto de fuga
         # o piso acaba numa soleira (a faixa não cresce com a câmera) e sai por baixo do quadro: ninguém se dissolve nele
-        cz=suave(Y,HOR-(70*(1-suave(t,.05,.3))+34)/z,HOR+(40*(1-suave(t,.05,.3))+26)/z)
+        cz=suave(Y,HOR-(20*(1-suave(t,.05,.3))+104)/z,HOR+66/z)
         cenario=monta(np.broadcast_to(luz,(L,L,3)).astype(np.float32),1.,chao=cz)
         abre=VAO*(1-cz)
         af=(1/z,0,CX+LADO-xc/z,0,1/z,CY-yc/z)
@@ -283,7 +313,7 @@ else:
         q=FUNDOV*(1-g)+rgb*g
         ys=yc+(HOR-CY)*z;som=np.exp(-np.clip(ys-np.arange(H,dtype=np.float32),0,None)/(230*z**.5))[:,None,None]*(.62+.28*float(suave(t,.1,.5)))
         # a luz não passa da soleira: o piso junto dela fica escuro
-        q=q*(1-(.34+.59*float(suave(t,.15,.6)))*np.exp(-np.clip(np.arange(H,dtype=np.float32)-ys,0,None)/(520*z**.5))*suave(np.arange(H,dtype=np.float32),ys-75,ys-30))[:,None,None]
+        q=q*(1-(.55+.40*float(suave(t,.1,.45)))*np.exp(-np.clip(np.arange(H,dtype=np.float32)-ys,0,None)/(520*z**.5))*suave(np.arange(H,dtype=np.float32),ys-190,ys-120))[:,None,None]
         sh=teto(sh*(1+.62*(1-float(suave(t,.1,.6)))))*(1-som)                              # sombra de contato na soleira
         return q*(1-k[...,None])+sh*k[...,None]
     with Pool(4) as pp:

@@ -1,0 +1,135 @@
+{
+  "avaliador": "roteirista",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Aliviar a leitura do trecho 11,0–13,95 s (quatro telas em 2,95 s) e casar o som de toque com a entrada do botão 'Link na bio' (hoje 0,3 s de diferença).",
+  "evidencias_usadas": [
+    "pacote.md",
+    "sincronia.md",
+    "qc.json",
+    "evidencias/folha-peca.jpg",
+    "evidencias/folha-gancho.jpg",
+    "evidencias/folha-sistema.jpg",
+    "evidencias/folha-trocas.jpg",
+    "evidencias/folha-trocas-2.jpg",
+    "evidencias/folha-portaria.jpg",
+    "evidencias/folha-virada.jpg",
+    "evidencias/folha-fechamento.jpg",
+    "evidencias/onda.png",
+    "evidencias/sf-0, 45, 105, 130, 200, 225, 255, 285, 325, 350, 370, 393, 412, 435, 465, 485, 526, 541, 556, 571, 606, 628, 641, 681, 781 (.jpg)",
+    "studio/auditoria/rubrica.md",
+    "studio/auditoria/rubrica-visual.md",
+    "studio/auditoria/criterios-visual.json",
+    "02-direcao-de-arte.md",
+    "03-copy.md",
+    "studio/docs/jurisprudencia-do-dono.md",
+    "studio/marca/marca.md",
+    "studio/.claude/skills/somos-direcao-reels/SKILL.md",
+    "studio/src/composicoes/festa/Festa.tsx (tempos e valores das correções)",
+    "studio/audio/festa/efeitos.mjs (só busca: hora do toque do botão)",
+    "studio/src/lib/movimento.ts (só busca: curvas)"
+  ],
+  "notas": {
+    "composicao": 9.0,
+    "tipografia": 9.0,
+    "ritmo": 8.7,
+    "animacao": 9.0
+  },
+  "justificativa": {
+    "composicao": {
+      "natureza": "execucao",
+      "texto": "Um herói por quadro em toda a peça: a silhueta no vão, a mão com o celular, uma janela de sistema por vez, a festa, a marca. A frase tem lugar fixo (y 290) e nunca cobre o conteúdo lido. O quadro 0 já mostra quem está fora e o que está perdendo.",
+      "por_que_nao_e_10": "Na portaria a janela fica a cerca de 32 px da frase (sf-412, sf-435) e encosta mais quando o resultado bate; no quadro 541 o público termina numa linha reta em y ~1300; o toque em 'Enviar convite' cai em y ~1383, abaixo do limite conservador de 1250."
+    },
+    "tipografia": {
+      "natureza": "execucao",
+      "texto": "Archivo pesada, corpo 78 (92 no fecho), frase inteira desde o corte e palavra acendendo 1 quadro antes da voz. Lê-se no mudo. Um só destaque amarelo por frase, sempre no mesmo lugar até o fecho.",
+      "por_que_nao_e_10": "Na virada, a frase mais importante tem o fundo mais difícil: amarelo sobre laranja (contraste estimado a olho em perto de 3:1 em 'porta', sf-571) e a borda e a ponta do mastro passando atrás de 'diretoria' e 'porta' (sf-571, sf-606)."
+    },
+    "ritmo": {
+      "natureza": "hipotese",
+      "texto": "Os cortes caem no começo das frases, 'JÁ UTILIZADO' fica 1,55 s, há respiro antes da virada e o ponto final assenta cerca de 1 s. O ponto fraco é o miolo: de 11,0 a 13,95 s passam convite, convite enviado, leitor e LIBERADO, enquanto a frase ainda acende.",
+      "por_que_nao_e_10": "'Convite enviado' fica cerca de 0,8 s com um parágrafo de 5 linhas; o QR só fica nítido por volta de 0,4 s antes do LIBERADO; e o primeiro plano dura 3,95 s com o homem parado, só com o avanço da câmera.",
+      "metrica_que_confirma": "Retenção nos 3 s e taxa de pulo (primeiro plano); curva de retenção entre 11 e 14 s (trecho denso); retenção média."
+    },
+    "animacao": {
+      "natureza": "execucao",
+      "texto": "A animação mostra a ação: o polegar puxa e a conversa rola, o toque afunda o botão e gera o aviso real, o Pix vira confirmação e depois ingresso, o QR entra torto e assenta, a recusa balança e a festa fecha no quadrado amarelo da marca. Movimento inferido entre quadros.",
+      "por_que_nao_e_10": "O som de toque do botão final toca em 22,09 s e o botão só começa a aparecer em 22,39 s; a luz da festa abre em ~18,57 s, antes do impacto (18,89 s); e as folhas escuras sobem sobre telas escuras sem separação."
+    }
+  },
+  "pontos_fortes": [
+    "O quadro 0 funciona parado e no mudo: 'Sua diretoria sempre perde a festa da torcida', com o homem em silhueta do lado de fora da festa acesa (sf-0).",
+    "A mesma porta abre e fecha a história: o que foi prometido no gancho é pago na virada, numa tomada só (17,33–20,77 s).",
+    "LIBERADO e JÁ UTILIZADO caem junto da palavra que provam: 'porta' em 13,95 s e 'uma' em 15,78 s.",
+    "A lista com 'ver Pix' e os comprovantes em anexo contam o trabalho da diretoria sem precisar de explicação (sf-130, sf-200).",
+    "A festa que encolhe até o quadrado amarelo do logo dá motivo para a marca aparecer (quadros 623–636)."
+  ],
+  "problemas": [
+    {
+      "descricao": "Trecho denso: quatro telas em 2,95 s (convite, convite enviado, leitor, LIBERADO). 'Convite enviado' traz um parágrafo de 5 linhas e fica cerca de 0,8 s; quem tenta ler perde a frase e a entrada do leitor.",
+      "gravidade": "media",
+      "criterio": "ritmo",
+      "evidencia": "folha-trocas 12,267–13,467 s; sf-370; sf-393; sincronia.md (enviado 12,13; leitor 13,02; liberado 13,95)",
+      "correcao": "Quadros 364–390: mostrar só 'Convite enviado', a linha do nome e 'E-mail enviado'. Em Festa.tsx, na altura h da janela, trocar '- 290 * convidado' por '- 600 * convidado' (h de 685 para 375 px) e pôr um degradê de 60 px até o fundo da janela na base, para o corte do quadro verde parecer continuação. São 3 linhas curtas em vez de 7, sem mexer na voz nem na tela real."
+    },
+    {
+      "descricao": "O som de toque do botão 'Link na bio' toca 0,3 s antes de o botão começar a aparecer: ouve-se um toque sem nada na tela.",
+      "gravidade": "baixa",
+      "criterio": "animacao",
+      "evidencia": "sincronia.md (toque 22,09 s); Festa.tsx, Botao de={s(22.39) - s(T.fecha)}; folha-fechamento: em 22,2 s não há botão, em 22,5 s ele está entrando",
+      "correcao": "Trocar 22.39 por 22.09 no Botao (entra do quadro 663 ao 673, junto da palavra 'torcida'). O botão ainda ganha 0,3 s de tela."
+    },
+    {
+      "descricao": "A luz da festa abre antes do impacto: a imagem já está clara em ~18,57 s e a música só abre em 18,89 s. O auge chega em duas partes.",
+      "gravidade": "baixa",
+      "criterio": "animacao",
+      "evidencia": "folha-virada: salto de luz entre 18,400 e 18,567 s, pouca mudança entre 18,733 e 19,067 s; sincronia.md (impacto 18,89 s)",
+      "correcao": "Em SombraDaVirada, segurar a sombra até o impacto: forca com [8, 15, 42, 50] no lugar de [8, 15, 32, 44] e fim com [42, 50] no lugar de [15, 44] (sombra sai do quadro 562 ao 570, em volta do 567). Se o clarão do próprio clipe ainda vier antes, deslocá-lo para o quadro 567 em compor-porta-festa.py."
+    },
+    {
+      "descricao": "Na virada, a borda da bandeira e a ponta do mastro cruzam a frase, e o amarelo de 'porta' fica sobre laranja: é o menor contraste da peça, na frase da recompensa.",
+      "gravidade": "baixa",
+      "criterio": "tipografia",
+      "evidencia": "sf-571 (mastro atrás de 'porta'), sf-606 (ponta do mastro atrás de 'diretoria'), sf-556 (borda atrás de 'e curte a festa')",
+      "correcao": "Baixar o bandeirão da frente em 170 px a partir do quadro 556 (ponta do mastro de y ~350 para ~520 no quadro 606, abaixo da linha de 'sai da porta') e subir a força final da SombraDaVirada de 0,41 para 0,52. Conferir que o fecho (PortaViraMarca, forca 0.41) use o mesmo valor, para não haver salto no quadro 623."
+    },
+    {
+      "descricao": "Com a frase em duas linhas, a janela fica a cerca de 32 px do texto, e a batida do resultado a empurra ainda mais para cima. Nas outras cenas de produto a folga é de ~50 px.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-412, sf-435, sf-485; folha-portaria 14,000 e 15,800 s",
+      "correcao": "Na função janela, usar transformOrigin '50% 0' (a batida cresce para baixo) e trocar a subida de 100 por 88 px em y: a folga vai a ~45 px. Reduzir H_LEITOR de 1165 para 1140 para a base não descer."
+    },
+    {
+      "descricao": "Na chegada à porta, o público termina numa linha reta e escura, como se estivesse atrás de uma mureta ou num telão.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-541 (linha em y ~1300); folha-virada 17,733–18,067 s",
+      "correcao": "Em compor-porta-festa.py, quadros 530–548: esfumar a base do público por 160 px sobre o piso (máscara de 100% a 0% entre y 1220 e 1380 no quadro 541) e levar o reflexo âmbar do piso até essa faixa, a 25%."
+    },
+    {
+      "descricao": "A folha 'Convidar porteiro' sobe sobre o ingresso com o mesmo tom escuro: por alguns quadros as duas telas parecem um cartão só.",
+      "gravidade": "baixa",
+      "criterio": "animacao",
+      "evidencia": "folha-trocas 11,200 s e 12,267 s; folha-sistema 11,200 s",
+      "correcao": "Em Pagina com sombra: acrescentar borda superior de 2 px rgba(241,244,250,0.22) e cantos superiores de 44 px, e escurecer a página de baixo até brightness(0.45) enquanto a folha sobe (quadros 330–341 e 364–370)."
+    },
+    {
+      "descricao": "O primeiro plano dura 3,95 s com o homem imóvel; só a câmera e as bandeiras se mexem. É o trecho em que o público decide se fica.",
+      "gravidade": "baixa",
+      "criterio": "ritmo",
+      "evidencia": "folha-gancho 0,000–3,733 s",
+      "correcao": "Dar uma mudança de escala em 'Fica' (quadro 93), sem corte: avanço de 1,00 a 1,08 até o quadro 92 e de 1,08 a 1,26 entre 93 e 118, com a curva FIRME. O limite do material é o clipe: um gesto do homem (olhar para o celular) exigiria outra filmagem."
+    }
+  ],
+  "riscos": [
+    "sf-526: a mão erguida, desfocada e colada ao mastro (x ~920, y ~950), lê como dedos em garra por cerca de 0,3 s. Como o dono já se incomodou com uma mão nesta cena, vale conferir em tela cheia os quadros 520–535.",
+    "'Enviar convite' (y ~1383) e o aviso do Pix (y ~1355) ficam abaixo do limite conservador de 1250, embora acima de 1536: com o texto do post aberto, podem ser cobertos.",
+    "'JÁ UTILIZADO' diz 'há 1 minuto' cerca de 2 s depois do LIBERADO. É o dado real do produto e a elipse é aceitável, mas um olhar atento pode notar.",
+    "O movimento foi inferido por quadros parados. O som foi avaliado só pela tabela e pela onda."
+  ],
+  "contra_o_meu_veredito": "Ninguém precisa ler o parágrafo de 'Convite enviado': o título e o verde bastam, a voz explica e a sequência rápida pode dar energia ao miolo. Nesse caso o ritmo já seria 9 e a condição, preciosismo. No sentido oposto, quem assiste no mudo tem frase e tela disputando os mesmos 3 s logo na prova central da peça, e aí 8,7 seria generoso.",
+  "resposta_do_portao": "Padrão de publicidade, com linguagem própria: a porta que prende e depois solta a diretoria, e a festa que vira o quadrado da marca, são desta peça. O miolo de telas, isolado, é o trecho que mais se aproxima de outra marca.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

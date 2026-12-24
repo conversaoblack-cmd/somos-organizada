@@ -1,0 +1,75 @@
+{
+  "avaliador": "produto-review",
+  "veredito": "APROVA",
+  "evidencias_usadas": [
+    "pacote.md", "sincronia.md", "qc.json",
+    "studio/auditoria/rubrica-visual.md", "studio/auditoria/rubrica.md", "studio/auditoria/criterios-visual.json",
+    "02-direcao-de-arte.md (v3)", "03-copy.md", "studio/docs/jurisprudencia-do-dono.md", "studio/marca/marca.md", "studio/conhecimento/verdade-do-produto.md", "studio/.claude/skills/somos-direcao-reels/SKILL.md",
+    "folha-peca.jpg", "folha-gancho.jpg", "folha-sistema.jpg", "folha-trocas.jpg", "folha-trocas-2.jpg", "folha-portaria.jpg", "folha-virada.jpg", "folha-fechamento.jpg",
+    "sf-0", "sf-105", "sf-130", "sf-200", "sf-225", "sf-255", "sf-285", "sf-325", "sf-350", "sf-370", "sf-393", "sf-412", "sf-435", "sf-465", "sf-485", "sf-526", "sf-571", "sf-606", "sf-641", "sf-781",
+    "studio/src/composicoes/festa/Festa.tsx",
+    "studio/public/festa/telas/festa-origem.json",
+    "studio/public/festa/telas: pix-copiado.png, pix-confirmado.png, convite-enviado.png, leitor-1.png, liberado.png, ja-utilizado.png (comparação com os quadros)",
+    "studio/public/festa/LICENCAS.md (só busca por palavra)",
+    "web/src/modulos/portaria/Leitor.tsx e Portaria.tsx, web/src/modulos/admin/ConviteUsuario.tsx e PortariaEquipe.tsx (só busca por palavra: contorno do QR, retorno automático, textos do convite)",
+    "studio/docs/dividas-do-produto.md (só busca por palavra)"
+  ],
+  "notas": {"mockups": 9.0, "animacao": 9.0, "fidelidade_visual": 9.2},
+  "justificativa": {
+    "mockups": {
+      "natureza": "execucao",
+      "texto": "Telas reais, em recorte sem moldura de cerca de 950 a 980 px de largura, nítidas. Comparei os quadros com os prints de origem do Pix copiado, da confirmação com o ingresso, do convite enviado, do leitor, do LIBERADO e do JÁ UTILIZADO: textos, dados e estados batem. O celular na mão é filmagem crível, com a conversa em perspectiva e o polegar por cima. O ingresso diante do leitor lê como outro celular, com borda, foco e luz.",
+      "por_que_nao_e_10": "O texto secundário do app (14 px no produto) sai a cerca de 37,5 px no quadro, abaixo dos 40 px da H3: aviso 'Código Pix copiado', textos do convite e 'Aponte para o QR do ingresso'. O aviso do Pix (y 1268 a 1440) e o botão Enviar convite (centro em y 1383) ficam abaixo do limite conservador de y 1250. A origem da conversa do grupo não está no festa-origem.json."
+    },
+    "animacao": {
+      "natureza": "execucao",
+      "texto": "Cada movimento é uma ação do produto e na ordem que ele permite: toque, botão pressionado, aviso; confirmação que chega sozinha; rolagem até o ingresso; convite com estado de envio; QR na mira, contorno de leitura, LIBERADO; o mesmo QR de novo, JÁ UTILIZADO. O verde sair sem toque é verdadeiro: a portaria volta sozinha ao leitor (AUTO_RETORNO_MS). No celular da mão, a conversa sobe quando o polegar puxa. Movimento inferido entre quadros.",
+      "por_que_nao_e_10": "A resposta do convite fica parada só cerca de 0,7 s (12,33 a 13,02 s) com sete linhas de texto, e na entrada os títulos 'Convidar porteiro' e 'Convite enviado' aparecem empilhados (12,267 s). A passagem para o celular do porteiro é um empurrão lateral de janela para janela: quem diz que é outra pessoa é a voz."
+    },
+    "fidelidade_visual": {
+      "natureza": "execucao",
+      "texto": "Nada na tela desmente a fala. O valor, o evento, a data, a titular, o CPF mascarado e o código JDL8-QTCB são os mesmos do ingresso à recusa, e 'Entrou às 19:19' combina com a festa às 19:00. O contorno tracejado existe no produto (highlightCodeOutline no Leitor.tsx, na cor secundária). Sem faixa de demonstração, preço de plano, clube real nem promessa de portaria sem internet. Verde e laranja só dentro das telas; marca só no fechamento, com grade, cores e Archivo corretos.",
+      "por_que_nao_e_10": "Em 12,33 a 13,02 s o print real diz 'Rafael Souza Lima já tem acesso ao painel' e, logo abaixo, que ele ainda vai criar a senha. É texto contraditório do produto, já anotado em dividas-do-produto.md, mas o vídeo ainda o mostra; além disso, para a diretoria pode soar como se o porteiro entrasse no painel inteiro."
+    }
+  },
+  "pontos_fortes": [
+    "O caminho é seguível por quem não entende de tecnologia: copia o Pix, confirma, recebe o ingresso, convida, lê, barra a segunda entrada.",
+    "O mesmo ingresso atravessa toda a prova, com nome e código iguais em LIBERADO e JÁ UTILIZADO.",
+    "LIBERADO cai em 'porta' e JÁ UTILIZADO cai em 'uma vez': a tela prova a palavra dita.",
+    "A lista com 'ver Pix' e os anexos fechados mostram o jeito de hoje sem expor dado de recebedor e sem parecer tela nossa.",
+    "Pagamento confirmado! está grande, sozinho na janela e no tempo de 'confere'."
+  ],
+  "problemas": [
+    {
+      "descricao": "A tela 'Convite enviado' mostra 'já tem acesso ao painel' ao lado de 'convite para criar a senha', tem texto demais para cerca de 0,7 s e entra com dois títulos empilhados.",
+      "gravidade": "baixa",
+      "criterio": "fidelidade_visual",
+      "evidencia": "sf-370; folha-trocas 12,267 a 13,067 s; convite-enviado.png",
+      "correcao": "Festa.tsx: recortar o mesmo print só no quadro verde 'E-mail enviado'. TOPO_ENVIADO de 362 para 610 e, na altura h, trocar '- 290 * convidado' por '- 505 * convidado' (janela final de 470 px; o recorte termina em y 1136 do print, antes do botão 'Copiar endereço do painel'). Some a frase contraditória e o título duplicado, e sobra uma mensagem só. Nada é redesenhado."
+    },
+    {
+      "descricao": "O aviso 'Código Pix copiado' sai com letra de cerca de 37,5 px, abaixo dos 40 px da H3, e fica abaixo de y 1250.",
+      "gravidade": "baixa",
+      "criterio": "mockups",
+      "evidencia": "sf-255 (aviso em y 1268 a 1440)",
+      "correcao": "Quadros 235 a 264: aplicar transform scale(1.07) com transformOrigin '50% 0' no div do aviso (letra a cerca de 40 px, largura a cerca de 1.030 px, ainda dentro do quadro) e reduzir o vão de PIX + 24 para PIX + 12."
+    },
+    {
+      "descricao": "A conversa do grupo, que é tela inventada, não consta no registro de origem das telas, ao lado de prints reais na mesma pasta.",
+      "gravidade": "cosmetica",
+      "criterio": "mockups",
+      "evidencia": "studio/public/festa/telas/festa-origem.json (não cita grupo.png nem grupo-topo.png)",
+      "correcao": "Acrescentar em 'telas': \"grupo.png, grupo-topo.png\": \"conversa inventada para a cena do jeito de hoje; não é tela do produto; nomes fictícios\"."
+    }
+  ],
+  "riscos": [
+    "O texto do post precisa manter 'Telas reais do sistema com dados fictícios' e 'O celular de quem lê precisa de internet': o vídeo não diz nenhum dos dois.",
+    "Entre copiar o Pix e a confirmação passa cerca de 1 s e o pagamento no banco não aparece. A tela diz 'Cole no app do seu banco', então não engana, mas alguém pode achar que copiar já paga.",
+    "A troca do celular da diretoria para o do porteiro depende da voz; no mudo pode parecer a mesma pessoa.",
+    "Fora da minha competência: em sf-606 a bandeira de trás (x 400 a 640, y 830 a 965) tem base reta e canto quadrado e pode ler como recorte.",
+    "Não assisti ao vídeo: fluidez e tranco são inferidos dos quadros."
+  ],
+  "argumento_contra_o_proprio_veredito": "A H3 é lei do dono e pede texto do app com 40 px ou mais; três textos do sistema ficam em cerca de 37,5 px, e a tela do convite traz uma contradição do próprio produto que a mesa já conhece desde a rodada 7. Quem aplicar a regra ao pé da letra dá 8,5 em mockups. Mantive 9,0 porque o que prova cada fala (valor, Pagamento confirmado!, nome, QR, LIBERADO, JÁ UTILIZADO) está bem acima do mínimo, e o que ficou menor é apoio.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

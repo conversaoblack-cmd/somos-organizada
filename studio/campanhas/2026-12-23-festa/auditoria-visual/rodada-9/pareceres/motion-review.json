@@ -1,0 +1,184 @@
+{
+  "avaliador": "motion-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Não vai ao dono nesta versão: 7 dos 11 critérios estão abaixo de 9. Corrigir antes o recorte da virada (q 541 a 606), a escala do público no vão do gancho (q 0 a 118), o quadro oliva do fecho (q 629) e a tela 'Convite enviado' (q 369 a 391).",
+  "evidencias_usadas": [
+    "pacote.md",
+    "rubrica.md",
+    "rubrica-visual.md",
+    "criterios-visual.json",
+    "02-direcao-de-arte.md",
+    "03-copy.md",
+    "docs/jurisprudencia-do-dono.md",
+    "marca/marca.md",
+    "somos-direcao-reels/SKILL.md",
+    "src/composicoes/festa/Festa.tsx",
+    "scripts/compor-porta-festa.py",
+    "folha-peca.jpg",
+    "folha-gancho.jpg",
+    "folha-sistema.jpg",
+    "folha-trocas.jpg",
+    "folha-trocas-2.jpg",
+    "folha-portaria.jpg",
+    "folha-virada.jpg",
+    "folha-fechamento.jpg",
+    "onda.png",
+    "sincronia.md",
+    "qc.json",
+    "sf-0", "sf-45", "sf-105", "sf-130", "sf-200", "sf-225", "sf-255", "sf-285", "sf-325", "sf-350", "sf-370", "sf-393", "sf-412", "sf-435", "sf-465", "sf-485", "sf-526", "sf-541", "sf-556", "sf-571", "sf-606", "sf-628", "sf-641", "sf-681", "sf-781"
+  ],
+  "notas": {
+    "direcao_de_arte": 8.7,
+    "composicao": 8.7,
+    "motion": 8.7,
+    "tres_d": 8.2,
+    "animacao": 9.0,
+    "efeitos": 8.4,
+    "tipografia": 9.1,
+    "mockups": 9.0,
+    "ritmo": 8.8,
+    "fidelidade_visual": 9.2,
+    "tecnica": 8.8
+  },
+  "justificativa": {
+    "direcao_de_arte": {
+      "natureza": "execucao",
+      "texto": "A ideia é própria e se conta por imagem: a festa acesa do outro lado da porta, um homem preso na frente dela, e a mesma porta atravessada na virada. Azul frio fora e âmbar dentro têm motivo. Bandeirão e conversa da lista situam a peça na torcida; não serviria a um app de ingresso qualquer.",
+      "por_que_nao_e_10": "O vão é baixo e largo (sf-0: cerca de 875 × 420 px) e uma cabeça lá dentro é maior que a do homem na frente. Lê-se janela ou telão antes de porta, justamente a imagem que sustenta a peça."
+    },
+    "composicao": {
+      "natureza": "execucao",
+      "texto": "Um herói por quadro em quase toda a peça, frase no mesmo lugar, fundo das telas quieto e escuro.",
+      "por_que_nao_e_10": "Na virada, a borda de cima do bandeirão corta a frase por cerca de 2 s (sf-571 em y 420; sf-606 em y 370, com a ponta do mastro encostando em 'diretoria'). No gancho, a cabeça desfocada da direita disputa com o homem. O toque em 'Enviar convite' (y 1325 a 1440) e o aviso do Pix (y 1268 a 1442) ficam abaixo de y 1250."
+    },
+    "motion": {
+      "natureza": "execucao",
+      "texto": "A travessia é uma aproximação só, com aceleração crível e chegada no impacto da música. Nas telas, a corrente para cima se mantém e a única entrada lateral marca a troca de celular. Avaliação inferida entre quadros.",
+      "por_que_nao_e_10": "Depois do impacto a festa quase não se mexe: a mão tem a mesma pose de 18,73 a 20,73 s, porque o público vai e volta em 12 quadros do clipe. No fecho, a imagem congelada encolhe como janela minimizada (sf-628), não como porta que fecha."
+    },
+    "tres_d": {
+      "natureza": "execucao",
+      "texto": "Julgado como matéria, luz, profundidade e câmera da imagem composta. Silhueta do gancho, mão com o celular e QR em perspectiva na câmera do leitor convencem; há planos claros de profundidade.",
+      "por_que_nao_e_10": "A virada mostra o recorte: pedaço de mastro solto ao lado da orelha e cabeça picotada (sf-541), terceira bandeira com base reta e lateral vertical (sf-606), cabeça pálida e translúcida (sf-571 em 485, 1000). No gancho, quem está mais longe aparece maior que quem está perto."
+    },
+    "animacao": {
+      "natureza": "execucao",
+      "texto": "As ações são do produto e têm causa: toque, aviso de copiado, confirmação que sobe, rolagem até o ingresso, envio com carregamento, QR que entra torto e assenta, contorno de leitura, recusa que balança. A conversa rola junto com o polegar.",
+      "por_que_nao_e_10": "Os outros três quadrados do logo só aparecem por opacidade (21,13 a 21,20 s); não nascem do quadrado amarelo que a transição acabou de entregar."
+    },
+    "efeitos": {
+      "natureza": "execucao",
+      "texto": "Luz com origem à direita, pretos limpos, clarão no impacto, desfoque com função no leitor.",
+      "por_que_nao_e_10": "Um fio claro contorna a cabeça do homem inteira, inclusive à esquerda e contra o bandeirão opaco (sf-571, sf-606), onde não há luz para passar: denuncia o recorte. Em 20,967 s o amarelo sobre a imagem escura vira oliva."
+    },
+    "tipografia": {
+      "natureza": "execucao",
+      "texto": "Frase inteira, um destaque, corpo 78 (92 no fecho), y 290 constante até o fecho, palavra acesa 1 quadro antes da voz. Legível no mudo desde o quadro 0.",
+      "por_que_nao_e_10": "Na virada, 'e curte a festa.' em repouso passa por bandeira escura, mastro e céu claro ao mesmo tempo (sf-571), e o contraste varia dentro da mesma linha."
+    },
+    "mockups": {
+      "natureza": "execucao",
+      "texto": "Telas reais, sem moldura, com cerca de 960 px de largura, nítidas; o celular da mão é crível em contraluz e a câmera do leitor parece câmera de verdade.",
+      "por_que_nao_e_10": "Os textos de apoio do convite (sf-350, sf-370) e 'Aponte para o QR do ingresso' (sf-412) ficam em torno de 38 px de corpo, abaixo dos 40 px da H3."
+    },
+    "ritmo": {
+      "natureza": "hipotese",
+      "texto": "Os cortes caem na fala, há respiro antes de 'Sua diretoria sai da porta' e o impacto coincide com 'curte'. JÁ UTILIZADO fica 1,55 s, bem lido.",
+      "por_que_nao_e_10": "De 11,0 a 13,95 s passam quatro estados (convite, envio, convite enviado, leitor). 'Convite enviado' fica cerca de 0,7 s parado com mais de 35 palavras na tela.",
+      "metrica_que_confirma": "retenção média e curva de retenção entre 11 e 14 s; taxa de pulo e retenção nos 3 s para o gancho"
+    },
+    "fidelidade_visual": {
+      "natureza": "execucao",
+      "texto": "Paleta azul e amarela, logo 2×2 correto e só no fechamento, verde e laranja restritos ao produto, mesmo ingresso (JDL8-QTCB) da compra à recusa, nenhum dado de recebedor.",
+      "por_que_nao_e_10": "O quadro oliva dentro da transição da marca (q 629) sai da paleta justamente no momento da assinatura."
+    },
+    "tecnica": {
+      "natureza": "execucao",
+      "texto": "QC sem problemas: 1080×1920, 30 q/s, bt709, −14,1 LUFS, −1,1 dBTP, nenhum trecho preto ou congelado. Os tempos dos efeitos sonoros batem com os eventos da tela.",
+      "por_que_nao_e_10": "O QC automático não vê os restos de máscara em q 541 e q 606 nem o quadro oliva em q 629."
+    }
+  },
+  "pontos_fortes": [
+    "Conceito de porta que abre e fecha a história, com som abafado até o impacto em 18,89 s.",
+    "Quadro 0 já é o gancho: silhueta forte, luz quente ao fundo e frase legível no mudo.",
+    "A conversa do grupo (lista com 'ver Pix', 'comprovante (1).pdf') mostra o problema sem explicar e sem expor dado de ninguém.",
+    "Leitura do QR com foco, inclinação e contorno do produto; LIBERADO e JÁ UTILIZADO se entendem num relance.",
+    "Frase no mesmo lugar, acesa palavra por palavra com a voz."
+  ],
+  "problemas": [
+    {
+      "descricao": "Restos de recorte à vista na virada: pedaço de mastro solto ao lado da orelha do homem, cabeça picotada à direita dele, bandeiras com base reta e uma cabeça pálida translúcida. É o clímax da peça.",
+      "gravidade": "media",
+      "criterio": "tres_d",
+      "evidencia": "sf-541: mastro em (590, 945), cabeça em x 635 a 725, y 970 a 1085, base reta da bandeira em y 883; sf-606: base reta em y 965 e lateral vertical em x 400; sf-571: cabeça em (485, 1000)",
+      "correcao": "compor-porta-festa.py, travessia: (1) apagar m1 abaixo da linha das cabeças com queda suave de 60 px, para não sobrar mastro solto entre q 535 e 550; (2) descer o pé de m2 cerca de 90 px (base-60*u para base+30*u), para a borda reta ficar atrás do público; (3) cobrir a cabeça picotada como já é feito com CABELO; (4) igualar o tom da cabeça pálida ao do público vizinho. Conferir em PNG de q 535 a 610, de 5 em 5."
+    },
+    {
+      "descricao": "No gancho, uma cabeça desfocada dentro da festa é maior que a do homem que está na frente. A perspectiva se inverte e o vão lê como telão ou janela.",
+      "gravidade": "media",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-105: cabeça da festa em x 693 a 873 (180 px) contra 120 px da cabeça do homem; também em sf-45 (x 675 a 835)",
+      "correcao": "compor-porta-festa.py, modo porta: tirar essa nuca com uma máscara como a NUCA da travessia, medida no trecho usado no gancho, e reduzir v de 0,8 para cerca de 0,6, reajustando o deslocamento horizontal. Meta: nenhuma cabeça da festa acima de 85 px em q 105."
+    },
+    {
+      "descricao": "A borda de cima do bandeirão e a ponta do mastro cortam a frase da virada por cerca de 2 s.",
+      "gravidade": "media",
+      "criterio": "composicao",
+      "evidencia": "sf-571: borda em y 420 atrás de 'sai da porta'; sf-606: borda em y 370 e ponta do mastro em (573, 360) sob 'diretoria'",
+      "correcao": "travessia, m1: escala de ef*1.27 para cerca de ef*0.85, mantendo o pé do mastro, para o topo do pano ficar em y 550 ou mais abaixo entre q 560 e 622. A frase fica só sobre o céu."
+    },
+    {
+      "descricao": "Fio claro em volta de toda a cabeça do homem na virada, inclusive no lado oposto à luz e contra o bandeirão opaco.",
+      "gravidade": "media",
+      "criterio": "efeitos",
+      "evidencia": "sf-571: contorno em x 88, y 650 a 900, e no topo da cabeça; sf-606: contorno em x 38 a 380",
+      "correcao": "travessia, 'beira': trocar o piso .35 do lado esquerdo por 0 (rampa de x 350 a 700) e multiplicar por (1 - m1 borrado em 12 px), para o contorno só existir onde há céu aceso atrás."
+    },
+    {
+      "descricao": "A festa perde energia depois do impacto: a mão e o público ficam quase na mesma pose por 2 s, justamente em 'curte a festa'. Movimento inferido pela folha.",
+      "gravidade": "media",
+      "criterio": "motion",
+      "evidencia": "folha-virada, 18,73 a 20,73 s: mesma mão, mesma abertura; o script vai e volta entre os quadros 149 e 160 do clipe",
+      "correcao": "Somar ao público um pulso no tempo da bateria, de q 567 a 622: deslocamento vertical de 10 a 14 px por batida, com queda em 6 quadros, defasado 3 quadros entre o homem da frente e o grupo da direita. Se houver outro trecho do clipe sem gesto ambíguo, usar pelo menos 30 quadros corridos. O ideal seria outra filmagem de público pulando, de costas."
+    },
+    {
+      "descricao": "Transição para a marca: um quadro oliva e leitura de janela sendo minimizada.",
+      "gravidade": "media",
+      "criterio": "motion",
+      "evidencia": "folha-trocas-2, 20,967 s (q 629): retângulo oliva; sf-628: retângulo de cantos redondos com a imagem congelada, em x 90 a 762",
+      "correcao": "Festa.tsx, PortaViraMarca: brilho de [1, 1.12] para [1, 2.2] em p 0,15 a 0,45 e uma camada laranja #FFB020 em p 0,30 a 0,50 antes do amarelo (0,45 a 0,65), para o escuro nunca se misturar direto com #FFCC00. Fechar primeiro a largura (1080 para 300 px até p 0,5, com altura cheia) e só depois a altura, para ler como porta fechando."
+    },
+    {
+      "descricao": "'Convite enviado' traz mais de 35 palavras em cerca de 0,7 s de tela parada: o olho tenta ler e não consegue.",
+      "gravidade": "media",
+      "criterio": "ritmo",
+      "evidencia": "folha-trocas, 12,40 a 13,07 s; sf-370",
+      "correcao": "Festa.tsx, Produto: fechar a janela antes do cartão verde, como já é feito em 'Pagamento confirmado!': trocar '- 290 * convidado' por cerca de '- 735 * convidado' (janela de uns 240 px, com 'Convite enviado' e 'Rafael Souza Lima já tem acesso ao painel.'). O toque continua em 11,90 s."
+    },
+    {
+      "descricao": "O toque em 'Enviar convite' e o aviso 'Código Pix copiado' caem abaixo da zona essencial.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-350: botão em y 1325 a 1440; sf-255: aviso em y 1268 a 1442 (limite 1250)",
+      "correcao": "Convite: regravar a tela real numa janela cerca de 140 px mais baixa no quadro final; como o rodapé é fixo, o botão sobe para y 1185 a 1300 sem cortar título nem campo. Subir só o TOPO_CONVITE não serve: corta o título. Pix: manter; o aviso só confirma o toque, que já está dentro da zona."
+    },
+    {
+      "descricao": "Os três quadrados restantes do logo entram só por opacidade.",
+      "gravidade": "baixa",
+      "criterio": "animacao",
+      "evidencia": "folha-trocas-2, 21,133 a 21,200 s",
+      "correcao": "Fazer os outros três saírem da posição do quadrado amarelo e abrirem a grade em 6 quadros (q 634 a 640), com 1 quadro de atraso entre eles; o nome entra depois."
+    }
+  ],
+  "riscos": [
+    "Movimento entre quadros foi inferido pelas folhas; o vai e volta do público e a travessia precisam ser vistos em vídeo.",
+    "Os valores de correção foram estimados pelo código e pelos quadros, sem render de teste.",
+    "Reduzir o bandeirão pode tirar grandeza da virada; comparar as duas versões em quadro antes de fechar.",
+    "Diminuir v no gancho pode deixar o clipe da festa sem cobertura nas laterais do vão; conferir as bordas.",
+    "A peça tem 27,9 s, acima dos 15 a 25 s de referência da C1; decorre da copy aprovada e não foi descontada.",
+    "Tons escuros no gancho e no fecho podem fechar demais em celular com brilho baixo."
+  ],
+  "argumento_contra_o_proprio_veredito": "Em velocidade normal, vários restos de recorte duram poucos quadros, a virada é escura e a música abre no mesmo instante: o público provavelmente sente a festa e não vê a máscara. O gancho também é lido em conjunto com a frase, que diz 'porta'. Por esse lado, tres_d e efeitos poderiam estar em 9 e a peça já iria ao dono. Mantenho as notas porque o contorno da cabeça aparece nos dois quadros examinados depois do impacto (q 571 e q 606), na cena mais importante da peça.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

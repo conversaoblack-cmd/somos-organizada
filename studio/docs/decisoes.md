@@ -594,3 +594,7 @@ embaixo, arquibancada de quadradinhos chamando atenção atrás, legenda): preci
   dentro do cabelo, chegada lendo como cinema, festa escura no auge, segunda puxada do polegar sem efeito. Corrigido para a rodada 9.
   Decisão do dono: não haverá filmagem de torcida nem comprovante dele; **nenhum dado de recebedor de Pix aparece, nem parcial**.
   **Lição:** recortar nítido e só depois desfocar; ao contrário, os dedos finos somem e a mão aberta parece um dedo levantado (pego antes de publicar).
+- **Festa, mesa visual, rodada 9 (24/12):** 8,81, sem veto (8,80 na 8). Em 9 ou mais: animação, tipografia, fidelidade e técnica. Faltam direção de arte 8,67,
+  composição 8,85, motion 8,70, profundidade e luz 8,20, efeitos 8,50, mockups 8,90 e ritmo 8,83. Quase tudo no trecho 17,3 a 20,8 s: a filmagem da bandeira
+  acaba na borda do quadro original (pano de base reta, mastro solto) e, no gancho, uma cabeça da festa era maior que a do homem. Corrigido para a rodada 10.
+  **Lição:** antes de recortar um elemento de um clipe, conferir se ele cabe inteiro no quadro de origem; se não couber, completar a forma na máscara.

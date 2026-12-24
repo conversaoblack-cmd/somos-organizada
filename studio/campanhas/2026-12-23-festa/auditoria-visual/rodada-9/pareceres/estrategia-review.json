@@ -1,0 +1,97 @@
+{
+  "avaliador": "estrategia-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Corrigir os dois problemas médios (a recompensa da virada e o toque em Enviar convite baixo demais) e rever os quadros 526-606 e 336-364 antes de mandar ao dono. Pela régua do dono (tudo ≥ 9), hoje os meus dois critérios ficam abaixo.",
+  "evidencias_usadas": [
+    "auditoria-visual/rodada-9/pacote.md",
+    "evidencias/folha-peca.jpg", "evidencias/folha-gancho.jpg", "evidencias/folha-sistema.jpg", "evidencias/folha-trocas.jpg", "evidencias/folha-trocas-2.jpg", "evidencias/folha-portaria.jpg", "evidencias/folha-virada.jpg", "evidencias/folha-fechamento.jpg",
+    "evidencias/sf-0, 45, 105, 130, 200, 225, 255, 285, 325, 350, 370, 393, 412, 435, 465, 485, 526, 541, 556, 571, 606, 628, 641, 681, 781 (.jpg)",
+    "sincronia.md", "qc.json",
+    "auditoria/rubrica.md", "auditoria/rubrica-visual.md", "auditoria/criterios-visual.json",
+    "01-briefing.md", "02-direcao-de-arte.md", "03-copy.md", "docs/jurisprudencia-do-dono.md", "marca/marca.md", "studio/.claude/skills/somos-direcao-reels/SKILL.md",
+    "src/composicoes/festa/Festa.tsx", "scripts/compor-porta-festa.py (linhas 165-293 e uma busca por termos no resto)"
+  ],
+  "notas": {"direcao_de_arte": 8.7, "composicao": 8.8},
+  "justificativa": {
+    "direcao_de_arte": {
+      "natureza": "execucao",
+      "texto": "Há uma ideia própria, e ela é a do briefing: a festa acesa do outro lado da porta. O quadro 0 mostra a perda sem explicação, a mesma porta volta na virada, a câmera atravessa e a festa vira o quadrado amarelo da marca. Com a lista do grupo ('ver Pix', 'Meu nome tá na lista?') a peça fala com quem organiza festa, não com o torcedor comum. Não é banco genérico com interface por cima, então o teto de 8 não se aplica.",
+      "por_que_nao_e_10": "A recompensa é mais fraca que a perda. No gancho a luz ocupa o centro; dentro da festa (571-606) quem domina é uma nuca escura, a metade de baixo é quase preta e o céu laranja liso lê tanto como pôr do sol ou ato na rua quanto como festa. E os 10,4 s de sistema (6,93-17,33 s) são cartões sobre um marrom desfocado em que a porta não se reconhece: é o trecho que mais poderia ser de outro aplicativo de ingresso.",
+      "metrica_que_confirma": "Retenção entre 17 e 21 s: se a curva segura na virada, a recompensa funciona. Toques no link da bio (meta do briefing: 1% do alcance) e cadastros de torcida em 7 dias dizem se o público certo se reconheceu."
+    },
+    "composicao": {
+      "natureza": "execucao",
+      "texto": "Um herói por quadro em quase toda a peça: homem no vão, celular na mão, janela do sistema, resultado do leitor, marca. A frase fica sempre em y 290, legível, e o olho desce dela para a prova. A janela do sistema tem cerca de 960 px de largura; LIBERADO e JÁ UTILIZADO se leem num relance. O botão 'Link na bio' termina em y 1208, dentro da zona segura.",
+      "por_que_nao_e_10": "O toque em 'Enviar convite', a única ação da diretoria na peça, acontece em y ~1383, abaixo do limite conservador de 1250 do estúdio. Na virada, a bandeira e o mastro cruzam a frase. Na portaria sobram só ~30-40 px entre a frase e a janela.",
+      "metrica_que_confirma": "Retenção média (meta ≥ 50%) e retenção no trecho 11-17 s."
+    }
+  },
+  "pontos_fortes": [
+    "Quadro 0: silhueta parada, festa acesa atrás e frase inteira. A dor da diretoria se entende no mudo e sem marca na tela.",
+    "A conversa do grupo (sf-130, sf-200) é específica do público que decide: lista numerada, 'ver Pix', 'comprovante (1).pdf'.",
+    "A sequência Pix, Pagamento confirmado, ingresso, convite, LIBERADO, JÁ UTILIZADO prova a promessa com tela real, uma ideia por vez.",
+    "Porta do gancho e porta da virada são a mesma: a história fecha sem explicação.",
+    "Fechamento limpo: marca, uma frase e um botão, sem empilhar endereço nem linha legal."
+  ],
+  "problemas": [
+    {
+      "descricao": "A recompensa pesa menos que a perda: dentro da festa, a nuca e as costas do homem da frente são a maior massa do quadro, a metade de baixo é quase preta e a luz fica espremida à direita. 'Curte a festa' lê mais melancólico do que festivo.",
+      "gravidade": "media",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-571, sf-606; folha-virada 18,9-20,7 s",
+      "correcao": "compor-porta-festa.py, modo travessia, quadros 567-622 da peça: (1) linha 253, queda do núcleo de .40*u para .25*u; (2) linha 266, clarão do impacto de exp(-j/14) para exp(-j/30), para a luz ficar aberta durante 'curte a festa'; (3) linha 262, 'longe' de [.04,.24,.42] para [.02,.16,.30], menos marrom longe do refletor; (4) linha 265, contorno de luz com piso .55 no lugar de .35, para a nuca e o ombro ganharem beira. São valores de partida, não testados: conferir nos quadros 571, 590 e 606 que o branco da frase continua legível."
+    },
+    {
+      "descricao": "O toque em 'Enviar convite' cai baixo demais. O botão vai de y 1324 a 1442, abaixo do limite de 1250 do estúdio; com o texto do post aberto, a ação que prova 'você escala alguém' pode ficar coberta.",
+      "gravidade": "media",
+      "criterio": "composicao",
+      "evidencia": "sf-350; folha-trocas 11,87-12,13 s",
+      "correcao": "Festa.tsx, Produto: rolar o convite antes do toque. Criar rola = passa(envia - 12, 8); no convite usar topo={TOPO_CONVITE + 150 * rola}; em h somar '- 134 * rola' e trocar 290 * convidado por 156 * convidado; subir em 134 * rola o y do Toque e do escurecimento do botão. O centro do botão vai de ~1383 para ~1250. O título 'Convidar porteiro' ainda fica parado por ~0,1 s depois de a folha assentar; se ficar curto, adiar T.envia e T.enviado em 0,15 s."
+    },
+    {
+      "descricao": "A bandeira grande e o mastro passam por trás da frase da virada: a última linha cruza pano escuro, mastro e céu claro, e a ponta do mastro encosta em 'diretoria'. Lê-se, mas a frase mais importante perde limpeza.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-571 (y 405-530), sf-606 (y 340-530)",
+      "correcao": "compor-porta-festa.py linha 244: escala da bandeira da frente de ef*1.27 para ef*1.02 e, no y, '-25*u' para '+15*u'. Pela medida no quadro 606 o topo desce de ~y 370 para ~y 530, logo abaixo da frase. Muda a escolha da rodada 8 (bandeira atrás da frase): o ganho é a frase inteira sobre céu limpo."
+    },
+    {
+      "descricao": "Na chegada à porta, o canto esquerdo da festa mostra um desenho espelhado, simétrico, que parece defeito de imagem. O código confirma preenchimento por espelho nessa borda.",
+      "gravidade": "baixa",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-526, x 40-210, y 970-1130; compor-porta-festa.py linha 229 (np.pad ... 'reflect')",
+      "correcao": "Linha 229: manter o espelho só como luz, aplicando GaussianBlur(24) e brilho 0.6 nos 600 px acrescentados à esquerda, com transição de 60 px para o clipe. Conferir os quadros 520-535."
+    },
+    {
+      "descricao": "Durante a travessia, o pé do mastro sai por trás da orelha do homem da frente e lê como um objeto solto no rosto dele.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-541, x ~590, y 910-980; folha-virada 18,07 s",
+      "correcao": "compor-porta-festa.py linha 244: somar -160*u*(1-u) ao x da bandeira da frente (até 40 px à esquerda no meio do caminho, zero nas pontas), para o pé do mastro ficar escondido pela cabeça entre os quadros 536 e 546."
+    },
+    {
+      "descricao": "Na portaria a frase fica colada na janela (~30-40 px). Em 'uma vez só' o amarelo do destaque encosta no laranja de JÁ UTILIZADO e os dois disputam.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-435, sf-485 (frase até y ~445, janela a partir de y ~483)",
+      "correcao": "Festa.tsx linha 171: const y = JANELA.y - 100 * passa(escala, 11) + 24 * passa(leitor, 11). O respiro passa de ~38 para ~62 px; a base da janela vai a ~1694, sem nada essencial ali."
+    },
+    {
+      "descricao": "No fecho, por um quadro, a festa fica verde-oliva antes de virar o amarelo da marca. A direção proíbe o oliva.",
+      "gravidade": "cosmetica",
+      "criterio": "direcao_de_arte",
+      "evidencia": "folha-trocas-2, 20,967 s (quadro 629)",
+      "correcao": "Festa.tsx linha 261: opacidade do amarelo de interpolate(p, [0.4, 0.7]) para [0.36, 0.52]; o amarelo fecha antes de o escuro aparecer por baixo."
+    }
+  ],
+  "riscos": [
+    "Limite do material: sem filmagem de torcida em festa (bandeirão com cor, bateria, faixa), a virada depende de silhueta e bandeira lisa. Para passar com folga de 9 em direção de arte seria preciso uma filmagem própria, de costas e sem escudo, na festa de uma torcida que autorize. O pacote diz que isso não virá.",
+    "Funil fora da peça: 'antes da próxima festa' cria pressa, mas entre o cadastro e a venda há vídeo de verificação na sede, aprovação e conta na Pagar.me. O texto do post avisa; se o link da bio não abrir direto em /cadastro, o interesse se perde.",
+    "Custo de oportunidade: é a nona rodada visual. Depois das duas correções médias, publicar e medir vale mais para novas torcidas do que outra rodada de acabamento.",
+    "A tela 'Convite enviado' diz que o porteiro 'já tem acesso ao painel'. É texto real do produto, mas quem pausar pode entender que o porteiro vê o painel da diretoria.",
+    "Movimento entre quadros foi inferido pelas folhas; não assisti ao vídeo nem ouvi o som. As correções no compositor não foram renderizadas."
+  ],
+  "argumento_contra_o_proprio_veredito": "A favor de aprovar sem condição: a ideia é clara no quadro 0, o produto é real e legível, e nenhuma das falhas impede a diretoria de entender a peça; num Reels orgânico, sem verba, o mercado ensina mais do que uma décima rodada. A favor de ser mais duro: um terço da peça são cartões sobre fundo marrom e a festa é escura; quem rola o feed pode ver só mais um aplicativo de ingresso.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

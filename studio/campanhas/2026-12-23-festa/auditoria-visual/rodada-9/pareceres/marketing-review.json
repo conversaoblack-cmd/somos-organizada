@@ -1,0 +1,160 @@
+{
+  "avaliador": "marketing-review",
+  "mesa": "visual",
+  "rodada": 9,
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Limpar os recortes da chegada à festa (quadros 526 a 556) e fazer 'Convite enviado' ser lido em menos de 1 s. Sem isso, direção de arte e mockups ficam abaixo de 9.",
+  "evidencias_usadas": [
+    "pacote.md",
+    "sincronia.md",
+    "qc.json",
+    "evidencias/folha-peca.jpg",
+    "evidencias/folha-gancho.jpg",
+    "evidencias/folha-sistema.jpg",
+    "evidencias/folha-trocas.jpg",
+    "evidencias/folha-trocas-2.jpg",
+    "evidencias/folha-portaria.jpg",
+    "evidencias/folha-virada.jpg",
+    "evidencias/folha-fechamento.jpg",
+    "evidencias/onda.png",
+    "evidencias/sf-0.jpg",
+    "evidencias/sf-45.jpg",
+    "evidencias/sf-105.jpg",
+    "evidencias/sf-130.jpg",
+    "evidencias/sf-200.jpg",
+    "evidencias/sf-225.jpg",
+    "evidencias/sf-255.jpg",
+    "evidencias/sf-285.jpg",
+    "evidencias/sf-325.jpg",
+    "evidencias/sf-350.jpg",
+    "evidencias/sf-370.jpg",
+    "evidencias/sf-393.jpg",
+    "evidencias/sf-412.jpg",
+    "evidencias/sf-435.jpg",
+    "evidencias/sf-465.jpg",
+    "evidencias/sf-485.jpg",
+    "evidencias/sf-526.jpg",
+    "evidencias/sf-541.jpg",
+    "evidencias/sf-556.jpg",
+    "evidencias/sf-571.jpg",
+    "evidencias/sf-606.jpg",
+    "evidencias/sf-628.jpg",
+    "evidencias/sf-641.jpg",
+    "evidencias/sf-681.jpg",
+    "evidencias/sf-781.jpg",
+    "02-direcao-de-arte.md",
+    "03-copy.md",
+    "studio/auditoria/rubrica.md",
+    "studio/auditoria/rubrica-visual.md",
+    "studio/auditoria/criterios-visual.json",
+    "studio/docs/jurisprudencia-do-dono.md",
+    "studio/marca/marca.md",
+    "studio/.claude/skills/somos-direcao-reels/SKILL.md",
+    "studio/scripts/compor-porta-festa.py",
+    "studio/src/composicoes/festa/Festa.tsx (só busca por termos da janela)"
+  ],
+  "notas": {
+    "direcao_de_arte": 8.6,
+    "composicao": 8.9,
+    "tipografia": 9.1,
+    "ritmo": 9.0,
+    "mockups": 8.7
+  },
+  "justificativa": {
+    "direcao_de_arte": {
+      "natureza": "execucao",
+      "texto": "A ideia é própria e se conta sem som: a mesma porta prende a diretoria no gancho e é atravessada na virada; os bandeirões tiram a peça do 'app de ingresso qualquer', e a festa que vira o quadrado amarelo do logo amarra a marca. Por isso passa do teto de 8. Não chega a 9 porque o plano que entrega a recompensa ainda mostra a montagem: em 526 e 541 há recorte solto, público cortado reto pelo piso e bandeira com canto em degrau.",
+      "por_que_nao_e_10": "A chegada à festa (17,5 a 18,5 s) ainda lê como colagem em alguns quadros, e a festa aberta é contida: uma mão erguida, o resto do público quase parado."
+    },
+    "composicao": {
+      "natureza": "execucao",
+      "texto": "Um herói por quadro, frase sempre no mesmo lugar (y 290), fundo quieto nas telas e botão 'Link na bio' livre da interface do Reels (y 1080 a 1210). No gancho, a silhueta no vão claro se lê de imediato.",
+      "por_que_nao_e_10": "Na festa, a frase divide a área com a beira e o mastro do bandeirão grande; nas frases de duas linhas a janela encosta no texto (cerca de 40 px); em 285 o cartão é baixo e sobra quase metade do quadro em preto."
+    },
+    "tipografia": {
+      "natureza": "execucao",
+      "texto": "Archivo pesada, grande, frase inteira desde o corte, um só destaque amarelo e palavra acesa junto com a voz. As palavras à espera continuam legíveis sobre o marrom. A hierarquia do fechamento (marca, frase maior, botão) é clara.",
+      "por_que_nao_e_10": "'uma vez só' em amarelo fica colado ao cartão laranja de JÁ UTILIZADO e perde força de destaque; em 571 e 606 a ponta do mastro toca as letras."
+    },
+    "ritmo": {
+      "natureza": "hipotese",
+      "texto": "Gancho em um plano só até 3,95 s, cada estado do sistema preso à palavra que o descreve, JÁ UTILIZADO com cerca de 1,5 s de leitura e a virada com respiro depois da voz. O fechamento ocupa 6,7 s de 27,9 s (24%), dentro do limite de 25%.",
+      "por_que_nao_e_10": "Do ingresso ao LIBERADO (10,15 a 13,95 s) passam quatro telas, três delas com cerca de 1 s ou menos. 'Você escala' fica apagada de 11,12 a 11,85 s, à espera da voz.",
+      "metrica_que_confirma": "Retenção nos 3 s para o gancho; curva de retenção entre 10 e 14 s para o trecho denso; retenção média da peça. Queda acentuada em 11 a 14 s derruba esta nota."
+    },
+    "mockups": {
+      "natureza": "execucao",
+      "texto": "Telas reais, grandes (cerca de 960 px) e nítidas, sem moldura falsa. O celular na mão é crível, com lista e comprovantes reconhecíveis em 1 s, e o leitor com QR, LIBERADO e JÁ UTILIZADO é a prova mais forte da peça.",
+      "por_que_nao_e_10": "'Convite enviado' pede a leitura de um parágrafo de cinco linhas, com letra abaixo dos 40 px da H3, em cerca de 0,9 s; e o recorte do convite deixa o conteúdo quase encostado na borda da janela."
+    }
+  },
+  "pontos_fortes": [
+    "Porta do gancho e porta da virada são a mesma: a promessa 'sai da porta' é mostrada, não só dita.",
+    "O contraste entre a conversa do grupo (nomes, 'ver Pix', comprovante.pdf) e a tela limpa do sistema vende sem explicação.",
+    "LIBERADO e JÁ UTILIZADO ocupam o quadro e funcionam no mudo.",
+    "A festa que se fecha e vira o quadrado amarelo do logo é um fechamento com causa, próprio da marca.",
+    "CTA com um passo só, botão fixo durante a última frase e nenhum preço de plano na peça."
+  ],
+  "problemas": [
+    {
+      "descricao": "Restos de recorte na chegada à festa: uma lasca escura solta ao lado da orelha do homem da frente (x 590, y 950) e um rosto de boné em pedaços flutuando (x 690, y 1010). O bandeirão da esquerda tem canto em degrau em 526 (x 165, y 840).",
+      "gravidade": "media",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-541.jpg; sf-526.jpg; folha-virada 17,9 a 18,2 s",
+      "correcao": "Quadros 526 a 556: descer o pé do mastro do bandeirão grande cerca de 80 px enquanto ele passa atrás da cabeça, ou esconder tudo do mastro que fique abaixo de y 900 nesses quadros, para a lasca sumir. Cobrir a pessoa de boné com a cor do céu do clipe (como já se faz com quem está atrás do cabelo) ou fechá-la em silhueta opaca. Suavizar o canto do pano em 526 com desfoque de 2 a 3 px na máscara. Conferir quadro a quadro de 520 a 560."
+    },
+    {
+      "descricao": "O público termina numa linha horizontal reta, em cima do piso claro: por alguns quadros a porta ainda lembra um telão ou uma mureta, não um lugar onde se entra.",
+      "gravidade": "media",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-526.jpg (y 1140); sf-541.jpg (y 1300)",
+      "correcao": "Quadros 520 a 545: escurecer o piso logo abaixo da soleira cerca de 40% e desfazer a linha com um degradê de 120 a 160 px, deixando os corpos entrarem no escuro. Se couber, projetar no piso a sombra das duas cabeças da frente (opacidade de 25 a 30%), que amarra público e chão."
+    },
+    {
+      "descricao": "'Convite enviado' mostra um parágrafo de cinco linhas com letra pequena (abaixo de 40 px) por cerca de 0,9 s. Quem assiste não sabe o que ler, e a prova de 'você escala' se perde.",
+      "gravidade": "media",
+      "criterio": "mockups",
+      "evidencia": "sf-370.jpg; sf-393.jpg; folha-trocas 12,27 a 13,07 s",
+      "correcao": "Quadros 368 a 391: ampliar a tela real em 1,14× a partir do canto superior esquerdo e fechar a janela em cerca de 480 px de altura, logo depois da linha 'Enviamos para rafael@example.com', com degradê de 80 a 90 px na base. Ficam legíveis 'Convite enviado', o nome e 'E-mail enviado'; o resto do parágrafo sai."
+    },
+    {
+      "descricao": "No convite, o conteúdo fica a cerca de 26 px da borda da janela, e em 'Convite enviado' a caixa verde termina a cerca de 15 px da base. No ingresso a margem é de cerca de 58 px. O recorte parece apertado.",
+      "gravidade": "baixa",
+      "criterio": "mockups",
+      "evidencia": "sf-350.jpg; sf-370.jpg; comparar com sf-325.jpg",
+      "correcao": "Quadros 334 a 391: dar 40 px de margem lateral, preenchendo com a cor de fundo da própria tela, e no mínimo 36 px abaixo do último elemento."
+    },
+    {
+      "descricao": "A frase da virada fica sobre a beira e o mastro do bandeirão grande; a ponta do mastro encosta nas letras de 'diretoria' (606) e de 'porta' (571).",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-571.jpg; sf-606.jpg; folha-virada 18,6 a 20,7 s",
+      "correcao": "Quadros 556 a 622: baixar o bandeirão grande de 110 a 130 px, ou reduzi-lo em 12%, para o topo do pano ficar abaixo de y 540 na maior parte do plano. Se perder impacto, manter a altura e levar o mastro para x maior que 840, fora da largura da frase."
+    },
+    {
+      "descricao": "O destaque amarelo 'uma vez só' fica cerca de 40 px acima do cartão laranja e se mistura com ele.",
+      "gravidade": "baixa",
+      "criterio": "tipografia",
+      "evidencia": "sf-485.jpg; folha-portaria 15,8 a 17,2 s",
+      "correcao": "Quadros 444 a 519: descer a janela do leitor de 24 a 30 px (topo em torno de y 510) e reforçar a sombra escura atrás da segunda linha. Não trocar a cor do destaque."
+    },
+    {
+      "descricao": "A frase 'Você escala alguém' entra 0,7 s antes da voz e fica toda apagada, enquanto o ingresso com QR sai depois de menos de 1 s parado.",
+      "gravidade": "baixa",
+      "criterio": "ritmo",
+      "evidencia": "sincronia.md (folha 11,0; escala 11,12; 'Você' 11,85); sf-350.jpg",
+      "correcao": "Atrasar a subida do convite e a troca da frase em 8 a 10 quadros (de 330 para cerca de 339), mantendo o toque em 11,90 s. O ingresso ganha 0,3 s de leitura, sem mexer na voz."
+    }
+  ],
+  "riscos": [
+    "O homem do gancho está de braços soltos: sozinho, o quadro 0 não mostra que ele trabalha. A frase resolve, mas no mudo e sem leitura pode parecer alguém só olhando a festa. A retenção nos 3 s dirá.",
+    "O endereço 'rafael@example.com' é claramente de teste e pode denunciar a demonstração a quem pausar.",
+    "R$ 88,00 é o valor do ingresso, não o preço da plataforma, então não fere a regra de não mostrar preço; ainda assim, aparece grande logo depois de 'Agora o sistema' e alguém pode confundir.",
+    "Limite do material: a festa é contida e sem cor de torcida. Mais energia do que isto pediria filmagem própria autorizada, com bateria e vários braços erguidos em contraluz.",
+    "Movimento, balanço das bandeiras e som foram inferidos por quadros, pela tabela de sincronia e pela forma de onda; o vídeo não foi assistido."
+  ],
+  "resposta_ao_portao": "Tem linguagem própria: a porta, os bandeirões e a festa que vira o logo não serviriam a outra marca sem refazer a peça. O trecho do sistema, visto isolado, é mais comum. O que ainda separa de publicidade profissional é o acabamento do recorte entre 17,5 e 18,5 s.",
+  "argumento_contra_o_proprio_veredito": "Os defeitos de recorte duram poucos quadros, num movimento rápido e escuro, e no celular quase ninguém os veria; pausar styleframes pune mais do que o público puniria. Por esse raciocínio a peça já estaria em 9 e deveria ir ao dono agora. Mantenho a condição porque o defeito cai justamente na recompensa da história e as correções são curtas.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

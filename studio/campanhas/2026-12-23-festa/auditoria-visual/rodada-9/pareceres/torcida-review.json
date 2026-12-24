@@ -1,0 +1,92 @@
+{
+  "avaliador": "torcida-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Corrigir o mastro do bandeirão da frente na chegada da virada (17,4 a 18,2 s): ele termina solto no ar e, por volta do quadro 541, sobra uma ponta ao lado do rosto do homem que lembra cigarro. E escurecer as beiras do céu depois do impacto, para a festa ler como noite e não como pôr do sol.",
+  "evidencias_usadas": [
+    "pacote.md", "sincronia.md", "qc.json",
+    "evidencias/folha-peca.jpg", "evidencias/folha-gancho.jpg", "evidencias/folha-sistema.jpg", "evidencias/folha-trocas.jpg", "evidencias/folha-trocas-2.jpg", "evidencias/folha-portaria.jpg", "evidencias/folha-virada.jpg", "evidencias/folha-fechamento.jpg",
+    "evidencias/sf-0.jpg", "evidencias/sf-45.jpg", "evidencias/sf-105.jpg", "evidencias/sf-130.jpg", "evidencias/sf-200.jpg", "evidencias/sf-255.jpg", "evidencias/sf-325.jpg", "evidencias/sf-370.jpg", "evidencias/sf-412.jpg", "evidencias/sf-435.jpg", "evidencias/sf-465.jpg", "evidencias/sf-485.jpg", "evidencias/sf-526.jpg", "evidencias/sf-541.jpg", "evidencias/sf-556.jpg", "evidencias/sf-571.jpg", "evidencias/sf-606.jpg", "evidencias/sf-628.jpg", "evidencias/sf-641.jpg", "evidencias/sf-781.jpg",
+    "studio/auditoria/rubrica-visual.md", "studio/auditoria/rubrica.md", "studio/auditoria/criterios-visual.json",
+    "studio/campanhas/2026-12-23-festa/02-direcao-de-arte.md", "studio/campanhas/2026-12-23-festa/03-copy.md",
+    "studio/docs/jurisprudencia-do-dono.md", "studio/marca/marca.md", "studio/public/festa/LICENCAS.md", "studio/scripts/compor-porta-festa.py"
+  ],
+  "notas": {"direcao_de_arte": 8.7, "fidelidade_visual": 9.2, "efeitos": 8.6},
+  "justificativa": {
+    "direcao_de_arte": {
+      "natureza": "execucao",
+      "texto": "A ideia é própria: a diretoria presa do lado de fora, a festa acesa do outro lado da porta, e a mesma porta atravessada na virada. A lista com 'ver Pix', 'Dudu + 1' e 'Meu nome tá na lista?' é o dia a dia de quem faz festa de torcida, sem caricatura. Bandeirão liso no mastro coloca o quadro no mundo da torcida sem escudo de ninguém. A diretoria é protagonista e ninguém é tratado como problema.",
+      "por_que_nao_e_10": "No auge (571 a 622) o céu laranja aberto ocupa a metade de cima e a cena lê como festival ao pôr do sol; o gancho mostra noite azul e o ingresso diz 19:00. A bandeira de mastro com adriça e gancho lembra mastro oficial, não bandeirão levado por gente. Sem o texto, a virada ainda serviria a um festival. Bumbo, faixa e gente segurando o mastro só viriam de filmagem própria."
+    },
+    "fidelidade_visual": {
+      "natureza": "execucao",
+      "texto": "Nenhum escudo, uniforme, clube ou torcida real nos quadros vistos. A bandeira do Brasil virou pano liso, sem desenho reconhecível. Verde só dentro das telas do produto. Marca só no fechamento, com a paleta certa. Torcida, pessoa, CPF e convite são fictícios e coerentes entre compra, ingresso e leitor. A conversa do grupo não imita aplicativo nem mostra dado de recebedor.",
+      "por_que_nao_e_10": "A ponta solta ao lado do rosto no quadro 541 pode ser lida como cigarro, associação que a peça não quer. A mão erguida mostra três ou quatro pontas de dedo, nem sempre uma mão aberta clara."
+    },
+    "efeitos": {
+      "natureza": "execucao",
+      "texto": "A luz âmbar tem origem visível à direita, os bandeirões cortam os feixes e o impacto abre junto com a bateria. Não há fumaça, sinalizador, estrobo nem luz de balada. O fechamento em que a festa encolhe e vira o quadrado amarelo da marca tem função.",
+      "por_que_nao_e_10": "O recorte aparece justamente na virada: mastro que acaba no ar (526), ponta solta junto ao rosto (541), fio de luz em volta da cabeça inteira, inclusive do lado oposto ao refletor (571 e 606), e faixa marrom reta onde o público encontra o piso (541)."
+    }
+  },
+  "pontos_fortes": [
+    "A mesma porta abre e fecha a história: quem é de diretoria se reconhece no homem do lado de fora.",
+    "A conversa do grupo é a cena mais verdadeira da peça: lista numerada, '+ 1', 'ver Pix', 'Paguei ontem, confere aí'.",
+    "Bandeirões lisos em silhueta: linguagem de torcida sem clube, escudo ou cor de rival.",
+    "Virada sem fumaça, sinalizador, tumulto ou rosto identificável.",
+    "O verde fica preso ao resultado do leitor e aos avisos do produto; a marca segue azul e amarelo."
+  ],
+  "problemas": [
+    {
+      "descricao": "O bandeirão da frente chega sem ninguém segurando: o mastro termina no céu claro, acima das cabeças. Quem carrega bandeirão percebe na hora que a bandeira foi colada.",
+      "gravidade": "media",
+      "criterio": "efeitos",
+      "evidencia": "sf-526: pé do mastro solto em x≈475, y≈875, com o público só a partir de y≈975; também em 17,40 e 17,57 s na folha-virada",
+      "correcao": "Em compor-porta-festa.py, travessia, prolongar o mastro da bandeira m1 por 160 px abaixo do pé, no mesmo ângulo e espessura, antes do recorte do público, para sumir atrás das cabeças (y ≥ 1010) entre os quadros 520 e 545. Alternativa sem desenhar mastro: somar 130*(1-u) à base de m1 e subir a escala inicial em cerca de 15%, conferindo 520, 526, 532, 538 e 541."
+    },
+    {
+      "descricao": "A ponta do mastro aparece ao lado do rosto do homem da frente, na altura da boca, e lembra um cigarro. É a associação errada para uma festa de torcida.",
+      "gravidade": "media",
+      "criterio": "fidelidade_visual",
+      "evidencia": "sf-541: risco escuro em x≈580 a 600, y≈920 a 980; também visível em 18,07 s na folha-virada",
+      "correcao": "Entre os quadros 535 e 547, manter o pé do mastro escondido atrás da cabeça ou do ombro: o prolongamento de 160 px resolve se a haste inteira ficar legível como mastro; se ainda sobrar só a ponta, deslocar m1 cerca de 90 px para a esquerda nesse trecho. Conferir quadro a quadro de 535 a 550."
+    },
+    {
+      "descricao": "Depois do impacto, o céu laranja liso ocupa a metade de cima e a festa parece festival ao pôr do sol, não festa de torcida à noite. O gancho e o horário do ingresso dizem noite.",
+      "gravidade": "media",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-571 e sf-606, faixa y 0 a 450; comparar com sf-0 (noite azul) e sf-325 (19:00)",
+      "correcao": "Manter o clarão do impacto (567 a 580) e, de 580 a 595, baixar as beiras do céu: multiplicar por cerca de 0,55 em y 0 a 300, voltando a 1,0 em y 600, e por cerca de 0,7 em x 0 a 250. O núcleo do refletor em x≈915, y≈612 continua claro. O sf-556 já mostra o tom de noite que falta ao resto."
+    },
+    {
+      "descricao": "Um fio claro contorna a cabeça do homem da frente por inteiro, inclusive do lado esquerdo, longe do refletor. Denuncia o recorte.",
+      "gravidade": "baixa",
+      "criterio": "efeitos",
+      "evidencia": "sf-571 (x≈88, y 650 a 900) e sf-606 (x≈38, y 650 a 900)",
+      "correcao": "Na linha de `beira`, trocar o piso de .35 por .05 (.05+.95*suave(x,150,620)) e recuar a máscara do público em cerca de 2 px no lado esquerdo da cabeça."
+    },
+    {
+      "descricao": "O mastro mostra adriça e gancho de mastro oficial, detalhe de repartição, não de bandeirão de torcida.",
+      "gravidade": "baixa",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-606: gancho em x≈720 a 775, y≈840 a 870, e corda clara ao longo do mastro; sf-628 repete",
+      "correcao": "Na máscara da bandeira FA, apagar o gancho e a corda (abertura de 7 a 9 px fora do pano) e deixar só a haste lisa, de 567 a 630."
+    },
+    {
+      "descricao": "O público acaba numa linha reta sobre uma faixa marrom lisa, e por instantes a porta lembra uma tela.",
+      "gravidade": "baixa",
+      "criterio": "efeitos",
+      "evidencia": "sf-541, y≈1310; folha-virada 17,90 a 18,07 s",
+      "correcao": "De 532 a 548, alargar a transição da soleira de cerca de 60 para 180 px e escurecer o piso logo abaixo em mais 40%, para as silhuetas se fundirem no escuro."
+    }
+  ],
+  "riscos": [
+    "A mão erguida, com dedos juntos, às vezes mostra só três ou quatro pontas (sf-541, sf-556, sf-606). Sinal de mão com número de dedos pode ter leitura de facção em algumas regiões do Brasil. Nos quadros vistos ainda lê como mão aberta; conferir em tela de celular e, na dúvida, desfocar ou tirar a mão.",
+    "O fundo da bandeira é a bandeira do Brasil. Nos quadros vistos não se reconhece; conferir em movimento que o losango e o círculo não reaparecem nas dobras.",
+    "Não escrever no post que as pessoas filmadas são torcedores ou diretores reais.",
+    "Bumbo, faixa, mosaico e gente levando o bandeirão não existem no material disponível. Para a virada ser inconfundivelmente de torcida seria preciso filmagem própria de cerca de 1 hora, com bandeirões lisos, bumbo sem escudo e autorização de imagem.",
+    "Movimento e som foram inferidos dos quadros e da tabela de sincronia; não assisti ao vídeo."
+  ],
+  "argumento_contra_o_meu_veredito": "Os defeitos do mastro duram menos de um segundo, no meio de uma travessia em movimento e com a frase puxando o olho; quase ninguém no celular vai ver. O laranja quente é a recompensa emocional da peça, e escurecer o céu pode esfriar o único momento de festa. Por esse lado, a peça já estaria aprovada. Mantenho a condição porque a virada é a promessa da peça e o público é justamente quem carrega bandeirão.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

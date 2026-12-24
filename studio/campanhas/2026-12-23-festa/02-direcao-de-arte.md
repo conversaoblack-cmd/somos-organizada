@@ -130,3 +130,9 @@ vem. Gente em contraluz é opaca (nem mastro nem céu aparecem por dentro de cab
 bandeirões têm beira lisa, balanço maior e ficam atrás da frase. Na chegada, o público está mais baixo e o piso o alcança: lê como porta, não como
 telão. A conversa do grupo rola nas duas puxadas do polegar e tem cinzas e letra neutros, para não parecer tela nossa. No Pix, a janela se
 fecha no "Pagamento confirmado!" antes de o ingresso subir. Saíram 0,3 s de silêncio antes de "Sua diretoria sai da porta"; a voz não foi acelerada.
+
+**Depois da rodada 9 (24/12):** os bandeirões ficaram inteiros: a filmagem original cortava a barra do pano e o pé do mastro; agora o pano fecha em curva e a
+haste é lisa e nasce no meio do público. Na porta, a festa está mais longe (nenhuma cabeça de lá é maior que a do homem) e a câmera dá um passo para
+cima dele em "Fica na porta". Na virada, a câmera pula com a bateria depois do impacto, o céu escurece nas bordas e a luz fica junto do refletor; quem está
+na frente é silhueta inteira. O convite sobe antes do toque e, enviado, mostra só o título e o aviso reais. A festa fecha primeiro na largura, passa por
+laranja e só então vira o amarelo da marca, sem tom esverdeado.
