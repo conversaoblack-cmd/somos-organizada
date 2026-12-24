@@ -26,6 +26,20 @@ Fonte: prompt do estúdio (seção 2.3). Caminhos relativos à raiz do repositó
 | Domínio próprio da torcida | — | só via comercial | **Não** | `admin/Dominio.tsx` |
 | Notificações no celular, painel da plataforma, depuração | interno | produção | **Não** (é da equipe) | `functions/src/api/alertas.ts` |
 
+## Duas ofertas da Somos Organizada (decisão do dono, 24/12/2026)
+
+> "O nosso plano mais simples é o que a gente já entrega, é o que está acessível hoje, mas a gente consegue, no mesmo lugar, gerar a loja virtual […] a homepage da
+> própria torcida […] E a gente gera PDV para frente de caixa. É a mesma empresa."
+
+| Oferta | O que é | Como chamar na peça | Ação |
+|---|---|---|---|
+| **Plano de entrada** | tudo o que está na tabela acima; a torcida se cadastra sozinha | "cadastre sua torcida" | link da bio, `/cadastro` |
+| **Projeto completo** | página própria, sócios, eventos, loja virtual, PDV das lojas e painel, montado pela equipe | "a Somos Organizada fez" / "a gente monta" | falar com a equipe (WhatsApp do site) |
+
+- Loja virtual e PDV **são** oferta da Somos Organizada, mas **não vêm no cadastro pelo site** (conferido no código em 24/12/2026). A peça nunca deixa entender que
+  quem se cadastra já recebe os dois. Peça de plano de entrada continua sem citar loja nem PDV.
+- Caso real: "feito pela Somos Organizada". Nome, símbolo e telas de torcida real só com autorização por escrito, e só como "funcionando" o que estiver em uso.
+
 ## Taxa de 10%: como falar (decisão do dono, 15/10/2026)
 
 - **Intenção do dono:** a taxa é o dinheiro que forma o **caixa da torcida**; com o caixa, o ingresso precisa cobrir só a

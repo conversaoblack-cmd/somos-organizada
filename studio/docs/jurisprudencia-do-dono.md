@@ -33,6 +33,7 @@ qualquer outra coisa, com data e fala. Quando uma regra daqui diverge de uma ski
 | C2 | **A torcida ganha com a operação: aproximadamente 8 a 10% de cada transação.** | "além da organizada ter lucro a partir dessa operação, ganhando aproximadamente 8 a 10% de cada transação" (20/12/2026) | **Frase final pendente de confirmação do dono** (a regra antiga proibia "lucro"); conferir com `conhecimento/verdade-do-produto.md` e `functions/src/dominio/split.ts` (na venda da sede principal as tarifas saem do total; na de subsede a taxa vai inteira). |
 | C3 | O roteiro e o conteúdo da apresentação agradaram; o problema foi a forma. | "o conteúdo em si, o roteiro, me agrada" (16/10/2026) | Reaproveitar frases aprovadas quando o tópico bater. |
 | C4 | Sem preço de plano da plataforma; sem verde como cor da marca; sem clube ou torcida reais; nunca dizer que a portaria valida sem internet. | decisões de 15/10/2026 | `conhecimento/verdade-do-produto.md`. |
+| C5 | **Loja virtual, PDV e projeto completo são da Somos Organizada**, a mesma empresa do plano de entrada. No caso real, quem assina é a Somos Organizada. | "tem que dizer que foi feita pela Somos Organizada […] É a mesma empresa" (24/12/2026) | Nada de "mesma equipe"; a peça não promete loja nem PDV a quem só se cadastra pelo site (`conhecimento/verdade-do-produto.md`). |
 
 ## Qualidade
 
