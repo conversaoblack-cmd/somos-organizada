@@ -1,0 +1,92 @@
+{
+  "avaliador": "torcida-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Corrigir a chegada à porta (quadros 520 a 535, as cabeças gigantes leem como telão) e limpar o véu e o fio de recorte da festa aberta (567 a 622). Sem isso, direção de arte e efeitos não chegam a 9.",
+  "evidencias_usadas": [
+    "pacote.md", "sincronia.md", "qc.json",
+    "folha-peca.jpg", "folha-gancho.jpg", "folha-sistema.jpg", "folha-trocas.jpg", "folha-trocas-2.jpg", "folha-portaria.jpg", "folha-virada.jpg", "folha-fechamento.jpg",
+    "sf-0.jpg", "sf-45.jpg", "sf-105.jpg", "sf-130.jpg", "sf-200.jpg", "sf-285.jpg", "sf-325.jpg", "sf-370.jpg", "sf-435.jpg", "sf-465.jpg", "sf-485.jpg", "sf-526.jpg", "sf-541.jpg", "sf-556.jpg", "sf-571.jpg", "sf-606.jpg", "sf-628.jpg", "sf-681.jpg", "sf-781.jpg",
+    "studio/auditoria/rubrica-visual.md", "studio/auditoria/rubrica.md", "studio/auditoria/criterios-visual.json",
+    "02-direcao-de-arte.md", "03-copy.md", "studio/docs/jurisprudencia-do-dono.md", "studio/marca/marca.md", "studio/.claude/skills/somos-direcao-reels/SKILL.md", "studio/public/festa/LICENCAS.md",
+    "studio/scripts/compor-porta-festa.py (para dar valor às correções)"
+  ],
+  "notas": {"direcao_de_arte": 8.6, "fidelidade_visual": 9.1, "efeitos": 8.3},
+  "justificativa": {
+    "direcao_de_arte": {
+      "natureza": "execucao",
+      "texto": "A ideia é própria e é da torcida: a diretoria do lado de fora da própria festa, a mesma porta que volta na virada, a festa que vira o quadrado da marca. A diretoria é protagonista, nunca problema. Os bandeirões lisos levam o quadro para a arquibancada sem citar clube. Cobrindo o logo, a porta, a lista do grupo e o bandeirão seguram a peça; não é vídeo genérico com interface por cima.",
+      "por_que_nao_e_10": "No quadro 526 as cabeças do outro lado do vão são cerca de duas vezes a do homem que estava na mesma porta no gancho e são cortadas retas na soleira: lê como telão. E o arco de refletores bem recortado no gancho diz 'show', não festa de torcida."
+    },
+    "fidelidade_visual": {
+      "natureza": "execucao",
+      "texto": "Sem verde de marca (o verde fica nas telas do produto), sem clube, escudo, uniforme ou torcida real, sem sinalizador, briga ou provocação. Lista com 'Dudu + 1', 'ver Pix' e 'Meu nome tá na lista?' é o grupo como ele é. A história do ingresso fecha: Camila, JDL8-QTCB, liberado e depois já utilizado, 19:19, festa às 19:00. Nenhum dado de recebedor aparece. O nome fictício só aparece onde o ingresso real o traz.",
+      "por_que_nao_e_10": "A festa tem cara de show (treliça de refletores) e quem 'curte' não se liga ao homem do gancho; o convite enviado mostra duas confirmações do mesmo fato."
+    },
+    "efeitos": {
+      "natureza": "execucao",
+      "texto": "A luz tem função: âmbar só do lado da festa, escuro na porta, abre no impacto (567). O desfoque do ingresso chegando no leitor e o toque nos botões são discretos. O fecho passa por laranja e chega ao amarelo sem esverdear.",
+      "por_que_nao_e_10": "Na festa aberta, que é o clímax, há um véu claro com borda horizontal sobre o pano, um fio claro em volta da cabeça da frente do lado oposto à luz e pontas de dedos que se dissolvem. Denuncia a composição."
+    }
+  },
+  "pontos_fortes": [
+    "A porta abre e fecha a história: a perda e a recompensa estão no mesmo lugar.",
+    "A diretoria é tratada com respeito: homem parado, sozinho, trabalhando enquanto a festa acontece. Sem capuz, sem tumulto, sem rosto.",
+    "Bandeirão liso em contraluz: signo de arquibancada sem clube e sem cor de rival.",
+    "A conversa do grupo é verossímil e tem a língua certa, sem caricatura.",
+    "A mão da virada está aberta em todos os quadros vistos; nenhum gesto ofensivo."
+  ],
+  "problemas": [
+    {
+      "descricao": "Na volta à porta, duas cabeças enormes ocupam o vão e terminam numa linha reta na soleira. A do centro tem cerca de 175 px de largura; a do homem do gancho, na mesma porta, tem cerca de 95 px. Quem está mais longe aparece maior: lê como telão ou cinema, e enfraquece 'sai da porta'.",
+      "gravidade": "media",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-526 (cabeça em x 485-660, y 838-1050) contra sf-0 (cabeça em x 490-583); folha-virada 17.400 a 17.733",
+      "correcao": "compor-porta-festa.py, travessia: começar o público menor, zs de .98*(1.85/.98)**suave(t,.05,1.) para .52*(1.85/.52)**suave(t,.05,1.), para a cabeça do centro ficar em até 95 px no quadro 520 e chegar ao mesmo tamanho de hoje no 567. Conferir que a faixa espelhada à esquerda continue só vulto e que nada à direita de XMAX entre no quadro."
+    },
+    {
+      "descricao": "Véu claro sobre os bandeirões na festa aberta: o canto do pano da frente perde a cor e o de trás fica lavado em cima, com uma borda horizontal perto de y 740. Parece mancha de composição, não luz atravessando pano.",
+      "gravidade": "media",
+      "criterio": "efeitos",
+      "evidencia": "sf-571 (x 500-900, y 640-750); folha-virada 18.900 a 19.733",
+      "correcao": "Quadros 567 a 622: fazer o pano cortar a luz. Em compor-porta-festa.py, trocar (1-.68*m1) dos feixes por (1-.92*m1)*(1-.60*m2) e, no foco, (1-m2*.86) por (1-m2*.97); baixar o halo largo de .55*exp(-_d/190) para .35*exp(-_d/150). Conferir no 571 que a beira do pano de trás se lê inteira, sem linha horizontal."
+    },
+    {
+      "descricao": "Fio claro contínuo em volta da cabeça e da nuca do homem da frente, também do lado esquerdo, embora o refletor esteja à direita. Lê como borda de recorte. As pontas dos dedos da mão erguida se dissolvem no brilho.",
+      "gravidade": "baixa",
+      "criterio": "efeitos",
+      "evidencia": "sf-571 (x 85-100, y 680-950; dedos em x 840-925, y 710-760); sf-606 (x 35-50, y 620-960)",
+      "correcao": "Escurecer a beira do recorte onde a luz não bate: multiplicar 'gente' por 1-.75*suave(k,.05,.5) para x < 300, voltando a 1 até x 420. Na mão (x 800-960, y 680-900), limitar k a no máximo .15 dentro dos dedos, para a silhueta ficar opaca até a ponta."
+    },
+    {
+      "descricao": "O arco de refletores é o desenho mais reconhecível atrás do homem no gancho e diz 'show'. Festa de torcida é bandeirão e gente; o palco deveria ser só luz.",
+      "gravidade": "baixa",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-0 e sf-45 (x 450-780, y 655-830); sf-105 (x 450-830, y 610-830); volta em sf-526 (x 470-800, y 725-850)",
+      "correcao": "Quadros 0 a 118 e 520 a 545: desfocar só essa caixa do fundo com raio 24 px (borda suave de 40 px) antes de compor as bandeiras. Se sobrar vazio, levar o segundo bandeirão, já existente (FB), de escala .29 para .38, mais alto e inteiro acima do público."
+    },
+    {
+      "descricao": "Atrás do pescoço do homem aparece uma cabeça desfocada que sobra dos dois lados e parece gola de pelo.",
+      "gravidade": "baixa",
+      "criterio": "efeitos",
+      "evidencia": "sf-45 (x 475-600, y 845-890); sf-105 (x 468-605, y 855-890)",
+      "correcao": "Quadros 30 a 118: cobrir essa cabeça do fundo com a luz do palco (elipse de 160x90 px centrada em x 538, y 870, borda suave de 30 px) ou deslocar o show 90 px para a esquerda, sem mexer nas bandeiras."
+    },
+    {
+      "descricao": "'Convite enviado' e 'Usuário convidado.' dizem a mesma coisa em duas faixas, com dois 'x'. 'Usuário' é palavra de sistema, não de torcida; é texto real do produto, então não se reescreve.",
+      "gravidade": "cosmetica",
+      "criterio": "fidelidade_visual",
+      "evidencia": "sf-370; folha-trocas 12.400 a 13.067",
+      "correcao": "Quadros 370 a 390: apagar o aviso verde em 6 quadros e deixar só 'Convite enviado' até o leitor entrar, com a janela mais alta."
+    }
+  ],
+  "riscos": [
+    "Fumaça âmbar, silhuetas e bandeira podem lembrar sinalizador ou protesto a quem vê rápido. Não há chama, tocha nem fonte de fumaça no quadro, por isso não é veto; não aumentar a névoa nem levar a luz para o vermelho.",
+    "O pano vem de uma bandeira do Brasil. Nos quadros vistos o desenho não aparece; conferir no render final, quadro a quadro de 556 a 622, que losango e círculo continuam invisíveis.",
+    "O post não pode insinuar que as pessoas filmadas são torcedores ou diretores reais; o aviso de dados fictícios precisa ir no texto.",
+    "A voz e a bateria não foram ouvidas; só li os tempos em sincronia.md. Movimento entre quadros é inferido.",
+    "Bateria e sede de verdade fariam a festa ser inconfundível, mas não existem em banco livre e não virão do dono. O que se pede aqui é alcançável com o material atual."
+  ],
+  "contra_o_meu_veredito": "A cena do telão dura cerca de meio segundo e o véu está atrás da frase, num celular, com a bateria abrindo: a diretoria sente 'saí da porta e entrei na festa' e não audita recorte. Por essa leitura, direção de arte e efeitos já estariam em 9. Mantenho porque é o clímax da peça e o defeito aparece justamente no quadro que deveria pagar a promessa.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

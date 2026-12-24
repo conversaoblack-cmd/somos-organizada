@@ -1,0 +1,115 @@
+{
+  "avaliador": "estrategia-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Corrigir os dois problemas médios (recompensa escurece logo depois do impacto, 19,2-20,7 s; quadro quase vazio do 'Convite enviado', 12,3-13,1 s) e conferir só esses trechos. Não é preciso refazer mais nada.",
+  "evidencias_usadas": [
+    "pacote.md",
+    "studio/auditoria/criterios-visual.json",
+    "studio/auditoria/rubrica.md",
+    "studio/auditoria/rubrica-visual.md",
+    "01-briefing.md",
+    "02-direcao-de-arte.md",
+    "03-copy.md",
+    "studio/docs/jurisprudencia-do-dono.md",
+    "studio/marca/marca.md",
+    "studio/.claude/skills/somos-direcao-reels/SKILL.md",
+    "evidencias/folha-peca.jpg",
+    "evidencias/folha-gancho.jpg",
+    "evidencias/folha-sistema.jpg",
+    "evidencias/folha-trocas.jpg",
+    "evidencias/folha-trocas-2.jpg",
+    "evidencias/folha-portaria.jpg",
+    "evidencias/folha-virada.jpg",
+    "evidencias/folha-fechamento.jpg",
+    "evidencias/sf-0.jpg",
+    "evidencias/sf-105.jpg",
+    "evidencias/sf-130.jpg",
+    "evidencias/sf-255.jpg",
+    "evidencias/sf-285.jpg",
+    "evidencias/sf-325.jpg",
+    "evidencias/sf-350.jpg",
+    "evidencias/sf-370.jpg",
+    "evidencias/sf-412.jpg",
+    "evidencias/sf-435.jpg",
+    "evidencias/sf-485.jpg",
+    "evidencias/sf-526.jpg",
+    "evidencias/sf-541.jpg",
+    "evidencias/sf-556.jpg",
+    "evidencias/sf-571.jpg",
+    "evidencias/sf-606.jpg",
+    "evidencias/sf-628.jpg",
+    "evidencias/sf-681.jpg",
+    "studio/src/composicoes/festa/Festa.tsx (para dar valor às correções)",
+    "studio/scripts/compor-porta-festa.py (para dar valor às correções)"
+  ],
+  "notas": {
+    "direcao_de_arte": 8.8,
+    "composicao": 8.7
+  },
+  "justificativa": {
+    "direcao_de_arte": {
+      "natureza": "execucao",
+      "texto": "Há uma imagem-conceito própria e ela conta a venda sozinha: a diretoria parada do lado de fora, a festa acesa do outro lado da porta, a mesma porta atravessada no fim e a festa que se fecha no quadrado amarelo da marca. A lista do grupo com 'ver Pix' fala com quem organiza a festa, não com o torcedor comum. Com bandeirões, porta e conversa do grupo, não serviria a um aplicativo de ingresso qualquer, então o teto de 8 não se aplica.",
+      "por_que_nao_e_10": "A recompensa, que é o que a peça vende, abre clara por instantes (quadro 571) e já está mais escura e marrom no quadro 606, com a metade de baixo quase preta. No bloco do sistema (10,4 s, 37% da peça) o fundo não se lê como a porta: é um degradê marrom, e a ideia própria some até a virada."
+    },
+    "composicao": {
+      "natureza": "execucao",
+      "texto": "Um herói por quadro em quase toda a peça, frase sempre no mesmo lugar, tela do produto com cerca de 960 px de largura, ação e palavra que prova dentro da zona segura e fechamento com hierarquia limpa: marca, frase, botão (y 1080-1209).",
+      "por_que_nao_e_10": "No 'Convite enviado' o herói vira duas tiras finas (y 490-802) com mais da metade do quadro vazia por cerca de 0,8 s. No quadro 541 a cabeça da frente cobre o bandeirão e no 606 a ponta do mastro quase encosta na frase."
+    }
+  },
+  "pontos_fortes": [
+    "Quadro 0 já é o gancho: homem em contraluz, festa atrás e a frase inteira legível sem som.",
+    "A conversa do grupo (lista numerada, 'ver Pix', 'Meu nome tá na lista?', comprovante.pdf) é a dor exata da diretoria e filtra o público que decide.",
+    "A virada usa a mesma porta do gancho, sem corte: a promessa 'sai da porta' é vista, não só dita.",
+    "LIBERADO e JÁ UTILIZADO se leem em menos de 1 s e são os quadros de prova mais fortes.",
+    "Fechamento com um passo só: 'Link na bio' fica de cerca de 22,2 s até o fim, acima da faixa coberta pelo Reels."
+  ],
+  "problemas": [
+    {
+      "descricao": "A recompensa perde luz logo depois do impacto. No quadro 571 a festa está acesa; no 606, quando a frase 'curte a festa' já está completa, o céu está mais escuro e marrom e a metade de baixo é quase preta. É o momento que deveria dar mais vontade de estar lá dentro.",
+      "gravidade": "media",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-571 comparado com sf-606; folha-virada 18,900 a 20,733",
+      "correcao": "Em compor-porta-festa.py (travessia), baixar o escurecimento do céu de .42 para .20 em `noite` (linha 287) e o da base de .6 para .40 em `sh=teto(sh)*(1-.6*w*BASE)` (linha 301). Alvo: brilho do céu no quadro 606 a no máximo 10% do quadro 571. Reconferir o contraste da frase nos quadros 571, 590 e 606."
+    },
+    {
+      "descricao": "Depois do toque, a janela encolhe para uma tira de cerca de 130 px com um aviso de 165 px embaixo. As duas dizem quase a mesma coisa, cada uma com seu X, e o resto do quadro fica vazio: cartão pequeno boiando, item da lista 'nunca entregar'.",
+      "gravidade": "media",
+      "criterio": "composicao",
+      "evidencia": "sf-370; folha-trocas 12,400 a 13,067",
+      "correcao": "Em Festa.tsx, trocar `- 728 * convidado` por `- 540 * convidado` (a janela fica com cerca de 317 px e mostra o cartão real com respiro) e adiantar T.leitor de 13.02 para 12.80, para o leitor entrar em 'pra ler' e o quadro parado cair para cerca de 0,5 s. Conferir em still que o conteúdo revelado do print não corta linha."
+    },
+    {
+      "descricao": "A luz muda de degrau numa linha horizontal logo abaixo da frase, e uma faixa mais clara atravessa o bandeirão da frente. Parece emenda de camada, não névoa.",
+      "gravidade": "baixa",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-556 (y ~570) e sf-571 (y ~570 e faixa no pano entre y ~640 e 740)",
+      "correcao": "Causa provável: SombraDaFrase segura 95% da força até 29% da altura (y 557) e cai a zero em 38% (y 730). Na virada, usar queda longa: 100% em 0%, 80% em 18%, 35% em 34%, 0 em 50%. Se a faixa no pano continuar, trocar `(1-.68*m1)` por `(1-.9*m1)` no raio (linha 288 do script)."
+    },
+    {
+      "descricao": "O bandeirão, principal sinal de torcida, fica atrás da cabeça da frente no meio da travessia e, no fim, a ponta do mastro fica a cerca de 16 px da última linha da frase.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-541 (cabeça em x 370-590 sobre o pano); sf-606 (ponta do mastro em y ~542, frase até y ~526)",
+      "correcao": "No `poe(FA...)` da linha 274, somar +90 px em x só no meio da travessia (330*u*(1-u) para 690*u*(1-u)) e baixar a base de +42*u para +72*u, deixando ao menos 40 px entre mastro e frase."
+    },
+    {
+      "descricao": "Durante os 10,4 s de sistema o fundo é um degradê marrom em que a porta não se reconhece. O fundo quieto está certo (H2), mas a ideia da peça fica fora de cena.",
+      "gravidade": "baixa",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-255, sf-285, sf-325, sf-485",
+      "correcao": "Regerar fundo-telas.jpg com desfoque cerca de 40% menor, mantendo brightness 0.4 e sem gente nem bandeira nítida, para que a verga e um batente se leiam como linhas macias nas bordas. Se competir com a tela em still, manter como está."
+    }
+  ],
+  "riscos": [
+    "Custo de oportunidade: é a 10ª rodada visual e as festas de pré-temporada estão chegando. Depois destas correções, uma nova rodada completa tende a render menos do que publicar e medir.",
+    "A peça empurra até o link da bio. O funil ainda trava fora dela, no vídeo de verificação e na conferência da conta na Pagar.me (algumas horas a alguns dias); o texto do post já avisa e precisa ir junto.",
+    "O filme é escuro: em celular com brilho baixo, a travessia (17,4-18,6 s) pode virar mancha. Conferir num aparelho real antes de publicar.",
+    "Usar só em Reels orgânico. Verba paga depende do aval de todas as cadeiras e da aprovação explícita do dono."
+  ],
+  "metrica_que_confirma": "Retenção nos 3 s ≥ 60% confirma a imagem do gancho; retenção entre 12 e 13 s sem queda acima da curva derruba o problema do convite; retenção de 17 a 21 s mostra se a virada segura; toques na bio ≥ 1% do alcance e cadastros de torcida em 7 dias dizem se a imagem trouxe diretoria.",
+  "argumento_contra_o_proprio_veredito": "Os dois problemas médios somam menos de 3 s de uma peça de 27,9 s, e nenhum impede entender a promessa nem chegar ao link da bio. Pela receita, publicar hoje e aprender com a retenção pode valer mais do que ganhar três décimos na mesa.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

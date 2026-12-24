@@ -1,0 +1,119 @@
+{
+  "avaliador": "roteirista",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Resolver o trecho do convite (11,0 a 13,0 s): o título 'Convidar porteiro' precisa estar na tela quando o dedo toca em Enviar, e o estado 'Convite enviado' precisa ocupar o quadro como herói.",
+  "evidencias_usadas": [
+    "pacote.md",
+    "sincronia.md",
+    "qc.json",
+    "evidencias/sf-0, 45, 105, 130, 200, 225, 255, 285, 325, 350, 370, 393, 412, 435, 465, 485, 526, 541, 556, 571, 606, 628, 641, 681, 781 (.jpg)",
+    "evidencias/folha-peca.jpg",
+    "evidencias/folha-gancho.jpg",
+    "evidencias/folha-sistema.jpg",
+    "evidencias/folha-trocas.jpg",
+    "evidencias/folha-trocas-2.jpg",
+    "evidencias/folha-portaria.jpg",
+    "evidencias/folha-virada.jpg",
+    "evidencias/folha-fechamento.jpg",
+    "evidencias/onda.png",
+    "studio/auditoria/rubrica-visual.md",
+    "studio/auditoria/rubrica.md",
+    "studio/auditoria/criterios-visual.json",
+    "02-direcao-de-arte.md",
+    "03-copy.md",
+    "studio/docs/jurisprudencia-do-dono.md",
+    "studio/marca/marca.md",
+    "studio/.claude/skills/somos-direcao-reels/SKILL.md",
+    "studio/src/composicoes/festa/Festa.tsx (linhas 44 a 353, só para dar valores exatos nas correções)"
+  ],
+  "notas": {
+    "composicao": 8.7,
+    "tipografia": 9.1,
+    "ritmo": 8.8,
+    "animacao": 9.0
+  },
+  "justificativa": {
+    "composicao": {
+      "natureza": "execucao",
+      "texto": "Um herói claro em quase todo quadro: o homem no vão, a mão na lista, a janela do sistema, o veredito verde ou laranja, a bandeira. A frase fica sempre em y 290 e nunca cobre o que se lê. O gancho se entende no quadro 0, e a virada repete o enquadramento da porta sem ninguém preso nela.",
+      "por_que_nao_e_10": "Em 'Convite enviado' (12,3 a 13,0 s) o herói vira duas tiras finas (y 490 a 800) coladas na frase, com mais da metade do quadro vazia embaixo. É o único momento em que o produto fica pequeno. Detalhes menores: a ponta do mastro fica a cerca de 15 px da última linha (sf-606)."
+    },
+    "tipografia": {
+      "natureza": "execucao",
+      "texto": "Archivo pesado, corpo 78 na peça e 92 no fecho, posição constante, um destaque amarelo por frase, palavra acesa 1 quadro antes da voz. A frase inteira a meia luz funciona no mudo desde o corte. As palavras à espera continuam legíveis sobre o azul e o marrom.",
+      "por_que_nao_e_10": "Na festa aberta (sf-571, sf-606), o amarelo de 'sai da porta' sobre o céu laranja é o contraste mais baixo da peça, justamente na frase do payoff; quem segura a leitura é a sombra. E 'Você escala alguém' passa 0,7 s toda apagada antes da primeira palavra."
+    },
+    "ritmo": {
+      "natureza": "hipotese",
+      "texto": "Cortes casados com a fala, uma recompensa a cada 1 a 3 s, respiro antes da virada, LIBERADO com 1,0 s e JÁ UTILIZADO com 1,5 s. A festa respira 1,9 s depois do impacto e o fecho dura 6,7 s (24% da peça), com 1,3 s depois da última palavra.",
+      "por_que_nao_e_10": "Entre 11,0 e 14,0 s passam cinco estados (folha sobe, rola, toque, enviado, leitor, LIBERADO logo em seguida). O título 'Convidar porteiro' fica legível cerca de 0,4 s, antes de a voz começar, e já saiu quando ela diz 'Você escala'.",
+      "metrica_que_confirma": "Curva de retenção do post publicado entre 11 e 14 s (queda mais forte que a média do trecho 7 a 17 s derruba a nota) e retenção média; para o gancho, retenção nos 3 s."
+    },
+    "animacao": {
+      "natureza": "execucao",
+      "texto": "O movimento conta a história: a conversa rola com o polegar, o toque muda o estado real do botão, o aviso sobe, a janela se fecha na confirmação, o QR entra torto e assenta, o tracejado aparece antes do veredito, a recusa balança e a festa se fecha no quadrado da marca. Movimento inferido entre quadros.",
+      "por_que_nao_e_10": "O convite rola e corta o próprio título 0,2 s antes do toque. Na passagem para a marca, a festa vira um painel laranja chapado em 2 a 3 quadros (sf-628), sem resto da imagem. Do botão entrar (22,1 s) até o fim só as palavras acendem."
+    }
+  },
+  "pontos_fortes": [
+    "Quadro 0 já é o gancho completo: homem de fora, festa acesa do outro lado e 'sempre perde' em amarelo, legível sem som.",
+    "A lista do grupo com 'pago' e 'ver Pix' e os anexos comprovante.pdf mostram a dor sem explicar e são reconhecíveis para quem é da diretoria.",
+    "Cada palavra da frase 'vende, confere o Pix e libera o ingresso' tem o estado real correspondente na tela no mesmo instante.",
+    "LIBERADO cai em 'porta' e JÁ UTILIZADO cai em 'uma vez': voz, texto e tela dizem o mesmo.",
+    "Virada em tomada única, da mesma porta do gancho para dentro da festa: o payoff paga exatamente o que o gancho abriu.",
+    "A luz da festa vira o quadrado amarelo do logo: assinatura própria, difícil de trocar por outra marca."
+  ],
+  "problemas": [
+    {
+      "descricao": "'Convite enviado' é o quadro mais fraco da peça: uma tira de 130 px e o aviso verde, mais largo que ela, dizendo quase a mesma coisa, colados na frase e com mais da metade do quadro vazia. O produto deixa de ser herói por cerca de 0,8 s.",
+      "gravidade": "media",
+      "criterio": "composicao",
+      "evidencia": "sf-370, sf-393; folha-trocas 12,40 a 13,07 s",
+      "correcao": "Festa.tsx, estado 'convidado': envolver a Tela 'convite-enviado.png' numa escala de 1,35 com origem '0 0' (título passa de ~52 para ~70 px; o X pode sair do recorte) e deixar a janela com ~210 px de altura em vez de ~130 (somar 80 ao h final). Descer o aviso para h + 28 e trocar a escala dele de 1.07 para 1.0, para não ficar mais largo que a janela. Conferir que o parágrafo 'já tem acesso ao painel' continua fora do recorte."
+    },
+    {
+      "descricao": "O título 'Convidar porteiro' é cortado pela rolagem antes do toque. Quando a voz diz 'Você escala', a tela é um formulário sem título, que começa num parágrafo solto; no mudo, perde-se quem está sendo convidado.",
+      "gravidade": "media",
+      "criterio": "ritmo",
+      "evidencia": "sf-350 (título fatiado ao meio); folha-trocas 11,73 a 12,13 s (sem título)",
+      "correcao": "Festa.tsx: reduzir a rolagem do convite de 132 para 50 (linhas 217, 218 e 219) e, em h, trocar '- 118 * rola' por '- 45 * rola' e '- 728 * convidado' por '- 801 * convidado', para o estado final não mudar. O título fica inteiro até o envio e o botão para perto de y 1335, acima da faixa sempre coberta do Reels (y 1536)."
+    },
+    {
+      "descricao": "A frase 'Você escala alguém pra ler o QR na porta.' entra em 11,12 s e fica toda apagada até 11,82 s: por 0,7 s não há nenhuma palavra acesa, enquanto a folha do convite sobe e disputa o olho.",
+      "gravidade": "baixa",
+      "criterio": "tipografia",
+      "evidencia": "folha-trocas 11,20 a 11,73 s; sf-350; sincronia.md ('Você' em 11,85 s)",
+      "correcao": "Passar repouso={0.7} nessa Frase (o mesmo valor já usado na virada), sem mexer no tempo da voz."
+    },
+    {
+      "descricao": "O amarelo de 'sai da porta' sobre o céu laranja aberto é o contraste mais baixo da peça, na frase que paga o gancho.",
+      "gravidade": "baixa",
+      "criterio": "tipografia",
+      "evidencia": "sf-571, sf-606; folha-virada 18,90 a 20,73 s",
+      "correcao": "SombraDaVirada: subir o valor final de forca de 0.36 para 0.50 (e o mesmo 0.36 em PortaViraMarca, para não haver salto em 20,77 s), mantendo fim={38}, para escurecer só atrás da frase e não a bandeira nem o horizonte."
+    },
+    {
+      "descricao": "A ponta do mastro encosta na última linha da frase durante a festa.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-606 (ponta em y ~543, base do texto em y ~527)",
+      "correcao": "Em compor-porta-festa.py, descer o bandeirão da frente cerca de 30 px entre os quadros 590 e 622, para a ponta não passar de y 575."
+    },
+    {
+      "descricao": "Na passagem para a marca, a imagem da festa some sob um retângulo laranja chapado de ~490 × 1200 px: por 2 a 3 quadros parece um painel de cor, e não a luz da porta.",
+      "gravidade": "baixa",
+      "criterio": "animacao",
+      "evidencia": "sf-628; folha-trocas-2 20,90 a 20,97 s",
+      "correcao": "PortaViraMarca: atrasar a camada #FFB020 de [0.08, 0.36] para [0.15, 0.6] e a amarela de [0.5, 0.8] para [0.6, 0.85], para a silhueta da bandeira ainda se ler enquanto o retângulo encolhe. Conferir quadro a quadro que o escuro não volta a puxar para oliva."
+    }
+  ],
+  "riscos": [
+    "O fecho tem 5,8 s em que só as palavras acendem (22,1 a 27,9 s). Casa com a voz e com a copy aprovada, mas é onde quem já entendeu sai do vídeo.",
+    "O aviso 'Código Pix copiado. Cole no app do seu banco.' quebra com 'banco.' sozinho na segunda linha: é o texto real do produto, não se corrige no vídeo.",
+    "A segunda leitura acontece cerca de 1 s depois da primeira, e a tela real diz 'há 1 minuto'. É elipse aceitável, mas um espectador atento pode notar.",
+    "Fluidez, som e sensação de velocidade foram inferidos por quadros parados, sincronia.md e forma de onda; não assisti ao vídeo."
+  ],
+  "contra_o_meu_veredito": "Os dois problemas médios somam menos de 1,5 s numa peça de 27,9 s, num estado de passagem, e a frase grande diz 'Você escala alguém' o tempo todo. Quem assiste no celular pode nem notar o título cortado, e a mesa estaria segurando por detalhe uma peça que já conta a história inteira no mudo. Na direção oposta: do Pix ao convite, a peça é uma sequência de cartões escuros sobre um marrom desfocado, a parte com menos linguagem própria, e uma cadeira mais dura daria menos em composição.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

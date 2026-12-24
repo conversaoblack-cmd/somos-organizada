@@ -1,0 +1,96 @@
+{
+  "avaliador": "produto-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "evidencias_usadas": [
+    "auditoria-visual/rodada-10/pacote.md",
+    "auditoria-visual/rodada-10/sincronia.md",
+    "auditoria-visual/rodada-10/qc.json",
+    "evidencias/folha-peca.jpg",
+    "evidencias/folha-gancho.jpg",
+    "evidencias/folha-sistema.jpg",
+    "evidencias/folha-trocas.jpg",
+    "evidencias/folha-trocas-2.jpg",
+    "evidencias/folha-portaria.jpg",
+    "evidencias/folha-virada.jpg",
+    "evidencias/folha-fechamento.jpg",
+    "evidencias/sf-0, 105, 130, 200, 225, 255, 285, 325, 350, 370, 393, 412, 435, 465, 485, 526, 556, 571, 606, 628, 641, 781 (.jpg)",
+    "studio/auditoria/rubrica-visual.md, rubrica.md, criterios-visual.json",
+    "studio/campanhas/2026-12-23-festa/02-direcao-de-arte.md e 03-copy.md",
+    "studio/docs/jurisprudencia-do-dono.md",
+    "studio/conhecimento/verdade-do-produto.md",
+    "studio/marca/marca.md",
+    "studio/.claude/skills/somos-direcao-reels/SKILL.md",
+    "studio/src/composicoes/festa/Festa.tsx",
+    "studio/public/festa/LICENCAS.md e telas/festa-origem.json",
+    "studio/public/festa/telas: pix-copiado, pix-confirmado, convite, convite-enviado, leitor-1, liberado, ja-utilizado (.png)",
+    "web/src/modulos/admin/ConviteUsuario.tsx, web/src/ui/sobreposicao.tsx (Modal), web/src/modulos/portaria/Portaria.tsx (trecho do resultado); busca em Leitor.tsx e PortariaEquipe.tsx"
+  ],
+  "notas": {
+    "mockups": 8.8,
+    "animacao": 8.7,
+    "fidelidade_visual": 9.0
+  },
+  "justificativa": {
+    "mockups": {
+      "natureza": "execucao",
+      "texto": "Pix, Pagamento confirmado, ingresso, leitor, LIBERADO e JÁ UTILIZADO são prints reais, grandes (cerca de 950 a 980 px de largura) e nítidos; o texto que prova passa folgado de 40 px. O leitor com o ingresso em outro celular é crível, e a conversa na mão não se confunde com tela nossa. O ponto abaixo do nível é 'Convite enviado' (12,4 a 13,0 s): duas tiras que somam cerca de 310 px de altura, com o resto do quadro vazio.",
+      "por_que_nao_e_10": "No trecho da portaria o produto encolhe para duas tiras (sf-370), o título fica a cerca de 25 px da borda de baixo contra 60 px em cima, e o aviso verde é mais largo que a janela. É um problema médio, por isso não chega a 9."
+    },
+    "animacao": {
+      "natureza": "execucao",
+      "texto": "As ações são as do produto e na ordem certa: toque em Copiar código Pix, aviso, confirmação que chega sozinha, rolagem até o ingresso, toque em Enviar convite com o carregando real, QR que assenta na mira, contorno de leitura, resultado. O cronômetro do Pix anda (29:57 a 29:55). LIBERADO cai em 'porta' e JÁ UTILIZADO em 'uma vez'. Movimento entre quadros inferido pelas folhas.",
+      "por_que_nao_e_10": "O convite passa depressa demais para quem não entende de tecnologia: 'Convidar porteiro' fica inteiro só cerca de 0,3 s (11,33 a 11,63 s) e já saiu quando a voz diz 'Você escala'. É a única tela que mostra a diretoria agindo. Problema médio."
+    },
+    "fidelidade_visual": {
+      "natureza": "execucao",
+      "texto": "Textos, cores e estados conferidos com o código do produto: 'Convidar porteiro', 'Convite enviado', 'Usuário convidado.', 'Liberado', 'Já utilizado / Entrou às', 'Confira o documento com foto' e o contorno tracejado (highlightCodeOutline) existem. Mesma pessoa, código e festa do Pix à recusa. Sem faixa de demonstração, sem preço de plano, sem promessa de portaria sem internet, sem clube real. Verde só dentro das telas. Marca só no fechamento; paleta e Archivo corretas.",
+      "por_que_nao_e_10": "Por cerca de 0,25 s a folha 'Convidar porteiro' sobe por cima do ingresso da compradora, como se abrisse daquela tela; no produto ela abre na página Portaria do painel da diretoria. Também pisca uma linha do convite que é cortada em seguida. Detalhes de baixa gravidade."
+    }
+  },
+  "pontos_fortes": [
+    "Uma história só com dados coerentes: Camila Ferreira Nunes, código JDL8-QTCB e 'Festa de 36 anos da Torcida' do Pix ao JÁ UTILIZADO.",
+    "LIBERADO e JÁ UTILIZADO (sf-435, sf-485) se entendem em menos de 1 s, no mudo, por quem nunca viu o sistema.",
+    "O leitor mostra o ingresso real em outro celular, com foco, inclinação e contorno de leitura: dá para entender o gesto da portaria.",
+    "A conversa do grupo (lista com 'ver Pix', comprovante.pdf) mostra o trabalho de hoje sem expor dado de recebedor e sem parecer tela nossa.",
+    "Nenhum recurso não comunicável e nenhum aviso de ambiente de teste em quadro."
+  ],
+  "problemas": [
+    {
+      "descricao": "O convite do porteiro não dá tempo de ser entendido: o título 'Convidar porteiro' fica inteiro cerca de 0,3 s, é cortado ao meio em 11,67 s e já não está na tela quando a voz diz 'Você escala'.",
+      "gravidade": "media",
+      "criterio": "animacao",
+      "evidencia": "folha-trocas 11,333 a 11,733 s; sf-350 (título cortado na borda da janela)",
+      "correcao": "Festa.tsx: T.envia 11.9 -> 12.15 e T.enviado 12.13 -> 12.4, para o toque cair na palavra 'escala' (12,15 s); rola = passa(envia - 8, 6) no lugar de passa(envia - 12, 9). O título fica inteiro de cerca de 11,33 a 11,9 s (0,55 s) e 'Convite enviado' ainda aparece por cerca de 0,45 s antes do leitor. Levar junto os efeitos 'toque' (11,90 -> 12,15) e 'encaixe' (12,18 -> 12,45)."
+    },
+    {
+      "descricao": "'Convite enviado' vira duas tiras finas no alto e o resto do quadro fica vazio por cerca de 0,7 s; o título encosta na borda de baixo e o aviso é mais largo que a janela. Parece recorte que sobrou, não tela do produto.",
+      "gravidade": "media",
+      "criterio": "mockups",
+      "evidencia": "sf-370; folha-trocas 12,400 a 13,067 s",
+      "correcao": "Festa.tsx: altura final da janela de 129 para cerca de 215 px (em h, '- 728 * convidado' -> '- 642 * convidado', mantendo TOPO_ENVIADO = 372), o que mostra também a linha real 'Rafael Souza Lima já tem acesso ao painel.' com margem igual em cima e embaixo; no aviso, scale 1.07 -> 1.0 para não passar da janela. Junto com a correção do tempo acima, o trecho cai para cerca de 0,45 s. Se a linha do meio não puder ficar, usar TOPO_ENVIADO = 390 para centralizar o título na tira."
+    },
+    {
+      "descricao": "A folha 'Convidar porteiro' sobe por cima do ingresso da compradora, dentro da mesma janela. No produto esse convite só abre na página Portaria do painel da diretoria; quem compra não vê isso.",
+      "gravidade": "baixa",
+      "criterio": "fidelidade_visual",
+      "evidencia": "folha-trocas 11,200 s; PortariaEquipe.tsx linhas 49-51",
+      "correcao": "Quadros 330 a 341: tirar a janela do ingresso para a esquerda (-VAO, 11 quadros, curva FIRME) e trazer o convite da direita numa janela própria, igual à troca que já existe para o leitor. Assim 'mudou o celular' tem sempre o mesmo gesto."
+    },
+    {
+      "descricao": "A linha 'Rafael Souza Lima já tem acesso ao painel.' aparece por poucos quadros e é cortada enquanto a janela encolhe: lê como piscada.",
+      "gravidade": "baixa",
+      "criterio": "animacao",
+      "evidencia": "folha-trocas 12,267 s",
+      "correcao": "Resolve-se com a altura de 215 px do segundo problema. Se a tira continuar em 129 px, cobrir a linha desde o primeiro quadro da página, recortando a página 'convite-enviado' na altura final antes de ela subir."
+    }
+  ],
+  "riscos": [
+    "O 'há 1 minuto' do JÁ UTILIZADO aparece 1,8 s depois do LIBERADO. É o texto real da gravação e se lê como passagem de tempo; não pede mudança.",
+    "Os botões 'Copiar código Pix' (y ~1125) e 'Enviar convite' (y ~1307 em sf-350) ficam perto ou abaixo do limite conservador de y 1250; com o texto do post aberto, o segundo pode ser coberto.",
+    "Produto: a janela 'Convite enviado' diz 'já tem acesso ao painel' mesmo para quem ainda vai criar a senha pelo e-mail (ConviteUsuario.tsx linha 55). O diretor deve anotar em studio/docs/dividas-do-produto.md.",
+    "O post precisa manter o aviso de telas com dados fictícios e a frase de que o celular de quem lê precisa de internet; o vídeo não diz nenhum dos dois.",
+    "Argumento contra este veredito: a sequência do convite dura cerca de 2 s em 27,9 s, a voz e a frase já explicam 'Você escala alguém pra ler o QR na porta' e os prints são reais; dá para defender que são detalhes e que mockups e animação já valem 9."
+  ],
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

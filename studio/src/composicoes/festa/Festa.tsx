@@ -18,7 +18,7 @@ const arq = (n: string) => staticFile(`festa/${n}`);
  * Cortes (s) e tempos das palavras: INÍCIO de cada palavra medido na voz já com as pausas (whisper com alinhamento DTW, dois
  * passes que concordam, preso ao começo real da fala). O tempo comum do whisper errava até 0,8 s dentro da frase.
  */
-const T = {fica: 3.1, conferindo: 3.95, sistema: 6.93, copia: 7.73, confere: 8.83, libera: 9.6, folha: 11, escala: 11.12, leitor: 13.02, liberado: 13.95, envia: 11.9, enviado: 12.13, umaVez: 14.76, volta: 14.95, jaUsado: 15.78, sai: 17.33, curte: 18.9, fecha: 20.77, cadastre: 21.21, noAr: 24.43} as const;
+const T = {fica: 3.1, conferindo: 3.95, sistema: 6.93, copia: 7.73, confere: 8.83, libera: 9.6, folha: 11, escala: 11.12, leitor: 13.02, liberado: 13.95, envia: 12.15, enviado: 12.38, umaVez: 14.76, volta: 14.95, jaUsado: 15.78, sai: 17.33, curte: 18.9, fecha: 20.77, cadastre: 21.21, noAr: 24.43} as const;
 
 const Filme: React.FC<{nome: string; dur: number; de?: number; ate?: number; apagado?: number; /** baixa a luz da própria filmagem, sem véu cinza */ luz?: number; origem?: string}> = ({nome, dur, de = 1, ate = 1.05, apagado = 0, luz = 1, origem = '50% 50%'}) => {
   const f = useCurrentFrame();
@@ -37,9 +37,11 @@ const Avanca: React.FC<{de: number; children: React.ReactNode}> = ({de, children
   <AbsoluteFill style={{transform: `scale(${1 + 0.13 * FIRME(interpolate(useCurrentFrame(), [de, de + 20], [0, 1], c))})`, transformOrigin: '50% 47%'}}>{children}</AbsoluteFill>
 );
 
+/** degraus da queda da sombra: em curva; com dois pontos ela desenhava uma linha no céu da festa */
+const QUEDA = [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1];
 /** Sombra só atrás da frase (em cima): a filmagem continua limpa no resto do quadro. */
 const SombraDaFrase: React.FC<{forca?: number; /** cor em r,g,b: sobre a festa, um marrom quente (o azul da marca esverdeava o dourado) */ cor?: string; multiplica?: boolean; /** onde o escuro acaba, em % da altura */ fim?: number}> = ({forca = 0.78, cor = '7,10,18', multiplica, fim = 46}) => (
-  <AbsoluteFill style={{mixBlendMode: multiplica ? 'multiply' : undefined, backgroundImage: `linear-gradient(180deg, rgba(${cor},${forca}) 0%, rgba(${cor},${forca * 0.95}) 29%, rgba(${cor},0) ${fim}%)`}} />
+  <AbsoluteFill style={{mixBlendMode: multiplica ? 'multiply' : undefined, backgroundImage: `linear-gradient(180deg, ${QUEDA.map((x) => `rgba(${cor},${(forca * (1 - x * x * (3 - 2 * x))).toFixed(3)}) ${(14 + (fim - 14) * x).toFixed(1)}%`).join(', ')})`}} />
 );
 
 type P = [texto: string, seg: number, destaque?: 'amarelo' | 'azul'];
@@ -130,10 +132,11 @@ const Leitor: React.FC<{tela: string; sobe: number; ate: number; /** quadro em q
 };
 
 /** Convite real do porteiro: gravado em janela baixa, com o rodapé fixo (Enviar convite) logo abaixo do formulário. */
-const TOPO_CONVITE = 148;
+const TOPO_CONVITE = 170;
+const FOLHA = 0.93; // a folha inteira, com o botão acima da barra do Reels e sem precisar rolar
 const ENVIAR = {y: 1143};
-/** do "Convite enviado" real ficam o título e o aviso "Usuário convidado.": o parágrafo do meio não dá tempo de ler */
-const TOPO_ENVIADO = 372;
+const TOPO_ENVIADO = 345;
+const COR_FOLHA = '#0B101B';
 
 /** Dedo na tela: o anel abre e some (o som `toque` cai no mesmo quadro). */
 const Toque: React.FC<{de: number; x: number; y: number}> = ({de, x, y}) => {
@@ -166,9 +169,8 @@ const Produto: React.FC = () => {
   const troca = passa(leitor - 1, 11);
   const sobeVerde = passa(volta, 9);
   const convidado = passa(enviado, 6);
-  const rola = passa(envia - 12, 9); // o convite rola e o botão sobe para longe da barra do Reels
   const PIX = 655; // acaba antes do QR do Pix; o aviso flutua embaixo, solto, como no produto
-  const h = PIX - 170 * pago + 311 * desce + 179 * folha - 118 * rola - 728 * convidado;
+  const h = PIX - 170 * pago + 311 * desce + 90 * folha - 296 * convidado; // o convite enviado fecha logo abaixo do aviso
   const H_LEITOR = 1165;
   const bate = BATE(f - liberado) + BATE(f - jaUsado);
   const nega = NEGA(f - jaUsado);
@@ -192,11 +194,6 @@ const Produto: React.FC = () => {
               <Img src={arq('telas/pix-copiado.png')} style={{position: 'absolute', left: -47 * ESC, top: -2286 * ESC, width: 1170 * ESC}} />
             </div>
           )}
-          {convidado > 0 && (
-            <div style={{position: 'absolute', left: 0, top: h + 14 + (1 - convidado) * 60, width: 1076 * ESC, height: 174 * ESC, borderRadius: 46, overflow: 'hidden', opacity: convidado, transform: 'scale(1.07)', transformOrigin: '50% 0', boxShadow: '0 20px 50px rgba(0,0,0,0.6)'}}>
-              <Img src={arq('telas/convite-enviado.png')} style={{position: 'absolute', left: -47 * ESC, top: -1218 * ESC, width: 1170 * ESC}} />
-            </div>
-          )}
           <div style={cartao}>
           {pago < 1 && (
               <div style={{position: 'absolute', left: 0, top: 0, width: '100%', height: PIX, overflow: 'hidden'}}>
@@ -214,12 +211,24 @@ const Produto: React.FC = () => {
           )}
           {folha > 0 && (
             <Pagina dy={(1 - folha) * h} sombra>
-              <Tela src={f < envia + 3 ? 'convite.png' : 'convite-enviando.png'} topo={TOPO_CONVITE + 132 * rola} />
-              {f >= envia && f < envia + 3 && <div style={{position: 'absolute', left: 75 * ESC - MARGEM, top: (ENVIAR.y - TOPO_CONVITE - 66 - 132 * rola) * ESC, width: 1020 * ESC, height: 132 * ESC, borderRadius: 40, backgroundColor: 'rgba(7,10,18,0.3)'}} />}
-              <Toque de={envia} x={480} y={(ENVIAR.y - TOPO_CONVITE - 132 * rola) * ESC} />
+              <div style={{position: 'absolute', inset: 0, backgroundColor: COR_FOLHA}} />
+              <div style={{position: 'absolute', inset: 0, transform: `scale(${FOLHA})`, transformOrigin: '50% 0'}}>
+                <Tela src={f < envia + 3 ? 'convite.png' : 'convite-enviando.png'} topo={TOPO_CONVITE} />
+                {f >= envia && f < envia + 3 && <div style={{position: 'absolute', left: 75 * ESC - MARGEM, top: (ENVIAR.y - TOPO_CONVITE - 66) * ESC, width: 1020 * ESC, height: 132 * ESC, borderRadius: 40, backgroundColor: 'rgba(7,10,18,0.3)'}} />}
+                <Toque de={envia} x={480} y={(ENVIAR.y - TOPO_CONVITE) * ESC} />
+              </div>
             </Pagina>
           )}
-          {convidado > 0 && <Pagina dy={(1 - convidado) * h} sombra><Tela src="convite-enviado.png" topo={TOPO_ENVIADO} /></Pagina>}
+          {convidado > 0 && (
+            <Pagina dy={(1 - convidado) * h} sombra>
+              <Tela src="convite-enviado.png" topo={TOPO_ENVIADO} />
+              {/* o aviso real flutua sobre o parágrafo, que não dá tempo de ler */}
+              <div style={{position: 'absolute', left: 0, right: 0, top: 367, bottom: 0, backgroundImage: `linear-gradient(180deg, rgba(11,16,27,0) 0%, ${COR_FOLHA} 3%)`}} />
+              <div style={{position: 'absolute', left: 30, top: 398 + (1 - passa(enviado + 3, 6)) * 60, width: 1076 * ESC, height: 174 * ESC, borderRadius: 46, overflow: 'hidden', transform: 'scale(0.94)', transformOrigin: '0 0', opacity: passa(enviado + 3, 6), boxShadow: '0 20px 50px rgba(0,0,0,0.6)'}}>
+                <Img src={arq('telas/convite-enviado.png')} style={{position: 'absolute', left: -47 * ESC, top: -1218 * ESC, width: 1170 * ESC}} />
+              </div>
+            </Pagina>
+          )}
           </div>
         </div>
       )}
@@ -270,9 +279,10 @@ const PortaViraMarca: React.FC = () => {
         <OffthreadVideo muted src={arq('filmagem/travessia.mp4')} trimBefore={103} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
       </Freeze>
       </AbsoluteFill>
-      <AbsoluteFill style={{opacity: interpolate(p, [0, 0.4], [1, 0], c)}}><SombraDaFrase forca={0.36} fim={38} cor="60,28,10" multiplica /></AbsoluteFill>
-      <AbsoluteFill style={{backgroundColor: '#FFB020', opacity: interpolate(p, [0.08, 0.36], [0, 1], c)}} />
-      <AbsoluteFill style={{backgroundColor: COR.amarelo, opacity: interpolate(p, [0.5, 0.8], [0, 1], c)}} />
+      <AbsoluteFill style={{opacity: interpolate(p, [0, 0.4], [1, 0], c)}}><SombraDaFrase forca={0.42} fim={52} cor="60,28,10" multiplica /></AbsoluteFill>
+      <AbsoluteFill style={{backgroundColor: '#FF7A1A', mixBlendMode: 'screen', opacity: interpolate(p, [0.06, 0.34], [0, 0.75], c)}} />
+      <AbsoluteFill style={{backgroundColor: '#FFB020', opacity: interpolate(p, [0.26, 0.58], [0, 1], c)}} />
+      <AbsoluteFill style={{backgroundColor: COR.amarelo, opacity: interpolate(p, [0.58, 0.84], [0, 1], c)}} />
     </div>
   );
 };
@@ -311,7 +321,7 @@ const Bloco: React.FC<{de: number; ate: number; children: React.ReactNode}> = ({
 const Virada: React.FC = () => <OffthreadVideo muted src={arq('filmagem/travessia.mp4')} style={{width: '100%', height: '100%'}} />;
 
 /** enquanto a verga da porta passa por trás da frase (~17,9 a 18,5 s) a sombra pesa mais, para a borda não cortar as letras */
-const SombraDaVirada: React.FC = () => <SombraDaFrase forca={interpolate(useCurrentFrame(), [8, 15, 40, 48], [0.68, 0.9, 0.9, 0.36], c)} fim={interpolate(useCurrentFrame(), [40, 48], [44, 38], c)} cor="60,28,10" multiplica />;
+const SombraDaVirada: React.FC = () => <SombraDaFrase forca={interpolate(useCurrentFrame(), [8, 15, 40, 48], [0.68, 0.9, 0.84, 0.42], c)} fim={52} cor="60,28,10" multiplica />;
 
 export const Festa: React.FC = () => (
   <AbsoluteFill style={{backgroundColor: COR.fundo}}>
@@ -322,7 +332,7 @@ export const Festa: React.FC = () => (
     <Bloco de={T.conferindo} ate={T.sistema}>
       {/* a conversa do grupo na mão filmada: a lista e os comprovantes que a voz cita (anexo fechado, sem dado de ninguém) */}
       <Filme nome="mao-grupo" dur={s(T.sistema - T.conferindo)} de={1} ate={1.05} origem="50% 45%" />
-      <SombraDaFrase forca={0.5} fim={36} cor="60,28,10" multiplica />
+      <SombraDaFrase forca={0.55} fim={52} cor="60,28,10" multiplica />
     </Bloco>
     <Bloco de={0} ate={T.fica}>
       <Frase inicio={0} repouso={0.62} gancho linhas={[[['Sua', -1], ['diretoria', -1]], [['sempre', 0.94, 'amarelo'], ['perde', 1.3, 'amarelo']], [['a', 1.44], ['festa', 1.71], ['da', 1.89], ['torcida.', 2.05]]]} />
@@ -336,7 +346,7 @@ export const Festa: React.FC = () => (
       <Frase inicio={T.sistema} linhas={[[['Agora', 6.98], ['o', 7.51], ['sistema', 7.73, 'amarelo']], [['vende,', 8.14], ['confere', 8.83], ['o', 9.22], ['Pix', 9.37]], [['e', 9.92], ['libera', 10.05], ['o', 10.34], ['ingresso.', 10.49]]]} />
     </Bloco>
     <Bloco de={T.escala} ate={T.umaVez}>
-      <Frase inicio={T.escala} linhas={[[['Você', 11.85], ['escala', 12.15, 'amarelo'], ['alguém', 12.63]], [['pra', 12.85], ['ler', 13.03], ['o', 13.17], ['QR', 13.4], ['na', 13.65], ['porta.', 13.95]]]} />
+      <Frase inicio={T.escala} repouso={0.7} linhas={[[['Você', 11.85], ['escala', 12.15, 'amarelo'], ['alguém', 12.63]], [['pra', 12.85], ['ler', 13.03], ['o', 13.17], ['QR', 13.4], ['na', 13.65], ['porta.', 13.95]]]} />
     </Bloco>
     <Bloco de={T.umaVez} ate={T.sai}>
       <Frase inicio={T.umaVez} linhas={[[['Cada', 14.81], ['ingresso', 15.02], ['entra', 15.55]], [['uma', 15.78, 'amarelo'], ['vez', 15.98, 'amarelo'], ['só.', 16.26, 'amarelo']]]} />

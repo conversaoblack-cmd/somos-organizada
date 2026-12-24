@@ -136,3 +136,8 @@ haste é lisa e nasce no meio do público. Na porta, a festa está mais longe (n
 cima dele em "Fica na porta". Na virada, a câmera pula com a bateria depois do impacto, o céu escurece nas bordas e a luz fica junto do refletor; quem está
 na frente é silhueta inteira. O convite sobe antes do toque e, enviado, mostra só o título e o aviso reais. A festa fecha primeiro na largura, passa por
 laranja e só então vira o amarelo da marca, sem tom esverdeado.
+
+**Depois da rodada 10 (24/12):** na volta à porta o público aparece pequeno, com várias cabeças no vão, e cresce junto com a câmera: a mesma festa que se via
+do gancho. A sombra atrás da frase cai em curva, sem linha no céu, e o pano dos bandeirões corta a luz do refletor. Atrás do pescoço do homem na porta só há luz.
+A folha "Convidar porteiro" fica inteira e parada até o toque, que cai na palavra "escala"; "Convite enviado" ocupa a janela com o aviso real por cima. O fundo
+das telas deixa ver a porta. No fecho, a festa clareia em laranja, com as silhuetas ainda legíveis, e vira o amarelo da marca.

@@ -598,3 +598,7 @@ embaixo, arquibancada de quadradinhos chamando atenção atrás, legenda): preci
   composição 8,85, motion 8,70, profundidade e luz 8,20, efeitos 8,50, mockups 8,90 e ritmo 8,83. Quase tudo no trecho 17,3 a 20,8 s: a filmagem da bandeira
   acaba na borda do quadro original (pano de base reta, mastro solto) e, no gancho, uma cabeça da festa era maior que a do homem. Corrigido para a rodada 10.
   **Lição:** antes de recortar um elemento de um clipe, conferir se ele cabe inteiro no quadro de origem; se não couber, completar a forma na máscara.
+- **Festa, mesa visual, rodada 10 (24/12):** 8,70, sem veto: **caiu** (8,81 na 9). Só fidelidade 9,07 e técnica 9,45 passam; direção de arte 8,73, composição 8,63,
+  motion 8,60, profundidade e luz 8,10, animação 8,77, efeitos 8,25, tipografia 8,90, mockups 8,83 e ritmo 8,80. Duas causas foram mudanças da própria rodada:
+  "Convite enviado" encolhido a uma tira (cinco cadeiras) e a sombra da frase desenhando uma faixa no céu (quatro). A terceira é antiga: cabeças grandes na volta à
+  porta. Corrigido para a rodada 11. **Lição:** resolver "texto demais" cortando a tela esvazia o quadro; manter o tamanho da janela e esconder o que não se lê.

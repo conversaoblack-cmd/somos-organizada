@@ -1,0 +1,132 @@
+{
+  "avaliador": "marketing-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Corrigir a sombra atrás da frase na virada (contraste do destaque e faixa horizontal, quadros 556 a 623) e o vazio do estado 'Convite enviado' (quadros 366 a 392). São os dois problemas médios; o resto é baixo.",
+  "evidencias_usadas": [
+    "pacote.md",
+    "sincronia.md",
+    "qc.json",
+    "evidencias/sf-*.jpg (os 25 styleframes)",
+    "evidencias/folha-peca.jpg",
+    "evidencias/folha-gancho.jpg",
+    "evidencias/folha-sistema.jpg",
+    "evidencias/folha-trocas.jpg",
+    "evidencias/folha-trocas-2.jpg",
+    "evidencias/folha-portaria.jpg",
+    "evidencias/folha-virada.jpg",
+    "evidencias/folha-fechamento.jpg",
+    "evidencias/onda.png",
+    "02-direcao-de-arte.md",
+    "03-copy.md",
+    "studio/auditoria/rubrica.md",
+    "studio/auditoria/rubrica-visual.md",
+    "studio/auditoria/criterios-visual.json",
+    "studio/docs/jurisprudencia-do-dono.md",
+    "studio/marca/marca.md",
+    "studio/.claude/skills/somos-direcao-reels/SKILL.md",
+    "studio/src/composicoes/festa/Festa.tsx (para dar valores nas correções)",
+    "web/src/modulos/admin/ConviteUsuario.tsx (só busca: textos do convite)"
+  ],
+  "notas": {
+    "direcao_de_arte": 8.8,
+    "composicao": 8.7,
+    "tipografia": 8.6,
+    "ritmo": 9.0,
+    "mockups": 9.0
+  },
+  "justificativa": {
+    "direcao_de_arte": {
+      "natureza": "execucao",
+      "texto": "A ideia é da peça e se conta sem som: homem barrado na porta com a festa acesa atrás, a mesma porta vazia na virada, a câmera entrando, e a festa se fechando no quadrado amarelo do logo. Porta, bandeirões e lista do grupo não serviriam a um app de ingresso qualquer. Passa do teto de 8 de Q2.",
+      "por_que_nao_e_10": "O clímax, que é a recompensa da história, mostra uma faixa horizontal reta no céu (sf-556 e sf-571, y perto de 570) que denuncia a composição. E nos 10,4 s de produto o mundo da festa vira um marrom quase liso: sem as bordas da peça, esse trecho poderia ser de outra marca."
+    },
+    "composicao": {
+      "natureza": "execucao",
+      "texto": "Um herói por quadro em quase toda a peça, frase sempre no mesmo lugar, botão do CTA acima de y 1250, QR e resultados grandes. Gancho e virada têm silhueta forte e leitura imediata.",
+      "por_que_nao_e_10": "Em 'Convite enviado' duas faixas finas dizem a mesma coisa coladas à frase e, abaixo de y 805, o quadro fica vazio por cerca de 0,8 s. No gancho, uma cabeça desfocada do público encosta no pescoço do homem e lê como gola."
+    },
+    "tipografia": {
+      "natureza": "execucao",
+      "texto": "Archivo em todas as frases, corpo 78 e 92, frase inteira desde o corte, um destaque por frase, palavra acesa com a voz. No quadro 0 o gancho já se lê no mudo.",
+      "por_que_nao_e_10": "O destaque mais importante da peça, 'sai da porta', é o de menor contraste: amarelo sobre laranja, cerca de 2,7:1 (cor do céu estimada a olho no sf-571, sem contar a sombra da letra). A ponta do mastro fica a uns 15 px da última linha no sf-606."
+    },
+    "ritmo": {
+      "natureza": "hipotese",
+      "texto": "Cada ação da tela cai na palavra que a explica (confere, libera, porta, uma vez só). LIBERADO fica cerca de 1 s e JÁ UTILIZADO 1,5 s, a festa respira depois do impacto e o fecho ocupa 24% da peça, com frase final parada cerca de 1,3 s.",
+      "por_que_nao_e_10": "O convite passa por formulário, envio e confirmação em 1,9 s, é o trecho mais corrido. Os 3,1 s iniciais têm um só plano com aproximação lenta. Movimento inferido pelas folhas.",
+      "metrica_que_confirma": "Taxa de pulo e retenção nos 3 s para o plano do gancho; retenção média e queda entre 11 e 13 s para o convite."
+    },
+    "mockups": {
+      "natureza": "execucao",
+      "texto": "Telas reais, em recorte de cerca de 960 px, sem moldura falsa; valor, botão, 'Pagamento confirmado!', nome e resultado do leitor legíveis no celular. O ingresso visto pela câmera do porteiro tem corpo, foco e luz críveis. A conversa do grupo na mão filmada parece um celular de verdade.",
+      "por_que_nao_e_10": "Só detalhes baixos: rótulos do ingresso (GUARDA ANIL, TITULAR, CÓDIGO) com cerca de 30 px de corpo, avisos verdes mais largos que a janela e a frase 'já tem acesso ao painel' passando num relance."
+    }
+  },
+  "pontos_fortes": [
+    "O quadro 0 funciona parado e no mudo: perda na frase, homem barrado e festa ao fundo na mesma imagem.",
+    "A lista com 'ver Pix' e os comprovantes repetidos mostram o trabalho da diretoria sem precisar de explicação nem expor dado de recebedor.",
+    "LIBERADO e depois JÁ UTILIZADO com o mesmo nome e código é a prova mais forte da peça e se entende em um olhar.",
+    "A mesma porta do gancho volta na virada e a câmera a atravessa: a promessa é encenada, não só dita.",
+    "O fecho tem marca, uma frase por vez e um botão fixo, sem endereço nem linha legal empilhados."
+  ],
+  "problemas": [
+    {
+      "descricao": "Na virada, o destaque amarelo 'sai da porta' e as palavras ainda apagadas ficam sobre céu laranja claro. É o pior contraste da peça justamente na frase da promessa, e no celular com brilho baixo a palavra-chave perde força.",
+      "gravidade": "media",
+      "criterio": "tipografia",
+      "evidencia": "sf-571, sf-606; folha-virada de 18,9 a 20,7 s",
+      "correcao": "Festa.tsx, SombraDaVirada: no fim da curva de força trocar 0.36 por 0.50 (quadros relativos 40 a 48, absolutos 560 a 568). O contraste estimado do amarelo sobe de 2,7:1 para cerca de 3,7:1. Usar o mesmo 0.50 na SombraDaFrase de PortaViraMarca, para não haver salto de luz no quadro 623. Conferir com conta-gotas no still 571."
+    },
+    {
+      "descricao": "Uma faixa horizontal reta corta o céu logo abaixo da frase: marrom em cima, luz embaixo. Parece véu de edição, não luz de festa, e aparece no momento em que a imagem deveria ser a mais bonita. A posição coincide com o fim do trecho constante do degradê da sombra (29% da altura, y 557).",
+      "gravidade": "media",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-556 (y perto de 580), sf-571 (y perto de 570); folha-virada 18,57 a 18,9 s",
+      "correcao": "Festa.tsx, SombraDaFrase, só no uso da virada e em PortaViraMarca: trocar a rampa de dois pontos por uma queda suave, com força 1,0 até 20%, 0,85 em 28%, 0,5 em 37%, 0,2 em 47% e 0 em 58%. Assim a frase (que acaba em y 527) segue protegida e a borda some. Conferir os stills 541, 556, 571 e 606."
+    },
+    {
+      "descricao": "No estado 'Convite enviado' a janela encolhe para uma faixa e o aviso 'Usuário convidado.' repete a mesma informação logo abaixo. As duas faixas ficam coladas à frase e mais de metade do quadro fica vazia; o herói perde tamanho no meio da prova.",
+      "gravidade": "media",
+      "criterio": "composicao",
+      "evidencia": "sf-370; folha-trocas de 12,4 a 13,07 s",
+      "correcao": "Festa.tsx, Produto: somar 190 * convidado ao y da janela do primeiro celular, só nela (o leitor continua em y 516). O par passa de y 490-805 para cerca de y 680-995, no centro da área útil, e a janela se fecha para o meio em vez de subir. Manter o tempo do estado."
+    },
+    {
+      "descricao": "No gancho, a cabeça desfocada de alguém do público fica exatamente atrás do pescoço do homem e sobra dos dois lados, como uma gola de pelo. Suja a silhueta principal nos primeiros 4 segundos.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-45 (x 475-600, y 850-890), sf-105 (x 465-605, y 850-890)",
+      "correcao": "compor-porta-festa.py: deslocar a camada do público do gancho cerca de 90 px para a direita, ou apagar essa cabeça, deixando luz limpa dos dois lados do pescoço nos quadros 0 a 118."
+    },
+    {
+      "descricao": "A ponta do mastro do bandeirão quase toca a última linha da frase na virada.",
+      "gravidade": "baixa",
+      "criterio": "tipografia",
+      "evidencia": "sf-606 (ponta em y 543, linha de base em y 527)",
+      "correcao": "Na composição da travessia, baixar o bandeirão da frente 35 px entre os quadros 585 e 622, para a ponta não passar de y 575."
+    },
+    {
+      "descricao": "O fundo das telas é um marrom quase liso por 10,4 s. O fundo quieto está certo (H2), mas a porta deixou de ser reconhecível e o trecho perde o mundo da peça.",
+      "gravidade": "baixa",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-225, sf-285, sf-325, sf-435",
+      "correcao": "Refazer fundo-telas.jpg com cerca de metade do desfoque atual, deixando legíveis a verga e um batente da porta, com brightness 0.4 e sem movimento novo. A frase não pode perder contraste."
+    },
+    {
+      "descricao": "Na subida da confirmação aparece por poucos quadros 'Rafael Souza Lima já tem acesso ao painel.', texto real do produto que não dá para ler e que, pausado, soa diferente de 'convite enviado'.",
+      "gravidade": "cosmetica",
+      "criterio": "mockups",
+      "evidencia": "folha-trocas 12,267 s",
+      "correcao": "Festa.tsx: limitar a altura visível da página 'convite-enviado.png' a 129 px (só o título) desde o primeiro quadro da subida, com um recipiente de overflow oculto."
+    }
+  ],
+  "riscos": [
+    "O R$ 88,00 é o preço do ingresso fictício, não o da plataforma: não fere a regra de não mostrar preço. Ainda assim, quem vê sem som pode ler como preço do sistema; acompanhar os comentários.",
+    "A festa é um público de show com bandeiras lisas. Sem filmagem de torcida disponível, parte do público pode sentir falta de arquibancada; só material próprio de uma torcida, com autorização, resolveria.",
+    "A peça tem 27,9 s, acima dos 15 a 25 s de referência. A retenção média dirá se o trecho de produto cansa.",
+    "O aviso 'Código Pix copiado' chega a y 1442 e pode ficar sob a legenda do Reels; é apoio, não informação essencial.",
+    "Argumento contra o meu veredito: os três problemas médios duram pouco, a frase tem sombra própria e a voz diz tudo o que a tela mostra; quem assiste no celular pode não notar nenhum deles, e segurar a peça custaria mais do que rende."
+  ],
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

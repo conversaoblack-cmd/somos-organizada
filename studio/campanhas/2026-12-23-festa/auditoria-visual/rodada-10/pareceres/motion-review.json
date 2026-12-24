@@ -1,0 +1,183 @@
+{
+  "avaliador": "motion-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Antes de ir ao dono (meta: todos ≥ 9): (1) a chegada à porta em 17,33-18,0 s deixa de parecer telão de cinema e perde os riscos verticais; (2) a sombra da frase deixa de formar uma faixa horizontal no céu da festa (y ≈ 557); (3) o convite do porteiro para de rolar com o título cortado e o 'Convite enviado' deixa de ser uma tira num quadro vazio.",
+  "evidencias_usadas": [
+    "pacote.md",
+    "sincronia.md",
+    "qc.json",
+    "evidencias/onda.png",
+    "evidencias/folha-peca.jpg",
+    "evidencias/folha-gancho.jpg",
+    "evidencias/folha-sistema.jpg",
+    "evidencias/folha-trocas.jpg",
+    "evidencias/folha-trocas-2.jpg",
+    "evidencias/folha-portaria.jpg",
+    "evidencias/folha-virada.jpg",
+    "evidencias/folha-fechamento.jpg",
+    "evidencias/sf-0, 45, 105, 130, 200, 225, 255, 285, 325, 350, 370, 393, 412, 435, 465, 485, 526, 541, 556, 571, 606, 628, 641, 681, 781 (.jpg)",
+    "studio/auditoria/rubrica.md",
+    "studio/auditoria/rubrica-visual.md",
+    "studio/auditoria/criterios-visual.json",
+    "02-direcao-de-arte.md",
+    "03-copy.md",
+    "studio/docs/jurisprudencia-do-dono.md",
+    "studio/marca/marca.md",
+    "studio/.claude/skills/somos-direcao-reels/SKILL.md",
+    "studio/src/composicoes/festa/Festa.tsx (para achar a causa dos defeitos e dar valores)",
+    "studio/scripts/compor-porta-festa.py (idem)"
+  ],
+  "notas": {
+    "direcao_de_arte": 8.7,
+    "composicao": 8.4,
+    "motion": 8.6,
+    "tres_d": 8.1,
+    "animacao": 8.6,
+    "efeitos": 8.2,
+    "tipografia": 9.0,
+    "mockups": 8.7,
+    "ritmo": 8.6,
+    "fidelidade_visual": 9.1,
+    "tecnica": 8.9
+  },
+  "justificativa": {
+    "direcao_de_arte": {
+      "natureza": "execucao",
+      "texto": "A ideia é própria e se conta sem som: a festa acesa do outro lado da porta, a mesma porta atravessada na virada, a festa que se fecha e vira o quadrado amarelo do logo. O homem em silhueta contra a luz (q0) é uma imagem de cartaz. Âmbar fora do produto, azul só na ação: paleta com dono.",
+      "por_que_nao_e_10": "Entre 6,9 e 17,3 s (37% da peça) o mundo da porta some e sobra uma janela de aplicativo sobre um degradê marrom, que serviria a outro app. E na virada (q571, q606) as bandeiras lisas e o público de costas ainda lembram plateia de show; falta um traço só de torcida."
+    },
+    "composicao": {
+      "natureza": "execucao",
+      "texto": "Um herói claro em quase todo quadro, frase sempre em y 290, LIBERADO e JÁ UTILIZADO enormes e no centro da zona essencial.",
+      "por_que_nao_e_10": "Em 12,3-13,0 s o herói é uma tira de 310 px de altura com uns 1.100 px de preto embaixo (q370). O aviso 'Código Pix copiado' cai em y 1255-1442 (q255), fora da zona essencial. 'próxima festa.' vai até x 855 abaixo de y 840 (q681), onde o limite é 780."
+    },
+    "motion": {
+      "natureza": "execucao",
+      "texto": "Travessia da porta contínua, com aceleração crível e chegada no impacto do som (18,9 s). A festa que fecha e pousa no quadrado do logo é a melhor costura da peça. O passo da câmera em 'Fica na porta' tem motivo.",
+      "por_que_nao_e_10": "Entre 11,0 e 13,4 s há quatro movimentos seguidos (a folha sobe, o convite rola, a janela encolhe, tudo sai para a esquerda), em três direções. O começo da travessia muda a festa de escala em relação ao gancho. O movimento entre quadros é inferido das folhas."
+    },
+    "tres_d": {
+      "natureza": "execucao",
+      "texto": "Há planos de verdade: batente, público, bandeira, refletor, névoa. Dentro da festa (q606) a profundidade convence. O celular na mão (q130, q200) tem perspectiva e oclusão corretas.",
+      "por_que_nao_e_10": "Em q526 o vão claro 2:1, com duas cabeças grandes cortadas em linha reta pelo piso, lê como sala de cinema. A cabeça da frente tem cerca de 175 px de largura contra 92 px da do homem no gancho, na mesma porta. No gancho, o homem contra a luz não projeta sombra no piso iluminado: parece recorte pousado."
+    },
+    "animacao": {
+      "natureza": "execucao",
+      "texto": "Quase tudo o que mexe é ação real: toque, estado apertado, aviso, confirmação que sobe, QR entrando na mira, contorno de leitura, recusa que balança. A conversa rola com o polegar.",
+      "por_que_nao_e_10": "O convite só fica parado cerca de 4 quadros (11,37-11,5 s) antes de rolar de novo, e o título 'Convidar porteiro' sai cortado ao meio (q350). O gesto que prova 'Você escala' é o menos legível do bloco."
+    },
+    "efeitos": {
+      "natureza": "execucao",
+      "texto": "Contraluz, desfoque de foco no leitor e clarão no impacto têm função. O fundo das telas fica quieto.",
+      "por_que_nao_e_10": "A sombra da frase tem um joelho em 29% da altura e desenha uma faixa horizontal no céu (q556, q571, q606). Em q526 há riscos verticais acima do arco de refletores, de borda repetida na composição. Em 20,87-20,90 s as silhuetas passam por um mostarda sujo."
+    },
+    "tipografia": {
+      "natureza": "execucao",
+      "texto": "Archivo pesada, corpo 78/92, frase inteira desde o corte e palavra que acende com a voz: lê no mudo e no quadro 0. Um destaque por frase, posição constante.",
+      "por_que_nao_e_10": "Na virada, a verga da porta passa por trás da terceira linha (q541, y ≈ 495) e o amarelo sobre o céu laranja (q606) tem o contraste mais baixo da peça, por volta de 3:1 (estimado a olho), segurado pela sombra."
+    },
+    "mockups": {
+      "natureza": "execucao",
+      "texto": "Telas reais, grandes (cerca de 960 px) e nítidas, sem moldura falsa. O leitor vendo outro celular, torto e entrando em foco, é o mockup mais crível da peça.",
+      "por_que_nao_e_10": "Convite com o título cortado no topo (q350) e 'Convite enviado' com respiro desigual (cerca de 60 px em cima, 30 embaixo, q370). Rótulos do ingresso ('GUARDA ANIL', 'TITULAR') ficam bem abaixo de 40 px. A letra da conversa é mais nítida que a mão que a segura (q130)."
+    },
+    "ritmo": {
+      "natureza": "hipotese",
+      "texto": "Corte e palavra andam juntos, o JÁ UTILIZADO tem 1,55 s para ser lido e a festa respira quase 2 s depois do impacto.",
+      "por_que_nao_e_10": "O trecho 11,0-13,4 s aperta quatro estados em 2,4 s, logo depois de um ingresso parado por 0,85 s. Nos 3 primeiros segundos a imagem quase não muda; quem segura é a frase.",
+      "metrica_que_confirma": "retenção nos 3 s e taxa de pulo (gancho); queda na curva de retenção entre 11 e 13,5 s (convite)"
+    },
+    "fidelidade_visual": {
+      "natureza": "execucao",
+      "texto": "Logo 2×2 correto e só no fechamento, sem verde de marca, azul na ação. Mesmo titular, código e evento no ingresso, no LIBERADO e no JÁ UTILIZADO. Nenhum dado de recebedor aparece.",
+      "por_que_nao_e_10": "O laranja cheio do JÁ UTILIZADO, embora seja do produto, fica perto do amarelo da frase logo acima (q485) e enfraquece por 1,5 s a leitura de amarelo como cor da torcida."
+    },
+    "tecnica": {
+      "natureza": "execucao",
+      "texto": "QC sem problemas: 1080×1920, 30 q/s, bt709, −14,1 LUFS, pico −1,1 dBTP, sem quadro preto nem congelado. A onda mostra a abertura do som em torno de 18,9 s.",
+      "por_que_nao_e_10": "Riscos de borda repetida em q526, degrau na haste da bandeira em q606 (x ≈ 755, y ≈ 745) e contorno de cabeça facetado em q556. O QC automático não pega nenhum deles."
+    }
+  },
+  "pontos_fortes": [
+    "Quadro 0 forte: silhueta contra a luz, frase inteira legível e o destaque amarelo já aceso.",
+    "A mesma porta abre e fecha a história, e o som abafado abre junto com a imagem em 18,9 s.",
+    "20,77-21,17 s: a festa se fecha e vira o quadrado amarelo do logo. É a costura que só esta marca pode ter.",
+    "Leitor em 13,2-13,95 s e 15,0-15,78 s: o QR chega torto e fora de foco, assenta, ganha o contorno e o resultado bate na tela.",
+    "LIBERADO e JÁ UTILIZADO se entendem em menos de um segundo, sem som."
+  ],
+  "problemas": [
+    {
+      "descricao": "Na chegada da virada o vão lê como tela de cinema: retângulo claro 2:1 com duas cabeças grandes cortadas em linha reta pelo piso. As cabeças têm quase o dobro da largura da do homem do gancho, então a festa muda de escala na mesma porta.",
+      "gravidade": "media",
+      "criterio": "tres_d",
+      "evidencia": "q526 (17,53 s) contra q0; folha-virada 17,400-17,733",
+      "correcao": "Em compor-porta-festa.py, linha 253, começar o público menor: trocar '.98*(1.85/.98)' por '.60*(1.85/.60)', mantendo o fim em 1,85. Alvo em q526: cabeça da frente com no máximo 95 px de largura e pelo menos 4 ou 5 pessoas no vão. Conferir em q520, 526 e 534 que a borda esquerda do clipe não aparece e que o piso cobre os ombros em degradê, não em linha."
+    },
+    {
+      "descricao": "Riscos verticais no céu do vão, acima do arco de refletores: a primeira linha do clipe é repetida para cima e vira listras.",
+      "gravidade": "media",
+      "criterio": "efeitos",
+      "evidencia": "q526, x 530-810, y 657-740; folha-virada 17,400 e 17,567",
+      "correcao": "Em compor-porta-festa.py, linha 265, o np.pad de 200 linhas em cima usa 'edge'. Preencher essa faixa com a cor média da linha de cima desfocada na horizontal (raio ≥ 120 px) e emendar com 60 px de transição. Conferir a linha 213, que usa o mesmo recurso no gancho."
+    },
+    {
+      "descricao": "A sombra atrás da frase forma uma faixa: o céu é chapado até y ≈ 557 e clareia de repente, desenhando uma linha horizontal na largura toda, bem na imagem de recompensa.",
+      "gravidade": "media",
+      "criterio": "efeitos",
+      "evidencia": "q556, q571 e q606, y 557-600; folha-virada 18,567-20,733",
+      "correcao": "Em Festa.tsx, SombraDaFrase (linha 42): trocar o degradê linear de 3 paradas (joelho em 29%) por uma mancha elíptica atrás do texto, 'radial-gradient(75% 24% at 50% 21.5%, rgba(cor,forca) 0%, rgba(cor,forca*0.6) 45%, rgba(cor,forca*0.2) 75%, rgba(cor,0) 100%)'. Se mantiver o linear, usar 6 paradas em curva suave de 12% a 48%, sem trecho constante."
+    },
+    {
+      "descricao": "O convite não descansa: sobe, fica cerca de 4 quadros parado, rola de novo e corta o título 'Convidar porteiro' ao meio. Depois encolhe e sai para o lado. São quatro movimentos em 2,4 s na prova de 'Você escala'.",
+      "gravidade": "media",
+      "criterio": "animacao",
+      "evidencia": "q350 (título cortado em y 490-515); folha-trocas 11,067-13,200",
+      "correcao": "Tirar a rolagem: rola = 0 na Tela, no Toque, no realce do botão e na altura h. Mostrar a folha do convite em escala 0,92 com origem no topo: o botão fica com o centro em y ≈ 1270, a mesma altura que tem hoje depois de rolar, com o título inteiro. O formulário fica parado de 11,37 a 11,90 s (16 quadros) antes do toque."
+    },
+    {
+      "descricao": "'Convite enviado' é uma tira de 130 px mais um aviso, com preto do meio do quadro para baixo. O herói fica perto de 16% da altura, contra os 60-85% da regra da casa, e o título está com respiro desigual.",
+      "gravidade": "media",
+      "criterio": "composicao",
+      "evidencia": "q370 (12,33 s); folha-trocas 12,400-13,067",
+      "correcao": "Não encolher a janela para 130 px: em 12,13 s manter a folha do convite na altura em que está, escurecida a 45%, e subir por cima dela o cartão 'Convite enviado' com o aviso real, centrado em y ≈ 800 e em escala 1,15. Usar TOPO_ENVIADO ≈ 345, para igualar o respiro do título em cima e embaixo."
+    },
+    {
+      "descricao": "O homem do gancho está em contraluz forte sobre piso iluminado e não projeta sombra; as pernas se dissolvem no preto. Parece recorte.",
+      "gravidade": "baixa",
+      "criterio": "tres_d",
+      "evidencia": "q0 e q45, piso em y 1090-1400",
+      "correcao": "Em monta(), escurecer o piso com a máscara do homem espelhada para baixo a partir dos pés, alargada 1,3×, desfoque de 14 a 40 px crescendo com a distância e 45% de opacidade, só abaixo da linha do piso (HOR)."
+    },
+    {
+      "descricao": "Texto do produto e do fecho fora da zona essencial: aviso 'Código Pix copiado' abaixo de y 1250 e 'próxima festa.' além de x 780 abaixo de y 840.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "q255 (y 1255-1442); q681 (x 226-856, y 870-940)",
+      "correcao": "Aviso: subir por cima do pé da janela, com o topo em y ≈ 1060, a partir de 7,95 s, quando o botão já foi tocado. Fecho: três linhas em corpo 82 ('Cadastre sua torcida' / 'antes da' / 'próxima festa.'), mantendo y 560; termina em y ≈ 826."
+    },
+    {
+      "descricao": "Na passagem da festa para a marca, as silhuetas viram mostarda sujo por 2 quadros antes do laranja.",
+      "gravidade": "baixa",
+      "criterio": "efeitos",
+      "evidencia": "folha-trocas-2, 20,867 e 20,900 s",
+      "correcao": "Em PortaViraMarca, aplicar a camada '#FFB020' com mixBlendMode 'screen' até p 0,30 e só depois em modo normal: a luz sobe pelas partes claras e a silhueta fica marrom até ser coberta."
+    },
+    {
+      "descricao": "Acabamento do recorte: degrau na haste da bandeira e contorno facetado na cabeça da frente.",
+      "gravidade": "cosmetica",
+      "criterio": "tecnica",
+      "evidencia": "q606, x ≈ 755, y ≈ 745; q556, cabeça em x 160-460, y 625-800",
+      "correcao": "Limitar o pano à esquerda da haste desenhada em inteira() (4 px de folga) e suavizar a máscara da cabeça da frente com desfoque de 3 px seguido de novo corte em 0,5."
+    }
+  ],
+  "riscos": [
+    "Movimento, curvas e tremor foram inferidos de folhas com passo de 1 a 12 quadros: conferir no vídeo o pulo da câmera com a bateria depois de 18,9 s e a velocidade da travessia.",
+    "Reduzir o público no começo da travessia (linha 253) aumenta o crescimento até 18,9 s; se parecer zoom, começar em 0,70.",
+    "A frase da portaria aparece 0,7 s antes de a voz começar (11,12 contra 11,85 s): no som ligado, quem lê rápido chega antes da narração.",
+    "O nome da torcida fictícia no ingresso (10,2-11,0 s) é do produto real, mas encosta na regra H4: o dono precisa saber.",
+    "A festa sem nenhum elemento próprio de torcida tem teto: para passar disso seria preciso filmagem autorizada de uma torcida (bateria, faixa, camisa), que o pacote diz não existir."
+  ],
+  "argumento_contra_o_meu_veredito": "Os defeitos que derrubam as notas duram pouco (0,4 s na chegada à porta, 0,7 s no convite enviado) ou aparecem em still ampliado; a 30 q/s num celular, com a voz por cima, quase ninguém os nomearia, e a peça já teria padrão para ir ao dono. Do outro lado, um avaliador mais duro vetaria: mais de um terço do vídeo é janela de aplicativo sobre fundo marrom, e a virada, que é a recompensa, abre parecendo uma sala de cinema.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}
