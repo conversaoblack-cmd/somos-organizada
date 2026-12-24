@@ -1,5 +1,5 @@
 {
-  "gerado": "2026-12-24T01:35:25.267Z",
+  "gerado": "2026-12-24T01:38:46.590Z",
   "alvo": {
     "lufs": -14,
     "toleranciaLufs": 1,
@@ -11,7 +11,7 @@
   "formato": "vertical",
   "medidas": {
     "arquivo": "/tmp/claude-0/s/191308205529/scratchpad/festa-r16.mp4",
-    "bytes": 34183944,
+    "bytes": 34181836,
     "duracao": 27.904,
     "largura": 1080,
     "altura": 1920,
@@ -21,7 +21,7 @@
     "espacoDeCor": "bt709",
     "primarias": "bt709",
     "transferencia": "bt709",
-    "bitrateVideo": 9475025,
+    "bitrateVideo": 9474423,
     "deriva": 0.004,
     "integradoLufs": -14.1,
     "faixaLu": 2.7,

@@ -170,7 +170,7 @@ const Produto: React.FC = () => {
   const sobeVerde = passa(volta, 9);
   const convidado = passa(enviado, 6);
   const PIX = 655; // acaba antes do QR do Pix; o aviso flutua embaixo, solto, como no produto
-  const h = PIX - 170 * pago + 311 * desce + 90 * folha - 296 * convidado; // o convite enviado fecha logo abaixo do aviso
+  const h = PIX - 170 * pago + 311 * desce + 90 * folha - 322 * convidado; // o convite enviado fecha logo abaixo do aviso
   const H_LEITOR = 1165;
   const bate = BATE(f - liberado) + BATE(f - jaUsado);
   const nega = NEGA(f - jaUsado);
@@ -224,7 +224,7 @@ const Produto: React.FC = () => {
               <Tela src="convite-enviado.png" topo={TOPO_ENVIADO} />
               {/* o aviso real flutua sobre o parágrafo, que não dá tempo de ler */}
               <div style={{position: 'absolute', left: 0, right: 0, top: 367, bottom: 0, backgroundImage: `linear-gradient(180deg, rgba(11,16,27,0) 0%, ${COR_FOLHA} 3%)`}} />
-              <div style={{position: 'absolute', left: 30, top: 398 + (1 - passa(enviado + 3, 6)) * 60, width: 1076 * ESC, height: 174 * ESC, borderRadius: 46, overflow: 'hidden', transform: 'scale(0.94)', transformOrigin: '0 0', opacity: passa(enviado + 3, 6), boxShadow: '0 20px 50px rgba(0,0,0,0.6)'}}>
+              <div style={{position: 'absolute', left: 26, top: 371 + (1 - passa(enviado + 3, 6)) * 60, width: 1076 * ESC, height: 174 * ESC, borderRadius: 46, overflow: 'hidden', transform: 'scale(0.948)', transformOrigin: '0 0', opacity: passa(enviado + 3, 6), boxShadow: '0 20px 50px rgba(0,0,0,0.6)'}}>
                 <Img src={arq('telas/convite-enviado.png')} style={{position: 'absolute', left: -47 * ESC, top: -1218 * ESC, width: 1170 * ESC}} />
               </div>
             </Pagina>
