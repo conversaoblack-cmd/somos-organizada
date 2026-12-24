@@ -1,0 +1,148 @@
+{
+  "avaliador": "marketing-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Corrigir o mastro que termina no ar na volta à porta (quadros 520 a ~535) e dar mais festa ao clímax (567 a 622), hoje ocupado por uma nuca e um dorso escuros. Sem isso a peça funciona, mas não chega a 9 em direção de arte e composição.",
+  "evidencias_usadas": [
+    "rodada-11/pacote.md",
+    "auditoria/rubrica.md",
+    "auditoria/rubrica-visual.md",
+    "auditoria/criterios-visual.json",
+    "02-direcao-de-arte.md",
+    "03-copy.md",
+    "docs/jurisprudencia-do-dono.md",
+    "marca/marca.md",
+    ".claude/skills/somos-direcao-reels/SKILL.md",
+    "sincronia.md",
+    "qc.json",
+    "evidencias/folha-peca.jpg",
+    "evidencias/folha-gancho.jpg",
+    "evidencias/folha-sistema.jpg",
+    "evidencias/folha-trocas.jpg",
+    "evidencias/folha-trocas-2.jpg",
+    "evidencias/folha-portaria.jpg",
+    "evidencias/folha-virada.jpg",
+    "evidencias/folha-fechamento.jpg",
+    "evidencias/onda.png",
+    "evidencias/sf-0, 45, 105, 130, 200, 225, 255, 285, 325, 350, 370, 393, 412, 435, 465, 485, 526, 541, 556, 571, 606, 628, 641, 681, 781 (.jpg)",
+    "src/composicoes/festa/Festa.tsx (linhas 50 a 359, para dar valores nas correções)",
+    "scripts/compor-porta-festa.py (linhas 176 a 325, para dar valores nas correções)"
+  ],
+  "notas": {
+    "direcao_de_arte": 8.7,
+    "composicao": 8.6,
+    "tipografia": 9.1,
+    "ritmo": 8.8,
+    "mockups": 8.8
+  },
+  "justificativa": {
+    "direcao_de_arte": {
+      "natureza": "execucao",
+      "texto": "Há uma imagem-conceito própria e contável: a festa acesa do outro lado da porta, o homem preso nela no gancho, a mesma porta vazia na virada, a câmera atravessando, e a festa que se fecha e vira o quadrado amarelo da marca. Uma luz âmbar só costura tudo. Q2: não parece vídeo de banco com interface por cima e não serviria a um app de ingresso qualquer, então passa de 8.",
+      "por_que_nao_e_10": "O clímax promete 'curte a festa' e mostra uma nuca e um dorso escuros parados, uma mão e um céu laranja liso que lembra pôr do sol. Na volta à porta, o bandeirão da esquerda tem o mastro terminando no céu (sf-526). São as duas falhas que ainda denunciam composição."
+    },
+    "composicao": {
+      "natureza": "execucao",
+      "texto": "Um herói por quadro em quase toda a peça, frase sempre no mesmo lugar (y 290) e sem cobrir o que se lê. O gancho se lê em 1 s: homem preto no centro, festa clara atrás. LIBERADO e JÁ UTILIZADO ocupam o quadro com força.",
+      "por_que_nao_e_10": "No gancho o mastro do bandeirão termina no ombro do homem e parece que ele o carrega. Na virada, o dorso escuro toma cerca de um terço do quadro. O aviso do Pix é mais largo que a janela. Em 'Pagamento confirmado!' o cartão acaba em y 1075 e sobra um vazio preto de ~845 px."
+    },
+    "tipografia": {
+      "natureza": "execucao",
+      "texto": "Archivo 800, corpo 78 na peça e 92 no fecho, um destaque amarelo por frase, frase inteira desde o corte e palavra que acende com a voz. Lê no mudo desde o quadro 0. O contraste segura até sobre o céu laranja (sf-606).",
+      "por_que_nao_e_10": "O parágrafo do convite é miúdo para o tempo que fica, 'banco.' sobra sozinho na segunda linha do aviso do Pix, e as palavras apagadas do fecho ficam cinza-amarronzadas sobre fundo marrom."
+    },
+    "ritmo": {
+      "natureza": "hipotese",
+      "texto": "Gancho de 3,1 s com a frase completa, produto em ações curtas presas à fala, recusa segurando 1,5 s para ser lida, bateria que abre no impacto (visível na onda aos ~18,9 s) e parada final de cerca de 1 s. Movimento entre quadros foi inferido pelas folhas.",
+      "por_que_nao_e_10": "Entre 12,15 e 13,95 s passam toque, carregamento, 'Convite enviado', troca de celular, foco do QR e LIBERADO; o 'Convite enviado' fica parado só ~0,45 s com quatro textos. O fecho, em contraste, tem 6,7 s de fundo quase igual.",
+      "metrica_que_confirma": "Retenção nos 3 s e taxa de pulo (gancho); retenção média, com atenção a uma queda entre 12 e 14 s e a partir de 21 s (fecho); cliques no link da bio."
+    },
+    "mockups": {
+      "natureza": "execucao",
+      "texto": "Telas reais, sem moldura desenhada, com ~960 px de largura e nítidas. A conversa na mão filmada é crível em perspectiva, luz e oclusão do polegar. No leitor, o ingresso se lê como outro celular diante da câmera, e LIBERADO / JÁ UTILIZADO se entendem sem som.",
+      "por_que_nao_e_10": "O aviso do Pix sai da largura da janela (x 30 a 1050 contra 63 a 1017). Em 'Convite enviado', um aviso verde corta outro aviso verde e parece erro de tela. Os recortes de cima estão apertados: 'R$ 88,00' e 'Convidar porteiro' ficam a ~35 px da borda."
+    }
+  },
+  "pontos_fortes": [
+    "A porta abre e fecha a história: mesma porta, com e sem o homem, e a câmera atravessa sem corte. É a ideia da copy virada imagem.",
+    "Quadro 0 já é o gancho: silhueta central, festa clara atrás e 'sempre perde' em amarelo, legível no mudo.",
+    "A conversa do grupo ('ver Pix', 'Meu nome tá na lista?', comprovante.pdf repetido) mostra a dor da diretoria sem precisar da voz e sem expor dado de recebedor.",
+    "LIBERADO e JÁ UTILIZADO, com o mesmo nome e o mesmo código, provam 'uma vez só' em dois quadros.",
+    "A festa que se fecha e vira o quadrado amarelo do logo traz a marca por causa da cena, não por cartela.",
+    "Fecho com um passo só: marca, frase e 'Link na bio', tudo acima de y 1250."
+  ],
+  "problemas": [
+    {
+      "descricao": "Na volta à porta, o mastro do bandeirão da esquerda afina e termina no céu, acima do público: a bandeira flutua. Acontece no plano em que o espectador reconhece a porta do gancho.",
+      "gravidade": "media",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-526 (ponta do mastro em ~x 516, y 965, com o público só perto de y 1060); folha-virada 17,400 e 17,567",
+      "correcao": "Em scripts/compor-porta-festa.py, função inteira(): aumentar o prolongamento da haste de mais=420 para mais=1100 (no tamanho do começo da travessia são ~100 px a mais para baixo; o público, que é opaco, corta a haste). Conferir os quadros 520 a 540 um a um: a haste tem de sumir atrás de uma cabeça ou ombro."
+    },
+    {
+      "descricao": "O clímax tem pouca festa. Uma nuca e um dorso escuros dominam a metade esquerda, só uma mão se ergue e o céu é um degradê laranja liso. A frase diz 'curte a festa' e a imagem lembra gente parada vendo o pôr do sol.",
+      "gravidade": "media",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-571, sf-606; folha-virada 18,900 a 20,733",
+      "correcao": "Na travessia, reduzir o tamanho final do público de 1.85 para ~1.55 em zs, para a nuca cair de ~330 para ~275 px de largura e caber mais gente e bandeira; reconferir a borda direita (XMAX). Do quadro 567 em diante, manter 15 a 20% da treliça e dos refletores do palco no céu, fora da faixa da frase (y 290 a 540), para a luz ser de festa. Mais braços erguidos exigiriam outro clipe de público de costas em contraluz."
+    },
+    {
+      "descricao": "No gancho, o mastro do bandeirão grande termina exatamente no ombro do homem: parece que ele segura a bandeira, ou seja, que está na festa. Enfraquece a leitura de quem ficou de fora.",
+      "gravidade": "media",
+      "criterio": "composicao",
+      "evidencia": "sf-0 (~x 440, y 910), sf-45 (~x 435, y 920), sf-105 (~x 420, y 910)",
+      "correcao": "Em compor-porta-festa.py, modo 'porta', bandeira m1: mover o pé de 432 para ~375 e reduzir a escala de .47 para ~.42, deixando pelo menos 40 px de luz entre a haste e o ombro nos quadros 0 a 118."
+    },
+    {
+      "descricao": "O 'Convite enviado' mostra um aviso verde cortando outro aviso verde ('E-mail enviado' sem a base, 'Usuário convidado.' por cima). Parece defeito de tela e são quatro textos em ~0,45 s.",
+      "gravidade": "media",
+      "criterio": "mockups",
+      "evidencia": "sf-393; folha-trocas 12,667 a 13,067",
+      "correcao": "Festa.tsx, linhas 226 e 227: subir a máscara de top 367 para ~268 e o aviso real de top 371 para ~274, cobrindo por inteiro o quadro 'E-mail enviado'. Fechar a janela junto: em h, trocar 322 * convidado por ~419 * convidado. Fica título, uma linha e um aviso."
+    },
+    {
+      "descricao": "O trecho da portaria acumula seis estados em 1,8 s, e a confirmação do convite quase não se lê antes de o leitor entrar.",
+      "gravidade": "baixa",
+      "criterio": "ritmo",
+      "evidencia": "folha-trocas 12,133 a 13,467; sincronia.md (envia 12,15; enviado 12,38; leitor 13,02; liberado 13,95)",
+      "correcao": "Adiantar T.enviado de 12,38 para 12,30 e atrasar T.leitor de 13,02 para 13,10: a confirmação ganha ~0,16 s sem tocar na voz. LIBERADO continua em 13,95; conferir se o QR ainda assenta antes do contorno tracejado."
+    },
+    {
+      "descricao": "O aviso 'Código Pix copiado' é mais largo que a janela e chega a 30 px da borda do quadro, com 'banco.' sozinho na segunda linha. Lê como peça solta, desalinhada.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-255 (aviso de x 30 a 1050; janela de x 63 a 1017)",
+      "correcao": "Festa.tsx, linha 193: trocar scale(1.07) por scale(0.99), para o aviso ficar com a largura da janela. A quebra 'banco.' é do produto e pode ficar."
+    },
+    {
+      "descricao": "Em 'Pagamento confirmado!' o cartão encolhe e o quadro fica pesado em cima, com ~845 px de preto embaixo. É a prova principal da frase e ocupa só um quarto da altura.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-285 (cartão de y 590 a 1075); folha-sistema 9,000 a 9,600",
+      "correcao": "Manter a janela mais alta nesse estado (em h, 170 * pago para ~90 * pago) e centrar o conteúdo nela descendo a página ~40 px, sem deixar aparecer o aviso 'Salve o link dos seus ingressos'. Clarear o terço de baixo do fundo o bastante para a porta desfocada ser percebida."
+    },
+    {
+      "descricao": "Recorte apertado no alto das telas: 'R$ 88,00' e 'Convidar porteiro' ficam a ~35 px da borda de cima, enquanto as laterais têm mais ar.",
+      "gravidade": "cosmetica",
+      "criterio": "mockups",
+      "evidencia": "sf-225, sf-350",
+      "correcao": "TOPO_PIX de 346 para ~324 e PIX de 655 para ~676, conferindo se nada do cabeçalho do print entra. No convite, TOPO_CONVITE de 170 para ~156."
+    },
+    {
+      "descricao": "Contorno de recorte visível no clímax: fio escuro à esquerda da nuca e pontas dos dedos mais claras que a mão, meio transparentes.",
+      "gravidade": "baixa",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-571 (~x 90, y 750 a 960), sf-606 (~x 40, y 700 a 970; dedos em ~x 880, y 700)",
+      "correcao": "Na máscara do público, suavizar a beira esquerda da nuca em 2 a 3 px quando houver bandeira atrás e subir a opacidade dos dedos ao mesmo valor da palma nos quadros 567 a 622."
+    }
+  ],
+  "riscos": [
+    "O valor 'R$ 88,00' é do ingresso fictício, não do plano da Somos, então não fere a regra de não mostrar preço. Quem vê rápido e no mudo pode confundir; o texto do post já diz que os dados são fictícios.",
+    "O botão 'Enviar convite' (~y 1303) e o aviso do Pix (y 1255 a 1440) ficam abaixo de y 1250, faixa que o texto do post pode cobrir. A frase e o resultado seguem legíveis sem eles.",
+    "'Link na bio' tem cara de botão, mas não é clicável no Reels. A peça depende de o link da bio levar direto ao cadastro.",
+    "27,9 s passa da faixa de 15 a 25 s do formato; a retenção depois dos 21 s é a que mais pode sofrer.",
+    "Não ouvi o som nem vi o vídeo em movimento: curva da câmera, pulo com a bateria e naturalidade da rolagem foram inferidos."
+  ],
+  "argumento_contra_o_proprio_veredito": "O público vê isto uma vez, no celular, em 28 s. O mastro no ar dura cerca de meio segundo num plano escuro, a tangência com o ombro pode nem ser notada e o clímax é carregado pela bateria que abre. A ideia da porta já está clara e própria; segurar a peça por esses detalhes pode custar mais que publicar e medir. No sentido oposto, quem for mais duro dirá que o clímax é justamente a recompensa prometida e que, com uma nuca no lugar da festa, a nota de direção de arte deveria ficar em 8.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

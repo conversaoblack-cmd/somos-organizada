@@ -141,3 +141,7 @@ laranja e só então vira o amarelo da marca, sem tom esverdeado.
 do gancho. A sombra atrás da frase cai em curva, sem linha no céu, e o pano dos bandeirões corta a luz do refletor. Atrás do pescoço do homem na porta só há luz.
 A folha "Convidar porteiro" fica inteira e parada até o toque, que cai na palavra "escala"; "Convite enviado" ocupa a janela com o aviso real por cima. O fundo
 das telas deixa ver a porta. No fecho, a festa clareia em laranja, com as silhuetas ainda legíveis, e vira o amarelo da marca.
+
+**Depois da rodada 11 (24/12):** a bandeira do gancho fica longe do homem (ele está fora da festa); na volta à porta as hastes nascem no público; dentro da festa o quadro
+é mais aberto e a treliça do palco ainda se lê no alto, para ser noite de show e não pôr do sol; o fundo das telas é a porta acesa, reconhecível nas laterais; "Convite
+enviado" é o print real inteiro, sem rearrumar; o ingresso apaga enquanto a folha do convite sobe.

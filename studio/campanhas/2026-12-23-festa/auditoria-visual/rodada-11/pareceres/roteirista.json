@@ -1,0 +1,98 @@
+{
+  "avaliador": "roteirista",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Tirar o mastro do bandeirão de cima do ombro do homem no gancho (quadros 0 a 118) e limpar o cartão 'E-mail enviado' cortado sob o aviso (quadros 375 a 392).",
+  "evidencias_usadas": [
+    "pacote.md", "sincronia.md", "qc.json",
+    "evidencias/folha-peca.jpg", "evidencias/folha-gancho.jpg", "evidencias/folha-sistema.jpg", "evidencias/folha-trocas.jpg", "evidencias/folha-trocas-2.jpg", "evidencias/folha-portaria.jpg", "evidencias/folha-virada.jpg", "evidencias/folha-fechamento.jpg", "evidencias/onda.png",
+    "evidencias/sf-0, 45, 105, 130, 200, 225, 255, 285, 325, 350, 370, 393, 412, 435, 465, 485, 526, 541, 556, 571, 606, 628, 641, 681, 781 (.jpg)",
+    "studio/auditoria/rubrica.md", "studio/auditoria/rubrica-visual.md", "studio/auditoria/criterios-visual.json",
+    "studio/campanhas/2026-12-23-festa/02-direcao-de-arte.md", "studio/campanhas/2026-12-23-festa/03-copy.md",
+    "studio/docs/jurisprudencia-do-dono.md", "studio/marca/marca.md", "studio/.claude/skills/somos-direcao-reels/SKILL.md",
+    "studio/src/composicoes/festa/Festa.tsx e studio/scripts/compor-porta-festa.py (só para dar valor às correções)"
+  ],
+  "notas": {"composicao": 8.7, "tipografia": 9.1, "ritmo": 9.0, "animacao": 8.8},
+  "justificativa": {
+    "composicao": {
+      "natureza": "execucao",
+      "texto": "Um herói por quadro em quase toda a peça: o homem no vão, a conversa na mão, uma janela só no sistema, a cor cheia do resultado. Frase sempre em y 290, dentro da zona segura, e a mesma porta abre e fecha a história.",
+      "por_que_nao_e_10": "No gancho, o mastro do bandeirão grande termina no ombro esquerdo do homem (sf-0, sf-45, sf-105): por quase 4 s ele pode ser lido como quem carrega a bandeira, ou seja, como quem está na festa, o contrário da frase. Além disso, 'Pagamento confirmado!' ocupa só 485 px de altura e deixa a metade de baixo vazia, e na virada a massa preta das costas toma cerca de 45% do quadro."
+    },
+    "tipografia": {
+      "natureza": "execucao",
+      "texto": "Archivo pesada, corpo 78 (92 no fecho), frase inteira desde o corte, um destaque por frase, acendendo com a voz. O gancho se lê no quadro 0 sem som, com o amarelo já presente. A sombra segura o contraste sobre o céu laranja da virada.",
+      "por_que_nao_e_10": "Na cena do convite a frase fica a cerca de 33 px da janela, contra cerca de 50 px nas outras cenas de sistema, e o título 'Convidar porteiro' cola nela. Sobre o laranja da virada (sf-571), o amarelo é o destaque de menor contraste da peça. O parágrafo do convite tem corpo aproximado de 36 px, abaixo dos 40 px da regra."
+    },
+    "ritmo": {
+      "natureza": "hipotese",
+      "texto": "Os cortes caem no começo das frases, cada resultado tem respiro (LIBERADO cerca de 1 s, JÁ UTILIZADO cerca de 1,5 s) e a festa respira de 18,9 a 20,8 s. A recompensa chega a cada 3 a 5 s.",
+      "por_que_nao_e_10": "De 12,15 a 13,95 s passam cinco estados (toque, envio, convite enviado, leitor, LIBERADO). 'Convite enviado' fica parado cerca de 0,45 s: percebe-se, mas não se lê.",
+      "metrica_que_confirma": "Curva de retenção do post: sem degrau entre 11 e 14 s confirma; queda nesse trecho derruba. Retenção nos 3 s e retenção média para o conjunto."
+    },
+    "animacao": {
+      "natureza": "execucao",
+      "texto": "As telas agem de verdade: toque, botão que responde, aviso, envio, QR que chega torto e assenta, contorno de leitura, recusa que balança. A festa que se fecha e vira o quadrado da marca tem função. Movimento inferido pelas folhas de quadros.",
+      "por_que_nao_e_10": "Em 'Convite enviado' o aviso 'Usuário convidado.' sobe por cima do cartão 'E-mail enviado' e o corta ao meio (sf-393): dois verdes encavalados parecem defeito de tela, não resposta do sistema. Na virada, quase só a bandeira e a câmera se mexem; o público pouco reage ao impacto."
+    }
+  },
+  "pontos_fortes": [
+    "O quadro 0 já entrega a perda no mudo: ele fora, a festa acesa atrás e 'sempre perde' em amarelo.",
+    "A mesma porta do gancho volta vazia e a câmera a atravessa: o payoff da promessa é visual, sem explicação.",
+    "O par LIBERADO e JÁ UTILIZADO se entende sem som e prova 'uma vez só' com o mesmo ingresso.",
+    "A lista com 'ver Pix' e a sequência de comprovantes mostram o trabalho da diretoria sem dado de ninguém.",
+    "A frase nunca muda de lugar antes do fecho e acende junto com a voz."
+  ],
+  "problemas": [
+    {
+      "descricao": "O mastro do bandeirão grande encosta no ombro esquerdo do homem e parece sair dele. Ele pode ser lido como quem carrega a bandeira.",
+      "gravidade": "media",
+      "criterio": "composicao",
+      "evidencia": "sf-0 (mastro chega em x 440, y 910), sf-45, sf-105; folha-gancho de 0 a 3,73 s",
+      "correcao": "compor-porta-festa.py, modo porta, quadros 0 a 118: em poe(FA, ...) trocar a escala .47 por .40 e o pé do mastro de x 432+8*sin para 375+6*sin, para ele nascer no meio do público com pelo menos 40 px de luz entre o mastro e o ombro. Conferir nos quadros 0, 45 e 105, já com o avanço de 13%."
+    },
+    {
+      "descricao": "O aviso 'Usuário convidado.' cobre metade do cartão 'E-mail enviado': dois verdes encavalados, um deles cortado.",
+      "gravidade": "media",
+      "criterio": "animacao",
+      "evidencia": "sf-393 (corte em y 867); folha-trocas de 12,53 a 13,07 s",
+      "correcao": "Festa.tsx, bloco `convidado`: começar o degradê de COR_FOLHA acima do cartão (top 367 para cerca de 255) e subir o aviso junto (top 371 para cerca de 275), para sobrar título, linha do Rafael e um aviso só. Reduzir a altura final da janela na mesma medida (322 para cerca de 418)."
+    },
+    {
+      "descricao": "'Convite enviado' fica parado cerca de 0,45 s antes de o leitor empurrar a janela.",
+      "gravidade": "baixa",
+      "criterio": "ritmo",
+      "evidencia": "folha-trocas de 12,53 a 13,07 s; sincronia.md (enviado 12,38; leitor 13,02)",
+      "correcao": "Sem mexer na voz: T.enviado de 12,38 para 12,28 e T.leitor de 13,02 para 13,15 (ainda dentro de 'ler'). O estado ganha cerca de 0,23 s; LIBERADO continua em 13,95. Conferir se o QR ainda assenta antes do contorno."
+    },
+    {
+      "descricao": "Na cena do convite a janela sobe demais e o título dela cola na frase.",
+      "gravidade": "baixa",
+      "criterio": "tipografia",
+      "evidencia": "sf-350 e sf-370: frase termina perto de y 457 e a janela começa em y 490",
+      "correcao": "Festa.tsx, `y` do Produto: trocar o recuo de 100 por 84 e o retorno de 24 por 8. O vão passa a cerca de 49 px, a posição do leitor não muda e o botão fica perto de y 1320, ainda acima de 1536."
+    },
+    {
+      "descricao": "'Pagamento confirmado!' é a prova de 'confere o Pix' e aparece numa janela baixa, com a metade de baixo do quadro vazia.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-285 (janela de y 592 a 1076)",
+      "correcao": "Quadros 265 a 288: ampliar o conteúdo não cabe na largura; dar mais altura à janela (170 para cerca de 90 na conta de `h`) e centralizar o selo e o texto nela, sem deixar aparecer o aviso 'Salve o link'."
+    },
+    {
+      "descricao": "Na volta à porta, o mastro do bandeirão da esquerda parece acabar no ar, antes da cabeça ao lado.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-526 (ponta perto de x 516, y 965)",
+      "correcao": "compor-porta-festa.py, modo travessia, quadros 0 a 15: deslocar o pé do mastro cerca de 25 px para a direita ou engrossar a haste na ponta, para ela sumir atrás da cabeça e não antes dela."
+    }
+  ],
+  "riscos": [
+    "A festa da virada é contemplativa: público de costas, uma mão erguida e pouca reação ao impacto. O som carrega boa parte da energia; no mudo o payoff é mais fraco. Para ir além seria preciso filmagem de torcida pulando, sem escudo, que o pacote diz não existir.",
+    "As frases 2 e 3 têm três linhas e dividem o olho com telas que também têm texto. A copy está aprovada; registro apenas o efeito na imagem.",
+    "O fecho dura cerca de 6,7 s com a mesma composição; a saída antes da garantia ('só paga') é possível.",
+    "Não assisti ao vídeo: movimento e som foram inferidos de quadros, tempos e forma de onda."
+  ],
+  "contra_o_proprio_veredito": "O homem é preto puro e nítido, e a bandeira é marrom e desfocada: a diferença de plano pode bastar para ninguém ligar o mastro ao ombro, ainda mais com o olho na frase. O aviso encavalado dura cerca de meio segundo. Se for assim, os dois problemas são baixos e composição e animação já estariam em 9.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

@@ -1,0 +1,202 @@
+{
+  "avaliador": "motion-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Antes do render final, corrigir os dois defeitos de composição na volta à porta (quadros 520 a ~530): a haste da bandeira que termina no ar e a tarja preta à esquerda do vão. Para todos os critérios chegarem a 9 faltam também o fundo das telas (6,9 a 17,3 s), o céu vazio da festa (18,6 a 20,7 s) e o cartão 'E-mail enviado' cortado pelo aviso.",
+  "evidencias_usadas": [
+    "auditoria-visual/rodada-11/pacote.md",
+    "auditoria-visual/rodada-11/sincronia.md",
+    "auditoria-visual/rodada-11/qc.json",
+    "evidencias/folha-peca.jpg",
+    "evidencias/folha-gancho.jpg",
+    "evidencias/folha-sistema.jpg",
+    "evidencias/folha-trocas.jpg",
+    "evidencias/folha-trocas-2.jpg",
+    "evidencias/folha-portaria.jpg",
+    "evidencias/folha-virada.jpg",
+    "evidencias/folha-fechamento.jpg",
+    "evidencias/onda.png",
+    "evidencias/sf-0, 45, 105, 130, 200, 225, 255, 285, 325, 350, 370, 393, 412, 435, 465, 485, 526, 541, 556, 571, 606, 628, 641, 681, 781 (.jpg)",
+    "studio/auditoria/criterios-visual.json",
+    "studio/auditoria/rubrica-visual.md",
+    "studio/auditoria/rubrica.md",
+    "02-direcao-de-arte.md",
+    "03-copy.md",
+    "studio/docs/jurisprudencia-do-dono.md",
+    "studio/marca/marca.md",
+    "studio/.claude/skills/somos-direcao-reels/SKILL.md",
+    "studio/src/composicoes/festa/Festa.tsx (para dar valores nas correções)",
+    "studio/scripts/compor-porta-festa.py (para achar a causa da haste solta e da tarja)",
+    "studio/public/festa/LICENCAS.md",
+    "web/src/modulos/admin/ConviteUsuario.tsx (só busca: os textos 'Convite enviado', 'E-mail enviado' e 'Usuário convidado.' existem no produto)"
+  ],
+  "notas": {
+    "direcao_de_arte": 8.6,
+    "composicao": 8.6,
+    "motion": 8.8,
+    "tres_d": 8.2,
+    "animacao": 9.0,
+    "efeitos": 8.6,
+    "tipografia": 9.0,
+    "mockups": 8.6,
+    "ritmo": 9.0,
+    "fidelidade_visual": 9.2,
+    "tecnica": 8.7
+  },
+  "justificativa": {
+    "direcao_de_arte": {
+      "natureza": "execucao",
+      "texto": "A ideia é própria e se lê sem som: homem preso no contraluz da porta, a festa acesa do outro lado, e na virada a câmera atravessa a mesma porta. Não serviria para um aplicativo de ingresso qualquer, porque a porta e os bandeirões contam a história da diretoria. A festa que se fecha e vira o quadrado amarelo da marca amarra o fim.",
+      "por_que_nao_e_10": "Por 10,4 s (6,9 a 17,3 s, 37% da peça) o mundo some: o fundo vira um marrom chapado em que a porta não se reconhece (sf-255, sf-325, sf-435) e a cena passa a ser cartão de interface sobre degradê. Na recompensa, o palco também some e o céu liso lê como pôr do sol ao ar livre (sf-606)."
+    },
+    "composicao": {
+      "natureza": "execucao",
+      "texto": "Um herói por quadro, frase sempre em y 290, silhueta centrada no vão, janela do produto com 950 a 980 px de largura. A hierarquia se entende em menos de 1 s em quase todos os quadros.",
+      "por_que_nao_e_10": "Em 'Pagamento confirmado!' (sf-285) a janela acaba em y 1075 e os 44% de baixo são preto vazio. O botão 'Enviar convite' e o toque ficam em y 1250 a 1358, abaixo da zona essencial (sf-370). Na festa, a nuca e as costas do homem da frente tomam a metade esquerda e tapam a bandeira (sf-606)."
+    },
+    "motion": {
+      "natureza": "execucao",
+      "texto": "Câmera com intenção: passo para cima dele em 'Fica na porta', travessia única de 520 a 622, janela que muda de altura com o conteúdo, resultado que bate e assenta. O fecho é claro quadro a quadro (623 a 636).",
+      "por_que_nao_e_10": "Depois do impacto (18,9 s) a recompensa quase não cresce: de 19,07 a 20,73 s os quadros são quase iguais, com a mesma mão e a mesma bandeira. O pulo da câmera com a bateria está no código, mas não se percebe nos quadros a cada 5; é inferência."
+    },
+    "tres_d": {
+      "natureza": "execucao",
+      "texto": "Avaliado como matéria, luz, profundidade e câmera da filmagem composta. O gancho tem três planos críveis (homem, público, palco) e a luz lambe o piso. O leitor com o outro celular torto e fora de foco é a melhor peça de profundidade do miolo.",
+      "por_que_nao_e_10": "Na volta à porta a composição se denuncia: a haste do bandeirão termina no ar em (516, 965), sem ninguém embaixo; há uma tarja preta de x 18 a 50 à esquerda do vão; e as cabeças da esquerda estão desfocadas ao lado de outras nítidas no mesmo plano (sf-526). Na festa, o recorte tem fio claro em volta da nuca e do boné (sf-571, sf-606)."
+    },
+    "animacao": {
+      "natureza": "execucao",
+      "texto": "As telas fazem ações reais: toque, botão que afunda, aviso, giro de envio, contorno tracejado no QR, LIBERADO que bate e JÁ UTILIZADO na palavra 'uma'. A conversa rola com o polegar. Cada palavra acende com a voz.",
+      "por_que_nao_e_10": "'Convite enviado' fica legível por ~0,5 s (12,53 a 13,0 s) e entra com margem e escala diferentes da folha anterior, o que dá um pequeno salto (folha-trocas, 12,40 → 12,53)."
+    },
+    "efeitos": {
+      "natureza": "execucao",
+      "texto": "Luz âmbar com função, sombra da frase sem linha, clarão preso ao impacto, desfoque só onde conta profundidade. Nada de partícula nem brilho de enfeite.",
+      "por_que_nao_e_10": "Fio claro de recorte no pescoço e no boné (sf-571 em ~(340, 1000); sf-606 em ~(330, 1010)); pontas dos dedos que se dissolvem no clarão (sf-606, y 695 a 720); anéis de degradê no céu amarelo do fecho (sf-628)."
+    },
+    "tipografia": {
+      "natureza": "execucao",
+      "texto": "Archivo 800, corpo 78 e 92, frase inteira desde o corte, um destaque amarelo por frase, posição constante e dentro de x 125 a 955. Lê-se bem no celular.",
+      "por_que_nao_e_10": "Sobre a festa clara o amarelo perde força contra o âmbar e a palavra apagada (70%) fica perto da acesa (sf-571). 'Você escala alguém…' fica 0,73 s inteira apagada antes de a voz começar (11,12 a 11,85 s)."
+    },
+    "mockups": {
+      "natureza": "execucao",
+      "texto": "Sem moldura falsa, telas reais nítidas e grandes: 'Pagamento confirmado!', QR, LIBERADO e JÁ UTILIZADO leem de longe. O celular na mão é crível e a conversa conta a dor sozinha.",
+      "por_que_nao_e_10": "Em 'Convite enviado' o aviso 'Usuário convidado.' corta ao meio o cartão 'E-mail enviado': parece erro de tela (sf-393). O texto de apoio do convite e os rótulos do ingresso ficam abaixo dos 40 px de altura pedidos pela H3 (sf-325, sf-350)."
+    },
+    "ritmo": {
+      "natureza": "hipotese",
+      "texto": "Os cortes caem no começo das frases, LIBERADO fica 1,0 s, JÁ UTILIZADO 1,5 s, e há respiro antes da marca. O fecho dá tempo de ler as duas frases.",
+      "por_que_nao_e_10": "Entre 11,0 e 14,0 s passam quatro estados (folha, envio, enviado, leitor) e 'Convite enviado' é o que menos se lê. 'Pagamento confirmado!' fica parado ~0,8 s, contra 1,1 s pela regra de leitura.",
+      "metrica_que_confirma": "retenção nos 3 s e curva de retenção entre 11 e 14 s e em 19 s; retenção média da peça"
+    },
+    "fidelidade_visual": {
+      "natureza": "execucao",
+      "texto": "Logo 2×2 correto, azul só na ação, amarelo no destaque e na marca, verde e laranja só dentro do produto. Nome, código e CPF são os mesmos do ingresso à recusa, e a entrada às 19:19 combina com a festa às 19:00. Nenhum dado de recebedor aparece.",
+      "por_que_nao_e_10": "A sobreposição dos dois avisos no convite mostra o produto pior do que ele é."
+    },
+    "tecnica": {
+      "natureza": "execucao",
+      "texto": "QC limpo: 1080×1920, 30 q/s, −14,1 LUFS, true peak −1,6 dBTP, sem preto nem congelado. Os picos da onda coincidem com os resultados do leitor e com o impacto em 18,9 s.",
+      "por_que_nao_e_10": "A tarja preta à esquerda do vão é área sem imagem na ampliação (sf-526), que o QC automático não pega. Há também anéis de degradê no quadro 628 e textura de bloco leve no marrom de cima (sf-225, sf-435)."
+    }
+  },
+  "testes": {
+    "polegar": "Passa. No quadro 0 e no 45 a silhueta no vão aceso e 'sempre perde' em amarelo já contam a perda.",
+    "mudo": "Passa. As frases inteiras e as telas contam a história sem voz.",
+    "leitura": "Passa nas frases (corpo 78 e 92). Falha leve em 'Convite enviado' (~0,5 s) e 'Pagamento confirmado!' (~0,8 s para 1,1 s).",
+    "zona_segura": "Frases dentro da zona. Fora dela: aviso do Pix (y 1255 a 1441), botão Enviar convite (y 1250 a 1358) e a ponta de 'festa.' no fecho (x 857 abaixo de y 840; limite 780). O pacote desta rodada não traz folha com o contorno da zona: medi nos quadros.",
+    "hierarquia": "Um foco por quadro, com exceção de sf-606, em que a nuca da frente disputa com a bandeira e a mão.",
+    "intencao": "Todo movimento tem motivo; não há flutuação genérica.",
+    "marca": "Passa.",
+    "som": "Passa pelo que dá para ver na onda e na tabela de sincronia; não ouvi o áudio."
+  },
+  "pontos_fortes": [
+    "Imagem-conceito forte no quadro 0: silhueta, vão aceso e frase em três linhas, sem competição (sf-0).",
+    "A história abre e fecha na mesma porta, e o som abre junto com a imagem em 18,9 s.",
+    "Conversa do grupo na mão: 'ver Pix', 'Meu nome tá na lista?' e a pilha de comprovantes mostram o problema sem narrador (sf-130, sf-200).",
+    "O par LIBERADO → mesmo QR → JÁ UTILIZADO prova a frase no mesmo instante em que a voz a diz (folha-portaria).",
+    "A festa que se fecha como uma porta de luz e pousa no quadrado amarelo do logo (folha-trocas-2)."
+  ],
+  "problemas": [
+    {
+      "descricao": "Na volta à porta, a haste do bandeirão da frente termina no ar, longe do público: a bandeira flutua.",
+      "gravidade": "media",
+      "criterio": "tres_d",
+      "evidencia": "sf-526: a haste acaba em ~(516, 965) e a linha do público ali está em ~y 1070; também em 17,40 e 17,57 s na folha-virada",
+      "correcao": "Quadros 520 a ~532, compor-porta-festa.py: em `inteira()`, passar `mais` de 420 para 1200 (a haste cresce para baixo na mesma reta), para ela sempre sumir atrás das cabeças. Conferir nos quadros 0, 7 e 14 da travessia que o pé fica abaixo de y 1070."
+    },
+    {
+      "descricao": "Tarja preta vertical entre o batente esquerdo e a festa: falta imagem nessa faixa, e o vão parece ter um recorte errado.",
+      "gravidade": "media",
+      "criterio": "tecnica",
+      "evidencia": "sf-526, x 18 a 50, y 657 a 1140; a mesma faixa escura aparece em 17,40 e 17,57 s na folha-virada",
+      "correcao": "compor-porta-festa.py, travessia: pela conta do enquadramento (zs 0,62), a janela pede ~70 px à esquerda do que foi preenchido. Aumentar o preenchimento da esquerda de 600 para 800 px (`np.pad` … (800,0) e `xs+=800`) e levar o trecho desfocado de `:700` para `:900`. Conferir que x 18 a 50 mostra luz da festa nos quadros 520 a 530."
+    },
+    {
+      "descricao": "Durante todo o miolo o fundo é um marrom chapado e, abaixo da janela, preto vazio. A porta não se reconhece e a cena vira cartão de interface sobre degradê.",
+      "gravidade": "media",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-225 a sf-485 (6,9 a 17,3 s); pior em sf-285, com 44% do quadro preto abaixo de y 1075",
+      "correcao": "Refazer `fundo-telas.jpg` a partir do quadro 0 da travessia (sem o homem), com desfoque de ~12 px em vez do atual, deixando legíveis a verga em cima e, embaixo, o piso de pedra com a luz âmbar entre y 1250 e 1650 (luminância média de 25 a 35 em 0–255). Manter parado e mais escuro que a janela, para não ferir a H2."
+    },
+    {
+      "descricao": "Dentro da festa o palco some e sobra um céu liso do dourado ao laranja: lê como pôr do sol ao ar livre, não como a festa vista pela porta.",
+      "gravidade": "media",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-541 ainda mostra a treliça; sf-556, sf-571 e sf-606 já não mostram nada no céu",
+      "correcao": "Quadros 556 a 622, compor-porta-festa.py: manter a treliça e os refletores do palco no alto, em y 0 a 270 (acima da frase), em silhueta desfocada com 20 a 25% de contraste. Na prática, limitar `alto` (0,85) e a troca por névoa (0,92) à faixa de y 270 a 700, e aliviar as duas para ~0,45 acima dela."
+    },
+    {
+      "descricao": "A recompensa cresce pouco e o maior elemento é uma nuca escura que tapa a bandeira. 'Curte a festa' fica contemplativo para a bateria aberta.",
+      "gravidade": "baixa",
+      "criterio": "motion",
+      "evidencia": "folha-virada, 19,07 a 20,73 s: quadros quase iguais; sf-606: cabeça de x 35 a 380 e costas em toda a metade esquerda",
+      "correcao": "Quadros 567 a 622: levar o zoom final do público de 1,85 para 2,0, com a borda direita parada em XMAX (a nuca sai em parte pela esquerda e a bandeira aparece mais), e o avanço depois do impacto de 0,13 para 0,22. Se a filmagem amolecer demais, manter 1,85 e mudar só o avanço."
+    },
+    {
+      "descricao": "O aviso 'Usuário convidado.' corta ao meio o cartão 'E-mail enviado': dois avisos verdes empilhados parecem defeito, e a tela só dura ~0,5 s.",
+      "gravidade": "media",
+      "criterio": "mockups",
+      "evidencia": "sf-393 e folha-trocas, 12,67 a 13,07 s",
+      "correcao": "Quadros 371 a 395, Festa.tsx: esconder o cartão 'E-mail enviado' (subir a máscara COR_FOLHA de top 367 para ~262) e pousar só o aviso real logo abaixo do subtítulo (top de 371 para ~285), reduzindo a altura da janela em ~86 px. Ficam título, subtítulo e um aviso."
+    },
+    {
+      "descricao": "O botão 'Enviar convite' e o toque, que provam 'você escala', ficam abaixo da zona essencial.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-370: botão de y 1250 a 1358, toque centrado em y 1305; limite do estúdio y 1250",
+      "correcao": "Quadros 341 a 371, Festa.tsx: FOLHA de 0,93 para 0,86. O centro do toque sobe para ~y 1245 e o texto dos campos perde ~7% do tamanho."
+    },
+    {
+      "descricao": "Fio claro de recorte em volta da nuca, da gola e do boné, do lado em que a luz não justifica.",
+      "gravidade": "baixa",
+      "criterio": "efeitos",
+      "evidencia": "sf-571 em ~(340, 1000) e na borda esquerda da cabeça em x ~90; sf-606 em ~(330, 1010) e x ~40",
+      "correcao": "Quadros 556 a 622: recolher a máscara do público em 1,5 a 2 px antes do desfoque e zerar `beira` onde o fundo atrás é o bandeirão da frente (m1 > 0,3), que é escuro e não gera contraluz."
+    },
+    {
+      "descricao": "Anéis visíveis no degradê do céu quando a festa clareia para virar a marca.",
+      "gravidade": "cosmetica",
+      "criterio": "efeitos",
+      "evidencia": "sf-628, y 50 a 450",
+      "correcao": "Quadros 626 a 628: somar um grão de ~1% à camada em PortaViraMarca, ou adiantar o laranja sólido (opacidade 0 a 1 em p de 0,20 a 0,46 em vez de 0,26 a 0,58)."
+    },
+    {
+      "descricao": "Sobre a festa clara, a palavra que ainda não foi dita quase se confunde com a acesa.",
+      "gravidade": "baixa",
+      "criterio": "tipografia",
+      "evidencia": "sf-571: 'curte a festa.' apagada × 'e' acesa",
+      "correcao": "Quadros 520 a 585: `repouso` da frase da virada de 0,70 para 0,58 e força final da SombraDaVirada de 0,42 para 0,50."
+    }
+  ],
+  "riscos": [
+    "Não assisti ao vídeo nem ouvi o áudio: fluidez da travessia, pulo da câmera e peso do som são inferidos dos quadros, da onda e da tabela de sincronia.",
+    "Alguns valores das correções vêm da leitura do código e não foram renderizados; confirmar nos quadros citados.",
+    "Clarear o fundo das telas pode ferir a H2 se passar da janela em contraste; manter parado e escuro.",
+    "Interface do Reels: o aviso do Pix (y 1255 a 1441) pode ficar sob o texto do post em alguns aparelhos. É apoio, não prova essencial.",
+    "Copy (fora de julgamento): 'na porta' aparece no problema e na solução; a imagem separa bem os dois usos."
+  ],
+  "contra_o_proprio_veredito": "O contra-argumento mais forte é que estou sendo rigoroso com defeitos que quase ninguém verá: a haste solta e a tarja duram cerca de um terço de segundo, numa imagem escura, enquanto o olho lê a frase nova; o fundo calmo do miolo é o que a H2 pede; e o céu limpo ajuda a leitura. Por esse lado, a peça já seria 9 em tudo. Mantenho as notas porque a volta à porta é o quadro que paga a ideia da peça e a meta do dono é padrão de publicidade, em que esses defeitos seriam corrigidos antes de sair. No sentido oposto, alguém poderia vetar por 37% da peça ser cartão sobre fundo marrom; não veto porque as telas são reais, legíveis e provam cada frase.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

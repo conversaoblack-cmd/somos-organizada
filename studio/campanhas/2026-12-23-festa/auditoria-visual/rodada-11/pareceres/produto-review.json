@@ -1,0 +1,86 @@
+{
+  "avaliador": "produto-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Quadros 371 a 400: mostrar o 'Convite enviado' como o produto mostra (cartão 'E-mail enviado' inteiro), sem apagar o parágrafo nem subir o aviso 'Usuário convidado.' para cima dele.",
+  "evidencias_usadas": [
+    "pacote.md", "sincronia.md", "qc.json", "auditoria/rubrica.md", "auditoria/rubrica-visual.md", "auditoria/criterios-visual.json",
+    "02-direcao-de-arte.md", "03-copy.md", "docs/jurisprudencia-do-dono.md", "marca/marca.md", "conhecimento/verdade-do-produto.md (só as linhas de portaria, ingresso e convite)",
+    "evidencias/folha-peca.jpg", "evidencias/folha-gancho.jpg", "evidencias/folha-sistema.jpg", "evidencias/folha-trocas.jpg", "evidencias/folha-trocas-2.jpg", "evidencias/folha-portaria.jpg", "evidencias/folha-virada.jpg", "evidencias/folha-fechamento.jpg",
+    "evidencias/sf-0.jpg", "sf-130.jpg", "sf-200.jpg", "sf-225.jpg", "sf-255.jpg", "sf-285.jpg", "sf-325.jpg", "sf-350.jpg", "sf-370.jpg", "sf-393.jpg", "sf-412.jpg", "sf-435.jpg", "sf-465.jpg", "sf-485.jpg", "sf-526.jpg", "sf-541.jpg", "sf-571.jpg", "sf-606.jpg", "sf-781.jpg",
+    "src/composicoes/festa/Festa.tsx",
+    "public/festa/telas/festa-origem.json", "telas/convite.png", "telas/convite-enviado.png", "telas/leitor-1.png", "telas/pix-copiado.png", "telas/pix-confirmado.png", "telas/ja-utilizado.png",
+    "produto: web/src/modulos/portaria/Portaria.tsx (285-394)", "produto: web/src/modulos/portaria/Leitor.tsx (60-232)", "produto: busca de textos em admin/ConviteUsuario.tsx, admin/PortariaEquipe.tsx e publico/PaginaPedido.tsx"
+  ],
+  "notas": {"mockups": 8.7, "animacao": 9.1, "fidelidade_visual": 8.8},
+  "justificativa": {
+    "mockups": {
+      "natureza": "execucao",
+      "texto": "Telas reais, sem moldura, com cerca de 960 px de largura e nítidas; Pix, Pagamento confirmado, ingresso, LIBERADO e JÁ UTILIZADO se leem de relance. O leitor vendo outro celular, torto e com beira de luz, é crível, e o celular na mão tem perspectiva e oclusão do dedo corretas. O ponto fraco é o 'Convite enviado', montado com um cartão decepado.",
+      "por_que_nao_e_10": "No 'Convite enviado' o cartão verde aparece cortado ao meio por outro cartão verde, com cara de erro de tela. A folha do convite está reduzida a 93% e o texto de apoio fica em ~35 px, abaixo dos 40 px da H3."
+    },
+    "animacao": {
+      "natureza": "execucao",
+      "texto": "As ações são do produto e têm causa: toque, botão que escurece, aviso de copiado; toque em Enviar, botão girando, convite enviado; QR que entra na mira, contorno tracejado, resultado. LIBERADO cai em 'porta' e JÁ UTILIZADO em 'uma vez'. A rolagem da conversa acompanha o polegar. O movimento entre quadros foi inferido das folhas.",
+      "por_que_nao_e_10": "A folha 'Convidar porteiro' sobe por cima do ingresso da compradora, como se o convite saísse dali; e 'Convite enviado' fica parado só ~0,4 s antes de sair."
+    },
+    "fidelidade_visual": {
+      "natureza": "execucao",
+      "texto": "Marca correta: azul e amarelo, Archivo, verde e laranja só dentro das telas do produto, logo só no fecho. Textos e estados conferem com o código, a ordem da compra e da portaria é a real, o horário (entrou às 19:19) casa com a festa das 19:00, e nada sugere portaria sem internet nem mostra faixa de teste ou preço de plano. Clube e torcida reais não aparecem.",
+      "por_que_nao_e_10": "O quadro 'Convite enviado' tem um arranjo que o produto não mostra: o parágrafo do cartão foi apagado, o botão 'Copiar endereço do painel' saiu e o aviso subiu cerca de 460 px do print para cima do cartão."
+    }
+  },
+  "pontos_fortes": [
+    "A sequência Pix, Pagamento confirmado, ingresso com QR, leitor, LIBERADO, JÁ UTILIZADO usa a mesma compra: titular, CPF mascarado e código JDL8-QTCB batem em todas as telas.",
+    "O contador do Pix anda (29:57, 29:56, 29:55) e o botão mostra os estados de toque e de envio.",
+    "A folha 'Convidar porteiro' fica inteira e parada antes do toque, com título, nome, e-mail e botão legíveis.",
+    "LIBERADO e JÁ UTILIZADO ocupam a janela e se entendem no mudo.",
+    "A conversa do grupo, com 'pago' e 'ver Pix' e os anexos fechados, mostra o jeito de hoje sem dado de recebedor e não se confunde com tela nossa."
+  ],
+  "problemas": [
+    {
+      "descricao": "'Convite enviado' foi remontado: o parágrafo do cartão 'E-mail enviado' está apagado por um degradê e o aviso 'Usuário convidado.' foi subido para cima do cartão. No print real o cartão aparece inteiro e o aviso fica embaixo, sobre o botão 'Copiar endereço do painel'. No quadro lê como sobreposição quebrada, com dois vistos verdes empilhados.",
+      "gravidade": "media",
+      "criterio": "mockups",
+      "evidencia": "sf-393.jpg; folha-trocas.jpg 12,53 a 13,07 s; comparar com telas/convite-enviado.png; Festa.tsx linhas 225 a 229",
+      "correcao": "Quadros 371 a 400: remover o degradê (linha 226) e o aviso recortado (linhas 227 a 229) e abrir a janela até o fim do cartão real: em h (linha 173) trocar '- 322 * convidado' por '- 178 * convidado' (altura 708 px, corte em y ~1137 do print, entre o cartão e o botão seguinte). O som 'encaixe' de 12,45 s passa a marcar a chegada do cartão."
+    },
+    {
+      "descricao": "O mesmo quadro mostra um arranjo que o produto não produz, o que contraria a H7 (tela real, nunca redesenhada). A informação é verdadeira; a disposição, não.",
+      "gravidade": "media",
+      "criterio": "fidelidade_visual",
+      "evidencia": "sf-393.jpg contra telas/convite-enviado.png",
+      "correcao": "A mesma correção acima resolve. Se quiser manter o aviso, ponha-o solto abaixo da janela, como no Pix (top = altura da janela + 14 px), sem cobrir o cartão."
+    },
+    {
+      "descricao": "Texto de apoio do 'Convidar porteiro' em ~35 px e rótulos 'Nome' e 'E-mail' na mesma faixa, abaixo dos 40 px da H3. É o texto que explica como a pessoa escalada entra no leitor.",
+      "gravidade": "baixa",
+      "criterio": "mockups",
+      "evidencia": "sf-350.jpg e sf-370.jpg, y 595 a 730",
+      "correcao": "Quadros 330 a 371: FOLHA de 0.93 para 1 e, em h, '+ 90 * folha' para '+ 159 * folha' (janela de 955 px, base em y ~1445). Com isso, o termo do convite enviado passa a '- 247 * convidado' para manter os 708 px. O apoio vai a ~37,5 px, o máximo sem cortar a largura."
+    },
+    {
+      "descricao": "A folha 'Convidar porteiro' sobe por cima do ingresso da Camila, na mesma janela. No produto o convite fica no painel da diretoria (página Portaria), não na página do ingresso; quem não conhece o sistema pode ligar as duas telas.",
+      "gravidade": "baixa",
+      "criterio": "animacao",
+      "evidencia": "folha-trocas.jpg 11,20 s; folha-sistema.jpg 11,20 s",
+      "correcao": "Quadros 330 a 341: apagar o ingresso enquanto a folha sobe, com opacidade 1 para 0 em 5 quadros (330 a 335) sobre o fundo #0B101B, para a folha nunca dividir a janela com o ingresso."
+    },
+    {
+      "descricao": "'Convite enviado' assenta em ~12,6 s e começa a sair em 13,0 s: ~0,4 s parado para confirmar a ação que a frase promete.",
+      "gravidade": "baixa",
+      "criterio": "animacao",
+      "evidencia": "folha-trocas.jpg 12,53 a 13,20 s",
+      "correcao": "T.enviado de 12.38 para 12.32 e T.leitor de 13.02 para 13.10 (o QR ainda assenta antes de LIBERADO em 13,95 s). Mover junto os efeitos 'encaixe' (12,45), 'pagina' (12,98) e 'varre' (13,12)."
+    }
+  ],
+  "riscos": [
+    "Texto do produto, não do vídeo: 'Rafael Souza Lima já tem acesso ao painel.' aparece para um porteiro que ainda vai criar a senha e que só vê o leitor. O diretor deve anotar em studio/docs/dividas-do-produto.md.",
+    "O pagamento no aplicativo do banco é elipse: de 'copiado' a 'Pagamento confirmado!' passa ~1 s. É aceitável em anúncio, mas o texto do post deve manter 'assim que o pagamento é confirmado'.",
+    "O leitor precisa de internet; o vídeo não diz o contrário, e o aviso precisa continuar no texto do post.",
+    "O aviso 'Telas reais do sistema com dados fictícios' precisa seguir no post, porque 'Guarda Anil' aparece no ingresso sem rótulo.",
+    "Fora dos meus critérios: contorno fino de recorte em volta da cabeça e do pescoço do homem da frente (sf-571 e sf-606)."
+  ],
+  "contra_o_proprio_veredito": "O quadro do 'Convite enviado' fica parado menos de meio segundo, todas as palavras são do produto e um aviso cobrindo conteúdo é comum no celular; nenhum diretor de torcida seria enganado nem perderia o caminho. Por essa leitura o problema seria baixo e as três notas passariam de 9. Mantive média porque a H7 é regra expressa do dono, o parágrafo foi apagado de uma tela apresentada como real, e o print verdadeiro já resolve sem gravação nova.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

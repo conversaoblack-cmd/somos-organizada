@@ -1,0 +1,94 @@
+{
+  "avaliador": "estrategia-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Corrigir a tarja preta no lado esquerdo do vão e o mastro solto no ar na volta à porta (quadros ~520 a 530) e o aviso que corta 'E-mail enviado' (quadros ~374 a 396). O fundo do bloco do sistema precisa voltar a ler como a porta para a direção de arte chegar a 9.",
+  "evidencias_usadas": [
+    "pacote.md", "rubrica.md", "rubrica-visual.md", "criterios-visual.json", "01-briefing.md", "02-direcao-de-arte.md", "03-copy.md",
+    "docs/jurisprudencia-do-dono.md", "marca/marca.md", "skills/somos-direcao-reels/SKILL.md",
+    "evidencias/sf-0, 45, 105, 130, 200, 225, 255, 285, 325, 350, 370, 393, 412, 435, 465, 485, 526, 541, 556, 571, 606, 628, 641, 681, 781 (.jpg)",
+    "evidencias/folha-peca.jpg", "evidencias/folha-gancho.jpg", "evidencias/folha-sistema.jpg", "evidencias/folha-trocas.jpg", "evidencias/folha-trocas-2.jpg",
+    "evidencias/folha-portaria.jpg", "evidencias/folha-virada.jpg", "evidencias/folha-fechamento.jpg",
+    "sincronia.md", "qc.json", "src/composicoes/festa/Festa.tsx", "scripts/compor-porta-festa.py"
+  ],
+  "notas": {"direcao_de_arte": 8.7, "composicao": 8.6},
+  "justificativa": {
+    "direcao_de_arte": {
+      "natureza": "execucao",
+      "texto": "A ideia é própria e serve ao objetivo: a diretoria do lado de fora, a festa acesa do outro lado da porta, a mesma porta atravessada na virada e a luz da festa fechando no quadrado amarelo da marca. Porta, conversa de grupo com 'ver Pix', bandeirões e bateria falam com quem organiza a festa, não com o torcedor comum. Gancho, virada e fecho não serviriam a outra marca.",
+      "por_que_nao_e_10": "Entre 6,93 e 17,33 s (10,4 s, 37% da peça) o fundo é uma mancha marrom em que a porta não se reconhece; ali a peça vira janela de aplicativo sobre degradê, e esse trecho serviria a outro app de ingresso. E a volta à porta, o quadro que paga a promessa do gancho, abre com dois defeitos de montagem visíveis (tarja preta e mastro solto)."
+    },
+    "composicao": {
+      "natureza": "execucao",
+      "texto": "Um herói por quadro em quase toda a peça, frase sempre em y 290 e longe do conteúdo, produto com cerca de 960 px de largura, silhueta central forte no gancho, LIBERADO e JÁ UTILIZADO lidos em um relance. No fecho, marca, frase e botão têm ordem clara e o botão acaba em y 1210, dentro da zona segura.",
+      "por_que_nao_e_10": "No quadro 526 há uma tarja preta dentro do vão e uma haste que termina no céu. Em 'Convite enviado' o aviso corta a caixa 'E-mail enviado' e são dois blocos verdes disputando. O aviso do Pix é mais largo que a janela dele. O texto do convite muda de margem ao virar 'Convite enviado'."
+    }
+  },
+  "pontos_fortes": [
+    "Quadro 0 já conta a perda no mudo: homem parado, festa atrás, frase inteira legível (sf-0).",
+    "A lista com 'pago' e 'ver Pix' (sf-130) mostra a dor exata de quem organiza a festa e seleciona o público certo.",
+    "A mesma porta abre e fecha a história; a travessia de 17,9 a 18,9 s é a melhor ideia da peça (folha-virada).",
+    "LIBERADO e JÁ UTILIZADO ocupam o quadro e provam 'uma vez só' sem depender da voz (sf-435, sf-485).",
+    "A festa que se fecha no quadrado amarelo traz a marca por causa da história, sem cartela de encerramento avulsa (folha-trocas-2)."
+  ],
+  "problemas": [
+    {
+      "descricao": "Na volta à porta há uma tarja preta vertical dentro do vão, entre o batente esquerdo e a festa (x 18 a 50, y 657 a 1140). Lê como falha de recorte, no começo da virada.",
+      "gravidade": "media",
+      "criterio": "composicao",
+      "evidencia": "sf-526; folha-virada 17,400 e 17,567; some em 17,733",
+      "correcao": "compor-porta-festa.py, travessia, quadros 0 a ~10 do clipe: falta imagem à esquerda. Pela conta do código, com zs 0,62 a leitura começa cerca de 70 px antes da borda preenchida. Subir o preenchimento esquerdo de 600 para 760: np.pad(..., ((160,0),(760,0),(0,0)), 'reflect'), xs+=760, e levar a faixa desfocada junto (im[:, :860], ta redimensionada de 215x310 para 860x1240, kk=suave(np.arange(860),720,840)). Regerar travessia.mp4 e conferir os quadros 520, 526 e 530 da peça."
+    },
+    {
+      "descricao": "O mastro do bandeirão da frente termina no ar: a ponta para em (515, 965), com céu aceso embaixo, antes do público. A bandeira parece colada na imagem.",
+      "gravidade": "media",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-526; folha-virada 17,400 e 17,567",
+      "correcao": "compor-porta-festa.py, poe(FA,...) da travessia: a haste extra tem 420 px do clipe e, na escala do começo (~0,155), rende só ~65 px. Somar 110*(1-u) ao y da base de m1, ou passar inteira(..., mais=420) para mais=1150, para a haste acabar abaixo de y 1070, atrás das cabeças. Fazer a mesma conferência em m2 (à direita)."
+    },
+    {
+      "descricao": "O fundo do bloco do sistema não se lê como a porta: marrom liso em cima e preto embaixo, sem verga, batente ou luz reconhecível. A ideia da peça some por 10,4 s e sobra uma janela de interface sobre degradê.",
+      "gravidade": "media",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-225, sf-285, sf-325, sf-350, sf-435; folha-sistema inteira",
+      "correcao": "Refazer fundo-telas.jpg a partir do cenário de homem-na-porta sem o homem, com desfoque de 14 a 18 px em 1080 de largura, verga em y ~540 e os dois batentes visíveis nas faixas x 0 a 60 e 1020 a 1080, piso com reflexo âmbar entre y 1400 e 1700. Em Festa.tsx, brightness de 0,4 para 0,5 e escala de 1,00 a 1,06 (hoje 1,02 a 1,14, que empurra os batentes para fora). Manter parado, sem bandeira nem gente (H2). Conferir que a frase apagada continua legível."
+    },
+    {
+      "descricao": "Em 'Convite enviado', o aviso 'Usuário convidado.' cobre metade da caixa 'E-mail enviado': dois blocos verdes empilhados, um cortado. Parece erro de tela e divide o foco em 0,6 s de leitura.",
+      "gravidade": "media",
+      "criterio": "composicao",
+      "evidencia": "sf-393; folha-trocas 12,667 a 13,067",
+      "correcao": "Festa.tsx, página do convite enviado: subir a máscara de top 367 para 255 (cobre a caixa 'E-mail enviado' inteira), levar o aviso de top 371 para 290 e a altura da janela de -322 para -400*convidado. Ficam o título, 'já tem acesso ao painel' e um aviso só."
+    },
+    {
+      "descricao": "O aviso 'Código Pix copiado' é mais largo que a janela que o gerou (x 32 a 1050 contra 64 a 1016) e fica a 30 px da borda: quebra o alinhamento e rouba peso do botão.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "sf-255; folha-sistema 8,000 a 8,800",
+      "correcao": "Festa.tsx, bloco do aviso: transform scale(1.07) para scale(0.998), mesma largura da janela (960), e o vão de PIX + 14 para PIX + 22."
+    },
+    {
+      "descricao": "A margem esquerda do texto pula entre a folha 'Convidar porteiro' (x ~115) e 'Convite enviado' (x ~80), porque só a primeira está reduzida a 0,93.",
+      "gravidade": "baixa",
+      "criterio": "composicao",
+      "evidencia": "folha-trocas 12,400 contra 12,667",
+      "correcao": "Festa.tsx: envolver <Tela src='convite-enviado.png'> no mesmo scale(FOLHA) com origem 50% 0 usado no convite e reposicionar a máscara e o aviso na mesma escala."
+    },
+    {
+      "descricao": "Recorte aparente na festa: um fio contorna a nuca e o pescoço do homem da frente e sobra um buraco recortado no pescoço (x 335 a 400, y 960 a 1005); a mão erguida se mistura com a bandeira de trás.",
+      "gravidade": "baixa",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-571 e sf-606",
+      "correcao": "compor-porta-festa.py, travessia, a partir do quadro 48 do clipe: fechar buracos da máscara do público menores que ~70 px junto ao pescoço (MaxFilter e MinFilter só nessa caixa), subir a maciez mínima da borda de 1,1 para 1,8 px e reduzir m2 em 40% numa elipse de ~90 px em volta da mão."
+    }
+  ],
+  "riscos": [
+    "Movimento entre quadros foi inferido pelas folhas; não assisti ao vídeo.",
+    "O botão 'Enviar convite' fica entre y 1248 e 1358, abaixo do limite conservador de 1250: pode ser coberto se o texto do post estiver aberto. O 'Link na bio' está seguro.",
+    "A peça mostra a compra pelo olhar do torcedor (Copiar código Pix) por cerca de 2 s; o gancho e o fecho dizem 'sua diretoria' e 'sua torcida', então o público não se perde, mas vale acompanhar quem chega ao cadastro.",
+    "Fora da peça o funil ainda trava no vídeo de verificação e na conta da Pagar.me; mais refinamento visual não resolve isso. Após estas correções, o ganho de outra rodada tende a ser menor que o de publicar e medir.",
+    "Métricas do post que confirmam ou derrubam esta leitura: retenção em 3 s (>= 60%) para o gancho, queda entre 7 e 17 s para o bloco do sistema, toques no link da bio (>= 1% do alcance) e cadastros de torcida em 7 dias."
+  ],
+  "contra_o_proprio_veredito": "Os dois defeitos da volta à porta duram cerca de 10 quadros, num plano escuro e em movimento, e o olho está na frase; no celular quase ninguém os veria. O fundo calmo do sistema obedece à regra H2 do dono, e devolver a porta ali pode competir com o produto. Por esse raciocínio a peça já estaria em 9 e cada nova rodada só atrasa cadastros. Mantenho a nota porque os defeitos estão no quadro que paga a promessa e se corrigem com valores pontuais.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

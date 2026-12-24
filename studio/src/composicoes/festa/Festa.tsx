@@ -18,7 +18,7 @@ const arq = (n: string) => staticFile(`festa/${n}`);
  * Cortes (s) e tempos das palavras: INÍCIO de cada palavra medido na voz já com as pausas (whisper com alinhamento DTW, dois
  * passes que concordam, preso ao começo real da fala). O tempo comum do whisper errava até 0,8 s dentro da frase.
  */
-const T = {fica: 3.1, conferindo: 3.95, sistema: 6.93, copia: 7.73, confere: 8.83, libera: 9.6, folha: 11, escala: 11.12, leitor: 13.02, liberado: 13.95, envia: 12.15, enviado: 12.38, umaVez: 14.76, volta: 14.95, jaUsado: 15.78, sai: 17.33, curte: 18.9, fecha: 20.77, cadastre: 21.21, noAr: 24.43} as const;
+const T = {fica: 3.1, conferindo: 3.95, sistema: 6.93, copia: 7.73, confere: 8.83, libera: 9.6, folha: 11, escala: 11.12, leitor: 13.1, liberado: 13.95, envia: 12.15, enviado: 12.3, umaVez: 14.76, volta: 14.95, jaUsado: 15.78, sai: 17.33, curte: 18.9, fecha: 20.77, cadastre: 21.21, noAr: 24.43} as const;
 
 const Filme: React.FC<{nome: string; dur: number; de?: number; ate?: number; apagado?: number; /** baixa a luz da própria filmagem, sem véu cinza */ luz?: number; origem?: string}> = ({nome, dur, de = 1, ate = 1.05, apagado = 0, luz = 1, origem = '50% 50%'}) => {
   const f = useCurrentFrame();
@@ -170,7 +170,7 @@ const Produto: React.FC = () => {
   const sobeVerde = passa(volta, 9);
   const convidado = passa(enviado, 6);
   const PIX = 655; // acaba antes do QR do Pix; o aviso flutua embaixo, solto, como no produto
-  const h = PIX - 170 * pago + 311 * desce + 90 * folha - 322 * convidado; // o convite enviado fecha logo abaixo do aviso
+  const h = PIX - 170 * pago + 311 * desce + 90 * folha - 168 * convidado; // o print real, até o fim do cartão "E-mail enviado"
   const H_LEITOR = 1165;
   const bate = BATE(f - liberado) + BATE(f - jaUsado);
   const nega = NEGA(f - jaUsado);
@@ -183,14 +183,14 @@ const Produto: React.FC = () => {
   const cartao: React.CSSProperties = {position: 'absolute', inset: 0, borderRadius: 44, overflow: 'hidden', backgroundColor: COR.fundo, boxShadow: '0 0 0 2px rgba(241,244,250,0.16), 0 40px 90px rgba(0,0,0,0.6)'};
   return (
     <>
-      <AbsoluteFill style={{transform: `scale(${interpolate(f, [0, 322], [1.02, 1.14], c)})`}}>
-        <Img src={arq('fundo-telas.jpg')} style={{width: '100%', height: '100%', objectFit: 'cover', filter: 'brightness(0.4)'}} />
+      <AbsoluteFill style={{transform: `scale(${interpolate(f, [0, 322], [1, 1.07], c)})`}}>
+        <Img src={arq('fundo-telas.jpg')} style={{width: '100%', height: '100%', objectFit: 'cover', filter: 'brightness(0.92)'}} />
       </AbsoluteFill>
       {/* celular de quem compra e, depois, da diretoria */}
       {f < leitor + 10 && (
         <div style={janela(h, -troca * VAO)}>
           {aviso > 0 && pago < 1 && (
-            <div style={{position: 'absolute', left: 0, top: PIX + 14 + (1 - aviso) * 60, transform: 'scale(1.07)', transformOrigin: '50% 0', width: 1076 * ESC, height: 199 * ESC, borderRadius: 32, overflow: 'hidden', opacity: aviso * (1 - pago), boxShadow: '0 20px 50px rgba(0,0,0,0.6)'}}>
+            <div style={{position: 'absolute', left: 0, top: PIX + 14 + (1 - aviso) * 60, width: 1076 * ESC, height: 199 * ESC, borderRadius: 32, overflow: 'hidden', opacity: aviso * (1 - pago), boxShadow: '0 20px 50px rgba(0,0,0,0.6)'}}>
               <Img src={arq('telas/pix-copiado.png')} style={{position: 'absolute', left: -47 * ESC, top: -2286 * ESC, width: 1170 * ESC}} />
             </div>
           )}
@@ -207,6 +207,8 @@ const Produto: React.FC = () => {
           {pago > 0 && (
             <Pagina dy={(1 - pago) * h} sombra>
               <div style={{position: 'absolute', inset: 0, transform: `scale(${1.065 - 0.065 * desce})`, transformOrigin: '50% 0'}}><Tela src="pix-confirmado.png" topo={262 + desce * 1068} /></div>
+              {/* o ingresso é de quem comprou; o convite é da diretoria: um apaga enquanto o outro sobe, sem deixar a janela vazia */}
+              <div style={{position: 'absolute', inset: 0, backgroundColor: COR.fundo, opacity: passa(sobe + 1, 8)}} />
             </Pagina>
           )}
           {folha > 0 && (
@@ -222,11 +224,6 @@ const Produto: React.FC = () => {
           {convidado > 0 && (
             <Pagina dy={(1 - convidado) * h} sombra>
               <Tela src="convite-enviado.png" topo={TOPO_ENVIADO} />
-              {/* o aviso real flutua sobre o parágrafo, que não dá tempo de ler */}
-              <div style={{position: 'absolute', left: 0, right: 0, top: 367, bottom: 0, backgroundImage: `linear-gradient(180deg, rgba(11,16,27,0) 0%, ${COR_FOLHA} 3%)`}} />
-              <div style={{position: 'absolute', left: 26, top: 371 + (1 - passa(enviado + 3, 6)) * 60, width: 1076 * ESC, height: 174 * ESC, borderRadius: 46, overflow: 'hidden', transform: 'scale(0.948)', transformOrigin: '0 0', opacity: passa(enviado + 3, 6), boxShadow: '0 20px 50px rgba(0,0,0,0.6)'}}>
-                <Img src={arq('telas/convite-enviado.png')} style={{position: 'absolute', left: -47 * ESC, top: -1218 * ESC, width: 1170 * ESC}} />
-              </div>
             </Pagina>
           )}
           </div>

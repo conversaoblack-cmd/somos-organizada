@@ -1,0 +1,133 @@
+{
+  "avaliador": "torcida-review",
+  "veredito": "APROVA COM CONDIÇÃO",
+  "condicao": "Corrigir os dois defeitos de composição na volta à porta (q520 a ~q532): a haste do bandeirão que termina no ar e a tarja preta no lado esquerdo do vão. Nenhum veto de cultura de torcida.",
+  "evidencias_usadas": [
+    "auditoria-visual/rodada-11/pacote.md",
+    "auditoria/rubrica.md",
+    "auditoria/rubrica-visual.md",
+    "auditoria/criterios-visual.json",
+    "02-direcao-de-arte.md",
+    "03-copy.md",
+    "docs/jurisprudencia-do-dono.md",
+    "marca/marca.md",
+    "public/festa/LICENCAS.md",
+    "sincronia.md",
+    "qc.json",
+    "evidencias/folha-peca.jpg",
+    "evidencias/folha-gancho.jpg",
+    "evidencias/folha-sistema.jpg",
+    "evidencias/folha-trocas.jpg",
+    "evidencias/folha-trocas-2.jpg",
+    "evidencias/folha-portaria.jpg",
+    "evidencias/folha-virada.jpg",
+    "evidencias/folha-fechamento.jpg",
+    "evidencias/sf-0.jpg",
+    "evidencias/sf-45.jpg",
+    "evidencias/sf-105.jpg",
+    "evidencias/sf-130.jpg",
+    "evidencias/sf-200.jpg",
+    "evidencias/sf-255.jpg",
+    "evidencias/sf-325.jpg",
+    "evidencias/sf-370.jpg",
+    "evidencias/sf-393.jpg",
+    "evidencias/sf-412.jpg",
+    "evidencias/sf-435.jpg",
+    "evidencias/sf-465.jpg",
+    "evidencias/sf-485.jpg",
+    "evidencias/sf-526.jpg",
+    "evidencias/sf-541.jpg",
+    "evidencias/sf-556.jpg",
+    "evidencias/sf-571.jpg",
+    "evidencias/sf-606.jpg",
+    "evidencias/sf-628.jpg",
+    "evidencias/sf-641.jpg",
+    "evidencias/sf-681.jpg",
+    "evidencias/sf-781.jpg",
+    "scripts/compor-porta-festa.py (só para achar a causa da haste solta e da tarja)",
+    "src/composicoes/festa/Festa.tsx (só busca por palavra, para localizar o fecho)"
+  ],
+  "notas": {
+    "direcao_de_arte": 8.8,
+    "fidelidade_visual": 9.2,
+    "efeitos": 8.4
+  },
+  "justificativa": {
+    "direcao_de_arte": {
+      "natureza": "execucao",
+      "texto": "A ideia é própria e respeita quem organiza: a diretoria do lado de fora, os bandeirões balançando lá dentro, a mesma porta atravessada na virada e a luz da festa virando a marca. Com bandeira, lista do grupo e porta, o gancho não serviria a qualquer marca. A diretoria aparece como quem trabalha pela festa, nunca como problema.",
+      "por_que_nao_e_10": "Depois da travessia, a treliça do palco some e o céu laranja liso com um ponto claro à direita lê como pôr do sol em festival ao ar livre (sf-571, sf-606), não como a festa da torcida, à noite, que se via do gancho. É o quadro da recompensa e é o mais genérico da peça. A energia também é baixa: uma mão erguida e gente quase parada."
+    },
+    "fidelidade_visual": {
+      "natureza": "execucao",
+      "texto": "Nenhum clube, escudo, uniforme ou torcida real; os bandeirões são silhueta sem desenho. Sem verde de marca (o verde é do produto e dura pouco), sem pirotecnia, sem tumulto e sem rosto. A conversa do grupo é a que toda diretoria conhece ('Dudu + 1', 'Meu nome tá na lista?', 'Paguei ontem, confere aí'), sem deboche. Telas, nomes, código e horário batem entre ingresso, liberação e recusa.",
+      "por_que_nao_e_10": "Por volta do q571, os dedos da mão erguida se somam à ponta do mastro de trás e podem ler como um dedo só, comprido. No convite, o aviso 'Usuário convidado.' cobre metade do 'E-mail enviado' (sf-393)."
+    },
+    "efeitos": {
+      "natureza": "execucao",
+      "texto": "A luz tem função: quente lá dentro, fria fora, refletor cortado pelo pano, clarão preso ao impacto da bateria, desfoque que assenta no QR. Nada lembra fumaça de sinalizador nem luz de balada.",
+      "por_que_nao_e_10": "A volta à porta tem dois erros de composição visíveis com a imagem ainda lenta: a haste do bandeirão termina no ar, sem ninguém segurando, e há uma tarja preta de borda dura no lado esquerdo do vão (sf-526). No fecho, o céu clareado mostra anéis de degradê (sf-628)."
+    }
+  },
+  "pontos_fortes": [
+    "Bandeirões em silhueta no gancho e na virada: sinal de torcida imediato, sem escudo, cor nem desenho de ninguém.",
+    "A conversa do grupo fala a língua de quem vende festa por lista, com verdade e sem ridicularizar a diretoria.",
+    "Homem na porta em contraluz, parado e digno: lê como quem cuida da festa, sem capuz, sem ameaça, sem rosto.",
+    "A mesma porta abre e resolve a história, numa tomada só.",
+    "A festa fecha como porta de luz e vira o quadrado amarelo do logo, sem passar por tom esverdeado."
+  ],
+  "problemas": [
+    {
+      "descricao": "O mastro do bandeirão da esquerda acaba no ar, uns 70 a 100 px acima do público. Para quem é de torcida, bandeira sem ninguém no mastro denuncia montagem na hora.",
+      "gravidade": "media",
+      "criterio": "efeitos",
+      "evidencia": "sf-526 (ponta da haste em x≈516, y≈965; ombros só a partir de y≈1040); folha-virada 17,40 e 17,57 s",
+      "correcao": "Em scripts/compor-porta-festa.py, função inteira(): subir mais=420 para mais=1150. No começo da travessia a escala é ~0,15, então a haste passa de ~65 px para ~177 px abaixo da base (y≈902) e termina em y≈1079, atrás dos ombros. Refazer travessia.mp4 e conferir q520, q526, q532 e q538."
+    },
+    {
+      "descricao": "Tarja preta vertical, de borda dura, dentro do vão à esquerda, ao lado do batente. Parece falha de máscara, não porta.",
+      "gravidade": "media",
+      "criterio": "efeitos",
+      "evidencia": "sf-526 (x≈18 a 50, y≈658 a 1140); folha-virada 17,40 e 17,57 s",
+      "correcao": "Em quadro_() da travessia, o recorte pede mais imagem à esquerda do que os 600 px de margem espelhada e o que falta sai preto. Subir a margem de 600 para 800: np.pad(...,((160,0),(800,0),(0,0)),'reflect'), xs+=800, e levar a faixa desfocada junto (im[:,:900], resize 225×310 e volta para 900×1240, np.arange(900), suave(...,760,880)). Conferir q520 a q535."
+    },
+    {
+      "descricao": "Dentro da festa, o céu laranja liso com ponto claro lê como pôr do sol de festival e perde o palco e a noite que se viam pela porta.",
+      "gravidade": "media",
+      "criterio": "direcao_de_arte",
+      "evidencia": "sf-571 e sf-606, contra sf-0 e sf-526; folha-virada 18,90 a 20,73 s",
+      "correcao": "Em compor-porta-festa.py: manter o clarão do impacto (q567 a ~q577) e depois escurecer o alto, trocando em 'noite' o .20 por .45 e a rampa ENTRA+8..ENTRA+30 por ENTRA+6..ENTRA+24; e deixar a treliça do palco aparecer desfocada, baixando de .92 para .60 os dois fatores da linha da 'nevoa' (bg=bg*(1-.60*u)+nevoa*.60*u). Conferir em q590 e q606 que a treliça não disputa com a frase."
+    },
+    {
+      "descricao": "A ponta do mastro de trás encosta nos dedos da mão erguida e, por instantes, a mão pode ler como um dedo só.",
+      "gravidade": "baixa",
+      "criterio": "fidelidade_visual",
+      "evidencia": "sf-571 (x≈895 a 925, y≈650 a 760); em sf-606 a mão já lê aberta",
+      "correcao": "Em compor-porta-festa.py, bandeirão de trás (m2): destino em x de 1150 para 1220 (930+(1220-930)*u), para o mastro ficar à direita da mão. Conferir q556 a q580, quadro a quadro."
+    },
+    {
+      "descricao": "Anéis de degradê no céu amarelo quando a festa clareia e se fecha.",
+      "gravidade": "baixa",
+      "criterio": "efeitos",
+      "evidencia": "sf-628 (arcos em volta do ponto claro, y≈50 a 480); dura cerca de 2 a 3 quadros",
+      "correcao": "Em Festa.tsx, no fecho: grão monocromático de 2 a 3% sobre a janela que encolhe, entre q625 e q630, ou baixar o brilho máximo de 1,35 para 1,2 e deixar o amarelo da marca entrar por cor sólida."
+    },
+    {
+      "descricao": "O aviso 'Usuário convidado.' corta ao meio o cartão 'E-mail enviado' e os dois dizem quase o mesmo.",
+      "gravidade": "cosmetica",
+      "criterio": "fidelidade_visual",
+      "evidencia": "sf-393; folha-trocas 12,67 a 13,07 s",
+      "correcao": "Recortar a janela logo abaixo de 'Rafael Souza Lima já tem acesso ao painel.' e mostrar só o aviso real embaixo, sem o cartão cortado."
+    }
+  ],
+  "riscos": [
+    "A energia da virada é contida (uma mão, público quase parado). Com o material de banco disponível é o limite; subir disso pede filmagem de festa de torcida autorizada e sem escudo.",
+    "Em sf-526, dois vultos desfocados à esquerda têm contorno que lembra capuz. Passa rápido e não há ameaça na cena, mas convém conferir ao refazer a travessia.",
+    "A bandeira de origem é a do Brasil. Em silhueta não se reconhece; se o tratamento mudar, cor e desenho não podem voltar.",
+    "Texto do post: manter o aviso de dados fictícios e não insinuar que as pessoas filmadas são torcedores ou diretores reais.",
+    "O som não foi ouvido; a leitura da bateria se apoia só no pacote e em sincronia.md."
+  ],
+  "argumento_contra_o_proprio_veredito": "A haste solta e a tarja duram menos de meio segundo, num quadro escuro, com o olho na frase: no celular quase ninguém da diretoria vai notar, e segurar uma peça sem nenhum risco cultural por isso pode ser preciosismo. No sentido oposto, a virada é a única imagem de festa da peça; se ela lê como festival ao pôr do sol, a diretoria pode sentir que é coisa de gente de fora, e 8,8 em direção de arte seria generoso.",
+  "informacao_falsa": false,
+  "desalinhado_objetivo": false
+}

@@ -602,3 +602,8 @@ embaixo, arquibancada de quadradinhos chamando atenção atrás, legenda): preci
   motion 8,60, profundidade e luz 8,10, animação 8,77, efeitos 8,25, tipografia 8,90, mockups 8,83 e ritmo 8,80. Duas causas foram mudanças da própria rodada:
   "Convite enviado" encolhido a uma tira (cinco cadeiras) e a sombra da frase desenhando uma faixa no céu (quatro). A terceira é antiga: cabeças grandes na volta à
   porta. Corrigido para a rodada 11. **Lição:** resolver "texto demais" cortando a tela esvazia o quadro; manter o tamanho da janela e esconder o que não se lê.
+- **Festa, mesa visual, rodada 11 (24/12):** 8,78, sem veto, seis "aprova com condição". Passam tipografia 9,07, fidelidade 9,07 e técnica 9,35; animação 8,97,
+  ritmo 8,93, motion 8,80, direção de arte 8,70, mockups 8,70, composição 8,63, efeitos 8,50, profundidade e luz 8,20. Queixas de consenso: haste no ar e tarja preta na
+  volta à porta, aviso cortando "E-mail enviado", mastro saindo do ombro do homem no gancho, fundo marrom liso nas telas, céu de pôr do sol. Todas mexidas na prévia 16
+  (QC 10/10), que **não passou pela mesa**. **Lição:** rearrumar um print real (apagar parágrafo, mover aviso) fere a H7; mostrar o print como ele é resolveu.
+  Sete rodadas entre 8,65 e 8,81: profundidade e luz (8,1 a 8,2) e a energia da festa são limite do material de banco. Publicar ou seguir é decisão do dono.
