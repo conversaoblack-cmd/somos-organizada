@@ -607,3 +607,4 @@ embaixo, arquibancada de quadradinhos chamando atenção atrás, legenda): preci
   volta à porta, aviso cortando "E-mail enviado", mastro saindo do ombro do homem no gancho, fundo marrom liso nas telas, céu de pôr do sol. Todas mexidas na prévia 16
   (QC 10/10), que **não passou pela mesa**. **Lição:** rearrumar um print real (apagar parágrafo, mover aviso) fere a H7; mostrar o print como ele é resolveu.
   Sete rodadas entre 8,65 e 8,81: profundidade e luz (8,1 a 8,2) e a energia da festa são limite do material de banco. Publicar ou seguir é decisão do dono.
+- **Festa fechada (24/12):** o dono escolheu "Fechar em Full HD" com a prévia 16. Entrega, legenda e SHA em `campanhas/2026-12-23-festa/entrega.md`. Falta só o desempenho depois de publicar.
